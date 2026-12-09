@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sangjun-park-psj.github.io/marketing-30/sitemap.xml

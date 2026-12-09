@@ -7,3 +7,4 @@ Allow: /
 
 Sitemap: https://sangjun-park-psj.github.io/thehyunjang-auction/sitemap.xml
 Sitemap: https://sangjun-park-psj.github.io/daedong-g2b/sitemap.xml
+Sitemap: https://sangjun-park-psj.github.io/marketing-30/sitemap.xml
