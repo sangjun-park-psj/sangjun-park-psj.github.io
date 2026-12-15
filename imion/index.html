@@ -578,16 +578,16 @@
         </div>
       </div>
       <div class="formwrap">
-        <form class="formcard" id="applyForm" novalidate>
+        <form class="formcard" id="applyForm" novalidate data-endpoint="https://docs.google.com/forms/d/e/1FAIpQLSdWYmyPKy15mf672-7giCqKrvALFSUbIxEvChSZTJE8GnGjZw/formResponse">
           <div class="field"><label for="fname">이름</label><input id="fname" name="name" placeholder="홍길동" required></div>
           <div class="field"><label for="fcontact">연락처(전화 또는 이메일)</label><input id="fcontact" name="contact" placeholder="010-0000-0000 또는 mail@example.com" required></div>
           <div class="field"><label for="fitem">관심 아이템</label><select id="fitem" name="item"><option value="">아직 모르겠어요 (추천 받기)</option></select></div>
           <div class="field"><label for="fcap">준비 자본</label><select id="fcap" name="capital"><option>1천만 원 미만</option><option>1천만 ~ 5천만 원</option><option>5천만 원 이상</option><option>미정</option></select></div>
           <div class="field"><label for="fnote">하고 싶은 지역·아이템 메모 (선택)</label><textarea id="fnote" name="note" rows="2" placeholder="예: 베트남 호치민에서 무인 카페, 예산 3천만 원"></textarea></div>
-          <label class="consent"><input type="checkbox" id="fagree" required> 상담을 위한 이름·연락처 수집에 동의합니다. (데모 화면에서는 서버로 전송되지 않고 이 브라우저에만 저장됩니다.)</label>
+          <label class="consent"><input type="checkbox" id="fagree" required> 상담을 위한 이름·연락처 수집에 동의합니다. (베타 종료 후 6개월 내 파기, 삭제 요청 가능)</label>
           <button class="btn solid" type="submit" style="width:100%">1기 사전신청 하기</button>
           <div class="receipt" id="receipt" role="status" aria-live="polite"></div>
-          <p class="formnote">* 정식 오픈 시 접수 알림과 상담 안내를 순서대로 보내드립니다. 이 화면은 프로토타입이며 실제 발송은 없습니다.</p>
+          <p class="formnote">* 접수 즉시 화면에 접수코드를 드리고, 24시간 안에 대표가 직접 연락드립니다. 정원 30명이 차면 조기 마감됩니다.</p>
         </form>
         <div class="sidepoints">
           <div><h4>이런 분께 맞습니다</h4><p>은퇴 후 두 번째 사업을 찾는 사장님, 지방에서 소자본으로 시작하려는 분, 동남아·중동에 한국 모델을 옮기려는 분.</p></div>
@@ -886,33 +886,223 @@ document.addEventListener("keydown",e=>{ if(e.key==="Escape" && modal.classList.
 const itemSel = document.getElementById("fitem");
 itemSel.innerHTML += ITEMS.map(i=>`<option value="${i.id}">${i.name} (${trackLabel(i.track)})</option>`).join("");
 
-document.getElementById("applyForm").addEventListener("submit",e=>{
-  e.preventDefault();
-  const name = document.getElementById("fname").value.trim();
-  const contact = document.getElementById("fcontact").value.trim();
-  const agree = document.getElementById("fagree").checked;
-  if(!name || !contact || !agree){
-    alert("이름·연락처·동의를 확인해 주세요.");
-    return;
-  }
-  const id = "IMION-" + String(Date.now()).slice(-6);
-  const payload = {
-    id, name, contact,
-    item: itemSel.value || "추천 받기",
-    capital: document.getElementById("fcap").value,
-    note: document.getElementById("fnote").value.trim(),
-    at: new Date().toISOString()
+/* 이미온 사전신청 — Google Forms 접수 연동 (connect/form_patch_googleforms.js)
+   data-endpoint 가 비어 있으면 데모(브라우저 저장)로 동작합니다. */
+(function () {
+  var form = document.getElementById("applyForm");
+  if (!form) return;
+
+  var ENDPOINT = (form.getAttribute("data-endpoint") || "").trim();
+  var CAPACITY = 30;
+  var SENDING = false;
+  var TIMER = null;
+  var LOADED = false;
+  var DONE = false;
+  var LAST_PAYLOAD = null;
+
+  /* Google Forms 문항 ID (설문지 구조가 바뀌면 이 값도 바뀝니다) */
+  var ENTRY = {
+    name: "entry.1896541278",
+    contact: "entry.455375584",
+    item: "entry.450728773",
+    capital: "entry.428002469",
+    note: "entry.1380930338",
+    agree: "entry.1766325468"
   };
-  try{
-    const prev = JSON.parse(localStorage.getItem("imion_applications")||"[]");
-    prev.push(payload); localStorage.setItem("imion_applications", JSON.stringify(prev));
-  }catch(_){}
-  const r = document.getElementById("receipt");
-  r.innerHTML = `<b>신청이 접수되었습니다.</b> 접수번호 <b>${id}</b><br>
-    1기 30명 중 ${JSON.parse(localStorage.getItem("imion_applications")||"[]").length}번째 신청입니다. 데모 화면이라 실제 발송은 없지만, 정식 오픈 시 이 순서로 진단 안내를 드립니다.`;
-  r.classList.add("show");
-  e.target.reset();
-});
+  var AGREE_VALUE = "동의합니다";
+
+  var btn = form.querySelector('button[type="submit"]');
+  var receipt = document.getElementById("receipt");
+
+  var sink = document.getElementById("imionSink");
+  if (!sink) {
+    sink = document.createElement("iframe");
+    sink.id = "imionSink";
+    sink.name = "imionSink";
+    sink.title = "신청 전송";
+    sink.style.display = "none";
+    document.body.appendChild(sink);
+  }
+  sink.addEventListener("load", function () {
+    if (!LOADED) return;
+    finishOk(LAST_PAYLOAD || {});
+  });
+
+  if (!form.querySelector('input[name="website"]')) {
+    var hp = document.createElement("div");
+    hp.setAttribute("aria-hidden", "true");
+    hp.style.cssText = "position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden";
+    hp.innerHTML = '<label>website<input type="text" name="website" tabindex="-1" autocomplete="off"></label>';
+    form.appendChild(hp);
+  }
+
+  function channel() {
+    try {
+      var q = new URLSearchParams(location.search);
+      var c = q.get("c") || q.get("channel");
+      if (c) { localStorage.setItem("imion_channel", c); return c; }
+      return localStorage.getItem("imion_channel") || "";
+    } catch (_) { return ""; }
+  }
+
+  function localList() {
+    try { return JSON.parse(localStorage.getItem("imion_applications") || "[]"); } catch (_) { return []; }
+  }
+
+  function localSave(payload) {
+    try {
+      var prev = localList();
+      prev.push(payload);
+      localStorage.setItem("imion_applications", JSON.stringify(prev));
+    } catch (_) {}
+  }
+
+  function showReceipt(html) {
+    if (!receipt) return;
+    receipt.innerHTML = html;
+    receipt.classList.add("show");
+  }
+
+  function setSending(on) {
+    SENDING = on;
+    if (btn) { btn.disabled = on; btn.textContent = on ? "보내는 중…" : "1기 사전신청 하기"; }
+  }
+
+  function makeRef() {
+    var d = new Date();
+    var ymd = String(d.getFullYear()).slice(2) +
+      ("0" + (d.getMonth() + 1)).slice(-2) + ("0" + d.getDate()).slice(-2);
+    return "IMION-" + ymd + "-" + String(Math.floor(1000 + Math.random() * 9000));
+  }
+
+  function demoSubmit(payload) {
+    var id = "IMION-" + String(Date.now()).slice(-6);
+    payload.id = id;
+    localSave(payload);
+    var n = localList().length;
+    showReceipt("<b>신청이 접수되었습니다.</b> 접수번호 <b>" + id + "</b><br>" +
+      "1기 " + CAPACITY + "명 중 " + n + "번째 신청입니다. 데모 화면이라 실제 발송은 없습니다.");
+    form.reset();
+  }
+
+  function finishOk(payload) {
+    if (DONE) return;
+    DONE = true;
+    if (TIMER) { clearTimeout(TIMER); TIMER = null; }
+    showReceipt("<b>신청이 접수되었습니다.</b><br>" +
+      (payload.ref ? "접수코드 <b>" + payload.ref + "</b><br>" : "") +
+      "1기 정원 " + CAPACITY + "명 모집 중입니다. <b>24시간 안에 대표가 직접 연락드립니다.</b>");
+    localSave({ id: payload.ref || "", name: payload.name, contact: payload.contact, at: new Date().toISOString(), status: "전송완료" });
+    form.reset();
+    setSending(false);
+    LAST_PAYLOAD = null;
+  }
+
+  function send(payload) {
+    DONE = false;
+    var body = new URLSearchParams();
+    body.set(ENTRY.name, payload.name);
+    body.set(ENTRY.contact, payload.contact);
+    body.set(ENTRY.item, payload.item || "추천 받기");
+    body.set(ENTRY.capital, payload.capital || "미정");
+    body.set(ENTRY.note, payload.noteFull || payload.note || "");
+    body.set(ENTRY.agree, AGREE_VALUE);
+    body.set("fvv", "1");
+    body.set("pageHistory", "0");
+
+    TIMER = setTimeout(function () {
+      TIMER = null;
+      if (DONE) return;
+      setSending(false);
+      localSave({
+        id: "", name: payload.name, contact: payload.contact, item: payload.item,
+        capital: payload.capital, note: payload.note,
+        at: new Date().toISOString(), status: "확인지연(수동확인필요)"
+      });
+      showReceipt("<b>접수 확인이 조금 지연되고 있습니다.</b><br>" +
+        "이름과 연락처는 이 화면에 임시로 남겨 두었습니다. 잠시 후 다시 한 번 눌러 주시거나, " +
+        "이름과 연락처만 문자·카톡으로 보내주시면 저희가 직접 접수해 드립니다.");
+    }, 15000);
+
+    function iframeFallback() {
+      var f = document.createElement("form");
+      f.method = "POST";
+      f.action = ENDPOINT;
+      f.target = "imionSink";
+      f.style.display = "none";
+      body.forEach(function (v, k) {
+        var i = document.createElement("input");
+        i.type = "hidden";
+        i.name = k;
+        i.value = v;
+        f.appendChild(i);
+      });
+      document.body.appendChild(f);
+      LOADED = true;
+      HTMLFormElement.prototype.submit.call(f);
+      setTimeout(function () { if (f.parentNode) f.parentNode.removeChild(f); }, 0);
+    }
+
+    try {
+      fetch(ENDPOINT, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
+        body: body.toString(),
+        keepalive: true
+      }).then(function () { finishOk(payload); }).catch(function () { iframeFallback(); });
+    } catch (e) {
+      iframeFallback();
+    }
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (SENDING) return;
+
+    var name = document.getElementById("fname").value.trim();
+    var contact = document.getElementById("fcontact").value.trim();
+    var agree = document.getElementById("fagree").checked;
+    if (!name || !contact || !agree) {
+      alert("이름·연락처·동의를 확인해 주세요.");
+      return;
+    }
+
+    var hpEl = form.querySelector('input[name="website"]');
+    if (hpEl && hpEl.value) return;
+
+    var iSel = document.getElementById("fitem");
+    var itemLabel = iSel.value && iSel.selectedIndex >= 0
+      ? iSel.value + " · " + iSel.options[iSel.selectedIndex].text.replace(/\s*\([^)]*\)\s*$/, "")
+      : "추천 받기";
+
+    var note = document.getElementById("fnote").value.trim();
+    var ch = channel();
+    var ref = makeRef();
+    var tail = [];
+    if (ch) tail.push("유입경로 " + ch);
+    tail.push("접수코드 " + ref);
+    var noteFull = (note ? note + "\n\n" : "") + tail.join(" · ");
+
+    var payload = {
+      name: name,
+      contact: contact,
+      item: itemLabel,
+      capital: document.getElementById("fcap").value,
+      note: note,
+      noteFull: noteFull,
+      channel: ch,
+      ref: ref
+    };
+
+    if (!ENDPOINT) { demoSubmit(payload); return; }
+
+    LAST_PAYLOAD = payload;
+    setSending(true);
+    showReceipt("<b>보내는 중입니다…</b> 잠시만 기다려 주세요.");
+    send(payload);
+  });
+})();
 
 /* ---------- init ---------- */
 document.getElementById("statTotal").textContent = ITEMS.length;
