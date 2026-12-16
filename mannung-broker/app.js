@@ -605,7 +605,17 @@
     var contact = g('#pContact', '○○공인중개사 (010-0000-0000)');
     var geo = guessGeo(loc);
     var isRent = /전세|월세|임대/.test(price);
-    return { name: name, loc: loc, area: area, price: price, p1: p1, p2: p2, p3: p3, contact: contact, geo: geo, isRent: isRent };
+    var label = name.indexOf(geo) === 0 ? name : geo + ' ' + name;
+    return { name: name, label: label, loc: loc, area: area, price: price, p1: p1, p2: p2, p3: p3, contact: contact, geo: geo, isRent: isRent };
+  }
+
+  // 받침 유무에 맞춰 조사를 고릅니다: josa('상태','이라는','라는') -> '라는'
+  function josa(word, withBatchim, withoutBatchim) {
+    var w = String(word || '').trim();
+    if (!w) return withoutBatchim;
+    var c = w.charCodeAt(w.length - 1);
+    if (c < 0xAC00 || c > 0xD7A3) return withoutBatchim;
+    return (c - 0xAC00) % 28 === 0 ? withoutBatchim : withBatchim;
   }
 
   function guessGeo(loc) {
@@ -641,8 +651,8 @@
 
     /* ---- ① blog ---- */
     var titles = [
-      d.geo + ' ' + d.name + ', ' + d.price + ' — ' + d.p1,
-      hook.replace(/\"/g, '') + ' : ' + d.geo + ' ' + d.name + ' ' + d.price,
+      d.label + ', ' + d.price + ' — ' + d.p1,
+      hook.replace(/\"/g, '') + ' : ' + d.label + ' ' + d.price,
       '[' + d.geo + '] ' + d.name + ' ' + d.price + ' · ' + d.p2 + '까지'
     ];
     var blog =
@@ -653,8 +663,8 @@
       '──────────────────────────\n\n' +
       hook + '\n\n' +
       '안녕하세요. ' + d.geo + '에서 직접 발로 뛰며 중개하는 공인중개사입니다.\n' +
-      '오늘은 ' + d.loc + '에 위치한 ' + d.name + '을 소개해 드립니다.\n' +
-      '조건은 ' + d.price + '. ' + d.p1 + '이라는 점이 가장 먼저 눈에 들어오는 물건입니다.\n\n' +
+      '오늘은 ' + d.loc + '에 위치한 ' + d.name + josa(d.name, '을', '를') + ' 소개해 드립니다.\n' +
+      '조건은 ' + d.price + '. ' + d.p1 + josa(d.p1, '이라는', '라는') + ' 점이 가장 먼저 눈에 들어오는 물건입니다.\n\n' +
       '■ 1. 위치 — ' + d.loc + '\n' +
       '생활 동선을 먼저 봤습니다. ' + d.loc + '이라 출퇴근과 장보기, 학교 이동이 한 번에 해결됩니다. ' +
       '지도를 켜고 직선거리만 보는 것보다, 실제로 걸어 보면 동선이 훨씬 짧게 느껴지는 위치입니다. ' +
@@ -701,8 +711,8 @@
 
     /* ---- ③ local ---- */
     var localIntro = [
-      d.geo + ' ' + d.name + ' 나왔어요 🏠',
-      '안녕하세요! ' + d.geo + '에서 ' + d.name + ' 소개합니다 🙌',
+      d.label + ' 나왔어요 🏠',
+      '안녕하세요! ' + d.geo + '에서 ' + d.name + josa(d.name, '을', '를') + ' 소개합니다 🙌',
       d.geo + '에서 요즘 보기 힘든 조건, ' + d.name + ' 함께 볼까요? 🏡'
     ];
     var local =
