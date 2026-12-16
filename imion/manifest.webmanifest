@@ -1,0 +1,52 @@
+{
+  "id": "/imion/",
+  "name": "이미온 IMION - 양방향 사업 모델 타임머신",
+  "short_name": "이미온",
+  "description": "선진국에서 검증된 사업 모델은 한국에, 한국에서 검증된 모델은 후발국에. 41개 양방향 타임머신 사업 아이템 DB와 90일 실행 플레이북, 손익 계산기.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "/imion/",
+  "scope": "/imion/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui", "browser"],
+  "orientation": "any",
+  "theme_color": "#070B14",
+  "background_color": "#070B14",
+  "categories": ["business", "productivity", "education"],
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "타임머신 아이템 41선",
+      "short_name": "아이템 보기",
+      "description": "41개 사업 아이템을 트랙·분야·자본금으로 찾아보기",
+      "url": "/imion/#items",
+      "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "1기 사전신청",
+      "short_name": "사전신청",
+      "description": "1기 30명 사전신청서 작성",
+      "url": "/imion/#apply",
+      "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}

@@ -2,9 +2,21 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>이미온 IMION — 이미 온 미래를, 아직 오지 않은 시장에</title>
 <meta name="description" content="선진국에서 검증된 사업 모델은 한국에, 한국에서 검증된 모델은 후발국에. 41개 양방향 타임머신 사업 아이템 DB와 실행 플레이북.">
+
+<!-- ---------- PWA (모바일 웹앱) ---------- -->
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#070B14">
+<meta name="color-scheme" content="dark light">
+<meta name="application-name" content="이미온">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="이미온">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <style>
   :root{
     --ink:#070B14; --ink2:#0C1424; --panel:#111C30; --panel2:#16243C;
@@ -316,6 +328,34 @@
   .sidepoints h4{margin:0 0 5px; font-size:14.5px}
   .sidepoints p{margin:0; font-size:13.3px; color:var(--muted)}
 
+  /* ---------- PWA 설치 ---------- */
+  .install-banner{
+    position:fixed; left:0; right:0; bottom:0; z-index:80; display:none;
+    align-items:center; gap:12px; padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));
+    background:linear-gradient(180deg,rgba(16,27,46,.97),rgba(10,19,34,.99));
+    border-top:1px solid rgba(228,180,92,.35); box-shadow:0 -18px 50px rgba(0,0,0,.55);
+    backdrop-filter:blur(12px);
+  }
+  .install-banner.show{display:flex; animation:ibUp .3s ease}
+  @keyframes ibUp{from{transform:translateY(100%)} to{transform:translateY(0)}}
+  .install-banner .ib-ico{width:42px;height:42px;border-radius:12px;flex:0 0 auto;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+  .install-banner .ib-txt{flex:1;min-width:0;font-size:12.2px;line-height:1.45;color:#C6D2E6}
+  .install-banner .ib-txt b{display:block;color:#fff;font-size:13.6px;font-weight:750;margin-bottom:2px}
+  .install-banner .btn{flex:0 0 auto}
+  .install-banner .ib-x{border:none;background:transparent;color:var(--dim);font-size:17px;padding:8px 4px;line-height:1;flex:0 0 auto}
+  .install-banner .ib-x:hover{color:var(--text)}
+  body.has-install-banner{padding-bottom:86px}
+
+  .sheet.narrow{max-width:540px}
+  .iplat{border:1px solid var(--line); border-radius:14px; padding:15px 16px; background:rgba(255,255,255,.03); margin-bottom:10px}
+  .iplat h4{margin:0 0 9px; font-size:13.5px; color:var(--gold2); letter-spacing:.02em; display:flex; align-items:center; gap:8px}
+  .iplat h4 .os{font-size:10.5px; letter-spacing:.08em; color:var(--dim); border:1px solid var(--line2); border-radius:999px; padding:2px 8px; font-weight:600}
+  .isteps{list-style:none; margin:0; padding:0; display:grid; gap:8px}
+  .isteps li{display:flex; gap:9px; font-size:13.2px; color:#CBD6E8; line-height:1.55}
+  .isteps li .n{flex:0 0 auto; width:19px;height:19px;border-radius:50%; background:rgba(228,180,92,.14); color:var(--gold2); display:grid;place-items:center; font-size:11px; font-weight:700; margin-top:1px}
+  .isteps b{color:#fff; font-weight:700}
+  .ipnote{font-size:12px; color:var(--dim); margin:14px 0 0; line-height:1.6}
+
   footer{border-top:1px solid var(--line); padding:34px 0 46px; color:var(--dim); font-size:12.5px}
   footer .frow{display:flex; justify-content:space-between; gap:18px; flex-wrap:wrap; align-items:flex-start}
   footer .disc{max-width:720px; line-height:1.75}
@@ -328,9 +368,14 @@
     .plans{grid-template-columns:1fr}
     .why{grid-template-columns:1fr}
   }
+  @supports (padding: max(0px)){
+    header.site{padding-top:env(safe-area-inset-top)}
+    .wrap{padding-left:max(24px, env(safe-area-inset-left)); padding-right:max(24px, env(safe-area-inset-right))}
+  }
   @media (max-width:720px){
     .nav .links{display:none}
     .nav .follow{display:none}
+    .nav .installBtn{display:none}
     .nav{height:60px; gap:8px}
     .logo .word{font-size:17px; letter-spacing:.1em}
     .logo .kr{display:none}
@@ -374,6 +419,7 @@
       <a href="#faq">FAQ</a>
     </nav>
     <span class="spacer"></span>
+    <button class="btn ghost sm installBtn" type="button" data-install>📱 앱으로 설치</button>
     <a class="btn ghost sm follow" href="#apply">사전신청</a>
     <a class="btn solid sm" href="#items" data-free>무료로 3개 보기</a>
   </div>
@@ -607,10 +653,64 @@
       본 페이지는 사업 기획 검증용 프로토타입(v0.9)입니다. 표시된 시장 수치는 공개 자료와 추정치를 구분해 표기했으며, 창업·투자 성과를 보장하지 않습니다. 인허가·세무·법률은 국가와 시점에 따라 달라지므로 실행 전 현지 전문가 확인이 필요합니다.
     </div>
     <div>
-      <b>문의</b><br>사전신청 폼 또는 상담 채널<br><span style="color:var(--dim)">© 2026 IMION. Prototype.</span>
+      <b>문의</b><br>사전신청 폼 또는 상담 채널<br>
+      <a href="#install" data-install style="color:var(--gold2)">📱 휴대폰에 앱으로 설치</a><br>
+      <span style="color:var(--dim)">© 2026 IMION. Prototype.</span>
     </div>
   </div>
 </footer>
+
+<div class="install-banner" id="installBanner" role="region" aria-label="앱 설치 안내">
+  <img class="ib-ico" src="icon-192.png" alt="" width="42" height="42">
+  <div class="ib-txt"><b>이미온을 앱처럼 설치</b><span id="ibText">홈 화면에 추가하면 주소창 없이 바로 열립니다.</span></div>
+  <button class="btn solid sm" type="button" id="ibInstall">설치</button>
+  <button class="ib-x" type="button" id="ibClose" aria-label="설치 안내 닫기">✕</button>
+</div>
+
+<div class="modal" id="installModal" aria-hidden="true">
+  <div class="scrim" data-iclose></div>
+  <div class="sheet narrow" role="dialog" aria-modal="true" aria-labelledby="iTitle">
+    <div class="head">
+      <div class="row">
+        <div style="flex:1">
+          <h2 id="iTitle" style="margin-top:0">이미온을 휴대폰에 설치</h2>
+          <div class="sub">주소창 없이 앱처럼 열리고, 한 번 열면 데이터가 없어도 열립니다.</div>
+        </div>
+        <button class="x" data-iclose aria-label="닫기">✕</button>
+      </div>
+    </div>
+    <div class="body">
+      <div class="iplat" data-os="android">
+        <h4>안드로이드 <span class="os">Chrome · 3초</span></h4>
+        <ol class="isteps">
+          <li><span class="n">1</span><span>화면 아래 <b>설치</b> 버튼을 누르거나, 주소창 오른쪽의 <b>설치 아이콘</b>을 누릅니다.</span></li>
+          <li><span class="n">2</span><span>팝업에서 <b>설치</b>(또는 ‘홈 화면에 추가’)를 선택합니다.</span></li>
+          <li><span class="n">3</span><span>홈 화면에 생긴 <b>이미온</b> 아이콘을 누르면 앱처럼 열립니다.</span></li>
+        </ol>
+      </div>
+      <div class="iplat" data-os="ios">
+        <h4>아이폰 · 아이패드 <span class="os">Safari</span></h4>
+        <ol class="isteps">
+          <li><span class="n">1</span><span>화면 아래 가운데의 <b>공유</b> 버튼(□↑)을 누릅니다.</span></li>
+          <li><span class="n">2</span><span>메뉴를 아래로 내려 <b>홈 화면에 추가</b>를 누릅니다.</span></li>
+          <li><span class="n">3</span><span>오른쪽 위 <b>추가</b>를 누르면 끝입니다.</span></li>
+        </ol>
+      </div>
+      <div class="iplat" data-os="pc">
+        <h4>PC 크롬 · 엣지 <span class="os">선택</span></h4>
+        <ol class="isteps">
+          <li><span class="n">1</span><span>주소창 오른쪽 끝의 <b>설치 아이콘</b>(모니터↓)이나 메뉴의 <b>앱 설치</b>를 누릅니다.</span></li>
+          <li><span class="n">2</span><span><b>설치</b>를 누르면 바탕화면과 시작메뉴에 바로가기가 생깁니다.</span></li>
+        </ol>
+      </div>
+      <p class="ipnote">설치는 무료이고 앱스토어를 거치지 않아 다운로드 대기나 결제가 없습니다. 휴대폰 설정에서 아이콘을 지우면 바로 삭제됩니다.</p>
+    </div>
+    <div class="modbar">
+      <span>용량 2MB 미만 · 로그인 불필요</span>
+      <button class="btn sm" type="button" data-iclose>닫기</button>
+    </div>
+  </div>
+</div>
 
 <div class="modal" id="modal" aria-hidden="true">
   <div class="scrim" data-close></div>
@@ -1109,6 +1209,149 @@ document.getElementById("statTotal").textContent = ITEMS.length;
 document.getElementById("totalInline").textContent = ITEMS.length;
 document.getElementById("cAll").textContent = ITEMS.length;
 render();
+</script>
+
+<script>
+/* ---------- PWA 설치 배너 + 서비스 워커 ---------- */
+(function () {
+  var banner = document.getElementById('installBanner');
+  var ibText = document.getElementById('ibText');
+  var ibBtn = document.getElementById('ibInstall');
+  var modal = document.getElementById('installModal');
+  var deferred = null;
+  var updateReady = null;
+  var KEY = 'imion_install_dismissed_at';
+  var ua = navigator.userAgent || '';
+  var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var isAndroid = /Android/.test(ua);
+  var standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+    window.navigator.standalone === true;
+
+  function hideBanner() {
+    if (!banner) return;
+    banner.classList.remove('show');
+    document.body.classList.remove('has-install-banner');
+  }
+
+  function showBanner(text) {
+    if (!banner || standalone) return;
+    try {
+      var t = +localStorage.getItem(KEY) || 0;
+      if (Date.now() - t < 7 * 24 * 3600 * 1000) return;   // 7일간 다시 안 띄움
+    } catch (_) {}
+    if (text && ibText) ibText.textContent = text;
+    banner.classList.add('show');
+    document.body.classList.add('has-install-banner');
+  }
+
+  function openModal() {
+    if (!modal) return;
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    var sel = isIOS ? '.iplat[data-os="ios"]' : (isAndroid ? '.iplat[data-os="android"]' : '.iplat[data-os="pc"]');
+    try { modal.querySelector(sel).scrollIntoView({ block: 'nearest' }); } catch (_) {}
+    var x = modal.querySelector('.x');
+    if (x) x.focus();
+  }
+
+  function closeModal() {
+    if (!modal) return;
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  function doInstall() {
+    if (updateReady) {                 // 새 버전 적용
+      updateReady.postMessage({ type: 'SKIP_WAITING' });
+      return;
+    }
+    if (deferred) {
+      var p = deferred;
+      deferred = null;
+      p.prompt();
+      p.userChoice.then(function (c) {
+        if (c && c.outcome === 'accepted') hideBanner();
+      }).catch(function () {});
+      return;
+    }
+    openModal();
+  }
+
+  if (standalone) {
+    // 이미 앱처럼 실행 중 — 설치 버튼을 감춘다
+    Array.prototype.forEach.call(document.querySelectorAll('[data-install]'), function (b) {
+      b.setAttribute('hidden', '');
+      b.style.display = 'none';
+    });
+  } else {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-install]'), function (b) {
+      b.addEventListener('click', function (e) { e.preventDefault(); doInstall(); });
+    });
+  }
+
+  if (ibBtn) ibBtn.addEventListener('click', doInstall);
+
+  var ibClose = document.getElementById('ibClose');
+  if (ibClose) ibClose.addEventListener('click', function () {
+    try { localStorage.setItem(KEY, String(Date.now())); } catch (_) {}
+    hideBanner();
+  });
+
+  if (modal) {
+    modal.addEventListener('click', function (e) { if (e.target.closest('[data-iclose]')) closeModal(); });
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && modal && modal.classList.contains('open')) closeModal();
+  });
+
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    deferred = e;
+    showBanner('3초면 끝 — 홈 화면에 추가해 앱처럼 쓰세요.');
+  });
+
+  window.addEventListener('appinstalled', function () {
+    deferred = null;
+    hideBanner();
+  });
+
+  // 자동 설치 팝업이 없는 경우(아이폰·사파리 등) 안내 배너
+  if (!standalone) {
+    if (isIOS) setTimeout(function () { showBanner('공유 → 홈 화면에 추가로 앱처럼 설치'); }, 3000);
+    else setTimeout(function () { if (!deferred) showBanner(); }, 6000);
+  }
+
+  // ---------- 서비스 워커 ----------
+  if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('sw.js').then(function (reg) {
+        function offerUpdate(w) {
+          if (!w || !navigator.serviceWorker.controller) return;
+          updateReady = w;
+          if (ibBtn) ibBtn.textContent = '새로고침';
+          showBanner('새 버전이 준비되었습니다.');
+        }
+        offerUpdate(reg.waiting);
+        reg.addEventListener('updatefound', function () {
+          var nw = reg.installing;
+          if (!nw) return;
+          nw.addEventListener('statechange', function () {
+            if (nw.state === 'installed') offerUpdate(nw);
+          });
+        });
+      }).catch(function () {});
+
+      var reloading = false;
+      navigator.serviceWorker.addEventListener('controllerchange', function () {
+        if (reloading || !updateReady) return;   // 첫 설치 직후의 자동 reload는 피한다
+        reloading = true;
+        location.reload();
+      });
+    });
+  }
+})();
 </script>
 </body>
 </html>
