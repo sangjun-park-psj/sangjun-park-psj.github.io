@@ -456,8 +456,8 @@
 
       <div class="stats">
         <div><b id="statTotal">46</b><span>검증 사업 모델</span></div>
-        <div><b>20</b><span>선진국 → 한국 (수입형)</span></div>
-        <div><b>21</b><span>한국 → 후발국 (수출형)</span></div>
+        <div><b id="statA">25</b><span>선진국 → 한국 (수입형)</span></div>
+        <div><b id="statB">21</b><span>한국 → 후발국 (수출형)</span></div>
         <div><b>48</b><span>근거 출처·보도 자료</span></div>
       </div>
     </div>
@@ -508,8 +508,8 @@
       <div class="toolbar">
         <div class="tabs" role="tablist" aria-label="트랙 선택">
           <button class="tab" role="tab" aria-selected="true" data-track="all">전체 <span class="c" id="cAll">46</span></button>
-          <button class="tab" role="tab" aria-selected="false" data-track="A">선진국 → 한국 <span class="c">20</span></button>
-          <button class="tab" role="tab" aria-selected="false" data-track="B">한국 → 후발국 <span class="c">21</span></button>
+          <button class="tab" role="tab" aria-selected="false" data-track="A">선진국 → 한국 <span class="c" id="cA">25</span></button>
+          <button class="tab" role="tab" aria-selected="false" data-track="B">한국 → 후발국 <span class="c" id="cB">21</span></button>
         </div>
         <div class="filters">
           <div class="search">
@@ -1208,6 +1208,10 @@ itemSel.innerHTML += ITEMS.map(i=>`<option value="${i.id}">${i.name} (${trackLab
 document.getElementById("statTotal").textContent = ITEMS.length;
 document.getElementById("totalInline").textContent = ITEMS.length;
 document.getElementById("cAll").textContent = ITEMS.length;
+document.getElementById("cA").textContent = ITEMS.filter(i=>i.track==="A").length;
+document.getElementById("cB").textContent = ITEMS.filter(i=>i.track==="B").length;
+document.getElementById("statA").textContent = ITEMS.filter(i=>i.track==="A").length;
+document.getElementById("statB").textContent = ITEMS.filter(i=>i.track==="B").length;
 render();
 </script>
 
