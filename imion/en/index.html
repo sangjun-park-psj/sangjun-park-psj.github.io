@@ -459,7 +459,7 @@
 <main id="top">
   <section class="hero">
     <div class="wrap">
-      <span class="eyebrow"><span class="dot"></span>Korea-proven models · 35 businesses · 90-day playbooks</span>
+      <span class="eyebrow"><span class="dot"></span>Korea-proven models · 35 businesses · licensing checked by country</span>
       <div class="hero-grid">
         <div>
           <h1>Your market is three to seven years behind.<br><span class="grad">That is the opportunity.</span></h1>
@@ -488,8 +488,8 @@
       <div class="stats">
         <div><b id="statTotal">35</b><span>proven business models</span></div>
         <div><b id="statCats">8</b><span>sectors</span></div>
-        <div><b>9</b><span>destination regions</span></div>
-        <div><b>90</b><span>day action playbooks</span></div>
+        <div><b id="statRegions">10</b><span>destination markets</span></div>
+        <div><b>5</b><span>checks before you sign</span></div>
       </div>
     </div>
   </section>
@@ -1137,6 +1137,8 @@ itemSel.innerHTML += ITEMS.map(i=>`<option value="${i.id}">${i.id} · ${i.name}<
 document.getElementById("statTotal").textContent = ITEMS.length;
 document.getElementById("totalInline").textContent = ITEMS.length;
 document.getElementById("statCats").textContent = new Set(ITEMS.map(i=>i.cat)).size;
+const MACRO = ["Southeast Asia","Middle East","Latin America","Central Asia","Africa","Europe","Japan","China","Mongolia","United States"];
+document.getElementById("statRegions").textContent = MACRO.filter(m=>ITEMS.some(i=>(i.target||"").includes(m))).length;
 render();
 </script>
 </body>
