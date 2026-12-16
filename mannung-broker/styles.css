@@ -453,3 +453,14 @@ fieldset{border:0;padding:0;margin:0}
   #reportSheet .s-verdict{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   #reportSheet tr,#reportSheet h4{break-inside:avoid;page-break-inside:avoid}
 }
+/* 좁은 화면: 리포트 서명·머리말 줄바꿈 정리 */
+@media (max-width:560px){
+  .sheet{padding:18px 16px}
+  .sheet-head{flex-direction:column;gap:6px}
+  .sheet-head .stamp{text-align:left;display:flex;gap:8px;flex-wrap:wrap}
+  .sheet .s-sign{flex-direction:column;align-items:flex-start;gap:10px}
+  .sheet .s-sign>div:last-child{text-align:left!important}
+  .doc{padding:14px;font-size:13px}
+  .result-head{gap:8px}
+  .hero h2{font-size:19.5px}
+}
