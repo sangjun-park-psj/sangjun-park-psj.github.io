@@ -1,5 +1,5 @@
 /* 만능중개사 service worker — 오프라인에서도 열리도록 앱 껍데기를 캐시 */
-var CACHE = 'mannung-v2';
+var CACHE = 'mannung-v3';
 var ASSETS = [
   './',
   'index.html',

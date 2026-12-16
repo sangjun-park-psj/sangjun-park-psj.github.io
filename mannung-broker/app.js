@@ -908,8 +908,15 @@
       });
     }
 
-    // service worker
+    // service worker (+ 새 버전이 제어권을 잡으면 한 번만 새로고침)
     if ('serviceWorker' in navigator) {
+      var hadController = !!navigator.serviceWorker.controller;
+      var reloading = false;
+      navigator.serviceWorker.addEventListener('controllerchange', function () {
+        if (!hadController || reloading) return;
+        reloading = true;
+        location.reload();
+      });
       window.addEventListener('load', function () {
         navigator.serviceWorker.register('sw.js').catch(function () { });
       });
