@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI 디지털 세팅 대행 — 홈페이지·쇼츠·검색노출 48시간 완성 | 마크리 AI 스튜디오</title>
+<meta name="description" content="소상공인·자영업자와 분양 상담사 전용. 모바일 홈페이지(PWA)·관심고객 DB 수집 폼·맞춤 세로 쇼츠·검색노출 세팅을 48시간 안에 완성하는 대행 서비스. 광고비 0원 방식, 3단 패키지 39만 원부터. 신청은 온라인 신청서로만 받습니다.">
+<meta name="keywords" content="소상공인 홈페이지, 48시간 홈페이지, 자영업자 홈페이지 제작, 매장 홍보 쇼츠, 검색노출 세팅, PWA 홈페이지, 소상공인 디지털 세팅, 분양 상담사 홈페이지, 분양 랜딩페이지, 분양 관심고객 DB, 분양 쇼츠, 분양 릴스">
+<meta name="robots" content="index,follow">
+<meta name="author" content="마크리 AI 스튜디오">
+<link rel="canonical" href="https://sangjun-park-psj.github.io/ai-studio/">
+<meta name="theme-color" content="#080B12">
+<meta name="color-scheme" content="dark light">
+<meta name="application-name" content="마크리 AI 스튜디오">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="AI 세팅 48시간">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="마크리 AI 스튜디오">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="홈페이지·쇼츠·검색노출, 48시간 완성 대행">
+<meta property="og:description" content="사진·메뉴만 주시면 됩니다. 기획부터 홈페이지(PWA)·맞춤 쇼츠·검색노출·무료채널 홍보까지 AI 비서가 48시간 안에 납품합니다.">
+<meta property="og:url" content="https://sangjun-park-psj.github.io/ai-studio/">
+<meta property="og:image" content="https://sangjun-park-psj.github.io/ai-studio/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="홈페이지·쇼츠·검색노출, 48시간 완성 대행">
+<meta name="twitter:description" content="소상공인 전용 AI 디지털 세팅 대행. 3단 패키지 39만 원부터. 신청은 온라인 신청서로만.">
+<meta name="twitter:image" content="https://sangjun-park-psj.github.io/ai-studio/og-image.png">
+
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+
+<style>
+  :root{
+    --ink:#080B12; --ink2:#0B111C; --panel:#111827; --panel2:#151E2E;
+    --line:rgba(255,255,255,.09); --line2:rgba(255,255,255,.16);
+    --text:#EDF1F7; --muted:#9AA8BE; --dim:#6E7C93;
+    --gold:#E8B75B; --gold2:#F6D79B; --mint:#5FE3B4; --violet:#93A5FF;
+    --ok:#4ADE80;
+    --r:16px; --max:1140px;
+    --shadow:0 20px 60px rgba(0,0,0,.45);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth; -webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--ink); color:var(--text); line-height:1.62; letter-spacing:-.012em;
+    font-family:"Pretendard","Pretendard Variable",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased; overflow-x:hidden;
+  }
+  a{color:inherit; text-decoration:none}
+  img{max-width:100%; display:block; height:auto}
+  .wrap{max-width:var(--max); margin:0 auto; padding:0 20px}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    padding:14px 22px; border-radius:12px; font-size:15px; font-weight:700;
+    border:1px solid var(--line2); background:rgba(255,255,255,.04); color:var(--text);
+    transition:transform .16s ease, border-color .16s ease, background .16s ease;
+    cursor:pointer; text-align:center; line-height:1.35;
+  }
+  .btn:hover{transform:translateY(-1px); border-color:var(--gold)}
+  .btn.primary{
+    background:linear-gradient(135deg,#F2C879,#D9A03F); color:#231803; border-color:transparent;
+    box-shadow:0 12px 32px rgba(232,183,91,.26);
+  }
+  .btn.primary:hover{filter:brightness(1.05)}
+  .btn.wide{width:100%}
+  .btn.sm{padding:10px 16px; font-size:14px; border-radius:10px}
+
+  /* ---------- header ---------- */
+  header.site{
+    position:sticky; top:0; z-index:60;
+    background:rgba(8,11,18,.86); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex; align-items:center; gap:14px; height:62px}
+  .brand{display:flex; align-items:center; gap:10px; flex:0 0 auto}
+  .brand .mark{
+    width:34px; height:34px; border-radius:10px; border:1px solid rgba(232,183,91,.55);
+    display:grid; place-items:center; font-weight:800; font-size:13px; color:var(--gold);
+    letter-spacing:.02em; background:rgba(232,183,91,.08);
+  }
+  .brand .name{font-weight:800; font-size:15px; letter-spacing:-.01em}
+  .brand .name small{display:block; font-size:10px; color:var(--muted); font-weight:600; letter-spacing:.16em}
+  .nav .menu{display:none; gap:22px; margin-left:18px; font-size:14px; color:var(--muted); font-weight:600}
+  .nav .menu a:hover{color:var(--text)}
+  .nav .spacer{flex:1}
+  .nav .cta{display:none}
+  @media (min-width:880px){
+    .nav .menu{display:flex}
+    .nav .cta{display:inline-flex}
+  }
+
+  /* ---------- hero ---------- */
+  .hero{position:relative; padding:44px 0 34px; overflow:hidden; isolation:isolate}
+  .hero::before{
+    content:""; position:absolute; inset:-30% -20% auto -20%; height:720px; z-index:-1;
+    background:
+      radial-gradient(620px 380px at 16% 6%, rgba(232,183,91,.18), transparent 62%),
+      radial-gradient(560px 400px at 84% 0%, rgba(95,227,180,.13), transparent 62%),
+      radial-gradient(900px 520px at 50% 118%, rgba(147,165,255,.12), transparent 62%);
+    filter:blur(6px);
+  }
+  .badge{
+    display:inline-flex; align-items:center; gap:8px; padding:8px 14px; border-radius:999px;
+    border:1px solid rgba(232,183,91,.42); background:rgba(232,183,91,.09);
+    font-size:12.5px; font-weight:700; color:var(--gold2); letter-spacing:.01em;
+  }
+  .badge i{width:6px;height:6px;border-radius:50%;background:var(--mint); box-shadow:0 0 10px var(--mint)}
+  h1{
+    margin:18px 0 14px; font-size:clamp(1.72rem, 6.4vw, 3.05rem); line-height:1.24;
+    letter-spacing:-.03em; font-weight:800;
+  }
+  h1 .hl{
+    background:linear-gradient(120deg,#F6D79B,#E8B75B 55%, #5FE3B4);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .lead{font-size:clamp(.98rem,3.6vw,1.12rem); color:#C6D1E2; max-width:620px; margin:0 0 8px; word-break:keep-all}
+  .lead b{color:#fff}
+  .hero-cta{display:flex; flex-direction:column; gap:10px; margin:22px 0 16px; max-width:430px}
+  .hero-cta .btn{padding:16px 20px; font-size:16px}
+  @media (min-width:620px){ .hero-cta{flex-direction:row; max-width:none} .hero-cta .btn{flex:0 0 auto} }
+  .assure{display:flex; flex-wrap:wrap; gap:8px 16px; font-size:12.5px; color:var(--muted); font-weight:600}
+  .assure span{display:inline-flex; align-items:center; gap:6px}
+  .assure svg{width:14px;height:14px; flex:0 0 auto}
+
+  .stats{
+    display:grid; grid-template-columns:repeat(2,1fr); gap:1px; margin:28px 0 0;
+    background:var(--line); border:1px solid var(--line); border-radius:var(--r); overflow:hidden;
+  }
+  .stats div{background:var(--ink2); padding:16px 14px}
+  .stats b{display:block; font-size:clamp(1.24rem,5vw,1.7rem); font-weight:800; letter-spacing:-.02em}
+  .stats b em{font-style:normal; font-size:.62em; font-weight:700; color:var(--muted); margin-left:2px}
+  .stats span{font-size:12px; color:var(--muted); font-weight:600}
+  @media (min-width:720px){ .stats{grid-template-columns:repeat(4,1fr)} }
+
+  /* ---------- section shell ---------- */
+  section{padding:52px 0}
+  .sec-head{max-width:660px; margin-bottom:26px}
+  .eyebrow{
+    display:inline-block; font-size:12px; font-weight:800; letter-spacing:.18em;
+    color:var(--gold); margin-bottom:10px;
+  }
+  h2{font-size:clamp(1.3rem,4.6vw,2.05rem); line-height:1.3; letter-spacing:-.025em; margin:0 0 10px; font-weight:800}
+  .sec-head p{margin:0; color:var(--muted); font-size:14.5px; word-break:keep-all}
+  .band{background:linear-gradient(180deg,rgba(255,255,255,.022),rgba(255,255,255,0))}
+  .band2{background:var(--ink2); border-top:1px solid var(--line); border-bottom:1px solid var(--line)}
+
+  /* pain cards */
+  .grid{display:grid; gap:12px}
+  .g2{grid-template-columns:1fr}
+  .g3{grid-template-columns:1fr}
+  @media (min-width:700px){ .g2{grid-template-columns:repeat(2,1fr)} .g3{grid-template-columns:repeat(3,1fr)} }
+  .card{
+    background:var(--panel); border:1px solid var(--line); border-radius:var(--r); padding:20px;
+  }
+  .card h3{margin:0 0 8px; font-size:16px; font-weight:800; letter-spacing:-.02em}
+  .card p{margin:0; color:var(--muted); font-size:14px; word-break:keep-all}
+  .pain .card{background:linear-gradient(160deg, rgba(255,255,255,.04), rgba(255,255,255,.015));}
+  .pain .ic{font-size:20px; margin-bottom:10px; display:block}
+
+  /* deliverable list */
+  .deliver{display:grid; gap:10px; margin-top:8px}
+  .deliver li{
+    list-style:none; display:grid; grid-template-columns:36px 1fr; gap:12px; align-items:start;
+    background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:16px;
+  }
+  .deliver .n{
+    width:32px;height:32px;border-radius:9px; display:grid;place-items:center;
+    background:rgba(232,183,91,.12); color:var(--gold); font-weight:800; font-size:13px;
+    border:1px solid rgba(232,183,91,.3);
+  }
+  .deliver h3{margin:0 0 4px; font-size:15.5px; font-weight:800}
+  .deliver p{margin:0; font-size:13.5px; color:var(--muted); word-break:keep-all}
+
+  /* pricing */
+  .plans{display:grid; gap:14px; align-items:stretch}
+  @media (min-width:900px){ .plans{grid-template-columns:repeat(3,1fr)} }
+  .plan{
+    position:relative; display:flex; flex-direction:column; gap:14px;
+    background:var(--panel); border:1px solid var(--line); border-radius:20px; padding:22px 20px;
+  }
+  .plan.rec{
+    border-color:rgba(232,183,91,.55);
+    background:linear-gradient(170deg, rgba(232,183,91,.12), rgba(232,183,91,.02) 42%, var(--panel));
+    box-shadow:0 24px 60px rgba(232,183,91,.1);
+  }
+  .plan .tag{
+    position:absolute; top:-11px; left:20px; padding:4px 12px; border-radius:999px;
+    background:linear-gradient(135deg,#F2C879,#D9A03F); color:#231803; font-size:11.5px; font-weight:800;
+    letter-spacing:.02em;
+  }
+  .plan .pname{font-size:13px; font-weight:800; letter-spacing:.16em; color:var(--gold)}
+  .plan .price{font-size:clamp(1.7rem,7vw,2.1rem); font-weight:800; letter-spacing:-.03em; line-height:1.1}
+  .plan .price small{font-size:.44em; font-weight:700; color:var(--muted); margin-left:4px; letter-spacing:0}
+  .plan .for{font-size:13.5px; color:#CBD5E5; font-weight:600; margin:0}
+  .plan ul{margin:0; padding:0; display:grid; gap:8px}
+  .plan li{list-style:none; display:grid; grid-template-columns:18px 1fr; gap:8px; font-size:13.5px; color:#C2CDDE}
+  .plan li svg{width:16px;height:16px; margin-top:3px}
+  .plan .foot{margin-top:auto; display:grid; gap:8px}
+  .plan .note{font-size:11.5px; color:var(--dim); line-height:1.5}
+  .fine{
+    margin-top:16px; padding:16px 18px; border-radius:14px; border:1px dashed rgba(255,255,255,.16);
+    background:rgba(255,255,255,.02); font-size:12.5px; color:var(--muted); line-height:1.7;
+  }
+  .fine b{color:#DCE5F2}
+  .fine ul{margin:6px 0 0; padding-left:16px}
+  .fine li{margin:2px 0}
+
+  /* portfolio */
+  .pf{display:grid; gap:14px}
+  @media (min-width:860px){ .pf{grid-template-columns:repeat(2,1fr)} }
+  .pf article{
+    background:var(--panel); border:1px solid var(--line); border-radius:18px; overflow:hidden;
+    display:flex; flex-direction:column;
+  }
+  .pf .shot{position:relative; aspect-ratio:16/9; overflow:hidden; background:#0d1420; border-bottom:1px solid var(--line)}
+  .pf .shot img{width:100%; height:100%; object-fit:cover; object-position:top center}
+  .pf .shot .cap{
+    position:absolute; left:10px; bottom:10px; font-size:11px; font-weight:700; color:#0b0f16;
+    background:rgba(246,215,155,.94); padding:4px 9px; border-radius:6px;
+  }
+  .pf .body{padding:18px; display:flex; flex-direction:column; gap:10px}
+  .pf h3{margin:0; font-size:16px; font-weight:800; display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+  .pf h3 .kind{font-size:11px; font-weight:800; color:var(--mint); border:1px solid rgba(95,227,180,.35); background:rgba(95,227,180,.08); padding:2px 8px; border-radius:999px; letter-spacing:.02em}
+  .pf p{margin:0; font-size:13.5px; color:var(--muted); word-break:keep-all}
+  .pf .spec{display:flex; flex-wrap:wrap; gap:6px; margin-top:2px}
+  .pf .spec span{font-size:11.5px; color:#C9D4E4; border:1px solid var(--line); background:rgba(255,255,255,.03); padding:3px 9px; border-radius:6px}
+  .pf .linkline{margin-top:auto; padding-top:6px; font-size:12.5px}
+  .pf .linkline a{color:var(--gold2); text-decoration:underline; text-underline-offset:3px; word-break:break-all}
+  .quote{
+    margin-top:14px; padding:16px 18px; border-radius:14px; background:rgba(95,227,180,.06);
+    border:1px solid rgba(95,227,180,.22); font-size:13px; color:#CFE6DC; line-height:1.72;
+  }
+  .quote b{color:#fff}
+
+  /* timeline */
+  .steps{display:grid; gap:0; margin-top:6px}
+  .step{display:grid; grid-template-columns:64px 1fr; gap:14px; padding:16px 0; border-top:1px solid var(--line)}
+  .step:first-child{border-top:0}
+  .step .t{font-size:12.5px; font-weight:800; color:var(--gold); letter-spacing:.02em; padding-top:2px}
+  .step h3{margin:0 0 4px; font-size:15.5px; font-weight:800}
+  .step p{margin:0; font-size:13.5px; color:var(--muted); word-break:keep-all}
+  @media (min-width:760px){
+    .steps{grid-template-columns:repeat(6,1fr); gap:10px}
+    .step{grid-template-columns:1fr; border-top:0; gap:8px; padding:0;
+      border-left:2px solid rgba(232,183,91,.25); padding-left:14px}
+    .step h3{font-size:14.5px}
+    .step p{font-size:12.5px}
+  }
+
+  /* why */
+  .why{display:grid; gap:12px}
+  @media (min-width:760px){ .why{grid-template-columns:repeat(3,1fr)} }
+  .why .card{background:linear-gradient(165deg, rgba(255,255,255,.045), rgba(255,255,255,.012))}
+  .why h3{display:flex; align-items:center; gap:8px}
+  .why h3 span{font-size:12px; color:var(--mint)}
+
+  /* apply */
+  .apply-wrap{display:grid; gap:18px}
+  @media (min-width:960px){ .apply-wrap{grid-template-columns:1fr 380px; align-items:start} }
+  .form-shell{
+    background:var(--panel); border:1px solid var(--line); border-radius:18px; overflow:hidden;
+  }
+  .form-shell .head{
+    display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;
+    padding:14px 18px; border-bottom:1px solid var(--line); background:rgba(255,255,255,.025);
+  }
+  .form-shell .head strong{font-size:14px}
+  .form-shell .head span{font-size:12px; color:var(--muted)}
+  .form-shell iframe{width:100%; border:0; display:block; background:#fff; min-height:1180px}
+  .side{display:grid; gap:12px}
+  .side .box{background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:18px}
+  .side .box h3{margin:0 0 8px; font-size:14.5px; font-weight:800}
+  .side .box p{margin:0 0 8px; font-size:13px; color:var(--muted); word-break:keep-all}
+  .side .box ul{margin:0; padding-left:16px; font-size:13px; color:#C6D1E2}
+  .side .box li{margin:4px 0}
+  .side .box .btn{width:100%; margin-top:6px}
+
+  /* faq */
+  details.faq{
+    border-top:1px solid var(--line); padding:2px 0;
+  }
+  details.faq:first-of-type{border-top:0}
+  details.faq summary{
+    list-style:none; cursor:pointer; padding:16px 40px 16px 0; position:relative;
+    font-size:14.5px; font-weight:700; line-height:1.5;
+  }
+  details.faq summary::-webkit-details-marker{display:none}
+  details.faq summary::after{
+    content:"+"; position:absolute; right:6px; top:14px; font-size:20px; font-weight:400; color:var(--gold);
+    transition:transform .2s ease;
+  }
+  details.faq[open] summary::after{content:"–"}
+  details.faq .a{padding:0 0 18px; font-size:13.5px; color:var(--muted); line-height:1.75; word-break:keep-all}
+  details.faq .a b{color:#DDE6F3}
+
+  /* footer */
+  footer.site{border-top:1px solid var(--line); background:var(--ink2); padding:34px 0 96px; font-size:13px; color:var(--muted)}
+  footer .cols{display:grid; gap:22px}
+  @media (min-width:760px){ footer .cols{grid-template-columns:1.4fr 1fr 1fr} footer.site{padding-bottom:44px} }
+  footer h4{margin:0 0 8px; font-size:12px; letter-spacing:.14em; color:#C9D4E4; font-weight:800}
+  footer p{margin:0 0 6px; line-height:1.7}
+  footer a{color:#C9D4E4; text-decoration:underline; text-underline-offset:3px}
+  footer .copy{margin-top:22px; padding-top:16px; border-top:1px solid var(--line); font-size:11.5px; color:var(--dim)}
+
+  /* sticky bottom cta (mobile) */
+  .dock{
+    position:fixed; left:0; right:0; bottom:0; z-index:70; display:flex; gap:8px; padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+    background:rgba(8,11,18,.94); backdrop-filter:blur(12px); border-top:1px solid var(--line);
+    transform:translateY(120%); transition:transform .28s ease;
+  }
+  .dock.show{transform:translateY(0)}
+  .dock .btn{flex:1; padding:13px 12px; font-size:14.5px}
+  @media (min-width:880px){ .dock{display:none} }
+
+  .reveal{opacity:0; transform:translateY(14px); transition:opacity .5s ease, transform .5s ease}
+  .reveal.in{opacity:1; transform:none}
+  @media (prefers-reduced-motion:reduce){
+    .reveal{opacity:1; transform:none; transition:none}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="마크리 AI 스튜디오 홈">
+      <span class="mark" aria-hidden="true">AI</span>
+      <span class="name">마크리 AI 스튜디오<small>MARKRI AI STUDIO</small></span>
+    </a>
+    <nav class="menu" aria-label="주요 메뉴">
+      <a href="#sales">분양 상담사</a>
+      <a href="#plans">패키지</a>
+      <a href="#pf">제작 사례</a>
+      <a href="#process">진행 순서</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <span class="spacer"></span>
+    <a class="btn primary sm cta" href="#apply">48시간 상담 신청</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <span class="badge"><i></i>평균 48시간 납품 · 소상공인 · 분양 상담사 · 1인 전문직</span>
+      <h1>홈페이지도, 쇼츠도, 검색노출도<br><span class="hl">48시간이면 끝납니다.</span></h1>
+      <p class="lead">
+        사진과 메뉴만 보내주세요. 기획부터 <b>모바일 홈페이지(PWA)</b>·<b>맞춤 세로 쇼츠</b>·<b>검색노출 세팅</b>·<b>무료 홍보채널 게시</b>까지
+        AI 비서가 만들어 납품합니다. 사장님은 완성된 화면을 확인만 하시면 됩니다.
+      </p>
+      <p class="lead" style="font-size:.95em; color:#A9B8CE; margin-top:10px">
+        <b>분양 상담사·현장 팀장</b>이라면 — 현장별 랜딩페이지와 <b>관심고객 DB(이름·연락처·희망 평형) 자동 수집</b>까지 같은 48시간 안에 세팅합니다. <a href="#sales" style="color:var(--gold2); text-decoration:underline; text-underline-offset:3px">분양 상담사용 구성 보기 →</a>
+      </p>
+      <div class="hero-cta">
+        <a class="btn primary" href="#apply">48시간 상담 신청하기 <span aria-hidden="true">→</span></a>
+        <a class="btn" href="#plans">패키지·가격 보기</a>
+      </div>
+      <div class="assure">
+        <span><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5 8 14.5 16 6" stroke="#5FE3B4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>견적 확정 후 진행</span>
+        <span><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5 8 14.5 16 6" stroke="#5FE3B4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>광고비 0원 방식</span>
+        <span><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5 8 14.5 16 6" stroke="#5FE3B4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>호스팅·도메인 비용 0원으로 시작</span>
+      </div>
+
+      <div class="stats" role="list">
+        <div role="listitem"><b>48<em>시간</em></b><span>평균 납품 시간</span></div>
+        <div role="listitem"><b>3<em>단</em></b><span>필요한 만큼만 고르는 패키지</span></div>
+        <div role="listitem"><b>39<em>만 원~</em></b><span>시작가 (부가세 별도)</span></div>
+        <div role="listitem"><b>0<em>원</em></b><span>유료 광고 없이 노출 세팅</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAIN -->
+  <section class="band">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">WHY NOW</span>
+        <h2>이런 상황이라면, 이 페이지가 맞습니다</h2>
+        <p>손님이 오기 전에 확인하는 것은 이제 전화번호가 아니라 검색 결과와 링크입니다. 그런데 그 링크를 만들 시간이 없습니다.</p>
+      </div>
+      <div class="grid g2 pain">
+        <div class="card reveal"><span class="ic" aria-hidden="true">🔍</span><h3>검색해도 우리 가게가 안 나옵니다</h3><p>이름을 아는 손님만 옵니다. 지도·검색에서 “○○ 근처”로 찾는 새 손님에게는 보이지 않습니다.</p></div>
+        <div class="card reveal"><span class="ic" aria-hidden="true">🔗</span><h3>인스타는 하는데 보낼 링크가 없습니다</h3><p>프로필 링크가 없거나, 있어도 메뉴·가격·위치가 한 장에 정리되어 있지 않습니다.</p></div>
+        <div class="card reveal"><span class="ic" aria-hidden="true">💸</span><h3>업체 견적은 200만~300만 원, 6주 대기</h3><p>대행사에 맡기면 비용과 시간이 크고, 작은 가게에는 과합니다.</p></div>
+        <div class="card reveal"><span class="ic" aria-hidden="true">🎬</span><h3>영상은 찍고 싶은데 손이 안 갑니다</h3><p>촬영은 했는데 자막·편집·업로드에서 멈춰 있습니다. 쇼츠는 결국 편집에서 무너집니다.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DELIVERABLES -->
+  <section>
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">WHAT YOU GET</span>
+        <h2>한 번에 다섯 가지가 세팅됩니다</h2>
+        <p>“홈페이지만 만들어 드립니다”로 끝내지 않습니다. 손님이 검색하고, 보고, 문의하는 동선 전체를 만듭니다.</p>
+      </div>
+      <ul class="deliver reveal">
+        <li><span class="n" aria-hidden="true">01</span><div><h3>모바일 우선 홈페이지 (PWA)</h3><p>휴대폰에서 앱처럼 홈 화면에 설치되는 1페이지 홈페이지. 메뉴·가격·사진·위치·영업시간·오시는 길까지 한 화면 동선으로 정리합니다.</p></div></li>
+        <li><span class="n" aria-hidden="true">02</span><div><h3>문의·예약 폼 연결</h3><p>신청서가 접수되면 바로 확인되는 온라인 폼을 연결합니다. 전화를 받기 어려운 시간에도 문의가 남습니다.</p></div></li>
+        <li><span class="n" aria-hidden="true">03</span><div><h3>맞춤 세로 쇼츠 (자막·BGM·썸네일)</h3><p>사장님이 찍어 주신 사진·영상으로 15~30초 세로 영상을 만듭니다. 업로드용 파일과 함께 올릴 문안·해시태그까지 드립니다.</p></div></li>
+        <li><span class="n" aria-hidden="true">04</span><div><h3>검색노출 기본 세팅</h3><p>제목·설명·공유 썸네일·사이트맵을 만들고 구글·네이버에 사이트를 등록합니다. 이름으로 검색했을 때 나오는 상태를 목표로 합니다.</p></div></li>
+        <li><span class="n" aria-hidden="true">05</span><div><h3>무료 홍보채널 확산</h3><p>블로그·지역 카페·SNS 등 무료로 쓸 수 있는 채널에 게시할 문안을 만들어 배포합니다. 유료 광고는 쓰지 않습니다.</p></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- FOR SALES AGENTS (분양 상담사) -->
+  <section id="sales" class="band2">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">FOR 분양 상담사 · 현장 팀장</span>
+        <h2>현장이 바뀔 때마다, 48시간 안에 다시 세팅합니다</h2>
+        <p>분양 상담은 “현장이 열리고, 관심고객을 모으고, 다시 연락하는” 일의 반복입니다. 매번 명함과 카톡으로만 돌리지 마세요. 현장별 랜딩과 관심고객 DB를 만들어 두면, 상담은 훨씬 덜 지치고 전환은 훨씬 빨라집니다.</p>
+      </div>
+
+      <div class="grid g3" style="margin-bottom:14px">
+        <div class="card reveal">
+          <span class="ic" style="font-size:20px;display:block;margin-bottom:10px" aria-hidden="true">🏢</span>
+          <h3>① 현장별 모바일 랜딩 + 관심고객 DB 폼</h3>
+          <p>현장명·입지·분양가·평형·청약 일정·오시는 길을 한 화면에 정리하고, <b>이름·연락처·희망 평형·방문 희망일</b>을 받는 신청 폼을 연결합니다. 접수되는 즉시 확인되고, 엑셀(시트)로 바로 넘겨받아 전화·문자에 쓸 수 있습니다.</p>
+        </div>
+        <div class="card reveal">
+          <span class="ic" style="font-size:20px;display:block;margin-bottom:10px" aria-hidden="true">🎬</span>
+          <h3>② 입지·분양가·청약만 짚은 세로 쇼츠</h3>
+          <p>30초 안에 “어디에, 얼마에, 언제부터”를 정리한 세로 쇼츠·릴스. 3D·조감도 이미지와 상담사가 찍은 현장 영상으로 만들고, 업로드용 파일·문안·해시태그를 함께 드립니다.</p>
+        </div>
+        <div class="card reveal">
+          <span class="ic" style="font-size:20px;display:block;margin-bottom:10px" aria-hidden="true">🔍</span>
+          <h3>③ 검색·커뮤니티 노출 세팅</h3>
+          <p>“○○ 분양”, “○○역 아파트” 같은 지역·현장 키워드로 검색될 수 있게 제목·설명·지도·사이트맵을 세팅하고, 지역 부동산 카페·블로그·SNS에 올릴 게시 문안을 만들어 드립니다.</p>
+        </div>
+      </div>
+
+      <div class="grid g2">
+        <div class="card reveal" style="background:rgba(232,183,91,.06); border-color:rgba(232,183,91,.3)">
+          <h3>현장 랜딩 구성 (예시)</h3>
+          <p style="color:#D7E0EC">① 첫 화면 — 현장명·한 줄 카피·분양 문의 버튼<br>
+          ② 입지 — 역·도로·학군·편의시설 (지도 포함)<br>
+          ③ 평형·분양가 — 타입별 면적·세대수·공급가 요약<br>
+          ④ 청약 일정 — 일정표·자격·필요 서류<br>
+          ⑤ 신뢰 — 시행·시공 정보, 모델하우스 위치·운영 시간<br>
+          ⑥ 관심고객 신청 — 이름·연락처·희망 평형·방문 희망일(개인정보 동의 포함)<br>
+          ⑦ 상담 연결 — 남겨주신 번호로 연락 (상담사 개인번호는 페이지에 노출하지 않아도 됩니다)</p>
+        </div>
+        <div class="card reveal">
+          <h3>이렇게 쓰입니다</h3>
+          <p style="margin-bottom:10px">현장이 3개라면 랜딩도 3개, 쇼츠도 현장별로 2편씩. 현장마다 QR로 내려받은 링크를 명함·전단·현수막·카톡에 붙이면, 상담사가 설명하지 않아도 조건이 먼저 정리됩니다.</p>
+          <p style="margin-bottom:10px"><b>· 기본 구성</b> — 부스터(홈페이지 + 쇼츠 2편 + 검색 세팅)에 <b>관심고객 DB 폼</b>과 <b>평형·청약 섹션</b>을 포함해 세팅합니다.</p>
+          <p style="margin-bottom:10px"><b>· 현장 추가</b> — 현장·평형별로 페이지를 더 만들거나 쇼츠 편수를 늘리는 경우는 별도 견적으로 상담합니다.</p>
+          <p style="font-size:12.5px; color:var(--dim)">분양 광고 문구·이미지는 사업주체(시행사)의 승인 범위 안에서 사용해야 합니다. 사용 가능한 표현과 이미지 범위를 먼저 확인해 반영하고, 확정되지 않은 개발 계획·수익률은 페이지에 쓰지 않습니다.</p>
+        </div>
+      </div>
+
+      <div style="margin-top:16px; display:flex; flex-wrap:wrap; gap:10px">
+        <a class="btn primary" href="#apply">분양 상담사 상담 신청 →</a>
+        <a class="btn" href="#plans">패키지·가격 보기</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLANS -->
+  <section id="plans" class="band2">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">PACKAGE</span>
+        <h2>필요한 만큼만 고르는 3단 패키지</h2>
+        <p>처음이면 스타터, 영상까지 필요하면 부스터, 홍보 운영까지 맡기면 풀패키지입니다. 상담에서 업종과 준비된 자료를 보고 맞는 구성을 권해 드립니다.</p>
+      </div>
+
+      <div class="plans">
+        <article class="plan reveal">
+          <span class="pname">STARTER</span>
+          <div class="price">39<small>만 원</small></div>
+          <p class="for">“일단 검색되고, 문의는 받고 싶다”</p>
+          <ul>
+            <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5 8 14.5 16 6" stroke="#5FE3B4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>모바일 홈페이지(PWA) 1페이지</span></li>
+            <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5 8 14.5 16 6" stroke="#5FE3B4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>메뉴·가격·위치·영업시간 정리</span></li>
+            <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5 8 14.5 16 6" stroke="#5FE3B4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>문의·예약 폼 연결</span></li>
+            <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5 8 14.5 16 6" stroke="#5FE3B4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>검색 기본 세팅(제목·설명·사이트맵)</span></li>
+            <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5 8 14.5 16 6" stroke="#5FE3B4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>납품 후 수정 1회</span></li>
+          </ul>
+          <div class="foot">
+            <a class="btn wide" href="#apply">스타터로 상담하기</a>
+            <span class="note">48시간 완성 · 호스팅 비용 0원</span>
+          </div>
+        </article>
+
+        <article class="plan rec reveal">
+          <span class="tag">가장 많이 선택</span>
+          <span class="pname">BOOSTER</span>
+          <div class="price">69<small>만 원</small></div>
+          <p class="for">“홈페이지 + 영상까지, 손님 눈에 띄고 싶다”</p>
+          <ul>
+            <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5 8 14.5 16 6" stroke="#5FE3B4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>스타터 전부 포함</b></span></li>
+            <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5 8 14.5 16 6" stroke="#5FE3B4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>맞춤 세로 쇼츠 <b>2편</b> (자막·BGM·썸네일)</span></li>
+            <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5 8 14.5 16 6" stroke="#5FE3B4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>구글·네이버 사이트 등록 + 색인 요청</span></li>
+            <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5 8 14.5 16 6" stroke="#5FE3B4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>무료 채널 2곳 게시(문안 포함)</span></li>
+            <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5 8 14.5 16 6" stroke="#5FE3B4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>납품 후 수정 2회</span></li>
+          </ul>
+          <div class="foot">
+            <a class="btn primary wide" href="#apply">부스터로 상담하기</a>
+            <span class="note">추천 구성 · 홈페이지+영상+검색노출</span>
+          </div>
+        </article>
+
+        <article class="plan reveal">
+          <span class="pname">FULL</span>
+          <div class="price">119<small>만 원</small></div>
+          <p class="for">“만들고 끝이 아니라, 알리는 것까지”</p>
+          <ul>
+            <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5 8 14.5 16 6" stroke="#5FE3B4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>부스터 전부 포함</b></span></li>
+            <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5 8 14.5 16 6" stroke="#5FE3B4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>세로 쇼츠 <b>4편</b></span></li>
+            <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5 8 14.5 16 6" stroke="#5FE3B4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>무료 홍보채널 5곳 이상 확산</span></li>
+            <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5 8 14.5 16 6" stroke="#5FE3B4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>1개월 운영 세팅(주 1회 소식·쇼츠 기획)</span></li>
+            <li><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5 8 14.5 16 6" stroke="#5FE3B4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>댓글·문의 응답 가이드 + 수정 4회</span></li>
+          </ul>
+          <div class="foot">
+            <a class="btn wide" href="#apply">풀패키지로 상담하기</a>
+            <span class="note">홍보·운영까지 한 번에</span>
+          </div>
+        </article>
+      </div>
+
+      <div class="fine reveal">
+        <b>가격과 진행 조건을 먼저 알려드립니다.</b>
+        <ul>
+          <li>표시 금액은 2026년 12월 기준 <b>상담 시작가</b>이며 부가세 별도입니다. 업종·페이지 수·영상 편수·자료 준비 상태에 따라 상담에서 최종 금액을 확정합니다.</li>
+          <li><b>결제는 상담과 견적 확정 후에만</b> 진행합니다. 이 페이지에서는 결제를 받지 않으며, 계좌와 입금 일정은 상담에서 안내드립니다.</li>
+          <li>별도 협의 항목: 보유 도메인 연결, 다국어(영문) 페이지, 예약·결제 시스템 연동, 네이버 플레이스 상세 세팅, 촬영(직접 방문), <b>분양 현장·평형별 페이지 추가</b>.</li>
+          <li>매출·검색 순위·예약 건수를 보장하지 않습니다. 노출과 문의가 들어오는 <b>통로를 만드는 일</b>을 대행합니다.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO -->
+  <section id="pf">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">PORTFOLIO</span>
+        <h2>말이 아니라, 지금 돌아가는 화면으로</h2>
+        <p>실제로 만들어 지금 운영 중인 결과물입니다. 링크가 열리는 화면은 직접 확인하실 수 있고, 별도 링크가 없는 작업물은 기능과 구성만 정리했습니다.</p>
+      </div>
+
+      <div class="pf">
+        <article class="reveal">
+          <div class="shot">
+            <img src="img/pf-imion.jpg" alt="구독형 사업모델 정보 플랫폼 웹앱 첫 화면 — 100개 검증 모델 DB와 요금제" loading="lazy" width="1280" height="630">
+            <span class="cap">LIVE · PWA</span>
+          </div>
+          <div class="body">
+            <h3>구독형 정보 플랫폼 <span class="kind">설치형 웹앱</span></h3>
+            <p>100건 데이터베이스에 필터·검색·상세 패널을 붙이고, 3단 요금제와 사전신청 폼, 한/영 전환, 오프라인 실행(서비스 워커)까지 넣은 플랫폼형 페이지입니다.</p>
+            <div class="spec"><span>PWA 설치</span><span>100건 DB</span><span>필터·검색</span><span>한/영</span><span>신청 폼 연동</span></div>
+            <div class="linkline">지금 열리는 화면 → <a href="https://sangjun-park-psj.github.io/imion/" target="_blank" rel="noopener">sangjun-park-psj.github.io/imion/</a></div>
+          </div>
+        </article>
+
+        <article class="reveal">
+          <div class="shot">
+            <img src="img/pf-mannung.jpg" alt="실무 도구형 웹앱 화면 — 조건 선택으로 문서 초안을 만드는 인터페이스" loading="lazy" width="1280" height="630">
+            <span class="cap">LIVE · TOOL</span>
+          </div>
+          <div class="body">
+            <h3>실무 도구형 웹앱 <span class="kind">업무 자동화</span></h3>
+            <p>거래 유형과 상황을 고르면 문서 초안과 체크리스트가 즉시 조합되는 도구형 웹앱입니다. 입력 → 결과 → 복사·저장 흐름과 모바일 탭 UI를 직접 설계했습니다. (운영자 개인 연락처가 포함된 화면이라 링크는 제공하지 않습니다.)</p>
+            <div class="spec"><span>6개 유형 × 17개 조건</span><span>즉시 결과 생성</span><span>복사·붙여넣기</span><span>모바일 탭 UI</span><span>설치형 앱</span></div>
+            <div class="linkline" style="color:var(--dim)">화면 캡처로 구성만 소개 · 링크 미제공</div>
+          </div>
+        </article>
+
+        <article class="reveal">
+          <div class="shot" style="display:grid; place-items:center; background:linear-gradient(150deg,#101a2b,#0b1220)">
+            <div style="text-align:center; padding:20px">
+              <div style="font-size:11px; letter-spacing:.22em; color:#5FE3B4; font-weight:800">SHORTS SET</div>
+              <div style="font-size:clamp(1.2rem,4.6vw,1.6rem); font-weight:800; margin-top:8px; line-height:1.3">15~30초 세로 쇼츠</div>
+              <div style="font-size:12px; color:#9AA8BE; margin-top:8px">자막 · BGM · 썸네일 · 해시태그</div>
+            </div>
+          </div>
+          <div class="body">
+            <h3>매장 홍보 세로 쇼츠 <span class="kind">영상</span></h3>
+            <p>사진과 짧은 영상만으로 만든 세로 쇼츠입니다. 첫 1.5초 후킹 문구, 큰 자막, 매장 정보 마무리 컷으로 구성하고 업로드용 파일과 문안을 함께 드립니다.</p>
+            <div class="spec"><span>15~30초</span><span>자막·BGM</span><span>1.5초 후킹</span><span>업로드 문안·해시태그</span></div>
+            <div class="linkline" style="color:var(--dim)">제작 스펙 안내 · 샘플은 상담 시 전달</div>
+          </div>
+        </article>
+
+        <article class="reveal">
+          <div class="shot" style="display:grid; place-items:center; background:linear-gradient(150deg,#161226,#0b1220)">
+            <div style="text-align:center; padding:20px">
+              <div style="font-size:11px; letter-spacing:.22em; color:#E8B75B; font-weight:800">LANDING KIT</div>
+              <div style="font-size:clamp(1.2rem,4.6vw,1.6rem); font-weight:800; margin-top:8px; line-height:1.3">계산기 · 트래커 · 요율 고지</div>
+              <div style="font-size:12px; color:#9AA8BE; margin-top:8px">B2B 서비스 랜딩 세트</div>
+            </div>
+          </div>
+          <div class="body">
+            <h3>B2B 서비스 랜딩 세트 <span class="kind">랜딩</span></h3>
+            <p>가격 계산기(슬라이더·실시간 금액), 3단 상품 비교표, 12단계 진행 트래커, 요율·고지 섹션까지 포함한 고관여 서비스용 랜딩 구성입니다. 신뢰를 만드는 표·고지·FAQ 배치를 그대로 씁니다.</p>
+            <div class="spec"><span>실시간 계산기</span><span>3단 상품 비교표</span><span>12단계 트래커</span><span>고지·FAQ</span></div>
+            <div class="linkline" style="color:var(--dim)">운영자 연락처가 노출된 페이지라 링크 미제공</div>
+          </div>
+        </article>
+      </div>
+
+      <div class="quote reveal">
+        <b>같은 방식으로 만들어 드립니다.</b> 무료 호스팅(GitHub Pages) 위에 올려 <b>유지비 0원</b>으로 운영하고, 검색 등록·공유 썸네일·설치형 앱 설정까지 마친 상태로 인계합니다. 서버·호스팅 계정을 따로 사지 않으셔도 됩니다.
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="process" class="band2">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">PROCESS</span>
+        <h2>신청부터 납품까지 48시간</h2>
+        <p>사장님이 하실 일은 세 가지뿐입니다. 신청서 작성, 사진·메뉴 보내기, 첫 화면 확인. 나머지는 저희가 합니다.</p>
+      </div>
+      <div class="steps reveal">
+        <div class="step"><span class="t">0시간</span><div><h3>신청서 접수</h3><p>신청서에 업종·연락처·희망 패키지를 남깁니다. 접수 즉시 확인합니다.</p></div></div>
+        <div class="step"><span class="t">+1시간</span><div><h3>연락·상담(20분)</h3><p>남겨주신 연락처로 연락드립니다. 메뉴·가격·사진·원하는 느낌을 확인합니다.</p></div></div>
+        <div class="step"><span class="t">+12시간</span><div><h3>첫 화면 시안</h3><p>모바일 화면 캡처로 첫 화면을 보여 드리고 방향을 맞춥니다.</p></div></div>
+        <div class="step"><span class="t">+24시간</span><div><h3>본 제작</h3><p>전체 페이지·쇼츠 1차본·검색 세팅을 동시에 진행합니다.</p></div></div>
+        <div class="step"><span class="t">+36시간</span><div><h3>수정 반영</h3><p>요청 주신 부분을 반영하고 검색 등록·색인 요청을 넣습니다.</p></div></div>
+        <div class="step"><span class="t">+48시간</span><div><h3>납품</h3><p>주소(링크)·영상 파일·사용법 1장을 드립니다. 이후 수정 횟수는 패키지 기준입니다.</p></div></div>
+      </div>
+      <p style="margin:18px 0 0; font-size:12.5px; color:var(--dim); line-height:1.7">
+        * 48시간은 사진·메뉴·소개 문구 등 제작 자료가 상담 시점에 준비된 경우의 기준입니다. 자료 수집이나 피드백이 늦어지면 일정도 함께 밀리며, 그 사실을 먼저 알려드립니다. 검색엔진에 실제로 노출되기까지는 등록 후 며칠에서 몇 주가 걸릴 수 있습니다.
+      </p>
+    </div>
+  </section>
+
+  <!-- WHY -->
+  <section>
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">WHY US</span>
+        <h2>작은 가게에 맞춘, 현실적인 방식</h2>
+        <p>큰 대행사의 견적과 납기, 프리랜서의 일정 불안정 사이에서 만든 방식입니다.</p>
+      </div>
+      <div class="why">
+        <div class="card reveal"><h3>직접 만들고 운영합니다 <span>01</span></h3><p>샘플용 목업이 아니라, 지금 열리는 사이트와 앱을 운영하며 만든 결과물로 보여 드립니다. 화면이 실제로 동작합니다.</p></div>
+        <div class="card reveal"><h3>광고비 0원 방식 <span>02</span></h3><p>무료 채널과 검색 세팅만으로 노출을 만듭니다. 첫 달부터 광고비를 태우지 않아도 되는 구조로 설계합니다.</p></div>
+        <div class="card reveal"><h3>초안은 AI, 확인은 사람 <span>03</span></h3><p>기획·문안·이미지 초안은 AI가 빠르게 만들고, 납품 전 사람이 검수합니다. 빠르지만 그대로 던지지 않습니다.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- APPLY -->
+  <section id="apply" class="band">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">APPLY</span>
+        <h2>48시간 상담 신청서</h2>
+        <p>신청은 이 온라인 신청서로만 받습니다. 남겨주신 연락처로 확인 후 연락드리며, 상담만 받고 진행하지 않으셔도 됩니다.</p>
+      </div>
+
+      <div class="apply-wrap">
+        <div class="form-shell reveal">
+          <div class="head">
+            <strong>AI 디지털 세팅 대행 신청서</strong>
+            <span>약 1분 · 접수 즉시 확인</span>
+          </div>
+          <iframe
+            src="https://docs.google.com/forms/d/e/1FAIpQLSfL5LatiWyU27MVnAm5Wcu7rEqd-En-5nl27EYiQG3kR4OsmQ/viewform?embedded=true"
+            title="AI 디지털 세팅 대행 신청서 (Google Forms)"
+            loading="lazy" referrerpolicy="no-referrer-when-downgrade">로딩 중입니다. 아래 버튼으로도 신청서를 열 수 있습니다.</iframe>
+        </div>
+
+        <aside class="side">
+          <div class="box reveal">
+            <h3>신청서가 안 보이면</h3>
+            <p>아래 버튼으로 신청서를 새 창에서 열 수 있습니다.</p>
+            <a class="btn primary" href="https://docs.google.com/forms/d/e/1FAIpQLSfL5LatiWyU27MVnAm5Wcu7rEqd-En-5nl27EYiQG3kR4OsmQ/viewform" target="_blank" rel="noopener">신청서 새 창에서 열기 →</a>
+          </div>
+          <div class="box reveal">
+            <h3>준비해 두시면 빨라집니다</h3>
+            <ul>
+              <li>매장·가게 사진 5~10장 (밝은 사진)</li>
+              <li>메뉴 또는 서비스·가격 목록</li>
+              <li>주소·영업시간·휴무일</li>
+              <li>기존 인스타·블로그 주소(있으면)</li>
+              <li>강조하고 싶은 한 문장</li>
+            </ul>
+          </div>
+          <div class="box reveal">
+            <h3>연락은 어떻게 오나요</h3>
+            <p>신청서에 남겨주신 연락처로 확인 후 연락드립니다. 업무시간(09:00~22:00) 외 접수는 다음 날 오전에 순서대로 연락드립니다.</p>
+          </div>
+          <div class="box reveal">
+            <h3>개인정보 처리</h3>
+            <p>신청서에 남긴 정보는 상담·제작 목적으로만 사용하고, 완료 후 6개월 뒤 파기합니다. 파기를 원하시면 언제든 요청하실 수 있습니다.</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">FAQ</span>
+        <h2>결제 전에 확인하세요</h2>
+      </div>
+      <div class="reveal">
+        <details class="faq"><summary>48시간이 정말 가능한가요?</summary><div class="a">사진·메뉴·소개 문구가 준비되어 있으면 가능합니다. 1페이지 홈페이지와 쇼츠 2편, 검색 등록까지를 기준으로 잡은 시간입니다. 다만 사진이 없거나 수정 요청이 여러 번 왕복하면 늦어지며, 늦어질 때는 <b>이유와 새 납기</b>를 먼저 알려드립니다.</div></details>
+        <details class="faq"><summary>홈페이지 주소(도메인)는 어떻게 되나요?</summary><div class="a">기본은 무료 주소로 시작합니다. 보유하신 도메인이 있으면 연결해 드릴 수 있고, 새로 구입하실 경우 도메인 비용은 별도입니다. 연결 작업은 패키지에 포함됩니다.</div></details>
+        <details class="faq"><summary>만든 뒤에 제가 직접 고칠 수 있나요?</summary><div class="a">네. 가격·메뉴·영업시간처럼 자주 바뀌는 부분을 직접 수정하는 방법을 <b>사용법 1장</b>으로 정리해 드립니다. 어려우시면 말씀 주시면 수정해 드립니다(패키지별 수정 횟수 기준).</div></details>
+        <details class="faq"><summary>매출이나 검색 1등을 보장하나요?</summary><div class="a">보장하지 않습니다. 저희가 하는 일은 손님이 찾아오는 <b>통로</b>를 만드는 것입니다. 노출·문의가 들어오는 구조를 만들고, 그 결과를 함께 확인하는 것까지가 범위입니다.</div></details>
+        <details class="faq"><summary>결제는 언제, 어떻게 하나요?</summary><div class="a">상담에서 범위와 금액을 확정한 뒤에만 진행합니다. 이 페이지에서는 결제를 받지 않으며, <b>계좌와 입금 일정은 상담에서 안내</b>드립니다. 계약서·세금계산서 발행 여부도 상담에서 정리합니다.</div></details>
+        <details class="faq"><summary>광고비도 내야 하나요?</summary><div class="a">아니요. 기본은 유료 광고 없이 검색 세팅과 무료 채널만 씁니다. 나중에 유료 광고를 원하시면 별도로 상담하며, 저희가 광고비를 대신 집행하지는 않습니다.</div></details>
+        <details class="faq"><summary>어떤 업종이 가능한가요?</summary><div class="a">카페·음식점·베이커리, 미용·네일·피부, 펫·동물병원, 학원·교습소, 부동산·시공·인테리어, 병의원·한의원, 세탁·청소·수리 같은 지역 기반 사업과 <b>분양 상담사·현장 팀장</b>이면 대부분 가능합니다. 온라인 전용 쇼핑몰(결제·배송 연동)은 이 서비스 범위가 아닙니다.</div></details>
+        <details class="faq"><summary>분양 현장이 여러 개인데, 페이지를 여러 개 만들 수 있나요?</summary><div class="a">가능합니다. 현장마다 랜딩페이지와 관심고객 DB 폼을 따로 두면 문의가 어느 현장에서 들어왔는지 구분됩니다. 기본은 1개 현장 기준이고, <b>현장·평형별 추가 제작은 별도 견적</b>으로 상담합니다.</div></details>
+        <details class="faq"><summary>관심고객 정보(이름·연락처)는 누가 관리하나요?</summary><div class="a">신청 폼으로 들어온 정보는 <b>상담사 계정(또는 지정한 계정)으로 바로 전달</b>되며, 관리 주체는 상담사입니다. 폼에는 수집 항목·목적·보유 기간을 적은 <b>개인정보 수집·이용 동의</b>를 반드시 넣고, 접수분은 시트로 정리해 드립니다. 저희 서버에 고객 정보를 따로 쌓아 두지 않습니다.</div></details>
+        <details class="faq"><summary>제 사진이 없어도 되나요?</summary><div class="a">휴대폰 사진으로 충분합니다. 밝은 사진 5~10장이면 시작할 수 있고, 부족한 부분은 보정과 이미지 구성으로 채웁니다. 필요하면 촬영 안내(구도·시간대)를 문서로 드립니다.</div></details>
+        <details class="faq"><summary>상담만 받고 진행하지 않아도 되나요?</summary><div class="a">됩니다. 상담에서 범위·금액·일정만 확인하시고 결정하셔도 됩니다. 견적을 받은 뒤 다른 곳과 비교하셔도 괜찮습니다.</div></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h4>마크리 AI STUDIO</h4>
+        <p>소상공인을 위한 홈페이지(PWA)·홍보 쇼츠·검색노출 세팅 대행.</p>
+        <p>상담·신청은 <b>온라인 신청서</b>로만 접수합니다.</p>
+        <p><a href="#apply">→ 신청서 작성하기</a></p>
+      </div>
+      <div>
+        <h4>바로가기</h4>
+        <p><a href="#sales">분양 상담사용 구성</a></p>
+        <p><a href="#plans">패키지·가격</a></p>
+        <p><a href="#pf">제작 사례</a></p>
+        <p><a href="#process">진행 순서</a></p>
+        <p><a href="#faq">자주 묻는 질문</a></p>
+      </div>
+      <div>
+        <h4>안내</h4>
+        <p>표시 금액은 부가세 별도 상담 시작가입니다.</p>
+        <p>결제는 견적 확정 후 상담에서 안내합니다.</p>
+        <p>매출·순위를 보장하지 않습니다.</p>
+        <p>사업자 정보는 계약 전 서면으로 안내합니다.</p>
+      </div>
+    </div>
+    <p class="copy">© <span id="yr">2026</span> 마크리 AI 스튜디오 · 이 페이지는 상담 접수용 안내 페이지이며, 결제 기능이 없습니다.</p>
+  </div>
+</footer>
+
+<div class="dock" id="dock">
+  <a class="btn" href="#plans">패키지 보기</a>
+  <a class="btn primary" href="#apply">48시간 상담 신청</a>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "AI 디지털 세팅 대행 (홈페이지·쇼츠·검색노출 48시간 완성)",
+  "serviceType": "소상공인·분양 상담사 홈페이지 제작·관심고객 DB 폼·홍보 쇼츠 제작·검색노출 세팅 대행",
+  "provider": { "@type": "Organization", "name": "마크리 AI 스튜디오", "url": "https://sangjun-park-psj.github.io/ai-studio/" },
+  "areaServed": { "@type": "Country", "name": "대한민국" },
+  "url": "https://sangjun-park-psj.github.io/ai-studio/",
+  "description": "모바일 홈페이지(PWA), 맞춤 세로 쇼츠, 검색노출 세팅, 무료 홍보채널 확산을 48시간 안에 완성하는 소상공인 전용 대행 서비스.",
+  "offers": [
+    { "@type": "Offer", "name": "스타터", "price": "390000", "priceCurrency": "KRW", "description": "홈페이지(PWA) 1페이지 + 문의 폼 + 검색 기본 세팅" },
+    { "@type": "Offer", "name": "부스터", "price": "690000", "priceCurrency": "KRW", "description": "홈페이지 + 세로 쇼츠 2편 + 구글·네이버 등록 + 무료채널 2곳" },
+    { "@type": "Offer", "name": "풀패키지", "price": "1190000", "priceCurrency": "KRW", "description": "홈페이지 + 쇼츠 4편 + 무료채널 5곳 이상 + 1개월 운영 세팅" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "48시간이 정말 가능한가요?", "acceptedAnswer": { "@type": "Answer", "text": "사진·메뉴·소개 문구가 준비되어 있으면 가능합니다. 1페이지 홈페이지와 쇼츠 2편, 검색 등록까지를 기준으로 잡은 시간이며, 자료 수집이나 수정 요청이 늦어지면 일정도 조정되고 그 사실을 먼저 안내합니다." } },
+    { "@type": "Question", "name": "홈페이지 주소(도메인)는 어떻게 되나요?", "acceptedAnswer": { "@type": "Answer", "text": "기본은 무료 주소로 시작하고, 보유 도메인이 있으면 연결해 드립니다. 새 도메인 구입 비용은 별도입니다." } },
+    { "@type": "Question", "name": "만든 뒤에 제가 직접 고칠 수 있나요?", "acceptedAnswer": { "@type": "Answer", "text": "가격·메뉴·영업시간 등 자주 바뀌는 부분의 수정 방법을 사용법 1장으로 정리해 드립니다. 패키지별 수정 횟수 내에서 대행도 가능합니다." } },
+    { "@type": "Question", "name": "매출이나 검색 1등을 보장하나요?", "acceptedAnswer": { "@type": "Answer", "text": "보장하지 않습니다. 손님이 찾아오는 통로를 만드는 것이 서비스 범위입니다." } },
+    { "@type": "Question", "name": "결제는 언제, 어떻게 하나요?", "acceptedAnswer": { "@type": "Answer", "text": "상담에서 범위와 금액을 확정한 뒤에만 진행하며, 계좌와 입금 일정은 상담에서 안내합니다. 이 페이지에는 결제 기능이 없습니다." } }
+  ]
+}
+</script>
+
+<script>
+(function () {
+  var y = document.getElementById('yr');
+  if (y) y.textContent = new Date().getFullYear();
+
+  /* 스크롤 등장 */
+  var items = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.06 });
+    items.forEach(function (el) { io.observe(el); });
+  } else {
+    items.forEach(function (el) { el.classList.add('in'); });
+  }
+
+  /* 모바일 하단 고정 CTA */
+  var dock = document.getElementById('dock');
+  var apply = document.getElementById('apply');
+  if (dock && apply && 'IntersectionObserver' in window) {
+    var dio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { dock.classList.toggle('show', !e.isIntersecting && window.scrollY > 420); });
+    }, { threshold: 0.05 });
+    dio.observe(apply);
+  }
+
+  /* 서비스 워커 (설치형 앱) */
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('sw.js').catch(function () { /* 등록 실패는 조용히 무시 */ });
+    });
+  }
+})();
+</script>
+</body>
+</html>
