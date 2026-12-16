@@ -1,4 +1,4 @@
-/* 이미온 IMION — 서비스 워커 (v1.0)
+/* 이미온 IMION — 서비스 워커 (v1.1)
    전략
    - 문서(HTML) 요청: network-first (4초 타임아웃) → 실패 시 캐시된 셸
    - 정적 자산(아이콘·매니페스트·이미지): stale-while-revalidate
@@ -6,7 +6,7 @@
      · Google Forms 사전신청 전송(POST, docs.google.com)은 절대 가로채지 않는다
      · 외부 도메인·비GET 요청도 손대지 않는다
 */
-const VERSION = 'imion-v1.0.0';
+const VERSION = 'imion-v1.1.0';
 const SHELL_CACHE = VERSION + '-shell';
 const ASSET_CACHE = VERSION + '-assets';
 const SHELL = [
