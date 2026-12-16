@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>병원비 영수증, 그냥 버리셨죠? — 이미온 병원비·실손 청구 도우미 (준비 중)</title>
+<meta name="description" content="3년 지나면 실손보험금 청구권도 사라집니다. 놓친 병원비가 있는지 확인해 드리는 서비스를 준비 중입니다. 지금은 무료 수요 조사 — 결제 없음, 진료내역서 수집 없음.">
+<meta name="robots" content="noindex,follow">
+<meta property="og:title" content="병원비 영수증, 그냥 버리셨죠? — 이미온">
+<meta property="og:description" content="최근 3년 미청구 실손보험금 7,410억 원(추정). 청구권은 3년이면 사라집니다. 놓친 병원비 확인 서비스 준비 중 — 1기 100명 무료.">
+<meta property="og:type" content="website">
+<style>
+  :root{
+    --ink:#12202e; --ink2:#3c4a58; --dim:#6b7a88; --line:#e3e8ee;
+    --bg:#ffffff; --bg2:#f6f8fa; --accent:#0f6e6e; --accent2:#e8f4f4;
+    --warn:#8a5a12; --warnbg:#fdf6e7;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+    line-height:1.68; font-size:16px; letter-spacing:-0.01em; word-break:keep-all; overflow-wrap:break-word;
+  }
+  .wrap{max-width:680px;margin:0 auto;padding:0 20px}
+  a{color:var(--accent)}
+  .topbar{background:var(--ink);color:#fff;font-size:12.5px;padding:9px 0}
+  .topbar .wrap{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;text-align:center}
+  .topbar b{color:#8fe0d8;font-weight:600}
+  header{padding:22px 0 6px}
+  .brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:15px;color:var(--ink)}
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--accent);display:inline-block}
+  .brand span.sub{font-weight:500;color:var(--dim);font-size:13px}
+  h1{font-size:26px;line-height:1.4;margin:22px 0 12px;letter-spacing:-0.03em}
+  h1 em{font-style:normal;color:var(--accent);text-decoration:underline;text-decoration-color:#bfe3e0;text-decoration-thickness:8px;text-underline-offset:-3px}
+  .lede{font-size:16.5px;color:var(--ink2);margin:0 0 18px}
+  .lede b{color:var(--ink)}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:22px 0 8px}
+  .stat{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:13px 11px;text-align:center}
+  .stat .n{font-size:19px;font-weight:700;letter-spacing:-0.03em;display:block;line-height:1.25}
+  .stat .l{font-size:11.5px;color:var(--dim);display:block;margin-top:4px;line-height:1.4}
+  .src{font-size:11.5px;color:var(--dim);margin:6px 0 0;line-height:1.6}
+  h2{font-size:19.5px;margin:40px 0 12px;letter-spacing:-0.02em}
+  h2 small{display:block;font-size:12.5px;font-weight:500;color:var(--dim);margin-top:5px;letter-spacing:0}
+  p{margin:0 0 13px;color:var(--ink2)}
+  p b,li b{color:var(--ink)}
+  .free{display:grid;gap:10px;margin:14px 0}
+  .free .row{display:flex;gap:11px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:13px 14px}
+  .free .num{flex:0 0 22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font-size:12.5px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:2px}
+  .free .t{font-size:14.5px;color:var(--ink2)}
+  .free .t b{display:block;margin-bottom:2px}
+  .free .t .u{font-size:12px;color:var(--dim);word-break:break-all}
+  ul.plan{list-style:none;padding:0;margin:12px 0 0}
+  ul.plan li{padding:11px 0 11px 26px;border-bottom:1px solid var(--line);position:relative;font-size:15px;color:var(--ink2)}
+  ul.plan li:last-child{border-bottom:0}
+  ul.plan li:before{content:"";position:absolute;left:4px;top:19px;width:8px;height:8px;border-radius:2px;background:var(--accent2);border:1.5px solid var(--accent)}
+  .honest{background:var(--warnbg);border:1px solid #f0e2c4;border-radius:14px;padding:16px 17px;margin:18px 0}
+  .honest h3{margin:0 0 8px;font-size:14.5px;color:var(--warn)}
+  .honest ul{margin:0;padding-left:18px;font-size:14px;color:#6b551f}
+  .honest li{margin:5px 0}
+  .check{background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px 17px;margin:14px 0}
+  .check ul{list-style:none;margin:0;padding:0;font-size:14.5px;color:var(--ink2)}
+  .check li{padding:6px 0 6px 24px;position:relative}
+  .check li:before{content:"□";position:absolute;left:0;top:5px;color:var(--accent);font-size:15px}
+  .apply{margin:34px 0 10px;border-top:1px solid var(--line);padding-top:26px}
+  .formcard{border:1px solid var(--line);border-radius:16px;padding:18px;background:#fff;box-shadow:0 2px 14px rgba(18,32,46,.05)}
+  .field{margin-bottom:13px}
+  .field label{display:block;font-size:13px;font-weight:600;margin-bottom:6px;color:var(--ink)}
+  .field input,.field select,.field textarea{
+    width:100%;border:1px solid #cfd8e0;border-radius:9px;padding:12px 12px;font-size:15.5px;
+    font-family:inherit;color:var(--ink);background:#fff;
+  }
+  .field input:focus,.field textarea:focus,.field select:focus{outline:2px solid #9ed9d3;border-color:var(--accent)}
+  .field textarea{min-height:70px;resize:vertical}
+  .consent{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;color:var(--dim);margin:14px 0 6px;line-height:1.55}
+  .consent input{margin-top:2px;flex:0 0 auto;width:16px;height:16px}
+  button.go{
+    width:100%;border:0;border-radius:10px;background:var(--accent);color:#fff;
+    font-size:16px;font-weight:700;padding:15px;cursor:pointer;font-family:inherit;letter-spacing:-0.02em;
+  }
+  button.go:disabled{opacity:.62;cursor:default}
+  .receipt{display:none;margin-top:14px;padding:14px;border-radius:10px;background:var(--accent2);color:#0d4a48;font-size:14px;line-height:1.65}
+  .receipt.show{display:block}
+  .formnote{font-size:12px;color:var(--dim);margin:11px 0 0;line-height:1.6}
+  details{border-bottom:1px solid var(--line);padding:14px 0}
+  details summary{font-size:15px;font-weight:600;color:var(--ink);cursor:pointer;list-style:none;position:relative;padding-right:22px}
+  details summary::-webkit-details-marker{display:none}
+  details summary:after{content:"+";position:absolute;right:2px;top:-2px;color:var(--dim);font-size:18px}
+  details[open] summary:after{content:"–"}
+  details p{font-size:14.5px;margin:10px 0 0}
+  footer{margin-top:44px;border-top:1px solid var(--line);padding:24px 0 46px;font-size:12px;color:var(--dim);line-height:1.75}
+  footer b{color:var(--ink2)}
+  .hide{display:none}
+  @media (max-width:380px){ h1{font-size:23px} .stat .n{font-size:17px} }
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="wrap">
+  <span>수요 조사 중</span><span>·</span><b>결제 없음</b><span>·</span><span><b>진료내역서 수집 없음</b></span>
+</div></div>
+
+<header class="wrap">
+  <div class="brand"><span class="dot"></span>이미온 IMION <span class="sub">병원비·실손 청구 도우미 (준비 중)</span></div>
+
+  <h1>병원비 영수증,<br>그냥 <em>버리셨죠?</em></h1>
+
+  <p class="lede">그거, 실손보험 있으면 <b>돈</b>입니다.<br>
+  다만 <b>청구권은 3년</b>이면 사라집니다. 놓친 병원비가 있는지 확인해 드리는 서비스를 준비하고 있습니다.</p>
+
+  <div class="stats">
+    <div class="stat"><span class="n">7,410억</span><span class="l">최근 3년<br>미청구 보험금</span></div>
+    <div class="stat"><span class="n">47.2%</span><span class="l">번거로워<br>청구 포기 경험</span></div>
+    <div class="stat"><span class="n">95.2%</span><span class="l">포기한 청구 중<br>30만 원 이하</span></div>
+  </div>
+  <p class="src">7,410억 원은 금융위원회 자료에 인용된 추정치(2022년 국회 분석 기준)입니다. 47.2%·95.2%는 소비자단체 조사(2022년 보도)입니다. 시점에 따라 달라질 수 있습니다.</p>
+</header>
+
+<main class="wrap">
+
+  <h2>먼저, 무료로 확인하세요
+    <small>서비스를 소개하기 전에 이걸 먼저 알려드립니다. 상당수는 이걸로 해결됩니다.</small>
+  </h2>
+
+  <div class="free">
+    <div class="row"><div class="num">1</div><div class="t"><b>진료 내역 뽑아보기</b>
+      국민건강보험공단 앱·홈페이지에서 최근 진료내역과 본인부담금을 확인합니다. 무료입니다.</div></div>
+    <div class="row"><div class="num">2</div><div class="t"><b>내 보험·숨은 보험금 조회</b>
+      생명·손해보험협회 ‘내보험찾아줌’에서 가입 보험과 이미 지급이 확정된 숨은 보험금(중도·만기·휴면)을 봅니다. 무료입니다.
+      <span class="u">cont.insure.or.kr</span></div></div>
+    <div class="row"><div class="num">3</div><div class="t"><b>실손24로 청구</b>
+      병원이 실손24에 연계돼 있으면 앱에서 바로 청구됩니다. 다만 2025년 10월 기준 연계율은 병원급 54.8%, 의원·약국 6.9%입니다.</div></div>
+  </div>
+
+  <p>이 세 가지로도 남는 게 있습니다. <b>내 진료비가 제대로 청구됐는지</b>, <b>비급여 항목 중에 다시 볼 게 있는지</b>, <b>지급 거절 사유에 이의할 여지가 있는지</b>. 그건 영수증과 진료비 세부내역서를 한 장씩 들여다봐야 알 수 있는 일입니다.</p>
+
+  <h2>그래서 준비하고 있는 것
+    <small>아직 정식 서비스가 아닙니다. 지금은 ‘이런 게 있으면 쓰시겠습니까’를 묻는 단계입니다.</small>
+  </h2>
+  <ul class="plan">
+    <li>진료비 세부내역서를 모아 항목별로 확인하고, 놓쳤거나 다시 볼 만한 항목을 표시해 드립니다.</li>
+    <li>청구에 필요한 서류와 순서를 한 장으로 정리해 드립니다. <b>청구는 본인 이름으로</b> 넣으시고, 저희가 서류와 문안을 준비합니다. (대리 청구는 하지 않습니다 — 법에서 정한 경계가 있습니다)</li>
+    <li>보험사가 보완을 요청하면 무엇을 어떻게 답할지 문안을 만들어 드립니다.</li>
+    <li>지금 단계에서는 <b>전부 무료</b>입니다. 정식 출시 후 요금은 별도로 공지합니다.</li>
+  </ul>
+
+  <div class="honest">
+    <h3>정직하게 말씀드립니다</h3>
+    <ul>
+      <li>지금은 <b>수요 조사</b>입니다. 결제를 받지 않고, 돈을 먼저 받는 구조가 아닙니다.</li>
+      <li><b>진료내역서·영수증 원본을 지금 받지 않습니다.</b> 정식 출시 뒤 본인 동의를 받고 받습니다.</li>
+      <li>‘100% 환급’은 없습니다. 보험사 심사 결과와 약관에 따라 달라집니다.</li>
+      <li>신청은 <b>오픈 알림 + 1기 우선 체험</b> 신청입니다. 신청만으로 손해는 없습니다.</li>
+      <li>서비스를 시작하지 않기로 하면 그대로 알려드리고 연락처는 파기합니다.</li>
+    </ul>
+  </div>
+
+  <div class="check">
+    <b style="font-size:14.5px">셀프 점검 — 2개 이상이면 확인해 볼 이유가 있습니다</b>
+    <ul>
+      <li>최근 3년 안에 병원·의원·한의원·약국을 다녀왔다</li>
+      <li>실손의료보험이 있다 (회사 단체보험 포함)</li>
+      <li>4세대 실손이라 자기부담금 때문에 ‘굳이’ 하고 넘긴 적이 있다</li>
+      <li>부모님이나 아이 진료비를 내가 대신 냈다</li>
+      <li>서랍에 영수증이 쌓여 있는데 청구할 시간이 없었다</li>
+    </ul>
+  </div>
+
+  <section class="apply" id="apply">
+    <h2 style="margin-top:0">1기 우선 체험 신청
+      <small>이름과 연락처만 있으면 됩니다. 3분이면 끝납니다.</small>
+    </h2>
+
+    <form class="formcard" id="applyForm" novalidate
+          data-endpoint="https://docs.google.com/forms/d/e/1FAIpQLSdWYmyPKy15mf672-7giCqKrvALFSUbIxEvChSZTJE8GnGjZw/formResponse">
+      <div class="field">
+        <label for="fname">이름</label>
+        <input id="fname" name="name" placeholder="홍길동" autocomplete="name" required>
+      </div>
+      <div class="field">
+        <label for="fcontact">연락처 (전화 또는 이메일)</label>
+        <input id="fcontact" name="contact" placeholder="010-0000-0000 또는 mail@example.com" inputmode="text" autocomplete="tel" required>
+      </div>
+      <div class="field">
+        <label for="fnote">궁금한 점 (선택)</label>
+        <textarea id="fnote" name="note" rows="2" placeholder="예: 부모님 진료비를 대신 청구하고 싶어요 / 한의원 도수치료도 되나요"></textarea>
+      </div>
+      <div class="field hide" id="chWrap">
+        <label for="fch">어디서 보셨나요? (선택)</label>
+        <select id="fch" name="ch">
+          <option value="">선택 안 함</option>
+          <option value="blog-med">블로그</option>
+          <option value="cafe-med">카페</option>
+          <option value="shorts-med">유튜브·릴스</option>
+          <option value="kakao-med">카톡·문자</option>
+        </select>
+      </div>
+      <label class="consent"><input type="checkbox" id="fagree" required>
+        상담을 위한 이름·연락처 수집에 동의합니다. (베타 종료 후 6개월 내 파기, 삭제 요청 가능)</label>
+      <button class="go" type="submit">오픈 알림 · 1기 우선 체험 신청</button>
+      <div class="receipt" id="receipt" role="status" aria-live="polite"></div>
+      <p class="formnote">* 접수 즉시 화면에 접수코드를 드립니다. 1기 정원 100명이며, 신청 순서대로 안내드립니다.
+        지금은 결제도, 서류 제출도 없습니다.</p>
+    </form>
+  </section>
+
+  <h2>자주 묻는 질문</h2>
+
+  <details><summary>무료로 직접 할 수 있는데 왜 맡기나요?</summary>
+    <p>대부분은 직접 하시는 게 빠릅니다. 저희가 하려는 일은 그다음입니다 — 진료비 세부내역서에서 비급여 항목을 확인하고, 놓친 청구가 있는지 보고, 보험사 보완 요청에 답할 문안을 만드는 일입니다. 직접 하기 번거롭거나 결과가 애매했던 분에게 맞습니다.</p></details>
+
+  <details><summary>환급금을 100% 받을 수 있나요?</summary>
+    <p>아니요. 보장하지 않습니다. 청구 가능 여부와 금액은 가입한 약관과 보험사 심사에 따라 달라집니다. 저희는 확인과 준비를 돕는 것이고, 결과를 약속하지 않습니다.</p></details>
+
+  <details><summary>지금 신청하면 개인정보를 넘기는 건가요?</summary>
+    <p>이름과 연락처만 받습니다. 진료내역서·영수증·주민번호·계좌번호·보험증권은 지금 받지 않습니다. 정식 출시 때 본인 동의를 받고, 필요한 범위만 받습니다.</p></details>
+
+  <details><summary>부모님 대신 신청해도 되나요?</summary>
+    <p>됩니다. 실손24에 ‘제3자 청구’가 있어 자녀가 대신 진행할 수 있습니다. 다만 진료·보험 정보는 본인 동의가 필요합니다.</p></details>
+
+  <details><summary>비용은 얼마인가요?</summary>
+    <p>지금은 무료입니다. 정식 출시 후 요금은 아직 정하지 않았습니다. 정해지면 신청자에게 먼저 알리고, 동의 없이 결제되는 일은 없습니다.</p></details>
+
+</main>
+
+<footer><div class="wrap">
+  <b>이미온 IMION</b> — 병원비·실손 청구 도우미 (수요 조사 단계)<br>
+  기획·운영: 박상준 · 문의: 아래 신청 폼 또는 회신<br><br>
+  본 페이지는 정식 서비스 출시 전 수요 검증용입니다. 보험금 지급·환급을 보장하지 않으며,
+  보험 모집·대리인이 아니고 보험금 청구를 대리하지 않습니다.
+  표시된 수치는 공개 자료와 추정치를 구분해 표기했고 기준 시점이 다를 수 있습니다.
+  개별 청구 가능 여부·금액은 보험사와 약관 확인이 필요합니다.<br>
+  © 2026 IMION.
+</div></footer>
+
+<script>
+(function () {
+  var form = document.getElementById("applyForm");
+  if (!form) return;
+
+  var ENDPOINT = (form.getAttribute("data-endpoint") || "").trim();
+  var CAPACITY = 100;
+  var SENDING = false, TIMER = null, LOADED = false, DONE = false, LAST = null;
+
+  /* 기존 이미온 사전신청 Google Forms 문항 ID (설문지 구조가 바뀌면 함께 바꿔야 합니다) */
+  var ENTRY = {
+    name: "entry.1896541278",
+    contact: "entry.455375584",
+    item: "entry.450728773",
+    capital: "entry.428002469",
+    note: "entry.1380930338",
+    agree: "entry.1766325468"
+  };
+  var AGREE_VALUE = "동의합니다";
+  var ITEM_FIXED = "A21 · 숨은 병원비·실손보험금 AI 청구 대행";
+  var CAPITAL_FIXED = "미정";
+
+  var btn = form.querySelector('button[type="submit"]');
+  var receipt = document.getElementById("receipt");
+  var chWrap = document.getElementById("chWrap");
+
+  function channel() {
+    try {
+      var q = new URLSearchParams(location.search);
+      var c = q.get("c") || q.get("channel");
+      if (c) { try { localStorage.setItem("imion_channel", c); } catch (_) {} return c; }
+      try { return localStorage.getItem("imion_channel") || ""; } catch (_) { return ""; }
+    } catch (_) { return ""; }
+  }
+  var CH = channel();
+  if (!CH && chWrap) chWrap.classList.remove("hide");
+
+  /* 숨은 봇 필터 */
+  if (!form.querySelector('input[name="website"]')) {
+    var hp = document.createElement("div");
+    hp.setAttribute("aria-hidden", "true");
+    hp.style.cssText = "position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden";
+    hp.innerHTML = '<label>website<input type="text" name="website" tabindex="-1" autocomplete="off"></label>';
+    form.appendChild(hp);
+  }
+
+  /* no-cors 라도 실패 판정을 위해 iframe sink 를 미리 만든다 */
+  var sink = document.createElement("iframe");
+  sink.id = "imionSink"; sink.name = "imionSink"; sink.title = "신청 전송";
+  sink.style.display = "none";
+  document.body.appendChild(sink);
+  sink.addEventListener("load", function () { if (LOADED) finishOk(LAST || {}); });
+
+  function setSending(on) {
+    SENDING = on;
+    if (btn) { btn.disabled = on; btn.textContent = on ? "보내는 중…" : "오픈 알림 · 1기 우선 체험 신청"; }
+  }
+  function makeRef() {
+    var d = new Date();
+    var ymd = String(d.getFullYear()).slice(2) + ("0" + (d.getMonth() + 1)).slice(-2) + ("0" + d.getDate()).slice(-2);
+    return "IMION-" + ymd + "-" + String(Math.floor(1000 + Math.random() * 9000));
+  }
+  function show(html) { if (receipt) { receipt.innerHTML = html; receipt.classList.add("show"); } }
+
+  function finishOk(p) {
+    if (DONE) return;
+    DONE = true;
+    if (TIMER) { clearTimeout(TIMER); TIMER = null; }
+    show("<b>신청이 접수되었습니다.</b><br>" +
+      (p.ref ? "접수코드 <b>" + p.ref + "</b><br>" : "") +
+      "1기 정원 " + CAPACITY + "명 중 접수되었습니다. <b>24시간 안에 대표가 직접 연락드립니다.</b><br>" +
+      "지금은 결제도, 서류 제출도 없습니다.");
+    form.reset(); setSending(false); LAST = null;
+  }
+
+  function posts(body) {
+    var f = document.createElement("form");
+    f.method = "POST"; f.action = ENDPOINT; f.target = "imionSink"; f.style.display = "none";
+    body.forEach(function (v, k) {
+      var i = document.createElement("input");
+      i.type = "hidden"; i.name = k; i.value = v; f.appendChild(i);
+    });
+    document.body.appendChild(f);
+    LOADED = true;
+    HTMLFormElement.prototype.submit.call(f);
+    setTimeout(function () { if (f.parentNode) f.parentNode.removeChild(f); }, 0);
+  }
+
+  function send(p) {
+    DONE = false;
+    var body = new URLSearchParams();
+    body.set(ENTRY.name, p.name);
+    body.set(ENTRY.contact, p.contact);
+    body.set(ENTRY.item, ITEM_FIXED);
+    body.set(ENTRY.capital, CAPITAL_FIXED);
+    body.set(ENTRY.note, p.noteFull);
+    body.set(ENTRY.agree, AGREE_VALUE);
+    body.set("fvv", "1");
+    body.set("pageHistory", "0");
+
+    TIMER = setTimeout(function () {
+      TIMER = null;
+      if (DONE) return;
+      setSending(false);
+      show("<b>접수 확인이 조금 지연되고 있습니다.</b><br>이름과 연락처는 이 화면에 임시로 남겨 두었습니다. " +
+        "잠시 후 다시 한 번 눌러 주시거나, 이름과 연락처만 문자·카톡으로 보내주시면 저희가 직접 접수해 드립니다.");
+    }, 15000);
+
+    try {
+      fetch(ENDPOINT, {
+        method: "POST", mode: "no-cors",
+        headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
+        body: body.toString(), keepalive: true
+      }).then(function () { finishOk(p); }).catch(function () { posts(body); });
+    } catch (e) { posts(body); }
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (SENDING) return;
+
+    var name = document.getElementById("fname").value.trim();
+    var contact = document.getElementById("fcontact").value.trim();
+    var agree = document.getElementById("fagree").checked;
+    if (!name || !contact || !agree) { alert("이름·연락처·동의를 확인해 주세요."); return; }
+
+    var hpEl = form.querySelector('input[name="website"]');
+    if (hpEl && hpEl.value) return;
+
+    var memo = document.getElementById("fnote").value.trim();
+    var pick = document.getElementById("fch");
+    if (!CH && pick && pick.value) CH = pick.value;
+
+    var ref = makeRef();
+    var tail = [];
+    if (CH) tail.push("유입경로 " + CH);
+    tail.push("접수코드 " + ref);
+    var noteFull = (memo ? memo + "\n\n" : "") + tail.join(" · ");
+
+    var payload = { name: name, contact: contact, ref: ref, noteFull: noteFull };
+
+    if (!ENDPOINT) {  /* 데모(로컬 확인용) */
+      DONE = true;
+      show("<b>신청이 접수되었습니다.</b> 접수번호 <b>" + ref + "</b><br>데모 모드라 실제 전송은 되지 않습니다.");
+      form.reset();
+      return;
+    }
+    LAST = payload;
+    send(payload);
+  });
+})();
+</script>
+</body>
+</html>
