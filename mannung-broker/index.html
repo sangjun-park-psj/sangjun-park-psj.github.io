@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>만능중개사 · 계약 특약·임장진단·매물홍보 (1기 무료 베타)</title>
+<meta name="description" content="장롱면허·초보 개업·소속 공인중개사를 위한 실무 도구. 안전 특약 문구 자동 조합, HUG 전세보증보험 126% 룰 진단 리포트, 블로그·쇼츠·당근 홍보 3종 자동 생성. 1기 무료 베타." />
+<meta name="theme-color" content="#0B1B33" />
+<link rel="manifest" href="manifest.json" />
+<link rel="icon" href="favicon-32.png" sizes="32x32" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="만능중개사" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="만능중개사 · 1기 무료 베타" />
+<meta property="og:description" content="계약 사고는 특약에서 막고, 임장은 1분에 진단하고, 매물은 3종 콘텐츠로 알린다. 공인중개사 실무 도구 3종." />
+<meta property="og:image" content="icon-512.png" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2.6 4.5 5.6v6.1c0 4.6 3.1 8.3 7.5 9.7 4.4-1.4 7.5-5.1 7.5-9.7V5.6L12 2.6Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m8.6 11.9 2.4 2.4 4.4-4.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-clipboard" viewBox="0 0 24 24"><path d="M9 4.2h6a1.4 1.4 0 0 1 1.4 1.4v1.1H7.6V5.6A1.4 1.4 0 0 1 9 4.2Z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M7.6 5.9H6.2A1.4 1.4 0 0 0 4.8 7.3v12.1a1.4 1.4 0 0 0 1.4 1.4h11.6a1.4 1.4 0 0 0 1.4-1.4V7.3a1.4 1.4 0 0 0-1.4-1.4h-1.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M8.6 12.1h6.8M8.6 15.9h4.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="i-mega" viewBox="0 0 24 24"><path d="M4 10.2v3.6a1.4 1.4 0 0 0 1.4 1.4h1.9l8.5 3.9V5.1L7.3 8.8H5.4A1.4 1.4 0 0 0 4 10.2Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M7.3 15.2v3.3a1.4 1.4 0 0 0 1.4 1.4h1.1v-4.3M18.6 9.2a3.4 3.4 0 0 1 0 5.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24"><path d="M4.6 9.3h14.8v3.1H4.6zM6 12.4h12v7.4H6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 9.3v10.5M12 9.3S10.9 4.4 8.5 4.4a2.1 2.1 0 0 0 0 4.9h3.5ZM12 9.3s1.1-4.9 3.5-4.9a2.1 2.1 0 0 1 0 4.9H12Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.6" y="8.6" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M15.4 8.6V6.4a2 2 0 0 0-2-2H6.4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-print" viewBox="0 0 24 24"><path d="M7.4 9.2V3.9h9.2v5.3" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="3.9" y="9.2" width="16.2" height="7.4" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7.4 14.4h9.2v5.7H7.4z" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.6 4.4 4.4L19 6.9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 11v5.6M12 7.8v.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+</svg>
+
+<header class="appbar">
+  <div class="wrap appbar-inner">
+    <div class="brand">
+      <img class="brand-mark" src="icon-192.png" width="42" height="42" alt="만능중개사 로고" />
+      <div class="brand-text">
+        <div class="brand-line">
+          <h1>만능중개사</h1>
+          <span class="beta-badge">1기 무료 베타</span>
+        </div>
+        <p>장롱면허 · 초보 개업 · 소속 중개사를 위한 실무 도구</p>
+      </div>
+    </div>
+    <button class="install-btn" id="installBtn" type="button" hidden>앱으로 설치</button>
+  </div>
+</header>
+
+<nav class="tabbar" role="tablist" aria-label="주요 기능">
+  <button class="tab" role="tab" id="tab-contract" data-view="contract" aria-controls="view-contract" aria-selected="true">
+    <svg class="tab-ico"><use href="#i-shield"/></svg><span>안전특약</span>
+  </button>
+  <button class="tab" role="tab" id="tab-report" data-view="report" aria-controls="view-report" aria-selected="false">
+    <svg class="tab-ico"><use href="#i-clipboard"/></svg><span>임장진단</span>
+  </button>
+  <button class="tab" role="tab" id="tab-promo" data-view="promo" aria-controls="view-promo" aria-selected="false">
+    <svg class="tab-ico"><use href="#i-mega"/></svg><span>매물홍보</span>
+  </button>
+  <button class="tab" role="tab" id="tab-beta" data-view="beta" aria-controls="view-beta" aria-selected="false">
+    <svg class="tab-ico"><use href="#i-gift"/></svg><span>1기 신청</span>
+  </button>
+</nav>
+
+<main class="wrap" id="main">
+
+  <!-- ================= 1. 안전 특약 ================= -->
+  <section class="view" id="view-contract" role="tabpanel" aria-labelledby="tab-contract" tabindex="0">
+    <div class="hero">
+      <span class="eyebrow"><svg class="ico"><use href="#i-shield"/></svg> 01 · 계약 사고 예방</span>
+      <h2>AI 안전 특약 · 사고방지 진단기</h2>
+      <p>거래 유형과 <b>실제로 사고가 났던 상황</b>을 고르면, 계약서 특약란에 그대로 붙여 쓸 수 있는 <b>완성형 특약 문구</b>와 <b>계약 전 5분 체크리스트</b>를 바로 조합해 드립니다.</p>
+      <div class="hero-stats">
+        <div><strong id="statTrades">6</strong><span>거래 유형</span></div>
+        <div><strong id="statRisks">15</strong><span>위험 상황</span></div>
+        <div><strong>즉시</strong><span>복사·붙여넣기</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="step-head"><span class="step-no">1</span><h3>거래 유형을 고르세요</h3></div>
+      <div class="chip-group" id="tradeGroup" role="radiogroup" aria-label="거래 유형"></div>
+
+      <div class="step-head"><span class="step-no">2</span><h3>걱정되는 위험 상황을 고르세요 <small>(복수 선택)</small></h3></div>
+      <p class="hint">선택한 항목마다 특약 1개와 확인 항목이 자동으로 붙습니다. 하나만 골라도 결과가 나옵니다.</p>
+      <div class="chip-group risk-group" id="riskGroup"></div>
+      <div class="chip-group" id="customChips"></div>
+
+      <details class="keyword-box">
+        <summary>목록에 없는 위험은 직접 입력하기</summary>
+        <div class="inline-form">
+          <label class="sr-only" for="riskKeyword">위험 키워드 직접 입력</label>
+          <input id="riskKeyword" type="text" placeholder="예: 전입세대 열람, 야간 소음, 담장 경계" autocomplete="off" />
+          <button class="btn btn-primary btn-sm" id="riskAdd" type="button">추가</button>
+        </div>
+        <p class="hint">직접 넣은 키워드는 ‘기타 특약’으로 문구에 반영되고 체크리스트에도 추가됩니다.</p>
+      </details>
+    </div>
+
+    <div class="result-empty" id="contractEmpty">
+      <svg class="empty-ico"><use href="#i-info"/></svg>
+      <p>거래 유형과 위험 상황을 고르면 <b>여기에 특약 문구와 체크리스트가 생성</b>됩니다.</p>
+    </div>
+
+    <div class="result" id="contractResult" hidden>
+      <div class="card result-card">
+        <div class="result-head">
+          <div>
+            <span class="eyebrow eyebrow-sm">생성 결과</span>
+            <h3 id="resultTitle">특약 문구</h3>
+            <p class="result-meta" id="resultMeta"></p>
+          </div>
+          <button class="btn btn-primary btn-sm" data-copy="clauseText" type="button">
+            <svg class="ico"><use href="#i-copy"/></svg> 특약 문구 복사
+          </button>
+        </div>
+        <pre class="doc" id="clauseText"></pre>
+
+        <div class="result-head sub">
+          <div>
+            <h3>계약 전 5분 필수 체크리스트</h3>
+            <p class="result-meta" id="checkMeta"></p>
+          </div>
+          <button class="btn btn-ghost btn-sm" data-copy="checkText" type="button">
+            <svg class="ico"><use href="#i-copy"/></svg> 체크리스트 복사
+          </button>
+        </div>
+        <ul class="checklist" id="checkList"></ul>
+        <pre class="doc sr-doc" id="checkText" aria-hidden="true"></pre>
+
+        <div class="notice">
+          <svg class="ico"><use href="#i-info"/></svg>
+          <p>이 문구는 실무 참고용 <b>초안</b>입니다. 특약의 효력은 당사자 합의·등기 내용·개별 사안에 따라 달라지므로, 금액과 기일 등 빈칸(<code>____</code>)을 반드시 채우고 계약 당사자와 확인한 뒤 사용하세요. 법률 판단이 필요한 사안은 변호사·법무사 상담을 권합니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 2. 임장 진단 ================= -->
+  <section class="view" id="view-report" role="tabpanel" aria-labelledby="tab-report" tabindex="0" hidden>
+    <div class="hero">
+      <span class="eyebrow"><svg class="ico"><use href="#i-clipboard"/></svg> 02 · 임장 · 보증보험</span>
+      <h2>1분 임장 · 보증보험 진단 리포트</h2>
+      <p>보증금과 공시가격만 넣으면 <b>HUG 전세보증보험 126% 룰</b>로 가입 가능성을 계산하고, 현장 점검 항목까지 합쳐 <b>고객에게 보낼 리포트</b>로 만들어 드립니다.</p>
+    </div>
+
+    <div class="card">
+      <form id="reportForm" novalidate>
+        <div class="field-grid">
+          <div class="field span-2">
+            <label for="rName">물건명 / 주소</label>
+            <input id="rName" type="text" placeholder="예: 포항시 북구 ○○동 123-4, ○○빌라 201호" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="rTrade">거래 형태</label>
+            <select id="rTrade">
+              <option value="jeonse">전세</option>
+              <option value="wolse">월세</option>
+              <option value="sale">매매</option>
+              <option value="commercial">상가·상업용 임대</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="rKind">물건 종류</label>
+            <select id="rKind">
+              <option value="apt">아파트</option>
+              <option value="multi">연립·다세대·빌라</option>
+              <option value="house">단독·다가구</option>
+              <option value="officetel">오피스텔(주거용)</option>
+              <option value="nonres">상가·토지·비주거</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="rDeposit"><span id="rDepositLabel">보증금</span> <span class="unit">(만원)</span></label>
+            <input id="rDeposit" type="number" inputmode="numeric" min="0" step="100" placeholder="예: 15000" />
+          </div>
+          <div class="field">
+            <label for="rOfficial">공시가격 <span class="unit">(만원)</span></label>
+            <input id="rOfficial" type="number" inputmode="numeric" min="0" step="100" placeholder="예: 18000" />
+            <p class="field-help">공동주택은 ‘공동주택가격’, 단독·다가구는 ‘개별주택가격’을 넣으세요.</p>
+          </div>
+          <div class="field">
+            <label for="rSenior">선순위 채권액 <span class="unit">(만원)</span></label>
+            <input id="rSenior" type="number" inputmode="numeric" min="0" step="100" placeholder="0" value="0" />
+            <p class="field-help">근저당 채권최고액 + 가압류 + 임차인 보증금 합계</p>
+          </div>
+          <div class="field">
+            <label for="rRent">월세 <span class="unit">(만원, 선택)</span></label>
+            <input id="rRent" type="number" inputmode="numeric" min="0" step="5" placeholder="0" value="0" />
+          </div>
+        </div>
+
+        <fieldset class="site-check">
+          <legend>현장 체크 <small>(임장에서 확인한 항목을 눌러 주세요)</small></legend>
+          <div class="site-grid" id="siteGrid"></div>
+        </fieldset>
+
+        <div class="form-actions">
+          <button class="btn btn-primary btn-lg" id="reportRun" type="submit">진단 리포트 만들기</button>
+          <p class="hint">입력한 내용은 서버로 보내지 않고 이 기기 브라우저에서만 계산합니다.</p>
+        </div>
+      </form>
+    </div>
+
+    <div class="result" id="reportResult" hidden>
+      <div class="diag-head" id="diagHead"></div>
+      <div class="card">
+        <div class="metric-list" id="metricList"></div>
+        <div class="diag-body" id="diagBody"></div>
+      </div>
+
+      <div class="report-actions">
+        <button class="btn btn-primary" id="printReport" type="button"><svg class="ico"><use href="#i-print"/></svg> 리포트 인쇄 · PDF 저장</button>
+        <button class="btn btn-ghost" data-copy="reportText" type="button"><svg class="ico"><use href="#i-copy"/></svg> 리포트 문구 복사</button>
+      </div>
+
+      <article class="sheet" id="reportSheet" aria-label="고객 전달용 리포트"></article>
+      <pre class="doc sr-doc" id="reportText" aria-hidden="true"></pre>
+
+      <div class="notice">
+        <svg class="ico"><use href="#i-info"/></svg>
+        <p>126% 룰은 <b>HUG 전세보증금반환보증</b>의 대표 심사 기준(보증금 + 선순위 채권 합계 ≤ 공시가격 × 126%)을 참고해 계산한 <b>추정치</b>입니다. 실제 가입 가능 여부는 보증기관 심사, 주택 유형, 보증금 한도, 임대인 동의, 세금 체납 등에 따라 달라질 수 있습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 3. 매물 홍보 ================= -->
+  <section class="view" id="view-promo" role="tabpanel" aria-labelledby="tab-promo" tabindex="0" hidden>
+    <div class="hero">
+      <span class="eyebrow"><svg class="ico"><use href="#i-mega"/></svg> 03 · 매물 알리기</span>
+      <h2>매물 홍보 3종 자동 생성기</h2>
+      <p>매물 정보와 장점 3개만 넣으면 <b>① 네이버 블로그 글 ② 30초 쇼츠·릴스 대본 ③ 당근·인스타 문안</b>이 한 번에 나옵니다. 세 채널에 같은 매물을 다른 말투로 올려 보세요.</p>
+    </div>
+
+    <div class="card">
+      <form id="promoForm" novalidate>
+        <div class="field-grid">
+          <div class="field span-2">
+            <label for="pName">매물명</label>
+            <input id="pName" type="text" placeholder="예: ○○동 신축 빌라 3층 남향" autocomplete="off" />
+          </div>
+          <div class="field span-2">
+            <label for="pLoc">위치 / 입지</label>
+            <input id="pLoc" type="text" placeholder="예: 포항역 도보 8분, ○○초 도보 5분, 대형마트 차량 3분" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="pArea">면적 / 층수</label>
+            <input id="pArea" type="text" placeholder="예: 전용 59㎡(17평) / 3층, 남향" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="pPrice">가격</label>
+            <input id="pPrice" type="text" placeholder="예: 전세 1억 5,000 / 월세 1,000·45" autocomplete="off" />
+          </div>
+          <div class="field span-2">
+            <label for="pPoint1">핵심 장점 1</label>
+            <input id="pPoint1" type="text" placeholder="예: 리모델링 3년차, 올수리 상태" autocomplete="off" />
+          </div>
+          <div class="field span-2">
+            <label for="pPoint2">핵심 장점 2</label>
+            <input id="pPoint2" type="text" placeholder="예: 주차 1대 고정 배정" autocomplete="off" />
+          </div>
+          <div class="field span-2">
+            <label for="pPoint3">핵심 장점 3</label>
+            <input id="pPoint3" type="text" placeholder="예: 즉시 입주 가능 / 반려동물 상담" autocomplete="off" />
+          </div>
+          <div class="field span-2">
+            <label for="pContact">문의 연락처 <span class="unit">(선택)</span></label>
+            <input id="pContact" type="text" placeholder="예: ○○공인중개사 010-0000-0000" autocomplete="off" />
+          </div>
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-primary btn-lg" type="submit">3종 콘텐츠 생성</button>
+          <p class="hint">같은 매물로 다시 생성하면 다른 표현의 버전이 나옵니다. 마음에 드는 문장만 골라 쓰세요.</p>
+        </div>
+      </form>
+    </div>
+
+    <div class="result" id="promoResult" hidden>
+      <article class="card promo-card">
+        <div class="result-head">
+          <div><span class="eyebrow eyebrow-sm">① 네이버 블로그</span><h3>검색·체류시간 노린 본문</h3><p class="result-meta" id="blogMeta"></p></div>
+          <button class="btn btn-primary btn-sm" data-copy="blogText" type="button"><svg class="ico"><use href="#i-copy"/></svg> 복사</button>
+        </div>
+        <pre class="doc" id="blogText"></pre>
+      </article>
+
+      <article class="card promo-card">
+        <div class="result-head">
+          <div><span class="eyebrow eyebrow-sm">② 30초 쇼츠 · 릴스</span><h3>3초 훅 → 핵심 → CTA 대본</h3><p class="result-meta" id="shortsMeta"></p></div>
+          <button class="btn btn-primary btn-sm" data-copy="shortsText" type="button"><svg class="ico"><use href="#i-copy"/></svg> 복사</button>
+        </div>
+        <div class="script-table" id="shortsTable"></div>
+        <pre class="doc" id="shortsText"></pre>
+      </article>
+
+      <article class="card promo-card">
+        <div class="result-head">
+          <div><span class="eyebrow eyebrow-sm">③ 당근 · 인스타</span><h3>짧고 사람 냄새 나는 문안</h3><p class="result-meta" id="localMeta"></p></div>
+          <button class="btn btn-primary btn-sm" data-copy="localText" type="button"><svg class="ico"><use href="#i-copy"/></svg> 복사</button>
+        </div>
+        <pre class="doc" id="localText"></pre>
+      </article>
+
+      <div class="result-actions">
+        <button class="btn btn-ghost" id="promoRegen" type="button">다른 표현으로 다시 생성</button>
+        <button class="btn btn-primary" id="promoCopyAll" type="button"><svg class="ico"><use href="#i-copy"/></svg> 3종 전체 복사</button>
+      </div>
+
+      <div class="notice">
+        <svg class="ico"><use href="#i-info"/></svg>
+        <p>중개사 본인이 직접 작성·게시하는 홍보 문안입니다. 허위·과장 표시(예: 실제와 다른 시설, 존재하지 않는 혜택)는 <b>공인중개사법 제25조</b> 및 표시광고법 위반이 될 수 있으니, 확인된 사실만 넣고 게시하세요.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 4. 1기 베타 ================= -->
+  <section class="view" id="view-beta" role="tabpanel" aria-labelledby="tab-beta" tabindex="0" hidden>
+    <div class="hero hero-beta">
+      <span class="eyebrow"><svg class="ico"><use href="#i-gift"/></svg> 1기 무료 베타</span>
+      <h2>지금은 전 기능 무료, 1기만 평생 50% 우대</h2>
+      <p>전국 장롱면허·초보 개업·소속 공인중개사를 위해 <b>1기 베타</b>를 엽니다. 1기에 이름을 남겨 주신 분은 Pro 출시 후 <b>평생 50% 우대</b>로 이어집니다.</p>
+    </div>
+
+    <div class="plan-grid">
+      <div class="plan plan-free">
+        <span class="plan-tag">지금 · 1기 베타</span>
+        <h3>Free</h3>
+        <p class="plan-price">0원</p>
+        <ul>
+          <li>안전 특약 문구 · 체크리스트 무제한</li>
+          <li>임장 · 보증보험 진단 리포트</li>
+          <li>매물 홍보 3종 생성</li>
+          <li>앱 설치(PWA) · 오프라인 실행</li>
+        </ul>
+        <p class="plan-note">베타 기간에는 모든 기능을 무료로 씁니다.</p>
+      </div>
+      <div class="plan plan-pro">
+        <span class="plan-tag">출시 예정</span>
+        <h3>Pro</h3>
+        <p class="plan-price">월 구독 <small>· 1기 가입자 평생 50% 우대</small></p>
+        <ul>
+          <li>무제한 리포트 저장 · 고객 발송 이력</li>
+          <li>전국 임장대행 매칭 (현장 사진·영상 리포트)</li>
+          <li>공동중개 리드 배정</li>
+          <li>매물별 홍보 문안 자동 리라이팅</li>
+        </ul>
+        <p class="plan-note">가격은 1기 의견을 모아 확정합니다. 신청자는 확정 전에 먼저 안내드립니다.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="step-head"><span class="step-no">1기</span><h3>1기 베타 명단 신청</h3></div>
+      <p class="hint">성함·연락처만 남겨 주시면 됩니다. 영업 전화는 드리지 않고, 새 기능과 우대 안내만 보내드립니다.</p>
+      <form id="betaForm" novalidate>
+        <div class="field-grid">
+          <div class="field">
+            <label for="bName">성함 <span class="req">*</span></label>
+            <input id="bName" type="text" placeholder="예: 홍길동" autocomplete="name" required />
+          </div>
+          <div class="field">
+            <label for="bOffice">사무소명 / 소속</label>
+            <input id="bOffice" type="text" placeholder="예: ○○공인중개사사무소 (또는 장롱면허)" autocomplete="organization" />
+          </div>
+          <div class="field">
+            <label for="bPhone">연락처 <span class="req">*</span></label>
+            <input id="bPhone" type="tel" inputmode="tel" placeholder="010-0000-0000" autocomplete="tel" required />
+          </div>
+          <div class="field">
+            <label for="bRegion">활동 지역</label>
+            <input id="bRegion" type="text" placeholder="예: 경북 포항" autocomplete="off" />
+          </div>
+        </div>
+        <fieldset class="interest-box">
+          <legend>관심 기능 <small>(복수 선택)</small></legend>
+          <div class="chip-group" id="interestGroup"></div>
+        </fieldset>
+        <div class="form-actions">
+          <button class="btn btn-primary btn-lg" type="submit">1기 베타 신청</button>
+          <p class="hint">서버 없이 동작하는 베타 페이지입니다. 신청 내용은 아래 <b>문자 보내기</b> 또는 <b>복사</b>로 보내 주시면 명단에 등록됩니다.</p>
+        </div>
+      </form>
+      <div class="beta-done" id="betaDone" hidden>
+        <div class="done-head"><svg class="ico"><use href="#i-check"/></svg><h3>신청 내용이 준비되었습니다</h3></div>
+        <pre class="doc" id="betaText"></pre>
+        <div class="result-actions">
+          <a class="btn btn-primary" id="betaSms" href="#">문자로 보내기</a>
+          <button class="btn btn-ghost" data-copy="betaText" type="button"><svg class="ico"><use href="#i-copy"/></svg> 내용 복사</button>
+          <a class="btn btn-ghost" href="tel:01032031347">전화 상담</a>
+        </div>
+        <p class="hint">아직 자동 전송은 되지 않습니다 — 문자 앱이 열리면 그대로 보내 주세요. 신청 내용은 이 기기에도 저장되어, 앱을 다시 열면 남아 있습니다.</p>
+      </div>
+    </div>
+
+    <div class="card contact-card">
+      <div class="step-head"><span class="step-no">문</span><h3>만든 사람 · 문의</h3></div>
+      <ul class="contact-list">
+        <li><span>운영·자문</span><b>스마트팜공인중개사사무소 · 대표 박상준</b></li>
+        <li><span>자격</span><b>공인중개사 · 대구지방법원 매수신청대리인 등록 제12-24-9호</b></li>
+        <li><span>사무소</span><b>경북 포항시 북구 칠성로 7-1, 201호</b></li>
+        <li><span>연락</span><a href="tel:01032031347">010-3203-1347</a> · <a href="sms:01032031347">문자 보내기</a></li>
+      </ul>
+      <p class="hint">이 앱은 중개사무소 실무를 돕기 위해 만든 도구이며, 특정 매물의 광고나 중개 의뢰를 받기 위한 페이지가 아닙니다.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-brand"><img src="icon-192.png" width="28" height="28" alt="" /><b>만능중개사</b><span>1기 무료 베타</span></div>
+    <p class="foot-org"><b>스마트팜공인중개사사무소</b> · 대표 박상준(공인중개사) · 대구지방법원 매수신청대리인 등록 제12-24-9호</p>
+    <p class="foot-addr">경북 포항시 북구 칠성로 7-1, 201호 · T. <a href="tel:01032031347">010-3203-1347</a></p>
+    <p class="foot-note">본 앱이 제공하는 특약 문구·진단 결과는 실무 참고 자료이며 법률 자문이 아닙니다. 계약의 최종 판단과 책임은 계약 당사자 및 중개사에게 있습니다. 입력하신 정보는 브라우저 안에서만 처리되며 서버로 전송되지 않습니다.</p>
+    <p class="foot-copy">© 2026 만능중개사 · beta 1.0</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
