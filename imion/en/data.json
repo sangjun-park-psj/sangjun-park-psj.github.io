@@ -1888,5 +1888,800 @@
    "Middle East",
    "unmanned"
   ]
+ },
+ {
+  "id": "B36",
+  "name": "Hotel and guesthouse booking SaaS with managed operations",
+  "name_ko": "K-숙박 예약·채널관리 SaaS·운영 대행 수출",
+  "cat": "B2B & Brokerage",
+  "cap": "Small",
+  "origin": "South Korea",
+  "target": "Vietnam, Thailand, Indonesia, Latin America",
+  "verified": "Verified",
+  "concept": "Sell the software and operating know-how that digitised hundreds of thousands of Korean rooms - reservation, channel management, dynamic rates, settlement - to small hotels, guesthouses and resorts in later-stage markets, delivered as SaaS plus a managed-operations service.",
+  "cases": "Yanolja passed KRW 1 trillion in revenue in 2025 (KRW 1.0292tn, +11.3%) with global transaction value of KRW 39.2tn, and its B2B enterprise solutions unit grew 20.5% to KRW 352.6bn; its hotel solutions reach about 190 countries from 69 offices in 28 countries. Yeogi Eottae posted KRW 279.4bn revenue and KRW 73.2bn operating profit (26.2% margin) in 2025 and bought Japan's Relux, a premium stay platform with 3.8 million members.",
+  "gap": "Small accommodation in Southeast Asia and Latin America still runs on phone bookings, manual OTA extranets and cash settlement, so simply adding channel management, automated pricing and mobile check-in changes revenue within weeks. Korea went through OTA, PMS, payment and settlement a generation earlier and documented the operating manuals; partnerships with the Korean platforms that already own regional assets shorten the route.",
+  "market": "Yanolja global TTV KRW 39.2tn and B2B solutions revenue KRW 352.6bn (2025). Global hotel PMS and channel-manager spend is an estimate; no official figure exists for small-accommodation digitisation in target markets.",
+  "revenue": "1) SaaS subscription per room (KRW 10-30k/month); 2) booking commission 5-10%; 3) channel-manager and pricing setup fee; 4) managed front-office and housekeeping retainer; 5) training and certification; 6) payment and settlement fees.",
+  "localize": "Licensing differs by country: Vietnam requires business registration, fire safety and foreign-guest reporting; Thailand has a hotel licence under the Hotel Act; Indonesia adds local-government permits. Check foreign ownership limits, local entity structure, payment rules, data protection and existing OTA contracts before selling.",
+  "risk": "Competition from Booking.com and Agoda, owners' low digital appetite, payment and settlement trust, currency exposure, dependence on local partners.",
+  "demand": "Owners of small hotels, guesthouses and resorts in Southeast Asia and Latin America still take bookings by phone, manage OTA extranets by hand and settle in cash. Installing channel management, automated pricing and mobile check-in changes revenue within weeks, and no local vendor installs and runs it for them.",
+  "supply": "Korea already ran this playbook at scale - OTA, PMS, payments and settlement for hundreds of thousands of rooms - and documented it as operating manuals and franchise standards. Korean platforms also hold regional assets and partner networks that shorten market entry.",
+  "package": "Accommodation operating SOP (front office, housekeeping, rates), channel-manager setup guide, standard contract and settlement rules, seasonal rate templates, training curriculum, local partner agreement.",
+  "playbook": [
+   "Survey 30 small properties in one target city (Da Nang, Nha Trang)",
+   "Approach two local partners (travel agency, PMS reseller)",
+   "Pilot 10 properties with channel-manager setup",
+   "Collect booking and revenue change data",
+   "Sign a local entity or master-distributor agreement"
+  ],
+  "checklist": [
+   "Is accommodation licensing confirmed in the target country?",
+   "Is the foreign ownership and entity structure decided?",
+   "Are settlement currency and tax treatment defined?",
+   "Are OTA contract terms checked?",
+   "Is the local partner's role and revenue share in writing?"
+  ],
+  "roadmap": [
+   "Day 0-30: 30 properties surveyed, partners contacted",
+   "Day 31-90: 10-property pilot",
+   "Day 91-180: 50 properties and a distributor"
+  ],
+  "calc": {
+   "ticket": 150000,
+   "unit": "property/month",
+   "volume": 150,
+   "var": 0.35,
+   "fixed": 3000000,
+   "note": "KRW 150k per property per month (10-room basis) across 150 properties; local support and settlement cost carried as 35% variable"
+  },
+  "heat": 4.3,
+  "tags": [
+   "hospitality SaaS",
+   "channel manager",
+   "Southeast Asia"
+  ]
+ },
+ {
+  "id": "B37",
+  "name": "Subscription laundry with doorstep pickup",
+  "name_ko": "K-생활세탁 구독·비대면 수거 수출",
+  "cat": "Retail & Unmanned",
+  "cap": "Mid",
+  "origin": "South Korea",
+  "target": "Vietnam, Indonesia, Philippines",
+  "verified": "Verified",
+  "concept": "Pick up laundry at the door, wash, dry, iron and return it, sold as a monthly subscription. The automated smart factory, subscription tiers and pickup routing are the exportable asset.",
+  "cases": "Laundrygo (Uisijoo Company, founded 2019) reached 1 million cumulative households, 4.5 million orders and 30 million garments by May 2025. Revenue grew from KRW 1.6bn in 2019 to KRW 56bn in 2024, more than 30-fold in five years; first-half 2025 revenue was KRW 32.8bn with operating losses halved to about KRW 6bn, helped by the integrated subscription plan Laundrygo X.",
+  "gap": "Southeast Asian cities are adding single-person and dual-income households fast, yet laundry still means walking to a neighbourhood shop and drying by hand. Korea's online laundry penetration is forecast to reach 20% by 2026 (Samil PwC), with pickup, delivery, subscription and automation already proven - and a hot, humid climate raises the value of automated drying.",
+  "market": "Korean laundry market KRW 4.6tn in 2024, forecast KRW 5.6tn by 2030; platform share seen rising from 4% in 2022 to 25% by 2028 (industry estimates).",
+  "revenue": "1) Monthly subscription (KRW 30-60k per household); 2) per-item cleaning; 3) B2B linen for hotels and restaurants; 4) repair and storage; 5) equipment sales and franchise; 6) laundry supplies commerce.",
+  "localize": "Check local laundry licensing, wastewater rules, employment status and payment settlement. Set damage and loss compensation limits with insurance, obtain consent for address and payment data, and contract pickup vehicles and logistics partners.",
+  "risk": "Large upfront smart-factory capex, pickup and delivery unit cost, garment damage disputes, local staffing, subscription churn.",
+  "demand": "Urban households in target markets want laundry back the same day without a shop visit, and small businesses such as guesthouses need linen service. No operator offers subscription pickup at scale, and humid climates make machine drying a real time saver.",
+  "supply": "Korea has a proven model: automated sorting and washing lines, subscription pricing, route design and quality checks, run profitably at the unit level by a company that scaled revenue 30-fold in five years.",
+  "package": "Laundry process SOP (sorting, washing, drying, inspection), subscription pricing model, pickup and delivery route design, damage and loss policy, smart-factory equipment quotation, hygiene checklist.",
+  "playbook": [
+   "Survey 300 households in one target city",
+   "Design a small pilot plant (500kg/day)",
+   "Secure two pickup and delivery partners",
+   "Reach 200 subscriptions and verify unit cost",
+   "Open a second site or franchise"
+  ],
+  "checklist": [
+   "Is laundry and wastewater licensing confirmed?",
+   "Are damage and loss rules backed by insurance?",
+   "Is pickup route unit cost calculated?",
+   "Are subscription cancellation and refund rules set?",
+   "Do local employment and safety rules apply?"
+  ],
+  "roadmap": [
+   "Day 0-30: 300 households surveyed, plant designed",
+   "Day 31-90: pilot and 200 subscriptions",
+   "Day 91-180: 1,000 households, second site"
+  ],
+  "calc": {
+   "ticket": 45000,
+   "unit": "household/month",
+   "volume": 400,
+   "var": 0.4,
+   "fixed": 8000000,
+   "note": "KRW 45k per household per month across 400 households; washing, delivery labour and chemicals carried as 40% variable"
+  },
+  "heat": 4.2,
+  "tags": [
+   "laundry",
+   "subscription",
+   "smart factory"
+  ]
+ },
+ {
+  "id": "B38",
+  "name": "Travel luggage delivery and storage network",
+  "name_ko": "K-여행 짐 배송·보관 네트워크 수출",
+  "cat": "Logistics & Real Estate",
+  "cap": "Small",
+  "origin": "South Korea",
+  "target": "Vietnam, Thailand, Taiwan, Japan",
+  "verified": "Verified",
+  "concept": "Take travellers' bags at stations, airports and hotels, deliver them to the next hotel or airport the same day, and sell locker time in between. Exclusive operating contracts with rail and airport operators are the core asset.",
+  "cases": "Zimcarry (founded 2018 in Busan) has been the exclusive KTX express-parcel operator since 2023, serving through Korail's app from about 30 directly run stores nationwide. Cumulative users passed 1 million and revenue rose from KRW 3.7bn in 2023 to KRW 7.6bn in 2025 (+29%); it launched in Da Nang, Vietnam in October 2024.",
+  "gap": "Tourist destinations across Southeast Asia, Taiwan and Japan see rising foreign arrivals but nobody solves the 'bags before check-in' problem. Korea already negotiated station and airport concessions and built storage, delivery and settlement systems plus multilingual service scripts that can be transplanted.",
+  "market": "Zimcarry revenue KRW 7.6bn (2025) with 1 million cumulative users. Korea's inbound arrivals hit 18.93 million in 2025 (Korea Tourism Organization), validating station and airport volume.",
+  "revenue": "1) Delivery KRW 10-30k per bag; 2) storage by hour and day; 3) locker installation and operation; 4) station and airport concession revenue share; 5) hotel and travel-agency referral fees; 6) advertising and partnerships.",
+  "localize": "The first gate is the concession contract with the rail or airport operator. Confirm transport and travel-agency licensing, loss and damage liability limits, customs rules for cross-border bags, data protection, and foreign card and wallet payments.",
+  "risk": "Long concession negotiations, delivery delays and losses, seasonality, staffing, dependence on local partners.",
+  "demand": "Travellers arriving before check-in and leaving after checkout waste hours carrying bags, especially users of short-term rentals without luggage rooms. Hotels and stations want to sell that time but have no operating partner.",
+  "supply": "Korea has a working network of station and airport counters, IoT lockers, same-day routing and multilingual intake, proven on 1 million users and now expanding into Vietnam.",
+  "package": "Counter SOP (intake, labelling, delivery, handover), liability and insurance rules, locker specification and installation guide, price card for storage and delivery, hotel and agency proposal, multilingual scripts.",
+  "playbook": [
+   "Map concession terms at three stations or airports",
+   "Agree delivery rates with two local logistics partners",
+   "Pilot one counter with storage and delivery",
+   "Handle 2,000 bags a month and manage loss rate",
+   "Expand to three sites with hotel partnerships"
+  ],
+  "checklist": [
+   "Is the rail or airport concession structure confirmed?",
+   "Are loss and damage limits set?",
+   "Is multilingual intake ready?",
+   "Are locker power, connectivity and security secured?",
+   "Is local transport licensing confirmed?"
+  ],
+  "roadmap": [
+   "Day 0-30: three sites surveyed, partners discussed",
+   "Day 31-90: one site pilot",
+   "Day 91-180: three sites, 2,000 bags a month"
+  ],
+  "calc": {
+   "ticket": 18000,
+   "unit": "bag",
+   "volume": 2000,
+   "var": 0.5,
+   "fixed": 4000000,
+   "note": "KRW 18k per bag across 2,000 bags a month; delivery labour and locker operation carried as 50% variable"
+  },
+  "heat": 4.1,
+  "tags": [
+   "travel logistics",
+   "luggage",
+   "tourism"
+  ]
+ },
+ {
+  "id": "B39",
+  "name": "Smart-farm package with five-year operations",
+  "name_ko": "K-스마트팜 패키지·운영 수출",
+  "cat": "F&B & Lifestyle",
+  "cap": "Mid",
+  "origin": "South Korea",
+  "target": "Saudi Arabia, Kazakhstan, Vietnam, Australia",
+  "verified": "Verified",
+  "concept": "Export greenhouse equipment, cooling, irrigation and growing software together with training and five years of managed operations, so the buyer gets produce rather than hardware.",
+  "cases": "Korea's agriculture ministry has run smart-farm package export support since 2020, building demonstration greenhouses in Kazakhstan, Vietnam and Australia and starting one in Saudi Arabia in 2025. In 2024, two of four supported consortia signed contracts worth USD 5.87m (Saudi aquaponics USD 4.83m, Vietnamese strawberry vertical farm USD 1.04m), while export and order value reached USD 240.8m across 18 orders in 12 countries - orders up from 11 and countries from 9 a year earlier.",
+  "gap": "Gulf and Central Asian governments treat food security as policy, but equipment-only deliveries are often abandoned within two to three years. Korea can package desert-grade shading and cooling, strawberry and leafy-green growing know-how and operator training, with government support covering up to 70% of a demonstration greenhouse and consortium order support.",
+  "market": "Global smart-farm market growing about 9% a year (Korean agriculture ministry). Korean smart-farm export and order value USD 240.8m in 2024 across 18 orders and 12 countries.",
+  "revenue": "1) Turnkey construction and equipment; 2) annual operations fee; 3) growing technology consulting; 4) training and staff dispatch; 5) seed, nutrient and consumables supply; 6) produce distribution commission.",
+  "localize": "Confirm agricultural import licensing, plant quarantine, power and water infrastructure and foreign investment rules. Fix the liability boundary for crop failure and performance guarantees in the contract, and link to local government subsidy programmes where possible.",
+  "risk": "Turnkey contract delays, climate and disease failure, shipping and customs, budget changes, after-sales staffing.",
+  "demand": "Desert and tropical governments need yield per litre and per kWh, not demo hardware. Buyers want a partner who stays to operate and train, because a greenhouse without an operator is a write-off within two years.",
+  "supply": "Korean consortia combine greenhouse structures, climate control, growing recipes for strawberry and leafy greens, and operator training, plus a government programme that shares demonstration cost and opens buyer networks.",
+  "package": "Climate-specific greenhouse design templates (desert, hot-humid, cold), crop manuals, operator training course, maintenance and spare-parts plan, bid proposal tied to subsidy, performance metrics.",
+  "playbook": [
+   "Contact government and buyers in one target country",
+   "Design and quote a 1,000 sqm demonstration greenhouse",
+   "Apply to the ministry consortium programme",
+   "Run a six-month trial and collect yield data",
+   "Sign the main contract with five-year operations"
+  ],
+  "checklist": [
+   "Are import, quarantine and power conditions checked?",
+   "Is crop-failure liability defined?",
+   "Is operator training and dispatch planned?",
+   "Is the spare-parts supply chain secured?",
+   "Are subsidy conditions met?"
+  ],
+  "roadmap": [
+   "Day 0-90: buyer contact and greenhouse design",
+   "Day 91-270: trial growing and data",
+   "Day 271-540: main contract and operations"
+  ],
+  "calc": {
+   "ticket": 30000000,
+   "unit": "house",
+   "volume": 1,
+   "var": 0.6,
+   "fixed": 5000000,
+   "note": "KRW 30m demonstration greenhouse, one per year; equipment and construction cost carried as 60% variable. Turnkey contracts are far larger."
+  },
+  "heat": 4.0,
+  "tags": [
+   "smart farm",
+   "turnkey",
+   "Middle East"
+  ]
+ },
+ {
+  "id": "B40",
+  "name": "B2B food-supply marketplace with cold-chain consolidation",
+  "name_ko": "K-B2B 식자재 오픈마켓 운영 모델 수출",
+  "cat": "B2B & Brokerage",
+  "cap": "Mid",
+  "origin": "South Korea",
+  "target": "Vietnam, Indonesia, Philippines",
+  "verified": "Verified",
+  "concept": "Restaurants and canteens compare and order from many wholesalers in one app and receive a single consolidated cold-chain delivery the next morning. Platform operation plus logistics integration is the export.",
+  "cases": "Marketboro's Sikbom reached KRW 234.1bn GMV in 2025 (+52%) from KRW 56bn in 2023 - roughly four times in two years. Members grew from 80,000 to 230,000, listed products reach 200,000, cumulative GMV is KRW 13tn, and majority owner CJ Freshway runs consolidated delivery from 23 cold-chain hubs (13,000 consolidated deliveries in June 2026, +117%).",
+  "gap": "Southeast Asian restaurant owners still walk the dawn market or phone several wholesalers because no platform compares prices and consolidates delivery. Korea proved the model in a KRW 43tn food-service distribution market, including prepayment discipline (14%) replacing credit accounts.",
+  "market": "Korean food-service distribution KRW 43tn, of which independent restaurants are about KRW 30tn (Kiwoom Securities). Sikbom GMV KRW 234.1bn in 2025.",
+  "revenue": "1) Marketplace commission 5-12%; 2) consolidated delivery fee; 3) advertising and placement; 4) demand and price data reports; 5) ordering and inventory SaaS; 6) payment and credit facilitation.",
+  "localize": "Confirm food distribution and e-commerce licensing, cold-chain facility standards, origin labelling and foreign investment limits in distribution. Design settlement cycles and tax invoicing before recruiting sellers.",
+  "risk": "Cold-chain capex, seller recruitment and settlement trust, credit traditions, price wars, food safety incidents.",
+  "demand": "Independent restaurants order from many wholesalers by phone, cannot compare prices and receive deliveries at different hours. A single app with next-morning consolidated delivery cuts both purchase price and staff time.",
+  "supply": "Korea's marketplace has 230,000 members, 200,000 SKUs and a cold-chain partner with 23 hubs, plus documented seller onboarding, settlement and food-safety processes that can be localised.",
+  "package": "Platform SOP (seller onboarding, listing, settlement), cold-chain delivery design, food-safety checklist, ordering SaaS requirements, seller recruitment kit, settlement and tax guide.",
+  "playbook": [
+   "Survey 100 restaurants and 20 wholesalers in one city",
+   "Secure one cold room and a delivery partner",
+   "Pilot with 10 sellers and 2,000 SKUs",
+   "Reach 100 consolidated deliveries a day",
+   "Expand to a second city and verify take rate"
+  ],
+  "checklist": [
+   "Are food distribution and e-commerce licences confirmed?",
+   "Can cold-chain temperature be logged?",
+   "Are seller settlement and return rules set?",
+   "Is there a food incident response process?",
+   "Are foreign investment limits checked?"
+  ],
+  "roadmap": [
+   "Day 0-60: 100 restaurants surveyed, cold room secured",
+   "Day 61-180: 10 sellers, pilot",
+   "Day 181-360: 100 deliveries a day, second city"
+  ],
+  "calc": {
+   "ticket": 120000,
+   "unit": "order",
+   "volume": 900,
+   "var": 0.82,
+   "fixed": 12000000,
+   "note": "KRW 120k per order across 900 monthly orders; goods cost and logistics settlement carried as 82% variable (platform keeps 18%)"
+  },
+  "heat": 4.3,
+  "tags": [
+   "food supply",
+   "B2B",
+   "cold chain"
+  ]
+ },
+ {
+  "id": "B41",
+  "name": "Indoor playground and kids cafe franchise",
+  "name_ko": "K-실내놀이터·키즈카페 프랜차이즈 수출",
+  "cat": "F&B & Lifestyle",
+  "cap": "Mid",
+  "origin": "South Korea",
+  "target": "Vietnam, Indonesia, Mongolia, Middle East",
+  "verified": "Verified",
+  "concept": "Open indoor playgrounds with jungle gyms, trampolines and activity zones inside malls and housing complexes, and franchise the safety standards, play content, pricing and operating manuals.",
+  "cases": "Korean indoor playgrounds (other amusement facilities) grew from 61 in 2013 to 2,280 in 2022, with annual revenue rising from KRW 31.8bn to KRW 244.3bn and visits from 8.15m to 21.77m (Ministry of Culture survey). Market leader Playtime posted KRW 63.6bn revenue and KRW 6.8bn operating profit in 2023 (+10% and +277%), and 42 kids-cafe franchise brands run 748 outlets (2025 disclosure documents).",
+  "gap": "Middle-class families in Southeast Asia and the Gulf have few safe places to leave children while shopping, and ten-pocket spending - ten relatives paying for one child - grows regardless of birth rates. Korea grew kids cafes even while its birth rate fell, and has the safety, play and pricing manuals to show for it.",
+  "market": "2,280 Korean indoor playgrounds with KRW 244.3bn annual revenue (2022). Kids-cafe franchises: 748 outlets, median average revenue KRW 137m per outlet (2024 results).",
+  "revenue": "1) Franchise and training fees; 2) play equipment and interior supply; 3) monthly royalty 3-5% of sales; 4) admission and activity programmes; 5) food and beverage; 6) parties and group bookings.",
+  "localize": "Confirm amusement-facility registration and periodic inspection, child safety and insurance, fire and evacuation standards, and food-service licensing. Equipment may need EN or ASTM safety certification, and staff need child-abuse background checks.",
+  "risk": "Falling birth rates, safety incidents, mall landlord competition, KRW 100-200m fit-out payback, seasonality.",
+  "demand": "Malls and housing complexes in target cities want family dwell time, and parents want a clean, supervised indoor space. No local operator offers a documented safety and play programme that landlords can trust.",
+  "supply": "Korean operators run thousands of playgrounds under inspection regimes, with age-based play content, staffing ratios, pricing tiers and franchise systems already written down.",
+  "package": "Play layout and circulation design, safety inspection sheet (daily, weekly, monthly), pricing and membership design, staff training course, franchise agreement and royalty rules, opening checklist.",
+  "playbook": [
+   "Survey three malls and five housing complexes",
+   "Approach two local partners in retail and real estate",
+   "Open one 600 sqm flagship",
+   "Collect monthly visits and repeat rate",
+   "Recruit three franchisees and transfer the safety manual"
+  ],
+  "checklist": [
+   "Is amusement-facility and fire licensing confirmed?",
+   "Is equipment safety certified?",
+   "Is child accident insurance in place?",
+   "Are staff background checks done?",
+   "Is a franchise disclosure document prepared?"
+  ],
+  "roadmap": [
+   "Day 0-60: site survey and partner talks",
+   "Day 61-180: flagship opening",
+   "Day 181-360: three franchisees"
+  ],
+  "calc": {
+   "ticket": 25000,
+   "unit": "visit",
+   "volume": 3000,
+   "var": 0.35,
+   "fixed": 15000000,
+   "note": "KRW 25k admission across 3,000 monthly visits; staff, rent and maintenance carried as KRW 15m fixed"
+  },
+  "heat": 3.9,
+  "tags": [
+   "kids cafe",
+   "franchise",
+   "indoor play"
+  ]
+ },
+ {
+  "id": "B42",
+  "name": "Telemedicine and prescription delivery platform",
+  "name_ko": "K-비대면 진료·약 배송 플랫폼 운영 수출",
+  "cat": "Senior & Health",
+  "cap": "Mid",
+  "origin": "South Korea",
+  "target": "Indonesia, Vietnam, Philippines",
+  "verified": "Verified",
+  "concept": "Consult a doctor in-app, send the prescription to a pharmacy and have medicine delivered or picked up. Regulatory navigation, pharmacy networks and prescription logistics are the exportable assets.",
+  "cases": "Dr. Now handled 1.68 million consultations in 2025, more than double the 800,000 of 2024 and its highest annual figure, now averaging over 200,000 a month. It works with 6,200 partner clinics and pharmacies, prescriptions were filled at 23,930 pharmacies (over 90% of Korean pharmacies), and the app has 7.5 million downloads and 6.5 million monthly users.",
+  "gap": "Indonesia, Vietnam and the Philippines have low access to doctors across islands and archipelagos, while pharmacies still process prescriptions on paper. Korea went from regulatory sandbox to pilot scheme to institutionalisation and built the identity verification, prescription transfer and medicine delivery operations that can be transferred.",
+  "market": "Dr. Now: 1.68m consultations in 2025, 200,000 a month. Telemedicine market size in target countries varies widely with regulation, so no reliable regional figure exists.",
+  "revenue": "1) Consultation referral fee; 2) medicine delivery and pickup fee; 3) clinic and pharmacy advertising; 4) supplements and device commerce; 5) insurer partnerships; 6) corporate health programmes.",
+  "localize": "Telemedicine permission ranges from prohibited to restricted to allowed. Check medical advertising rules, whether medicine delivery is legal, whether electronic prescriptions are recognised, and health-data law before entering - and start where telemedicine is permitted.",
+  "risk": "Regulatory prohibition or change, medical liability, cold chain for medicine, clinic and pharmacy participation, payment and insurance links.",
+  "demand": "Patients outside major cities wait days for a specialist and travel hours for a repeat prescription. Pharmacies want prescription volume but have no digital channel, and employers want to cut sick-leave days.",
+  "supply": "Korea operates the full chain - identity verification, video consultation, electronic prescription, pharmacy dispensing and delivery - at 200,000 consultations a month, under rules that forced the operating discipline now required elsewhere.",
+  "package": "Regulatory matrix by country (telemedicine, medicine delivery), identity and prescription-transfer design, pharmacy network agreement, delivery and storage SOP, medical incident protocol, privacy policy.",
+  "playbook": [
+   "Map telemedicine rules in three target countries",
+   "Approach a pharmacy chain and hospital in a permitted country",
+   "Run 1,000 pilot consultations with delivery",
+   "Collect repeat-consultation and delivery-completion data",
+   "Expand city by city with insurer partnerships"
+  ],
+  "checklist": [
+   "Is telemedicine legally permitted for the model?",
+   "Is medicine delivery allowed?",
+   "Is medical liability and insurance defined?",
+   "Are health-data safeguards in place?",
+   "Is identity and prescription fraud prevention working?"
+  ],
+  "roadmap": [
+   "Day 0-60: regulatory mapping in three countries",
+   "Day 61-180: 1,000 consultations in one country",
+   "Day 181-360: city expansion"
+  ],
+  "calc": {
+   "ticket": 15000,
+   "unit": "consultation",
+   "volume": 8000,
+   "var": 0.55,
+   "fixed": 12000000,
+   "note": "KRW 15k per consultation and delivery, 8,000 a month; doctor and pharmacy settlement carried as 55% variable"
+  },
+  "heat": 4.2,
+  "tags": [
+   "telemedicine",
+   "pharmacy",
+   "healthcare"
+  ]
+ },
+ {
+  "id": "B43",
+  "name": "Funeral and memorial service plan (mutual-aid model)",
+  "name_ko": "K-장례·추모 토탈 서비스(상조 모델) 수출",
+  "cat": "F&B & Lifestyle",
+  "cap": "Mid",
+  "origin": "South Korea",
+  "target": "Vietnam, Indonesia, Thailand",
+  "verified": "Verified",
+  "concept": "Sell a monthly funeral and memorial plan in advance, then run the funeral with standard procedures, vehicles, facilities and settlement. Prepaid consumer protection and a standard funeral manual are the product.",
+  "cases": "Korea's prepaid funeral market had 9.6 million members and KRW 10.33tn in prepayments as of March 2025, up 680,000 members and KRW 886bn in a year (Fair Trade Commission). Providers fell to 76 and the top 15 hold 88.6% of members; Preedlife reports 65% of customers using conversion benefits chose travel packages, showing the plan extends beyond funerals into lifetime services.",
+  "gap": "Cities in Vietnam, Indonesia and Thailand are losing the space and labour for traditional funerals as households shrink, yet nobody offers transparent pricing, standard procedures and post-service settlement. Korea already has the prepayment protection framework (deposits, guarantee associations) and funeral director training.",
+  "market": "9.6 million Korean members and KRW 10.33tn prepayments (2025, FTC). Funeral market size in target countries is not officially measured.",
+  "revenue": "1) Monthly plan contributions; 2) funeral execution per case; 3) memorial and columbarium services; 4) conversion benefits (travel, wedding, health check); 5) casket and supply margins; 6) insurance and bank partnerships.",
+  "localize": "Funeral, cremation and burial rules follow religion and local law, and prepaid plans may fall under financial consumer protection. Check mortuary hygiene standards, funeral worker qualifications and how prepayments must be protected before selling.",
+  "risk": "Prepaid regulation and capital protection, religious and customary differences, trust building over years, reputational collapse from a single failure, partner dependence.",
+  "demand": "Urban families cannot hold multi-day funerals at home, and migrant workers cannot return quickly. They need a fixed price, a single contact and someone who handles paperwork - exactly what a plan provides.",
+  "supply": "Korea runs the whole chain under a prepayment protection law, with standard procedures by religion, trained funeral directors and conversion benefits that keep the plan relevant for decades.",
+  "package": "Standard funeral procedure by religion, prepayment protection and settlement design, funeral director training, supply chain, conversion benefit catalogue, consumer terms and refund rules.",
+  "playbook": [
+   "Research funeral practice and regulation in one country",
+   "Approach two local funeral firms and an insurer",
+   "Pilot a low monthly plan with 1,000 sign-ups",
+   "Execute 30 funerals and record satisfaction",
+   "Expand city by city with conversion benefits"
+  ],
+  "checklist": [
+   "Are local funeral and cremation rules confirmed?",
+   "Is prepayment protection designed?",
+   "Are funeral staff trained and certified?",
+   "Do terms and refunds match local consumer law?",
+   "Is the supply chain secured?"
+  ],
+  "roadmap": [
+   "Day 0-60: practice research and partners",
+   "Day 61-180: 1,000 plan sign-ups",
+   "Day 181-360: city expansion"
+  ],
+  "calc": {
+   "ticket": 30000,
+   "unit": "plan/month",
+   "volume": 500,
+   "var": 0.3,
+   "fixed": 5000000,
+   "note": "KRW 30k monthly plan across 500 plans; recruitment and administration carried as 30% variable"
+  },
+  "heat": 3.8,
+  "tags": [
+   "funeral",
+   "prepaid",
+   "memorial"
+  ]
+ },
+ {
+  "id": "B44",
+  "name": "Taekwondo and youth sports academy franchise",
+  "name_ko": "K-태권도·예체능 교육 프랜차이즈 수출",
+  "cat": "F&B & Lifestyle",
+  "cap": "Small",
+  "origin": "South Korea",
+  "target": "Vietnam, Indonesia, Central Asia",
+  "verified": "Verified",
+  "concept": "Package the taekwondo studio as a youth development service - character, fitness and confidence, not just kicks - and franchise the curriculum, instructor training, belt promotions and parent communication.",
+  "cases": "Korean studios peaked at 10,078 registered dojangs in 2019 and fell to 9,359 in 2025, while annual belt examinations dropped from 420,000-440,000 in 2022-2024 to 315,000 in 2025 (Kukkiwon, Korea Taekwondo Association). The government's 4th Taekwondo Promotion Plan (2024-2028) makes start-up instructor dispatch, country-specific programmes and studio management consulting official policy.",
+  "gap": "Korea's market shrinks with its birth rate, but middle-class families in Vietnam, Indonesia and Central Asia keep opening studios as K-culture and child education spending rise. Korea built the curriculum, belt system, instructor training and parent management across 10,000 studios, and government programmes offset part of the cost of going abroad.",
+  "market": "9,359 registered Korean studios (2025) and 315,000 annual examinations. Overseas taekwondo practitioner numbers are not officially counted.",
+  "revenue": "1) Franchise and training fees; 2) instructor dispatch and training; 3) uniform, gear and equipment supply; 4) belt examination fees; 5) curriculum licensing (books, video); 6) after-school and group programmes.",
+  "localize": "Check private academy and sports facility licensing, child-safety registration and the visa status of foreign instructors. Align belt promotion with the national association and Kukkiwon, and respect local rules on advertising to parents.",
+  "risk": "Instructor recruitment and churn, price competition, visa issues, birth rates falling in some markets, brand trust.",
+  "demand": "Parents want structured after-school activity with measurable progress and discipline, and landlords want tenants that fill afternoon hours. Local instructors lack a curriculum that keeps students for years.",
+  "supply": "Korea has a complete system: age-graded curriculum, instructor certification, belt examinations, parent communication scripts and studio opening checklists, refined across thousands of locations.",
+  "package": "Age and level curriculum, instructor training course, belt examination standards, parent consultation scripts, studio opening checklist, franchise agreement.",
+  "playbook": [
+   "Survey 10 existing studios and 50 parents in one city",
+   "Select and train five local instructors",
+   "Open one 300 sqm flagship",
+   "Reach 100 students and check renewal rate",
+   "Sign three franchisees with equipment supply"
+  ],
+  "checklist": [
+   "Is academy and sports-facility licensing confirmed?",
+   "Are instructor visas secured?",
+   "Is the belt system aligned with the local association?",
+   "Is child accident insurance in place?",
+   "Are refund and cancellation rules written?"
+  ],
+  "roadmap": [
+   "Day 0-60: market survey and five instructors",
+   "Day 61-180: flagship with 100 students",
+   "Day 181-360: three franchisees"
+  ],
+  "calc": {
+   "ticket": 120000,
+   "unit": "student/month",
+   "volume": 100,
+   "var": 0.45,
+   "fixed": 4000000,
+   "note": "KRW 120k per student per month across 100 students; instructor and rent costs carried as fixed and variable"
+  },
+  "heat": 3.9,
+  "tags": [
+   "taekwondo",
+   "education",
+   "franchise"
+  ]
+ },
+ {
+  "id": "B45",
+  "name": "E-commerce fulfilment (3PL) operations and WMS",
+  "name_ko": "K-풀필먼트 3PL 운영·시스템 수출",
+  "cat": "Logistics & Real Estate",
+  "cap": "Mid",
+  "origin": "South Korea",
+  "target": "Vietnam, Indonesia, Thailand",
+  "verified": "Verified",
+  "concept": "Run the inbound, storage, picking, packing, dispatch and returns for e-commerce sellers, and sell the WMS, inventory and carrier integration with seven-day delivery as one package.",
+  "cases": "CJ Logistics' The Fulfill grew volume 20% year on year in first-half 2025, with revenue of KRW 155.5bn (+14%) and a 61.9% jump in client count led by small sellers, from 12 centres totalling 350,000 sqm at the end of 2024, combined with its seven-day delivery service. Coupang's logistics arms posted around KRW 8tn in 2024 revenue, showing how far fulfilment scale can go.",
+  "gap": "Southeast Asian e-commerce grows fast, but small sellers compete for capacity at large providers and many fail on unit cost and operations. Korea went through a fulfilment shakeout and learned that routing data, demand forecasting and service-level discipline matter more than floor space - a system that can be sold with the WMS.",
+  "market": "Korean e-commerce fulfilment first-half revenue KRW 155.5bn (CJ Logistics). Global fulfilment spend is an estimate; seller logistics demand in target markets is rising quickly.",
+  "revenue": "1) Storage per pallet and sqm; 2) outbound handling fee per order; 3) inbound and inspection; 4) returns processing; 5) WMS subscription; 6) carrier integration and last-mile brokerage.",
+  "localize": "Confirm warehouse and freight licensing, fire and hazardous-goods rules and foreign investment limits in logistics. Clarify marketplace intermediary versus seller liability, recipient data processing and customs and VAT treatment.",
+  "risk": "Low utilisation and price wars, peak staffing, inventory loss and delivery-delay liability, upfront capex, platform dependence.",
+  "demand": "Small sellers cannot build their own warehouse and cannot get good rates from large providers, so orders arrive late and returns pile up. They need storage, pick-and-pack and a system that shows stock in real time.",
+  "supply": "Korea operates multi-client fulfilment centres with WMS, carrier integration and seven-day delivery, plus documented picking routes and peak plans learned through a market shakeout.",
+  "package": "Centre layout and routing design, WMS requirements and rollout guide, SLA and liability rules, peak-season manual, seller onboarding kit, staff training.",
+  "playbook": [
+   "Survey 50 sellers and their order volume",
+   "Lease one 3,000 sqm centre and fit it out",
+   "Pilot 10 sellers at 1,000 orders a day",
+   "Produce SLA and mis-ship data",
+   "Sell WMS subscriptions and open a second centre"
+  ],
+  "checklist": [
+   "Are warehouse and transport licences confirmed?",
+   "Are foreign investment limits checked?",
+   "Are inventory loss and delay liabilities defined?",
+   "Is peak staffing planned?",
+   "Is recipient data processing agreed?"
+  ],
+  "roadmap": [
+   "Day 0-60: 50 sellers surveyed, centre secured",
+   "Day 61-180: 1,000 orders a day pilot",
+   "Day 181-360: 5,000 orders a day, second centre"
+  ],
+  "calc": {
+   "ticket": 900,
+   "unit": "order",
+   "volume": 60000,
+   "var": 0.62,
+   "fixed": 25000000,
+   "note": "KRW 900 per outbound order across 60,000 monthly orders; labour, packaging and carrier settlement carried as 62% variable"
+  },
+  "heat": 4.1,
+  "tags": [
+   "fulfilment",
+   "3PL",
+   "e-commerce"
+  ]
+ },
+ {
+  "id": "B46",
+  "name": "Medical tourism coordination and patient acquisition",
+  "name_ko": "K-의료관광 코디네이터·환자 유치 수출",
+  "cat": "Senior & Health",
+  "cap": "Small",
+  "origin": "South Korea",
+  "target": "Southeast Asia, Central Asia, Mongolia",
+  "verified": "Verified",
+  "concept": "Bring patients to Korean hospitals and handle interpretation, scheduling, accommodation, escort and settlement, exporting the registered facilitator model with local partners.",
+  "cases": "Foreign patients in Korea passed 2.01 million in 2025 for the first time, with dermatology at 62.9% and Seoul at 87.2%; foreign medical spending reached KRW 1.4tn (dermatology KRW 585.5bn, plastic surgery KRW 359.4bn). A facilitator can register with a KRW 100m guarantee insurance, KRW 100m capital and a Korean office; Mediround started on the ground in 2009 and became a ministry-registered facilitator with ISO 9001.",
+  "gap": "Patients from Southeast Asia and Central Asia want Korean dermatology and health screening but are blocked by language, booking, deposits and follow-up. Korea has a registration system and interpretation and settlement manuals, while regional hospitals lack any acquisition channel - a gap a hospital-plus-partner combination can fill.",
+  "market": "2.01 million foreign patients and KRW 1.4tn in medical spending (2025, Ministry of Health and Welfare), within a KRW 12.5tn medical tourism spend.",
+  "revenue": "1) Hospital referral fee 10-20%; 2) interpretation and escort day rate; 3) accommodation and transport package margin; 4) deposit and settlement handling; 5) follow-up video consultation subscription; 6) local marketing services.",
+  "localize": "Register as a foreign-patient facilitator and follow medical advertising rules, including restrictions on before-and-after imagery. Obtain consent for cross-border health data, define deposit and refund terms, and put partner commissions in writing.",
+  "risk": "Medical incident liability, advertising enforcement, patient no-shows and deposit disputes, hospital fee pressure, currency and visas.",
+  "demand": "Patients want a single trusted contact who speaks their language, books the clinic, arranges the hotel and stays reachable after surgery. Hospitals outside Seoul have capacity but no overseas pipeline.",
+  "supply": "Korea's registered facilitator system, interpretation and escort manuals, deposit handling and follow-up programmes were built over more than a decade and can be licensed to partners.",
+  "package": "Facilitator registration checklist, hospital agreement with fees and settlement, interpretation and escort manual, deposit and refund rules, advertising compliance guide, follow-up programme.",
+  "playbook": [
+   "Survey 100 prospective patients in one country",
+   "Contract two regional hospitals and two local agents",
+   "Pilot 30 patients",
+   "Measure satisfaction, return and referral rates",
+   "Register as a facilitator or expand partners"
+  ],
+  "checklist": [
+   "Are facilitator registration requirements met?",
+   "Does advertising comply with medical rules?",
+   "Is cross-border health data consent obtained?",
+   "Are deposit and refund terms clear?",
+   "Is the incident protocol agreed with hospitals?"
+  ],
+  "roadmap": [
+   "Day 0-60: demand survey and two hospitals",
+   "Day 61-180: 30-patient pilot",
+   "Day 181-360: 30 patients a month across two countries"
+  ],
+  "calc": {
+   "ticket": 3000000,
+   "unit": "patient",
+   "volume": 10,
+   "var": 0.45,
+   "fixed": 3000000,
+   "note": "KRW 3m treatment value per patient shown as ticket; interpretation, escort and marketing carried as 45% variable"
+  },
+  "heat": 4.0,
+  "tags": [
+   "medical tourism",
+   "facilitator",
+   "regional hospitals"
+  ]
+ },
+ {
+  "id": "B47",
+  "name": "Shared parking and unmanned parking-control platform",
+  "name_ko": "K-공유주차·주차관제 플랫폼 수출",
+  "cat": "Logistics & Real Estate",
+  "cap": "Small",
+  "origin": "South Korea",
+  "target": "Vietnam, Indonesia, India",
+  "verified": "Verified",
+  "concept": "Let drivers book and pay for idle parking spaces in-app and cut operating labour with unmanned control - plate recognition and cloud settlement. Korea's answer to urban parking scarcity, transplanted.",
+  "cases": "Modu Parking (SOCAR) reached 4,600 partner car parks and 5.5 million cumulative members, with KRW 60bn in parking transactions in 2025 (+28.7%); car parks joining its revenue-optimisation service average KRW 780,000 a month. NHN's iPARKING manages 8,800 parking sites and 1.6 million vehicle entries a day, targeting KRW 100bn revenue in 2025.",
+  "gap": "Cities in Southeast Asia and India face exploding parking demand with cash collection, manual tickets and rampant illegal parking. Korea validated unmanned settlement, plate recognition, partner sales and revenue consulting, and can sell equipment together with operations.",
+  "market": "Modu Parking KRW 60bn transactions (2025); iPARKING 8,800 sites and 1.6 million daily entries. Target-market parking spend is estimated city by city.",
+  "revenue": "1) Brokerage commission; 2) unmanned control equipment and installation; 3) cloud management subscription; 4) revenue-optimisation consulting; 5) advertising; 6) managed parking operations.",
+  "localize": "Check local parking ordinances and traffic law, restrictions on non-parking use of ancillary parking, and the legal basis for collecting fees. Define plate-data processing, accident and theft liability, foreign investment and equipment import duty.",
+  "risk": "Landlord recruitment, illegal occupancy and non-payment, equipment failure and after-sales, partner operating capability, cash habits.",
+  "demand": "Building owners have empty spaces for most of the day, and drivers circle blocks looking for a space. Neither side has a way to transact, and the building owner has no idea what the space could earn.",
+  "supply": "Korean platforms run thousands of partner sites with plate recognition, cloud settlement and monthly revenue reports, plus a consulting playbook that raises per-space income measurably.",
+  "package": "Unmanned control specification and installation guide, partner contract and settlement rules, revenue-optimisation methodology, plate-data policy, operating SOP for faults and complaints, pricing design.",
+  "playbook": [
+   "Survey parking demand and rates in one city",
+   "Sign 10 partner sites (buildings, hotels)",
+   "Install unmanned control at three sites",
+   "Use monthly settlement reports to reach 30 sites",
+   "Shift revenue to equipment sales and SaaS"
+  ],
+  "checklist": [
+   "Are local parking ordinances and fee basis confirmed?",
+   "Is plate-data processing defined?",
+   "Is equipment after-sales covered?",
+   "Are accident and theft liabilities written?",
+   "Is import duty calculated?"
+  ],
+  "roadmap": [
+   "Day 0-60: market survey and 10 partners",
+   "Day 61-180: three unmanned sites",
+   "Day 181-360: 30 sites and equipment sales"
+  ],
+  "calc": {
+   "ticket": 9000,
+   "unit": "transaction",
+   "volume": 4000,
+   "var": 0.7,
+   "fixed": 2000000,
+   "note": "KRW 9k per parking transaction across 4,000 monthly transactions; car-park settlement carried as 70% variable"
+  },
+  "heat": 3.9,
+  "tags": [
+   "shared parking",
+   "parking control",
+   "urban"
+  ]
+ },
+ {
+  "id": "B48",
+  "name": "Car service and maintenance network franchise",
+  "name_ko": "K-자동차 정비·검사 네트워크 수출",
+  "cat": "B2B & Brokerage",
+  "cap": "Mid",
+  "origin": "South Korea",
+  "target": "Vietnam, Indonesia, Middle East",
+  "verified": "Verified",
+  "concept": "Standardise oil, tyre and brake service with fixed processes and transparent prices, franchise the network, and supply parts, technician training and a booking system.",
+  "cases": "Hyundai's Bluehands ran 1,224 franchise outlets with no company-owned stores at the end of 2024, the largest network among Korean automotive franchise brands, while SK Speedmate operates 571 stores with FY2024 revenue of KRW 356bn and 100 million cumulative visits. Kia's AutoQ combines 18 company centres with about 800 partners and specialises in EV and high-voltage battery service.",
+  "gap": "Vehicle ownership is rising fast in Vietnam and Indonesia, but parts and labour pricing opacity pushes customers to official dealers. Korea built trust through franchise standards, parts supply and technician training, and the same system now covers used cars and EV service.",
+  "market": "Korean automotive aftermarket about KRW 100tn (2023), with service alone above KRW 1tn. Bluehands 1,224 outlets, Speedmate 571.",
+  "revenue": "1) Franchise and training fees; 2) parts and consumables margin; 3) standard labour fee share; 4) booking and service-history SaaS; 5) warranty and membership products; 6) fleet management.",
+  "localize": "Confirm vehicle repair business registration, waste oil and battery disposal, parts import and certification, and technician qualification rules. State workmanship warranty and labour pricing in the contract.",
+  "risk": "Parts supply and inventory, technician training, franchise quality variance, EV capability, competition from official dealers.",
+  "demand": "Drivers cannot tell whether a quote is fair, so they overpay at dealers or avoid service. Fleet owners need one partner with consistent pricing and records across locations.",
+  "supply": "Korea runs 1,800-plus branded service points with standard processes, parts distribution and technician training, and the brands publish labour and parts pricing to build trust.",
+  "package": "Standard service process by vehicle and item, labour and parts price list, technician training course, booking and history system requirements, franchise agreement and quality rules, waste disposal manual.",
+  "playbook": [
+   "Survey 20 repair shops and 100 drivers",
+   "Secure two parts suppliers and design training",
+   "Open one 600 sqm flagship",
+   "Service 500 cars a month and check repeat rate",
+   "Sign five franchisees with parts supply"
+  ],
+  "checklist": [
+   "Is repair-business registration and waste disposal confirmed?",
+   "Are parts import and certification checked?",
+   "Are workmanship and warranty rules set?",
+   "Is technician training in place?",
+   "Are labour and parts prices published?"
+  ],
+  "roadmap": [
+   "Day 0-60: survey and parts suppliers",
+   "Day 61-180: flagship with 500 cars a month",
+   "Day 181-360: five franchisees"
+  ],
+  "calc": {
+   "ticket": 150000,
+   "unit": "car",
+   "volume": 500,
+   "var": 0.6,
+   "fixed": 12000000,
+   "note": "KRW 150k per car across 500 cars a month; parts cost and labour carried as 60% variable"
+  },
+  "heat": 3.8,
+  "tags": [
+   "car service",
+   "franchise",
+   "aftermarket"
+  ]
+ },
+ {
+  "id": "B49",
+  "name": "Senior residence operations as a managed service",
+  "name_ko": "K-시니어 레지던스 운영 모델 수출",
+  "cat": "Logistics & Real Estate",
+  "cap": "Mid",
+  "origin": "South Korea",
+  "target": "Thailand, Vietnam, Indonesia",
+  "verified": "Verified",
+  "concept": "Export the operating manual and staff training for rental senior housing - meals, cleaning, safety checks, health management and programmes - as a management contract with local developers and hospitals.",
+  "cases": "Korea has 10.51 million people aged 65+ but only 40 senior welfare housing complexes with 9,006 units, a supply ratio near 0.1% versus 2.0% in Japan and 4.8% in the US. Private rental units run KRW 180-400m deposits with KRW 2.02-3.62m monthly fees, and the government is revisiting sale-type supply and a 'silver stay' pilot; weak service standards are cited as the core market failure.",
+  "gap": "Thailand and Vietnam age quickly and attract retiree migration, but have no operating standards or trained staff. Korea combines care, meals, safety checks and programmes into a documented service, with 912 continuing-education institutions for care workers, so it can sell operations rather than buildings.",
+  "market": "40 Korean senior complexes with 9,006 units, 0.1% supply ratio (2025); private deposit KRW 180-400m and monthly fee KRW 2.02-3.62m. Target-market senior housing is an estimate.",
+  "revenue": "1) Management fee per unit per month; 2) opening consulting and staff training; 3) meal, cleaning and safety-check fees; 4) health and rehabilitation programmes; 5) resident acquisition services; 6) resident and care-record SaaS.",
+  "localize": "Senior housing and care licensing differs by country, and foreign operating entities and land ownership are often restricted. Address health data, fall and pressure-ulcer liability, and food hygiene in contracts and manuals.",
+  "risk": "Real estate development risk, resident acquisition and brand trust, staff training, incidents and disputes, currency and political risk.",
+  "demand": "Developers can build but cannot operate, and families want meals, safety checks and health monitoring without moving abroad. A documented operator with trained staff is the missing piece.",
+  "supply": "Korea operates care, meal, safety and programme services for seniors under a licensing regime, and trains care workers at scale - capabilities that transfer as a management contract.",
+  "package": "Operating SOP (meals, cleaning, safety, emergency), care-worker training course, residency contract and fee rules, incident and emergency manual, programme calendar, opening roadmap.",
+  "playbook": [
+   "Approach three developers and hospitals in one country",
+   "Write the management proposal and fee model",
+   "Sign a 100-unit pilot management contract",
+   "Verify satisfaction and occupancy after six months",
+   "Second project and a local training academy"
+  ],
+  "checklist": [
+   "Is senior housing licensing confirmed?",
+   "Are foreign operating and land limits checked?",
+   "Is an emergency response manual ready?",
+   "Are care staff training and qualifications defined?",
+   "Are health-data safeguards in place?"
+  ],
+  "roadmap": [
+   "Day 0-90: developer contacts and proposal",
+   "Day 91-270: pilot management contract",
+   "Day 271-540: second project"
+  ],
+  "calc": {
+   "ticket": 400000,
+   "unit": "unit/month",
+   "volume": 100,
+   "var": 0.6,
+   "fixed": 8000000,
+   "note": "KRW 400k management fee per unit across 100 units; staff, meals and operations carried as 60% variable"
+  },
+  "heat": 3.7,
+  "tags": [
+   "senior housing",
+   "managed operations",
+   "ageing"
+  ]
+ },
+ {
+  "id": "B50",
+  "name": "Care-worker training and placement pipeline",
+  "name_ko": "K-요양보호사 교육·인력 매칭 모델 수출",
+  "cat": "Senior & Health",
+  "cap": "Small",
+  "origin": "South Korea",
+  "target": "Vietnam, Indonesia, Philippines, Uzbekistan",
+  "verified": "Verified",
+  "concept": "Run care-worker training, practice, certification and job matching as one pipeline, connecting ageing demand at home with care-labour demand in Korea and Japan.",
+  "cases": "Korea had 3.11 million certified care workers as of November 2025 but only 699,584 actually working (22.5%), and seven in ten working carers are in their 60s or older. Long-term care recipients reached 1.217 million in Q3 2025, and there are 912 continuing-education institutions; foreign certificate holders number 22,766 but only 6,644 work in the field (29.2%).",
+  "gap": "Vietnam, the Philippines and Uzbekistan face youth unemployment and ageing at once, making care-worker training a policy priority, while Korea and Japan face acute care-labour shortages. Korea has run training, certification, placement and refresher education end to end, and can connect it to visa and qualification recognition.",
+  "market": "3.11 million certificates and 699,584 active carers (2025, health ministry and NHIS); 1.217 million long-term care recipients; 22,766 foreign certificate holders and 6,644 active.",
+  "revenue": "1) Training course fees; 2) certification and practice operation; 3) placement and dispatch fees; 4) refresher and re-training; 5) institutional training contracts; 6) language and culture packages.",
+  "localize": "Becoming a Korean care worker requires an approved course, an exam and a disqualification check, and foreign workers need the right visa and qualification recognition. In sending countries, check employment-agency and overseas-placement licensing and build wage and contract protection.",
+  "risk": "Visa and qualification changes, labour and human-rights regulation in sending countries, training quality, dropouts, fee regulation.",
+  "demand": "Young people in sending countries need a certified route to well-paid care work abroad, and employers in Korea and Japan cannot fill shifts. Families also want trained carers for their own ageing parents.",
+  "supply": "Korea's 240-hour curriculum, instructor system, disqualification checks, placement contracts and refresher education are documented and repeatable, with institutions already licensed to deliver them.",
+  "package": "Training curriculum (theory, practice, assessment), instructor training, disqualification and certification process, placement and contract templates, pre-departure language and culture course, post-placement support.",
+  "playbook": [
+   "Agree with a training institution and government in one country",
+   "Build a 240-hour curriculum and train five instructors",
+   "Graduate the first cohort of 30 with certificates",
+   "Place 20 in Korea or locally",
+   "Expand to a second country with institutional contracts"
+  ],
+  "checklist": [
+   "Is local training and certification recognition confirmed?",
+   "Are visa and residence requirements checked?",
+   "Do sending-country labour and agency rules apply?",
+   "Are contract and wage protections in place?",
+   "Is post-placement support planned?"
+  ],
+  "roadmap": [
+   "Day 0-60: institution and government talks",
+   "Day 61-180: first cohort of 30",
+   "Day 181-360: 20 placements, second country"
+  ],
+  "calc": {
+   "ticket": 1500000,
+   "unit": "trainee",
+   "volume": 20,
+   "var": 0.45,
+   "fixed": 4000000,
+   "note": "KRW 1.5m per trainee for training and placement across 20 trainees a month; instructors, practice and admin carried as 45% variable"
+  },
+  "heat": 3.7,
+  "tags": [
+   "care workers",
+   "training",
+   "placement"
+  ]
  }
 ]
