@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>거래 진행 트래커 (고객용 예시) — 내편중개</title>
+<meta name="description" content="내편중개 거래 진행 트래커 — 계약 전 권리분석부터 잔금·등기이전까지 12단계를 고객이 직접 확인합니다. 아래는 링크 형식을 보여 드리는 예시 화면입니다.">
+<meta name="robots" content="noindex,follow">
+<meta name="theme-color" content="#0F1B24">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230F1B24'/%3E%3Cpath d='M8 16.5l5 5L24 9' fill='none' stroke='%23E4C892' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span class="nowrap"><b>스마트팜공인중개사사무소</b></span>
+    <span class="sep hide-m"></span>
+    <span class="hide-m nowrap">개설등록 제47113-2025-00056호</span>
+    <span class="grow"></span>
+    <a class="nowrap" href="index.html"><b>내편중개 홈으로</b></a>
+  </div>
+</div>
+
+<main class="customer">
+  <div class="cust-head">
+    <div class="k">TRANSACTION TRACKER</div>
+    <h1>거래 진행 상황</h1>
+    <div class="sub">계약 전 권리분석부터 잔금·등기이전까지 12단계입니다. 앞 단계가 끝나야 다음 단계가 열리고, 단계마다 담당자와 산출물이 표시됩니다.</div>
+    <div class="id">
+      <span>접수번호 NP-2026-1216-01</span>
+      <span>대상 포항시 남구 대잠동 ○○아파트 84.97㎡</span>
+      <span>담당 박상준 공인중개사 · 010-3203-1347</span>
+    </div>
+  </div>
+
+  <div class="cust-body">
+    <div style="display:flex; justify-content:space-between; align-items:baseline; gap:12px; flex-wrap:wrap">
+      <b id="custNow" style="font-size:15px; color:var(--ink)">현재 단계</b>
+      <span id="custCount" style="font-size:12.5px; color:var(--muted); font-weight:700">0 / 12 단계 완료</span>
+    </div>
+    <div class="cust-bar"><i id="custBar"></i></div>
+    <div class="step-list" id="custSteps"></div>
+
+    <div class="cust-foot">
+      <b>이 화면은 예시입니다.</b> 실제 고객에게는 추측할 수 없는 접수번호로 된 링크가 1건당 1개 발급되고, 만료 기간이 설정됩니다.
+      링크에는 진행 단계와 담당자 연락처만 표시되며, 등기·신분 관련 서류는 담긴지 않습니다.<br>
+      문의는 대표 직통 <b>010-3203-1347</b> 또는 카카오톡 오픈채팅으로 주세요.
+    </div>
+
+    <div class="demo-ctl">
+      <span class="lbl">예시 진행 단계</span>
+      <button type="button" data-cust-step="1">1</button>
+      <button type="button" data-cust-step="2">2</button>
+      <button type="button" data-cust-step="3">3</button>
+      <button type="button" data-cust-step="4">4</button>
+      <button type="button" data-cust-step="5">5</button>
+      <button type="button" data-cust-step="6">6</button>
+      <button type="button" data-cust-step="7">7</button>
+      <button type="button" data-cust-step="8">8</button>
+      <button type="button" data-cust-step="9">9</button>
+      <button type="button" data-cust-step="10">10</button>
+      <button type="button" data-cust-step="11">11</button>
+      <button type="button" data-cust-step="12">12</button>
+    </div>
+
+    <div style="margin-top:22px; display:flex; gap:10px; flex-wrap:wrap">
+      <a class="btn primary sm" href="index.html#tracker">트래커 데모 직접 해보기</a>
+      <a class="btn ghost sm" href="index.html#apply">무료 권리점검 신청</a>
+      <a class="btn ghost sm" href="tel:01032031347">대표에게 전화</a>
+    </div>
+  </div>
+
+  <p style="margin-top:22px; font-size:11.5px; color:var(--dim); line-height:1.75; text-align:center">
+    스마트팜공인중개사사무소 (대표 박상준) · 개설등록 제47113-2025-00056호 · 대구지방법원 매수신청대리인 등록 제12-24-9호<br>
+    경상북도 포항시 북구 칠성로 7-1, 201호(남빈동) · 010-3203-1347
+  </p>
+</main>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
