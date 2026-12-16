@@ -448,7 +448,8 @@
     var tone = toneFromScore(score);
 
     if (hugEligible) {
-      if (ratio <= 100) { verdict = 'HUG 가입 요건 충족 (추정)'; headline = '공시가격 대비 담보 여력이 충분한 편입니다.'; }
+      if (ratio <= 80) { verdict = 'HUG 가입 요건 충족 (추정)'; headline = '공시가격 대비 담보 여력이 충분한 편입니다.'; }
+      else if (ratio <= 100) { verdict = 'HUG 가입 요건 충족 (추정)'; headline = '가입 요건은 충족하지만, 경매 시 회수 여유가 크지 않은 구간입니다.'; }
       else if (ratio <= 126) { verdict = 'HUG 가입 가능 범위 (경계)'; headline = '가입은 가능하나 담보 여력이 빠듯합니다. 선순위 정리 조건이 필요합니다.'; }
       else { verdict = 'HUG 가입 곤란 가능성 높음'; headline = '공시가격 × 126%를 초과했습니다. 보증금 조정 없이는 가입이 어렵습니다.'; }
     } else {
