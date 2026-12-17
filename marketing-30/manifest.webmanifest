@@ -1,0 +1,25 @@
+{
+  "name": "실전 마케팅 30단계 — 전자책 + 30강 영상",
+  "short_name": "마케팅30",
+  "description": "광고비 0원으로 내 사업 살리는 실전 마케팅 30단계. 전자책 A4 51쪽 + 30강 강의 영상 30편. 1~5단계 무료 미리보기 제공.",
+  "lang": "ko",
+  "dir": "ltr",
+  "id": "/marketing-30/",
+  "start_url": "/marketing-30/?utm_source=pwa",
+  "scope": "/marketing-30/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#1b3556",
+  "categories": ["business", "education", "productivity"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "패키지·가격 보기", "short_name": "가격", "url": "/marketing-30/#plans" },
+    { "name": "신청서 작성", "short_name": "신청", "url": "/marketing-30/#apply" },
+    { "name": "무료 미리보기", "short_name": "미리보기", "url": "/marketing-30/files/ebook-preview.pdf" }
+  ]
+}

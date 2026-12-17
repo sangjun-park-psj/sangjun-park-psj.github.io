@@ -3,14 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>광고비 0원으로 내 사업 살리는 실전 마케팅 30단계 | 마초마린·보문채·더현장·대동기업 4개 사업장 실전 기록</title>
-<meta name="description" content="카페·펜션·경매·나라장터 네 업종을 광고비 0원으로 운영하며 30일 동안 하루 한 가지씩 직접 해 본 실전 마케팅 30단계. 전자책 + 3분 강의 30편 + 복붙 템플릿 25종. 1~5단계 무료 미리보기 제공.">
+<title>광고비 0원으로 내 사업 살리는 실전 마케팅 30단계 | 전자책 + 30강 영상 판매</title>
+<meta name="description" content="카페·펜션·경매·나라장터 네 업종을 광고비 0원으로 운영하며 30일 동안 하루 한 가지씩 직접 해 본 실전 마케팅 30단계. 전자책 51쪽 + 30강 강의 영상 30편. 1~5단계 무료 미리보기 제공.">
 <meta name="keywords" content="실전 마케팅, 소상공인 마케팅, 광고비 0원 마케팅, 지역 자영업 마케팅, 전자책, 마케팅 30단계, 포항 카페 마케팅, 펜션 마케팅, 경매 임장, 나라장터 입찰">
 <meta name="author" content="박상준">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#1b3556">
+<link rel="manifest" href="/marketing-30/manifest.webmanifest?v=1">
+<link rel="apple-touch-icon" href="/marketing-30/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/marketing-30/favicon-32.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="광고비 0원으로 내 사업 살리는 실전 마케팅 30단계">
-<meta property="og:description" content="4개 사업장에서 30일 동안 직접 해 본 30가지. 전자책 + 3분 강의 30편 + 복붙 템플릿 25종.">
+<meta property="og:description" content="4개 사업장에서 30일 동안 직접 해 본 30가지. 전자책 51쪽 + 30강 강의 영상 30편.">
 <meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://sangjun-park-psj.github.io/marketing-30/">
 <link rel="canonical" href="https://sangjun-park-psj.github.io/marketing-30/">
 <!-- GA4: 기존 속성(더현장) 연계. 새 스트림을 만들면 이 ID만 교체하면 됩니다. -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-M1G9KQ440G"></script>
@@ -25,13 +31,14 @@
   "@context": "https://schema.org",
   "@type": "Product",
   "name": "광고비 0원으로 내 사업 살리는 실전 마케팅 30단계",
-  "description": "카페·펜션·경매·나라장터 네 사업장에서 30일 동안 직접 적용한 실전 마케팅 30단계 전자책. 복붙 템플릿 25종, 30일 실행 캘린더 포함.",
+  "description": "카페·펜션·경매·나라장터 네 사업장에서 30일 동안 직접 적용한 실전 마케팅 30단계 전자책(A4 51쪽)과 30강 강의 영상 30편. 복붙 템플릿 25종, 30일 실행 캘린더 포함.",
   "brand": {"@type": "Brand", "name": "스마트팜공인중개사사무소"},
   "author": {"@type": "Person", "name": "박상준"},
+  "url": "https://sangjun-park-psj.github.io/marketing-30/",
   "offers": [
-    {"@type": "Offer", "name": "STANDARD", "price": "29000", "priceCurrency": "KRW", "availability": "https://schema.org/InStock"},
-    {"@type": "Offer", "name": "DELUXE", "price": "79000", "priceCurrency": "KRW", "availability": "https://schema.org/PreOrder"},
-    {"@type": "Offer", "name": "PREMIUM", "price": "199000", "priceCurrency": "KRW", "availability": "https://schema.org/InStock"}
+    {"@type": "Offer", "name": "STANDARD", "price": "29000", "priceCurrency": "KRW", "availability": "https://schema.org/InStock", "url": "https://sangjun-park-psj.github.io/marketing-30/#plans"},
+    {"@type": "Offer", "name": "DELUXE", "price": "79000", "priceCurrency": "KRW", "availability": "https://schema.org/InStock", "url": "https://sangjun-park-psj.github.io/marketing-30/#plans"},
+    {"@type": "Offer", "name": "PREMIUM", "price": "199000", "priceCurrency": "KRW", "availability": "https://schema.org/InStock", "url": "https://sangjun-park-psj.github.io/marketing-30/#plans"}
   ]
 }
 </script>
@@ -39,6 +46,7 @@
   :root{
     --navy:#1b3556; --navy-2:#24466e; --accent:#b4632a; --ink:#1f242b;
     --gray:#5a6472; --line:#dfe4ea; --bg:#ffffff; --soft:#f5f7fa; --soft-2:#faf5ee;
+    --kakao:#fee500;
   }
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%}
@@ -60,6 +68,7 @@
   .btn-ghost{background:rgba(255,255,255,.12); color:#fff; border:1px solid rgba(255,255,255,.35)}
   .btn-navy{background:var(--navy); color:#fff}
   .btn-line{background:#fff; color:var(--navy); border:1.5px solid var(--navy)}
+  .btn-kakao{background:var(--kakao); color:#3c1e1e}
   .facts{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:26px}
   .fact{background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.14); border-radius:10px; padding:12px}
   .fact b{display:block; font-size:clamp(17px,4.4vw,22px); color:#fff; line-height:1.3; white-space:nowrap}
@@ -75,7 +84,7 @@
   .tbl-wrap{width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch; margin:14px 0 18px; border:1px solid var(--line); border-radius:10px}
   table{width:100%; border-collapse:collapse; font-size:13.5px; min-width:520px}
   th,td{padding:10px 11px; border-bottom:1px solid var(--line); vertical-align:top; text-align:left}
-  thead th{background:var(--navy); color:#fff; font-weight:700; white-space:nowrap; position:sticky; top:0}
+  thead th{background:var(--navy); color:#fff; font-weight:700; white-space:nowrap}
   tbody tr:nth-child(even){background:#fbfcfd}
   tbody tr:last-child td{border-bottom:0}
   .num{font-variant-numeric:tabular-nums; white-space:nowrap}
@@ -85,13 +94,13 @@
   .step span{font-size:13px; color:var(--gray)}
   .step em{display:inline-block; font-style:normal; font-size:11px; color:#fff; background:var(--navy-2); border-radius:6px; padding:1px 6px; margin-right:6px}
   .plans{display:grid; grid-template-columns:1fr; gap:14px; margin-top:20px}
-  .plan{border:1.5px solid var(--line); border-radius:14px; padding:18px; background:#fff; position:relative}
+  .plan{border:1.5px solid var(--line); border-radius:14px; padding:18px; background:#fff; position:relative; display:flex; flex-direction:column}
   .plan.pick{border-color:var(--accent); box-shadow:0 6px 24px rgba(180,99,42,.12)}
   .badge{position:absolute; top:-11px; right:14px; background:var(--accent); color:#fff; font-size:11.5px; font-weight:700; padding:3px 10px; border-radius:999px}
   .plan h4{margin:0 0 4px; font-size:17px; color:var(--navy)}
   .price{font-size:26px; font-weight:800; color:var(--navy); margin:2px 0 10px; letter-spacing:-.01em}
   .price small{font-size:12.5px; font-weight:600; color:var(--gray); margin-left:6px}
-  .plan ul{margin:0 0 14px; padding-left:18px; font-size:14px; color:#3a4350}
+  .plan ul{margin:0 0 14px; padding-left:18px; font-size:14px; color:#3a4350; flex:1}
   .plan li{margin:4px 0}
   .plan .btn{width:100%}
   .who{display:grid; grid-template-columns:1fr; gap:14px}
@@ -103,15 +112,31 @@
   details p{margin:9px 0 0; font-size:14px; color:#3a4350}
   .dl{background:#fff; border:1.5px solid var(--navy); border-radius:14px; padding:20px}
   .dl .btn{margin-top:6px}
+  .flow{display:grid; grid-template-columns:1fr; gap:12px; margin:18px 0 6px}
+  .flow .st{border:1px solid var(--line); border-radius:12px; padding:14px 16px; background:#fff}
+  .flow .st b{display:block; color:var(--navy); font-size:15px; margin-bottom:4px}
+  .flow .st span{font-size:13.5px; color:#3a4350}
+  .flow .st i{font-style:normal; display:inline-block; width:22px; height:22px; line-height:22px; text-align:center; border-radius:50%; background:var(--navy); color:#fff; font-size:12px; font-weight:700; margin-right:7px}
+  .paybox{background:#fff; border:1.5px solid var(--line); border-radius:14px; padding:20px; margin-top:16px}
+  .paybox .amt{font-variant-numeric:tabular-nums}
   footer{background:#101c2c; color:#a9b6c7; padding:30px 0 34px; font-size:12.5px; line-height:1.85}
   footer b{color:#e6ecf4; font-weight:600}
   .biz b{color:#cfdae8}
   .contact{display:flex; flex-wrap:wrap; gap:10px; margin-top:16px}
-  .topline{border-top:1px solid var(--line); margin-top:8px}
+  #ownerPanel{display:none; background:#0f172a; color:#e2e8f0; border-radius:12px; padding:16px 18px; margin:18px 0; font-size:13.5px; line-height:1.8}
+  html[data-owner-pass="1"] #ownerPanel{display:block}
+  #ownerPanel b{color:#fef08a}
+  #ownerPanel a{color:#93c5fd; word-break:break-all}
+  #ownerPassBadge{position:fixed;left:12px;bottom:14px;z-index:9999;display:none;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;background:#0f172a;color:#fef08a;border:1px solid rgba(250,204,21,.45);font-size:12px;font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,.28)}
+  html[data-owner-pass="1"] #ownerPassBadge{display:inline-flex}
+  #ownerPassBadge button{background:none;border:none;color:#cbd5e1;cursor:pointer;font-size:11px;padding:0 2px}
+  #ownerPassTrigger{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;border:1px solid currentColor;opacity:.55;background:none;color:inherit;font-size:11px;cursor:pointer}
+  #ownerPassTrigger:hover{opacity:1}
   @media (min-width:720px){
     .plans{grid-template-columns:repeat(3,1fr)}
     .who{grid-template-columns:repeat(2,1fr)}
     .course{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .flow{grid-template-columns:repeat(3,1fr)}
     header.hero{padding:60px 0 52px}
     section{padding:56px 0}
   }
@@ -126,13 +151,13 @@
 
 <header class="hero">
   <div class="wrap">
-    <span class="kick">4개 사업장 · 30일 실전 기록</span>
+    <span class="kick">4개 사업장 · 30일 실전 기록 · 전자책 + 30강 영상</span>
     <h1>광고비 0원으로<br>내 사업 살리는<br>실전 마케팅 30단계</h1>
     <p class="lead">카페·펜션·경매·나라장터를 동시에 운영하는 사장이, 30일 동안 하루에 한 가지씩 자기 매장에 직접 해 보고 기록한 순서입니다. 잘 된 것만 모으지 않고, 안 된 것과 일부러 하지 않은 것까지 적었습니다.</p>
     <div class="cta-row">
-      <a class="btn btn-primary" href="files/ebook-preview.pdf" download>1~5단계 무료 미리보기 (PDF)</a>
-      <a class="btn btn-ghost" href="#plans">패키지·가격 보기</a>
-      <a class="btn btn-ghost" href="tel:01032031347">전화 문의 010-3203-1347</a>
+      <a class="btn btn-primary" href="#plans">패키지·가격 보기</a>
+      <a class="btn btn-ghost" href="files/ebook-preview.pdf" download>1~5단계 무료 미리보기 (PDF)</a>
+      <a class="btn btn-ghost" href="#apply">신청서 작성</a>
     </div>
     <div class="facts">
       <div class="fact"><b>1,400회</b><span>쇼츠 최고 조회 (같은 소재 1,200회대 → 1,400회)</span></div>
@@ -237,51 +262,85 @@
 <section class="soft" id="plans">
   <div class="wrap">
     <h2>패키지</h2>
-    <p class="sub">전자책은 바로 제공됩니다. 강의 영상은 촬영·업로드 일정을 구매 전에 안내드립니다.</p>
+    <p class="sub">세 가지 모두 <b>결제 확인 후 바로 받으실 수 있습니다.</b> 전자책은 PDF 파일로, 강의 영상은 구매자 전용 링크로 보내 드립니다.</p>
     <div class="plans">
       <div class="plan">
         <h4>STANDARD</h4>
         <div class="price">29,000원<small>1단계 967원</small></div>
         <ul>
-          <li>전자책 30단계 전문 (A4 51쪽)</li>
+          <li><b>전자책 본편 PDF (A4 51쪽)</b></li>
+          <li>30단계 실행 순서 + 체크리스트</li>
           <li>복붙 템플릿 25종</li>
           <li>30일 실행 캘린더 + 주간 결산 노트</li>
         </ul>
-        <a class="btn btn-line" href="tel:01032031347" data-plan="standard">구매 문의</a>
+        <a class="btn btn-line" href="https://docs.google.com/forms/d/e/1FAIpQLScs1DRCD86NkaDO0kIMU_wKWCj0BrumTk2tXdU9hhvQALOrqA/viewform?usp=pp_url&amp;entry.20928159=STANDARD%2029000%EC%9B%90%20%E2%80%94%20%EC%A0%84%EC%9E%90%EC%B1%85%20%EB%B3%B8%ED%8E%B8%20PDF%20A4%2051%EC%AA%BD" target="_blank" rel="noopener" data-plan="standard" data-price="29000">29,000원으로 신청하기</a>
       </div>
       <div class="plan pick">
-        <span class="badge">가장 많이 선택</span>
+        <span class="badge">추천</span>
         <h4>DELUXE</h4>
         <div class="price">79,000원<small>1강당 약 2,633원</small></div>
         <ul>
           <li>STANDARD 전부</li>
-          <li><b>3분 강의 영상 30편</b> (촬영·업로드 예정)</li>
+          <li><b>30강 실전 강의 영상 30편 풀패키지</b><br>(편당 2~3분 · 총 약 80분)</li>
           <li>복붙 템플릿 25종 전체본</li>
         </ul>
-        <a class="btn btn-primary" href="tel:01032031347" data-plan="deluxe">구매 문의</a>
+        <a class="btn btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLScs1DRCD86NkaDO0kIMU_wKWCj0BrumTk2tXdU9hhvQALOrqA/viewform?usp=pp_url&amp;entry.20928159=DELUXE%2079000%EC%9B%90%28%EC%B6%94%EC%B2%9C%29%20%E2%80%94%20%EC%A0%84%EC%9E%90%EC%B1%85%20%2B%2030%EA%B0%95%20%EC%8B%A4%EC%A0%84%20%EA%B0%95%EC%9D%98%20%EC%98%81%EC%83%81%2030%ED%8E%B8%20%ED%92%80%ED%8C%A8%ED%82%A4%EC%A7%80" target="_blank" rel="noopener" data-plan="deluxe" data-price="79000">79,000원으로 신청하기</a>
       </div>
       <div class="plan">
         <h4>PREMIUM</h4>
-        <div class="price">199,000원<small>진단 30분 + 세팅 1건</small></div>
+        <div class="price">199,000원<small>진단 30분 + 서면 정리</small></div>
         <ul>
           <li>DELUXE 전부</li>
-          <li>1:1 온라인 진단 30분</li>
-          <li>맞춤 세팅 1건</li>
+          <li><b>1:1 내 사업장 마케팅 진단</b> (온라인 30분)</li>
+          <li>우리 업종에 맞춘 30단계 적용 순서 서면 정리</li>
         </ul>
-        <a class="btn btn-line" href="tel:01032031347" data-plan="premium">구매 문의</a>
+        <a class="btn btn-line" href="https://docs.google.com/forms/d/e/1FAIpQLScs1DRCD86NkaDO0kIMU_wKWCj0BrumTk2tXdU9hhvQALOrqA/viewform?usp=pp_url&amp;entry.20928159=PREMIUM%20199000%EC%9B%90%20%E2%80%94%20%EC%A0%84%EC%9E%90%EC%B1%85%20%2B%2030%EA%B0%95%20%EC%98%81%EC%83%81%20%2B%201%3A1%20%EB%82%B4%20%EC%82%AC%EC%97%85%EC%9E%A5%20%EB%A7%88%EC%BC%80%ED%8C%85%20%EC%A7%84%EB%8B%A8" target="_blank" rel="noopener" data-plan="premium" data-price="199000">199,000원으로 신청하기</a>
       </div>
     </div>
     <div class="note">
-      <b>영상 30편에 대해 정직하게 말씀드립니다.</b> 2026년 12월 9일 기준으로 영상은 대본(전자책 본문)까지 완성되어 있고 촬영·업로드를 진행할 예정입니다. 구매 시점의 제공 일정과 방법을 먼저 안내드리고, 일정이 밀리면 그 사실을 먼저 알려드립니다.
+      <b>영상 30편은 이미 완성되어 있습니다.</b> 2026년 12월 10일 기준 30편 전편 제작을 마쳤습니다(1강 무료 미리보기 영상은 아래에서 보실 수 있습니다). 결제 확인 후 전자책 PDF와 함께 구매자 전용 링크로 보내 드립니다.
     </div>
     <div class="contact">
-      <a class="btn btn-navy" href="https://open.kakao.com/o/grqahUZi" target="_blank" rel="noopener">카톡으로 문의하기</a>
-      <a class="btn btn-line" href="tel:01032031347">010-3203-1347</a>
+      <a class="btn btn-navy" href="#apply">신청서 작성하기</a>
+      <a class="btn btn-kakao" href="https://qr.kakaopay.com/FcSC0q5bC" target="_blank" rel="noopener">카카오페이로 결제</a>
+      <a class="btn btn-line" href="https://open.kakao.com/o/grqahUZi" target="_blank" rel="noopener">카톡으로 문의</a>
     </div>
   </div>
 </section>
 
-<section>
+<section id="apply">
+  <div class="wrap">
+    <h2>신청과 결제는 이렇게</h2>
+    <p class="sub">세 단계면 끝납니다. 신청서는 30초면 작성됩니다.</p>
+    <div class="flow">
+      <div class="st"><b><i>1</i>신청서 작성</b><span>성함·연락처·자료 받으실 이메일·희망 패키지를 적어 주세요. 위 패키지 버튼으로 들어가면 패키지가 미리 선택되어 있습니다.</span></div>
+      <div class="st"><b><i>2</i>결제</b><span>카카오페이로 보내시거나, 신청서 접수 후 안내드리는 방법으로 결제하시면 됩니다. 보내는 분 이름을 신청서 성함과 같게 해 주세요.</span></div>
+      <div class="st"><b><i>3</i>자료 수령</b><span>결제가 확인되면 신청하신 이메일로 전자책 PDF와 강의 영상 링크를 보내 드립니다. 주소가 틀리면 다시 보내 드립니다.</span></div>
+    </div>
+
+    <div class="paybox">
+      <h3 style="margin-top:0">금액</h3>
+      <div class="tbl-wrap" style="margin-bottom:10px">
+        <table>
+          <thead><tr><th>패키지</th><th>구성</th><th>금액</th></tr></thead>
+          <tbody>
+            <tr><td><b>STANDARD</b></td><td>전자책 본편 PDF (A4 51쪽)</td><td class="num amt">29,000원</td></tr>
+            <tr><td><b>DELUXE</b> (추천)</td><td>전자책 + 30강 실전 강의 영상 30편</td><td class="num amt">79,000원</td></tr>
+            <tr><td><b>PREMIUM</b></td><td>전자책 + 30강 영상 + 1:1 마케팅 진단</td><td class="num amt">199,000원</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="contact">
+        <a class="btn btn-primary" href="https://docs.google.com/forms/d/e/1FAIpQLScs1DRCD86NkaDO0kIMU_wKWCj0BrumTk2tXdU9hhvQALOrqA/viewform" target="_blank" rel="noopener">신청서 작성하기 (Google 설문)</a>
+        <a class="btn btn-kakao" href="https://qr.kakaopay.com/FcSC0q5bC" target="_blank" rel="noopener">카카오페이로 결제하기</a>
+      </div>
+      <p style="font-size:13.5px;color:#5a6472;margin:14px 0 0">카카오페이 링크는 휴대폰에서 누르면 카카오페이 앱으로 이어집니다. <b>PC에서는 화면에 뜬 QR 코드를 카카오페이 앱으로 찍으면</b> 결제 창이 열립니다. 결제 금액은 위 표의 패키지 금액으로 입력해 주세요.</p>
+      <p style="font-size:13.5px;color:#5a6472;margin:8px 0 0">금액이 다르거나 결제가 어려우면 <a href="https://open.kakao.com/o/grqahUZi" target="_blank" rel="noopener">카카오톡 오픈채팅</a>으로 말씀해 주세요. 신청서 접수 후 안내드리는 방법으로 결제하셔도 됩니다.</p>
+    </div>
+  </div>
+</section>
+
+<section class="soft">
   <div class="wrap">
     <h2>무료 미리보기</h2>
     <p class="sub">결정은 읽어 보고 하세요. 미리보기에 머리말 + 30단계 전체 지도 + 1~5단계 전문이 들어 있습니다.</p>
@@ -295,7 +354,7 @@
   </div>
 </section>
 
-<section class="soft">
+<section>
   <div class="wrap">
     <h2>이런 분께 맞습니다 / 맞지 않습니다</h2>
     <div class="who">
@@ -327,9 +386,10 @@
     <details><summary>광고비가 정말 0원인가요?</summary><p>유료 광고를 집행하지 않는 방법만 담았습니다. 무료 채널 게시, 검색 최적화, 리뷰·답글, 문자·POP, 제휴가 전부입니다. 대신 시간이 듭니다.</p></details>
     <details><summary>30일 안에 다 해야 하나요?</summary><p>아닙니다. 하루 1단계씩 30일이 가장 빠른 길이지만, 주 2회씩 15주로 나눠 하셔도 됩니다. 순서만 지키세요.</p></details>
     <details><summary>우리 업종에도 맞나요?</summary><p>방문업·예약업·전문직·B2B 네 가지로 나눠 설명했습니다. 이 넷에 가깝다면 그대로 쓰실 수 있습니다.</p></details>
-    <details><summary>영상은 얼마나 되나요?</summary><p>30편, 편당 3분, 총 90분 구성입니다. 2026년 12월 9일 기준 대본까지 완성되어 있고 촬영·업로드를 진행할 예정입니다. 구매 전에 일정을 안내드립니다.</p></details>
+    <details><summary>영상은 얼마나 되나요?</summary><p>30편, 편당 2~3분, 전체 약 80분입니다. 30편 전편 제작이 끝난 상태이고, 결제 확인 후 구매자 전용 링크로 보내 드립니다.</p></details>
     <details><summary>전자책만 사도 쓸 수 있나요?</summary><p>네. 영상은 같은 내용을 말로 푼 것이고, 전자책에 실행 순서와 체크리스트가 다 들어 있습니다.</p></details>
-    <details><summary>환불되나요?</summary><p>전자책·템플릿은 제공 시작 후 단순 변심 환불이 어렵습니다. 대신 미리보기로 먼저 확인하실 수 있습니다. 영상은 구매 후 7일 이내 재생 이력이 없으면 취소·환불이 가능합니다. 파일이 열리지 않거나 구성이 설명과 다르면 구매 확정 전에 처리합니다.</p></details>
+    <details><summary>자료는 어떻게 받나요?</summary><p>결제 확인 후 신청서에 적어 주신 이메일로 보내 드립니다. 전자책은 PDF 파일, 강의 영상은 구매자 전용 링크입니다. 이메일 주소가 틀렸거나 파일이 열리지 않으면 다시 보내 드립니다.</p></details>
+    <details><summary>환불되나요?</summary><p>전자책·영상은 파일을 받으신 뒤에는 단순 변심 환불이 어렵습니다(전자상거래법상 청약철회 제한 고지). 대신 미리보기로 먼저 확인하실 수 있습니다. 파일이 열리지 않거나 구성이 설명과 다르면 구매 확정 전에 처리해 드립니다.</p></details>
     <details><summary>매출이 오르나요?</summary><p>보장하지 않습니다. 대신 무엇을 어떤 순서로 할지는 명확해집니다.</p></details>
   </div>
 </section>
@@ -340,8 +400,17 @@
     <p><b>박상준</b> — 포항에서 카페(마초마린카페), 경주에서 펜션(보문채펜션)을 운영하고, 공인중개사로 경매 임장·입찰대리(법원 매수신청대리인 제12-24-9호)와 (주)대동기업 나라장터 입찰 컨설팅을 합니다.</p>
     <p>네 사업장을 광고비 0원으로 운영하며 30일 동안 하루 한 가지씩 이 책의 방법을 직접 적용했습니다. 이 책은 그 기록입니다.</p>
     <div class="contact">
-      <a class="btn btn-navy" href="https://open.kakao.com/o/grqahUZi" target="_blank" rel="noopener">카톡 상담</a>
-      <a class="btn btn-line" href="tel:01032031347">010-3203-1347</a>
+      <a class="btn btn-navy" href="https://docs.google.com/forms/d/e/1FAIpQLScs1DRCD86NkaDO0kIMU_wKWCj0BrumTk2tXdU9hhvQALOrqA/viewform" target="_blank" rel="noopener">신청서 작성</a>
+      <a class="btn btn-line" href="https://open.kakao.com/o/grqahUZi" target="_blank" rel="noopener">카톡 상담</a>
+    </div>
+
+    <div id="ownerPanel">
+      <b>대표자 전용 화면</b> — 외부 방문자에게는 보이지 않습니다.<br>
+      · 신청서 응답: <a href="https://docs.google.com/forms/d/1vooGggsCS0ns47IgVOIejwhPAI-1In6w0PeOxLMiajY/edit#responses" target="_blank" rel="noopener">설문지 응답 보기</a><br>
+      · 신청서 수정: <a href="https://docs.google.com/forms/d/1vooGggsCS0ns47IgVOIejwhPAI-1In6w0PeOxLMiajY/edit" target="_blank" rel="noopener">설문지 편집</a><br>
+      · 카카오페이 송금 링크: <a href="https://qr.kakaopay.com/FcSC0q5bC" target="_blank" rel="noopener">qr.kakaopay.com/FcSC0q5bC</a><br>
+      · 발송 자료: 전자책 PDF + 30강 영상 30편(드라이브 폴더 <code>광고비0원_실전마케팅_30단계_패키지</code>는 비공개로 잠가 두었습니다. 구매자에게는 개별 공유 또는 파일 발송)<br>
+      · 신청 접수 → 결제 확인 → 이메일 발송 순서로 처리하시면 됩니다.
     </div>
   </div>
 </section>
@@ -350,13 +419,49 @@
   <div class="wrap">
     <div class="biz">
       <b>스마트팜공인중개사사무소</b> · 대표 박상준<br>
-      사업자등록번호 <b>895-25-01400</b> · 중개사무소 등록번호 제47113-2025-00056호(포항시 북구청) · 법원 매수신청대리인 등록번호 제12-24-9호<br>
-      사업장 주소 경상북도 포항시 북구 칠성로 7-1, 201호(남빈동, 디자인상가) · 연락처 010-3203-1347<br>
-      통신판매업 신고번호 <span id="ecommerce-no">신고 후 표기</span> <!-- 신고 완료 시 이 자리에 번호를 넣으세요 -->
+      사업자등록번호 <b>895-25-01400</b> · 업태 도매 및 소매업 / 종목 온라인 전자책 및 디지털 콘텐츠 판매<br>
+      소재지 경상북도 포항시 북구 칠성로 7-1, 201호(남빈동, 디자인상가)<br>
+      중개사무소 등록번호 제47113-2025-00056호(포항시 북구청) · 법원 매수신청대리인 등록번호 제12-24-9호<br>
+      통신판매업 신고 <span id="ecommerce-no">신고 진행 중(번호 발급 후 표기)</span> · 문의는 <a href="https://open.kakao.com/o/grqahUZi" target="_blank" rel="noopener" style="color:#cfdae8">카카오톡 오픈채팅</a>으로 주세요
     </div>
     <p style="margin:12px 0 0">이 페이지의 성과 수치는 2026년 12월 9일까지 확인된 값이며, 이후 달라질 수 있습니다. 매출·조회수·예약을 보장하지 않습니다. © 2026 박상준.</p>
   </div>
 </footer>
 
+<div id="ownerPassBadge"><span>👑 대표자 전체 열람 모드</span><button type="button" onclick="localStorage.removeItem('makri_owner_pass');location.reload()">해제</button></div>
+<script>
+(function(){
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('/marketing-30/sw.js', { scope: '/marketing-30/' }).catch(function () {});
+  }
+  try{
+    var p=new URLSearchParams(location.search);
+    if(p.get('owner')==='0615'){
+      localStorage.setItem('makri_owner_pass','0615');
+      if(history.replaceState){
+        p.delete('owner');
+        var q=p.toString();
+        history.replaceState(null,'',location.pathname+(q?'?'+q:'')+location.hash);
+      }
+    }
+    var active=localStorage.getItem('makri_owner_pass')==='0615';
+    if(active){document.documentElement.dataset.ownerPass='1';}
+    var footer=document.querySelector('footer');
+    if(footer&&!document.getElementById('ownerPassTrigger')){
+      var btn=document.createElement('button');
+      btn.id='ownerPassTrigger';
+      btn.type='button';
+      btn.textContent=active?'대표자 패스 활성':'대표자 열람';
+      btn.onclick=function(){
+        if(localStorage.getItem('makri_owner_pass')==='0615'){alert('이미 대표자 전체 열람 모드가 켜져 있어요.');return;}
+        var v=prompt('대표자 확인 코드 4자리를 입력해 주세요.');
+        if(v==='0615'){localStorage.setItem('makri_owner_pass','0615');location.reload();}
+        else if(v!==null){alert('코드가 맞지 않습니다.');}
+      };
+      footer.appendChild(btn);
+    }
+  }catch(e){}
+})();
+</script>
 </body>
 </html>
