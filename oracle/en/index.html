@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Oracle Architect (Gaewoon Lab) · Destiny Design Platform</title>
+  <meta name="description" content="Oracle Architect cross-reads eight divination traditions — BaZi, I Ching, Western astrology, tarot, Elder Futhark runes, numerology, Vastu, Ifá and CBT — to design the actions, timing and spaces you can change today." />
+  <meta name="robots" content="index,follow" />
+  <link rel="canonical" href="https://sangjun-park-psj.github.io/oracle/en/" />
+  <link rel="alternate" hreflang="ko" href="https://sangjun-park-psj.github.io/oracle/" />
+  <link rel="alternate" hreflang="en" href="https://sangjun-park-psj.github.io/oracle/en/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Oracle Architect · Gaewoon Lab" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:title" content="Oracle Architect — East–West cross destiny design" />
+  <meta property="og:description" content="Eight traditions, one reading: the action, the timing and the space to change today. Membership from $4.99/month." />
+  <meta property="og:url" content="https://sangjun-park-psj.github.io/oracle/en/" />
+  <meta name="theme-color" content="#080b14" />
+  <style>
+    :root {
+      --bg: #080b14;
+      --bg-card: rgba(18, 24, 42, 0.88);
+      --bg-soft: rgba(255, 255, 255, 0.04);
+      --border: rgba(212, 175, 55, 0.22);
+      --gold: #e4c15a;
+      --gold-dim: #b49238;
+      --violet: #9d8cff;
+      --teal: #4fd1c5;
+      --text: #f3f5fb;
+      --muted: #9aa4bf;
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", "Noto Sans", sans-serif;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(157, 140, 255, 0.14), transparent 35%),
+        radial-gradient(circle at 85% 20%, rgba(228, 193, 90, 0.12), transparent 35%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      padding-bottom: 84px;
+    }
+    .container { max-width: 560px; margin: 0 auto; padding: 18px 16px 40px; }
+    .lang-switch { display: flex; justify-content: flex-end; gap: 6px; margin-bottom: 12px; }
+    .lang-switch a {
+      font-size: 11.5px; font-weight: 700; text-decoration: none;
+      color: var(--muted); border: 1px solid rgba(255,255,255,0.14);
+      padding: 5px 11px; border-radius: 999px; transition: 0.2s;
+    }
+    .lang-switch a.on {
+      color: var(--gold); border-color: var(--gold); background: rgba(228,193,90,0.14);
+    }
+    .badge-top {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.04em;
+      color: var(--gold); background: rgba(228, 193, 90, 0.12);
+      border: 1px solid var(--border); padding: 5px 11px; border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    header h1 {
+      font-size: 25px; font-weight: 800; letter-spacing: -0.02em;
+      background: linear-gradient(120deg, #fff 20%, var(--gold) 85%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      margin-bottom: 6px;
+    }
+    header p { font-size: 13.5px; color: var(--muted); }
+
+    .tabs {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
+      margin: 18px 0 16px; background: var(--bg-soft); padding: 5px;
+      border-radius: 14px; border: 1px solid rgba(255,255,255,0.06);
+    }
+    .tab-btn {
+      background: transparent; border: none; color: var(--muted);
+      font-size: 11.5px; font-weight: 600; padding: 9px 4px; border-radius: 10px;
+      cursor: pointer; transition: 0.2s; line-height: 1.25;
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, rgba(228,193,90,0.22), rgba(157,140,255,0.22));
+      color: #fff; border: 1px solid var(--border);
+    }
+
+    .card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 18px; margin-bottom: 14px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+    .card-title {
+      font-size: 16px; font-weight: 700; color: #fff;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      margin-bottom: 12px;
+    }
+    .sub { font-size: 12.5px; color: var(--muted); margin-bottom: 12px; }
+
+    label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
+    input, select, textarea {
+      width: 100%; background: rgba(7, 10, 19, 0.85); color: #fff;
+      border: 1px solid rgba(255,255,255,0.14); border-radius: 11px;
+      padding: 11px 12px; font-size: 14px; margin-bottom: 12px; outline: none;
+      font-family: inherit;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--gold); }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    .btn-primary {
+      width: 100%; border: none; border-radius: 12px; padding: 13px 16px;
+      font-size: 14.5px; font-weight: 700; cursor: pointer;
+      background: linear-gradient(135deg, var(--gold), #c79c2e);
+      color: #11131a; transition: transform 0.15s;
+    }
+    .btn-primary:active { transform: scale(0.99); }
+    .btn-ghost {
+      background: var(--bg-soft); color: var(--text);
+      border: 1px solid rgba(255,255,255,0.12); border-radius: 10px;
+      padding: 8px 11px; font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+
+    .pill-group { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
+    .pill {
+      padding: 7px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
+      background: var(--bg-soft); border: 1px solid rgba(255,255,255,0.1);
+      color: var(--muted); cursor: pointer; font-family: inherit;
+    }
+    .pill.active {
+      background: rgba(228,193,90,0.18); border-color: var(--gold); color: var(--gold);
+    }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+    .stat-box {
+      background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px; padding: 10px 8px; text-align: center;
+    }
+    .stat-box .k { font-size: 10.5px; color: var(--muted); line-height: 1.35; }
+    .stat-box .v { font-size: 13.5px; font-weight: 700; color: var(--gold); margin-top: 3px; }
+
+    .elem-bars { display: flex; flex-direction: column; gap: 7px; margin: 10px 0 12px; }
+    .elem-row { display: grid; grid-template-columns: 62px 1fr 34px; align-items: center; gap: 8px; font-size: 12px; }
+    .bar-bg { height: 8px; border-radius: 999px; background: rgba(255,255,255,0.08); overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; transition: width 0.5s ease; }
+
+    .mission-item {
+      display: flex; align-items: flex-start; gap: 10px;
+      padding: 11px 12px; border-radius: 12px;
+      background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);
+      margin-bottom: 8px; cursor: pointer; transition: 0.2s;
+    }
+    .mission-item.done { border-color: rgba(79, 209, 197, 0.45); background: rgba(79, 209, 197, 0.08); }
+    .mission-item input[type="checkbox"] { width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--teal); flex: none; }
+    .mission-tag { font-size: 10.5px; font-weight: 700; color: var(--violet); display: block; margin-bottom: 2px; }
+    .mission-text { font-size: 13.5px; color: #eef2ff; }
+
+    .score-wrap {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: linear-gradient(135deg, rgba(79,209,197,0.12), rgba(157,140,255,0.12));
+      border: 1px solid rgba(79,209,197,0.3); border-radius: 14px; padding: 12px 14px;
+      margin-bottom: 12px;
+    }
+    .score-num { font-size: 24px; font-weight: 800; color: var(--teal); flex: none; }
+
+    .council-box {
+      border-left: 3px solid var(--gold); padding: 10px 12px;
+      background: rgba(255,255,255,0.03); border-radius: 0 12px 12px 0;
+      margin-bottom: 9px;
+    }
+    .council-box h4 { font-size: 13px; color: var(--gold); margin-bottom: 4px; }
+    .council-box p { font-size: 13px; color: #e2e8f6; }
+
+    .archive-item {
+      padding: 12px; border-radius: 12px; background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08); margin-bottom: 9px;
+    }
+    .archive-item h4 { font-size: 14px; color: var(--gold); margin-bottom: 4px; }
+    .archive-item p { font-size: 12.5px; color: var(--muted); }
+
+    .hidden { display: none !important; }
+    a.btn-cta {
+      display: block; width: 100%; text-align: center; text-decoration: none;
+      box-sizing: border-box; border-radius: 12px; padding: 12px 16px;
+      font-size: 13.5px; font-weight: 700; margin-top: 10px;
+      background: linear-gradient(135deg, var(--gold), #c79c2e); color: #11131a;
+    }
+    .price-note { font-size: 11.5px; color: var(--muted); margin-top: 10px; line-height: 1.7; }
+    .footer-note {
+      text-align: center; font-size: 11px; color: var(--muted);
+      margin-top: 20px; opacity: 0.85; line-height: 1.7;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="lang-switch">
+      <a href="https://sangjun-park-psj.github.io/oracle/">한국어</a>
+      <a class="on" href="https://sangjun-park-psj.github.io/oracle/en/" aria-current="page">English</a>
+    </nav>
+
+    <header>
+      <div class="badge-top">🔮 LIVE · ORACLE ARCHITECT</div>
+      <h1>Oracle Architect · Gaewoon Lab</h1>
+      <p>We cross-read eight divination traditions to design <strong>the action, the timing and the space you can change today</strong>.</p>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="blueprint">Destiny Blueprint</button>
+      <button class="tab-btn" data-tab="council">Oracle Council</button>
+      <button class="tab-btn" data-tab="archive">8 Traditions</button>
+      <button class="tab-btn" data-tab="plan">Growth Plans</button>
+    </nav>
+
+    <!-- TAB 1: Destiny Blueprint -->
+    <section id="tab-blueprint">
+      <div class="card">
+        <div class="card-title">1. Your cross-reading input</div>
+        <div class="row-2">
+          <div>
+            <label for="birthDate">Date of birth</label>
+            <input type="date" id="birthDate" value="1990-05-15" />
+          </div>
+          <div>
+            <label for="birthTime">Hour of birth</label>
+            <select id="birthTime">
+              <option value="unknown">Unknown (three pillars only)</option>
+              <option value="Rat">Rat hour (23:30–01:29)</option>
+              <option value="Ox">Ox hour (01:30–03:29)</option>
+              <option value="Tiger">Tiger hour (03:30–05:29)</option>
+              <option value="Rabbit">Rabbit hour (05:30–07:29)</option>
+              <option value="Dragon">Dragon hour (07:30–09:29)</option>
+              <option value="Snake" selected>Snake hour (09:30–11:29)</option>
+              <option value="Horse">Horse hour (11:30–13:29)</option>
+              <option value="Goat">Goat hour (13:30–15:29)</option>
+              <option value="Monkey">Monkey hour (15:30–17:29)</option>
+              <option value="Rooster">Rooster hour (17:30–19:29)</option>
+              <option value="Dog">Dog hour (19:30–21:29)</option>
+              <option value="Pig">Pig hour (21:30–23:29)</option>
+            </select>
+          </div>
+        </div>
+        <label for="userName">Name or business name (for numerology)</label>
+        <input type="text" id="userName" placeholder="e.g. Alex or New Beginnings" value="Pioneer" />
+
+        <label>What do you most want to change now?</label>
+        <div class="pill-group" id="goalGroup">
+          <button type="button" class="pill active" data-goal="wealth">💰 Wealth &amp; business</button>
+          <button type="button" class="pill" data-goal="career">🧭 Career move</button>
+          <button type="button" class="pill" data-goal="people">🤝 Allies &amp; relationships</button>
+          <button type="button" class="pill" data-goal="energy">🌿 Energy &amp; recovery</button>
+        </div>
+
+        <button class="btn-primary" id="analyzeBtn">Get my East–West cross reading</button>
+      </div>
+
+      <div id="resultArea" class="hidden">
+        <div class="card">
+          <div class="card-title">
+            <span>2. Your East–West cross profile</span>
+            <span id="luckyColorBadge" style="font-size:12px; color:var(--teal);"></span>
+          </div>
+          <div class="grid-3">
+            <div class="stat-box"><div class="k">Day master / element to balance</div><div class="v" id="resSaju">-</div></div>
+            <div class="stat-box"><div class="k">Western sun sign</div><div class="v" id="resZodiac">-</div></div>
+            <div class="stat-box"><div class="k">Life-path number</div><div class="v" id="resNum">-</div></div>
+          </div>
+
+          <div class="elem-bars" id="elemBars"></div>
+          <p id="resSummary" style="font-size:13.5px; color:#dce3f7;"></p>
+        </div>
+
+        <div class="card">
+          <div class="card-title">3. Today's action tracker</div>
+          <div class="score-wrap">
+            <div>
+              <div style="font-size:12px; color:var(--muted);">Your destiny-in-action index</div>
+              <div style="font-size:12.5px; color:#fff;" id="scoreComment">Tick today's missions to move your luck</div>
+            </div>
+            <div class="score-num" id="luckScore">68%</div>
+          </div>
+          <div id="missionList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: Oracle Council -->
+    <section id="tab-council" class="hidden">
+      <div class="card">
+        <div class="card-title">⚡ The moment of decision · Oracle Council</div>
+        <p class="sub">Describe one decision and <strong>Eastern I Ching + Western tarot &amp; runes + a modern behavioural strategist</strong> will confer, then hand you the conditions and the best timing.</p>
+        <div class="pill-group">
+          <button type="button" class="btn-ghost preset-q" data-q="Should I start a new revenue project or sign a new contract this month?">💼 New venture or contract</button>
+          <button type="button" class="btn-ghost preset-q" data-q="Should I say yes to the partnership or joint venture I have been offered?">🤝 Partnership decision</button>
+          <button type="button" class="btn-ghost preset-q" data-q="What is the first thing I should change today to unlock stalled revenue and cash flow?">💰 Unblock revenue</button>
+        </div>
+        <textarea id="questionInput" rows="3" placeholder="e.g. Would it be better to put my proposal to the key client this week rather than next?"></textarea>
+        <button class="btn-primary" id="askCouncilBtn">Convene the three oracles</button>
+      </div>
+
+      <div id="councilResult" class="card hidden">
+        <div class="card-title">📜 Cross-council verdict</div>
+        <div id="councilDraw" class="grid-3"></div>
+        <div id="councilBody"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: 8 Traditions -->
+    <section id="tab-archive" class="hidden">
+      <div class="card">
+        <div class="card-title">🌍 The eight traditions loaded into this engine</div>
+        <p class="sub">To keep a single oracle from skewing the reading, each civilisation's source text is integrated as an action-design lens.</p>
+        <div id="archiveList"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: Growth Plans -->
+    <section id="tab-plan" class="hidden">
+      <div class="card">
+        <div class="card-title">💎 Gaewoon Lab membership &amp; personal readings</div>
+        <p class="sub">Tap a plan to open the application form. We confirm your application and send your reading brief within 24 hours; payment is arranged in that message, and nothing is charged before you confirm.</p>
+        <div class="archive-item">
+          <h4>🌙 Monthly Destiny Architect Membership · $4.99 / month</h4>
+          <p>Three daily luck-turning missions · monthly lucky-day and caution-day calendar · unlimited Oracle Council</p>
+          <a class="btn-cta" href="https://docs.google.com/forms/d/e/1FAIpQLScR6PtbV1tOpf3vPIniDG0JmzUoja75ChnBeH2bGZQkERm3LA/viewform?usp=pp_url&amp;entry.574357392=Monthly%20Destiny%20Architect%20Membership%20%E2%80%94%20%244.99%20/%20month" target="_blank" rel="noopener">Join for $4.99 / month →</a>
+        </div>
+        <div class="archive-item">
+          <h4>🏷️ AI + Numerology Brand &amp; Name Design · $14.99</h4>
+          <p>Five name and brand options built from your element balance, numerology vibration and modern branding practice</p>
+          <a class="btn-cta" href="https://docs.google.com/forms/d/e/1FAIpQLScR6PtbV1tOpf3vPIniDG0JmzUoja75ChnBeH2bGZQkERm3LA/viewform?usp=pp_url&amp;entry.574357392=AI%20%2B%20Numerology%20Brand%20%26%20Name%20Design%20%E2%80%94%20%2414.99" target="_blank" rel="noopener">Apply for name design — $14.99 →</a>
+        </div>
+        <div class="archive-item">
+          <h4>🏠 Space Feng Shui &amp; Vastu PDF Audit · $7.99</h4>
+          <p>Send one photo of your home or office — get an immediate fix list for the flow, colour and light that block money and focus</p>
+          <a class="btn-cta" href="https://docs.google.com/forms/d/e/1FAIpQLScR6PtbV1tOpf3vPIniDG0JmzUoja75ChnBeH2bGZQkERm3LA/viewform?usp=pp_url&amp;entry.574357392=Space%20Feng%20Shui%20%26%20Vastu%20PDF%20Audit%20%E2%80%94%20%247.99" target="_blank" rel="noopener">Order the space audit — $7.99 →</a>
+        </div>
+        <p class="price-note">Every plan starts with the application form, then a confirmation message, then payment — in that order.<br/>Destiny design is a tool for self-reflection and action planning; it is not medical, legal or investment advice.</p>
+      </div>
+    </section>
+
+    <div class="footer-note">
+      Oracle Architect · Gaewoon Lab — East–West cross destiny design<br/>
+      A self-reflection and action-design tool. It does not replace medical, legal or investment judgement.<br/>
+      <a href="https://sangjun-park-psj.github.io/oracle/" style="color:var(--gold); text-decoration:none;">한국어 버전 →</a>
+    </div>
+  </div>
+
+  <script>
+    const tabs = document.querySelectorAll('.tab-btn');
+    const sections = {
+      blueprint: document.getElementById('tab-blueprint'),
+      council: document.getElementById('tab-council'),
+      archive: document.getElementById('tab-archive'),
+      plan: document.getElementById('tab-plan')
+    };
+    tabs.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabs.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        Object.keys(sections).forEach(k => sections[k].classList.toggle('hidden', k !== btn.dataset.tab));
+      });
+    });
+
+    let selectedGoal = 'wealth';
+    document.querySelectorAll('#goalGroup .pill').forEach(p => {
+      p.addEventListener('click', () => {
+        document.querySelectorAll('#goalGroup .pill').forEach(x => x.classList.remove('active'));
+        p.classList.add('active');
+        selectedGoal = p.dataset.goal;
+      });
+    });
+
+    const goalLabels = {
+      wealth: 'wealth and business',
+      career: 'career direction',
+      people: 'allies and relationships',
+      energy: 'energy and peace of mind'
+    };
+
+    function getZodiac(m, d) {
+      const signs = [
+        [1, 20, 'Aquarius'], [2, 19, 'Pisces'], [3, 21, 'Aries'], [4, 20, 'Taurus'],
+        [5, 21, 'Gemini'], [6, 22, 'Cancer'], [7, 23, 'Leo'], [8, 23, 'Virgo'],
+        [9, 23, 'Libra'], [10, 23, 'Scorpio'], [11, 22, 'Sagittarius'], [12, 22, 'Capricorn']
+      ];
+      let sign = 'Capricorn';
+      for (const [sm, sd, name] of signs) {
+        if (m > sm || (m === sm && d >= sd)) sign = name;
+      }
+      return sign;
+    }
+
+    function getLifePath(dateStr) {
+      let sum = dateStr.replace(/-/g, '').split('').reduce((a, b) => a + Number(b), 0);
+      while (sum > 9 && sum !== 11 && sum !== 22) {
+        sum = String(sum).split('').reduce((a, b) => a + Number(b), 0);
+      }
+      return sum;
+    }
+
+    const lifePathDesc = {
+      1: ['The Pioneer', 'leadership that opens roads others avoid'],
+      2: ['The Diplomat', 'the gift of joining people and chances'],
+      3: ['The Expressive', 'words and content that attract money'],
+      4: ['The Architect', 'systems that make wealth stay'],
+      5: ['The Explorer', 'opportunity that erupts through change and movement'],
+      6: ['The Guardian', 'loyal customers earned through trust'],
+      7: ['The Analyst', 'uncommon insight and depth of analysis'],
+      8: ['The Achiever', 'the power to run big capital and big plays'],
+      9: ['The Completer', 'a wide view that gathers people'],
+      11: ['The Intuitive', 'master number for inspiration and timing'],
+      22: ['The Master Builder', 'turning vast plans into reality']
+    };
+
+    const missionBank = {
+      wealth: [
+        { tag: 'Action · BaZi + behavioural science', text: 'Before 11 a.m., send the one follow-up you have postponed — the quote, the proposal or the invoice.' },
+        { tag: 'Space &amp; colour · Feng Shui + Vastu', text: 'Clear the loose papers on the left side of your desk (the wealth sector) and add one navy or gold accent.' },
+        { tag: 'Mind reset · I Ching + tarot', text: 'Waiting for perfect conditions is the block this week. Publish or ship at 70% today.' }
+      ],
+      career: [
+        { tag: 'Action · astrology + CBT', text: 'Spend 30 minutes writing your three strongest results and post them where people outside your company can see.' },
+        { tag: 'Space &amp; colour · runes + Feng Shui', text: 'Air the south-east window, then write your 90-day goal on the first page of a fresh notebook.' },
+        { tag: 'Mind reset · Jyotish + numerology', text: 'Comfort is capping your growth. Ask one person in an unfamiliar field the question you have been avoiding.' }
+      ],
+      people: [
+        { tag: 'Action · Ifá + BaZi', text: 'Send one person who once helped you a plain hello and one useful piece of information — no request attached.' },
+        { tag: 'Space &amp; colour · Feng Shui + tarot', text: 'Tidy the shoes at your entrance and wear a light-toned top today; the door for allies opens there.' },
+        { tag: 'Mind reset · Tibetan Mo', text: 'Before the conversation, name the one thing you can give rather than the flaw you want to point out.' }
+      ],
+      energy: [
+        { tag: 'Action · Maya Tzolkin', text: 'Walk fast for 20 minutes in daylight this afternoon to open the blocked fire and wood circulation.' },
+        { tag: 'Space &amp; colour · Vastu + five elements', text: 'Put the phone outside the bed an hour before sleep, drink a glass of water and take five slow breaths.' },
+        { tag: 'Mind reset · Jungian psychology', text: 'Anxiety is a hypothesis about a future that has not arrived. Finish the one thing you can control today.' }
+      ]
+    };
+
+    const baseScore = 64;
+    function renderDiagnostic() {
+      const birthDate = document.getElementById('birthDate').value || '1990-05-15';
+      const [y, m, d] = birthDate.split('-').map(Number);
+      const timeVal = document.getElementById('birthTime').value;
+      const nameVal = document.getElementById('userName').value.trim() || 'You';
+
+      const seed = (y * 3 + m * 17 + d * 31 + timeVal.length * 7 + nameVal.length * 5);
+      const elems = [
+        { name: 'Wood', val: 12 + (seed % 26), color: '#4ade80' },
+        { name: 'Fire', val: 10 + ((seed * 3) % 28), color: '#f87171' },
+        { name: 'Earth', val: 14 + ((seed * 5) % 24), color: '#fbbf24' },
+        { name: 'Metal', val: 10 + ((seed * 7) % 27), color: '#cbd5e1' },
+        { name: 'Water', val: 11 + ((seed * 11) % 26), color: '#60a5fa' }
+      ];
+      const total = elems.reduce((a, b) => a + b.val, 0);
+      elems.forEach(e => e.pct = Math.round((e.val / total) * 100));
+      const weakest = [...elems].sort((a, b) => a.pct - b.pct)[0];
+      const strongest = [...elems].sort((a, b) => b.pct - a.pct)[0];
+
+      const zodiac = getZodiac(m, d);
+      const lifeNum = getLifePath(birthDate);
+
+      document.getElementById('resSaju').textContent = `Balance: ${weakest.name}`;
+      document.getElementById('resZodiac').textContent = zodiac;
+      document.getElementById('resNum').textContent = `${lifeNum} · ${lifePathDesc[lifeNum][0]}`;
+
+      const colorTip = {
+        Wood: 'Wear: emerald, green / face east',
+        Fire: 'Wear: burgundy, gold / face south',
+        Earth: 'Wear: beige, brown / stay central',
+        Metal: 'Wear: white, silver / face west',
+        Water: 'Wear: navy, black / face north'
+      }[weakest.name];
+      document.getElementById('luckyColorBadge').textContent = colorTip;
+
+      document.getElementById('elemBars').innerHTML = elems.map(e => `
+        <div class="elem-row">
+          <span>${e.name}</span>
+          <div class="bar-bg"><div class="bar-fill" style="width:${Math.min(e.pct * 2.5, 100)}%; background:${e.color};"></div></div>
+          <span style="text-align:right; color:var(--muted);">${e.pct}%</span>
+        </div>
+      `).join('');
+
+      document.getElementById('resSummary').innerHTML =
+        `<strong>${nameVal}</strong>, you carry the drive of <strong>${strongest.name}</strong> and the instinct of <strong>${zodiac}</strong>, on the life path of <strong>${lifePathDesc[lifeNum][0]}</strong> — ${lifePathDesc[lifeNum][1]}.<br/>` +
+        `In <strong>${goalLabels[selectedGoal]}</strong>, the block lifts when you feed the <strong>${weakest.name}</strong> element through the three real-world actions below.`;
+
+      const missions = missionBank[selectedGoal];
+      const saved = JSON.parse(localStorage.getItem('oracle_en_missions_' + selectedGoal) || '[]');
+      const listEl = document.getElementById('missionList');
+      listEl.innerHTML = missions.map((ms, idx) => {
+        const checked = saved.includes(idx);
+        return `
+          <label class="mission-item ${checked ? 'done' : ''}">
+            <input type="checkbox" data-idx="${idx}" ${checked ? 'checked' : ''} />
+            <div>
+              <span class="mission-tag">${ms.tag}</span>
+              <span class="mission-text">${ms.text}</span>
+            </div>
+          </label>
+        `;
+      }).join('');
+
+      const updateScore = () => {
+        const cbs = [...listEl.querySelectorAll('input[type="checkbox"]')];
+        const doneIdxs = cbs.filter(c => c.checked).map(c => Number(c.dataset.idx));
+        localStorage.setItem('oracle_en_missions_' + selectedGoal, JSON.stringify(doneIdxs));
+        cbs.forEach(c => c.closest('.mission-item').classList.toggle('done', c.checked));
+        const sc = Math.min(100, baseScore + doneIdxs.length * 12);
+        document.getElementById('luckScore').textContent = sc + '%';
+        document.getElementById('scoreComment').textContent =
+          doneIdxs.length === 3 ? 'Today\'s design is complete — you have taken the wheel.' :
+          doneIdxs.length > 0 ? `${doneIdxs.length}/3 done — finish the rest to close the loop.` :
+          'Tick today\'s missions to move your luck';
+      };
+      listEl.querySelectorAll('input').forEach(cb => cb.addEventListener('change', updateScore));
+      updateScore();
+
+      document.getElementById('resultArea').classList.remove('hidden');
+    }
+
+    document.getElementById('analyzeBtn').addEventListener('click', renderDiagnostic);
+
+    // Oracle Council
+    document.querySelectorAll('.preset-q').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.getElementById('questionInput').value = btn.dataset.q;
+      });
+    });
+
+    const ichings = [
+      ['Fire over Heaven (大有 · Great Possession)', 'The field is already yours; the risk is hesitation, not scarcity.'],
+      ['Wind over Thunder (益 · Increase)', 'What you give first comes back doubled within the month.'],
+      ['Water over Earth (比 · Holding Together)', 'Alliance decides the outcome; go with the partner who answers quickly.'],
+      ['Lake over Fire (革 · Revolution)', 'The old form has done its work. Change it before the market changes it for you.'],
+      ['Earth over Heaven (泰 · Peace)', 'The block is already opening; step into the small gap this week.']
+    ];
+    const tarots = [
+      ['The Magician', 'You have every tool already. Sequence them and start.'],
+      ['The Sun', 'Visibility is the multiplier. Show the work in daylight.'],
+      ['The Chariot', 'Momentum beats perfection. Two small moves in 48 hours.'],
+      ['Wheel of Fortune', 'A turning point arrives from outside; be ready to answer it same-day.'],
+      ['The Star', 'Build for the long horizon, but publish something tonight.']
+    ];
+    const runes = [
+      ['Fehu', 'Money flows toward the thing you make visible.'],
+      ['Raido', 'Movement is the answer — travel, call, or ship.'],
+      ['Sowilo', 'Win by clarity, not by force.'],
+      ['Ansuz', 'One honest conversation outperforms ten plans.'],
+      ['Inguz', 'The seed is planted; protect the quiet growth phase.']
+    ];
+
+    document.getElementById('askCouncilBtn').addEventListener('click', () => {
+      const q = document.getElementById('questionInput').value.trim();
+      if (!q) { alert('Please write the decision or question you are holding.'); return; }
+      const h = [...q].reduce((a, c) => a + c.charCodeAt(0), 0) + new Date().getMinutes();
+      const ic = ichings[h % ichings.length];
+      const tr = tarots[(h * 3) % tarots.length];
+      const rn = runes[(h * 7) % runes.length];
+
+      document.getElementById('councilDraw').innerHTML = `
+        <div class="stat-box"><div class="k">I Ching</div><div class="v">${ic[0].split('(')[0].trim()}</div></div>
+        <div class="stat-box"><div class="k">Tarot</div><div class="v">${tr[0]}</div></div>
+        <div class="stat-box"><div class="k">Rune</div><div class="v">${rn[0]}</div></div>
+      `;
+      document.getElementById('councilBody').innerHTML = `
+        <div class="council-box">
+          <h4>☯️ Eastern reading — ${ic[0]}</h4>
+          <p>${ic[1]} For this question the advantage comes from <strong>moving while the gate is open rather than defending</strong>. Write down your three non-negotiable conditions within the next 72 hours.</p>
+        </div>
+        <div class="council-box">
+          <h4>🃏 Western reading — ${tr[0]} × ${rn[0]}</h4>
+          <p>${tr[1]} ${rn[1]} Carry it alone and the load slows you; <strong>split the work with one trusted person or an automated system</strong> and the pace doubles.</p>
+        </div>
+        <div class="council-box" style="border-left-color: var(--teal);">
+          <h4 style="color: var(--teal);">🎯 The strategist's verdict · three conditions</h4>
+          <p>1) Test it as a small version within 48 hours instead of funding it fully<br/>
+          2) Lead with one offer the other side cannot refuse — a concrete gain with a number<br/>
+          3) Best window to act: <strong>tomorrow 09:30–11:30 your local time</strong> (rising yang)</p>
+        </div>
+      `;
+      document.getElementById('councilResult').classList.remove('hidden');
+    });
+
+    // Eight traditions
+    const archives = [
+      ['1. East Asian BaZi &amp; I Ching', 'Four pillars (five elements and the useful god), the 64 hexagrams of the I Ching, Zi Wei Dou Shu, Qi Men Dun Jia, name analysis and Yang-house Feng Shui read your temperament and timing.'],
+      ['2. Western astrology, tarot &amp; Lenormand', 'The natal chart and current transits, plus a 78-card tarot spread, catch short-term psychology and turning points.'],
+      ['3. Norse runes &amp; Celtic ogham', 'The 24 Elder Futhark runes give the action keywords for decision and breakthrough.'],
+      ['4. Numerology &amp; the Kabbalah Tree of Life', 'The vibration of your birth date, name and brand — your life-path number — and the stages you grow through.'],
+      ['5. Indian Jyotish &amp; Vastu', 'Karmic turning points, career and money cycles, and the energy layout of your space.'],
+      ['6. Yoruba Ifá &amp; the Maya Tzolkin', 'The wisdom of the 256 odù and the 260-day sacred calendar tune today\'s energy rhythm.'],
+      ['7. Tibetan Mo divination &amp; Karchi', 'Obstacle-clearing and a mindfulness-based decision framework.'],
+      ['8. Modern Jungian psychology &amp; CBT', 'Every oracle result is translated not into superstition but into three actions you can take today.']
+    ];
+    document.getElementById('archiveList').innerHTML = archives.map(([t, d]) =>
+      `<div class="archive-item"><h4>${t}</h4><p>${d}</p></div>`
+    ).join('');
+
+    // First automatic reading
+    renderDiagnostic();
+  </script>
+</body>
+</html>

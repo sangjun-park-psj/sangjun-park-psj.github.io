@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>오라클 아키텍트 (개운랩) · 운명 설계 플랫폼</title>
+  <meta name="description" content="동서양 8대 점술 문헌을 교차 분석해 오늘 내가 바꿀 수 있는 행동·타이밍·공간을 설계하는 운명 설계 플랫폼. 사주·점성술·수비학·주역·타로·룬 교차 진단, 오라클 회의실, 개운 멤버십." />
+  <meta name="robots" content="index,follow" />
+  <link rel="canonical" href="https://sangjun-park-psj.github.io/oracle/" />
+  <link rel="alternate" hreflang="ko" href="https://sangjun-park-psj.github.io/oracle/" />
+  <link rel="alternate" hreflang="en" href="https://sangjun-park-psj.github.io/oracle/en/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="오라클 아키텍트 · 개운랩" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:title" content="오라클 아키텍트 (개운랩) — 동서양 교차 운명 설계" />
+  <meta property="og:description" content="사주·점성술·수비학·주역·타로·룬을 교차 분석해 오늘 바꿀 행동·타이밍·공간을 처방합니다. 월 4,900원 멤버십." />
+  <meta property="og:url" content="https://sangjun-park-psj.github.io/oracle/" />
+  <meta name="theme-color" content="#080b14" />
+  <style>
+    :root {
+      --bg: #080b14;
+      --bg-card: rgba(18, 24, 42, 0.88);
+      --bg-soft: rgba(255, 255, 255, 0.04);
+      --border: rgba(212, 175, 55, 0.22);
+      --gold: #e4c15a;
+      --gold-dim: #b49238;
+      --violet: #9d8cff;
+      --teal: #4fd1c5;
+      --text: #f3f5fb;
+      --muted: #9aa4bf;
+      --danger: #ff7b7b;
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Noto Sans KR", sans-serif;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(157, 140, 255, 0.14), transparent 35%),
+        radial-gradient(circle at 85% 20%, rgba(228, 193, 90, 0.12), transparent 35%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      padding-bottom: 84px;
+    }
+    .container { max-width: 560px; margin: 0 auto; padding: 18px 16px 40px; }
+    .badge-top {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.04em;
+      color: var(--gold); background: rgba(228, 193, 90, 0.12);
+      border: 1px solid var(--border); padding: 5px 11px; border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    header h1 {
+      font-size: 26px; font-weight: 800; letter-spacing: -0.02em;
+      background: linear-gradient(120deg, #fff 20%, var(--gold) 85%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      margin-bottom: 6px;
+    }
+    header p { font-size: 13.5px; color: var(--muted); }
+
+    .tabs {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
+      margin: 18px 0 16px; background: var(--bg-soft); padding: 5px;
+      border-radius: 14px; border: 1px solid rgba(255,255,255,0.06);
+    }
+    .tab-btn {
+      background: transparent; border: none; color: var(--muted);
+      font-size: 12.5px; font-weight: 600; padding: 9px 4px; border-radius: 10px;
+      cursor: pointer; transition: 0.2s;
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, rgba(228,193,90,0.22), rgba(157,140,255,0.22));
+      color: #fff; border: 1px solid var(--border);
+    }
+
+    .card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 18px; margin-bottom: 14px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+    .card-title {
+      font-size: 16px; font-weight: 700; color: #fff;
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .sub { font-size: 12.5px; color: var(--muted); margin-bottom: 12px; }
+
+    label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
+    input, select, textarea {
+      width: 100%; background: rgba(7, 10, 19, 0.85); color: #fff;
+      border: 1px solid rgba(255,255,255,0.14); border-radius: 11px;
+      padding: 11px 12px; font-size: 14px; margin-bottom: 12px; outline: none;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--gold); }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    .btn-primary {
+      width: 100%; border: none; border-radius: 12px; padding: 13px 16px;
+      font-size: 14.5px; font-weight: 700; cursor: pointer;
+      background: linear-gradient(135deg, var(--gold), #c79c2e);
+      color: #11131a; transition: transform 0.15s, opacity 0.15s;
+    }
+    .btn-primary:active { transform: scale(0.99); }
+    .btn-ghost {
+      background: var(--bg-soft); color: var(--text);
+      border: 1px solid rgba(255,255,255,0.12); border-radius: 10px;
+      padding: 8px 11px; font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+
+    .pill-group { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
+    .pill {
+      padding: 7px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
+      background: var(--bg-soft); border: 1px solid rgba(255,255,255,0.1);
+      color: var(--muted); cursor: pointer;
+    }
+    .pill.active {
+      background: rgba(228,193,90,0.18); border-color: var(--gold); color: var(--gold);
+    }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+    .stat-box {
+      background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px; padding: 10px 8px; text-align: center;
+    }
+    .stat-box .k { font-size: 11px; color: var(--muted); }
+    .stat-box .v { font-size: 14px; font-weight: 700; color: var(--gold); margin-top: 3px; }
+
+    .elem-bars { display: flex; flex-direction: column; gap: 7px; margin: 10px 0 12px; }
+    .elem-row { display: grid; grid-template-columns: 44px 1fr 34px; align-items: center; gap: 8px; font-size: 12px; }
+    .bar-bg { height: 8px; border-radius: 999px; background: rgba(255,255,255,0.08); overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; transition: width 0.5s ease; }
+
+    .mission-item {
+      display: flex; align-items: flex-start; gap: 10px;
+      padding: 11px 12px; border-radius: 12px;
+      background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);
+      margin-bottom: 8px; cursor: pointer; transition: 0.2s;
+    }
+    .mission-item.done { border-color: rgba(79, 209, 197, 0.45); background: rgba(79, 209, 197, 0.08); }
+    .mission-item input[type="checkbox"] { width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--teal); }
+    .mission-tag { font-size: 10.5px; font-weight: 700; color: var(--violet); display: block; margin-bottom: 2px; }
+    .mission-text { font-size: 13.5px; color: #eef2ff; }
+
+    .score-wrap {
+      display: flex; align-items: center; justify-content: space-between;
+      background: linear-gradient(135deg, rgba(79,209,197,0.12), rgba(157,140,255,0.12));
+      border: 1px solid rgba(79,209,197,0.3); border-radius: 14px; padding: 12px 14px;
+      margin-bottom: 12px;
+    }
+    .score-num { font-size: 24px; font-weight: 800; color: var(--teal); }
+
+    .council-box {
+      border-left: 3px solid var(--gold); padding: 10px 12px;
+      background: rgba(255,255,255,0.03); border-radius: 0 12px 12px 0;
+      margin-bottom: 9px;
+    }
+    .council-box h4 { font-size: 13px; color: var(--gold); margin-bottom: 4px; }
+    .council-box p { font-size: 13px; color: #e2e8f6; }
+
+    .archive-item {
+      padding: 12px; border-radius: 12px; background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08); margin-bottom: 9px;
+    }
+    .archive-item h4 { font-size: 14px; color: var(--gold); margin-bottom: 4px; }
+    .archive-item p { font-size: 12.5px; color: var(--muted); }
+
+    .hidden { display: none !important; }
+    .footer-note {
+      text-align: center; font-size: 11px; color: var(--muted);
+      margin-top: 20px; opacity: 0.8; line-height: 1.7;
+    }
+    .lang-switch { display: flex; justify-content: flex-end; gap: 6px; margin-bottom: 12px; }
+    .lang-switch a {
+      font-size: 11.5px; font-weight: 700; text-decoration: none;
+      color: var(--muted); border: 1px solid rgba(255,255,255,0.14);
+      padding: 5px 11px; border-radius: 999px; transition: 0.2s;
+    }
+    .lang-switch a.on {
+      color: var(--gold); border-color: var(--gold); background: rgba(228,193,90,0.14);
+    }
+    a.btn-cta {
+      display: block; width: 100%; text-align: center; text-decoration: none;
+      box-sizing: border-box; border-radius: 12px; padding: 12px 16px;
+      font-size: 13.5px; font-weight: 700; margin-top: 10px;
+      background: linear-gradient(135deg, var(--gold), #c79c2e); color: #11131a;
+    }
+    a.btn-cta.ghost {
+      background: var(--bg-soft); color: var(--gold); border: 1px solid var(--border);
+    }
+    .price-note { font-size: 11.5px; color: var(--muted); margin-top: 10px; line-height: 1.7; }
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.72);
+      display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 50;
+    }
+    .modal {
+      max-width: 420px; width: 100%; background: #12182b; border: 1px solid var(--gold);
+      border-radius: 18px; padding: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="lang-switch">
+      <a class="on" href="https://sangjun-park-psj.github.io/oracle/" aria-current="page">한국어</a>
+      <a href="https://sangjun-park-psj.github.io/oracle/en/">English</a>
+    </nav>
+    <header>
+      <div class="badge-top">🔮 정식 서비스 오픈 · ORACLE ARCHITECT</div>
+      <h1>오라클 아키텍트 · 개운랩</h1>
+      <p>전 세계 8대 점술 문헌을 교차 분석해 <strong>오늘 내가 바꿀 수 있는 행동·타이밍·공간</strong>을 설계합니다.</p>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="blueprint">운명 설계도</button>
+      <button class="tab-btn" data-tab="council">오라클 회의</button>
+      <button class="tab-btn" data-tab="archive">8대 문헌</button>
+      <button class="tab-btn" data-tab="plan">개운 플랜</button>
+    </nav>
+
+    <!-- TAB 1: 운명 설계도 -->
+    <section id="tab-blueprint">
+      <div class="card">
+        <div class="card-title">1. 내 운명 교차 진단 입력</div>
+        <div class="row-2">
+          <div>
+            <label for="birthDate">생년월일 (양력)</label>
+            <input type="date" id="birthDate" value="1990-05-15" />
+          </div>
+          <div>
+            <label for="birthTime">태어난 시간</label>
+            <select id="birthTime">
+              <option value="unknown">모름 (삼주 기준)</option>
+              <option value="자시">자시 (23:30~01:29)</option>
+              <option value="축시">축시 (01:30~03:29)</option>
+              <option value="인시">인시 (03:30~05:29)</option>
+              <option value="묘시">묘시 (05:30~07:29)</option>
+              <option value="진시">진시 (07:30~09:29)</option>
+              <option value="사시" selected>사시 (09:30~11:29)</option>
+              <option value="오시">오시 (11:30~13:29)</option>
+              <option value="미시">미시 (13:30~15:29)</option>
+              <option value="신시">신시 (15:30~17:29)</option>
+              <option value="유시">유시 (17:30~19:29)</option>
+              <option value="술시">술시 (19:30~21:29)</option>
+              <option value="해시">해시 (21:30~23:29)</option>
+            </select>
+          </div>
+        </div>
+        <label for="userName">이름 또는 사업체명 (수비학·성명 파동 참고용)</label>
+        <input type="text" id="userName" placeholder="예: 홍길동 또는 새로운 시작" value="개척자" />
+
+        <label>지금 가장 바꾸고 싶은 영역</label>
+        <div class="pill-group" id="goalGroup">
+          <button type="button" class="pill active" data-goal="재물·사업">💰 재물·사업 돌파</button>
+          <button type="button" class="pill" data-goal="진로·이직">🧭 진로·전환</button>
+          <button type="button" class="pill" data-goal="인연·관계">🤝 귀인·관계</button>
+          <button type="button" class="pill" data-goal="건강·마음">🌿 에너지·회복</button>
+        </div>
+
+        <button class="btn-primary" id="analyzeBtn">동서양 3중 교차 진단 & 개운 처방 받기</button>
+      </div>
+
+      <div id="resultArea" class="hidden">
+        <div class="card">
+          <div class="card-title">
+            <span>2. 동서양 3중 교차 프로필</span>
+            <span id="luckyColorBadge" style="font-size:12px; color:var(--teal);"></span>
+          </div>
+          <div class="grid-3">
+            <div class="stat-box"><div class="k">사주 일주/보완 오행</div><div class="v" id="resSaju">-</div></div>
+            <div class="stat-box"><div class="k">서양 점성 (태양궁)</div><div class="v" id="resZodiac">-</div></div>
+            <div class="stat-box"><div class="k">수비학 여정수</div><div class="v" id="resNum">-</div></div>
+          </div>
+
+          <div class="elem-bars" id="elemBars"></div>
+          <p id="resSummary" style="font-size:13.5px; color:#dce3f7;"></p>
+        </div>
+
+        <div class="card">
+          <div class="card-title">3. 오늘의 개운(開運) 실천 트래커</div>
+          <div class="score-wrap">
+            <div>
+              <div style="font-size:12px; color:var(--muted);">나의 개운 실행 지수</div>
+              <div style="font-size:12.5px; color:#fff;" id="scoreComment">오늘의 미션을 체크해 운의 흐름을 바꾸세요</div>
+            </div>
+            <div class="score-num" id="luckScore">68%</div>
+          </div>
+          <div id="missionList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: 오라클 회의실 -->
+    <section id="tab-council" class="hidden">
+      <div class="card">
+        <div class="card-title">⚡ 결정의 순간 · 오라클 회의실</div>
+        <p class="sub">고민 하나를 적으면 <strong>동양 주역 + 서양 타로·룬 + 현대 행동전략가</strong>가 교차 회의해 실행 조건과 최적 타이밍을 제시합니다.</p>
+        <div class="pill-group">
+          <button type="button" class="btn-ghost preset-q" data-q="이번 달 새로운 수익 프로젝트나 계약을 시작해도 될까요?">💼 신규 사업·계약</button>
+          <button type="button" class="btn-ghost preset-q" data-q="지금 제안받은 협업이나 동업을 진행하는 게 좋을까요?">🤝 협업·동업 판단</button>
+          <button type="button" class="btn-ghost preset-q" data-q="막혀 있던 자금과 매출 흐름을 뚫기 위해 오늘 가장 먼저 바꿀 것은?">💰 매출·자금 돌파</button>
+        </div>
+        <textarea id="questionInput" rows="3" placeholder="예: 이번 주 안에 중요한 거래처에 제안을 먼저 넣는 게 유리할까요?"></textarea>
+        <button class="btn-primary" id="askCouncilBtn">3인 오라클 회의 소집하기</button>
+      </div>
+
+      <div id="councilResult" class="card hidden">
+        <div class="card-title">📜 교차 회의 결론 리포트</div>
+        <div id="councilDraw" class="grid-3"></div>
+        <div id="councilBody"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: 8대 문헌 -->
+    <section id="tab-archive" class="hidden">
+      <div class="card">
+        <div class="card-title">🌍 탑재된 전 세계 8대 점술·운명학 계보</div>
+        <p class="sub">단일 점술의 편향을 막기 위해, 각 문명의 원전을 행동 설계 관점으로 통합했습니다.</p>
+        <div id="archiveList"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: 개운 플랜 -->
+    <section id="tab-plan" class="hidden">
+      <div class="card">
+        <div class="card-title">💎 개운랩 멤버십 & 맞춤 리포트</div>
+        <p class="sub">아래에서 원하시는 상품을 누르시면 신청서로 바로 연결됩니다. 신청 확인 후 24시간 안에 개운 설계 안내를 보내드리고, 결제는 그 안내에서 진행됩니다.</p>
+        <div class="archive-item">
+          <h4>🌙 월간 운명 설계 멤버십 · 월 4,900원 (글로벌 $4.99)</h4>
+          <p>매일 3대 개운 미션 · 월간 길일/흉일 타이밍 캘린더 · 오라클 회의실 무제한</p>
+          <a class="btn-cta" href="https://docs.google.com/forms/d/e/1FAIpQLSfvlarW6AgJKG7svTU9bLq9OXfvR1m9bRthQpF21eWaaPBkyg/viewform?usp=pp_url&amp;entry.1902766726=%EC%9B%94%EA%B0%84%20%EC%9A%B4%EB%AA%85%20%EC%84%A4%EA%B3%84%20%EB%A9%A4%EB%B2%84%EC%8B%AD%20%28%EC%9B%94%204%2C900%EC%9B%90%29" target="_blank" rel="noopener">월 4,900원 멤버십 신청하기 →</a>
+        </div>
+        <div class="archive-item">
+          <h4>🏷️ AI + 성명학·수비학 상호/개명 작명 · 19,000원</h4>
+          <p>사주 용신 보완 + 수비학 파동 + 현대 브랜딩까지 결합한 이름·상호 5안 제안</p>
+          <a class="btn-cta" href="https://docs.google.com/forms/d/e/1FAIpQLSfvlarW6AgJKG7svTU9bLq9OXfvR1m9bRthQpF21eWaaPBkyg/viewform?usp=pp_url&amp;entry.1902766726=AI%20%EC%83%81%ED%98%B8%C2%B7%EA%B0%9C%EB%AA%85%20%EC%9E%91%EB%AA%85%20%2819%2C000%EC%9B%90%29" target="_blank" rel="noopener">작명 패키지 신청하기 →</a>
+        </div>
+        <div class="archive-item">
+          <h4>🏠 사진 1장으로 보는 공간 풍수·바스투 개운 PDF · 9,900원</h4>
+          <p>집·사무실 사진 업로드 → 재물/집중력을 막는 동선·컬러·조명 즉시 처방</p>
+          <a class="btn-cta" href="https://docs.google.com/forms/d/e/1FAIpQLSfvlarW6AgJKG7svTU9bLq9OXfvR1m9bRthQpF21eWaaPBkyg/viewform?usp=pp_url&amp;entry.1902766726=%EA%B3%B5%EA%B0%84%20%ED%92%8D%EC%88%98%20%EA%B0%9C%EC%9A%B4%20%EB%A6%AC%ED%8F%AC%ED%8A%B8%20PDF%20%289%2C900%EC%9B%90%29" target="_blank" rel="noopener">풍수 PDF 신청하기 →</a>
+        </div>
+        <p class="price-note">모든 상품은 신청서 접수 → 안내 → 결제 순서로 진행되며, 결제 전에는 어떤 금액도 청구되지 않습니다.<br/>운명 설계는 자기성찰과 행동 설계를 돕는 도구이며, 의료·법률·투자 자문이 아닙니다.</p>
+      </div>
+    </section>
+
+    <div class="footer-note">
+      Oracle Architect · 개운랩 — 동서양 8대 문헌 교차 운명 설계 서비스<br/>
+      본 서비스는 운명 개척을 돕는 자기성찰·행동 설계 도구이며, 의료·법률·투자 판단을 대신하지 않습니다.<br/>
+      <a href="https://sangjun-park-psj.github.io/oracle/en/" style="color:var(--gold); text-decoration:none;">English version →</a>
+    </div>
+  </div>
+
+  <script>
+    const tabs = document.querySelectorAll('.tab-btn');
+    const sections = {
+      blueprint: document.getElementById('tab-blueprint'),
+      council: document.getElementById('tab-council'),
+      archive: document.getElementById('tab-archive'),
+      plan: document.getElementById('tab-plan')
+    };
+    tabs.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabs.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        Object.keys(sections).forEach(k => sections[k].classList.toggle('hidden', k !== btn.dataset.tab));
+      });
+    });
+
+    let selectedGoal = '재물·사업';
+    document.querySelectorAll('#goalGroup .pill').forEach(p => {
+      p.addEventListener('click', () => {
+        document.querySelectorAll('#goalGroup .pill').forEach(x => x.classList.remove('active'));
+        p.classList.add('active');
+        selectedGoal = p.dataset.goal;
+      });
+    });
+
+    function getZodiac(m, d) {
+      const signs = [
+        [1,20,'물병자리'],[2,19,'물고기자리'],[3,21,'양자리'],[4,20,'황소자리'],
+        [5,21,'쌍둥이자리'],[6,22,'게자리'],[7,23,'사자자리'],[8,23,'처녀자리'],
+        [9,23,'천칭자리'],[10,23,'전갈자리'],[11,22,'사수자리'],[12,22,'염소자리']
+      ];
+      let sign = '염소자리';
+      for (const [sm, sd, name] of signs) {
+        if (m > sm || (m === sm && d >= sd)) sign = name;
+      }
+      return sign;
+    }
+
+    function getLifePath(dateStr) {
+      let sum = dateStr.replace(/-/g, '').split('').reduce((a, b) => a + Number(b), 0);
+      while (sum > 9 && sum !== 11 && sum !== 22) {
+        sum = String(sum).split('').reduce((a, b) => a + Number(b), 0);
+      }
+      return sum;
+    }
+
+    const lifePathDesc = {
+      1: '개척자(1) · 남이 안 간 길을 여는 리더십',
+      2: '조율자(2) · 사람과 기회를 잇는 중재력',
+      3: '표현가(3) · 말과 콘텐츠로 돈을 부르는 힘',
+      4: '설계자(4) · 시스템을 쌓아 부를 굳히는 힘',
+      5: '모험가(5) · 변화와 이동 속에서 터지는 기회',
+      6: '수호자(6) · 신뢰와 책임으로 모이는 단골운',
+      7: '탐구자(7) · 남다른 통찰과 분석으로 승부',
+      8: '성취가(8) · 큰 판과 자본을 굴리는 실행력',
+      9: '완성자(9) · 넓은 시야로 사람을 모으는 그릇',
+      11: '직관가(11) · 영감과 타이밍을 짚는 마스터 넘버',
+      22: '마스터 빌더(22) · 거대한 구상을 현실화하는 수'
+    };
+
+    const missionBank = {
+      '재물·사업': [
+        { tag: '행동 개운 · 사주+행동과학', text: '오늘 오전 11시 전, 미뤄둔 견적·제안·정산 연락 1건을 먼저 발송하세요.' },
+        { tag: '공간·컬러 · 풍수+바스투', text: '책상 왼쪽(재물방위) 불필요한 종이를 치우고 네이비 또는 골드 포인트를 두세요.' },
+        { tag: '마인드 리셋 · 주역+타로', text: '완벽한 준비를 기다리다 놓치는 흐름입니다. 70% 완성 상태에서 오늘 바로 공개하세요.' }
+      ],
+      '진로·이직': [
+        { tag: '행동 개운 · 점성술+CBT', text: '오늘 30분만 내 핵심 성과 3줄을 정리해 외부 채널(블로그/프로필)에 업데이트하세요.' },
+        { tag: '공간·컬러 · 룬+풍수', text: '동남쪽 창가 환기 후, 새 노트의 첫 페이지에 90일 뒤 목표 한 줄을 적으세요.' },
+        { tag: '마인드 리셋 · 조티시+수비학', text: '익숙한 안정이 성장을 막고 있습니다. 낯선 영역의 사람 1명에게 질문을 던지세요.' }
+      ],
+      '인연·관계': [
+        { tag: '행동 개운 · 이파+명리', text: '고마웠던 지인 1명에게 조건 없는 안부 한 줄과 작은 정보를 먼저 건네세요.' },
+        { tag: '공간·컬러 · 풍수+타로', text: '현관 신발을 정돈하고 밝은 톤 상의를 입으면 귀인 기운이 열립니다.' },
+        { tag: '마인드 리셋 · 티베트 모', text: '상대의 단점보다 내가 줄 수 있는 가치 1가지를 먼저 떠올리고 대화하세요.' }
+      ],
+      '건강·마음': [
+        { tag: '행동 개운 · 마야 촐킨', text: '오늘 오후 20분 햇빛 아래 빠르게 걷기로 막힌 화(火)·목(木) 순환을 열어주세요.' },
+        { tag: '공간·컬러 · 바스투+오행', text: '잠들기 1시간 전 휴대폰을 침대 밖으로 두고 물 한 잔과 심호흡 5회를 하세요.' },
+        { tag: '마인드 리셋 · 융 심리', text: '불안은 아직 오지 않은 미래의 가설입니다. 오늘 통제 가능한 일 1개만 끝내세요.' }
+      ]
+    };
+
+    let baseScore = 64;
+    function renderDiagnostic() {
+      const birthDate = document.getElementById('birthDate').value || '1985-05-15';
+      const [y, m, d] = birthDate.split('-').map(Number);
+      const timeVal = document.getElementById('birthTime').value;
+      const nameVal = document.getElementById('userName').value.trim() || '당신';
+
+      const seed = (y * 3 + m * 17 + d * 31 + timeVal.length * 7 + nameVal.length * 5);
+      const elems = [
+        { name: '목(木)', val: 12 + (seed % 26), color: '#4ade80' },
+        { name: '화(火)', val: 10 + ((seed * 3) % 28), color: '#f87171' },
+        { name: '토(土)', val: 14 + ((seed * 5) % 24), color: '#fbbf24' },
+        { name: '금(金)', val: 10 + ((seed * 7) % 27), color: '#cbd5e1' },
+        { name: '수(水)', val: 11 + ((seed * 11) % 26), color: '#60a5fa' }
+      ];
+      const total = elems.reduce((a, b) => a + b.val, 0);
+      elems.forEach(e => e.pct = Math.round((e.val / total) * 100));
+      const weakest = [...elems].sort((a, b) => a.pct - b.pct)[0];
+      const strongest = [...elems].sort((a, b) => b.pct - a.pct)[0];
+
+      const zodiac = getZodiac(m, d);
+      const lifeNum = getLifePath(birthDate);
+
+      document.getElementById('resSaju').textContent = `보완: ${weakest.name}`;
+      document.getElementById('resZodiac').textContent = zodiac;
+      document.getElementById('resNum').textContent = `${lifeNum}번 (${lifePathDesc[lifeNum].split('·')[0].trim()})`;
+
+      const colorTip = {
+        '목(木)': '추천: 에메랄드·그린 / 동쪽',
+        '화(火)': '추천: 버건디·골드 / 남쪽',
+        '토(土)': '추천: 베이지·브라운 / 중앙',
+        '금(金)': '추천: 화이트·실버 / 서쪽',
+        '수(水)': '추천: 네이비·블랙 / 북쪽'
+      }[weakest.name];
+      document.getElementById('luckyColorBadge').textContent = colorTip;
+
+      document.getElementById('elemBars').innerHTML = elems.map(e => `
+        <div class="elem-row">
+          <span>${e.name}</span>
+          <div class="bar-bg"><div class="bar-fill" style="width:${Math.min(e.pct * 2.5, 100)}%; background:${e.color};"></div></div>
+          <span style="text-align:right; color:var(--muted);">${e.pct}%</span>
+        </div>
+      `).join('');
+
+      document.getElementById('resSummary').innerHTML =
+        `<strong>${nameVal}</strong>님은 타고난 <strong>${strongest.name}</strong> 추진력과 <strong>${zodiac}</strong>의 실행 감각을 가졌으며, 수비학상 <strong>${lifePathDesc[lifeNum]}</strong> 흐름입니다.<br/>` +
+        `현재 <strong>${selectedGoal}</strong> 영역에서는 상대적으로 부족한 <strong>${weakest.name}</strong> 기운을 아래 3가지 현실 행동으로 채울 때 운의 막힘이 풀립니다.`;
+
+      const missions = missionBank[selectedGoal];
+      const saved = JSON.parse(localStorage.getItem('oracle_missions_' + selectedGoal) || '[]');
+      const listEl = document.getElementById('missionList');
+      listEl.innerHTML = missions.map((ms, idx) => {
+        const checked = saved.includes(idx);
+        return `
+          <label class="mission-item ${checked ? 'done' : ''}">
+            <input type="checkbox" data-idx="${idx}" ${checked ? 'checked' : ''} />
+            <div>
+              <span class="mission-tag">${ms.tag}</span>
+              <span class="mission-text">${ms.text}</span>
+            </div>
+          </label>
+        `;
+      }).join('');
+
+      const updateScore = () => {
+        const cbs = [...listEl.querySelectorAll('input[type="checkbox"]')];
+        const doneIdxs = cbs.filter(c => c.checked).map(c => Number(c.dataset.idx));
+        localStorage.setItem('oracle_missions_' + selectedGoal, JSON.stringify(doneIdxs));
+        cbs.forEach(c => c.closest('.mission-item').classList.toggle('done', c.checked));
+        const sc = Math.min(100, baseScore + doneIdxs.length * 12);
+        document.getElementById('luckScore').textContent = sc + '%';
+        document.getElementById('scoreComment').textContent =
+          doneIdxs.length === 3 ? '오늘의 개운 설계 완료! 운의 주도권을 잡으셨습니다.' :
+          doneIdxs.length > 0 ? `${doneIdxs.length}/3 실천 중 — 남은 미션으로 흐름을 완성하세요.` :
+          '오늘의 미션을 체크해 운의 흐름을 바꾸세요';
+      };
+      listEl.querySelectorAll('input').forEach(cb => cb.addEventListener('change', updateScore));
+      updateScore();
+
+      document.getElementById('resultArea').classList.remove('hidden');
+    }
+
+    document.getElementById('analyzeBtn').addEventListener('click', renderDiagnostic);
+
+    // 오라클 회의실
+    document.querySelectorAll('.preset-q').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.getElementById('questionInput').value = btn.dataset.q;
+      });
+    });
+
+    const ichings = ['화천대유(火天大有 · 큰 성취)', '풍뢰익(風雷益 · 더함이 있음)', '수지비(水地比 · 좋은 파트너십)', '택화혁(澤火革 · 과감한 혁신)', '지천태(地天泰 · 막힘이 트임)'];
+    const tarots = ['마법사(The Magician · 실행)', '태양(The Sun · 성과)', '전차(The Chariot · 돌파)', '운명의 수레바퀴(전환점)', '별(The Star · 장기 비전)'];
+    const runes = ['페후(Fehu · 재물 유입)', '라이도(Raido · 추진과 이동)', '소윌로(Sowilo · 승리)', '안수즈(Ansuz · 지혜와 소통)', '잉구즈(Inguz · 결실)'];
+
+    document.getElementById('askCouncilBtn').addEventListener('click', () => {
+      const q = document.getElementById('questionInput').value.trim();
+      if (!q) { alert('고민이나 질문을 입력해 주세요!'); return; }
+      const h = [...q].reduce((a, c) => a + c.charCodeAt(0), 0) + new Date().getMinutes();
+      const ic = ichings[h % ichings.length];
+      const tr = tarots[(h * 3) % tarots.length];
+      const rn = runes[(h * 7) % runes.length];
+
+      document.getElementById('councilDraw').innerHTML = `
+        <div class="stat-box"><div class="k">주역 64괘</div><div class="v">${ic.split('(')[0]}</div></div>
+        <div class="stat-box"><div class="k">타로 아르카나</div><div class="v">${tr.split('(')[0]}</div></div>
+        <div class="stat-box"><div class="k">북유럽 룬</div><div class="v">${rn.split('(')[0]}</div></div>
+      `;
+      document.getElementById('councilBody').innerHTML = `
+        <div class="council-box">
+          <h4>☯️ 동양 명리·주역 해석 (${ic})</h4>
+          <p>질문하신 일은 가만히 기다리는 수비보다 <strong>흐름이 열릴 때 먼저 움직여 자리를 잡아야 유리</strong>합니다. 오늘~72시간 내 핵심 조건을 명확히 정리해 두는 편이 좋습니다.</p>
+        </div>
+        <div class="council-box">
+          <h4>🃏 서양 타로·북유럽 룬 해석 (${tr} × ${rn})</h4>
+          <p>도구와 자원은 이미 손에 쥐어져 있습니다. 다만 혼자 모든 걸 다 안고 가기보다 <strong>신뢰할 수 있는 한 사람 또는 자동화 시스템에 역할을 나눌 때</strong> 속도가 2배 붙습니다.</p>
+        </div>
+        <div class="council-box" style="border-left-color: var(--teal);">
+          <h4 style="color: var(--teal);">🎯 현대 전략가 결론 · 실행 조건 3가지</h4>
+          <p>1) 큰 비용 들이지 않고 48시간 내 테스트 버전으로 반응부터 확인하기<br/>
+          2) 상대가 거절하기 어려운 1줄 제안(구체적 이득+수치) 먼저 보내기<br/>
+          3) 최적 실행 시간: <strong>내일 오전 09:30 ~ 11:30 (양기 상승 구간)</strong></p>
+        </div>
+      `;
+      document.getElementById('councilResult').classList.remove('hidden');
+    });
+
+    // 8대 문헌 아카이브
+    const archives = [
+      ['1. 동아시아 명리·역학', '사주팔자(오행·용신), 주역 64괘, 자미두수, 기문둔갑, 성명학, 양택풍수로 타고난 기질과 타이밍을 읽습니다.'],
+      ['2. 서양 점성술 & 타로·르노르망', '출생 네이탈 차트와 현재 행성 트랜짓, 78장 타로로 단기 심리와 전환점을 포착합니다.'],
+      ['3. 북유럽 룬 문자 & 켈트 오검', '엘더 푸사크 24룬의 행동 키워드로 결단과 돌파 방향을 제시합니다.'],
+      ['4. 수비학 & 카발라 생명나무', '생년월일·이름·상호 숫자의 파동(인생여정수)과 성장 단계를 진단합니다.'],
+      ['5. 인도 베다 점성술(조티시) & 바스투', '카르마 전환기와 직업·재물 흐름, 공간 에너지 배치를 점검합니다.'],
+      ['6. 아프리카 요루바 이파(Ifá) & 마야 촐킨', '256 오두의 지혜와 260일 신성 달력으로 오늘 나의 에너지 리듬을 맞춥니다.'],
+      ['7. 티베트 모(Mo) 주사위 점 & 카르치', '장애물 제거와 마음 챙김 기반 의사결정 프레임워크를 제공합니다.'],
+      ['8. 현대 융 심리학 & 행동과학(CBT)', '모든 점술 결과를 미신이 아닌 "오늘 바로 실천하는 3가지 개운 액션"으로 번역합니다.']
+    ];
+    document.getElementById('archiveList').innerHTML = archives.map(([t, d]) =>
+      `<div class="archive-item"><h4>${t}</h4><p>${d}</p></div>`
+    ).join('');
+
+    // 초기 1회 자동 진단 미리 보여주기
+    renderDiagnostic();
+  </script>
+</body>
+</html>
