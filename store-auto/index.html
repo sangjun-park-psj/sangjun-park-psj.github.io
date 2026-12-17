@@ -3,15 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>빈 테이블을 단골로 바꾸는 매장 단골 자동화 8단계 — 19만 원부터 | 마크리 스튜디오</title>
-<meta name="description" content="테이블 QR 하나로 고객을 모으고, 14일 쿠폰·생일 혜택·빈 시간 알림·자동 응대·리뷰 요청·30일 재방문·월요일 리포트까지. 식당·카페·미용실·펜션을 위한 8단계 매장 단골 자동화 세팅. 라이트 19만 · 스탠다드 29만(추천) · 풀세팅 49만 원, 부가세 별도.">
+<title>빈 테이블을 단골로 바꾸는 매장 단골 자동화 8단계 — 1기 오픈 베타 무료(선착순 100명) | 마크리 스튜디오</title>
+<meta name="description" content="테이블 QR 하나로 고객을 모으고, 14일 쿠폰·생일 혜택·빈 시간 알림·자동 응대·리뷰 요청·30일 재방문·월요일 리포트까지. 식당·카페·미용실·펜션을 위한 8단계 매장 단골 자동화 세팅. 지금은 1기 오픈 베타 무료(0원 · 선착순 100명)로 진행하며, 라이트 19만 · 스탠다드 29만 · 풀세팅 49만 원은 정식 출시 후 적용될 정가입니다.">
 <meta name="keywords" content="단골 자동화, 빈 테이블 채우기, 매장 QR, 카페 마케팅, 식당 단골 관리, 14일 쿠폰, 생일 쿠폰, 리뷰 요청 자동화, 재방문 쿠폰, 소상공인 자동화, 매장 단골 자동화">
 <meta name="robots" content="index, follow">
 <meta name="author" content="마크리 스튜디오">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="마크리 스튜디오">
 <meta property="og:title" content="빈 테이블을 단골로 바꾸는 매장 단골 자동화 8단계">
-<meta property="og:description" content="테이블 QR·14일 쿠폰·생일 쿠폰·빈 시간 발송·자동 응대·리뷰 요청·30일 재방문·월요일 리포트를 48~72시간에 세팅. 라이트 19만 · 스탠다드 29만(추천) · 풀세팅 49만 원.">
+<meta property="og:description" content="테이블 QR·14일 쿠폰·생일 쿠폰·빈 시간 발송·자동 응대·리뷰 요청·30일 재방문·월요일 리포트를 48~72시간에 세팅. 1기 오픈 베타 무료(0원 · 선착순 100명).">
 <meta property="og:url" content="https://sangjun-park-psj.github.io/store-auto/">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:image" content="https://sangjun-park-psj.github.io/store-auto/og-image.png">
@@ -423,6 +423,14 @@
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{scroll-behavior:auto !important;animation:none !important;transition:none !important}
   }
+
+  /* ===== 1기 오픈 베타 무료 공통 ===== */
+  .ob-badge{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(90deg,#FFC63D,#FF8A3D);color:#20160a;font-weight:900;font-size:11.5px;letter-spacing:-.01em;padding:5px 11px;border-radius:999px;line-height:1.3;box-shadow:0 6px 18px rgba(255,150,60,.28)}
+  .price-card.featured .ob-badge{background:#FFC63D;color:#20160a;box-shadow:none}
+  .ob-was{text-decoration:line-through;opacity:.55;font-weight:700;margin-right:8px}
+  .price-card.featured .ob-was{opacity:.7}
+  .ob-free{font-weight:900}
+  .ob-note{font-size:11.5px;opacity:.82;font-weight:700;margin-top:4px;line-height:1.55}
 </style>
 </head>
 <body>
@@ -479,7 +487,7 @@
           <li><span class="check-dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12.5l4.5 4.5L19 6.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>사장님 개발 지식 불필요</li>
           <li><span class="check-dot" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12.5l4.5 4.5L19 6.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>애매한 문의는 사람에게 전달</li>
         </ul>
-        <p class="hero-note">※ 표시 금액은 2026년 12월 기준 세팅비이며 부가세 별도입니다. 문자·알림톡 발송비 등 외부 이용료는 실제 사용량 기준으로 별도 안내드립니다.</p>
+        <p class="hero-note">※ 지금은 <b>1기 오픈 베타 무료(0원 · 선착순 100명)</b>로 진행합니다. 표시한 금액은 정식 출시 후 적용될 정가이며, 문자·알림톡 발송비 등 외부 이용료만 실제 사용량 기준으로 별도입니다.</p>
       </div>
 
       <div class="hero-visual" aria-label="사장님 한 줄이 발송 문구로 바뀌어 고객에게 발송되는 예시 화면">
@@ -705,14 +713,16 @@
           <h2 style="margin-top:16px">세 가지 범위,<br>하나의 단골 자동화 흐름.</h2>
           <p class="section-lead">처음엔 가볍게 시작하거나, 8단계 전체를 한 번에 붙일 수 있습니다. 어느 쪽이든 고객이 보는 화면은 매장 전용으로 세팅합니다.</p>
         </div>
-        <span class="draft-pill"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 6.5" stroke-linecap="round" stroke-linejoin="round"/></svg> 2026년 12월 기준가 · 부가세 별도</span>
+        <span class="draft-pill"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 6.5" stroke-linecap="round" stroke-linejoin="round"/></svg> 1기 오픈 베타 무료 (0원 / 선착순 100명)</span>
       </div>
 
       <div class="pricing-grid">
         <article class="price-card">
           <div class="price-name">라이트</div>
           <p class="price-sub">처음 단골 관리를 시작할 때</p>
-          <div class="price"><span class="num">19</span><span class="unit">만 원</span></div>
+          <div class="price"><s class="ob-was" style="font-size:22px">19만 원</s><span class="num">0</span><span class="unit">원</span></div>
+          <div class="ob-badge">1기 오픈 베타 무료 (0원 / 선착순 100명)</div>
+          <p class="ob-note">정식 출시 후 정가 19만 원 · 베타 기간에는 0원</p>
           <p class="price-desc">QR 첫 만남과 14일·생일 쿠폰까지.<br>가장 가볍게 단골 명단을 만들고 싶을 때.</p>
           <div class="price-divider"></div>
           <ul class="feat">
@@ -725,7 +735,7 @@
           </ul>
           <div class="price-foot">
             <span class="price-scope">1~3단계 핵심</span>
-            <a class="price-cta" href="#apply">라이트로 신청하기</a>
+            <a class="price-cta" href="#apply">라이트 무료로 신청하기</a>
           </div>
         </article>
 
@@ -733,7 +743,9 @@
           <span class="price-badge">가장 추천</span>
           <div class="price-name">스탠다드</div>
           <p class="price-sub">빈 테이블과 문의까지 맡길 때</p>
-          <div class="price"><span class="num">29</span><span class="unit">만 원</span></div>
+          <div class="price"><s class="ob-was" style="font-size:22px">29만 원</s><span class="num">0</span><span class="unit">원</span></div>
+          <div class="ob-badge">1기 오픈 베타 무료 (0원 / 선착순 100명)</div>
+          <p class="ob-note">정식 출시 후 정가 29만 원 · 베타 기간에는 0원</p>
           <p class="price-desc">사장님이 매일 느끼는 빈 시간과 반복 문의까지.<br>손이 가장 많이 가는 구간을 자동화.</p>
           <div class="price-divider"></div>
           <ul class="feat">
@@ -746,14 +758,16 @@
           </ul>
           <div class="price-foot">
             <span class="price-scope">1~6단계</span>
-            <a class="price-cta" href="#apply">스탠다드로 신청하기</a>
+            <a class="price-cta" href="#apply">스탠다드 무료로 신청하기</a>
           </div>
         </article>
 
         <article class="price-card">
           <div class="price-name">풀세팅</div>
           <p class="price-sub">8단계 전체를 매장에 붙일 때</p>
-          <div class="price"><span class="num">49</span><span class="unit">만 원</span></div>
+          <div class="price"><s class="ob-was" style="font-size:22px">49만 원</s><span class="num">0</span><span class="unit">원</span></div>
+          <div class="ob-badge">1기 오픈 베타 무료 (0원 / 선착순 100명)</div>
+          <p class="ob-note">정식 출시 후 정가 49만 원 · 베타 기간에는 0원</p>
           <p class="price-desc">재방문 설계와 월요일 리포트까지.<br>단골 자동화 운영의 전체 세트.</p>
           <div class="price-divider"></div>
           <ul class="feat">
@@ -766,11 +780,11 @@
           </ul>
           <div class="price-foot">
             <span class="price-scope">1~8단계 전체</span>
-            <a class="price-cta" href="#apply">풀세팅으로 신청하기</a>
+            <a class="price-cta" href="#apply">풀세팅 무료로 신청하기</a>
           </div>
         </article>
       </div>
-      <p class="pricing-foot">※ 위 금액은 <strong>2026년 12월 기준 세팅비</strong>이며 부가세 별도입니다. 문자·알림톡 발송비, 카카오 채널·발신번호 등 외부 서비스 이용료는 별도이며, 최종 범위와 금액은 상담 후 확정합니다. 매출·재방문율·리뷰 수를 보장하지 않습니다.</p>
+      <p class="pricing-foot">※ <strong>1기 오픈 베타 무료 (0원 / 선착순 100명)</strong>입니다. 취소선 금액(19만·29만·49만 원)은 정식 출시 후 적용될 정가이며, 정식 전환 전까지 어떤 금액도 청구하지 않습니다. 문자·알림톡 발송비, 카카오 채널·발신번호 등 외부 서비스 이용료는 실제 사용량 기준으로 별도입니다. 매출·재방문율·리뷰 수를 보장하지 않습니다.</p>
     </div>
   </section>
 
@@ -909,10 +923,10 @@
 
         <aside class="apply-side">
           <div class="apply-box">
-            <h3>바로 결제하시겠어요?</h3>
-            <p>상담에서 범위와 금액이 확정되면 카카오페이로 바로 결제하실 수 있습니다. 결제 후 신청서에 결제 사실과 연락처를 남겨 주세요.</p>
-            <a class="btn-kakao" id="kakaoPay" href="https://qr.kakaopay.com/FcSC0q5bC" target="_blank" rel="noopener">💛 카카오페이로 바로 결제하기</a>
-            <p class="pay-note">카카오페이 링크는 휴대폰에서 열립니다. PC에서는 신청서로 접수해 주시면 결제 안내를 보내 드립니다.</p>
+            <h3>1기 오픈 베타 — 무료로 진행합니다</h3>
+            <p><span class="ob-badge">1기 오픈 베타 무료 (0원 / 선착순 100명)</span></p>
+            <p style="margin-top:10px"><b>정식 전환 전까지 무료</b>입니다. 신청서를 작성해 주시면 <b>선착순 100명</b> 안에서 우선 제공 순서로 연락드립니다.</p>
+            <p class="pay-note">신청서에 결제 정보는 필요하지 않습니다. 정식 전환 전에는 어떤 금액도 청구하지 않습니다.</p>
           </div>
           <div class="apply-box">
             <h3>신청서가 안 보이면</h3>
@@ -934,7 +948,7 @@
             <p>고객이 테이블 QR을 찍었을 때 보이는 14일 쿠폰 화면을 데모로 확인할 수 있습니다.</p>
             <p style="margin-top:12px"><a class="btn btn-ghost" href="demo-qr.html">14일 쿠폰 데모 열기</a></p>
           </div>
-          <p class="cta-small">※ 상담·세팅 일정은 접수 순서대로 안내드립니다. 결제는 상담과 범위 확정 후 카카오페이 간편결제 또는 계좌이체로 진행합니다.</p>
+          <p class="cta-small">※ 상담·세팅 일정은 접수 순서대로 안내드립니다. 1기 오픈 베타 기간에는 비용 없이 진행하며, 정식 전환 전에는 결제를 요청하지 않습니다.</p>
         </aside>
       </div>
     </div>
@@ -958,7 +972,7 @@
   <div class="wrap footer-inner">
     <div>
       <div class="footer-brand">매장 단골 자동화 8단계 · 마크리 스튜디오</div>
-      <div>© 2026 마크리 스튜디오 · 상담 접수와 카카오페이 간편결제를 함께 안내하는 페이지입니다. 사업자 정보는 계약 전 서면으로 안내합니다.</div>
+      <div>© 2026 마크리 스튜디오 · 1기 오픈 베타 무료(선착순 100명) 신청을 받는 페이지입니다. 사업자 정보는 계약 전 서면으로 안내합니다.</div>
     </div>
     <div class="footer-links">
       <a href="#steps">8단계</a>
@@ -1056,19 +1070,6 @@
     if (modalClose) modalClose.addEventListener('click', function () { modal.classList.remove('open'); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && modal) modal.classList.remove('open'); });
     window.addEventListener('appinstalled', function () { deferredPrompt = null; showToast('홈 화면에 설치되었습니다.'); });
-
-    /* 카카오페이 링크는 휴대폰에서만 열립니다(PC 접속 시 안내로 전환) */
-    var kakao = document.getElementById('kakaoPay');
-    if (kakao) {
-      kakao.addEventListener('click', function (e) {
-        if (!isMobile) {
-          e.preventDefault();
-          showToast('카카오페이 결제는 휴대폰에서 열립니다. PC에서는 신청서로 접수해 주세요.');
-          var applySec = document.getElementById('apply');
-          if (applySec) applySec.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-      });
-    }
 
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', function () {

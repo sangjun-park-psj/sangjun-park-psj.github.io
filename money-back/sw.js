@@ -3,7 +3,7 @@
    - 정적 자산(아이콘·매니페스트·이미지): 캐시 우선 + 뒤에서 갱신
    - 외부 도메인(Google Forms 신청서 등)·비GET 요청은 가로채지 않는다
 */
-const CACHE = 'money-back-v1';
+const CACHE = 'money-back-v2';
 const SCOPE = '/money-back/';
 const SHELL = '/money-back/index.html';
 const ASSETS = [

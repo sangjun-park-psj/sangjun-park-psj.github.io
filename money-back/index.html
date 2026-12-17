@@ -167,6 +167,13 @@
   #ownerPassBadge button{background:none;border:none;color:#e6efe9;cursor:pointer;font-size:10.5px;padding:0 2px;font-family:inherit}
   #ownerPassTrigger{display:inline-block;margin-top:10px;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:#fff;color:#7b8b81;font-size:10.5px;font-weight:800;cursor:pointer;font-family:inherit}
   @media (max-width:400px){.hero-top h1{font-size:25px}.bigsave .v{font-size:28px}}
+
+  /* ===== 1기 오픈 베타 무료 공통 ===== */
+  .ob-badge{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(90deg,#FFC63D,#FF8A3D);color:#20160a;font-weight:900;font-size:11.5px;letter-spacing:-.01em;padding:5px 11px;border-radius:999px;line-height:1.3;box-shadow:0 6px 18px rgba(255,150,60,.28);margin:6px 0}
+  .plan .ob-badge{position:static}
+  .ob-was{text-decoration:line-through;opacity:.55;font-weight:700;margin-right:6px}
+  .ob-free{font-weight:900}
+  .ob-note{font-size:11.5px;opacity:.85;font-weight:700;margin-top:4px;line-height:1.55}
 </style>
 </head>
 <body>
@@ -281,24 +288,27 @@
   <!-- 3. 상품 -->
   <section class="card" id="plans">
     <h2>찾아서 돌려받는 만큼만</h2>
-    <p class="lead">신청서를 남기시면 24시간 안에 점검 항목과 진행 순서를 안내드립니다. 대행은 <b>착수금 0원</b>, 실제로 줄거나 돌려받은 금액에 대해서만 보수를 받습니다.</p>
+    <p class="lead"><span class="ob-badge">1기 오픈 베타 무료 (0원 / 선착순 100명)</span></p>
+    <p class="lead">신청서를 남기시면 24시간 안에 점검 항목과 진행 순서를 안내드립니다. 지금은 <b>1기 오픈 베타 무료</b>로, 실행 가이드와 사업자 점검도 <b>0원</b>에 제공합니다. 대행은 <b>착수금 0원</b>, 실제로 줄거나 돌려받은 금액에 대해서만 보수를 받습니다.</p>
 
     <div class="plan hot">
       <span class="tag">가장 많이 선택</span>
       <h3>맞춤 해지·환급 실행 가이드</h3>
-      <div class="price">9,900원 <small>/ 1회</small></div>
+      <div class="price"><s class="ob-was">9,900원</s><span class="ob-free">0원</span> <small>/ 1회</small></div>
+      <div class="ob-note">정식 출시 후 9,900원 · 지금은 1기 오픈 베타 무료</div>
       <ul>
         <li>진단 결과 기반 <b>항목별 실행 순서</b></li>
         <li>환급금 조회처 7곳 체크리스트</li>
         <li>해지·환급 요청 문구 샘플</li>
         <li>7일 실행 캘린더</li>
       </ul>
-      <a class="cta" data-prefill="맞춤 해지·환급 실행 가이드 (9천9백원)" href="https://docs.google.com/forms/d/e/1FAIpQLSfYwqFuxpLxWe-cyTnMlJH17W2ewKHMaMffsdQyC0uKq6cwkA/viewform" target="_blank" rel="noopener">실행 가이드 신청하기 →</a>
+      <a class="cta" data-prefill="맞춤 해지·환급 실행 가이드 (1기 오픈 베타 무료)" href="https://docs.google.com/forms/d/e/1FAIpQLSfYwqFuxpLxWe-cyTnMlJH17W2ewKHMaMffsdQyC0uKq6cwkA/viewform" target="_blank" rel="noopener">실행 가이드 무료로 신청하기 →</a>
     </div>
 
     <div class="plan">
       <h3>1:1 절감·환급 대행</h3>
       <div class="price">착수금 0원 <small>· 절감·환급 성공 시 15% 후불</small></div>
+      <div class="ob-note">1기 오픈 베타 참여자는 성공 보수도 상담에서 함께 정리합니다</div>
       <ul>
         <li>진단 → 해지·재약정·환급 신청까지 <b>직접 처리</b></li>
         <li>진행 상황을 단계별로 안내</li>
@@ -310,18 +320,18 @@
 
     <div class="plan">
       <h3>사업자 고정비 일괄 점검</h3>
-      <div class="price">29,000원 <small>/ 1회</small></div>
+      <div class="price"><s class="ob-was">29,000원</s><span class="ob-free">0원</span> <small>/ 1회</small></div>
+      <div class="ob-note">정식 출시 후 29,000원 · 지금은 1기 오픈 베타 무료</div>
       <ul>
         <li>사업장 고정비 <b>10종 점검표</b></li>
         <li>카드 수수료·통신·관리비·보험 절감안</li>
         <li>매장·사무실 기준 실행 순서 정리</li>
         <li>점검 결과 요약 1장</li>
       </ul>
-      <a class="cta alt" data-prefill="사업자 고정비 일괄 점검 (2만9천원)" href="https://docs.google.com/forms/d/e/1FAIpQLSfYwqFuxpLxWe-cyTnMlJH17W2ewKHMaMffsdQyC0uKq6cwkA/viewform" target="_blank" rel="noopener">사업자 점검 신청하기 →</a>
+      <a class="cta alt" data-prefill="사업자 고정비 일괄 점검 (1기 오픈 베타 무료)" href="https://docs.google.com/forms/d/e/1FAIpQLSfYwqFuxpLxWe-cyTnMlJH17W2ewKHMaMffsdQyC0uKq6cwkA/viewform" target="_blank" rel="noopener">사업자 점검 무료로 신청하기 →</a>
     </div>
 
-    <a class="btn-kakao" id="kakaoPay" href="https://qr.kakaopay.com/FcSC0q5bC" target="_blank" rel="noopener">💛 카카오페이로 바로 결제하기</a>
-    <p class="pay-note">신청서 접수 → 점검 가능 여부·일정 안내 → 결제 순서입니다. 안내 전에는 어떤 금액도 청구되지 않습니다. 카카오페이 링크는 휴대폰에서 열리며, PC에서는 신청서로 접수해 주세요.</p>
+    <div class="pay-note"><b>1기 오픈 베타 무료 (0원 / 선착순 100명)</b> — 신청서 접수 → 확인 안내 → 진행 순서이며, 정식 전환 전까지 어떤 금액도 청구하지 않습니다.</div>
   </section>
 
   <!-- 4. 진행 -->
@@ -577,15 +587,6 @@ document.getElementById('calcBtn').addEventListener('click', function(){
   });
   var g = document.getElementById('gateCta');
   if (g) g.addEventListener('click', function(){ setTimeout(function(){ showToast('아래 상품에서 원하는 항목을 누르면 신청서로 이동합니다.'); }, 250); });
-})();
-
-/* 카카오페이 PC 안내 */
-(function(){
-  var kakao = document.getElementById('kakaoPay');
-  var isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '');
-  if (kakao) kakao.addEventListener('click', function(e){
-    if (!isMobile) { e.preventDefault(); showToast('카카오페이 결제는 휴대폰에서 열립니다. PC에서는 신청서로 접수해 주세요.'); }
-  });
 })();
 
 /* PWA */
