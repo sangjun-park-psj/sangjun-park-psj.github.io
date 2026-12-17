@@ -471,12 +471,12 @@
     var c = current();
     var plan = opts.plan || recommendedPlan();
     var params = [];
-    params.push(ENTRY.dest + '=' + encodeURIComponent(opts.free ? '아직 미정 (상담 후 결정)' : (DEST_LABEL[c.dest] || DEST_LABEL.japan)));
-    params.push(ENTRY.period + '=' + encodeURIComponent((DAYS_LABEL[c.days] || '3박 4일') + ' · ' + (PAX_LABEL[c.pax] || '2명')));
-    params.push(ENTRY.plan + '=' + encodeURIComponent(PLAN_LABEL[plan] || PLAN_LABEL.lite));
-    params.push(ENTRY.consent + '=' + encodeURIComponent('동의합니다'));
+    params.push('entry.' + ENTRY.dest + '=' + encodeURIComponent(opts.free ? '아직 미정 (상담 후 결정)' : (DEST_LABEL[c.dest] || DEST_LABEL.japan)));
+    params.push('entry.' + ENTRY.period + '=' + encodeURIComponent((DAYS_LABEL[c.days] || '3박 4일') + ' · ' + (PAX_LABEL[c.pax] || '2명')));
+    params.push('entry.' + ENTRY.plan + '=' + encodeURIComponent(PLAN_LABEL[plan] || PLAN_LABEL.lite));
+    params.push('entry.' + ENTRY.consent + '=' + encodeURIComponent('동의합니다'));
     var note = opts.note || ('여행 스타일: ' + (STYLE_LABEL[c.style] || '가족·효도·아이 동반'));
-    params.push(ENTRY.note + '=' + encodeURIComponent(note));
+    params.push('entry.' + ENTRY.note + '=' + encodeURIComponent(note));
     params.push('usp=pp_url');
     return FORM_BASE + '?' + params.join('&');
   }
