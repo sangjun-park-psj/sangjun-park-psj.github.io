@@ -762,6 +762,7 @@
         p.classList.add('active');
         selType = p.dataset.type;
         document.querySelectorAll('.type-fields').forEach(f => f.classList.toggle('hidden', f.dataset.type !== selType));
+        document.getElementById('lossResult').classList.add('hidden');
       });
     });
 
@@ -797,7 +798,7 @@
       document.getElementById('lossYear').textContent = won(year);
       document.getElementById('lossRoi').textContent = roi >= 1 ? '등록 패키지 값의 ' + roi.toFixed(1) + '배' : '패키지 값보다 작음';
       document.getElementById('lossNote').innerHTML =
-        label + '로 계산한 <b>한 달 ' + unitName + '은 ' + won(loss) + '</b>입니다. ' +
+        label + '으로 계산한 <b>한 달 ' + unitName + '은 ' + won(loss) + '</b>입니다. ' +
         '오늘 남은 것의 30%만 오늘 안에 팔아도 <b>' + won(recover) + '</b>을 회수하고, ' +
         '1년이면 <b>' + won(year) + '</b>입니다. 등록·홍보 패키지(19,000원) 대비 ' +
         (roi >= 1 ? roi.toFixed(1) + '배' : '작은 금액') + '입니다.';
