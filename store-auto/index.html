@@ -3,18 +3,32 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>빈 테이블을 단골로 바꾸는 8단계 AI 매장 자동화 — 19만 원부터 | 마크리 AI 스튜디오</title>
-<meta name="description" content="테이블 QR 하나로 고객을 모으고, 14일 쿠폰·생일 혜택·빈 시간 알림·AI 응대·리뷰 요청·30일 재방문·월요일 리포트까지. 식당·카페·미용실·펜션을 위한 8단계 AI 단골 자동화 세팅. 라이트 19만 · 스탠다드 29만(추천) · 풀세팅 49만 원, 부가세 별도.">
-<meta name="keywords" content="단골 자동화, 빈 테이블 채우기, 매장 QR, 카페 마케팅, 식당 단골 관리, 14일 쿠폰, 생일 쿠폰, 리뷰 요청 자동화, 재방문 쿠폰, 소상공인 자동화, AI 매장 자동화">
+<title>빈 테이블을 단골로 바꾸는 매장 단골 자동화 8단계 — 19만 원부터 | 마크리 스튜디오</title>
+<meta name="description" content="테이블 QR 하나로 고객을 모으고, 14일 쿠폰·생일 혜택·빈 시간 알림·자동 응대·리뷰 요청·30일 재방문·월요일 리포트까지. 식당·카페·미용실·펜션을 위한 8단계 매장 단골 자동화 세팅. 라이트 19만 · 스탠다드 29만(추천) · 풀세팅 49만 원, 부가세 별도.">
+<meta name="keywords" content="단골 자동화, 빈 테이블 채우기, 매장 QR, 카페 마케팅, 식당 단골 관리, 14일 쿠폰, 생일 쿠폰, 리뷰 요청 자동화, 재방문 쿠폰, 소상공인 자동화, 매장 단골 자동화">
 <meta name="robots" content="index, follow">
-<meta name="author" content="마크리 AI 스튜디오">
+<meta name="author" content="마크리 스튜디오">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="마크리 AI 스튜디오">
-<meta property="og:title" content="빈 테이블을 단골로 바꾸는 8단계 AI 매장 자동화">
-<meta property="og:description" content="테이블 QR·14일 쿠폰·생일 쿠폰·빈 시간 발송·AI 응대·리뷰 요청·30일 재방문·월요일 리포트를 48~72시간에 세팅. 라이트 19만 · 스탠다드 29만(추천) · 풀세팅 49만 원.">
+<meta property="og:site_name" content="마크리 스튜디오">
+<meta property="og:title" content="빈 테이블을 단골로 바꾸는 매장 단골 자동화 8단계">
+<meta property="og:description" content="테이블 QR·14일 쿠폰·생일 쿠폰·빈 시간 발송·자동 응대·리뷰 요청·30일 재방문·월요일 리포트를 48~72시간에 세팅. 라이트 19만 · 스탠다드 29만(추천) · 풀세팅 49만 원.">
 <meta property="og:url" content="https://sangjun-park-psj.github.io/store-auto/">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://sangjun-park-psj.github.io/store-auto/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <link rel="canonical" href="https://sangjun-park-psj.github.io/store-auto/">
+<meta name="theme-color" content="#123c2d">
+<meta name="color-scheme" content="light">
+<meta name="application-name" content="매장 단골 자동화 8단계">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="단골 자동화 8단계">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" href="favicon.ico" sizes="any">
 <style>
   :root{
     --bg:#f7f1e7;
@@ -79,10 +93,36 @@
   .nav-cta{display:inline-flex;align-items:center;gap:8px;background:var(--forest);color:#fff;padding:11px 16px;border-radius:999px;font-size:13.5px;font-weight:700;box-shadow:0 8px 20px rgba(18,60,45,.18);transition:transform .2s ease, background .2s ease}
   .nav-cta:hover{transform:translateY(-2px);background:var(--forest-2)}
   .nav-cta svg{width:15px;height:15px}
+  .nav-actions{display:flex;align-items:center;gap:10px}
+  .install-pill{display:inline-flex;align-items:center;gap:7px;background:var(--mint);color:var(--forest);border:1px solid rgba(18,60,45,.14);padding:10px 14px;border-radius:999px;font-size:12.5px;font-weight:800;cursor:pointer;white-space:nowrap;font-family:inherit;transition:transform .2s ease, background .2s ease}
+  .install-pill:hover{transform:translateY(-2px);background:var(--mint-2)}
   @media(max-width:840px){
     .nav-links{display:none}
     .nav{min-height:64px}
+    .install-pill{padding:10px 12px;font-size:14px}
+    .install-pill .txt{display:none}
   }
+
+  /* 앱 설치·결제 */
+  .btn-kakao{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:none;border-radius:14px;padding:13px;font-size:14px;font-weight:800;background:#FEE500;color:#3C1E1E;box-shadow:0 8px 20px rgba(254,229,0,.28);margin-top:10px;cursor:pointer}
+  .btn-kakao:hover{background:#F7DC00}
+  .pay-note{font-size:11.5px;color:var(--muted);line-height:1.6;margin:8px 0 0}
+  .install-section{padding:0 0 88px}
+  .install-card{display:grid;gap:18px;background:var(--forest);color:#fff;border-radius:32px;padding:32px;box-shadow:0 24px 50px rgba(18,60,45,.22)}
+  .install-card h2{margin:0 0 8px;font-size:clamp(24px,3.4vw,34px);color:#fff;letter-spacing:-.04em}
+  .install-card p{margin:0;color:rgba(255,255,255,.78);font-size:14.5px;line-height:1.7}
+  .install-card .btn{background:var(--coral);color:#20100b;justify-self:start}
+  @media(min-width:820px){ .install-card{grid-template-columns:1fr auto;align-items:center;padding:40px} }
+  .install-modal{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(9,26,19,.62);backdrop-filter:blur(3px)}
+  .install-modal.open{display:flex}
+  .install-modal-box{background:var(--surface);border-radius:22px;max-width:430px;width:100%;padding:22px 20px;box-shadow:0 24px 60px rgba(9,26,19,.3)}
+  .install-modal-box h3{font-size:16.5px;margin-bottom:6px;letter-spacing:-.03em}
+  .install-modal-box p{font-size:12.5px;color:var(--muted);margin-bottom:10px}
+  .install-modal-box ol{font-size:12.5px;color:var(--ink);margin:0 0 16px 18px;line-height:1.75}
+  .install-modal-box b{color:var(--forest-2)}
+  .install-modal-box .btn{width:100%;background:var(--forest);color:#fff}
+  .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:var(--forest);color:#fff;font-size:12.5px;font-weight:700;padding:11px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s;z-index:85;max-width:88vw;text-align:center}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
 
   /* typography + shared */
   .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:800;color:var(--forest-2);background:var(--mint);border:1px solid rgba(18,60,45,.10);padding:7px 12px;border-radius:999px;letter-spacing:-.01em}
@@ -391,9 +431,9 @@
 
 <header class="site-header" id="top">
   <div class="wrap nav">
-    <a class="brand" href="#top" aria-label="8단계 AI 단골 자동화 홈으로">
+    <a class="brand" href="#top" aria-label="8단계 매장 단골 자동화 홈으로">
       <span class="brand-mark" aria-hidden="true">8</span>
-      <span>AI 단골 자동화 <small>8단계 세팅</small></span>
+      <span>매장 단골 자동화 <small>8단계 세팅</small></span>
     </a>
     <nav class="nav-links" aria-label="주요 메뉴">
       <a href="#steps">8단계 흐름</a>
@@ -403,10 +443,13 @@
       <a href="#faq">자주 묻는 질문</a>
       <a href="demo-qr.html">고객 화면 데모</a>
     </nav>
-    <a class="nav-cta" href="#apply">
-      상담 신청서
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </a>
+    <div class="nav-actions">
+      <button class="install-pill" id="installBtnTop" type="button" aria-label="앱으로 설치하기">📲 <span class="txt">앱으로 설치하기</span></button>
+      <a class="nav-cta" href="#apply">
+        상담 신청서
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
   </div>
 </header>
 
@@ -416,7 +459,7 @@
     <div class="wrap hero-grid">
       <div>
         <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> 빈 테이블을 단골로 바꾸는 8단계</span>
-        <h1>사장님은 <span class="marker coral">한 줄</span>만.<br>나머지는 AI가<br><span class="green">단골</span>로 바꿉니다.</h1>
+        <h1>사장님은 <span class="marker coral">한 줄</span>만.<br>나머지는 자동으로<br><span class="green">단골</span>로 바꿉니다.</h1>
         <p class="hero-desc">테이블 QR 하나로 고객을 모으고, 14일 쿠폰·생일 혜택·빈 시간 알림·문의 응대·리뷰 요청·30일 재방문·월요일 리포트까지. 손이 많이 가던 단골 관리를 하나의 자동 흐름으로 세팅해 드립니다.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#apply">
@@ -433,7 +476,7 @@
         <p class="hero-note">※ 표시 금액은 2026년 12월 기준 세팅비이며 부가세 별도입니다. 문자·알림톡 발송비 등 외부 이용료는 실제 사용량 기준으로 별도 안내드립니다.</p>
       </div>
 
-      <div class="hero-visual" aria-label="사장님 한 줄이 AI 문구로 바뀌어 고객에게 발송되는 예시 화면">
+      <div class="hero-visual" aria-label="사장님 한 줄이 발송 문구로 바뀌어 고객에게 발송되는 예시 화면">
         <div class="hero-glow" aria-hidden="true"></div>
         <div class="paste-note">사장님 입력은 1줄</div>
         <div class="dashboard">
@@ -445,7 +488,7 @@
             <div class="bubble-label">사장님 한 줄</div>
             <p>“오후 3시인데 비 와서 너무 한산해요. 5시까지 15% 할인해 드리자.”</p>
           </div>
-          <div class="ai-arrow"><span>AI가 발송 문구로 정리</span><span class="line" aria-hidden="true"></span></div>
+          <div class="ai-arrow"><span>발송 문구로 자동 정리</span><span class="line" aria-hidden="true"></span></div>
           <div class="ai-output">
             <div class="bubble-label">고객에게 보이는 문구 · 예시</div>
             <p>“오늘 비 오는 날, 따뜻한 한 끼 어떠세요? 오늘 오후 5시까지 방문하시면 <strong>15% 할인</strong> 쿠폰을 드려요.”</p>
@@ -520,31 +563,31 @@
         <article class="step-card">
           <div class="step-top"><span class="step-num">03</span><span class="tag tag-sun">기념일 케어</span></div>
           <h3>생일 7일 전,<br>디저트 쿠폰 + 예약 연결</h3>
-          <p>생일 일주일 전에 디저트 쿠폰을 보냅니다. 고객이 답장으로 날짜를 말하면 AI가 예약 문구를 정리해 원하는 날짜·시간으로 연결합니다.</p>
+          <p>생일 일주일 전에 디저트 쿠폰을 보냅니다. 고객이 답장으로 날짜를 말하면 예약 문구를 자동으로 정리해 원하는 날짜·시간으로 연결합니다.</p>
           <div class="step-visual"><span class="pill-dot"></span><b>생일 D-7</b> “디저트 쿠폰 드릴게요”</div>
           <span class="step-foot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg> 답장 → 예약 폼·직원 알림</span>
         </article>
 
         <article class="step-card">
           <div class="step-top"><span class="step-num">04</span><span class="tag tag-coral">빈 테이블</span></div>
-          <h3>사장님 한 줄이면,<br>AI가 할인 문구로 바꿔 발송</h3>
-          <p>한가한 시간대나 빈 테이블이 보일 때 사장님이 한 줄만 입력하세요. AI가 매장 톤에 맞는 할인 문구로 다듬고, 수신에 동의한 고객에게만 보냅니다.</p>
+          <h3>사장님 한 줄이면,<br>할인 문구로 바꿔 자동 발송</h3>
+          <p>한가한 시간대나 빈 테이블이 보일 때 사장님이 한 줄만 입력하세요. 매장 톤에 맞는 할인 문구로 다듬어, 수신에 동의한 고객에게만 보냅니다.</p>
           <div class="step-visual"><span class="pill-dot"></span>“비 와서 한산해요” → 할인 문구</div>
           <span class="step-foot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg> 발송 전 미리보기 가능</span>
         </article>
 
         <article class="step-card">
           <div class="step-top"><span class="step-num">05</span><span class="tag tag-blue">응대 자동화</span></div>
-          <h3>메뉴·이용 문의는 AI가<br>바로, 애매하면 직원에게</h3>
-          <p>주차·영업시간·메뉴 같은 반복 문의는 매장 정보를 학습한 AI가 답합니다. 예약 변경·환불·불만처럼 애매한 문의는 매장 직원에게 바로 전달합니다.</p>
-          <div class="step-visual"><span class="pill-dot"></span><b>AI 1차 응대</b> → 애매하면 사람 호출</div>
+          <h3>메뉴·이용 문의는 자동 응대로<br>바로, 애매하면 직원에게</h3>
+          <p>주차·영업시간·메뉴 같은 반복 문의는 매장 정보를 학습한 자동 응대가 답합니다. 예약 변경·환불·불만처럼 애매한 문의는 매장 직원에게 바로 전달합니다.</p>
+          <div class="step-visual"><span class="pill-dot"></span><b>1차 자동 응대</b> → 애매하면 사람 호출</div>
           <span class="step-foot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg> 직원이 놓치는 문의 줄이기</span>
         </article>
 
         <article class="step-card">
           <div class="step-top"><span class="step-num">06</span><span class="tag tag-green">리뷰·불만</span></div>
           <h3>식사·방문 2시간 뒤<br>리뷰 요청, 불만엔 사과문 초안</h3>
-          <p>식사·방문 2시간 뒤에 리뷰를 정중히 요청합니다. 부정적인 답변이 들어오면 AI가 사과문 초안을 만들고, 사장님 확인 후 발송합니다.</p>
+          <p>식사·방문 2시간 뒤에 리뷰를 정중히 요청합니다. 부정적인 답변이 들어오면 사과문 초안을 자동으로 만들고, 사장님 확인 후 발송합니다.</p>
           <div class="step-visual"><span class="pill-dot"></span><b>+2시간</b> 리뷰 요청 링크 자동 발송</div>
           <span class="step-foot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg> 대가성 리뷰·별점 조작 없음</span>
         </article>
@@ -583,7 +626,7 @@
         </div>
         <div class="owner-list">
           <div class="owner-row"><span class="no">1</span><div><strong>QR만 놓습니다</strong><p>테이블·카운터·객실에 QR을 붙입니다. 고객이 찍으면 첫 쿠폰 화면이 열립니다.</p></div></div>
-          <div class="owner-row"><span class="no">2</span><div><strong>빈 테이블이 보이면 한 줄만 보냅니다</strong><p>“오늘 3시까지 15% 할인”처럼 짧게 입력하면, AI가 고객에게 보낼 문구로 정리합니다.</p></div></div>
+          <div class="owner-row"><span class="no">2</span><div><strong>빈 테이블이 보이면 한 줄만 보냅니다</strong><p>“오늘 3시까지 15% 할인”처럼 짧게 입력하면, 고객에게 보낼 문구로 자동 정리합니다.</p></div></div>
           <div class="owner-row"><span class="no">3</span><div><strong>확인만 합니다</strong><p>애매한 문의·불만 사과문·월요일 리포트만 챙겨보면 됩니다. 나머지는 자동으로 흘러갑니다.</p></div></div>
         </div>
       </div>
@@ -605,7 +648,7 @@
           <p class="industry-sub">“점심 손님은 많은데, 오후 3시 테이블은 늘 비어요.”</p>
           <div class="industry-rows">
             <div class="ind-row"><div class="ind-k">첫 QR 혜택</div><div class="ind-v">다음 방문 시 <strong>사이드 메뉴 1종 무료</strong> (14일 기한)</div></div>
-            <div class="ind-row"><div class="ind-k">빈 시간 한 줄</div><div class="ind-v">“오후 3시인데 한산해요” → AI가 “5시까지 방문 시 탄산수 1잔 무료” 문구로 발송</div></div>
+            <div class="ind-row"><div class="ind-k">빈 시간 한 줄</div><div class="ind-v">“오후 3시인데 한산해요” → “5시까지 방문 시 탄산수 1잔 무료” 문구로 자동 발송</div></div>
             <div class="ind-row"><div class="ind-k">생일·재방문</div><div class="ind-v">생일 7일 전 디저트 쿠폰 → 답장 시 예약 연결 / 30일 미방문 고객에게 1+1 파스타 혜택</div></div>
             <div class="ind-row"><div class="ind-k">리뷰·리포트</div><div class="ind-v">식사 2시간 뒤 리뷰 요청, 월요일 한 장 리포트</div></div>
           </div>
@@ -616,7 +659,7 @@
           <p class="industry-sub">“오전엔 조용하고, 비 오는 날 오후엔 손님이 뚝 끊겨요.”</p>
           <div class="industry-rows">
             <div class="ind-row"><div class="ind-k">첫 QR 혜택</div><div class="ind-v">다음 방문 시 <strong>수제 쿠키 1개 무료</strong> (14일 기한)</div></div>
-            <div class="ind-row"><div class="ind-k">빈 시간 한 줄</div><div class="ind-v">“비 오는 날 아메리카노 생각나실 때” → AI가 “아메리카노 2잔 중 1잔 무료” 문구로 발송</div></div>
+            <div class="ind-row"><div class="ind-k">빈 시간 한 줄</div><div class="ind-v">“비 오는 날 아메리카노 생각나실 때” → “아메리카노 2잔 중 1잔 무료” 문구로 자동 발송</div></div>
             <div class="ind-row"><div class="ind-k">생일·재방문</div><div class="ind-v">생일 7일 전 케이크 쿠폰 → 카운터 예약 연결 / 30일 미방문 고객에게 디저트 1+1</div></div>
             <div class="ind-row"><div class="ind-k">리뷰·리포트</div><div class="ind-v">방문 2시간 뒤 리뷰 요청, 월요일 한 장 리포트</div></div>
           </div>
@@ -627,7 +670,7 @@
           <p class="industry-sub">“목요일 오후는 비는데, 오신 손님은 다음 예약을 못 잡고 가요.”</p>
           <div class="industry-rows">
             <div class="ind-row"><div class="ind-k">첫 QR 혜택</div><div class="ind-v">다음 방문 시 <strong>두피 스케일링 1회 무료</strong> 또는 트리트먼트 쿠폰</div></div>
-            <div class="ind-row"><div class="ind-k">빈 시간 한 줄</div><div class="ind-v">“목요일 오후 2시 이전 예약 한 분 더 받아요” → AI가 10% 할인 예약 문구로 발송</div></div>
+            <div class="ind-row"><div class="ind-k">빈 시간 한 줄</div><div class="ind-v">“목요일 오후 2시 이전 예약 한 분 더 받아요” → 10% 할인 예약 문구로 자동 발송</div></div>
             <div class="ind-row"><div class="ind-k">생일·재방문</div><div class="ind-v">생일 7일 전 스타일링 쿠폰 → 예약 연결 / 30일 미방문 고객에게 시술 쿠폰 + 친구 동반 1+1</div></div>
             <div class="ind-row"><div class="ind-k">리뷰·리포트</div><div class="ind-v">시술 2시간 뒤 리뷰 요청, 월요일 한 장 리포트</div></div>
           </div>
@@ -638,7 +681,7 @@
           <p class="industry-sub">“다음 주 남은 빈 객실, 매번 블로그에 다시 올리기도 지쳐요.”</p>
           <div class="industry-rows">
             <div class="ind-row"><div class="ind-k">첫 QR 혜택</div><div class="ind-v">객실 QR → 다음 예약 시 <strong>바비큐 이용료 무료</strong> 또는 조식 쿠폰</div></div>
-            <div class="ind-row"><div class="ind-k">빈 객실 한 줄</div><div class="ind-v">“이번 주말 빈 객실 있어요” → AI가 주말 특가·조식 포함 문구로 발송</div></div>
+            <div class="ind-row"><div class="ind-k">빈 객실 한 줄</div><div class="ind-v">“이번 주말 빈 객실 있어요” → 주말 특가·조식 포함 문구로 자동 발송</div></div>
             <div class="ind-row"><div class="ind-k">생일·재방문</div><div class="ind-v">생일 7일 전 디저트 쿠폰 → 예약 연결 / 30일 미예약 고객에게 재방문 쿠폰 + 친구 동반 1+1</div></div>
             <div class="ind-row"><div class="ind-k">리뷰·리포트</div><div class="ind-v">체크아웃 2시간 뒤 리뷰 요청, 월요일 한 장 리포트</div></div>
           </div>
@@ -691,8 +734,8 @@
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 6.5" stroke-linecap="round" stroke-linejoin="round"/></svg> 라이트 전체 포함</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 6.5" stroke-linecap="round" stroke-linejoin="round"/></svg> 테이블별 QR 최대 10개</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 6.5" stroke-linecap="round" stroke-linejoin="round"/></svg> 빈 테이블·한가한 시간대 발송</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 6.5" stroke-linecap="round" stroke-linejoin="round"/></svg> 사장님 한 줄 → AI 할인 문구 변환</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 6.5" stroke-linecap="round" stroke-linejoin="round"/></svg> 메뉴·이용 문의 AI 자동응대</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 6.5" stroke-linecap="round" stroke-linejoin="round"/></svg> 사장님 한 줄 → 할인 문구 자동 변환</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 6.5" stroke-linecap="round" stroke-linejoin="round"/></svg> 메뉴·이용 문의 자동응대</li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 6.5" stroke-linecap="round" stroke-linejoin="round"/></svg> 2시간 뒤 리뷰 요청 + 사과문 초안</li>
           </ul>
           <div class="price-foot">
@@ -762,7 +805,7 @@
     <div class="wrap">
       <div class="section-head">
         <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> 정직하게 먼저 말씀드립니다</span>
-        <h2 style="margin-top:16px">AI가 다 해주는 척하지 않습니다.<br>되는 것과 안 되는 것을 분명히 합니다.</h2>
+        <h2 style="margin-top:16px">자동화가 다 해주는 척하지 않습니다.<br>되는 것과 안 되는 것을 분명히 합니다.</h2>
         <p class="section-lead">자동화는 편해야 하지만, 거짓 기대를 심어서는 안 됩니다. 실제 운영 구조와 한계를 먼저 알려드리고 시작합니다.</p>
       </div>
       <div class="honest-grid">
@@ -773,8 +816,8 @@
         </article>
         <article class="honest-card">
           <span class="honest-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a9 9 0 100 18 9 9 0 000-18z"/><path d="M8.5 14.5c1 1 2.2 1.5 3.5 1.5s2.5-.5 3.5-1.5M9 9.5h.01M15 9.5h.01" stroke-linecap="round"/></svg></span>
-          <h3>AI가 모든 문의를 처리하진 않습니다</h3>
-          <p>주차·영업시간·메뉴 같은 반복 문의는 AI가 답합니다. 예약 변경·환불·클레임처럼 애매한 건 직원에게 알림을 보내고 사람이 처리합니다.</p>
+          <h3>자동 응대가 모든 문의를 처리하진 않습니다</h3>
+          <p>주차·영업시간·메뉴 같은 반복 문의는 자동 응대가 답합니다. 예약 변경·환불·클레임처럼 애매한 건 직원에게 알림을 보내고 사람이 처리합니다.</p>
         </article>
         <article class="honest-card">
           <span class="honest-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v14H4z" stroke-linejoin="round"/><path d="M8 9h8M8 13h4M8 16h2" stroke-linecap="round"/></svg></span>
@@ -823,11 +866,11 @@
         </details>
         <details>
           <summary>사장님이 매일 해야 하는 일은 뭔가요?</summary>
-          <div class="faq-a">QR을 붙이는 것 외에는 <strong>빈 테이블이 보일 때 한 줄 입력</strong>, AI가 올린 <strong>애매한 문의·불만 확인</strong>, 매주 월요일 <strong>리포트 확인</strong> 정도입니다. 자동 발송도 사장님이 모두 검토하길 원하면 ‘승인 후 발송’ 모드로 설정합니다.</div>
+          <div class="faq-a">QR을 붙이는 것 외에는 <strong>빈 테이블이 보일 때 한 줄 입력</strong>, 자동 응대가 올린 <strong>애매한 문의·불만 확인</strong>, 매주 월요일 <strong>리포트 확인</strong> 정도입니다. 자동 발송도 사장님이 모두 검토하길 원하면 ‘승인 후 발송’ 모드로 설정합니다.</div>
         </details>
         <details>
           <summary>비용은 패키지 금액 말고 더 드나요?</summary>
-          <div class="faq-a">패키지 금액은 세팅·설계 비용입니다. 실제 운영에서는 <strong>문자 발송비, 카카오 알림톡 발송비, 유료 AI 호출비</strong>처럼 건당·사용량 기반의 외부 이용료가 별도로 발생할 수 있습니다. 견적 단계에서 예상 월 비용을 투명하게 안내합니다.</div>
+          <div class="faq-a">패키지 금액은 세팅·설계 비용입니다. 실제 운영에서는 <strong>문자 발송비, 카카오 알림톡 발송비, 유료 자동 응대 이용료</strong>처럼 건당·사용량 기반의 외부 이용료가 별도로 발생할 수 있습니다. 견적 단계에서 예상 월 비용을 투명하게 안내합니다.</div>
         </details>
         <details>
           <summary>고객 정보는 안전하게 관리되나요?</summary>
@@ -849,16 +892,22 @@
       <div class="apply-grid">
         <div class="form-shell">
           <div class="head">
-            <strong>AI 매장 단골 자동화 신청서</strong>
+            <strong>매장 단골 자동화 8단계 신청서</strong>
             <span>약 1분 · 접수 즉시 확인</span>
           </div>
           <iframe
             src="https://docs.google.com/forms/d/e/1FAIpQLSdG3ztvw07dO3R4fT1QmM6kc1FzGbIicdFzWNw1TZcqnyHpqw/viewform?embedded=true&hl=ko"
-            title="AI 매장 단골 자동화 신청서 (Google Forms)"
+            title="매장 단골 자동화 8단계 신청서 (Google Forms)"
             loading="lazy" referrerpolicy="no-referrer-when-downgrade">로딩 중입니다. 오른쪽 버튼으로도 신청서를 열 수 있습니다.</iframe>
         </div>
 
         <aside class="apply-side">
+          <div class="apply-box">
+            <h3>바로 결제하시겠어요?</h3>
+            <p>상담에서 범위와 금액이 확정되면 카카오페이로 바로 결제하실 수 있습니다. 결제 후 신청서에 결제 사실과 연락처를 남겨 주세요.</p>
+            <a class="btn-kakao" id="kakaoPay" href="https://qr.kakaopay.com/FcSC0q5bC" target="_blank" rel="noopener">💛 카카오페이로 바로 결제하기</a>
+            <p class="pay-note">카카오페이 링크는 휴대폰에서 열립니다. PC에서는 신청서로 접수해 주시면 결제 안내를 보내 드립니다.</p>
+          </div>
           <div class="apply-box">
             <h3>신청서가 안 보이면</h3>
             <p>아래 버튼으로 신청서를 새 창에서 열 수 있습니다.</p>
@@ -879,8 +928,21 @@
             <p>고객이 테이블 QR을 찍었을 때 보이는 14일 쿠폰 화면을 데모로 확인할 수 있습니다.</p>
             <p style="margin-top:12px"><a class="btn btn-ghost" href="demo-qr.html">14일 쿠폰 데모 열기</a></p>
           </div>
-          <p class="cta-small">※ 상담·세팅 일정은 접수 순서대로 안내드립니다. 결제는 상담과 범위 확정 후에만 진행하며, 이 페이지에서는 결제를 받지 않습니다.</p>
+          <p class="cta-small">※ 상담·세팅 일정은 접수 순서대로 안내드립니다. 결제는 상담과 범위 확정 후 카카오페이 간편결제 또는 계좌이체로 진행합니다.</p>
         </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- APP INSTALL -->
+  <section class="install-section" id="install">
+    <div class="wrap">
+      <div class="install-card">
+        <div>
+          <h2>이 페이지를 앱으로 설치해 두세요</h2>
+          <p>홈 화면에 추가하면 주소를 찾지 않고 바로 열리고, 8단계 구성·패키지·상담 신청서를 오프라인에서도 확인할 수 있습니다. 안드로이드는 아래 버튼으로 「설치」, 아이폰은 사파리 공유(□↑) → 「홈 화면에 추가」를 눌러 주세요.</p>
+        </div>
+        <button class="btn" id="installBtnBottom" type="button">📲 앱으로 설치하기</button>
       </div>
     </div>
   </section>
@@ -889,8 +951,8 @@
 <footer>
   <div class="wrap footer-inner">
     <div>
-      <div class="footer-brand">AI 단골 자동화 8단계 · 마크리 AI 스튜디오</div>
-      <div>© 2026 마크리 AI 스튜디오 · 이 페이지는 상담 접수용 안내 페이지이며 결제 기능이 없습니다. 사업자 정보는 계약 전 서면으로 안내합니다.</div>
+      <div class="footer-brand">매장 단골 자동화 8단계 · 마크리 스튜디오</div>
+      <div>© 2026 마크리 스튜디오 · 상담 접수와 카카오페이 간편결제를 함께 안내하는 페이지입니다. 사업자 정보는 계약 전 서면으로 안내합니다.</div>
     </div>
     <div class="footer-links">
       <a href="#steps">8단계</a>
@@ -902,12 +964,111 @@
   </div>
 </footer>
 
+<div class="install-modal" id="installModal" role="dialog" aria-modal="true" aria-labelledby="installModalTitle">
+  <div class="install-modal-box">
+    <h3 id="installModalTitle">홈 화면에 추가하기</h3>
+    <p id="installModalLead">아래 순서대로 하면 앱처럼 설치됩니다.</p>
+    <ol id="installModalSteps">
+      <li><b>아이폰 사파리</b>: 아래 공유 버튼(<b>□↑</b>)을 누릅니다.</li>
+      <li>목록에서 <b>「홈 화면에 추가」</b>를 선택합니다.</li>
+      <li>오른쪽 위 <b>「추가」</b>를 누르면 홈 화면에 설치됩니다.</li>
+    </ol>
+    <button class="btn" id="installModalClose" type="button">확인했습니다</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
 <script>
   (function(){
     const header = document.querySelector('.site-header');
     const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 8);
     onScroll();
     window.addEventListener('scroll', onScroll, {passive:true});
+  })();
+
+  (function(){
+    var deferredPrompt = null;
+    var standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+    var ua = navigator.userAgent || '';
+    var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    var isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(ua);
+    var toastTimer = null;
+
+    function showToast(msg) {
+      var t = document.getElementById('toast');
+      if (!t) return;
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { t.classList.remove('show'); }, 3200);
+    }
+
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      deferredPrompt = e;
+    });
+
+    function openInstallModal(kind) {
+      var lead = document.getElementById('installModalLead');
+      var steps = document.getElementById('installModalSteps');
+      if (kind === 'ios') {
+        lead.textContent = '아이폰·아이패드는 사파리에서 아래 순서대로 추가할 수 있습니다.';
+        steps.innerHTML = '<li><b>사파리</b>로 이 페이지를 열고 아래쪽 <b>공유</b> 버튼(<b>□↑</b>)을 누릅니다.</li>'
+          + '<li>목록을 내려 <b>「홈 화면에 추가」</b>를 선택합니다.</li>'
+          + '<li>오른쪽 위 <b>「추가」</b>를 누르면 홈 화면에 설치됩니다.</li>';
+      } else {
+        lead.textContent = '이 브라우저에서는 아래 방법으로 홈 화면에 추가할 수 있습니다.';
+        steps.innerHTML = '<li>크롬 오른쪽 위 <b>⋮</b> 메뉴를 누릅니다.</li>'
+          + '<li><b>「앱 설치」</b> 또는 <b>「홈 화면에 추가」</b>를 선택합니다.</li>'
+          + '<li><b>「설치」</b>를 누르면 앱처럼 열립니다.</li>';
+      }
+      document.getElementById('installModal').classList.add('open');
+    }
+
+    function installApp() {
+      if (standalone) { showToast('이미 앱으로 설치되어 열려 있습니다.'); return; }
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        deferredPrompt.userChoice.then(function (choice) {
+          if (choice && choice.outcome === 'accepted') showToast('설치를 시작했습니다. 홈 화면을 확인해 보세요.');
+          deferredPrompt = null;
+        });
+        return;
+      }
+      openInstallModal(isIOS ? 'ios' : 'other');
+    }
+
+    ['installBtnTop', 'installBtnBottom'].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.addEventListener('click', installApp);
+    });
+
+    var modal = document.getElementById('installModal');
+    if (modal) modal.addEventListener('click', function (e) { if (e.target === modal) modal.classList.remove('open'); });
+    var modalClose = document.getElementById('installModalClose');
+    if (modalClose) modalClose.addEventListener('click', function () { modal.classList.remove('open'); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && modal) modal.classList.remove('open'); });
+    window.addEventListener('appinstalled', function () { deferredPrompt = null; showToast('홈 화면에 설치되었습니다.'); });
+
+    /* 카카오페이 링크는 휴대폰에서만 열립니다(PC 접속 시 안내로 전환) */
+    var kakao = document.getElementById('kakaoPay');
+    if (kakao) {
+      kakao.addEventListener('click', function (e) {
+        if (!isMobile) {
+          e.preventDefault();
+          showToast('카카오페이 결제는 휴대폰에서 열립니다. PC에서는 신청서로 접수해 주세요.');
+          var applySec = document.getElementById('apply');
+          if (applySec) applySec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    }
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('/store-auto/sw.js', { scope: '/store-auto/' }).catch(function () {});
+      });
+    }
   })();
 </script>
 </body>

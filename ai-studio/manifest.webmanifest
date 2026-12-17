@@ -1,22 +1,44 @@
 {
   "id": "/ai-studio/",
-  "name": "AI 디지털 세팅 대행 48시간 — 마크리 AI 스튜디오",
-  "short_name": "AI 세팅 48시간",
-  "description": "소상공인·분양 상담사 전용. 홈페이지(PWA), 관심고객 DB 폼, 맞춤 세로 쇼츠, 검색노출 세팅을 48시간 안에 완성하는 대행 서비스 상담 페이지.",
+  "name": "마크리 디지털 스튜디오 — 홈페이지·쇼츠·검색노출 48시간 세팅",
+  "short_name": "48시간 세팅",
+  "description": "소상공인·분양 상담사 전용. 홈페이지(PWA), 관심고객 DB 폼, 맞춤 세로 쇼츠, 검색노출 세팅을 48시간 안에 완성하는 세팅 대행 서비스 안내 페이지.",
   "lang": "ko",
   "dir": "ltr",
   "start_url": "/ai-studio/",
   "scope": "/ai-studio/",
   "display": "standalone",
-  "display_override": ["standalone", "minimal-ui", "browser"],
+  "display_override": [
+    "standalone",
+    "minimal-ui",
+    "browser"
+  ],
   "orientation": "any",
   "theme_color": "#080B12",
   "background_color": "#080B12",
-  "categories": ["business", "productivity"],
+  "categories": [
+    "business",
+    "productivity"
+  ],
   "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ],
   "shortcuts": [
     {
@@ -24,14 +46,26 @@
       "short_name": "상담 신청",
       "description": "신청서 작성 화면으로 바로 이동",
       "url": "/ai-studio/#apply",
-      "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }]
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
     },
     {
       "name": "패키지·가격",
       "short_name": "가격 보기",
       "description": "3단 패키지와 가격 보기",
       "url": "/ai-studio/#plans",
-      "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }]
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
     }
   ]
 }

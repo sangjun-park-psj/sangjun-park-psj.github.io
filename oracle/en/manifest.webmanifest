@@ -1,0 +1,37 @@
+{
+  "id": "/oracle/en/",
+  "name": "Oracle Architect — 8-Tradition Destiny Design",
+  "short_name": "Oracle Architect",
+  "description": "Eight divination traditions cross-read into the action, timing and space you can change today.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "/oracle/en/",
+  "scope": "/oracle/en/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui", "browser"],
+  "orientation": "any",
+  "theme_color": "#080b14",
+  "background_color": "#080b14",
+  "categories": ["lifestyle", "productivity"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    {
+      "name": "Destiny Blueprint",
+      "short_name": "Blueprint",
+      "description": "Today's cross-reading",
+      "url": "/oracle/en/#top",
+      "icons": [{ "src": "icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Growth Plans",
+      "short_name": "Plans",
+      "description": "Membership, name design and space audit",
+      "url": "/oracle/en/#plan",
+      "icons": [{ "src": "icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}

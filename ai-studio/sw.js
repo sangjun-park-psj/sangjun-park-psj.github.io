@@ -1,10 +1,10 @@
-/* 마크리 AI 스튜디오 — 서비스 워커 (v1.0)
+/* 마크리 디지털 스튜디오 — 서비스 워커 (v1.2)
    전략 (이미온 웹앱과 동일 방식)
    - 문서(HTML): network-first(4초 타임아웃) → 실패 시 캐시된 셸
    - 정적 자산(아이콘·매니페스트·이미지): stale-while-revalidate
    - 외부 도메인(Google Forms 신청서 등)·비GET 요청은 절대 가로채지 않는다
 */
-const VERSION = 'ai-studio-v1.1.0';
+const VERSION = 'ai-studio-v1.2.0';
 const SHELL_CACHE = VERSION + '-shell';
 const ASSET_CACHE = VERSION + '-assets';
 const SHELL = [

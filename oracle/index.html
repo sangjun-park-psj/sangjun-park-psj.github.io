@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>오라클 아키텍트 (개운랩) · 운명 설계 플랫폼</title>
-  <meta name="description" content="동서양 8대 점술 문헌을 교차 분석해 오늘 내가 바꿀 수 있는 행동·타이밍·공간을 설계하는 운명 설계 플랫폼. 사주·점성술·수비학·주역·타로·룬 교차 진단, 오라클 회의실, 개운 멤버십." />
+  <title>오라클 아키텍트 (개운랩) · 8대 문헌 교차 운명 설계</title>
+  <meta name="description" content="동서양 8대 점술 문헌을 교차 분석해 오늘 내가 바꿀 수 있는 행동·타이밍·공간을 설계하는 운명 설계 플랫폼. 사주·점성술·수비학·주역·타로·룬 교차 진단, 성명학·수비학 맞춤 작명, 공간 풍수 리포트, 오라클 회의실, 개운 멤버십." />
   <meta name="robots" content="index,follow" />
   <link rel="canonical" href="https://sangjun-park-psj.github.io/oracle/" />
   <link rel="alternate" hreflang="ko" href="https://sangjun-park-psj.github.io/oracle/" />
@@ -12,10 +12,24 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="오라클 아키텍트 · 개운랩" />
   <meta property="og:locale" content="ko_KR" />
-  <meta property="og:title" content="오라클 아키텍트 (개운랩) — 동서양 교차 운명 설계" />
+  <meta property="og:title" content="오라클 아키텍트 (개운랩) — 8대 문헌 교차 운명 설계" />
   <meta property="og:description" content="사주·점성술·수비학·주역·타로·룬을 교차 분석해 오늘 바꿀 행동·타이밍·공간을 처방합니다. 월 4,900원 멤버십." />
   <meta property="og:url" content="https://sangjun-park-psj.github.io/oracle/" />
   <meta name="theme-color" content="#080b14" />
+  <meta name="application-name" content="오라클 아키텍트 · 개운랩" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="오라클 아키텍트" />
+  <meta property="og:image" content="https://sangjun-park-psj.github.io/oracle/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="오라클 아키텍트 — 8대 문헌 교차 운명 설계" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+  <link rel="icon" href="favicon.ico" sizes="any" />
   <style>
     :root {
       --bg: #080b14;
@@ -172,6 +186,29 @@
       text-align: center; font-size: 11px; color: var(--muted);
       margin-top: 20px; opacity: 0.8; line-height: 1.7;
     }
+
+    /* 앱 설치 */
+    .btn-install {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      margin-top: 12px; border: 1px solid var(--border); background: rgba(228,193,90,0.10);
+      color: var(--gold); font-size: 12.5px; font-weight: 800; padding: 9px 15px;
+      border-radius: 999px; cursor: pointer; font-family: inherit; transition: 0.2s;
+    }
+    .btn-install:hover { background: rgba(228,193,90,0.18); }
+    .btn-install.wide { display: flex; width: 100%; margin-top: 22px; padding: 13px; border-radius: 14px; }
+    .install-modal { position: fixed; inset: 0; z-index: 80; display: none; align-items: center; justify-content: center; padding: 16px; background: rgba(0,0,0,0.72); }
+    .install-modal.open { display: flex; }
+    .install-modal-box { max-width: 420px; width: 100%; background: #12182b; border: 1px solid var(--gold); border-radius: 18px; padding: 20px; }
+    .install-modal-box h3 { font-size: 16px; margin-bottom: 6px; }
+    .install-modal-box p { font-size: 12.5px; color: var(--muted); margin-bottom: 10px; }
+    .install-modal-box ol { font-size: 12.5px; color: #e2e8f6; margin: 0 0 14px 18px; line-height: 1.75; }
+    .install-modal-box b { color: var(--gold); }
+    .install-modal-box button { width: 100%; border: none; border-radius: 12px; padding: 12px; font-size: 14px; font-weight: 700; background: linear-gradient(135deg, var(--gold), #c79c2e); color: #11131a; cursor: pointer; font-family: inherit; }
+    .toast { position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 20px); background: #12182b; color: #fff; font-size: 12.5px; font-weight: 700; padding: 11px 16px; border-radius: 999px; border: 1px solid var(--border); opacity: 0; pointer-events: none; transition: 0.25s; z-index: 85; max-width: 88vw; text-align: center; }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+    .btn-kakao { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; box-sizing: border-box; border: none; border-radius: 12px; padding: 13px; margin-top: 14px; font-size: 14px; font-weight: 800; background: #FEE500; color: #3C1E1E; text-decoration: none; }
+    .btn-kakao:hover { background: #F7DC00; }
+    .pay-note { font-size: 11px; color: var(--muted); margin-top: 8px; line-height: 1.7; }
     .lang-switch { display: flex; justify-content: flex-end; gap: 6px; margin-bottom: 12px; }
     .lang-switch a {
       font-size: 11.5px; font-weight: 700; text-decoration: none;
@@ -208,9 +245,10 @@
       <a href="https://sangjun-park-psj.github.io/oracle/en/">English</a>
     </nav>
     <header>
-      <div class="badge-top">🔮 정식 서비스 오픈 · ORACLE ARCHITECT</div>
+      <div class="badge-top">🔮 8대 문헌 교차 운명 설계 · 8-TRADITION DESTINY DESIGN</div>
       <h1>오라클 아키텍트 · 개운랩</h1>
       <p>전 세계 8대 점술 문헌을 교차 분석해 <strong>오늘 내가 바꿀 수 있는 행동·타이밍·공간</strong>을 설계합니다.</p>
+      <button class="btn-install" id="installBtnTop" type="button">📲 앱으로 설치하기</button>
     </header>
 
     <nav class="tabs">
@@ -333,18 +371,22 @@
           <a class="btn-cta" href="https://docs.google.com/forms/d/e/1FAIpQLSfvlarW6AgJKG7svTU9bLq9OXfvR1m9bRthQpF21eWaaPBkyg/viewform?usp=pp_url&amp;entry.1902766726=%EC%9B%94%EA%B0%84%20%EC%9A%B4%EB%AA%85%20%EC%84%A4%EA%B3%84%20%EB%A9%A4%EB%B2%84%EC%8B%AD%20%28%EC%9B%94%204%2C900%EC%9B%90%29" target="_blank" rel="noopener">월 4,900원 멤버십 신청하기 →</a>
         </div>
         <div class="archive-item">
-          <h4>🏷️ AI + 성명학·수비학 상호/개명 작명 · 19,000원</h4>
+          <h4>🏷️ 성명학·수비학 맞춤 작명 · 19,000원</h4>
           <p>사주 용신 보완 + 수비학 파동 + 현대 브랜딩까지 결합한 이름·상호 5안 제안</p>
-          <a class="btn-cta" href="https://docs.google.com/forms/d/e/1FAIpQLSfvlarW6AgJKG7svTU9bLq9OXfvR1m9bRthQpF21eWaaPBkyg/viewform?usp=pp_url&amp;entry.1902766726=AI%20%EC%83%81%ED%98%B8%C2%B7%EA%B0%9C%EB%AA%85%20%EC%9E%91%EB%AA%85%20%2819%2C000%EC%9B%90%29" target="_blank" rel="noopener">작명 패키지 신청하기 →</a>
+          <a class="btn-cta" href="https://docs.google.com/forms/d/e/1FAIpQLSfvlarW6AgJKG7svTU9bLq9OXfvR1m9bRthQpF21eWaaPBkyg/viewform?usp=pp_url&amp;entry.1902766726=%EC%84%B1%EB%AA%85%ED%95%99%C2%B7%EC%88%98%EB%B9%84%ED%95%99%20%EB%A7%9E%EC%B6%A4%20%EC%9E%91%EB%AA%85%20%2819%2C000%EC%9B%90%29" target="_blank" rel="noopener">작명 패키지 신청하기 →</a>
         </div>
         <div class="archive-item">
           <h4>🏠 사진 1장으로 보는 공간 풍수·바스투 개운 PDF · 9,900원</h4>
           <p>집·사무실 사진 업로드 → 재물/집중력을 막는 동선·컬러·조명 즉시 처방</p>
           <a class="btn-cta" href="https://docs.google.com/forms/d/e/1FAIpQLSfvlarW6AgJKG7svTU9bLq9OXfvR1m9bRthQpF21eWaaPBkyg/viewform?usp=pp_url&amp;entry.1902766726=%EA%B3%B5%EA%B0%84%20%ED%92%8D%EC%88%98%20%EA%B0%9C%EC%9A%B4%20%EB%A6%AC%ED%8F%AC%ED%8A%B8%20PDF%20%289%2C900%EC%9B%90%29" target="_blank" rel="noopener">풍수 PDF 신청하기 →</a>
         </div>
+        <a class="btn-kakao" id="kakaoPay" href="https://qr.kakaopay.com/FcSC0q5bC" target="_blank" rel="noopener">💛 카카오페이로 바로 결제하기</a>
+        <p class="pay-note">상품을 신청서로 접수한 뒤 안내받은 금액을 카카오페이로 바로 결제하실 수 있습니다. 카카오페이 링크는 휴대폰에서 열리며, PC에서는 신청서 접수 후 안내드립니다.</p>
         <p class="price-note">모든 상품은 신청서 접수 → 안내 → 결제 순서로 진행되며, 결제 전에는 어떤 금액도 청구되지 않습니다.<br/>운명 설계는 자기성찰과 행동 설계를 돕는 도구이며, 의료·법률·투자 자문이 아닙니다.</p>
       </div>
     </section>
+
+    <button class="btn-install wide" id="installBtnBottom" type="button">📲 앱으로 설치하기 (홈 화면에 추가)</button>
 
     <div class="footer-note">
       Oracle Architect · 개운랩 — 동서양 8대 문헌 교차 운명 설계 서비스<br/>
@@ -352,6 +394,21 @@
       <a href="https://sangjun-park-psj.github.io/oracle/en/" style="color:var(--gold); text-decoration:none;">English version →</a>
     </div>
   </div>
+
+  <div class="install-modal" id="installModal" role="dialog" aria-modal="true" aria-labelledby="installModalTitle">
+    <div class="install-modal-box">
+      <h3 id="installModalTitle">홈 화면에 추가하기</h3>
+      <p id="installModalLead">아래 순서대로 하면 앱처럼 설치됩니다.</p>
+      <ol id="installModalSteps">
+        <li><b>아이폰 사파리</b>: 아래 공유 버튼(<b>□↑</b>)을 누릅니다.</li>
+        <li>목록에서 <b>「홈 화면에 추가」</b>를 선택합니다.</li>
+        <li>오른쪽 위 <b>「추가」</b>를 누르면 홈 화면에 설치됩니다.</li>
+      </ol>
+      <button id="installModalClose" type="button">확인했습니다</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
 
   <script>
     const tabs = document.querySelectorAll('.tab-btn');
@@ -580,6 +637,86 @@
 
     // 초기 1회 자동 진단 미리 보여주기
     renderDiagnostic();
+
+    // PWA: 홈 화면 설치
+    (function () {
+      var deferredPrompt = null;
+      var standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+      var ua = navigator.userAgent || '';
+      var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      var isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(ua);
+      var toastTimer = null;
+
+      function showToast(msg) {
+        var t = document.getElementById('toast');
+        if (!t) return;
+        t.textContent = msg;
+        t.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { t.classList.remove('show'); }, 3200);
+      }
+
+      window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferredPrompt = e; });
+
+      function openInstallModal(kind) {
+        var lead = document.getElementById('installModalLead');
+        var steps = document.getElementById('installModalSteps');
+        if (kind === 'ios') {
+          lead.textContent = '아이폰·아이패드는 사파리에서 아래 순서대로 추가할 수 있습니다.';
+          steps.innerHTML = '<li><b>사파리</b>로 이 페이지를 열고 아래쪽 <b>공유</b> 버튼(<b>□↑</b>)을 누릅니다.</li>'
+            + '<li>목록을 내려 <b>「홈 화면에 추가」</b>를 선택합니다.</li>'
+            + '<li>오른쪽 위 <b>「추가」</b>를 누르면 홈 화면에 설치됩니다.</li>';
+        } else {
+          lead.textContent = '이 브라우저에서는 아래 방법으로 홈 화면에 추가할 수 있습니다.';
+          steps.innerHTML = '<li>크롬 오른쪽 위 <b>⋮</b> 메뉴를 누릅니다.</li>'
+            + '<li><b>「앱 설치」</b> 또는 <b>「홈 화면에 추가」</b>를 선택합니다.</li>'
+            + '<li><b>「설치」</b>를 누르면 앱처럼 열립니다.</li>';
+        }
+        document.getElementById('installModal').classList.add('open');
+      }
+
+      function installApp() {
+        if (standalone) { showToast('이미 앱으로 설치되어 열려 있습니다.'); return; }
+        if (deferredPrompt) {
+          deferredPrompt.prompt();
+          deferredPrompt.userChoice.then(function (choice) {
+            if (choice && choice.outcome === 'accepted') showToast('설치를 시작했습니다. 홈 화면을 확인해 보세요.');
+            deferredPrompt = null;
+          });
+          return;
+        }
+        openInstallModal(isIOS ? 'ios' : 'other');
+      }
+
+      ['installBtnTop', 'installBtnBottom'].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el) el.addEventListener('click', installApp);
+      });
+
+      var modal = document.getElementById('installModal');
+      if (modal) modal.addEventListener('click', function (e) { if (e.target === modal) modal.classList.remove('open'); });
+      var modalClose = document.getElementById('installModalClose');
+      if (modalClose) modalClose.addEventListener('click', function () { modal.classList.remove('open'); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && modal) modal.classList.remove('open'); });
+      window.addEventListener('appinstalled', function () { deferredPrompt = null; showToast('홈 화면에 설치되었습니다.'); });
+
+      /* 카카오페이 링크는 휴대폰에서만 열립니다(PC 접속 시 안내로 전환) */
+      var kakao = document.getElementById('kakaoPay');
+      if (kakao) {
+        kakao.addEventListener('click', function (e) {
+          if (!isMobile) {
+            e.preventDefault();
+            showToast('카카오페이 결제는 휴대폰에서 열립니다. PC에서는 신청서로 접수해 주세요.');
+          }
+        });
+      }
+
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('/oracle/sw.js', { scope: '/oracle/' }).catch(function () {});
+        });
+      }
+    })();
   </script>
 </body>
 </html>

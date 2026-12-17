@@ -1,0 +1,37 @@
+{
+  "id": "/oracle/",
+  "name": "오라클 아키텍트 · 개운랩 — 8대 문헌 교차 운명 설계",
+  "short_name": "오라클 아키텍트",
+  "description": "사주·점성술·수비학·주역·타로·룬 등 동서양 8대 문헌을 교차 분석해 오늘 바꿀 행동·타이밍·공간을 설계하는 운명 설계 앱.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "/oracle/",
+  "scope": "/oracle/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui", "browser"],
+  "orientation": "any",
+  "theme_color": "#080b14",
+  "background_color": "#080b14",
+  "categories": ["lifestyle", "productivity"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    {
+      "name": "운명 설계도",
+      "short_name": "설계도",
+      "description": "오늘의 교차 진단 보기",
+      "url": "/oracle/#top",
+      "icons": [{ "src": "icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "개운 플랜",
+      "short_name": "플랜",
+      "description": "멤버십·작명·풍수 리포트 신청",
+      "url": "/oracle/#plan",
+      "icons": [{ "src": "icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}
