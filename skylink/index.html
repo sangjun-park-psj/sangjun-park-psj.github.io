@@ -55,7 +55,7 @@
   .stat span{font-size:11px;color:var(--muted)}
   .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin-top:16px}
   .card h2{margin:0 0 6px;font-size:19px;letter-spacing:-.03em}
-  .card h2 .num{color:var(--blue-soft);font-weight:900;margin-right:6px}
+  .card h2 .num{color:var(--blue-soft);font-weight:900;margin-right:2px}
   .sub{color:var(--muted);font-size:13.5px;margin:0 0 16px}
   .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   @media (max-width:620px){.grid2,.stats{grid-template-columns:1fr}}
@@ -108,7 +108,7 @@
   .owner-bar{margin-top:12px;display:flex;justify-content:center;gap:6px;flex-wrap:wrap}
   .owner-bar input{width:130px;padding:7px 10px;font-size:12px}
   .owner-bar button{padding:7px 12px;border-radius:9px;border:1px solid var(--line);background:var(--card2);color:#fcd34d;font-size:12px;font-weight:700;cursor:pointer}
-  .sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;gap:8px;padding:10px 14px;background:linear-gradient(180deg,rgba(8,15,30,.55),rgba(8,15,30,.97));backdrop-filter:blur(8px);border-top:1px solid rgba(255,255,255,.06)}
+  .sticky-cta{position:fixed;left:50%;transform:translateX(-50%);width:100%;max-width:780px;bottom:0;z-index:50;display:flex;gap:8px;padding:10px 16px;background:linear-gradient(180deg,rgba(8,15,30,.55),rgba(8,15,30,.97));backdrop-filter:blur(8px);border-top:1px solid rgba(255,255,255,.06);box-sizing:border-box}
   .sticky-cta .btn{padding:12px 10px;font-size:13.5px}
   .toast{position:fixed;bottom:78px;left:50%;transform:translateX(-50%);background:#1e293b;color:#fff;padding:10px 16px;border-radius:10px;border:1px solid #475569;font-size:13px;display:none;z-index:99;max-width:90%;text-align:center}
   .pill-row{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 12px}
@@ -136,7 +136,7 @@
   </section>
 
   <section class="card">
-    <h2><span class="num">1</span>반 배정 진단 — 3분이면 우리 아이 자리가 보입니다</h2>
+    <h2><span class="num">1.</span> 반 배정 진단 — 3분이면 우리 아이 자리가 보입니다</h2>
     <p class="sub">학년과 과목, 지금 막히는 지점을 고르면 어느 반(기초 정비·내신 상승·실전 완성)으로 배정되는지, 첫 4주 동안 무엇을 하게 되는지 바로 보여 드립니다.</p>
     <div class="grid2">
       <div>
@@ -200,7 +200,7 @@
   </section>
 
   <section class="card">
-    <h2><span class="num">2</span>왜 1:1 저가 과외가 아니라 1:4 소그룹인가</h2>
+    <h2><span class="num">2.</span> 왜 1:1 저가 과외가 아니라 1:4 소그룹인가</h2>
     <p class="sub">월 4~5만 원짜리 1:1은 대개 ‘질문 받는 창구’입니다. 아이가 질문할 줄 모르면 30분은 조용히 흘러갑니다. 스카이링크는 같은 학년 4명이 함께 앉아 서로의 오답을 보는 구조로 바꿨습니다.</p>
     <div class="steps">
       <div class="step"><div class="n">1</div><div><h4>같은 반 4명이 서로의 오답을 봅니다</h4><p>친구가 틀린 이유를 설명하는 순간 내가 아는 척했던 부분이 드러납니다. 4명이면 조용히 넘어갈 자리가 없습니다.</p></div></div>
@@ -210,7 +210,7 @@
   </section>
 
   <section class="card">
-    <h2><span class="num">3</span>한 달 수업은 이렇게 돌아갑니다</h2>
+    <h2><span class="num">3.</span> 한 달 수업은 이렇게 돌아갑니다</h2>
     <p class="sub">주 2회 40분 수업 + 매월 1회 40분 현직자 라이브. 화상은 링크 하나로 접속하면 되고, 녹음본은 복습용으로 제공합니다.</p>
     <table class="table-mini">
       <tr><th>주차</th><th>화상 수업 (주 2회 · 40분)</th><th>집에서 하는 일</th></tr>
@@ -223,7 +223,7 @@
   </section>
 
   <section class="card" id="apply">
-    <h2><span class="num">4</span>1기 오픈 베타 — 지금은 수강료 0원</h2>
+    <h2><span class="num">4.</span> 1기 오픈 베타 — 지금은 수강료 0원</h2>
     <p class="sub">1기 100명은 수업료를 받지 않습니다. 대신 매주 플래너 실행률과 학부모 피드백을 기록해 2기 정식 운영의 기준을 만듭니다.</p>
 
     <div class="price-card">
@@ -257,7 +257,7 @@
   </section>
 
   <section class="card">
-    <h2><span class="num">5</span>자주 묻는 질문</h2>
+    <h2><span class="num">5.</span> 자주 묻는 질문</h2>
     <details><summary>1:4면 우리 아이가 묻어가지 않을까요?</summary><p>4명이 각자 이번 주 오답 3개를 내고 돌아가며 설명합니다. 수업마다 발언 순서가 정해져 있고, 4주마다 학부모께 ‘발언·과제·플래너 실행률’을 숫자로 보내드립니다. 조용한 아이가 가장 크게 달라지는 자리가 4명입니다.</p></details>
     <details><summary>화상 수업은 어떤 프로그램을 쓰나요?</summary><p>링크를 누르면 브라우저에서 바로 열리는 화상 회의를 씁니다. 설치가 필요 없고, 태블릿·휴대폰·PC 모두 됩니다. 수업은 녹음해 복습용으로 제공합니다.</p></details>
     <details><summary>현직자 Q&amp;A는 무슨 내용인가요?</summary><p>매월 한 명의 현직자(변호사·대학교수·의사·개발자 등)가 40분간 공부를 시작하게 된 계기, 슬럼프를 넘긴 방법, 진로 준비 순서를 이야기하고 학생 질문에 직접 답합니다. 특정 학원·상품 홍보는 하지 않습니다.</p></details>
