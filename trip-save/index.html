@@ -16,7 +16,14 @@
 <meta property="og:url" content="https://sangjun-park-psj.github.io/trip-save/" />
 <meta name="twitter:card" content="summary" />
 <link rel="canonical" href="https://sangjun-park-psj.github.io/trip-save/" />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230b2545'/%3E%3Ctext x='50' y='68' font-size='56' text-anchor='middle'%3E%E2%9C%88%EF%B8%8F%3C/text%3E%3C/svg%3E" />
+<link rel="manifest" href="/trip-save/manifest.webmanifest" />
+<meta name="theme-color" content="#0b2545" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="트립세이브 AI" />
+<link rel="apple-touch-icon" href="/trip-save/apple-touch-icon.png" />
+<link rel="icon" type="image/png" sizes="32x32" href="/trip-save/favicon-32.png" />
 <style>
   :root{
     --bg:#f3f7fc;
@@ -84,6 +91,28 @@
   .btn-accent{display:block;width:100%;text-align:center;border:none;border-radius:13px;padding:14px;font-size:14.5px;font-weight:800;
     background:var(--accent);color:#fff;cursor:pointer;margin-top:14px;box-shadow:0 10px 24px rgba(255,107,53,.24)}
   .btn-ghost{display:inline-block;font-size:12.5px;font-weight:700;color:var(--blue-dark);border:1px solid #c7dcff;background:#f4f9ff;border-radius:10px;padding:9px 12px}
+
+  .install-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid rgba(255,255,255,.34);background:rgba(255,255,255,.12);color:#fff;
+    font-size:12.5px;font-weight:800;padding:9px 15px;border-radius:999px;cursor:pointer;margin-top:14px}
+  .install-btn:hover{background:rgba(255,255,255,.2)}
+  .install-btn.wide{display:flex;width:100%;border:1px solid #bfdbfe;background:#eff6ff;color:var(--blue-dark);margin-top:12px}
+
+  .btn-kakao{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;text-align:center;border:none;border-radius:13px;padding:14px;
+    font-size:14.5px;font-weight:800;background:#fee500;color:#3c1e1e;cursor:pointer;margin-top:10px;box-shadow:0 8px 20px rgba(254,229,0,.35)}
+  .btn-kakao:hover{background:#f7dc00}
+  .pay-note{font-size:11.5px;color:var(--muted);text-align:center;margin-top:8px;line-height:1.55}
+
+  .modal{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(8,20,36,.62);backdrop-filter:blur(3px)}
+  .modal.open{display:flex}
+  .modal-box{background:#fff;border-radius:20px;max-width:420px;width:100%;padding:22px 20px;box-shadow:0 24px 60px rgba(8,20,36,.3)}
+  .modal-box h3{font-size:16px;font-weight:800;margin-bottom:6px;letter-spacing:-.01em}
+  .modal-box p{font-size:12.5px;color:var(--muted);margin-bottom:10px}
+  .modal-box ol{font-size:12.5px;color:var(--ink);margin:0 0 14px 18px;line-height:1.7}
+  .modal-box li b{color:var(--blue-dark)}
+  .modal-close{width:100%;border:none;border-radius:12px;padding:12px;font-size:14px;font-weight:800;background:var(--navy);color:#fff;cursor:pointer}
+  .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:#0f2137;color:#fff;font-size:12.5px;font-weight:700;padding:11px 16px;border-radius:999px;
+    opacity:0;pointer-events:none;transition:.25s;z-index:95;max-width:88vw;text-align:center}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
 
   .save-banner{background:linear-gradient(135deg,var(--mint),var(--sky));border:1px solid #a7f3d0;border-radius:16px;padding:14px 15px;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
   .save-amt{font-size:23px;font-weight:900;color:#047857;letter-spacing:-.02em;white-space:nowrap}
@@ -163,6 +192,7 @@
     <span>맞춤 일정 PDF 9,900원~</span>
     <span>접수 후 24시간 내 안내</span>
   </div>
+  <button class="install-btn" id="installBtnTop" type="button">📲 앱으로 설치하기</button>
 </section>
 
 <div class="wrap">
@@ -311,6 +341,9 @@
     </div>
 
     <button class="btn-accent" id="applyBtn" type="button">맞춤 여행 플랜 신청하기 (9,900원~)</button>
+
+    <a class="btn-kakao" id="kakaoPay" href="https://qr.kakaopay.com/FcSC0q5bC" target="_blank" rel="noopener">💛 카카오페이로 바로 결제하기</a>
+    <div class="pay-note">카카오페이 링크로 바로 결제하실 수 있습니다. 결제 후 아래 신청서에 결제 사실과 연락처를 남겨 주시면 확인이 빠릅니다. (라이트 9,900원 / 프리미엄 팀 19,000원)</div>
   </div>
 
   <!-- 6. 신청 폼 -->
@@ -325,6 +358,7 @@
     </div>
     <div style="text-align:center;margin-top:12px;">
       <a class="btn-ghost" id="openForm" href="https://docs.google.com/forms/d/e/1FAIpQLSfzbGuAz-WIrpz9oAWQXHrxb1FsWf4JTILJf0mjt4jHOMHJWg/viewform?hl=ko" target="_blank" rel="noopener">신청서 새 창에서 열기 ↗</a>
+      <div class="pay-note" style="margin-top:10px;">결제는 위쪽의 💛 카카오페이 버튼으로 바로 하실 수 있고, 어려우시면 신청서 접수 후 24시간 내 안내드리는 방식도 가능합니다.</div>
     </div>
   </div>
 
@@ -364,11 +398,32 @@
     </details>
   </div>
 
+  <div class="card">
+    <div class="card-title">📲 앱처럼 설치해서 쓰기</div>
+    <div class="card-sub" style="margin-bottom:0;">홈 화면에 추가하면 주소창 없이 바로 열리고, 계산기 화면은 데이터가 없어도 다시 볼 수 있습니다.</div>
+    <button class="install-btn wide" id="installBtnBottom" type="button">📲 앱으로 설치하기 (홈 화면에 추가)</button>
+  </div>
+
   <div class="footer-legal">
     <b>트립세이브 AI</b> · 본 사이트는 여행 준비물 비교 및 맞춤 일정 안내 정보를 제공하며, 실제 상품 예약·결제는 각 공식 제휴사를 통해 직접 진행됩니다. 제휴 링크 이용 시 일정 수수료를 제공받을 수 있습니다.<br>
     표시된 절약액은 일반 요금대를 기준으로 한 추정치이며 실제 금액과 다를 수 있습니다. · 문의는 신청서를 통해 접수됩니다.
   </div>
 </div>
+
+<div class="modal" id="installModal" role="dialog" aria-modal="true" aria-labelledby="installModalTitle">
+  <div class="modal-box">
+    <h3 id="installModalTitle">홈 화면에 추가하기</h3>
+    <p id="installModalLead">아래 순서대로 하면 앱처럼 설치됩니다.</p>
+    <ol id="installModalSteps">
+      <li><b>아이폰 사파리</b>: 아래 공유 버튼(<b>□↑</b>)을 누릅니다.</li>
+      <li>목록에서 <b>「홈 화면에 추가」</b>를 선택합니다.</li>
+      <li>오른쪽 위 <b>「추가」</b>를 누르면 홈 화면에 설치됩니다.</li>
+    </ol>
+    <button class="modal-close" id="installModalClose" type="button">확인했습니다</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
 
 <script>
   var FORM_BASE = 'https://docs.google.com/forms/d/e/1FAIpQLSfzbGuAz-WIrpz9oAWQXHrxb1FsWf4JTILJf0mjt4jHOMHJWg/viewform';
@@ -510,6 +565,77 @@
   });
 
   updateCalc();
+
+  /* ---------- PWA: 홈 화면 설치 ---------- */
+  var deferredPrompt = null;
+  var standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+  var ua = navigator.userAgent || '';
+  var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var toastTimer = null;
+
+  function showToast(msg) {
+    var t = document.getElementById('toast');
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2800);
+  }
+
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    deferredPrompt = e;
+  });
+
+  function openInstallModal(kind) {
+    var lead = document.getElementById('installModalLead');
+    var steps = document.getElementById('installModalSteps');
+    if (kind === 'ios') {
+      lead.textContent = '아이폰·아이패드는 사파리에서 아래 순서대로 추가할 수 있습니다.';
+      steps.innerHTML = '<li><b>사파리</b>로 이 페이지를 열고 아래쪽 <b>공유</b> 버튼(<b>□↑</b>)을 누릅니다.</li>'
+        + '<li>목록을 내려 <b>「홈 화면에 추가」</b>를 선택합니다.</li>'
+        + '<li>오른쪽 위 <b>「추가」</b>를 누르면 홈 화면에 설치됩니다.</li>';
+    } else {
+      lead.textContent = '이 브라우저에서는 아래 방법으로 홈 화면에 추가할 수 있습니다.';
+      steps.innerHTML = '<li>크롬 오른쪽 위 <b>⋮</b> 메뉴를 누릅니다.</li>'
+        + '<li><b>「앱 설치」</b> 또는 <b>「홈 화면에 추가」</b>를 선택합니다.</li>'
+        + '<li><b>「설치」</b>를 누르면 앱처럼 열립니다.</li>';
+    }
+    document.getElementById('installModal').classList.add('open');
+  }
+
+  function installApp() {
+    if (standalone) { showToast('이미 앱으로 설치되어 열려 있습니다.'); return; }
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      deferredPrompt.userChoice.then(function (choice) {
+        if (choice && choice.outcome === 'accepted') showToast('설치를 시작했습니다. 홈 화면을 확인해 보세요.');
+        deferredPrompt = null;
+      });
+      return;
+    }
+    openInstallModal(isIOS ? 'ios' : 'other');
+  }
+
+  ['installBtnTop', 'installBtnBottom'].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (el) el.addEventListener('click', installApp);
+  });
+
+  var modal = document.getElementById('installModal');
+  if (modal) {
+    modal.addEventListener('click', function (e) { if (e.target === modal) modal.classList.remove('open'); });
+  }
+  var modalClose = document.getElementById('installModalClose');
+  if (modalClose) modalClose.addEventListener('click', function () { modal.classList.remove('open'); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && modal) modal.classList.remove('open'); });
+  window.addEventListener('appinstalled', function () { deferredPrompt = null; showToast('홈 화면에 설치되었습니다.'); });
+
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('/trip-save/sw.js', { scope: '/trip-save/' }).catch(function () {});
+    });
+  }
 </script>
 </body>
 </html>
