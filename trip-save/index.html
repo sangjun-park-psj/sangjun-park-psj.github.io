@@ -632,9 +632,7 @@
   window.addEventListener('appinstalled', function () { deferredPrompt = null; showToast('홈 화면에 설치되었습니다.'); });
 
   if ('serviceWorker' in navigator) {
-    window.addEventListener('load', function () {
-      navigator.serviceWorker.register('/trip-save/sw.js', { scope: '/trip-save/' }).catch(function () {});
-    });
+    navigator.serviceWorker.register('/trip-save/sw.js', { scope: '/trip-save/' }).catch(function () {});
   }
 </script>
 </body>
