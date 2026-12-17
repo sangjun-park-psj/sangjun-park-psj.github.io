@@ -1,5 +1,5 @@
 /* 실전 마케팅 30단계 판매 페이지 오프라인 캐시 서비스워커 */
-const CACHE = 'marketing30-v2';
+const CACHE = 'marketing30-v3';
 const ASSETS = [
   '/marketing-30/',
   '/marketing-30/index.html',
