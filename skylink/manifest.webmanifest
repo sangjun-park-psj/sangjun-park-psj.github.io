@@ -26,9 +26,9 @@
       "url": "/skylink/#apply"
     },
     {
-      "name": "베타 신청",
+      "name": "수강 신청",
       "short_name": "신청",
-      "description": "1기 오픈 베타 신청서 열기",
+      "description": "1:4 소그룹 수강 신청서 열기",
       "url": "/skylink/#apply"
     }
   ]
