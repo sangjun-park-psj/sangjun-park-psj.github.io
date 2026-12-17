@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>트립세이브 AI — 여행 준비물 10초 최저가 조합기 · 맞춤 일정 PDF 9,900원</title>
+<meta name="description" content="목적지·기간·인원만 고르면 eSIM·공항 픽업·핵심 투어 최저가 조합과 예상 절약액을 10초에 계산. 비교는 무료, 일정·골프장·맛집 동선까지 담은 맞춤 여행 플랜 PDF는 라이트 9,900원 / 프리미엄 팀 19,000원." />
+<meta name="keywords" content="여행 준비물, 해외 eSIM 비교, 공항 픽업, 여행 일정표, 맞춤 여행 플랜, 일본 골프 여행, 다낭 가족여행, 제주 렌터카 비교, 방한 외국인 여행, 트립세이브" />
+<meta name="robots" content="index, follow" />
+<meta name="author" content="트립세이브 AI" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="트립세이브 AI" />
+<meta property="og:locale" content="ko_KR" />
+<meta property="og:title" content="트립세이브 AI — 여행 준비물 10초 최저가 조합기" />
+<meta property="og:description" content="로밍·택시·현장 발권으로 새는 돈을 10초에 계산. 비교는 무료, 맞춤 일정 PDF는 9,900원부터." />
+<meta property="og:url" content="https://sangjun-park-psj.github.io/trip-save/" />
+<meta name="twitter:card" content="summary" />
+<link rel="canonical" href="https://sangjun-park-psj.github.io/trip-save/" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230b2545'/%3E%3Ctext x='50' y='68' font-size='56' text-anchor='middle'%3E%E2%9C%88%EF%B8%8F%3C/text%3E%3C/svg%3E" />
+<style>
+  :root{
+    --bg:#f3f7fc;
+    --surface:#ffffff;
+    --ink:#0f2137;
+    --muted:#5a6b80;
+    --line:#e2e9f3;
+    --navy:#0b2545;
+    --navy-2:#134074;
+    --blue:#0d6efd;
+    --blue-dark:#0952c2;
+    --teal:#0ea5a4;
+    --teal-dark:#0b7f7e;
+    --accent:#ff6b35;
+    --accent-dark:#e2541f;
+    --mint:#e8fbf3;
+    --sky:#eef5ff;
+    --shadow:0 14px 40px rgba(15,33,55,.08);
+    --radius:20px;
+    --max:640px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.6;word-break:keep-all;
+    -webkit-font-smoothing:antialiased;padding-bottom:72px;
+  }
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  button{font:inherit}
+  section[id],div[id]{scroll-margin-top:74px}
+
+  .topbar{
+    position:sticky;top:0;z-index:40;background:rgba(11,37,69,.94);backdrop-filter:blur(10px);
+    color:#fff;border-bottom:1px solid rgba(255,255,255,.1);
+  }
+  .topbar-in{max-width:var(--max);margin:0 auto;padding:0 16px;min-height:58px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:16px;letter-spacing:-.02em;white-space:nowrap}
+  .brand-mark{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--teal),var(--blue));display:grid;place-items:center;font-size:15px}
+  .topbar a.cta{background:#fff;color:var(--navy);font-size:12.5px;font-weight:800;padding:8px 13px;border-radius:999px;white-space:nowrap}
+
+  .hero{background:linear-gradient(150deg,#08203d 0%,#134074 55%,#0b8f8e 100%);color:#fff;padding:34px 18px 56px;text-align:center}
+  .hero .pill{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.02em;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.22);padding:6px 13px;border-radius:999px;margin-bottom:14px}
+  .hero h1{font-size:27px;line-height:1.28;font-weight:800;letter-spacing:-.03em;margin-bottom:10px}
+  .hero h1 span{color:#7ff0e4}
+  .hero p{font-size:14px;color:#d6e6fb;max-width:480px;margin:0 auto 20px}
+  .hero-stats{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+  .hero-stats span{font-size:11.5px;font-weight:700;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);padding:6px 11px;border-radius:999px;color:#eaf3ff}
+
+  .wrap{max-width:var(--max);margin:-32px auto 0;padding:0 14px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:14px;box-shadow:var(--shadow)}
+  .card-title{font-size:16.5px;font-weight:800;letter-spacing:-.02em;margin-bottom:4px}
+  .card-sub{font-size:12.5px;color:var(--muted);margin-bottom:14px}
+  .step-no{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:7px;background:var(--sky);color:var(--blue-dark);font-size:12px;font-weight:800;margin-right:7px;vertical-align:2px}
+
+  label{display:block;font-size:12px;font-weight:800;color:var(--muted);margin-bottom:6px}
+  select,input[type=text]{width:100%;border:1px solid #cbd5e1;border-radius:12px;padding:12px;font-size:14px;background:#fff;color:var(--ink);appearance:none}
+  select:focus,input:focus{outline:2px solid rgba(13,110,253,.35);border-color:var(--blue)}
+  .row-2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+  .field{margin-top:12px}
+  .btn-main{width:100%;border:none;border-radius:13px;padding:15px;font-size:15px;font-weight:800;color:#fff;cursor:pointer;
+    background:linear-gradient(135deg,var(--blue),var(--teal));box-shadow:0 10px 24px rgba(13,110,253,.24);margin-top:16px}
+  .btn-main:active{transform:translateY(1px)}
+  .btn-accent{display:block;width:100%;text-align:center;border:none;border-radius:13px;padding:14px;font-size:14.5px;font-weight:800;
+    background:var(--accent);color:#fff;cursor:pointer;margin-top:14px;box-shadow:0 10px 24px rgba(255,107,53,.24)}
+  .btn-ghost{display:inline-block;font-size:12.5px;font-weight:700;color:var(--blue-dark);border:1px solid #c7dcff;background:#f4f9ff;border-radius:10px;padding:9px 12px}
+
+  .save-banner{background:linear-gradient(135deg,var(--mint),var(--sky));border:1px solid #a7f3d0;border-radius:16px;padding:14px 15px;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+  .save-amt{font-size:23px;font-weight:900;color:#047857;letter-spacing:-.02em;white-space:nowrap}
+  .save-note{font-size:11px;color:#5f7a6f;margin:-4px 0 12px;line-height:1.5}
+
+  .item-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px;border:1px solid var(--line);border-radius:13px;margin-bottom:9px;background:#fcfdff}
+  .item-row h4{font-size:13.5px;font-weight:800;margin-bottom:2px;letter-spacing:-.01em}
+  .item-row p{font-size:12px;color:var(--muted);line-height:1.45}
+  .tag-link{white-space:nowrap;font-size:11.5px;font-weight:800;padding:9px 11px;border-radius:10px;background:var(--sky);color:var(--blue-dark);border:1px solid #bfdbfe;cursor:pointer}
+
+  .compare{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:6px}
+  .compare th,.compare td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  .compare th{font-size:11.5px;color:var(--muted);font-weight:800;background:#f8fbff}
+  .compare td b{font-weight:800}
+  .compare .bad{color:#b4451f}
+  .compare .good{color:#047857}
+
+  .targets{display:grid;gap:10px;margin-top:6px}
+  .target{border:1px solid var(--line);border-radius:14px;padding:13px;background:#fbfdff}
+  .target h4{font-size:13.5px;font-weight:800;margin-bottom:4px}
+  .target p{font-size:12px;color:var(--muted);line-height:1.5}
+
+  .tier-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+  .tier{border:1px solid var(--line);border-radius:16px;padding:14px;background:#fafcff;display:flex;flex-direction:column}
+  .tier.best{border-color:var(--blue);background:#f2f8ff;box-shadow:0 8px 20px rgba(13,110,253,.1)}
+  .tier .tier-name{font-size:12px;font-weight:800;color:var(--muted)}
+  .tier.best .tier-name{color:var(--blue-dark)}
+  .tier .price{font-size:21px;font-weight:900;color:var(--blue-dark);letter-spacing:-.02em;margin:5px 0 2px}
+  .tier .price small{font-size:11px;font-weight:700;color:var(--muted);display:block;letter-spacing:0}
+  .tier ul{list-style:none;font-size:11.5px;color:var(--muted);line-height:1.55;margin-top:8px}
+  .tier li{margin-bottom:4px}
+  .free-line{display:flex;gap:9px;align-items:flex-start;background:var(--mint);border:1px solid #b7ecd8;border-radius:13px;padding:12px;margin-top:12px;font-size:12.5px;color:#0b5c47}
+
+  .form-shell{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:12px}
+  .form-shell iframe{display:block;width:100%;height:1180px;border:0;background:#fff}
+  .form-fallback{font-size:12px;color:var(--muted);text-align:center;padding:10px}
+
+  ol.steps{list-style:none;counter-reset:s}
+  ol.steps li{counter-increment:s;position:relative;padding-left:34px;margin-bottom:12px;font-size:13px}
+  ol.steps li:before{content:counter(s);position:absolute;left:0;top:1px;width:24px;height:24px;border-radius:8px;background:var(--navy);color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center}
+  ol.steps b{font-weight:800}
+  ol.steps span{display:block;font-size:12px;color:var(--muted);margin-top:1px}
+
+  details{border:1px solid var(--line);border-radius:13px;padding:12px 13px;margin-bottom:8px;background:#fcfdff}
+  details summary{font-size:13px;font-weight:800;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:8px}
+  details summary::-webkit-details-marker{display:none}
+  details summary:after{content:"+";color:var(--muted);font-weight:700}
+  details[open] summary:after{content:"−"}
+  details p{font-size:12.5px;color:var(--muted);margin-top:9px;line-height:1.6}
+
+  .footer-legal{font-size:11px;color:var(--muted);text-align:center;padding:16px 14px 30px;line-height:1.65}
+  .footer-legal b{color:#42566f}
+
+  @media(max-width:420px){
+    .tier-grid{grid-template-columns:1fr}
+    .hero h1{font-size:24px}
+    .item-row{flex-wrap:wrap}
+    .item-row .tag-link{width:100%;text-align:center}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="#top"><span class="brand-mark">✈️</span>트립세이브 AI</a>
+    <a class="cta" href="#apply">맞춤 플랜 신청</a>
+  </div>
+</div>
+
+<section class="hero" id="top">
+  <div class="pill">✈️ 10초 AI 여행 준비물 · 최저가 조합기</div>
+  <h1>로밍·택시·현장 발권으로<br>새는 돈, <span>10초</span>에 계산해 드립니다</h1>
+  <p>목적지와 인원만 고르면 <strong>eSIM + 공항 픽업 + 핵심 투어</strong> 최저가 조합과 예상 절약액을 바로 보여드립니다. 비교·제휴 링크 안내는 무료입니다.</p>
+  <div class="hero-stats">
+    <span>무료 비교</span>
+    <span>맞춤 일정 PDF 9,900원~</span>
+    <span>접수 후 24시간 내 안내</span>
+  </div>
+</section>
+
+<div class="wrap">
+
+  <!-- 1. 계산기 -->
+  <div class="card">
+    <div class="card-title"><span class="step-no">1</span>어디로 떠나시나요?</div>
+    <div class="card-sub">3가지만 고르면 조합과 예상 절약액이 바로 나옵니다.</div>
+
+    <label for="dest">목적지</label>
+    <select id="dest">
+      <option value="japan">🇯🇵 일본 (후쿠오카·오사카·도쿄·골프)</option>
+      <option value="vietnam">🇻🇳 베트남·태국 (다낭·나트랑·방콕·치앙마이)</option>
+      <option value="europe">🇪🇺 유럽 (파리·런던·로마·스위스)</option>
+      <option value="jeju">🏝️ 제주도 · 국내 주말 가족여행</option>
+      <option value="korea_in">🇰🇷 방한 외국인 (서울·경주·부산 K-트립)</option>
+    </select>
+
+    <div class="row-2">
+      <div>
+        <label for="days">여행 기간</label>
+        <select id="days">
+          <option value="3">2박 3일</option>
+          <option value="4" selected>3박 4일</option>
+          <option value="5">4박 5일</option>
+          <option value="7">6박 7일</option>
+        </select>
+      </div>
+      <div>
+        <label for="pax">인원</label>
+        <select id="pax">
+          <option value="1">1명 (혼행)</option>
+          <option value="2" selected>2명 (커플·부부)</option>
+          <option value="4">4명 (골프·가족팀)</option>
+          <option value="6">6명+ (단체)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="style">여행 스타일</label>
+      <select id="style">
+        <option value="golf">⛳ 골프·리조트 위주</option>
+        <option value="family" selected>👨‍👩‍👧‍👦 가족·효도·아이 동반</option>
+        <option value="free">🎒 자유·가성비 위주</option>
+      </select>
+    </div>
+
+    <button class="btn-main" id="calcBtn" type="button">10초 만에 최저가 조합 &amp; 절약액 계산하기</button>
+  </div>
+
+  <!-- 2. 결과 -->
+  <div class="card" id="resultCard">
+    <div class="card-title"><span class="step-no">2</span>AI 추천 조합 &amp; 예상 절약액</div>
+    <div class="save-banner">
+      <div>
+        <div style="font-size:12px;color:#065f46;font-weight:800;">로밍·현장결제 대비 예상 절약</div>
+        <div style="font-size:11.5px;color:#047857;" id="saveDesc">통신비 + 공항이동 + 입장권 사전할인</div>
+      </div>
+      <div class="save-amt" id="saveAmt">약 0원</div>
+    </div>
+    <div class="save-note">※ 통신사 로밍·현장 발권 일반 요금을 기준으로 계산한 <b>추정치</b>입니다. 실제 금액은 시기·통신사·업체에 따라 달라질 수 있습니다.</div>
+    <div id="bundleList"></div>
+    <div class="form-fallback" style="text-align:left;padding:2px 0 0;color:#5a6b80;">
+      각 항목의 <b>비교 링크</b>는 무료로 안내해 드립니다. 아래 신청서에서 필요한 항목만 적어 주세요.
+    </div>
+  </div>
+
+  <!-- 3. 왜 새는 돈인가 -->
+  <div class="card">
+    <div class="card-title">어디서 돈이 새고 있나요?</div>
+    <div class="card-sub">여행 준비에서 가장 자주 놓치는 세 가지입니다.</div>
+    <table class="compare">
+      <thead>
+        <tr><th>항목</th><th>그냥 가면</th><th>미리 준비하면</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>데이터</b></td>
+          <td class="bad">통신사 로밍<br>하루 11,000원 안팎</td>
+          <td class="good">현지 eSIM<br>하루 2,800원대</td>
+        </tr>
+        <tr>
+          <td><b>공항 이동</b></td>
+          <td class="bad">현장 택시·그랩<br>대기 + 추가요금</td>
+          <td class="good">사전 픽업 예약<br>정액 요금</td>
+        </tr>
+        <tr>
+          <td><b>투어·입장권</b></td>
+          <td class="bad">현장 매표소<br>정가 + 대기</td>
+          <td class="good">사전 예약<br>할인가 + QR 입장</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="save-note" style="margin-top:10px;margin-bottom:0;">※ 위 금액은 일반적으로 알려진 요금대를 예시로 정리한 것이며, 특정 업체와의 제휴·요금 보장을 의미하지 않습니다.</div>
+  </div>
+
+  <!-- 4. 대상 -->
+  <div class="card">
+    <div class="card-title">이런 여행에 특히 효과가 큽니다</div>
+    <div class="targets">
+      <div class="target">
+        <h4>⛳ 일본·동남아 골프 &amp; 가족여행</h4>
+        <p>4인 팀이면 eSIM·픽업 차량·골프장 이동·투어를 한 번에 준비해야 합니다. 인원이 많을수록 새는 돈도 커집니다.</p>
+      </div>
+      <div class="target">
+        <h4>🇰🇷 방한 외국인 K-트립</h4>
+        <p>서울 → 경주 → 부산 동선에서 데이터·KTX·당일 투어를 미리 잡아야 시간을 아낍니다.</p>
+      </div>
+      <div class="target">
+        <h4>🏝️ 제주·국내 주말 가족여행</h4>
+        <p>렌터카 보험료·테마파크 입장권·비 오는 날 대체 코스까지 한 번에 비교합니다.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. 맞춤 플랜 -->
+  <div class="card" id="plans">
+    <div class="card-title">귀찮은 동선·예약까지 한 번에 맡기기</div>
+    <div class="card-sub">직접 비교 링크로 예약하시면 <b>완전 무료</b>입니다. 일정·골프장·맛집 동선표까지 맞춤 PDF로 받고 싶다면 부담 없는 최소 비용으로 신청하실 수 있습니다.</div>
+
+    <div class="tier-grid">
+      <div class="tier">
+        <div class="tier-name">라이트 맞춤 PDF</div>
+        <div class="price">9,900원<small>1~2인 · 1회 전달</small></div>
+        <ul>
+          <li>✓ 1~2인 자유·커플 일정표</li>
+          <li>✓ eSIM·교통패스 링크 매칭</li>
+          <li>✓ 24시간 내 PDF 전달</li>
+        </ul>
+      </div>
+      <div class="tier best">
+        <div class="tier-name">프리미엄 팀 플랜 ⭐</div>
+        <div class="price">19,000원<small>4인+ · 1회 전달</small></div>
+        <ul>
+          <li>✓ 4인+ 골프·가족 풀동선</li>
+          <li>✓ 픽업 차량·식당·투어 리스트</li>
+          <li>✓ 출국 전 체크리스트 제공</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="free-line">
+      <span>🆓</span>
+      <div><b>무료</b> — 목적지별 최저가 비교 링크와 준비 순서만 안내받기 (0원)</div>
+    </div>
+
+    <button class="btn-accent" id="applyBtn" type="button">맞춤 여행 플랜 신청하기 (9,900원~)</button>
+  </div>
+
+  <!-- 6. 신청 폼 -->
+  <div class="card" id="apply">
+    <div class="card-title"><span class="step-no">3</span>신청서 작성</div>
+    <div class="card-sub">위에서 고르신 내용이 자동으로 채워집니다. 그대로 확인하고 연락처만 적어 주세요.</div>
+    <div class="form-shell">
+      <iframe id="formFrame"
+        src="https://docs.google.com/forms/d/e/1FAIpQLSfzbGuAz-WIrpz9oAWQXHrxb1FsWf4JTILJf0mjt4jHOMHJWg/viewform?embedded=true&hl=ko"
+        title="트립세이브 AI 맞춤 여행 플랜 신청서"
+        loading="lazy" referrerpolicy="no-referrer-when-downgrade">신청서를 불러오는 중입니다. 아래 버튼으로 새 창에서도 열 수 있습니다.</iframe>
+    </div>
+    <div style="text-align:center;margin-top:12px;">
+      <a class="btn-ghost" id="openForm" href="https://docs.google.com/forms/d/e/1FAIpQLSfzbGuAz-WIrpz9oAWQXHrxb1FsWf4JTILJf0mjt4jHOMHJWg/viewform?hl=ko" target="_blank" rel="noopener">신청서 새 창에서 열기 ↗</a>
+    </div>
+  </div>
+
+  <!-- 7. 진행 절차 -->
+  <div class="card">
+    <div class="card-title">신청하면 이렇게 진행됩니다</div>
+    <ol class="steps" style="margin-top:10px;">
+      <li><b>신청서 작성</b><span>성함과 연락처(카톡·전화·이메일 중 하나)만 있으면 됩니다.</span></li>
+      <li><b>24시간 내 확인 연락</b><span>신청서에 적어 주신 수단으로만 연락드립니다. 결제 조건과 전달 일정을 먼저 안내드립니다.</span></li>
+      <li><b>PDF 전달</b><span>일정표·이동 동선·예약 순서·준비물 체크리스트를 정리해 보내드립니다.</span></li>
+    </ol>
+    <div class="save-note" style="margin:10px 0 0;">※ 결제 조건(작업 범위·전달 시점·취소 방법)은 결제 전에 서면으로 먼저 안내드리며, 안내받은 조건에 동의하실 때만 진행합니다.</div>
+  </div>
+
+  <!-- 8. FAQ -->
+  <div class="card">
+    <div class="card-title">자주 묻는 질문</div>
+    <details>
+      <summary>여행사를 대신해 예약해 주나요?</summary>
+      <p>아니요. 본 사이트는 여행 준비물 비교 정보와 맞춤 일정 문서를 제공합니다. 항공·숙소·투어 등 실제 예약과 결제는 각 공식 예약처에서 직접 진행하시면 됩니다.</p>
+    </details>
+    <details>
+      <summary>비교 링크는 정말 무료인가요?</summary>
+      <p>네. 목적지·인원에 맞는 비교 링크와 준비 순서 안내는 0원입니다. 일정표·동선표가 담긴 PDF를 원하실 때만 라이트 9,900원 / 프리미엄 팀 19,000원을 신청하시면 됩니다.</p>
+    </details>
+    <details>
+      <summary>PDF는 언제 받을 수 있나요?</summary>
+      <p>신청서 접수 후 24시간 이내에 확인 연락을 드리고, 필요한 정보(정확한 날짜·인원·희망 일정)를 확인한 뒤 전달합니다.</p>
+    </details>
+    <details>
+      <summary>적어 낸 개인정보는 어떻게 쓰이나요?</summary>
+      <p>신청서에 적으신 성함과 연락처는 맞춤 플랜 안내와 상담 연락 목적으로만 사용하며, 상담 종료 후 6개월 이내에 파기합니다. 다른 목적으로 쓰거나 외부에 넘기지 않습니다.</p>
+    </details>
+    <details>
+      <summary>해외에서도 신청할 수 있나요?</summary>
+      <p>네. 이메일로 연락처를 남겨 주시면 영문 안내로 진행할 수 있습니다. 방한 외국인 K-트립 일정도 같은 방식으로 신청하실 수 있습니다.</p>
+    </details>
+  </div>
+
+  <div class="footer-legal">
+    <b>트립세이브 AI</b> · 본 사이트는 여행 준비물 비교 및 맞춤 일정 안내 정보를 제공하며, 실제 상품 예약·결제는 각 공식 제휴사를 통해 직접 진행됩니다. 제휴 링크 이용 시 일정 수수료를 제공받을 수 있습니다.<br>
+    표시된 절약액은 일반 요금대를 기준으로 한 추정치이며 실제 금액과 다를 수 있습니다. · 문의는 신청서를 통해 접수됩니다.
+  </div>
+</div>
+
+<script>
+  var FORM_BASE = 'https://docs.google.com/forms/d/e/1FAIpQLSfzbGuAz-WIrpz9oAWQXHrxb1FsWf4JTILJf0mjt4jHOMHJWg/viewform';
+  var ENTRY = {
+    name: '1195205334',
+    contact: '797861335',
+    dest: '497902133',
+    period: '1206667952',
+    plan: '273970764',
+    note: '2024062920',
+    consent: '974358586'
+  };
+  var DEST_LABEL = {
+    japan: '일본 (후쿠오카·오사카·도쿄·골프)',
+    vietnam: '베트남·태국 (다낭·나트랑·방콕·치앙마이)',
+    europe: '유럽 (파리·런던·로마·스위스)',
+    jeju: '제주도·국내 주말 가족여행',
+    korea_in: '방한 외국인 (서울·경주·부산 K-트립)'
+  };
+  var STYLE_LABEL = {
+    golf: '골프·리조트 위주',
+    family: '가족·효도·아이 동반',
+    free: '자유·가성비 위주'
+  };
+  var DAYS_LABEL = { '3': '2박 3일', '4': '3박 4일', '5': '4박 5일', '7': '6박 7일' };
+  var PAX_LABEL = { '1': '1명', '2': '2명', '4': '4명', '6': '6명 이상' };
+  var PLAN_LABEL = {
+    lite: '라이트 맞춤 PDF 9,900원 (1~2인 자유·커플 일정표)',
+    premium: '프리미엄 팀 플랜 19,000원 (4인+ 골프·가족 풀동선)',
+    free: '무료 제휴 링크 안내만 받기 (0원)'
+  };
+
+  var bundleData = {
+    japan: [
+      { name: '일본 무제한·대용량 eSIM', desc: '통신사 로밍(하루 11,000원 안팎) 대비 크게 줄이는 데이터 준비', tag: 'eSIM 비교' },
+      { name: '공항 ↔ 시내·골프장 프라이빗 픽업', desc: '골프백·캐리어 싣고 택시 추가요금 없이 정액 이동', tag: '픽업 확인' },
+      { name: '유니버설·시내패스·일일투어', desc: '현장 매표소 대기 없이 QR로 바로 입장', tag: '할인 티켓' }
+    ],
+    vietnam: [
+      { name: '동남아 고속 5G eSIM', desc: '공항 유심 줄 서기 없이 착륙 즉시 개통', tag: 'eSIM 비교' },
+      { name: '공항 픽업 + 일일 전용 기사', desc: '그랩 대기 없이 골프장·리조트로 편하게 이동', tag: '차량 확인' },
+      { name: '바나힐·호핑·마사지 사전 패스', desc: '사전 예약 시 현장가 대비 할인되는 경우가 많습니다', tag: '티켓 확인' }
+    ],
+    europe: [
+      { name: '유럽 다국가 통합 eSIM', desc: '국경 넘을 때마다 끊기지 않는 단일 요금제', tag: 'eSIM 비교' },
+      { name: '공항 셔틀 + 도시간 기차 패스', desc: '무거운 짐 들고 계단 오르지 않는 도어투도어', tag: '이동 비교' },
+      { name: '루브르·에펠·근교 일일투어', desc: '매진 전에 확보해야 하는 인기 입장권', tag: '티켓 확인' }
+    ],
+    jeju: [
+      { name: '제주 렌터카 자차보험 포함 총액 비교', desc: '성수기·주말에 숨은 보험료까지 포함해 비교', tag: '렌터카 비교' },
+      { name: '인기 테마파크·레저 통합 패스', desc: '아이 동반 가족 입장권 묶음 할인', tag: '입장권 할인' },
+      { name: '우천 대비 실내 코스 백업 플랜', desc: '비 오는 날 바로 갈 수 있는 카페·체험 동선', tag: '동선 보기' }
+    ],
+    korea_in: [
+      { name: 'Korea 5G Unlimited eSIM', desc: 'Instant QR activation at Incheon / Gimhae Airport', tag: 'Compare eSIM' },
+      { name: 'Airport Limousine & KTX Pass', desc: 'Direct Seoul → Gyeongju / Busan seamless transfer', tag: 'Book Transfer' },
+      { name: 'Gyeongju / Busan 1-Day Cultural Tour', desc: 'English-guided UNESCO heritage & food tour', tag: 'View Tours' }
+    ]
+  };
+
+  function current() {
+    return {
+      dest: document.getElementById('dest').value,
+      days: document.getElementById('days').value,
+      pax: document.getElementById('pax').value,
+      style: document.getElementById('style').value
+    };
+  }
+
+  function updateCalc() {
+    var c = current();
+    var days = Number(c.days), pax = Number(c.pax), style = c.style;
+
+    /* 추정 절약액: 로밍 대비 데이터 절감 + 공항이동 + 사전예약 입장권 */
+    var roamingSave = (days * 11000 - days * 2800) * pax;
+    var transferSave = (style === 'golf' || pax >= 4) ? 45000 : 22000;
+    var ticketSave = pax * 12000;
+    var totalSave = roamingSave + transferSave + ticketSave;
+
+    document.getElementById('saveAmt').textContent = '약 ' + totalSave.toLocaleString('ko-KR') + '원';
+    document.getElementById('saveDesc').textContent = pax + '명 · ' + days + '일 기준 통신비 + 이동 + 입장권 합산';
+
+    var list = bundleData[c.dest] || bundleData.japan;
+    document.getElementById('bundleList').innerHTML = list.map(function (item) {
+      return '<div class="item-row">'
+        + '<div><h4>' + item.name + '</h4><p>' + item.desc + '</p></div>'
+        + '<button type="button" class="tag-link" data-item="' + item.tag + '">' + item.tag + '</button>'
+        + '</div>';
+    }).join('');
+  }
+
+  function recommendedPlan() {
+    var c = current();
+    if (c.style === 'golf' || Number(c.pax) >= 4) return 'premium';
+    return 'lite';
+  }
+
+  function buildUrl(opts) {
+    opts = opts || {};
+    var c = current();
+    var plan = opts.plan || recommendedPlan();
+    var params = [];
+    params.push(ENTRY.dest + '=' + encodeURIComponent(opts.free ? '아직 미정 (상담 후 결정)' : (DEST_LABEL[c.dest] || DEST_LABEL.japan)));
+    params.push(ENTRY.period + '=' + encodeURIComponent((DAYS_LABEL[c.days] || '3박 4일') + ' · ' + (PAX_LABEL[c.pax] || '2명')));
+    params.push(ENTRY.plan + '=' + encodeURIComponent(PLAN_LABEL[plan] || PLAN_LABEL.lite));
+    params.push(ENTRY.consent + '=' + encodeURIComponent('동의합니다'));
+    var note = opts.note || ('여행 스타일: ' + (STYLE_LABEL[c.style] || '가족·효도·아이 동반'));
+    params.push(ENTRY.note + '=' + encodeURIComponent(note));
+    params.push('usp=pp_url');
+    return FORM_BASE + '?' + params.join('&');
+  }
+
+  function applyToForm(opts) {
+    var url = buildUrl(opts);
+    document.getElementById('formFrame').src = url + '&embedded=true&hl=ko';
+    document.getElementById('openForm').href = url + '&hl=ko';
+    var target = document.getElementById('apply');
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  document.getElementById('calcBtn').addEventListener('click', function () {
+    updateCalc();
+    document.getElementById('resultCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  document.getElementById('applyBtn').addEventListener('click', function () {
+    applyToForm({ plan: recommendedPlan() });
+  });
+
+  document.getElementById('bundleList').addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('.tag-link') : null;
+    if (!btn) return;
+    var item = btn.getAttribute('data-item') || '';
+    applyToForm({ plan: 'free', note: item + ' 최저가 비교 링크 안내 희망 (여행 스타일: ' + (STYLE_LABEL[current().style] || '') + ')' });
+  });
+
+  ['dest', 'days', 'pax', 'style'].forEach(function (id) {
+    document.getElementById(id).addEventListener('change', updateCalc);
+  });
+
+  updateCalc();
+</script>
+</body>
+</html>
