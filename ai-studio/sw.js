@@ -4,7 +4,7 @@
    - 정적 자산(아이콘·매니페스트·이미지): stale-while-revalidate
    - 외부 도메인(Google Forms 신청서 등)·비GET 요청은 절대 가로채지 않는다
 */
-const VERSION = 'ai-studio-v1.0.0';
+const VERSION = 'ai-studio-v1.1.0';
 const SHELL_CACHE = VERSION + '-shell';
 const ASSET_CACHE = VERSION + '-assets';
 const SHELL = [
