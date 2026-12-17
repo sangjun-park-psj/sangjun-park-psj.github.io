@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>새는돈연구소 · 30초 고정비·환급금 절감 진단</title>
+<meta name="description" content="구독료·통신비·보험료·카드 수수료, 그리고 아직 찾지 않은 환급금까지. 30초 입력으로 월·연 예상 절감액과 돌려받을 수 있는 돈의 규모를 진단합니다. 해지·환급 실행 가이드와 대행 신청까지 한 번에." />
+<meta name="robots" content="index,follow" />
+<link rel="canonical" href="https://sangjun-park-psj.github.io/money-back/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="새는돈연구소" />
+<meta property="og:locale" content="ko_KR" />
+<meta property="og:title" content="새는돈연구소 — 30초 고정비·환급금 절감 진단" />
+<meta property="og:description" content="매달 새는 고정비와 아직 찾지 않은 환급금을 한 번에 진단합니다. 착수금 0원, 성공했을 때만 성과 보수." />
+<meta property="og:url" content="https://sangjun-park-psj.github.io/money-back/" />
+<meta property="og:image" content="https://sangjun-park-psj.github.io/money-back/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="theme-color" content="#0b3d2e" />
+<meta name="application-name" content="새는돈연구소" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="새는돈연구소" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png" />
+<link rel="icon" href="favicon.ico" sizes="any" />
+<style>
+  :root{
+    --bg:#f6f4ec; --card:#ffffff; --ink:#12241d; --muted:#6f7f76;
+    --green:#0b3d2e; --green-2:#12664b; --mint:#39c79a; --lime:#d8f5b9;
+    --gold:#ffd23f; --line:#e4e2d6; --soft:#eef6f0; --radius:20px;
+    --shadow:0 10px 28px rgba(11,61,46,.08);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;
+    background:radial-gradient(circle at 90% 0%, rgba(255,210,63,.22), transparent 32%), var(--bg);
+    color:var(--ink); line-height:1.6; min-height:100vh; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:600px;margin:0 auto;padding:0 16px 44px}
+
+  .hero-top{background:var(--green);color:#fff;border-radius:0 0 28px 28px;padding:18px 20px 26px;margin:0 -16px 18px}
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:22px}
+  .brand{display:flex;align-items:center;gap:9px;font-weight:900;letter-spacing:-.03em;font-size:16px}
+  .brand .dot{width:30px;height:30px;border-radius:10px;background:linear-gradient(135deg,var(--gold),#ffe98a);display:grid;place-items:center;font-size:15px;color:#12241d}
+  .brand small{display:block;font-size:10px;font-weight:700;color:rgba(255,255,255,.62);letter-spacing:0}
+  .btn-install{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;font-size:12px;font-weight:800;padding:8px 13px;border-radius:999px;cursor:pointer;font-family:inherit;white-space:nowrap}
+  .hero-top .eyebrow{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;color:#12241d;background:var(--gold);border-radius:999px;padding:5px 11px;margin-bottom:12px}
+  .hero-top h1{font-size:29px;line-height:1.3;font-weight:900;letter-spacing:-.045em;margin-bottom:10px}
+  .hero-top h1 em{font-style:normal;color:var(--gold)}
+  .hero-top p{font-size:13.5px;color:rgba(255,255,255,.82);max-width:500px}
+  .hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:18px}
+  .hero-stats div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:15px;padding:10px 8px;text-align:center}
+  .hero-stats b{display:block;font-size:15px;color:var(--gold);letter-spacing:-.03em}
+  .hero-stats span{font-size:10px;color:rgba(255,255,255,.7);font-weight:700}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin-bottom:14px;box-shadow:var(--shadow)}
+  .card h2{font-size:17px;font-weight:900;letter-spacing:-.03em;margin-bottom:4px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .card .lead{font-size:12.5px;color:var(--muted);margin-bottom:16px}
+  .step-chip{font-size:10.5px;font-weight:900;color:#12241d;background:var(--gold);border-radius:999px;padding:3px 9px}
+
+  .field{margin-bottom:14px}
+  label.f{display:block;font-size:12px;font-weight:800;color:#41564b;margin-bottom:6px}
+  .input-suffix{position:relative}
+  input{width:100%;border:1.5px solid var(--line);border-radius:13px;padding:12px 13px;font-size:14.5px;font-family:inherit;color:var(--ink);background:#fcfdfb;outline:none}
+  input:focus{border-color:var(--green-2);background:#fff}
+  .input-suffix input{padding-right:40px}
+  .input-suffix span{position:absolute;right:13px;top:50%;transform:translateY(-50%);font-size:12px;font-weight:800;color:var(--muted)}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .checks{display:grid;gap:8px;margin-top:4px}
+  .check{display:flex;gap:9px;align-items:flex-start;background:#fbfdfa;border:1.5px solid var(--line);border-radius:13px;padding:11px 12px;cursor:pointer;font-size:12.5px;color:#41564b;font-weight:600;line-height:1.5}
+  .check input{width:17px;height:17px;margin-top:2px;accent-color:var(--green-2);flex:none}
+  .check.on{border-color:var(--green-2);background:var(--soft)}
+
+  .btn-primary{width:100%;border:none;border-radius:15px;padding:15px;font-size:15.5px;font-weight:900;font-family:inherit;color:#12241d;cursor:pointer;letter-spacing:-.02em;background:linear-gradient(135deg,var(--gold),#ffe27a);box-shadow:0 10px 22px rgba(255,210,63,.35)}
+  .btn-primary:active{transform:translateY(1px)}
+  .btn-ghost{background:#fff;border:1.5px solid var(--line);color:#41564b;font-family:inherit;font-weight:800;font-size:12.5px;padding:9px 14px;border-radius:999px;cursor:pointer}
+
+  .result-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:14px}
+  .result-head h3{font-size:15px;font-weight:900;letter-spacing:-.03em}
+  .result-head span{font-size:11px;color:var(--muted);font-weight:700}
+  .bigsave{background:linear-gradient(135deg,var(--green),#146b50);border-radius:18px;padding:18px;color:#fff;margin-bottom:12px}
+  .bigsave .k{font-size:11.5px;font-weight:800;color:rgba(255,255,255,.72)}
+  .bigsave .v{font-size:32px;font-weight:900;letter-spacing:-.04em;margin:2px 0 2px}
+  .bigsave .v span{font-size:15px;font-weight:800;margin-left:3px;color:var(--gold)}
+  .bigsave .s{font-size:11.5px;color:rgba(255,255,255,.76)}
+  .kpis{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:12px}
+  .kpi{border:1px solid var(--line);border-radius:15px;padding:12px;background:#fbfdfa}
+  .kpi .k{font-size:11px;font-weight:800;color:var(--muted);margin-bottom:3px}
+  .kpi .v{font-size:19px;font-weight:900;letter-spacing:-.04em}
+  .kpi .u{font-size:11px;font-weight:700;color:var(--muted);margin-left:2px}
+  .kpi .s{font-size:10.5px;color:var(--muted);margin-top:2px}
+  .firstup{margin-top:6px}
+  .firstup h4{font-size:13px;font-weight:900;margin-bottom:8px;letter-spacing:-.02em}
+  .prio{display:flex;gap:9px;align-items:center;background:#fbfdfa;border:1px solid var(--line);border-radius:13px;padding:11px 12px;margin-bottom:7px}
+  .prio .n{flex:none;width:24px;height:24px;border-radius:8px;background:var(--lime);color:#1b4a37;font-weight:900;font-size:11.5px;display:grid;place-items:center}
+  .prio b{font-size:13px;display:block;letter-spacing:-.02em}
+  .prio span{font-size:11px;color:var(--muted)}
+  .prio .amt{margin-left:auto;font-size:13px;font-weight:900;color:var(--green-2);white-space:nowrap}
+  .assume{font-size:11px;color:var(--muted);margin-top:12px;line-height:1.7;background:#f2f6f1;border-radius:12px;padding:10px 12px}
+
+  /* 게이트 */
+  .gated{position:relative}
+  .lockchip{font-size:10.5px;font-weight:900;color:#7a6320;background:#fff6d6;border:1px solid #f2e0a3;border-radius:999px;padding:3px 9px}
+  html[data-owner-pass="1"] .lockchip{color:#0b6b50;background:#e6f7ee;border-color:#bfe9d5}
+  .gate-mask{display:none;flex-direction:column;gap:10px;align-items:flex-start;margin-top:14px;background:linear-gradient(120deg,#f0f8f2,#fbfff6);border:1px dashed #bfe0cb;border-radius:16px;padding:16px}
+  html:not([data-owner-pass="1"]) .gated .gated-body{filter:blur(7px);opacity:.45;pointer-events:none;user-select:none;max-height:540px;overflow:hidden}
+  html:not([data-owner-pass="1"]) .gated .gate-mask{display:flex}
+  .gate-mask p{font-size:12.5px;color:#3f564a;font-weight:700;line-height:1.65}
+  .gate-mask a.btn-link{display:block;background:var(--green);color:#fff;text-decoration:none;font-weight:900;font-size:13.5px;padding:12px 16px;border-radius:13px;width:100%;text-align:center}
+
+  .guide h4{font-size:13.5px;font-weight:900;color:var(--green);margin:16px 0 7px;letter-spacing:-.02em}
+  .guide h4:first-child{margin-top:0}
+  .guide p,.guide li{font-size:13px;color:#3f564a;line-height:1.72}
+  .guide ul,.guide ol{margin:0 0 6px 18px}
+  .guide li{margin-bottom:5px}
+  .guide .box{background:#f4f9f4;border-left:3px solid var(--mint);border-radius:0 12px 12px 0;padding:11px 13px;margin:8px 0;font-size:12.5px}
+  .guide .warn{background:#fff8e8;border-left:3px solid var(--gold);border-radius:0 12px 12px 0;padding:11px 13px;margin:8px 0;font-size:12.5px}
+  .guide table{width:100%;border-collapse:collapse;font-size:12px;margin:8px 0}
+  .guide th,.guide td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+  .guide th{font-size:11px;color:var(--muted);font-weight:900;background:#f6f9f6}
+
+  .plan{border:1.5px solid var(--line);border-radius:18px;padding:16px;margin-bottom:11px;background:#fbfdfa;position:relative}
+  .plan.hot{border-color:var(--green-2);background:linear-gradient(140deg,#f1faf4,#fbfdfa)}
+  .plan .tag{position:absolute;right:14px;top:-10px;font-size:10.5px;font-weight:900;background:var(--green);color:var(--gold);padding:3px 10px;border-radius:999px}
+  .plan h3{font-size:15px;font-weight:900;letter-spacing:-.03em;margin-bottom:2px}
+  .plan .price{font-size:20px;font-weight:900;color:var(--green);letter-spacing:-.04em;margin-bottom:6px}
+  .plan .price small{font-size:11.5px;color:var(--muted);font-weight:700;letter-spacing:0}
+  .plan ul{margin:0 0 12px 17px}
+  .plan li{font-size:12.5px;color:#41564b;line-height:1.65;margin-bottom:3px}
+  a.cta{display:block;text-align:center;text-decoration:none;background:var(--green);color:#fff;font-weight:900;font-size:13.5px;padding:13px;border-radius:13px}
+  a.cta.alt{background:#fff;color:var(--green);border:1.5px solid var(--green-2)}
+  .btn-kakao{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:none;border-radius:14px;padding:15px;margin-top:6px;font-size:14.5px;font-weight:900;background:#FEE500;color:#3C1E1E;text-decoration:none}
+  .pay-note{font-size:11px;color:var(--muted);margin-top:10px;line-height:1.75}
+
+  .how{display:grid;gap:10px}
+  .how .row-item{display:flex;gap:12px;align-items:flex-start}
+  .how .n{flex:none;width:26px;height:26px;border-radius:9px;background:var(--lime);color:#1b4a37;font-weight:900;font-size:12px;display:grid;place-items:center}
+  .how b{font-size:13.5px;display:block;margin-bottom:2px;letter-spacing:-.02em}
+  .how p{font-size:12.5px;color:var(--muted)}
+
+  details{border-bottom:1px solid var(--line);padding:12px 0}
+  details:last-child{border-bottom:none}
+  summary{font-size:13.5px;font-weight:800;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px;letter-spacing:-.02em}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"＋";color:var(--green-2);font-weight:900}
+  details[open] summary::after{content:"－"}
+  details p{font-size:12.5px;color:#41564b;margin-top:8px;line-height:1.75}
+
+  footer.site{margin-top:26px;padding-top:18px;border-top:1px solid var(--line);text-align:center;font-size:11px;color:var(--muted);line-height:1.8}
+
+  .toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,20px);background:var(--green);color:#fff;font-size:12.5px;font-weight:800;padding:12px 17px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s;z-index:95;max-width:90vw;text-align:center;line-height:1.5}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  .modal{position:fixed;inset:0;background:rgba(9,32,24,.6);display:none;align-items:center;justify-content:center;padding:16px;z-index:90}
+  .modal.open{display:flex}
+  .modal-box{background:#fff;border-radius:20px;max-width:420px;width:100%;padding:22px}
+  .modal-box h3{font-size:16px;font-weight:900;margin-bottom:6px;letter-spacing:-.03em}
+  .modal-box p{font-size:12.5px;color:var(--muted);margin-bottom:10px}
+  .modal-box ol{font-size:12.5px;color:#41564b;margin:0 0 14px 18px;line-height:1.8}
+  .modal-box b{color:var(--green-2)}
+  .modal-box button{width:100%;border:none;border-radius:13px;padding:13px;font-size:14px;font-weight:900;background:var(--green);color:#fff;font-family:inherit;cursor:pointer}
+
+  #ownerPassBadge{position:fixed;left:12px;bottom:14px;z-index:9999;display:none;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;background:#12241d;color:#ffd23f;border:1px solid rgba(255,210,63,.4);font-size:11.5px;font-weight:800;box-shadow:0 6px 18px rgba(0,0,0,.2);font-family:inherit}
+  #ownerPassBadge button{background:none;border:none;color:#e6efe9;cursor:pointer;font-size:10.5px;padding:0 2px;font-family:inherit}
+  #ownerPassTrigger{display:inline-block;margin-top:10px;padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:#fff;color:#7b8b81;font-size:10.5px;font-weight:800;cursor:pointer;font-family:inherit}
+  @media (max-width:400px){.hero-top h1{font-size:25px}.bigsave .v{font-size:28px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero-top">
+    <div class="topbar">
+      <div class="brand">
+        <span class="dot">🪙</span>
+        <span>새는돈연구소<small>고정비 · 환급금 절감 진단</small></span>
+      </div>
+      <button class="btn-install" id="installBtnTop" type="button">📲 앱 설치</button>
+    </div>
+    <span class="eyebrow">30초 무료 진단 · 착수금 0원</span>
+    <h1>매달 새는 돈,<br/><em>얼마인지 아세요?</em></h1>
+    <p>구독료·통신비·보험료·카드 수수료, 그리고 아직 찾지 않은 환급금까지. 숫자 몇 개만 넣으면 이번 달에 돌려받을 수 있는 규모를 보여 드립니다.</p>
+    <div class="hero-stats">
+      <div><b>월 4.7만</b><span>가구 평균 새는 돈</span></div>
+      <div><b>30초</b><span>진단 소요 시간</span></div>
+      <div><b>0원</b><span>진단 · 착수금</span></div>
+    </div>
+  </div>
+
+  <!-- 1. 무료 진단 -->
+  <section class="card">
+    <h2><span class="step-chip">무료</span> 30초 새는 고정비 진단</h2>
+    <p class="lead">대략적인 금액이면 충분합니다. 입력한 값은 어디에도 저장·전송되지 않고 이 화면에서만 계산됩니다.</p>
+
+    <div class="row">
+      <div class="field">
+        <label class="f" for="sub">구독료 (월)</label>
+        <div class="input-suffix"><input id="sub" type="number" inputmode="numeric" value="35000" step="1000" /><span>원</span></div>
+      </div>
+      <div class="field">
+        <label class="f" for="tel">통신·인터넷 (월)</label>
+        <div class="input-suffix"><input id="tel" type="number" inputmode="numeric" value="88000" step="1000" /><span>원</span></div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="field">
+        <label class="f" for="ins">보험료 (월)</label>
+        <div class="input-suffix"><input id="ins" type="number" inputmode="numeric" value="120000" step="1000" /><span>원</span></div>
+      </div>
+      <div class="field">
+        <label class="f" for="fee">카드·은행 수수료 (월)</label>
+        <div class="input-suffix"><input id="fee" type="number" inputmode="numeric" value="15000" step="1000" /><span>원</span></div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="f" for="etc">기타 고정비 (월 · 관리비·프로그램·정기 후원 등)</label>
+      <div class="input-suffix"><input id="etc" type="number" inputmode="numeric" value="0" step="1000" /><span>원</span></div>
+    </div>
+
+    <label class="f">해당되는 항목을 모두 골라 주세요</label>
+    <div class="checks" id="checks">
+      <label class="check"><input type="checkbox" id="cNoRefund" /><span>최근 1년 안에 환급금·지원금을 한 번도 조회하지 않았다</span></label>
+      <label class="check"><input type="checkbox" id="cBusiness" /><span>사업자(개인·법인)로 등록되어 있다</span></label>
+      <label class="check"><input type="checkbox" id="cFamily" /><span>가족 4인 이상이다 (통신·보험 묶음 여지)</span></label>
+      <label class="check"><input type="checkbox" id="cLong" /><span>3년 이상 같은 통신사·보험을 그대로 쓰고 있다</span></label>
+    </div>
+
+    <button class="btn-primary" id="calcBtn" type="button" style="margin-top:16px">내 새는 돈 진단하기</button>
+    <p class="assume" style="margin-top:12px">진단은 항목별 평균 절감률(구독 35%·통신 25%·보험 15%·수수료 20%·기타 10%)을 적용한 <b>예상치</b>입니다. 실제 절감액은 계약 조건에 따라 달라집니다.</p>
+  </section>
+
+  <!-- 2. 결과 -->
+  <section id="resultArea" style="display:none">
+    <div class="card">
+      <div class="result-head">
+        <h3>진단 결과</h3>
+        <span id="resultMeta">-</span>
+      </div>
+
+      <div class="bigsave">
+        <div class="k">매달 돌려받을 수 있는 예상 금액</div>
+        <div class="v"><span id="kMonth">-</span><span>원</span></div>
+        <div class="s" id="kYearNote">-</div>
+      </div>
+
+      <div class="kpis">
+        <div class="kpi"><div class="k">연간 절감 예상</div><div class="v"><span id="kYear">-</span><span class="u">원</span></div><div class="s">12개월 기준</div></div>
+        <div class="kpi"><div class="k">3년 누적</div><div class="v"><span id="kThree">-</span><span class="u">원</span></div><div class="s">같은 조건 유지 시</div></div>
+        <div class="kpi"><div class="k">찾지 않은 환급금</div><div class="v"><span id="kRefund">-</span><span class="u">원</span></div><div class="s">조회 후 확인 필요</div></div>
+        <div class="kpi"><div class="k">점검 대상 고정비</div><div class="v"><span id="kBase">-</span><span class="u">원</span></div><div class="s">월 합계</div></div>
+      </div>
+
+      <div class="firstup">
+        <h4>먼저 손댈 곳 3가지</h4>
+        <div id="prioList"></div>
+      </div>
+
+      <p class="assume" id="assumeBox"></p>
+    </div>
+
+    <!-- 잠금: 맞춤 실행 가이드 -->
+    <section class="card gated" id="guideCard">
+      <h2>맞춤 해지·환급 실행 가이드 <span class="lockchip" id="gateChip">🔒 신청 후 열람</span></h2>
+      <p class="lead">진단 결과를 실제 돈으로 바꾸는 순서입니다. 위 입력값에 맞춰 자동으로 정리됩니다.</p>
+
+      <div class="gated-body guide" id="guideBody"><!-- JS --></div>
+
+      <div class="gate-mask">
+        <p><b>맞춤 실행 가이드</b>는 신청 후 열립니다.<br/>— 항목별 해지·재약정 실행 순서<br/>— 환급금 조회처 7곳 체크리스트<br/>— 전화·채팅 문의 문구<br/>— 7일 실행 캘린더</p>
+        <a class="btn-link" id="gateCta" href="#plans">실행 가이드 신청하고 받기 →</a>
+        <button class="btn-ghost" type="button" onclick="askOwnerPass()">대표자 열람 (코드 입력)</button>
+      </div>
+    </section>
+  </section>
+
+  <!-- 3. 상품 -->
+  <section class="card" id="plans">
+    <h2>찾아서 돌려받는 만큼만</h2>
+    <p class="lead">신청서를 남기시면 24시간 안에 점검 항목과 진행 순서를 안내드립니다. 대행은 <b>착수금 0원</b>, 실제로 줄거나 돌려받은 금액에 대해서만 보수를 받습니다.</p>
+
+    <div class="plan hot">
+      <span class="tag">가장 많이 선택</span>
+      <h3>맞춤 해지·환급 실행 가이드</h3>
+      <div class="price">9,900원 <small>/ 1회</small></div>
+      <ul>
+        <li>진단 결과 기반 <b>항목별 실행 순서</b></li>
+        <li>환급금 조회처 7곳 체크리스트</li>
+        <li>해지·환급 요청 문구 샘플</li>
+        <li>7일 실행 캘린더</li>
+      </ul>
+      <a class="cta" data-prefill="맞춤 해지·환급 실행 가이드 (9천9백원)" href="https://docs.google.com/forms/d/e/1FAIpQLSfYwqFuxpLxWe-cyTnMlJH17W2ewKHMaMffsdQyC0uKq6cwkA/viewform" target="_blank" rel="noopener">실행 가이드 신청하기 →</a>
+    </div>
+
+    <div class="plan">
+      <h3>1:1 절감·환급 대행</h3>
+      <div class="price">착수금 0원 <small>· 절감·환급 성공 시 15% 후불</small></div>
+      <ul>
+        <li>진단 → 해지·재약정·환급 신청까지 <b>직접 처리</b></li>
+        <li>진행 상황을 단계별로 안내</li>
+        <li>성공한 금액의 15%만 결과 확인 후 청구</li>
+        <li>성공하지 못하면 보수 없음</li>
+      </ul>
+      <a class="cta alt" data-prefill="1:1 절감·환급 대행 (착수금 0원 · 성공 시 15% 후불)" href="https://docs.google.com/forms/d/e/1FAIpQLSfYwqFuxpLxWe-cyTnMlJH17W2ewKHMaMffsdQyC0uKq6cwkA/viewform" target="_blank" rel="noopener">대행 상담 신청하기 →</a>
+    </div>
+
+    <div class="plan">
+      <h3>사업자 고정비 일괄 점검</h3>
+      <div class="price">29,000원 <small>/ 1회</small></div>
+      <ul>
+        <li>사업장 고정비 <b>10종 점검표</b></li>
+        <li>카드 수수료·통신·관리비·보험 절감안</li>
+        <li>매장·사무실 기준 실행 순서 정리</li>
+        <li>점검 결과 요약 1장</li>
+      </ul>
+      <a class="cta alt" data-prefill="사업자 고정비 일괄 점검 (2만9천원)" href="https://docs.google.com/forms/d/e/1FAIpQLSfYwqFuxpLxWe-cyTnMlJH17W2ewKHMaMffsdQyC0uKq6cwkA/viewform" target="_blank" rel="noopener">사업자 점검 신청하기 →</a>
+    </div>
+
+    <a class="btn-kakao" id="kakaoPay" href="https://qr.kakaopay.com/FcSC0q5bC" target="_blank" rel="noopener">💛 카카오페이로 바로 결제하기</a>
+    <p class="pay-note">신청서 접수 → 점검 가능 여부·일정 안내 → 결제 순서입니다. 안내 전에는 어떤 금액도 청구되지 않습니다. 카카오페이 링크는 휴대폰에서 열리며, PC에서는 신청서로 접수해 주세요.</p>
+  </section>
+
+  <!-- 4. 진행 -->
+  <section class="card">
+    <h2>이렇게 진행됩니다</h2>
+    <p class="lead">직접 하셔도 되고, 맡기셔도 됩니다.</p>
+    <div class="how">
+      <div class="row-item"><span class="n">1</span><div><b>30초 진단</b><p>고정비 규모와 환급금 여부를 먼저 확인합니다.</p></div></div>
+      <div class="row-item"><span class="n">2</span><div><b>실행 목록 확인</b><p>어디부터 손대면 가장 많이 남는지 순서를 받습니다.</p></div></div>
+      <div class="row-item"><span class="n">3</span><div><b>해지·환급 진행</b><p>안내대로 직접 처리하거나, 대행으로 맡기시면 됩니다.</p></div></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>자주 묻는 질문</h2>
+    <details><summary>정말 돈이 돌아오나요?</summary><p>구독·통신·보험은 실제로 줄어드는 경우가 많고, 환급금은 조회해 봐야 알 수 있습니다. 진단 결과는 예상치이며, 조회 결과 돌려받을 금액이 없으면 그대로 안내드립니다.</p></details>
+    <details><summary>대행 보수 15%는 어떻게 계산하나요?</summary><p>실제로 줄어든 금액 또는 실제로 돌려받은 금액을 기준으로 15%입니다. 결과를 확인하신 뒤에 청구하며, 성공하지 못한 항목은 보수가 없습니다. 착수금은 받지 않습니다.</p></details>
+    <details><summary>개인정보가 필요한가요?</summary><p>진단 단계에서는 아무 정보도 필요 없고 저장되지도 않습니다. 대행을 신청하신 경우에만 진행에 필요한 최소 정보를 받고, 목적이 끝나면 파기합니다.</p></details>
+    <details><summary>해지하면 불이익이 생기지 않나요?</summary><p>약정이 남은 통신·보험은 위약금이 절감액보다 클 수 있습니다. 그래서 항상 <b>위약금을 먼저 계산한 뒤</b> 진행 여부를 정하고, 손해가 나는 항목은 진행하지 않습니다.</p></details>
+    <details><summary>사업자도 신청할 수 있나요?</summary><p>네. 카드 수수료·통신·관리비·보험 등 사업장 고정비 점검 상품이 따로 있습니다. 매장·사무실 기준으로 점검표를 만들어 드립니다.</p></details>
+  </section>
+
+  <button class="btn-primary" id="installBtnBottom" type="button" style="background:var(--green);color:#fff;box-shadow:none">📲 홈 화면에 앱으로 설치하기</button>
+
+  <footer class="site">
+    새는돈연구소 — 고정비·환급금 절감 진단<br/>
+    진단 결과는 평균 절감률을 적용한 예상치이며, 절감·환급을 보장하지 않습니다.<br/>
+    지원금·환급금 수령 여부는 해당 기관의 자격 심사에 따릅니다.
+    <br/><button id="ownerPassTrigger" type="button" onclick="askOwnerPass()">대표자 열람</button>
+  </footer>
+</div>
+
+<div class="modal" id="installModal" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <h3>홈 화면에 추가하기</h3>
+    <p id="installLead">아래 순서대로 하면 앱처럼 설치됩니다.</p>
+    <ol id="installSteps">
+      <li><b>아이폰 사파리</b>: 아래 공유 버튼(<b>□↑</b>)을 누릅니다.</li>
+      <li>목록에서 <b>「홈 화면에 추가」</b>를 선택합니다.</li>
+      <li>오른쪽 위 <b>「추가」</b>를 누르면 설치됩니다.</li>
+    </ol>
+    <button type="button" id="installClose">확인했습니다</button>
+  </div>
+</div>
+
+<div id="ownerPassBadge"><span>👑 대표자 전체 열람 모드</span><button type="button" onclick="localStorage.removeItem('makri_owner_pass');location.reload()">해제</button></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ── 대표자 열람 패스 ── */
+function applyOwnerPass(){
+  var on = false;
+  try { on = localStorage.getItem('makri_owner_pass') === '0615'; } catch(e){}
+  if (on) document.documentElement.setAttribute('data-owner-pass','1');
+  else document.documentElement.removeAttribute('data-owner-pass');
+  var badge = document.getElementById('ownerPassBadge');
+  if (badge) badge.style.display = on ? 'inline-flex' : 'none';
+  var chip = document.getElementById('gateChip');
+  if (chip) chip.textContent = on ? '👑 대표자 열람 중' : '🔒 신청 후 열람';
+  var trig = document.getElementById('ownerPassTrigger');
+  if (trig) trig.textContent = on ? '대표자 패스 활성' : '대표자 열람';
+}
+function askOwnerPass(){
+  if (document.documentElement.getAttribute('data-owner-pass') === '1') { showToast('이미 대표자 열람 모드가 켜져 있습니다.'); return; }
+  var v = prompt('대표자 확인 코드 4자리를 입력해 주세요.');
+  if (v === null) return;
+  if (String(v).trim() === '0615') {
+    try { localStorage.setItem('makri_owner_pass','0615'); } catch(e){}
+    location.reload();
+  } else { alert('코드가 맞지 않습니다.'); }
+}
+(function(){
+  try {
+    var p = new URLSearchParams(location.search);
+    if (p.get('owner') === '0615') {
+      localStorage.setItem('makri_owner_pass','0615');
+      if (history.replaceState) {
+        p.delete('owner');
+        var q = p.toString();
+        history.replaceState(null,'',location.pathname + (q ? '?' + q : '') + location.hash);
+      }
+    }
+  } catch(e){}
+  applyOwnerPass();
+})();
+
+var toastTimer = null;
+function showToast(msg){
+  var t = document.getElementById('toast'); if (!t) return;
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 3400);
+}
+
+/* ── 진단 ── */
+var RATE = { sub:0.35, tel:0.25, ins:0.15, fee:0.20, etc:0.10 };
+function fmt(n){ return Math.round(n).toLocaleString('ko-KR'); }
+function num(id){ return Math.max(0, Number(document.getElementById(id).value) || 0); }
+
+document.querySelectorAll('#checks input').forEach(function(cb){
+  cb.addEventListener('change', function(){ cb.closest('.check').classList.toggle('on', cb.checked); });
+});
+
+function diagnose(){
+  var v = { sub:num('sub'), tel:num('tel'), ins:num('ins'), fee:num('fee'), etc:num('etc') };
+  var base = v.sub + v.tel + v.ins + v.fee + v.etc;
+  var saved = {
+    sub: v.sub * RATE.sub,
+    tel: v.tel * RATE.tel,
+    ins: v.ins * RATE.ins,
+    fee: v.fee * RATE.fee,
+    etc: v.etc * RATE.etc
+  };
+  var month = saved.sub + saved.tel + saved.ins + saved.fee + saved.etc;
+  var noRefund = document.getElementById('cNoRefund').checked;
+  var isBiz = document.getElementById('cBusiness').checked;
+  var family = document.getElementById('cFamily').checked;
+  var longUse = document.getElementById('cLong').checked;
+
+  if (longUse) { month *= 1.08; saved.tel *= 1.08; saved.ins *= 1.08; }
+  if (family) { month *= 1.04; saved.tel *= 1.04; }
+  if (isBiz) { month *= 1.05; saved.fee *= 1.05; }
+
+  var refundLow = noRefund ? (isBiz ? 150000 : 30000) : 0;
+  var refundHigh = noRefund ? (isBiz ? 900000 : 250000) : 0;
+
+  document.getElementById('resultMeta').textContent = (isBiz ? '사업자 기준 · ' : '가구 기준 · ') + '고정비 ' + fmt(base) + '원';
+  document.getElementById('kMonth').textContent = fmt(month);
+  document.getElementById('kYearNote').textContent = '(연 ' + fmt(month*12) + '원 · 3년 ' + fmt(month*36) + '원)';
+  document.getElementById('kYear').textContent = fmt(month*12);
+  document.getElementById('kThree').textContent = fmt(month*36);
+  document.getElementById('kRefund').textContent = noRefund ? (fmt(refundLow) + '~' + fmt(refundHigh)) : '0';
+  document.getElementById('kBase').textContent = fmt(base);
+
+  var names = {
+    sub: ['구독료 정리', '안 쓰는 구독 해지 · 중복 결제 차단'],
+    tel: ['통신·인터넷 재약정', '요금제 하향 · 결합 할인 · 알뜰 요금제 비교'],
+    ins: ['보험 중복 특약 정리', '같은 보장 겹침 확인 · 리모델링 비교'],
+    fee: ['수수료 낮추기', '결제수단·정산 주기·플랫폼 수수료 점검'],
+    etc: ['기타 고정비 점검', '관리비·프로그램·정기 후원 정리']
+  };
+  var sorted = Object.keys(saved).map(function(k){ return {key:k, amt:saved[k]}; })
+    .filter(function(o){ return o.amt > 0; })
+    .sort(function(a,b){ return b.amt - a.amt; }).slice(0,3);
+
+  document.getElementById('prioList').innerHTML = sorted.map(function(o, i){
+    return '<div class="prio"><span class="n">' + (i+1) + '</span><div><b>' + names[o.key][0] + '</b><span>' + names[o.key][1] + '</span></div>'
+      + '<span class="amt">월 ' + fmt(o.amt) + '원</span></div>';
+  }).join('') || '<p style="font-size:12.5px;color:var(--muted)">금액을 입력하면 우선순위가 표시됩니다.</p>';
+
+  document.getElementById('assumeBox').innerHTML =
+    '계산 기준 — 구독 35% · 통신 25% · 보험 15% · 수수료 20% · 기타 10%의 평균 절감률' +
+    (longUse ? ', 3년 이상 장기 이용 가산 8%' : '') +
+    (family ? ', 가족 4인 이상 가산 4%' : '') +
+    (isBiz ? ', 사업자 가산 5%' : '') +
+    '를 적용했습니다. 환급금은 조회 전 추정 범위이며, 실제 금액은 기관 심사·계약 조건에 따라 달라집니다.';
+
+  renderGuide({v:v, saved:saved, month:month, refundLow:refundLow, refundHigh:refundHigh, noRefund:noRefund, isBiz:isBiz, family:family, longUse:longUse});
+  document.getElementById('resultArea').style.display = 'block';
+  return month;
+}
+
+function renderGuide(d){
+  var today = new Date();
+  function day(offset){ var t = new Date(today.getTime() + offset*86400000); return (t.getMonth()+1) + '/' + t.getDate(); }
+
+  var order = [
+    ['구독료', d.saved.sub, '결제수단에 걸린 정기결제부터 끊고, 앱 안의 구독은 그다음에 해지합니다.'],
+    ['통신·인터넷', d.saved.tel, '위약금을 먼저 계산하고, 남은 약정이 3개월 이하면 재약정이 유리합니다.'],
+    ['보험', d.saved.ins, '중복 특약을 지우는 것만으로도 줄어듭니다. 해지는 만기 갱신 시점에 하는 편이 안전합니다.'],
+    ['카드·수수료', d.saved.fee, '정산 주기와 수수료율을 비교해 결제수단을 바꾸는 것만으로도 차이가 납니다.'],
+    ['기타 고정비', d.saved.etc, '월 단위로 자동 결제되는 항목을 카드 명세서에서 한 번에 확인합니다.']
+  ].sort(function(a,b){ return b[1]-a[1]; });
+
+  var orderHtml = order.map(function(o, i){
+    return '<li>' + o[0] + ' — 월 <b>' + fmt(o[1]) + '원</b> · ' + o[2] + '</li>';
+  }).join('');
+
+  var body =
+    '<h4>① 실행 순서 (금액이 큰 항목부터)</h4><ol>' + orderHtml + '</ol>' +
+    '<div class="box">위에서부터 하나씩 끝내고 다음으로 넘어가세요. 한 번에 다 하려다 중간에 멈추면 대부분 그대로 남습니다.</div>' +
+
+    '<h4>② 구독료 — 3단계로 끊기</h4>' +
+    '<ol>' +
+    '<li><b>카드 명세서</b>에서 정기결제로 찍히는 항목을 모두 적습니다(최근 3개월).</li>' +
+    '<li><b>결제수단에서 정기결제 해지</b>를 먼저 합니다. 앱만 삭제하면 결제는 계속됩니다.</li>' +
+    '<li>앱·웹에 로그인해 <b>구독 해지 완료 화면</b>을 캡처하고, 다음 청구일 이후 결제 내역이 없는지 확인합니다.</li>' +
+    '</ol>' +
+    '<div class="warn">앱스토어·플레이스토어 구독은 각 스토어의 <b>구독 관리</b>에서 해지해야 합니다. 앱 안에서 해지한 것처럼 보여도 스토어 구독이 남아 있는 경우가 많습니다.</div>' +
+
+    '<h4>③ 통신·인터넷 — 위약금 먼저 계산</h4>' +
+    '<ul>' +
+    '<li>남은 약정 개월과 위약금을 고객센터에서 확인합니다(무료).</li>' +
+    '<li>위약금 &lt; 6개월 절감액이면 재약정·요금제 하향을 검토합니다.</li>' +
+    '<li>가족 결합·인터넷 결합 가능 여부를 한 번에 확인합니다.</li>' +
+    '<li>알뜰 요금제는 <b>데이터 사용량</b>을 먼저 확인한 뒤 비교합니다.</li>' +
+    '</ul>' +
+
+    '<h4>④ 보험 — 중복 특약 점검표</h4>' +
+    '<table><tr><th>확인</th><th>내용</th></tr>' +
+    '<tr><td>중복</td><td>여러 보험에 같은 보장(실손·암·수술)이 겹쳐 있는지</td></tr>' +
+    '<tr><td>특약</td><td>거의 쓰지 않는 특약이 붙어 있는지</td></tr>' +
+    '<tr><td>갱신</td><td>갱신형·비갱신형 구조와 갱신 시점 보험료</td></tr>' +
+    '<tr><td>정리 시점</td><td>해지는 만기·갱신 시점에, 신규 가입은 보장 공백 확인 후</td></tr></table>' +
+    '<div class="warn">보험은 해지하면 다시 들어오기 어려울 수 있습니다. <b>보장 공백</b>이 생기지 않는지 먼저 확인하세요.</div>' +
+
+    '<h4>⑤ 환급금·숨은 돈 조회처 (순서대로 확인)</h4>' +
+    '<ol>' +
+    '<li><b>국세청 홈택스</b> — 미환급 국세 조회</li>' +
+    '<li><b>건강보험공단</b> — 본인부담상한액 초과금 지급 조회</li>' +
+    '<li><b>정부24</b> — 보조금·지원금 조회(보조금24)</li>' +
+    '<li><b>통신사 고객센터·홈페이지</b> — 해지 미환급액</li>' +
+    '<li><b>카드포인트 통합조회</b> — 카드사별 포인트·마일리지</li>' +
+    '<li><b>생명·손해보험협회 숨은 보험금</b> — 찾아가지 않은 보험금</li>' +
+    '<li><b>서민금융진흥원 휴면예금</b> — 잠든 예금·보험금</li>' +
+    '</ol>' +
+    '<div class="box">' + (d.noRefund
+      ? '최근 1년 안에 조회하지 않았다고 하셨습니다. 위 7곳을 한 번에 돌리면 예상 <b>' + fmt(d.refundLow) + '~' + fmt(d.refundHigh) + '원</b>이 나올 수 있습니다(조회 전 추정).'
+      : '환급금 조회를 이미 하셨다면, 사업자라면 <b>국세</b>·<b>4대보험</b> 항목만 추가로 확인해 보세요.') + '</div>' +
+
+    '<h4>⑥ 전화·채팅 문의 문구</h4>' +
+    '<div class="box"><b>[구독 해지]</b> 안녕하세요. 지금 사용 중인 ○○ 구독을 이번 달부터 해지하려고 합니다. 다음 결제 예정일과 해지 처리 후 환불 기준을 안내해 주세요.</div>' +
+    '<div class="box"><b>[통신 재약정]</b> 남은 약정 기간과 위약금, 지금 요금제에서 낮출 수 있는 요금제를 알려 주세요. 결합 할인도 함께 확인 부탁드립니다.</div>' +
+    '<div class="box"><b>[보험 점검]</b> 현재 가입한 보험의 중복 보장과 정리 가능한 특약 목록을 서면으로 받을 수 있을까요? 해지 시 보장 공백이 생기는 항목도 함께 알려 주세요.</div>' +
+
+    '<h4>⑦ 7일 실행 캘린더</h4>' +
+    '<table><tr><th>날짜</th><th>할 일</th></tr>' +
+    '<tr><td>' + day(0) + ' (오늘)</td><td>카드 명세서에서 정기결제 항목 모두 적기</td></tr>' +
+    '<tr><td>' + day(1) + '</td><td>구독 결제수단 해지 + 해지 완료 화면 캡처</td></tr>' +
+    '<tr><td>' + day(2) + '</td><td>통신 약정·위약금 확인</td></tr>' +
+    '<tr><td>' + day(3) + '</td><td>보험 중복 특약 목록 요청</td></tr>' +
+    '<tr><td>' + day(4) + '</td><td>환급금 조회처 7곳 확인</td></tr>' +
+    '<tr><td>' + day(5) + '</td><td>줄어든 금액 합산, 남은 항목 정리</td></tr>' +
+    '<tr><td>' + day(6) + '</td><td>다음 달 결제 예정 내역 확인(재청구 여부 점검)</td></tr>' +
+    '</table>' +
+    '<p style="font-size:12px;color:var(--muted);margin-top:8px">진단 기준 월 예상 절감액 <b>' + fmt(d.month) + '원</b>' + (d.isBiz ? ' (사업자 항목 포함)' : '') + '. 실제 절감액은 계약 조건에 따라 달라집니다.</p>';
+
+  document.getElementById('guideBody').innerHTML = body;
+}
+
+document.getElementById('calcBtn').addEventListener('click', function(){
+  var m = diagnose();
+  showToast('매달 약 ' + fmt(m) + '원이 새고 있습니다. 아래에서 순서를 확인하세요.');
+  document.getElementById('resultArea').scrollIntoView({behavior:'smooth', block:'start'});
+});
+
+/* 신청서 프리필 */
+(function(){
+  var base = 'https://docs.google.com/forms/d/e/1FAIpQLSfYwqFuxpLxWe-cyTnMlJH17W2ewKHMaMffsdQyC0uKq6cwkA/viewform';
+  var planEntry = 'entry.1965802755';
+  document.querySelectorAll('a[data-prefill]').forEach(function(a){
+    a.href = base + '?usp=pp_url&' + planEntry + '=' + encodeURIComponent(a.getAttribute('data-prefill'));
+  });
+  var g = document.getElementById('gateCta');
+  if (g) g.addEventListener('click', function(){ setTimeout(function(){ showToast('아래 상품에서 원하는 항목을 누르면 신청서로 이동합니다.'); }, 250); });
+})();
+
+/* 카카오페이 PC 안내 */
+(function(){
+  var kakao = document.getElementById('kakaoPay');
+  var isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '');
+  if (kakao) kakao.addEventListener('click', function(e){
+    if (!isMobile) { e.preventDefault(); showToast('카카오페이 결제는 휴대폰에서 열립니다. PC에서는 신청서로 접수해 주세요.'); }
+  });
+})();
+
+/* PWA */
+(function(){
+  var deferred = null;
+  var standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+  var ua = navigator.userAgent || '';
+  var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+  window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); deferred = e; });
+
+  function openModal(){
+    var lead = document.getElementById('installLead');
+    var steps = document.getElementById('installSteps');
+    if (isIOS) {
+      lead.textContent = '아이폰·아이패드는 사파리에서 아래 순서대로 추가할 수 있습니다.';
+      steps.innerHTML = '<li><b>사파리</b>로 이 페이지를 열고 아래쪽 <b>공유</b> 버튼(<b>□↑</b>)을 누릅니다.</li>'
+        + '<li>목록을 내려 <b>「홈 화면에 추가」</b>를 선택합니다.</li>'
+        + '<li>오른쪽 위 <b>「추가」</b>를 누르면 설치됩니다.</li>';
+    } else {
+      lead.textContent = '이 브라우저에서는 아래 방법으로 홈 화면에 추가할 수 있습니다.';
+      steps.innerHTML = '<li>크롬 오른쪽 위 <b>⋮</b> 메뉴를 누릅니다.</li>'
+        + '<li><b>「앱 설치」</b> 또는 <b>「홈 화면에 추가」</b>를 선택합니다.</li>'
+        + '<li><b>「설치」</b>를 누르면 앱처럼 열립니다.</li>';
+    }
+    document.getElementById('installModal').classList.add('open');
+  }
+  function install(){
+    if (standalone) { showToast('이미 앱으로 설치되어 열려 있습니다.'); return; }
+    if (deferred) {
+      deferred.prompt();
+      deferred.userChoice.then(function(c){
+        if (c && c.outcome === 'accepted') showToast('설치를 시작했습니다. 홈 화면을 확인해 보세요.');
+        deferred = null;
+      });
+      return;
+    }
+    openModal();
+  }
+  ['installBtnTop','installBtnBottom'].forEach(function(id){
+    var el = document.getElementById(id); if (el) el.addEventListener('click', install);
+  });
+  var m = document.getElementById('installModal');
+  if (m) m.addEventListener('click', function(e){ if (e.target === m) m.classList.remove('open'); });
+  var c = document.getElementById('installClose');
+  if (c) c.addEventListener('click', function(){ m.classList.remove('open'); });
+  window.addEventListener('appinstalled', function(){ deferred = null; showToast('홈 화면에 설치되었습니다.'); });
+
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function(){
+      navigator.serviceWorker.register('/money-back/sw.js', { scope: '/money-back/' }).catch(function(){});
+    });
+  }
+})();
+
+/* 대표자 열람 모드: 진단 결과·실행 가이드를 바로 펼쳐 보여줍니다 */
+if (document.documentElement.getAttribute('data-owner-pass') === '1') {
+  setTimeout(function(){ try { diagnose(); } catch(e){} }, 80);
+}
+</script>
+</body>
+</html>
