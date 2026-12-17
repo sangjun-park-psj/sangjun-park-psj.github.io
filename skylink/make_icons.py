@@ -93,8 +93,8 @@ def draw_og(path="og-image.png"):
     d.text((80, 330), "주 2회 플래너 점검 · 오답 3개 핵심 풀이 · 월 1회 현직자 라이브 Q&A",
            font=font(28, False), fill=(156, 176, 214))
 
-    d.rounded_rectangle([80, 405, 470, 480], radius=16, fill=(16, 185, 129))
-    d.text((106, 425), "1기 오픈 베타 0원 · 선착순 100명", font=font(24), fill=(4, 35, 26))
+    d.rounded_rectangle([80, 405, 620, 480], radius=16, fill=(16, 185, 129))
+    d.text((106, 425), "월 99,000원 · 주 2회 40분 + 월 1회 현직자 라이브", font=font(24), fill=(4, 35, 26))
 
     d.text((80, 520), "스카이링크 화상과외  |  sangjun-park-psj.github.io/skylink/",
            font=font(22, False), fill=(140, 160, 200))
