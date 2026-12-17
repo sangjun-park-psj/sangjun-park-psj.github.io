@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
+<title>스카이링크 화상과외 — 지방 학생 1:4 소그룹 화상 관리 (1기 오픈 베타 무료)</title>
+<meta name="description" content="주 2회 플래너 점검 + 오답 3개 핵심 풀이로 굴러가는 1:4 소그룹 화상 관리. 매월 현직자 그룹 라이브 Q&amp;A 포함. 정가 월 99,000원 → 1기 오픈 베타 0원·선착순 100명.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#0b1324">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="스카이링크 화상과외">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="스카이링크 화상과외 — 지방 학생 1:4 소그룹 화상 관리">
+<meta property="og:description" content="주 2회 플래너 점검 + 오답 3개 핵심 풀이. 월 1회 현직자 그룹 라이브 Q&amp;A. 1기 오픈 베타 0원·선착순 100명.">
+<meta property="og:url" content="https://sangjun-park-psj.github.io/skylink/">
+<meta property="og:image" content="https://sangjun-park-psj.github.io/skylink/og-image.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+  :root{
+    --bg:#080f1e; --bg2:#0e1830; --card:#111d36; --card2:#162646;
+    --line:#26375c; --text:#eef3ff; --muted:#9cb0d6;
+    --blue:#3b82f6; --blue-soft:#93c5fd; --green:#10b981; --gold:#f59e0b; --rose:#f43f5e;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; color:var(--text); line-height:1.6; -webkit-text-size-adjust:100%;
+    font-family:-apple-system,BlinkMacSystemFont,"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+    background:radial-gradient(circle at 80% -10%, rgba(59,130,246,.20), transparent 45%), linear-gradient(180deg,#070d1a 0%, #0c1527 60%, #0a1222 100%);
+    padding-bottom:80px;
+  }
+  .wrap{max-width:780px;margin:0 auto;padding:16px 16px 40px}
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 0 16px}
+  .brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:16px;letter-spacing:-.02em;color:#fff}
+  .brand .mark{
+    width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:15px;
+    background:linear-gradient(135deg,#2563eb,#22d3ee);box-shadow:0 6px 18px rgba(37,99,235,.35)
+  }
+  .btn-install{border:1px solid var(--line);background:var(--card2);color:#dbeafe;padding:7px 12px;border-radius:10px;font-size:12px;font-weight:700;cursor:pointer}
+  .hero{
+    position:relative;overflow:hidden;border:1px solid var(--line);border-radius:22px;padding:24px 20px 20px;
+    background:radial-gradient(circle at 88% 6%, rgba(34,211,238,.20), transparent 55%), var(--card);
+  }
+  .badge{display:inline-block;padding:5px 11px;border-radius:999px;background:rgba(59,130,246,.16);color:var(--blue-soft);font-size:12px;font-weight:800;letter-spacing:-.01em}
+  .badge.green{background:rgba(16,185,129,.15);color:#6ee7b7}
+  .hero h1{margin:12px 0 10px;font-size:27px;line-height:1.28;letter-spacing:-.035em}
+  .hero h1 em{font-style:normal;color:#7dd3fc}
+  .hero p.lead{margin:0 0 16px;color:var(--muted);font-size:15px}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .stat{background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:13px;padding:10px 8px;text-align:center}
+  .stat strong{display:block;font-size:15px;color:#fff;letter-spacing:-.02em}
+  .stat span{font-size:11px;color:var(--muted)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin-top:16px}
+  .card h2{margin:0 0 6px;font-size:19px;letter-spacing:-.03em}
+  .card h2 .num{color:var(--blue-soft);font-weight:900;margin-right:6px}
+  .sub{color:var(--muted);font-size:13.5px;margin:0 0 16px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media (max-width:620px){.grid2,.stats{grid-template-columns:1fr}}
+  label{display:block;font-size:12px;color:var(--muted);margin:0 0 6px;font-weight:700}
+  select,input[type=text],input[type=password]{width:100%;padding:11px 12px;border-radius:11px;border:1px solid var(--line);background:#0b1428;color:#fff;font-size:14px;font-family:inherit}
+  select:focus,input:focus{outline:2px solid rgba(59,130,246,.45);outline-offset:1px}
+  .btn{display:inline-block;width:100%;text-align:center;text-decoration:none;border:0;border-radius:12px;padding:13px 16px;font-size:15px;font-weight:800;cursor:pointer;font-family:inherit;transition:transform .08s ease}
+  .btn:active{transform:scale(.99)}
+  .btn-primary{background:linear-gradient(135deg,#2563eb,#3b82f6);color:#fff;box-shadow:0 8px 22px rgba(37,99,235,.28)}
+  .btn-green{background:linear-gradient(135deg,#059669,#10b981);color:#04231a;box-shadow:0 8px 22px rgba(16,185,129,.26)}
+  .btn-outline{background:transparent;border:1px solid var(--line);color:#dbeafe}
+  .btn-ghost{background:rgba(255,255,255,.04);border:1px solid var(--line);color:#dbeafe}
+  .result-box{margin-top:14px;padding:16px;border-radius:14px;background:rgba(16,185,129,.09);border:1px solid rgba(16,185,129,.34);display:none}
+  .result-box.show{display:block}
+  .result-box h3{margin:0 0 8px;font-size:15px}
+  .result-box .kv{font-size:14px;margin:4px 0}
+  .result-box b{color:#6ee7b7}
+  .table-mini{width:100%;border-collapse:collapse;margin-top:10px;font-size:12.5px}
+  .table-mini th,.table-mini td{border-bottom:1px solid rgba(255,255,255,.08);padding:6px 4px;text-align:left;color:var(--muted)}
+  .table-mini th{color:#c7d6f5;font-weight:700}
+  .steps{display:grid;gap:10px;margin-top:6px}
+  .step{display:flex;gap:12px;align-items:flex-start;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:13px 14px}
+  .step .n{flex:0 0 auto;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:13px;font-weight:900;color:#08111f;background:linear-gradient(135deg,#7dd3fc,#38bdf8)}
+  .step h4{margin:0 0 2px;font-size:14.5px}
+  .step p{margin:0;font-size:13px;color:var(--muted)}
+  .price-card{border:1px solid #3b82f6;border-radius:18px;padding:18px;background:linear-gradient(180deg,rgba(59,130,246,.12),rgba(59,130,246,.02)),var(--card2)}
+  .price-card .old{color:var(--muted);font-size:14px}
+  .price-card .old s{opacity:.85}
+  .price-card .arrow{color:#7dd3fc;font-weight:900;margin:0 6px}
+  .price-card .now{font-size:30px;font-weight:900;letter-spacing:-.03em;color:#fff;line-height:1.2}
+  .price-card .now span{font-size:15px;font-weight:700;color:#6ee7b7;margin-left:6px}
+  .price-card ul{margin:12px 0 16px;padding-left:18px;color:var(--muted);font-size:13.5px}
+  .price-card ul li{margin-bottom:4px}
+  .tutor{border:1px solid rgba(16,185,129,.45);border-radius:18px;padding:18px;background:linear-gradient(180deg,rgba(16,185,129,.10),transparent),var(--card2);margin-top:14px}
+  .tutor .pay{font-size:22px;font-weight:900;color:#6ee7b7;letter-spacing:-.02em}
+  .tutor ul{margin:10px 0 14px;padding-left:18px;color:var(--muted);font-size:13.5px}
+  .note{font-size:12.5px;color:var(--muted);margin:10px 0 0}
+  details{background:var(--card2);border:1px solid var(--line);border-radius:13px;padding:12px 14px;margin-bottom:8px}
+  details summary{cursor:pointer;font-size:14px;font-weight:700;list-style:none}
+  details summary::-webkit-details-marker{display:none}
+  details summary::before{content:"＋ ";color:#7dd3fc;font-weight:900}
+  details[open] summary::before{content:"－ "}
+  details p{margin:8px 0 0;font-size:13px;color:var(--muted)}
+  .owner-only{display:none;margin-top:16px;padding:16px;border-radius:14px;background:rgba(245,158,11,.09);border:1px solid rgba(245,158,11,.45)}
+  .owner-only.show{display:block}
+  .owner-only h3{margin:0 0 8px;font-size:15px;color:#fcd34d}
+  .owner-only p,.owner-only li{font-size:13px;color:#fde68a}
+  .owner-only ul{padding-left:18px;margin:6px 0 0}
+  .footer{margin-top:24px;text-align:center;color:var(--muted);font-size:12px;line-height:1.7}
+  .owner-bar{margin-top:12px;display:flex;justify-content:center;gap:6px;flex-wrap:wrap}
+  .owner-bar input{width:130px;padding:7px 10px;font-size:12px}
+  .owner-bar button{padding:7px 12px;border-radius:9px;border:1px solid var(--line);background:var(--card2);color:#fcd34d;font-size:12px;font-weight:700;cursor:pointer}
+  .sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;gap:8px;padding:10px 14px;background:linear-gradient(180deg,rgba(8,15,30,.55),rgba(8,15,30,.97));backdrop-filter:blur(8px);border-top:1px solid rgba(255,255,255,.06)}
+  .sticky-cta .btn{padding:12px 10px;font-size:13.5px}
+  .toast{position:fixed;bottom:78px;left:50%;transform:translateX(-50%);background:#1e293b;color:#fff;padding:10px 16px;border-radius:10px;border:1px solid #475569;font-size:13px;display:none;z-index:99;max-width:90%;text-align:center}
+  .pill-row{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 12px}
+  .pill{font-size:11.5px;color:#c7d6f5;border:1px solid var(--line);background:rgba(255,255,255,.03);border-radius:999px;padding:4px 10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <div class="brand"><span class="mark">🎓</span> 스카이링크 화상과외</div>
+    <button id="installBtn" class="btn-install" type="button">앱으로 설치</button>
+  </div>
+
+  <section class="hero">
+    <span class="badge">지방·비수도권 학생 전용</span>
+    <span class="badge green">1기 오픈 베타 · 선착순 100명 · 수강료 0원</span>
+    <h1>혼자 하는 공부는<br>3일이면 무너집니다.<br><em>1:4 소그룹 화상 관리</em>로 굴러가게.</h1>
+    <p class="lead">주 2회 40분, 플래너 점검으로 이번 주 계획을 세우고 오답 3개만 골라 핵심을 짚습니다. 매월 한 번은 변호사·교수·의사·개발자 같은 현직자가 직접 답하는 그룹 라이브 Q&amp;A가 함께합니다.</p>
+    <div class="stats">
+      <div class="stat"><strong>주 2회</strong><span>40분 플래너 점검</span></div>
+      <div class="stat"><strong>오답 3개</strong><span>핵심만 짚는 풀이</span></div>
+      <div class="stat"><strong>월 1회</strong><span>현직자 라이브 Q&amp;A</span></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">1</span>반 배정 진단 — 3분이면 우리 아이 자리가 보입니다</h2>
+    <p class="sub">학년과 과목, 지금 막히는 지점을 고르면 어느 반(기초 정비·내신 상승·실전 완성)으로 배정되는지, 첫 4주 동안 무엇을 하게 되는지 바로 보여 드립니다.</p>
+    <div class="grid2">
+      <div>
+        <label for="grade">학년</label>
+        <select id="grade">
+          <option value="중1">중학교 1학년</option>
+          <option value="중2">중학교 2학년</option>
+          <option value="중3">중학교 3학년</option>
+          <option value="고1" selected>고등학교 1학년</option>
+          <option value="고2">고등학교 2학년</option>
+          <option value="고3">고등학교 3학년</option>
+          <option value="N수">N수생 · 검정고시</option>
+        </select>
+      </div>
+      <div>
+        <label for="subject">가장 급한 과목</label>
+        <select id="subject">
+          <option value="수학" selected>수학</option>
+          <option value="영어">영어</option>
+          <option value="국어">국어</option>
+          <option value="과학">과학 · 탐구</option>
+          <option value="전 과목">전 과목 (공부 습관부터)</option>
+        </select>
+      </div>
+      <div>
+        <label for="block">지금 막히는 지점</label>
+        <select id="block">
+          <option value="시작을 못 함">앉아서 시작을 못 한다</option>
+          <option value="계획이 안 지켜짐" selected>계획을 세워도 못 지킨다</option>
+          <option value="문제 해석이 안 됨">문제가 무슨 말인지 모르겠다</option>
+          <option value="계산·실수가 잦음">아는데 계산·실수로 틀린다</option>
+          <option value="어디가 빈칸인지 모름">어디가 빈칸인지 모른다</option>
+        </select>
+      </div>
+      <div>
+        <label for="hours">하루 평균 자습 시간</label>
+        <select id="hours">
+          <option value="1시간 미만">1시간 미만</option>
+          <option value="1~2시간" selected>1~2시간</option>
+          <option value="2~3시간">2~3시간</option>
+          <option value="3시간 이상">3시간 이상</option>
+        </select>
+      </div>
+    </div>
+    <div style="margin-top:14px">
+      <button id="calcBtn" class="btn btn-primary" type="button">진단 결과 · 추천 반 보기</button>
+    </div>
+    <div id="calcResult" class="result-box"></div>
+    <div id="ownerFullBox" class="owner-only">
+      <h3>🔑 대표자 열람 모드 활성화됨</h3>
+      <p style="margin:0 0 8px">아래는 대표자용 운영 지표입니다. 일반 방문자에게는 표시되지 않습니다.</p>
+      <ul>
+        <li><b>정원 구조</b>: 반당 4명 · 1기 100명 = 25개 반 · 튜터 1인이 주 2회 × 2개 반 담당(주 4회 수업)</li>
+        <li><b>원가</b>: 튜터 시급 3.5만 원 기준, 반 1개(월 8회·회당 40분) ≈ 20만 원 → 4명 정가 39.6만 원, 원가율 약 50%</li>
+        <li><b>정가 전환 시</b>: 100명 × 월 99,000원 = 990만 원 매출 / 튜터 원가 약 500만 원 / 잔여 약 490만 원</li>
+        <li><b>1기 운영비</b>: 수강료 0원이므로 튜터 원가만 발생(25개 반 × 20만 원 ≈ 500만 원) — 2기 전환율이 손익을 결정</li>
+        <li><b>튜터 검증 체크리스트</b>: ① 재학증명서(또는 졸업증명서) ② 성적·수능 성적표 ③ 신분 확인 ④ 15분 시범 설명 평가 ⑤ 학부모 피드백 첫 4주 2회</li>
+        <li><b>이탈 방지</b>: 3회 연속 플래너 미제출 시 학부모께 알림 → 보충 점검 1회 무료 제공</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">2</span>왜 1:1 저가 과외가 아니라 1:4 소그룹인가</h2>
+    <p class="sub">월 4~5만 원짜리 1:1은 대개 ‘질문 받는 창구’입니다. 아이가 질문할 줄 모르면 30분은 조용히 흘러갑니다. 스카이링크는 같은 학년 4명이 함께 앉아 서로의 오답을 보는 구조로 바꿨습니다.</p>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><div><h4>같은 반 4명이 서로의 오답을 봅니다</h4><p>친구가 틀린 이유를 설명하는 순간 내가 아는 척했던 부분이 드러납니다. 4명이면 조용히 넘어갈 자리가 없습니다.</p></div></div>
+      <div class="step"><div class="n">2</div><div><h4>설명은 딱 3문제까지만</h4><p>오답을 다 풀어 주지 않습니다. 이번 주 가장 아까운 오답 3개만 골라 ‘왜 틀렸는지 → 다음에 어떻게 막는지’까지 정리합니다.</p></div></div>
+      <div class="step"><div class="n">3</div><div><h4>남는 시간은 플래너 점검</h4><p>수업은 진도가 아니라 계획으로 끝납니다. 지난주 계획 대비 실제 실행률을 숫자로 확인하고 다음 주 계획을 함께 다시 씁니다.</p></div></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">3</span>한 달 수업은 이렇게 돌아갑니다</h2>
+    <p class="sub">주 2회 40분 수업 + 매월 1회 40분 현직자 라이브. 화상은 링크 하나로 접속하면 되고, 녹음본은 복습용으로 제공합니다.</p>
+    <table class="table-mini">
+      <tr><th>주차</th><th>화상 수업 (주 2회 · 40분)</th><th>집에서 하는 일</th></tr>
+      <tr><td>1주</td><td>진단 + 주간 플래너 설계</td><td>오답 노트 5문제 정리</td></tr>
+      <tr><td>2주</td><td>오답 3개 핵심 풀이</td><td>같은 유형 3문제 다시 풀기</td></tr>
+      <tr><td>3주</td><td>플래너 실행률 점검</td><td>실행률 70% 목표</td></tr>
+      <tr><td>4주</td><td>월말 점검 + 다음 달 설계 · 현직자 라이브 Q&amp;A</td><td>한 달 오답 다시 보기</td></tr>
+    </table>
+    <p class="note">※ 현직자 라이브 Q&amp;A는 매월 1회 40분, 전체 학생·튜터가 함께 듣는 그룹 형식입니다. 변호사·교수·의사·개발자 등 그 달의 현직자가 공부 계기와 진로 이야기를 나누고 학생 질문에 직접 답합니다.</p>
+  </section>
+
+  <section class="card" id="apply">
+    <h2><span class="num">4</span>1기 오픈 베타 — 지금은 수강료 0원</h2>
+    <p class="sub">1기 100명은 수업료를 받지 않습니다. 대신 매주 플래너 실행률과 학부모 피드백을 기록해 2기 정식 운영의 기준을 만듭니다.</p>
+
+    <div class="price-card">
+      <div class="badge green">학생 · 학부모 신청</div>
+      <p class="old" style="margin:10px 0 2px"><s>월 99,000원</s><span class="arrow">→</span></p>
+      <div class="now">0원 <span>1기 오픈 베타 · 선착순 100명</span></div>
+      <ul>
+        <li>1:4 소그룹 화상 수업 <b>주 2회 40분</b></li>
+        <li>매주 <b>플래너 점검</b> + <b>오답 3개 핵심 풀이</b></li>
+        <li>매월 1회 <b>현직자 그룹 라이브 Q&amp;A</b> (40분)</li>
+        <li>수업 녹음본 복습 제공 · 학부모 주간 리포트</li>
+      </ul>
+      <a class="btn btn-primary" id="applyStudent" href="#apply" target="_blank" rel="noopener">학생 · 학부모 베타 신청서 열기</a>
+      <p class="note">신청서에 학년·과목과 연락처를 남기면 반 배정 순서대로 안내드립니다. 같은 학년·수준끼리 묶이므로 <b>먼저 신청한 순서</b>가 배정에 유리합니다.</p>
+    </div>
+
+    <div class="tutor">
+      <div class="badge green">명문대 튜터 지원</div>
+      <p class="sub" style="margin:10px 0 6px">서울대·연세대·고려대 등 재학·졸업 튜터를 모집합니다. 1:4 소그룹 수업이라 준비 부담이 적고, 현직자 멘토링에 튜터도 무료로 참여할 수 있습니다.</p>
+      <div class="pay">시간당 3~4만 원</div>
+      <ul>
+        <li>주 2회 × 반 2개까지 담당 (주 4회 · 회당 40분)</li>
+        <li>수업 자료·플래너 양식은 플랫폼이 제공 — 매번 커리큘럼을 새로 짜지 않아도 됩니다</li>
+        <li>매월 <b>현직자 그룹 라이브 Q&amp;A 무료 동반 참여</b> (변호사·교수·의사·개발자)</li>
+        <li>재학증명서·성적표 인증 후 활동 · 4주 단위 계약</li>
+      </ul>
+      <a class="btn btn-green" id="applyTutor" href="#apply" target="_blank" rel="noopener">튜터 지원서 열기</a>
+    </div>
+
+    <p class="note">수강료 결제는 1기 기간에 없습니다. 2기 정식 전환은 1기 종료 전에 학부모와 튜터 양쪽에 먼저 안내하며, 원하지 않으면 자동으로 끝납니다.</p>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">5</span>자주 묻는 질문</h2>
+    <details><summary>1:4면 우리 아이가 묻어가지 않을까요?</summary><p>4명이 각자 이번 주 오답 3개를 내고 돌아가며 설명합니다. 수업마다 발언 순서가 정해져 있고, 4주마다 학부모께 ‘발언·과제·플래너 실행률’을 숫자로 보내드립니다. 조용한 아이가 가장 크게 달라지는 자리가 4명입니다.</p></details>
+    <details><summary>화상 수업은 어떤 프로그램을 쓰나요?</summary><p>링크를 누르면 브라우저에서 바로 열리는 화상 회의를 씁니다. 설치가 필요 없고, 태블릿·휴대폰·PC 모두 됩니다. 수업은 녹음해 복습용으로 제공합니다.</p></details>
+    <details><summary>현직자 Q&amp;A는 무슨 내용인가요?</summary><p>매월 한 명의 현직자(변호사·대학교수·의사·개발자 등)가 40분간 공부를 시작하게 된 계기, 슬럼프를 넘긴 방법, 진로 준비 순서를 이야기하고 학생 질문에 직접 답합니다. 특정 학원·상품 홍보는 하지 않습니다.</p></details>
+    <details><summary>지방이어도 정말 같은 품질인가요?</summary><p>수업은 전부 화상으로 진행되고, 플래너 양식·오답 정리 양식·주간 리포트 기준이 전국 동일합니다. 지역에 따라 달라지는 것은 배정 반의 시간대뿐입니다.</p></details>
+    <details><summary>개인정보는 어떻게 관리하나요?</summary><p>이름·연락처·이메일만 받고 반 배정과 수업 안내에만 씁니다. 제3자 제공·판매는 하지 않으며, 수업 종료 후 6개월이 지나면 삭제합니다. 신청서의 동의 항목에서 언제든 철회를 요청할 수 있습니다.</p></details>
+    <details><summary>튜터는 어떻게 검증하나요?</summary><p>재학증명서(또는 졸업증명서)와 성적·수능 성적표, 신분 확인 후 15분 시범 설명을 평가합니다. 학부모 요청 시 담당 튜터의 검증 상태를 안내드립니다.</p></details>
+  </section>
+
+  <div class="footer">
+    <div>스카이링크 화상과외 — 지방 학생을 위한 1:4 소그룹 화상 관리 플랫폼</div>
+    <div style="margin-top:4px">1기 오픈 베타 · 선착순 100명 · 수강료 0원</div>
+    <div class="owner-bar">
+      <input id="ownerCode" type="password" placeholder="대표자 코드" autocomplete="off">
+      <button id="ownerBtn" type="button">대표자 열람</button>
+    </div>
+  </div>
+</div>
+
+<div class="sticky-cta">
+  <a class="btn btn-primary" id="stickStudent" href="#apply" target="_blank" rel="noopener">학생·학부모 신청</a>
+  <a class="btn btn-ghost" id="stickTutor" href="#apply" target="_blank" rel="noopener">튜터 지원</a>
+</div>
+<div id="toast" class="toast"></div>
+
+<script>
+var FORM_BASE = 'https://docs.google.com/forms/d/e/1FAIpQLSf1poCrv7Cnv4FweHt0g9CFKgVkAxBMa_C8RconnUOKc9tLWA/viewform';
+var ENTRY_TYPE = 'entry.1788553311';
+var OPT_STUDENT = '학생·학부모 베타 신청';
+var OPT_TUTOR = '명문대 튜터 지원';
+var OWNER_KEY = 'skylink_owner_pass';
+
+function showToast(msg){
+  var t = document.getElementById('toast');
+  t.textContent = msg;
+  t.style.display = 'block';
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(function(){ t.style.display = 'none'; }, 3400);
+}
+
+/* 신청서 프리필: 구분 자동 선택 */
+(function(){
+  function link(opt){ return FORM_BASE + '?usp=pp_url&' + ENTRY_TYPE + '=' + encodeURIComponent(opt); }
+  ['applyStudent','stickStudent'].forEach(function(id){
+    var el = document.getElementById(id);
+    if (el) el.href = link(OPT_STUDENT);
+  });
+  ['applyTutor','stickTutor'].forEach(function(id){
+    var el = document.getElementById(id);
+    if (el) el.href = link(OPT_TUTOR);
+  });
+})();
+
+/* 대표자 패스 */
+function applyOwnerState(){
+  var params = new URLSearchParams(location.search);
+  if (params.get('owner') === '0615') localStorage.setItem(OWNER_KEY, '0615');
+  if (localStorage.getItem(OWNER_KEY) === '0615') {
+    var box = document.getElementById('ownerFullBox');
+    if (box) box.classList.add('show');
+  }
+}
+applyOwnerState();
+document.getElementById('ownerBtn').addEventListener('click', function(){
+  var v = document.getElementById('ownerCode').value.trim();
+  if (v === '0615') {
+    localStorage.setItem(OWNER_KEY, '0615');
+    applyOwnerState();
+    showToast('대표자 열람 모드가 켜졌어요.');
+  } else {
+    showToast('코드가 일치하지 않아요.');
+  }
+});
+
+/* 반 배정 진단 */
+var CLASS_INFO = {
+  basic: {
+    name: '기초 정비반',
+    why: '시작 자체가 어려운 단계에서는 진도보다 “앉아 있는 시간”을 먼저 만듭니다.',
+    weeks: [
+      ['1주', '하루 20분 ‘시작 의식’ 만들기', '플래너에 시작 시각만 적기'],
+      ['2주', '오답 5문제 중 3개만 설명하기', '같은 유형 2문제 다시 풀기'],
+      ['3주', '실행률 50% → 60% 올리기', '못 지킨 이유 한 줄 기록'],
+      ['4주', '한 달 실행률 점검·다음 달 설계', '오답 노트 다시 보기']
+    ]
+  },
+  rise: {
+    name: '내신 상승반',
+    why: '계획은 세우는데 못 지키는 단계에서는 계획의 크기를 줄이고 점검 주기를 당깁니다.',
+    weeks: [
+      ['1주', '주간 플래너를 ‘할 수 있는 양’으로 다시 쓰기', '하루 목표 2개로 제한'],
+      ['2주', '오답 3개 핵심 풀이 + 유형 표시', '같은 유형 3문제 풀기'],
+      ['3주', '실행률 70% 목표 점검', '틀린 이유 한 줄씩 적기'],
+      ['4주', '월말 점검·시험 범위 역산 계획', '오답 다시 보기 + 현직자 라이브']
+    ]
+  },
+  power: {
+    name: '실전 완성반',
+    why: '아는데 틀리는 단계에서는 시간 배분과 마지막 점검 루틴이 점수를 바꿉니다.',
+    weeks: [
+      ['1주', '실전 시간 배분 설계(문항별 제한 시간)', '제한 시간 재고 풀기'],
+      ['2주', '오답 3개 — 실수인지 몰라서인지 분류', '실수 유형 표 만들기'],
+      ['3주', '마지막 3분 점검 루틴 훈련', '검산 체크리스트 5개'],
+      ['4주', '모의 1회 + 월말 점검', '오답 다시 보기 + 현직자 라이브']
+    ]
+  }
+};
+
+function pickClass(block, hours){
+  if (block === '시작을 못 함' || hours === '1시간 미만') return 'basic';
+  if (block === '계산·실수가 잦음' || block === '어디가 빈칸인지 모름') return 'power';
+  return 'rise';
+}
+
+document.getElementById('calcBtn').addEventListener('click', function(){
+  var grade = document.getElementById('grade').value;
+  var subject = document.getElementById('subject').value;
+  var block = document.getElementById('block').value;
+  var hours = document.getElementById('hours').value;
+  var key = pickClass(block, hours);
+  var info = CLASS_INFO[key];
+
+  var goal = key === 'basic' ? '주간 플래너 실행률 60%' :
+             key === 'rise'  ? '주간 플래너 실행률 70%' : '실전 모의 1회당 실수 3개 이하';
+
+  var rows = info.weeks.map(function(w){
+    return '<tr><td>' + w[0] + '</td><td>' + w[1] + '</td><td>' + w[2] + '</td></tr>';
+  }).join('');
+
+  var box = document.getElementById('calcResult');
+  box.innerHTML =
+    '<h3>📌 ' + grade + ' · ' + subject + ' 추천 반 : <b>' + info.name + '</b></h3>' +
+    '<div class="kv">' + info.why + '</div>' +
+    '<div class="kv">• 수업: 1:4 소그룹 화상 <b>주 2회 40분</b> + 매월 현직자 라이브 Q&amp;A</div>' +
+    '<div class="kv">• 첫 4주 목표: <b>' + goal + '</b></div>' +
+    '<div class="kv">• 현재 하루 자습 ' + hours + ' · 막히는 지점 “' + block + '”</div>' +
+    '<table class="table-mini"><tr><th>주차</th><th>화상 수업에서 하는 일</th><th>집에서</th></tr>' + rows + '</table>' +
+    '<div class="kv" style="margin-top:10px">1기 오픈 베타는 <b>수강료 0원</b>입니다. 아래 신청서에 학년·과목을 남기면 같은 수준 4명으로 반이 묶입니다.</div>';
+  box.classList.add('show');
+  box.scrollIntoView({behavior:'smooth', block:'center'});
+});
+
+/* PWA */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
+}
+var deferredPrompt = null;
+window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); deferredPrompt = e; });
+document.getElementById('installBtn').addEventListener('click', function(){
+  if (deferredPrompt) {
+    deferredPrompt.prompt();
+    deferredPrompt = null;
+  } else {
+    showToast('브라우저 메뉴에서 “홈 화면에 추가”를 누르면 앱처럼 열립니다.');
+  }
+});
+</script>
+</body>
+</html>

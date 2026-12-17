@@ -1,0 +1,35 @@
+{
+  "id": "/skylink/",
+  "name": "스카이링크 화상과외 — 1:4 소그룹 화상 관리",
+  "short_name": "스카이링크",
+  "description": "주 2회 플래너 점검과 오답 3개 핵심 풀이로 굴러가는 1:4 소그룹 화상 관리. 매월 현직자 그룹 라이브 Q&A 포함.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "/skylink/",
+  "scope": "/skylink/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui", "browser"],
+  "orientation": "any",
+  "theme_color": "#0b1324",
+  "background_color": "#080f1e",
+  "categories": ["education", "productivity"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    {
+      "name": "반 배정 진단",
+      "short_name": "진단",
+      "description": "학년·과목으로 추천 반 확인",
+      "url": "/skylink/#apply"
+    },
+    {
+      "name": "베타 신청",
+      "short_name": "신청",
+      "description": "1기 오픈 베타 신청서 열기",
+      "url": "/skylink/#apply"
+    }
+  ]
+}

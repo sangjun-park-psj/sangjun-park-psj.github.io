@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+# 네이버 검색 로봇(Yeti) 명시 허용
+User-agent: Yeti
+Allow: /
+
+Sitemap: https://sangjun-park-psj.github.io/skylink/sitemap.xml
