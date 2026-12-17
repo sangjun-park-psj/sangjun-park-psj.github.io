@@ -1311,7 +1311,6 @@ table.cmp-t{width:100%;border-collapse:collapse;min-width:760px}
         <div class="ftr-links" style="flex-direction:column;gap:9px">
           <button type="button" id="openPrivacy">개인정보 처리 안내</button>
           <button type="button" id="openTerms">이용 약관 요약</button>
-          <button type="button" id="installApp">홈 화면에 앱으로 추가</button>
         </div>
       </div>
     </div>
@@ -1942,26 +1941,6 @@ table.cmp-t{width:100%;border-collapse:collapse;min-width:760px}
     if(e.key === "Escape"){ $$(".modal.is-on").forEach(closeModal); }
   });
 
-  /* ---------- 설치 프롬프트 ---------- */
-  var deferredPrompt = null;
-  window.addEventListener("beforeinstallprompt", function(e){
-    e.preventDefault(); deferredPrompt = e;
-  });
-  $("#installApp").addEventListener("click", function(){
-    if(deferredPrompt){
-      deferredPrompt.prompt();
-      deferredPrompt = null;
-    } else {
-      $("#infoTitle").textContent = "홈 화면에 앱으로 추가";
-      $("#infoBody").innerHTML =
-        "<b>안드로이드(Chrome)</b> — 오른쪽 위 ⋮ 메뉴 → ‘앱 설치’ 또는 ‘홈 화면에 추가’<br><br>" +
-        "<b>아이폰(Safari)</b> — 하단 공유 버튼 → ‘홈 화면에 추가’<br><br>" +
-        "설치하면 주소창 없이 앱처럼 열리고, 신청 화면이 오프라인에서도 뜹니다.";
-      openModal("#infoModal");
-    }
-  });
-
-  /* ---------- 서비스 워커 ---------- */
   /* ---------- 웹앱(PWA) 설치 ---------- */
   var installPrompt = null;
   function isStandaloneMode(){
@@ -2016,6 +1995,7 @@ table.cmp-t{width:100%;border-collapse:collapse;min-width:760px}
     toast("옥션키가 홈 화면에 추가되었습니다.");
   });
 
+  /* ---------- 서비스 워커 ---------- */
   if("serviceWorker" in navigator && location.protocol.indexOf("http") === 0){
     window.addEventListener("load", function(){
       navigator.serviceWorker.register("sw.js").catch(function(){});
