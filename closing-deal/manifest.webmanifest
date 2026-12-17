@@ -1,0 +1,37 @@
+{
+  "id": "/closing-deal/",
+  "name": "라스트픽 — 마감 특가·못난이·당일 빈방",
+  "short_name": "라스트픽",
+  "description": "마감 임박 식품, 못난이 농산물, 당일 빈방을 오늘 안에 연결하는 특가 보드. 판매자는 재고·공실 손실액을 계산하고 첫 3건을 무료로 등록합니다.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "/closing-deal/",
+  "scope": "/closing-deal/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui", "browser"],
+  "orientation": "any",
+  "theme_color": "#0c1813",
+  "background_color": "#0c1813",
+  "categories": ["shopping", "food", "travel"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    {
+      "name": "오늘의 특가 보드",
+      "short_name": "특가 보드",
+      "description": "오늘 올라온 마감 특가 보기",
+      "url": "/closing-deal/#board",
+      "icons": [{ "src": "icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "손실액 계산기",
+      "short_name": "계산기",
+      "description": "재고·공실 손실액 계산",
+      "url": "/closing-deal/#seller",
+      "icons": [{ "src": "icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}

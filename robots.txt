@@ -12,3 +12,4 @@ Sitemap: https://sangjun-park-psj.github.io/ai-studio/sitemap.xml
 Sitemap: https://sangjun-park-psj.github.io/store-auto/sitemap.xml
 Sitemap: https://sangjun-park-psj.github.io/oracle/sitemap.xml
 Sitemap: https://sangjun-park-psj.github.io/trip-save/sitemap.xml
+Sitemap: https://sangjun-park-psj.github.io/closing-deal/sitemap.xml
