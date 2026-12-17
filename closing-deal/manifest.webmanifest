@@ -27,6 +27,13 @@
       "icons": [{ "src": "icon-192.png", "sizes": "192x192" }]
     },
     {
+      "name": "할인가 엔진",
+      "short_name": "할인가",
+      "description": "경주·포항 상권 기준 최적 할인가 계산",
+      "url": "/closing-deal/#engine",
+      "icons": [{ "src": "icon-192.png", "sizes": "192x192" }]
+    },
+    {
       "name": "손실액 계산기",
       "short_name": "계산기",
       "description": "재고·공실 손실액 계산",

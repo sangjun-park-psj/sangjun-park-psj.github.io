@@ -79,7 +79,7 @@
     .countdown b { font-size: 16px; letter-spacing: 0.06em; color: var(--coral); font-variant-numeric: tabular-nums; }
 
     .tabs {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(86px, 1fr)); gap: 6px;
       margin: 16px 0 16px; background: var(--bg-soft); padding: 5px;
       border-radius: 14px; border: 1px solid rgba(255,255,255,0.06);
     }
@@ -243,6 +243,33 @@
     details[open] summary { color: var(--lime); margin-bottom: 6px; }
     details p { font-size: 12.5px; color: #d6e5d2; }
 
+    /* 할인가 엔진 */
+    .live-chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 11.5px; font-weight: 700; color: var(--teal);
+      background: rgba(79, 209, 197, 0.10); border: 1px solid rgba(79, 209, 197, 0.28);
+      padding: 4px 10px; border-radius: 999px; margin-bottom: 12px;
+    }
+    .price-hero {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: linear-gradient(135deg, rgba(182,242,74,0.15), rgba(79,209,197,0.10));
+      border: 1px solid var(--border); border-radius: 14px; padding: 13px 14px; margin-bottom: 12px;
+    }
+    .price-hero .lab { font-size: 11.5px; color: #d7e6d5; margin-bottom: 2px; }
+    .price-hero .big { font-size: 26px; font-weight: 800; color: var(--lime); line-height: 1.15; }
+    .price-hero .sell { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
+    .price-hero .off { font-size: 13px; font-weight: 800; color: #10200f; background: var(--lime); padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+    table.tiers { width: 100%; border-collapse: collapse; margin: 4px 0 10px; font-size: 12px; }
+    table.tiers th { font-size: 10.5px; color: var(--muted); font-weight: 600; text-align: right; padding: 6px 3px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    table.tiers th:first-child { text-align: left; }
+    table.tiers td { padding: 7px 3px; text-align: right; border-bottom: 1px solid rgba(255,255,255,0.06); color: #e2efdd; }
+    table.tiers td:first-child { text-align: left; font-weight: 700; color: #fff; }
+    table.tiers td:first-child small { display: block; font-weight: 500; font-size: 10.5px; color: var(--muted); }
+    table.tiers tr.rec td { color: var(--lime); background: rgba(182,242,74,0.07); }
+    .floor-note {
+      font-size: 11.5px; color: #ffd6c4; background: rgba(255,122,61,0.08);
+      border-left: 3px solid var(--coral); border-radius: 0 10px 10px 0; padding: 9px 11px; margin-bottom: 10px;
+    }
     .hidden { display: none !important; }
     .footer-note {
       text-align: center; font-size: 11px; color: var(--muted);
@@ -285,6 +312,7 @@
 
     <nav class="tabs">
       <button class="tab-btn active" data-tab="board">특가 보드</button>
+      <button class="tab-btn" data-tab="engine">할인가 엔진</button>
       <button class="tab-btn" data-tab="seller">손실 계산기</button>
       <button class="tab-btn" data-tab="plan">요금·신청</button>
       <button class="tab-btn" data-tab="guide">이용 안내</button>
@@ -393,6 +421,99 @@
             </ul>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- TAB: 할인가 엔진 -->
+    <section id="tab-engine" class="hidden">
+      <div class="card">
+        <div class="card-title"><span>실시간 할인가 엔진</span><span class="tag">경주·포항 상권</span></div>
+        <p class="sub">업종·지역·날씨·남은 시간을 고르면 <strong>오늘 팔릴 최적 할인가</strong>와 <strong>폐기·공실 대비 추가 순이익</strong>, <strong>OTA 수수료 대비 절감액</strong>을 바로 계산합니다.</p>
+        <div class="live-chip" id="liveChip">지금 시각 확인 중…</div>
+
+        <label>업종</label>
+        <div class="pill-group" id="engType">
+          <button type="button" class="pill active" data-et="stay">🛏 숙소·펜션 공실</button>
+          <button type="button" class="pill" data-et="cafe">🥐 카페·베이커리 마감</button>
+          <button type="button" class="pill" data-et="farm">🥕 농산물 못난이</button>
+        </div>
+
+        <label>지역 상권</label>
+        <div class="pill-group" id="engRegion">
+          <button type="button" class="pill active" data-er="gj">경주</button>
+          <button type="button" class="pill" data-er="ph">포항</button>
+          <button type="button" class="pill" data-er="etc">기타 지역</button>
+        </div>
+
+        <div class="row-2">
+          <div>
+            <label for="engCond">날씨·요일</label>
+            <select id="engCond">
+              <option value="sw">맑음 · 평일</option>
+              <option value="sW">맑음 · 주말</option>
+              <option value="rw">비 · 평일</option>
+              <option value="rW">비 · 주말</option>
+            </select>
+          </div>
+          <div>
+            <label for="engTime">마감까지 남은 시간</label>
+            <select id="engTime">
+              <option value="t6">6시간 이상</option>
+              <option value="t3">3시간 전</option>
+              <option value="t2" selected>2시간 전</option>
+              <option value="t1">1시간 전</option>
+              <option value="t0">마감 임박 (30분)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row-2">
+          <div>
+            <label for="engPrice">정상가 (원)</label>
+            <input type="number" id="engPrice" value="120000" min="0" step="1000" inputmode="numeric" />
+          </div>
+          <div>
+            <label for="engOtaLabel" id="engOtaLabel">OTA 수수료</label>
+            <select id="engOta">
+              <option value="10">10%</option>
+              <option value="12.5" selected>12.5%</option>
+              <option value="15">15%</option>
+            </select>
+          </div>
+        </div>
+
+        <button class="btn-primary" id="engCalcBtn" type="button">최적 할인가 계산하기</button>
+        <p class="board-note" style="margin-top:8px;">요일은 지금 시각을 자동 반영합니다. 오늘 비가 오거나 현장 상황이 다르면 날씨·요일을 직접 바꿔 주세요.</p>
+
+        <div id="engResult" class="hidden" style="margin-top:14px;">
+          <div class="price-hero">
+            <div>
+              <div class="lab">오늘 최적 추천가</div>
+              <div class="big" id="engPriceOut">-</div>
+              <div class="sell" id="engSellOut">-</div>
+            </div>
+            <div class="off" id="engOffOut">-</div>
+          </div>
+
+          <div class="grid-3">
+            <div class="stat-box"><div class="k">추가 순이익<br/>(폐기 대비)</div><div class="v" id="engNetOut">-</div></div>
+            <div class="stat-box"><div class="k">OTA 대비<br/>수수료 절감</div><div class="v" id="engFeeSaveOut">-</div></div>
+            <div class="stat-box"><div class="k">라스트픽 수수료<br/>(성사 시 5%)</div><div class="v" id="engFeeOut">-</div></div>
+          </div>
+
+          <table class="tiers">
+            <thead><tr><th>판매 전략</th><th>판매가</th><th>예상 판매율</th><th>기대 순이익</th></tr></thead>
+            <tbody id="engTiers"></tbody>
+          </table>
+
+          <div class="result-note" id="engNote"></div>
+          <div class="floor-note" id="engFloor"></div>
+
+          <a class="btn-cta" id="engSellerCta" href="https://docs.google.com/forms/d/e/1FAIpQLSfaH5GOrpN_cEhwPDR5iphAUcLODdTufAHhunTwm8I-BHD9_Q/viewform?usp=pp_url&amp;entry.158018859=%ED%8C%90%EB%A7%A4%EC%9E%90%20%EB%93%B1%EB%A1%9D%20%EC%8B%A0%EC%B2%AD%20%28%EC%B2%AB%203%EA%B1%B4%20%EB%AC%B4%EB%A3%8C%29" target="_blank" rel="noopener">이 가격으로 오늘 등록하기 →</a>
+          <a class="btn-cta ghost" id="engVipCta" href="#plan" style="margin-top:8px;">소비자라면 VIP 알림 패스 보기 →</a>
+        </div>
+
+        <p class="board-note">계산 기준: 업종별 기본 할인율(숙소 35% · 마감 식품 45% · 못난이 30%)에 지역 수요(경주 1.08 · 포항 1.02 · 기타 0.95), 날씨·요일 수요, 남은 시간 압박을 반영합니다. 변동비는 숙소 청소·린넨 20,000원, 식품·농산물은 판매가의 12%로 봅니다. 표시 금액은 기준값에 근거한 추정치이며 실제 판매 결과와 다를 수 있습니다.</p>
       </div>
     </section>
 
@@ -651,13 +772,16 @@
     const tabs = document.querySelectorAll('.tab-btn');
     const sections = {
       board: document.getElementById('tab-board'),
+      engine: document.getElementById('tab-engine'),
       seller: document.getElementById('tab-seller'),
       plan: document.getElementById('tab-plan'),
       guide: document.getElementById('tab-guide')
     };
+    let engDone = false;
     function showTab(key) {
       tabs.forEach(b => b.classList.toggle('active', b.dataset.tab === key));
       Object.keys(sections).forEach(k => sections[k].classList.toggle('hidden', k !== key));
+      if (key === 'engine' && !engDone && typeof engCalculate === 'function') { engCalculate(); engDone = true; }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
     tabs.forEach(btn => btn.addEventListener('click', () => showTab(btn.dataset.tab)));
@@ -735,6 +859,137 @@
     });
     renderDeals();
 
+    /* ---------- 실시간 할인가 엔진 ---------- */
+    const ENG = {
+      stay: { name: '숙소·펜션 공실', unit: '1실 1박', base: 35, sell: 0.45, round: 1000, clean: 20000, feeName: 'OTA 수수료' },
+      cafe: { name: '카페·베이커리 마감', unit: '1세트', base: 45, sell: 0.65, round: 100, varRate: 0.12, feeName: '배달·중개 수수료' },
+      farm: { name: '농산물 못난이', unit: '1상자', base: 30, sell: 0.55, round: 500, varRate: 0.12, feeName: '중간 유통 수수료' }
+    };
+    const ENG_REGION = {
+      gj: { name: '경주', d: 1.08 },
+      ph: { name: '포항', d: 1.02 },
+      etc: { name: '기타 지역', d: 0.95 }
+    };
+    const ENG_COND = {
+      sw: { name: '맑음·평월', d: 1.00 },
+      sW: { name: '맑음·주말', d: 1.10 },
+      rw: { name: '비·평월', d: 0.88 },
+      rW: { name: '비·주말', d: 0.95 }
+    };
+    const ENG_TIME = {
+      t6: { name: '6시간 이상', add: 0, sb: 0 },
+      t3: { name: '3시간 전', add: 5, sb: 0.06 },
+      t2: { name: '2시간 전', add: 9, sb: 0.12 },
+      t1: { name: '1시간 전', add: 14, sb: 0.20 },
+      t0: { name: '마감 30분 전', add: 18, sb: 0.26 }
+    };
+    const ENG_FEE = 0.05;
+    let engType = 'stay';
+    let engRegionKey = 'gj';
+
+    function engVarCost(price, cfg) { return cfg.clean ? cfg.clean : price * cfg.varRate; }
+    function engNetAt(price, sell, cfg) { return Math.max(0, price - engVarCost(price, cfg)) * sell; }
+    function engPriceOf(base, disc, cfg) {
+      const p = base * (1 - disc / 100);
+      return Math.max(cfg.round, Math.round(p / cfg.round) * cfg.round);
+    }
+
+    function engCalculate() {
+      const cfg = ENG[engType];
+      const base = Math.max(1000, Number(document.getElementById('engPrice').value) || 0);
+      const region = ENG_REGION[engRegionKey];
+      const cond = ENG_COND[document.getElementById('engCond').value];
+      const t = ENG_TIME[document.getElementById('engTime').value];
+      const otaPct = Number(document.getElementById('engOta').value) || 12.5;
+
+      const demand = region.d * cond.d;
+      const minPrice = cfg.clean ? Math.ceil((cfg.clean / (1 - ENG_FEE)) / cfg.round) * cfg.round : cfg.round;
+      const minDisc = Math.min(78, Math.max(15, (1 - minPrice / base) * 100));
+      const disc = Math.min(minDisc, Math.max(15, Math.min(78, cfg.base - (demand - 1) * 18 + t.add)));
+      const sell = Math.max(0.15, Math.min(0.95, cfg.sell * demand + t.sb));
+      const price = engPriceOf(base, disc, cfg);
+      const fee = price * ENG_FEE;
+      const net = engNetAt(price, sell, cfg);
+      const otaFee = base * otaPct / 100;
+      const feeSave = Math.max(0, otaFee - fee);
+
+
+      document.getElementById('engPriceOut').textContent = won(price);
+      document.getElementById('engOffOut').textContent = '-' + Math.round((1 - price / base) * 100) + '%';
+      document.getElementById('engSellOut').textContent = '예상 판매율 ' + Math.round(sell * 100) + '% · ' + region.name + ' · ' + cond.name + ' · ' + t.name;
+      document.getElementById('engNetOut').textContent = won(net);
+      document.getElementById('engFeeSaveOut').textContent = won(feeSave);
+      document.getElementById('engFeeOut').textContent = won(fee);
+
+      const tiers = [
+        { key: 'fast', label: '빠른 소진', d: Math.max(15, Math.min(minDisc, disc + 8)), s: Math.min(0.95, sell + 0.12) },
+        { key: 'rec', label: '추천 (오늘 기본)', d: disc, s: sell },
+        { key: 'profit', label: '수익 우선', d: Math.max(15, disc - 7), s: Math.max(0.15, sell - 0.12) }
+      ];
+      document.getElementById('engTiers').innerHTML = tiers.map(x => {
+        const p = engPriceOf(base, x.d, cfg);
+        const n = engNetAt(p, x.s, cfg);
+        return '<tr class="' + (x.key === 'rec' ? 'rec' : '') + '">' +
+          '<td>' + x.label + '<small>-' + Math.round((1 - p / base) * 100) + '%</small></td>' +
+          '<td>' + won(p) + '</td>' +
+          '<td>' + Math.round(x.s * 100) + '%</td>' +
+          '<td>' + won(n) + '</td></tr>';
+      }).join('');
+
+      document.getElementById('engNote').innerHTML =
+        cfg.name + ' <b>' + cfg.unit + '</b> 정상가 ' + won(base) + '을 오늘 <b>' + won(price) + '</b>에 내놓으면 예상 판매율 <b>' + mathRoundPct(sell) + '%</b>입니다. ' +
+        '폐기·공실이면 회수 0원이니 기대 추가 순이익은 <b>' + won(net) + '</b>이고, ' +
+        (cfg.clean ? '하루 3실이면 약 ' + won(net * 3) + '입니다.' : '하루 10세트면 약 ' + won(net * 10) + '입니다.');
+
+      document.getElementById('engFloor').innerHTML = cfg.clean
+        ? '마지노선 ' + won(minPrice) + ' — 이 아래로는 청소·린넨 ' + won(cfg.clean) + '와 수수료 5%를 빼면 남는 게 없습니다.'
+        : '마지노선 — 판매가의 12%(포장·결제)와 수수료 5%를 빼고 남는 선입니다. 78%를 넘는 할인은 남는 게 거의 없습니다.';
+
+      const saveMsg = '정상가를 ' + cfg.feeName + ' ' + otaPct + '%로 팔면 수수료 ' + won(otaFee) + '이지만, 이 가격이면 ' + won(fee) + '으로 ' + won(feeSave) + ' 적습니다.';
+      document.getElementById('engFeeSaveOut').title = saveMsg;
+      if (cfg.clean) {
+        document.getElementById('engNote').innerHTML += '<br/><span style="color:#9fb2a2;font-size:12px;">' + saveMsg + ' 다만 특가라 객실 단가는 낮아지니, 공실로 남기는 것과 비교해 판단하세요.</span>';
+      }
+
+      const typeMap = { stay: '숙소·펜션 당일 빈방', cafe: '마감 임박 식품 (카페·식당·베이커리)', farm: '못난이 농산물 (농가·산지유통)' };
+      const ctas = document.getElementById('engSellerCta');
+      const href = ctas.getAttribute('href').split('&entry.647248359=')[0];
+      ctas.href = href + '&entry.647248359=' + encodeURIComponent(typeMap[engType]);
+
+      document.getElementById('engResult').classList.remove('hidden');
+    }
+
+    function mathRoundPct(v) { return Math.round(v * 100); }
+
+    document.querySelectorAll('#engType .pill').forEach(p => {
+      p.addEventListener('click', () => {
+        document.querySelectorAll('#engType .pill').forEach(x => x.classList.remove('active'));
+        p.classList.add('active');
+        engType = p.dataset.et;
+        document.getElementById('engOtaLabel').textContent = ENG[engType].feeName;
+        if (!document.getElementById('engResult').classList.contains('hidden')) engCalculate();
+      });
+    });
+    document.querySelectorAll('#engRegion .pill').forEach(p => {
+      p.addEventListener('click', () => {
+        document.querySelectorAll('#engRegion .pill').forEach(x => x.classList.remove('active'));
+        p.classList.add('active');
+        engRegionKey = p.dataset.er;
+        if (!document.getElementById('engResult').classList.contains('hidden')) engCalculate();
+      });
+    });
+    document.getElementById('engCalcBtn').addEventListener('click', engCalculate);
+
+    (function initLiveChip() {
+      const d = new Date();
+      const names = ['일', '월', '화', '수', '목', '금', '토'];
+      const hh = String(d.getHours()).padStart(2, '0');
+      const mm = String(d.getMinutes()).padStart(2, '0');
+      const weekend = d.getDay() === 0 || d.getDay() === 6;
+      document.getElementById('liveChip').textContent = '지금 ' + names[d.getDay()] + '요일 ' + hh + ':' + mm + ' · ' + (weekend ? '주말' : '평일') + ' 자동 반영';
+      if (weekend) document.getElementById('engCond').value = 'sW';
+    })();
+
     /* ---------- 소비자 절약 계산기 ---------- */
     document.getElementById('calcSaveBtn').addEventListener('click', () => {
       const uses = Math.max(0, Number(document.getElementById('uses').value) || 0);
@@ -811,6 +1066,12 @@
       document.getElementById('lossResult').classList.remove('hidden');
       document.getElementById('sellerCta').href = SELLER_URL + '&entry.647248359=' + encodeURIComponent(TYPE_LABEL[selType]);
     });
+
+    /* ---------- 해시로 바로 열기 (#engine 등) ---------- */
+    (function openFromHash() {
+      const h = (location.hash || '').replace('#', '');
+      if (h && sections[h]) showTab(h);
+    })();
 
     /* ---------- 결제 링크: PC에서는 안내 ---------- */
     (function () {
