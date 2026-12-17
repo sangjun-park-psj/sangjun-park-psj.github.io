@@ -906,7 +906,8 @@
       const demand = region.d * cond.d;
       const minPrice = cfg.clean ? Math.ceil((cfg.clean / (1 - ENG_FEE)) / cfg.round) * cfg.round : cfg.round;
       const minDisc = Math.min(78, Math.max(15, (1 - minPrice / base) * 100));
-      const disc = Math.min(minDisc, Math.max(15, Math.min(78, cfg.base - (demand - 1) * 18 + t.add)));
+      const rawDisc = Math.max(15, Math.min(78, cfg.base - (demand - 1) * 18 + t.add));
+      const disc = Math.min(minDisc, rawDisc);
       const sell = Math.max(0.15, Math.min(0.95, cfg.sell * demand + t.sb));
       const price = engPriceOf(base, disc, cfg);
       const fee = price * ENG_FEE;
@@ -942,9 +943,10 @@
         '폐기·공실이면 회수 0원이니 기대 추가 순이익은 <b>' + won(net) + '</b>이고, ' +
         (cfg.clean ? '하루 3실이면 약 ' + won(net * 3) + '입니다.' : '하루 10세트면 약 ' + won(net * 10) + '입니다.');
 
-      document.getElementById('engFloor').innerHTML = cfg.clean
+      document.getElementById('engFloor').innerHTML = (cfg.clean
         ? '마지노선 ' + won(minPrice) + ' — 이 아래로는 청소·린넨 ' + won(cfg.clean) + '과 수수료 5%를 빼면 남는 게 없습니다.'
-        : '마지노선 — 판매가의 12%(포장·결제)와 수수료 5%를 빼고 남는 선입니다. 78%를 넘는 할인은 남는 게 거의 없습니다.';
+        : '마지노선 — 판매가의 12%(포장·결제)와 수수료 5%를 빼고 남는 선입니다. 78%를 넘는 할인은 남는 게 거의 없습니다.')
+        + (rawDisc > minDisc + 0.5 ? '<br/>정상가가 낮아 할인폭이 마지노선(' + won(minPrice) + ')에 맞춰졌습니다. 이 이상 내리면 팔수록 손해입니다.' : '');
 
       const saveMsg = '정상가를 ' + cfg.feeName + ' ' + otaPct + '%로 팔면 수수료 ' + won(otaFee) + '이지만, 이 가격이면 ' + won(fee) + '으로 ' + won(feeSave) + ' 적습니다.';
       document.getElementById('engFeeSaveOut').title = saveMsg;
