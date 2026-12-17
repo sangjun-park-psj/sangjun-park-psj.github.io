@@ -1,9 +1,9 @@
 /* 트립세이브(TripSave) 오프라인 캐시 서비스워커 */
-const CACHE = 'tripsave-v2';
+const CACHE = 'tripsave-v3';
 const ASSETS = [
   '/trip-save/',
   '/trip-save/index.html',
-  '/trip-save/manifest.webmanifest',
+  '/trip-save/manifest.webmanifest?v=2',
   '/trip-save/icon-192.png',
   '/trip-save/icon-512.png',
   '/trip-save/icon-maskable-512.png',
