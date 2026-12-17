@@ -1,5 +1,5 @@
-/* 트립세이브 AI — 오프라인 캐시 서비스워커 */
-const CACHE = 'tripsave-v1';
+/* 트립세이브(TripSave) 오프라인 캐시 서비스워커 */
+const CACHE = 'tripsave-v2';
 const ASSETS = [
   '/trip-save/',
   '/trip-save/index.html',
