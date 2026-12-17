@@ -871,9 +871,9 @@
       etc: { name: '기타 지역', d: 0.95 }
     };
     const ENG_COND = {
-      sw: { name: '맑음·평월', d: 1.00 },
+      sw: { name: '맑음·평일', d: 1.00 },
       sW: { name: '맑음·주말', d: 1.10 },
-      rw: { name: '비·평월', d: 0.88 },
+      rw: { name: '비·평일', d: 0.88 },
       rW: { name: '비·주말', d: 0.95 }
     };
     const ENG_TIME = {
@@ -884,6 +884,7 @@
       t0: { name: '마감 30분 전', add: 18, sb: 0.26 }
     };
     const ENG_FEE = 0.05;
+    const ENG_DEFAULT_PRICE = { stay: 120000, cafe: 8000, farm: 20000 };
     let engType = 'stay';
     let engRegionKey = 'gj';
 
@@ -942,7 +943,7 @@
         (cfg.clean ? '하루 3실이면 약 ' + won(net * 3) + '입니다.' : '하루 10세트면 약 ' + won(net * 10) + '입니다.');
 
       document.getElementById('engFloor').innerHTML = cfg.clean
-        ? '마지노선 ' + won(minPrice) + ' — 이 아래로는 청소·린넨 ' + won(cfg.clean) + '와 수수료 5%를 빼면 남는 게 없습니다.'
+        ? '마지노선 ' + won(minPrice) + ' — 이 아래로는 청소·린넨 ' + won(cfg.clean) + '과 수수료 5%를 빼면 남는 게 없습니다.'
         : '마지노선 — 판매가의 12%(포장·결제)와 수수료 5%를 빼고 남는 선입니다. 78%를 넘는 할인은 남는 게 거의 없습니다.';
 
       const saveMsg = '정상가를 ' + cfg.feeName + ' ' + otaPct + '%로 팔면 수수료 ' + won(otaFee) + '이지만, 이 가격이면 ' + won(fee) + '으로 ' + won(feeSave) + ' 적습니다.';
@@ -966,6 +967,8 @@
         document.querySelectorAll('#engType .pill').forEach(x => x.classList.remove('active'));
         p.classList.add('active');
         engType = p.dataset.et;
+        const pe = document.getElementById('engPrice');
+        if (Object.values(ENG_DEFAULT_PRICE).indexOf(Number(pe.value)) >= 0) pe.value = ENG_DEFAULT_PRICE[engType];
         document.getElementById('engOtaLabel').textContent = ENG[engType].feeName;
         if (!document.getElementById('engResult').classList.contains('hidden')) engCalculate();
       });
