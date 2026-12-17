@@ -648,5 +648,48 @@
     navigator.serviceWorker.register('/trip-save/sw.js', { scope: '/trip-save/' }).catch(function () {});
   }
 </script>
+
+<!-- OWNER_PASS_START -->
+<style>
+#ownerPassBadge{position:fixed;left:12px;bottom:14px;z-index:9999;display:none;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;background:#0f172a;color:#fef08a;border:1px solid rgba(250,204,21,.45);font-size:12px;font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,.28);font-family:inherit}
+#ownerPassBadge button{background:none;border:none;color:#cbd5e1;cursor:pointer;font-size:11px;padding:0 2px}
+#ownerPassTrigger{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:999px;border:1px solid currentColor;opacity:.55;background:none;color:inherit;font-size:11px;cursor:pointer}
+#ownerPassTrigger:hover{opacity:1}
+</style>
+<div id="ownerPassBadge"><span>👑 대표자 전체 열람 모드</span><button type="button" onclick="localStorage.removeItem('makri_owner_pass');location.reload()">해제</button></div>
+<script>
+(function(){
+  try{
+    var p=new URLSearchParams(location.search);
+    if(p.get('owner')==='0615'){
+      localStorage.setItem('makri_owner_pass','0615');
+      if(history.replaceState){
+        p.delete('owner');
+        var q=p.toString();
+        history.replaceState(null,'',location.pathname+(q?'?'+q:'')+location.hash);
+      }
+    }
+    var active=localStorage.getItem('makri_owner_pass')==='0615';
+    var badge=document.getElementById('ownerPassBadge');
+    if(active&&badge){badge.style.display='inline-flex';document.documentElement.dataset.ownerPass='1';}
+    var footer=document.querySelector('footer');
+    if(footer&&!document.getElementById('ownerPassTrigger')){
+      var btn=document.createElement('button');
+      btn.id='ownerPassTrigger';
+      btn.type='button';
+      btn.textContent=active?'대표자 패스 활성':'대표자 열람';
+      btn.onclick=function(){
+        if(localStorage.getItem('makri_owner_pass')==='0615'){alert('이미 대표자 전체 열람 모드가 켜져 있어요.');return;}
+        var v=prompt('대표자 확인 코드 4자리를 입력해 주세요.');
+        if(v==='0615'){localStorage.setItem('makri_owner_pass','0615');location.reload();}
+        else if(v!==null){alert('코드가 맞지 않습니다.');}
+      };
+      footer.appendChild(btn);
+    }
+  }catch(e){}
+})();
+</script>
+<!-- OWNER_PASS_END -->
+
 </body>
 </html>
