@@ -1,0 +1,43 @@
+{
+  "name": "옥션키 AUCTIONKEY — 경매 낙찰을 여는 열쇠",
+  "short_name": "옥션키",
+  "description": "법원경매 매수신청대리(대리입찰)를 스마트폰 하나로. 입찰가 오기입 방지 계산기, 보증금 자동 계산, 전국 매수신청대리인 파트너, 6단계 진행 추적.",
+  "lang": "ko-KR",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0B132B",
+  "theme_color": "#0B132B",
+  "categories": ["business", "finance", "productivity"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-192-maskable.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    {
+      "name": "대리입찰 신청",
+      "short_name": "입찰신청",
+      "description": "모바일 원스톱 대리입찰 신청",
+      "url": "./#request",
+      "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "입찰가·보증금 계산기",
+      "short_name": "계산기",
+      "description": "입찰가 오기입 방지 및 보증금 자동 계산",
+      "url": "./#calc",
+      "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "사건 진행 조회",
+      "short_name": "사건조회",
+      "description": "6단계 진행 타임라인 조회",
+      "url": "./#track",
+      "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}

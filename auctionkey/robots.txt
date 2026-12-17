@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# 배포 후 사이트맵 주소로 교체하세요.
+# Sitemap: https://sangjun-park-psj.github.io/auctionkey/sitemap.xml
