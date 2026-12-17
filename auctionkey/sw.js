@@ -4,7 +4,7 @@
    · 전략: HTML은 네트워크 우선 → 실패 시 캐시, 그 밖의 파일은 캐시 우선
    · 내용을 바꿔 배포할 때는 CACHE_NAME 뒤 숫자를 올려 주세요.
    ============================================================ */
-const CACHE_NAME = 'auctionkey-v2';
+const CACHE_NAME = 'auctionkey-v3';
 const PRECACHE = [
   './',
   './index.html',

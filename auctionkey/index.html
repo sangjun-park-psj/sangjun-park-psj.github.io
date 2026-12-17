@@ -119,6 +119,9 @@ p{margin:0}
 .btn--block{width:100%}
 .btn[disabled]{opacity:.45;cursor:not-allowed;box-shadow:none}
 .hdr .btn{padding:11px 19px;font-size:14px}
+.hdr .inst-btn{margin-right:10px;background:transparent;color:#E9D49A;border:1px solid rgba(212,175,55,.5)}
+.hdr .inst-btn:hover{background:rgba(212,175,55,.12);border-color:var(--gold);color:#FFF3D6}
+@media (max-width:1180px){.hdr .inst-btn{display:none}}
 .nav-toggle{display:none}
 
 /* ---------- 모바일 드로어 ---------- */
@@ -131,6 +134,8 @@ p{margin:0}
 .mnav a{color:#D3DAE8;font-size:15px;font-weight:700;padding:13px 4px;border-bottom:1px solid rgba(255,255,255,.07)}
 .mnav a:last-of-type{border-bottom:0}
 .mnav .btn,.mnav a.btn{margin-top:12px;justify-content:center;border-bottom:0;color:#231A05;font-size:15px}
+.mnav .mnav-inst{justify-content:center;border-bottom:0;color:#fff;font-size:15px;background:transparent;border:1px solid rgba(212,175,55,.5)}
+.mnav .mnav-inst:hover{border-color:var(--gold);color:#FFF3D6}
 @media (min-width:821px){.mnav{display:none!important}}
 
 /* ---------- 히어로 ---------- */
@@ -457,6 +462,9 @@ table.cmp-t{width:100%;border-collapse:collapse;min-width:760px}
 .ftr-links{display:flex;gap:16px;flex-wrap:wrap;margin-top:18px}
 .ftr-links a,.ftr-links button{font-size:12px;color:#9AA6BC;font-weight:700;background:none;border:0;padding:0;cursor:pointer;font-family:inherit}
 .ftr-links a:hover,.ftr-links button:hover{color:var(--gold-2)}
+.ftr-inst{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:11px 18px;border-radius:999px;border:1px solid rgba(212,175,55,.45);background:rgba(212,175,55,.1);color:#E9D49A;font-size:13px;font-weight:800;font-family:inherit;cursor:pointer}
+.ftr-inst:hover{background:rgba(212,175,55,.2);border-color:var(--gold);color:#FFF3D6}
+.ftr-inst-note{font-size:11px;color:#6B7791;margin-top:8px;line-height:1.6}
 .ftr-bot{padding-top:20px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:11px;color:#5E6A82}
 
 /* ---------- 모바일 하단 네비 ---------- */
@@ -566,6 +574,7 @@ table.cmp-t{width:100%;border-collapse:collapse;min-width:760px}
       <a href="#track" data-spy="track">사건조회</a>
       <a href="#partner" data-spy="partner">파트너가입</a>
     </nav>
+    <button type="button" class="btn inst-btn" id="installBtn" aria-label="앱으로 설치하기">📱 앱으로 설치하기</button>
     <a class="btn btn--gold" href="#request">대리입찰 신청</a>
     <button class="nav-toggle" id="navToggle" aria-label="메뉴 열기">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/></svg>
@@ -579,6 +588,7 @@ table.cmp-t{width:100%;border-collapse:collapse;min-width:760px}
   <a href="#request">대리입찰 신청</a>
   <a href="#track">사건 진행 조회</a>
   <a href="#partner">파트너 가입</a>
+  <button type="button" class="btn mnav-inst" id="installBtnM">📱 앱으로 설치하기</button>
   <a class="btn btn--gold" href="#request">대리입찰 신청하기</a>
 </nav>
 
@@ -601,7 +611,7 @@ table.cmp-t{width:100%;border-collapse:collapse;min-width:760px}
         <a class="btn btn--ghost" href="#calc">보증금 먼저 계산해 보기</a>
       </div>
       <div class="hero-trust">
-        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 3v6c0 5-3.6 8-8 9-4.4-1-8-4-8-9V6l8-3Z" stroke-linejoin="round"/></svg>최대 5억 공제보험</div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 3v6c0 5-3.6 8-8 9-4.4-1-8-4-8-9V6l8-3Z" stroke-linejoin="round"/></svg>법정 공제보험 의무 가입 (개인 2억·법인 4억 원 이상)</div>
         <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h16M6 20V9m12 11V9M3 9l9-5 9 5H3Z" stroke-linejoin="round"/></svg>전국 62개 본원·지원</div>
         <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2.5" width="12" height="19" rx="2.6"/><path d="M11 19h2" stroke-linecap="round"/></svg>PC 없이 100% 모바일</div>
         <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M5 8l7-5 7 5M5 8v8l7 5 7-5V8" stroke-linejoin="round"/></svg>중복사건 원천차단</div>
@@ -748,7 +758,7 @@ table.cmp-t{width:100%;border-collapse:collapse;min-width:760px}
       <div class="safety-card"><div class="num">02</div><h4>보증금 자동 계산</h4><p>일반 10% / 재매각 20%를 자동 산출. 입금액 부족으로 입찰이 무효가 되는 일을 막습니다.</p></div>
       <div class="safety-card"><div class="num">03</div><h4>중복사건 원천차단</h4><p>접수 즉시 사건번호를 잠급니다. 다른 대리인이 같은 사건에 중복 접수되지 않습니다.</p></div>
       <div class="safety-card"><div class="num">04</div><h4>등록번호 검증</h4><p>매수신청대리인 등록번호와 관할 법원을 확인한 파트너에게만 의뢰를 배정합니다.</p></div>
-      <div class="safety-card"><div class="num">05</div><h4>최대 5억 공제보험</h4><p>손해배상 공제보험 가입액을 공개합니다. 2억·5억 가입 파트너를 구분해 보여 드립니다.</p></div>
+      <div class="safety-card"><div class="num">05</div><h4>법정 공제보험 의무 가입</h4><p>개인 2억 원·법인 4억 원 이상 가입이 법정 의무입니다(매수신청대리인 등록 규칙 제13조). 파트너의 실제 가입액을 그대로 공개하고, 증액 가입은 따로 표시합니다.</p></div>
       <div class="safety-card"><div class="num">06</div><h4>서류 누락 차단</h4><p>자동 생성 위임장 인감 날인과 인감증명서 원본의 등기우편 도착을 체크리스트로 추적해 매각기일 당일 누락을 막습니다.</p></div>
       <div class="safety-card"><div class="num">07</div><h4>입찰가 암호화 서명</h4><p>제출한 입찰가는 서명 후 변경되지 않습니다. 구두로 금액이 바뀌는 일이 없습니다.</p></div>
       <div class="safety-card"><div class="num">08</div><h4>결과·영수증 즉시 전달</h4><p>개찰 결과와 입찰 영수증 사진, 미낙찰 시 보증금 반환 진행까지 추적해 알려 드립니다.</p></div>
@@ -1082,7 +1092,7 @@ table.cmp-t{width:100%;border-collapse:collapse;min-width:760px}
           <tr><th>임장 + 입찰 조립식 플랜</th><td>△</td><td>△</td><td>△</td><td class="mute">—</td><td class="ours"><span class="tick">✓</span> 4종</td></tr>
           <tr><th>서류 준비 방식</th><td>PC 필요</td><td>모바일</td><td>모바일</td><td>PC·방문</td><td class="ours">등기우편 + 모바일 체크리스트</td></tr>
           <tr><th>전국 매수신청대리인 파트너</th><td class="mute">—</td><td class="mute">—</td><td class="mute">—</td><td class="mute">—</td><td class="ours"><span class="tick">✓</span> 법원별 배정</td></tr>
-          <tr><th>공제보험 한도 공개</th><td>△</td><td>△</td><td class="mute">—</td><td class="mute">—</td><td class="ours">최대 5억</td></tr>
+          <tr><th>공제보험 한도 공개</th><td>△</td><td>△</td><td class="mute">—</td><td class="mute">—</td><td class="ours">법정 의무가입 (2억·4억)</td></tr>
           <tr><th>중복사건 차단</th><td class="mute">—</td><td class="mute">—</td><td>△</td><td class="mute">—</td><td class="ours"><span class="tick">✓</span> 원천차단</td></tr>
           <tr><th>진행 타임라인</th><td>△</td><td class="mute">—</td><td>△</td><td class="mute">—</td><td class="ours"><span class="tick">✓</span> 6단계</td></tr>
         </tbody>
@@ -1119,7 +1129,7 @@ table.cmp-t{width:100%;border-collapse:collapse;min-width:760px}
           <dl>
             <div><dt>등록번호</dt><dd>대구지방법원 매수신청대리인 제12-24-9호</dd></div>
             <div><dt>활동 법원</dt><dd>포항 · 경주 · 대구 · 경북</dd></div>
-            <div><dt>공제보험</dt><dd>5억 원</dd></div>
+            <div><dt>공제보험</dt><dd>매수신청대리 공제 2억 원 이상 (법정 의무가입 완료)</dd></div>
             <div><dt>전문 분야</dt><dd>주택 · 농지 · 주택연금</dd></div>
           </dl>
           <div class="ok">
@@ -1134,7 +1144,7 @@ table.cmp-t{width:100%;border-collapse:collapse;min-width:760px}
 
       <form class="pform" id="partnerForm" novalidate>
         <h4>파트너 가입 신청</h4>
-        <p class="sub">등록번호와 공제보험 가입액 확인 후 영업일 2일 이내에 안내드립니다.</p>
+        <p class="sub">등록번호와 공제보험 가입액(법정 기준 개인 2억·법인 4억 원 이상) 확인 후 영업일 2일 이내에 안내드립니다.</p>
 
         <div class="grid2">
           <div class="field">
@@ -1167,9 +1177,10 @@ table.cmp-t{width:100%;border-collapse:collapse;min-width:760px}
             <label for="pIns">손해배상 공제보험</label>
             <div class="input-wrap">
               <select id="pIns">
-                <option value="2억 원 이상">2억 원 이상</option>
-                <option value="5억 원 이상" selected>5억 원 이상</option>
-                <option value="가입 준비 중 (증빙 추후 제출)">가입 준비 중</option>
+                <option value="2억 원 (법정 최소 의무)" selected>2억 원 (법정 최소 의무)</option>
+                <option value="3억 원">3억 원</option>
+                <option value="4억 원 (법인 의무)">4억 원 (법인 의무)</option>
+                <option value="5억 원 이상">5억 원 이상</option>
               </select>
             </div>
           </div>
@@ -1236,6 +1247,10 @@ table.cmp-t{width:100%;border-collapse:collapse;min-width:760px}
         <div class="a">민사집행법이 정한 매수신청대리인 제도에 따라, 법원에 등록된 공인중개사·변호사·법무사 등이 매수신청을 대리할 수 있습니다. 옥션키는 등록번호가 확인된 대리인에게만 의뢰를 배정하고, 등록 정보를 파트너 카드에 표시합니다.</div>
       </details>
       <details>
+        <summary>공제보험은 얼마나 가입되어 있나요?</summary>
+        <div class="a">매수신청대리인은 「공인중개사의 매수신청대리인 등록 등에 관한 규칙」 제13조에 따라 손해배상 공제보험(보증보험·공탁 포함)에 의무 가입합니다. 법정 기준은 <b>개인 개업공인중개사 2억 원 이상, 법인 4억 원 이상</b>이며, 분사무소를 두는 법인은 분사무소마다 2억 원 이상을 더 설정해야 합니다. 옥션키는 확인한 파트너의 가입 금액을 카드에 그대로 표시하고, 법정 기준보다 증액해 가입한 파트너는 그 금액을 함께 적습니다.</div>
+      </details>
+      <details>
         <summary>매각기일 며칠 전까지 신청해야 하나요?</summary>
         <div class="a">매각기일 3일 전 18시까지 접수합니다. 서류 검증과 보증금 입금 시간을 확보하기 위한 기준이며, 이후 접수는 다음 기일 또는 다른 물건으로 안내드립니다.</div>
       </details>
@@ -1278,6 +1293,8 @@ table.cmp-t{width:100%;border-collapse:collapse;min-width:760px}
           <span>대구지방법원 매수신청대리인 등록 제12-24-9호</span>
           <span>상담·접수는 페이지 내 신청서로만 받습니다.</span>
         </div>
+        <button type="button" class="ftr-inst" id="installBtnF">📱 앱으로 설치하기</button>
+        <p class="ftr-inst-note">홈 화면에 추가하면 앱처럼 전체 화면으로 열립니다.</p>
       </div>
       <div>
         <div style="font-size:12px;font-weight:800;color:#C6D0E2;letter-spacing:.06em;margin-bottom:12px">바로가기</div>
@@ -1945,6 +1962,60 @@ table.cmp-t{width:100%;border-collapse:collapse;min-width:760px}
   });
 
   /* ---------- 서비스 워커 ---------- */
+  /* ---------- 웹앱(PWA) 설치 ---------- */
+  var installPrompt = null;
+  function isStandaloneMode(){
+    return (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) ||
+      window.navigator.standalone === true;
+  }
+  function installGuideHtml(){
+    var ua = navigator.userAgent || "";
+    var isIOS = /iPad|iPhone|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    var isAndroid = /Android/.test(ua);
+    var isSamsung = /SamsungBrowser/.test(ua);
+    var head = "<b style=\"display:block;color:#0B132B;font-size:13.5px;margin-bottom:8px\">10초면 끝납니다</b>";
+    if(isStandaloneMode()){
+      return head + "이미 앱으로 설치되어 실행 중입니다. 홈 화면의 <b>옥션키</b> 아이콘으로 바로 열 수 있어요.";
+    }
+    if(isIOS){
+      return head + "① Safari 하단 <b>공유 버튼</b>(네모 위 화살표)을 누릅니다.<br>② 목록에서 <b>홈 화면에 추가</b>를 고릅니다.<br>③ 오른쪽 위 <b>추가</b>를 누르면 홈 화면에 옥션키가 생깁니다.";
+    }
+    if(isSamsung){
+      return head + "① 삼성 인터넷 하단 <b>≡ 메뉴</b>를 누릅니다.<br>② <b>페이지 추가</b> → <b>홈 화면</b>을 고릅니다.<br>③ <b>추가</b>를 누르면 끝입니다.";
+    }
+    if(isAndroid){
+      return head + "① 크롬 오른쪽 위 <b>⋮ 메뉴</b>를 누릅니다.<br>② <b>앱 설치</b>(또는 <b>홈 화면에 추가</b>)를 고릅니다.<br>③ <b>설치</b>를 누르면 끝입니다.";
+    }
+    return head + "① 크롬·엣지 주소창 오른쪽의 <b>설치 아이콘</b>을 누르거나 브라우저 메뉴에서 <b>앱 설치</b>를 고릅니다.<br>② <b>설치</b>를 누르면 앱처럼 열립니다.";
+  }
+  function requestInstall(){
+    if(installPrompt){
+      installPrompt.prompt();
+      installPrompt.userChoice.then(function(res){
+        if(res && res.outcome === "accepted"){ toast("설치를 시작했습니다. 홈 화면에서 옥션키를 여세요."); }
+        installPrompt = null;
+      }).catch(function(){ installPrompt = null; });
+      return;
+    }
+    $("#infoTitle").textContent = "홈 화면에 앱으로 추가하기";
+    $("#infoBody").innerHTML = installGuideHtml();
+    openModal("#infoModal");
+  }
+  ["#installBtn", "#installBtnM", "#installBtnF"].forEach(function(sel){
+    var el = $(sel);
+    if(!el) return;
+    if(isStandaloneMode()){ el.style.display = "none"; return; }
+    el.addEventListener("click", requestInstall);
+  });
+  window.addEventListener("beforeinstallprompt", function(e){
+    e.preventDefault();
+    installPrompt = e;
+  });
+  window.addEventListener("appinstalled", function(){
+    installPrompt = null;
+    toast("옥션키가 홈 화면에 추가되었습니다.");
+  });
+
   if("serviceWorker" in navigator && location.protocol.indexOf("http") === 0){
     window.addEventListener("load", function(){
       navigator.serviceWorker.register("sw.js").catch(function(){});
