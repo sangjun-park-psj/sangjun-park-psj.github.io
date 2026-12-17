@@ -497,7 +497,7 @@
 
           <div class="grid-3">
             <div class="stat-box"><div class="k">추가 순이익<br/>(폐기 대비)</div><div class="v" id="engNetOut">-</div></div>
-            <div class="stat-box"><div class="k">OTA 대비<br/>수수료 절감</div><div class="v" id="engFeeSaveOut">-</div></div>
+            <div class="stat-box"><div class="k" id="engFeeSaveLabel">OTA 대비<br/>수수료 절감</div><div class="v" id="engFeeSaveOut">-</div></div>
             <div class="stat-box"><div class="k">라스트픽 수수료<br/>(성사 시 5%)</div><div class="v" id="engFeeOut">-</div></div>
           </div>
 
@@ -948,9 +948,11 @@
 
       const saveMsg = '정상가를 ' + cfg.feeName + ' ' + otaPct + '%로 팔면 수수료 ' + won(otaFee) + '이지만, 이 가격이면 ' + won(fee) + '으로 ' + won(feeSave) + ' 적습니다.';
       document.getElementById('engFeeSaveOut').title = saveMsg;
-      if (cfg.clean) {
-        document.getElementById('engNote').innerHTML += '<br/><span style="color:#9fb2a2;font-size:12px;">' + saveMsg + ' 다만 특가라 객실 단가는 낮아지니, 공실로 남기는 것과 비교해 판단하세요.</span>';
-      }
+      document.getElementById('engFeeSaveLabel').innerHTML = cfg.clean
+        ? 'OTA 대비<br/>수수료 절감'
+        : (engType === 'cafe' ? '배달앱 대비<br/>수수료 절감' : '중간 유통 대비<br/>수수료 절감');
+      document.getElementById('engNote').innerHTML += '<br/><span style="color:#9fb2a2;font-size:12px;">' + saveMsg +
+        (cfg.clean ? ' 다만 특가라 객실 단가는 낮아지니, 공실로 남기는 것과 비교해 판단하세요.' : '') + '</span>';
 
       const typeMap = { stay: '숙소·펜션 당일 빈방', cafe: '마감 임박 식품 (카페·식당·베이커리)', farm: '못난이 농산물 (농가·산지유통)' };
       const ctas = document.getElementById('engSellerCta');
