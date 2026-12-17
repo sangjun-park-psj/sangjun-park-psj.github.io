@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>14일 쿠폰 받기 · 테이블 QR 체험</title>
+<meta name="description" content="테이블 QR을 찍었을 때 고객이 보는 14일 쿠폰 발급 화면입니다. 실제 매장에서는 매장 이름·혜택·유효기간으로 세팅됩니다.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#123c2d">
+<style>
+  :root{
+    --bg:#ece3d4;
+    --shell:#fbf6ed;
+    --surface:#fffdf8;
+    --ink:#17231e;
+    --muted:#647068;
+    --line:rgba(23,35,30,.12);
+    --forest:#123c2d;
+    --forest-2:#1d5a43;
+    --mint:#d9f4e5;
+    --mint-2:#b8e8d1;
+    --coral:#ff6a45;
+    --coral-dark:#d94b27;
+    --peach:#ffe3d7;
+    --sun:#ffd166;
+    --danger:#b53622;
+    --font:"Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,-apple-system,BlinkMacSystemFont,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:var(--font);
+    color:var(--ink);
+    background:
+      radial-gradient(circle at 14% 12%, rgba(255,106,69,.16), transparent 22rem),
+      radial-gradient(circle at 86% 78%, rgba(18,60,45,.16), transparent 24rem),
+      var(--bg);
+    -webkit-font-smoothing:antialiased;
+    line-height:1.55;
+    word-break:keep-all;
+    min-height:100vh;
+  }
+  a{color:inherit}
+  button,input,select{font:inherit}
+  .skip{position:absolute;left:-9999px}
+  .skip:focus{left:12px;top:12px;background:#fff;padding:8px 12px;border-radius:8px;z-index:100}
+
+  .demo-bar{
+    position:sticky;top:0;z-index:30;
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    background:#17231e;color:#fff;text-align:center;
+    font-size:11.5px;font-weight:700;letter-spacing:-.02em;
+    padding:9px 14px;line-height:1.45;
+  }
+  .demo-bar .live{width:6px;height:6px;border-radius:50%;background:var(--coral);flex:none;box-shadow:0 0 0 3px rgba(255,106,69,.22)}
+  .demo-bar strong{color:var(--sun);font-weight:800}
+  .demo-bar a{color:#d9f4e5;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
+
+  .stage{
+    width:100%;display:flex;justify-content:center;
+    padding:26px 16px 40px;
+  }
+  .phone{
+    width:min(100%, 460px);
+    background:var(--shell);
+    border-radius:36px;
+    box-shadow:0 30px 80px rgba(18,60,45,.18), 0 0 0 1px rgba(18,60,45,.10);
+    overflow:hidden;
+    position:relative;
+  }
+  @media(max-width:520px){
+    .stage{padding:0}
+    .phone{width:100%;border-radius:0;box-shadow:none;min-height:calc(100vh - 36px)}
+  }
+
+  /* hero */
+  .hero{
+    background:
+      radial-gradient(circle at 88% 4%, rgba(255,106,69,.45), transparent 13rem),
+      radial-gradient(circle at 0% 100%, rgba(217,244,229,.16), transparent 16rem),
+      var(--forest);
+    color:#fff;
+    padding:24px 22px 68px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero::after{
+    content:"";position:absolute;right:-48px;bottom:-64px;width:180px;height:180px;
+    border:1px solid rgba(255,255,255,.10);border-radius:50%;
+    box-shadow:0 0 0 26px rgba(255,255,255,.035), 0 0 0 52px rgba(255,255,255,.025);
+    pointer-events:none;
+  }
+  .store-line{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    margin-bottom:32px;position:relative;z-index:1;
+  }
+  .store-badge{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.14);padding:6px 10px;border-radius:999px;font-size:10.5px;font-weight:700;color:#e6f6ee;letter-spacing:-.01em}
+  .store-badge .dot{width:6px;height:6px;border-radius:50%;background:var(--sun)}
+  .table-badge{font-size:11px;font-weight:800;color:#ffe2d8;background:rgba(255,106,69,.18);border:1px solid rgba(255,106,69,.26);padding:6px 10px;border-radius:999px;white-space:nowrap}
+  .hero-kicker{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:800;color:var(--mint-2);margin-bottom:10px;letter-spacing:-.01em;position:relative;z-index:1}
+  .hero-kicker::before{content:"";width:16px;height:1px;background:var(--mint-2)}
+  .hero h1{font-size:29px;line-height:1.27;letter-spacing:-.055em;margin:0 0 10px;font-weight:850;position:relative;z-index:1}
+  .hero h1 em{font-style:normal;color:var(--sun)}
+  .hero p{font-size:13px;color:rgba(255,255,255,.70);margin:0;line-height:1.65;letter-spacing:-.02em;position:relative;z-index:1}
+
+  /* progress */
+  .progress{
+    display:flex;align-items:center;justify-content:center;gap:6px;
+    padding:15px 20px 0;font-size:10.5px;font-weight:800;color:var(--muted);
+    letter-spacing:-.01em;
+  }
+  .progress .p-item{display:flex;align-items:center;gap:5px;white-space:nowrap}
+  .progress .p-num{width:19px;height:19px;border-radius:50%;display:grid;place-items:center;background:#e7ddd0;color:#7b827c;font-size:9.5px;font-weight:900;transition:background .2s ease,color .2s ease}
+  .progress .p-item.active{color:var(--ink)}
+  .progress .p-item.active .p-num{background:var(--forest);color:#fff}
+  .progress .p-item.done{color:var(--forest-2)}
+  .progress .p-item.done .p-num{background:var(--mint);color:var(--forest-2)}
+  .progress .p-line{width:14px;height:1px;background:#d8cfc2}
+
+  .content{padding:16px 18px 28px;position:relative;z-index:2}
+  .view{margin-top:-42px}
+  .phone.success-mode .hero,
+  .phone.success-mode .progress{display:none}
+  .phone.success-mode .content{padding-top:26px}
+  .phone.success-mode .view{margin-top:0}
+
+  /* coupon ticket */
+  .ticket{
+    position:relative;
+    background:var(--surface);
+    border:1px solid rgba(23,35,30,.10);
+    border-radius:24px;
+    box-shadow:0 20px 44px rgba(18,60,45,.16);
+    overflow:hidden;
+    margin-bottom:18px;
+  }
+  .ticket-top{padding:20px 20px 16px;position:relative;overflow:hidden}
+  .ticket-top::after{
+    content:"";position:absolute;width:120px;height:120px;border-radius:50%;
+    right:-48px;top:-46px;background:var(--peach);opacity:.8;
+  }
+  .ticket-brand{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:10.5px;font-weight:800;color:var(--muted);margin-bottom:17px;position:relative;z-index:1;letter-spacing:-.01em}
+  .ticket-brand b{color:var(--coral-dark);background:var(--peach);padding:4px 8px;border-radius:999px;font-size:10px}
+  .ticket h2{font-size:25px;line-height:1.27;letter-spacing:-.055em;margin:0 0 8px;position:relative;z-index:1;font-weight:900}
+  .ticket h2 span{color:var(--coral-dark)}
+  .ticket-sub{font-size:12px;color:var(--muted);margin:0;letter-spacing:-.02em;position:relative;z-index:1}
+  .ticket-divider{height:1px;border-top:1px dashed rgba(23,35,30,.20);margin:0 16px;position:relative}
+  .ticket-divider::before,.ticket-divider::after{content:"";position:absolute;top:50%;width:18px;height:18px;border-radius:50%;background:var(--shell);border:1px solid rgba(23,35,30,.10);transform:translateY(-50%)}
+  .ticket-divider::before{left:-26px}
+  .ticket-divider::after{right:-26px}
+  .ticket-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px 17px}
+  .ticket-meta{display:flex;align-items:center;gap:9px}
+  .clock{width:32px;height:32px;border-radius:11px;background:var(--mint);color:var(--forest-2);display:grid;place-items:center;flex:none}
+  .clock svg{width:17px;height:17px}
+  .ticket-meta strong{display:block;font-size:12px;letter-spacing:-.02em;line-height:1.3}
+  .ticket-meta small{display:block;font-size:10px;color:var(--muted);margin-top:2px}
+  .d14{font-size:22px;font-weight:900;letter-spacing:-.05em;color:var(--forest-2);white-space:nowrap}
+  .d14 small{font-size:10px;font-weight:800;color:var(--muted);margin-left:2px;letter-spacing:0}
+
+  /* form */
+  .form-card{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:22px 20px 20px;box-shadow:0 8px 24px rgba(18,60,45,.06)}
+  .form-head{margin-bottom:18px}
+  .form-head h2{font-size:19px;letter-spacing:-.045em;margin:0 0 5px;font-weight:850}
+  .form-head p{font-size:12px;line-height:1.6;color:var(--muted);margin:0;letter-spacing:-.02em}
+  .field{margin-bottom:15px}
+  .field-label{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;font-weight:800;letter-spacing:-.02em;margin-bottom:7px;color:#26342d}
+  .field-label .req{font-size:9.5px;color:var(--coral-dark);background:var(--peach);padding:3px 6px;border-radius:6px;font-weight:800}
+  .input-wrap{position:relative}
+  .input-wrap .leading-ico{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:#8a938d;display:grid;place-items:center;pointer-events:none}
+  .input-wrap .leading-ico svg{width:17px;height:17px}
+  input[type="text"],input[type="tel"]{
+    width:100%;border:1px solid rgba(23,35,30,.15);border-radius:14px;background:#fbf7f0;
+    padding:14px 14px 14px 40px;font-size:16px;font-weight:600;color:var(--ink);
+    outline:none;transition:border-color .18s ease, box-shadow .18s ease, background .18s ease;
+    letter-spacing:-.01em;
+  }
+  input[type="text"]::placeholder,input[type="tel"]::placeholder{color:#a6aca7;font-weight:500}
+  input[type="text"]:focus,input[type="tel"]:focus{border-color:var(--forest-2);background:#fff;box-shadow:0 0 0 3px rgba(29,90,67,.10)}
+  input[aria-invalid="true"]{border-color:var(--danger);background:#fff8f5;box-shadow:0 0 0 3px rgba(181,54,34,.08)}
+  .birthday-row{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .select-wrap{position:relative}
+  .select-wrap select{
+    width:100%;appearance:none;-webkit-appearance:none;border:1px solid rgba(23,35,30,.15);
+    border-radius:14px;background:#fbf7f0;padding:14px 38px 14px 14px;font-size:15px;font-weight:600;color:var(--ink);
+    outline:none;transition:border-color .18s ease, box-shadow .18s ease;letter-spacing:-.01em;
+  }
+  .select-wrap select:focus{border-color:var(--forest-2);background:#fff;box-shadow:0 0 0 3px rgba(29,90,67,.10)}
+  .select-wrap select[aria-invalid="true"]{border-color:var(--danger);background:#fff8f5}
+  .select-wrap::after{content:"";position:absolute;right:15px;top:50%;width:6px;height:6px;border-right:1.7px solid #747d77;border-bottom:1.7px solid #747d77;transform:translateY(-65%) rotate(45deg);pointer-events:none}
+  .field-help{font-size:10.5px;color:var(--muted);margin:6px 2px 0;line-height:1.5;letter-spacing:-.01em}
+  .field-error{display:none;font-size:11px;font-weight:700;color:var(--danger);margin:6px 2px 0;letter-spacing:-.01em}
+  .field-error.show{display:block}
+
+  .consent-box{background:#f8f2e8;border:1px solid rgba(23,35,30,.07);border-radius:15px;padding:13px 13px 12px;margin:4px 0 16px}
+  .check-row{display:flex;align-items:flex-start;gap:9px;font-size:11.5px;line-height:1.55;color:#33413a;letter-spacing:-.02em;cursor:pointer}
+  .check-row + .check-row{margin-top:9px;padding-top:9px;border-top:1px solid rgba(23,35,30,.07)}
+  .check-row input{width:17px;height:17px;accent-color:var(--forest);margin:1px 0 0;flex:none;cursor:pointer}
+  .check-row strong{font-weight:800;color:var(--ink)}
+  .check-row .opt{font-size:10px;color:var(--muted);font-weight:700;background:#eee5d8;padding:2px 5px;border-radius:5px;margin-right:3px}
+  .check-row .must{font-size:10px;color:var(--coral-dark);font-weight:800;background:var(--peach);padding:2px 5px;border-radius:5px;margin-right:3px}
+  .consent-more{font-size:10.5px;color:var(--muted);margin:9px 0 0 26px;line-height:1.55}
+  .consent-more summary{cursor:pointer;font-weight:700;color:var(--forest-2);width:max-content;outline-offset:3px}
+  .consent-more .policy{margin-top:6px;background:rgba(255,255,255,.55);border:1px solid rgba(23,35,30,.06);border-radius:10px;padding:9px 10px;line-height:1.65}
+  .consent-error{display:none;font-size:11px;font-weight:700;color:var(--danger);margin:6px 2px 0}
+  .consent-error.show{display:block}
+
+  .submit-btn{
+    width:100%;border:0;border-radius:16px;background:var(--forest);color:#fff;
+    padding:16px 18px;font-size:15.5px;font-weight:850;letter-spacing:-.03em;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    box-shadow:0 12px 26px rgba(18,60,45,.20);transition:transform .18s ease, background .18s ease;
+  }
+  .submit-btn:hover{background:var(--forest-2);transform:translateY(-1px)}
+  .submit-btn:active{transform:translateY(0)}
+  .submit-btn svg{width:17px;height:17px}
+  .secure-note{display:flex;align-items:flex-start;justify-content:center;gap:6px;font-size:10.5px;line-height:1.5;color:var(--muted);margin:11px 4px 0;text-align:center;letter-spacing:-.01em}
+  .secure-note svg{width:12px;height:12px;flex:none;margin-top:2px;color:var(--forest-2)}
+
+  /* success */
+  #successView .success-head{text-align:center;margin:0 0 14px;padding:0 8px}
+  .success-check{
+    width:56px;height:56px;border-radius:50%;background:var(--mint);color:var(--forest-2);
+    display:grid;place-items:center;margin:0 auto 12px;position:relative;
+    animation:pop .45s cubic-bezier(.2,1.6,.4,1) both;
+  }
+  .success-check::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:1px solid rgba(29,90,67,.16);animation:ring .8s ease-out both}
+  .success-check svg{width:27px;height:27px}
+  @keyframes pop{from{transform:scale(.5);opacity:0}to{transform:scale(1);opacity:1}}
+  @keyframes ring{from{transform:scale(.7);opacity:.9}to{transform:scale(1.12);opacity:0}}
+  .success-kicker{font-size:11.5px;font-weight:850;color:var(--forest-2);letter-spacing:-.01em;margin-bottom:4px}
+  #successView h2{font-size:25px;line-height:1.3;letter-spacing:-.055em;margin:0 0 6px;font-weight:900}
+  #successView h2 strong{color:var(--coral-dark)}
+  .success-head p{font-size:12.5px;color:var(--muted);line-height:1.65;margin:0;letter-spacing:-.02em}
+
+  .success-ticket{
+    background:
+      radial-gradient(circle at 94% 0%, rgba(255,209,102,.19), transparent 10rem),
+      linear-gradient(145deg,#123c2d 0%,#1b553f 100%);
+    color:#fff;border-color:rgba(255,255,255,.10);box-shadow:0 20px 44px rgba(18,60,45,.25);
+  }
+  .success-ticket .ticket-top::after{background:rgba(255,106,69,.28)}
+  .success-ticket .ticket-brand{color:rgba(255,255,255,.66)}
+  .success-ticket .ticket-brand b{background:var(--sun);color:#4c3500}
+  .success-ticket h2{color:#fff}
+  .success-ticket h2 span{color:var(--sun)}
+  .success-ticket .ticket-sub{color:rgba(255,255,255,.70)}
+  .success-ticket .ticket-divider{border-top-color:rgba(255,255,255,.24)}
+  .success-ticket .ticket-divider::before,.success-ticket .ticket-divider::after{background:var(--shell);border-color:rgba(255,255,255,.14)}
+  .code-area{padding:15px 20px 18px}
+  .code-label{font-size:10px;font-weight:800;color:var(--mint-2);letter-spacing:.01em;margin-bottom:7px}
+  .code-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .code-value{flex:1;min-width:150px;background:rgba(255,255,255,.10);border:1px dashed rgba(255,255,255,.26);border-radius:12px;padding:11px 12px;font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace;font-size:16px;font-weight:800;letter-spacing:.04em;color:#fff;text-align:center;user-select:all}
+  .copy-btn{border:1px solid rgba(255,255,255,.23);background:rgba(255,255,255,.10);color:#fff;border-radius:12px;padding:11px 12px;font-size:11.5px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;transition:background .18s ease}
+  .copy-btn:hover{background:rgba(255,255,255,.18)}
+  .copy-btn:focus-visible{outline:2px solid var(--sun);outline-offset:2px}
+  .copy-btn svg{width:14px;height:14px}
+  .expiry-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 20px 15px;border-top:1px solid rgba(255,255,255,.12);font-size:11px;letter-spacing:-.02em}
+  .expiry-row span{color:rgba(255,255,255,.60)}
+  .expiry-row strong{color:#fff;font-size:11.5px;font-weight:800;text-align:right}
+
+  .saved-note{display:flex;align-items:flex-start;gap:8px;background:#f7f1e6;border:1px solid rgba(23,35,30,.08);border-radius:14px;padding:11px 12px;font-size:11px;line-height:1.6;color:var(--muted);margin-bottom:16px;letter-spacing:-.01em}
+  .saved-note svg{width:15px;height:15px;flex:none;margin-top:1px;color:var(--forest-2)}
+
+  .next-box{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:17px 17px 14px;margin-bottom:14px;box-shadow:0 6px 20px rgba(18,60,45,.05)}
+  .next-box h3{font-size:13px;letter-spacing:-.03em;margin:0 0 12px;font-weight:850;display:flex;align-items:center;gap:6px}
+  .next-box h3 .spark{color:var(--coral);font-size:15px}
+  .mini-timeline{display:grid;gap:0}
+  .mini-item{display:grid;grid-template-columns:28px 1fr;gap:9px;position:relative;padding-bottom:12px}
+  .mini-item:last-child{padding-bottom:0}
+  .mini-item::before{content:"";position:absolute;left:13px;top:24px;bottom:-2px;width:1px;background:repeating-linear-gradient(to bottom,rgba(23,35,30,.18) 0 3px,transparent 3px 6px)}
+  .mini-item:last-child::before{display:none}
+  .mini-dot{width:27px;height:27px;border-radius:9px;display:grid;place-items:center;font-size:13px;flex:none;z-index:1}
+  .mini-item:nth-child(1) .mini-dot{background:var(--peach)}
+  .mini-item:nth-child(2) .mini-dot{background:var(--mint)}
+  .mini-item:nth-child(3) .mini-dot{background:#fff0c9}
+  .mini-item:nth-child(4) .mini-dot{background:#e6eef8}
+  .mini-text strong{display:block;font-size:11.5px;letter-spacing:-.02em;line-height:1.4;font-weight:800}
+  .mini-text small{display:block;font-size:10.5px;line-height:1.5;color:var(--muted);margin-top:2px;letter-spacing:-.01em}
+  #birthdayLine{color:var(--forest-2);font-weight:750}
+
+  .success-actions{display:grid;gap:8px}
+  .ghost-btn{width:100%;border:1px solid var(--line);background:rgba(255,255,255,.6);border-radius:14px;padding:13px 15px;font-size:12.5px;font-weight:800;cursor:pointer;color:var(--ink);letter-spacing:-.02em;transition:background .18s ease}
+  .ghost-btn:hover{background:#fff}
+  .text-link{display:block;text-align:center;font-size:11px;font-weight:700;color:var(--muted);padding:10px 0 0;text-decoration:underline;text-underline-offset:2px}
+
+  .page-foot{padding:18px 20px 24px;text-align:center;font-size:10.5px;line-height:1.65;color:var(--muted);letter-spacing:-.01em;border-top:1px solid rgba(23,35,30,.07);margin-top:4px}
+  .page-foot a{font-weight:750;color:var(--forest-2);text-decoration:underline;text-underline-offset:2px}
+
+  [hidden]{display:none !important}
+  .confetti{position:fixed;top:0;left:0;width:100%;height:0;pointer-events:none;z-index:100;overflow:visible}
+  .confetti span{position:absolute;width:7px;height:10px;border-radius:2px;animation:fall 1.25s ease-out forwards}
+  @keyframes fall{0%{opacity:1;transform:translate3d(0,0,0) rotate(0)}100%{opacity:0;transform:translate3d(var(--dx),76vh,0) rotate(var(--rot))}}
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none !important;transition:none !important;scroll-behavior:auto !important}
+  }
+  @media(max-width:380px){
+    .hero h1{font-size:26px}
+    .ticket h2{font-size:22px}
+    .content{padding-left:14px;padding-right:14px}
+    .form-card{padding:19px 15px 16px}
+    .progress{gap:4px;font-size:9.5px}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<!-- demo ribbon -->
+<div class="demo-bar" role="note">
+  <span class="live" aria-hidden="true"></span>
+  <span><strong>DEMO</strong> · 체험용 샘플 화면 · 실제 매장은 매장 이름·혜택으로 세팅됩니다 · <a href="index.html">소개·신청서로</a></span>
+</div>
+
+<div class="stage">
+  <div class="phone">
+    <header class="hero">
+      <div class="store-line">
+        <span class="store-badge"><span class="dot" aria-hidden="true"></span> 시연용 샘플 매장</span>
+        <span class="table-badge">TABLE 07</span>
+      </div>
+      <div class="hero-kicker">테이블 QR 첫 방문 혜택</div>
+      <h1>QR 찍어 주셔서 감사해요.<br>다음 방문에 쓸 수 있는 <em>14일 쿠폰</em>을 드릴게요.</h1>
+      <p>20초만 정보를 남기면 바로 발급됩니다.<br>받은 쿠폰은 다음 방문 때 이 화면으로 보여주세요.</p>
+    </header>
+
+    <nav class="progress" aria-label="진행 단계">
+      <span class="p-item active" id="prog1"><span class="p-num">1</span>혜택 확인</span>
+      <span class="p-line" aria-hidden="true"></span>
+      <span class="p-item" id="prog2"><span class="p-num">2</span>정보 입력</span>
+      <span class="p-line" aria-hidden="true"></span>
+      <span class="p-item" id="prog3"><span class="p-num">3</span>쿠폰 발급</span>
+    </nav>
+
+    <main class="content" id="main">
+      <!-- STEP 1–2: coupon + form -->
+      <section class="view" id="formView" aria-labelledby="formTitle">
+        <div class="ticket" aria-label="받을 수 있는 쿠폰">
+          <div class="ticket-top">
+            <div class="ticket-brand"><span>시연용 샘플 매장 · TABLE 07</span><b>첫 방문 혜택</b></div>
+            <h2>다음 방문 시<br><span>사이드 메뉴 1개</span> 무료</h2>
+            <p class="ticket-sub">스캔한 날부터 14일 안에 다시 방문하시면 사용할 수 있어요.</p>
+          </div>
+          <div class="ticket-divider" aria-hidden="true"></div>
+          <div class="ticket-bottom">
+            <div class="ticket-meta">
+              <span class="clock" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <div><strong>쿠폰 유효기간</strong><small>발급일로부터 14일</small></div>
+            </div>
+            <div class="d14">D-14<small>오늘 발급</small></div>
+          </div>
+        </div>
+
+        <div class="form-card">
+          <div class="form-head">
+            <h2 id="formTitle">쿠폰 받는 데 20초면 충분해요</h2>
+            <p>정확한 쿠폰 발급과 생일 혜택 안내에만 사용합니다.</p>
+          </div>
+
+          <form id="couponForm" novalidate autocomplete="on">
+            <div class="field">
+              <label class="field-label" for="name">이름 <span class="req">필수</span></label>
+              <div class="input-wrap">
+                <span class="leading-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c.8-3.4 3.4-5.3 7-5.3s6.2 1.9 7 5.3" stroke-linecap="round"/></svg></span>
+                <input type="text" id="name" name="name" placeholder="이름을 입력해 주세요" maxlength="20" autocomplete="name" aria-describedby="nameError" required>
+              </div>
+              <p class="field-error" id="nameError" role="alert"></p>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="phone">휴대폰 번호 <span class="req">필수</span></label>
+              <div class="input-wrap">
+                <span class="leading-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6.5" y="2.8" width="11" height="18.4" rx="2.4"/><path d="M10 18.2h4" stroke-linecap="round"/></svg></span>
+                <input type="tel" id="phone" name="phone" inputmode="numeric" placeholder="010-0000-0000" maxlength="13" autocomplete="tel" aria-describedby="phoneHelp phoneError" required>
+              </div>
+              <p class="field-help" id="phoneHelp">쿠폰 문자와 혜택 안내에 사용해요.</p>
+              <p class="field-error" id="phoneError" role="alert"></p>
+            </div>
+
+            <div class="field">
+              <span class="field-label" id="birthdayLabel">생일 <span class="req">필수</span></span>
+              <div class="birthday-row" role="group" aria-labelledby="birthdayLabel">
+                <div class="select-wrap">
+                  <select id="birthMonth" name="birthMonth" aria-label="생일 월" aria-describedby="birthdayError" required>
+                    <option value="">월 선택</option>
+                  </select>
+                </div>
+                <div class="select-wrap">
+                  <select id="birthDay" name="birthDay" aria-label="생일 일" aria-describedby="birthdayError" required>
+                    <option value="">일 선택</option>
+                  </select>
+                </div>
+              </div>
+              <p class="field-help">생일 일주일 전에 디저트 쿠폰을 보내드려요.</p>
+              <p class="field-error" id="birthdayError" role="alert"></p>
+            </div>
+
+            <div class="consent-box">
+              <label class="check-row" for="privacyConsent">
+                <input type="checkbox" id="privacyConsent" name="privacyConsent" aria-describedby="consentError">
+                <span><span class="must">필수</span><strong>개인정보 수집·이용에 동의합니다.</strong><br>쿠폰 발급 및 방문 혜택 안내 목적으로 이름·휴대폰 번호·생일을 이용합니다.</span>
+              </label>
+              <label class="check-row" for="marketingConsent">
+                <input type="checkbox" id="marketingConsent" name="marketingConsent">
+                <span><span class="opt">선택</span>휴대폰 문자로 할인·이벤트 소식을 받겠습니다.<br>동의하지 않아도 쿠폰은 똑같이 발급됩니다.</span>
+              </label>
+              <details class="consent-more">
+                <summary>수집 항목·보유 기간 자세히 보기</summary>
+                <div class="policy">
+                  <strong>수집 항목</strong> 이름, 휴대폰 번호, 생일(월·일)<br>
+                  <strong>이용 목적</strong> 쿠폰 발급·사용 확인, 생일 및 재방문 혜택 안내<br>
+                  <strong>보유 기간</strong> 마지막 방문 후 1년 또는 동의 철회 시까지<br>
+                  <strong>동의 거부 권리</strong> 필수 항목에 동의하지 않으면 쿠폰 발급이 제한됩니다.<br>
+                  <strong>시연 안내</strong> 이 페이지는 시제품이며, 입력한 정보는 서버로 전송되지 않고 이 브라우저에만 임시 저장됩니다.
+                </div>
+              </details>
+              <p class="consent-error" id="consentError" role="alert"></p>
+            </div>
+
+            <button class="submit-btn" type="submit" id="submitBtn">
+              14일 쿠폰 받기
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <p class="secure-note">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V7.8a3.5 3.5 0 017 0v2.7" stroke-linecap="round"/></svg>
+              <span>시연용 화면입니다. 실제 운영 시에는 동의한 정보만 안전하게 저장하고, 문자 발송은 별도 동의를 받은 경우에만 진행합니다.</span>
+            </p>
+          </form>
+        </div>
+      </section>
+
+      <!-- STEP 3: success -->
+      <section class="view" id="successView" hidden aria-labelledby="successTitle">
+        <div class="success-head">
+          <div class="success-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><path d="M5 12.5l4.5 4.5L19 6.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <div class="success-kicker">쿠폰 발급 완료</div>
+          <h2 id="successTitle" tabindex="-1"><strong id="successName">고객</strong>님, 쿠폰이 준비됐어요!</h2>
+          <p>다음에 매장에 오실 때 아래 쿠폰 화면을 보여주세요.</p>
+        </div>
+
+        <div class="ticket success-ticket" aria-label="발급된 14일 쿠폰">
+          <div class="ticket-top">
+            <div class="ticket-brand"><span>시연용 샘플 매장 · TABLE 07</span><b>발급 완료</b></div>
+            <h2>다음 방문 시<br><span>사이드 메뉴 1개</span> 무료</h2>
+            <p class="ticket-sub">테이블 주문 시 1회 사용 · 다른 쿠폰과 중복 사용 불가</p>
+          </div>
+          <div class="ticket-divider" aria-hidden="true"></div>
+          <div class="code-area">
+            <div class="code-label">쿠폰 코드</div>
+            <div class="code-row">
+              <div class="code-value" id="couponCode">T14-0000-0000</div>
+              <button class="copy-btn" type="button" id="copyBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="8" y="8" width="11" height="11" rx="2"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2h2" stroke-linecap="round"/></svg>
+                <span id="copyLabel">복사</span>
+              </button>
+            </div>
+          </div>
+          <div class="expiry-row">
+            <span>유효기간 · 14일</span>
+            <strong id="expiryDate">2026년 12월 31일까지</strong>
+          </div>
+        </div>
+
+        <div class="saved-note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16v12H4z" stroke-linejoin="round"/><path d="M8 10h8M8 14h5" stroke-linecap="round"/></svg>
+          <span>실제 운영에서는 입력하신 번호로 쿠폰 문자가 함께 발송됩니다. 이 시연 화면에서는 실제 문자가 발송되지 않고, 정보가 서버로 전송되지 않습니다.</span>
+        </div>
+
+        <div class="next-box">
+          <h3><span class="spark" aria-hidden="true">✦</span>앞으로 이런 혜택이 이어져요</h3>
+          <div class="mini-timeline">
+            <div class="mini-item">
+              <span class="mini-dot" aria-hidden="true">🎟️</span>
+              <div class="mini-text"><strong>지금 ~ 14일 안에</strong><small>오늘 받은 쿠폰을 다음 방문 때 사용</small></div>
+            </div>
+            <div class="mini-item">
+              <span class="mini-dot" aria-hidden="true">🎂</span>
+              <div class="mini-text"><strong>생일 7일 전</strong><small id="birthdayLine">생일이 가까워지면 디저트 쿠폰을 보내드려요.</small></div>
+            </div>
+            <div class="mini-item">
+              <span class="mini-dot" aria-hidden="true">💬</span>
+              <div class="mini-text"><strong>방문 2시간 뒤</strong><small>오늘 매장은 어떠셨는지 짧게 여쭤볼게요.</small></div>
+            </div>
+            <div class="mini-item">
+              <span class="mini-dot" aria-hidden="true">🤝</span>
+              <div class="mini-text"><strong>30일 동안 방문이 없다면</strong><small>다시 찾아올 수 있는 쿠폰과 친구 동반 1+1 혜택을 준비할게요.</small></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="success-actions">
+          <button class="ghost-btn" type="button" id="resetBtn">처음부터 다시 체험하기</button>
+          <a class="text-link" href="index.html">← 서비스 소개 페이지로 돌아가기</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="page-foot">
+      이 화면은 <strong>체험용 데모</strong>입니다. 입력한 정보는 서버로 전송되지 않고 이 브라우저에만 임시 저장됩니다.<br>
+      <a href="index.html">AI 단골 자동화 8단계 소개 보기</a> · <a href="index.html#apply">우리 매장에 세팅 신청하기</a>
+    </footer>
+  </div>
+</div>
+
+<div class="confetti" id="confetti" aria-hidden="true"></div>
+
+<script>
+(function(){
+  'use strict';
+
+  const form = document.getElementById('couponForm');
+  const formView = document.getElementById('formView');
+  const successView = document.getElementById('successView');
+  const nameInput = document.getElementById('name');
+  const phoneInput = document.getElementById('phone');
+  const birthMonth = document.getElementById('birthMonth');
+  const birthDay = document.getElementById('birthDay');
+  const privacyConsent = document.getElementById('privacyConsent');
+  const marketingConsent = document.getElementById('marketingConsent');
+  const nameError = document.getElementById('nameError');
+  const phoneError = document.getElementById('phoneError');
+  const birthdayError = document.getElementById('birthdayError');
+  const consentError = document.getElementById('consentError');
+  const successName = document.getElementById('successName');
+  const couponCodeEl = document.getElementById('couponCode');
+  const expiryDateEl = document.getElementById('expiryDate');
+  const birthdayLine = document.getElementById('birthdayLine');
+  const copyBtn = document.getElementById('copyBtn');
+  const copyLabel = document.getElementById('copyLabel');
+  const resetBtn = document.getElementById('resetBtn');
+  const successTitle = document.getElementById('successTitle');
+  const prog = [document.getElementById('prog1'), document.getElementById('prog2'), document.getElementById('prog3')];
+
+  let currentCouponCode = '';
+
+  // Fill month options
+  for (let m = 1; m <= 12; m++) {
+    const opt = document.createElement('option');
+    opt.value = String(m).padStart(2, '0');
+    opt.textContent = m + '월';
+    birthMonth.appendChild(opt);
+  }
+  // Days adapt to month (use leap year for Feb 29)
+  function populateDays(preferred) {
+    const m = parseInt(birthMonth.value, 10);
+    const maxDay = m ? new Date(2024, m, 0).getDate() : 31;
+    const prev = preferred !== undefined ? String(preferred) : birthDay.value;
+    birthDay.innerHTML = '<option value="">일 선택</option>';
+    for (let d = 1; d <= maxDay; d++) {
+      const opt = document.createElement('option');
+      opt.value = String(d).padStart(2, '0');
+      opt.textContent = d + '일';
+      birthDay.appendChild(opt);
+    }
+    if (prev && parseInt(prev, 10) <= maxDay) birthDay.value = String(prev).padStart(2, '0');
+  }
+  populateDays();
+  birthMonth.addEventListener('change', () => populateDays());
+
+  // Phone formatting
+  function digitsOnly(v){ return v.replace(/\D/g, '').slice(0, 11); }
+  function formatPhone(v){
+    const d = digitsOnly(v);
+    if (d.length <= 3) return d;
+    if (d.length <= 7) {
+      return d.length <= 6 ? d.slice(0,3) + '-' + d.slice(3) : d.slice(0,3) + '-' + d.slice(3,6) + '-' + d.slice(6);
+    }
+    if (d.length <= 10) return d.slice(0,3) + '-' + d.slice(3,6) + '-' + d.slice(6);
+    return d.slice(0,3) + '-' + d.slice(3,7) + '-' + d.slice(7);
+  }
+  phoneInput.addEventListener('input', (e) => {
+    e.target.value = formatPhone(e.target.value);
+    clearError(e.target, phoneError);
+  });
+
+  function setError(input, el, message){
+    el.textContent = message;
+    el.classList.add('show');
+    if (input) input.setAttribute('aria-invalid', 'true');
+  }
+  function clearError(input, el){
+    el.textContent = '';
+    el.classList.remove('show');
+    if (input) input.removeAttribute('aria-invalid');
+  }
+  function clearAllErrors(){
+    clearError(nameInput, nameError);
+    clearError(phoneInput, phoneError);
+    clearError(null, birthdayError);
+    birthMonth.removeAttribute('aria-invalid');
+    birthDay.removeAttribute('aria-invalid');
+    clearError(null, consentError);
+  }
+
+  [nameInput, phoneInput, privacyConsent, marketingConsent].forEach(el => {
+    el.addEventListener('input', () => {
+      if (el === nameInput) clearError(nameInput, nameError);
+      if (el === phoneInput) clearError(phoneInput, phoneError);
+      if (el === privacyConsent) clearError(null, consentError);
+    });
+  });
+  birthMonth.addEventListener('change', () => { birthMonth.removeAttribute('aria-invalid'); birthDay.removeAttribute('aria-invalid'); clearError(null, birthdayError); });
+  birthDay.addEventListener('change', () => { birthMonth.removeAttribute('aria-invalid'); birthDay.removeAttribute('aria-invalid'); clearError(null, birthdayError); });
+
+  function setProgress(state){ // 'form' or 'success'
+    prog.forEach((p, i) => {
+      p.classList.remove('active','done');
+      if (state === 'form') {
+        if (i === 0) p.classList.add('done');
+        else if (i === 1) p.classList.add('active');
+      } else {
+        p.classList.add('done');
+      }
+    });
+  }
+  // On initial load: step 2 active (viewing coupon + entering info)
+  setProgress('form');
+
+  function randomCode(){
+    const letters = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
+    const digits = '0123456789';
+    const pick = (chars, n) => {
+      let out = '';
+      if (window.crypto && window.crypto.getRandomValues) {
+        const arr = new Uint32Array(n);
+        window.crypto.getRandomValues(arr);
+        for (let i = 0; i < n; i++) out += chars[arr[i] % chars.length];
+      } else {
+        for (let i = 0; i < n; i++) out += chars[Math.floor(Math.random() * chars.length)];
+      }
+      return out;
+    };
+    return 'T14-' + pick(letters, 2) + pick(digits, 2) + '-' + pick(digits, 4);
+  }
+  function addDays(date, days){
+    const d = new Date(date.getTime());
+    d.setDate(d.getDate() + days);
+    return d;
+  }
+  function formatKoreanDate(date){
+    const days = ['일','월','화','수','목','금','토'];
+    return date.getFullYear() + '년 ' + (date.getMonth()+1) + '월 ' + date.getDate() + '일 (' + days[date.getDay()] + ')';
+  }
+  function birthdayMessage(month, day, today){
+    // Next occurrence of birthday, considering this year or next year
+    let y = today.getFullYear();
+    let b = new Date(y, month - 1, day);
+    const startOfToday = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+    if (b < startOfToday) b = new Date(y + 1, month - 1, day);
+    const diff = Math.round((b - startOfToday) / 86400000);
+    const nextText = '다음 생일은 ' + (b.getMonth()+1) + '월 ' + b.getDate() + '일이에요.';
+    if (diff === 0) return '오늘이 생일이시네요! 축하드려요. 디저트 쿠폰을 준비했어요.';
+    if (diff <= 7) return '생일이 ' + diff + '일 남았어요! 곧 디저트 쿠폰을 보내드릴게요.';
+    return nextText + ' 일주일 전에 디저트 쿠폰을 보내드릴게요.';
+  }
+
+  function createConfetti(){
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const wrap = document.getElementById('confetti');
+    wrap.innerHTML = '';
+    const colors = ['#ff6a45','#ffd166','#b8e8d1','#ffffff','#2f5f84'];
+    for (let i = 0; i < 24; i++) {
+      const s = document.createElement('span');
+      const startX = 30 + Math.random() * 40; // percent
+      s.style.left = startX + '%';
+      s.style.top = '-14px';
+      s.style.background = colors[i % colors.length];
+      s.style.setProperty('--dx', (Math.random() * 180 - 90) + 'px');
+      s.style.setProperty('--rot', (Math.random() * 540 - 270) + 'deg');
+      s.style.animationDelay = (Math.random() * 0.15) + 's';
+      s.style.animationDuration = (0.9 + Math.random() * 0.55) + 's';
+      if (i % 3 === 0) s.style.borderRadius = '50%';
+      wrap.appendChild(s);
+    }
+    setTimeout(() => { wrap.innerHTML = ''; }, 1800);
+  }
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    clearAllErrors();
+
+    let firstInvalid = null;
+    const name = nameInput.value.trim().replace(/\s+/g, ' ');
+    if (!name) {
+      setError(nameInput, nameError, '이름을 입력해 주세요.');
+      firstInvalid = firstInvalid || nameInput;
+    } else if (name.length < 2) {
+      setError(nameInput, nameError, '이름을 두 글자 이상 입력해 주세요.');
+      firstInvalid = firstInvalid || nameInput;
+    }
+
+    const phoneDigits = digitsOnly(phoneInput.value);
+    if (!phoneDigits) {
+      setError(phoneInput, phoneError, '휴대폰 번호를 입력해 주세요.');
+      firstInvalid = firstInvalid || phoneInput;
+    } else if (!/^01[016789]\d{7,8}$/.test(phoneDigits)) {
+      setError(phoneInput, phoneError, '휴대폰 번호를 정확히 입력해 주세요. (예: 010-1234-5678)');
+      firstInvalid = firstInvalid || phoneInput;
+    }
+
+    const month = parseInt(birthMonth.value, 10);
+    const day = parseInt(birthDay.value, 10);
+    if (!birthMonth.value || !birthDay.value) {
+      setError(null, birthdayError, '생일의 월과 일을 모두 선택해 주세요.');
+      birthMonth.setAttribute('aria-invalid', 'true');
+      birthDay.setAttribute('aria-invalid', 'true');
+      firstInvalid = firstInvalid || birthMonth;
+    } else if (day > new Date(2024, month, 0).getDate()) {
+      setError(null, birthdayError, '올바른 생일 날짜를 선택해 주세요.');
+      birthMonth.setAttribute('aria-invalid', 'true');
+      birthDay.setAttribute('aria-invalid', 'true');
+      firstInvalid = firstInvalid || birthDay;
+    }
+
+    if (!privacyConsent.checked) {
+      setError(null, consentError, '쿠폰 발급을 위해 개인정보 수집·이용 동의가 필요합니다.');
+      firstInvalid = firstInvalid || privacyConsent;
+    }
+
+    if (firstInvalid) {
+      firstInvalid.focus();
+      return;
+    }
+
+    const today = new Date();
+    const expires = addDays(today, 14);
+    const code = randomCode();
+    currentCouponCode = code;
+
+    successName.textContent = name;
+    couponCodeEl.textContent = code;
+    expiryDateEl.textContent = formatKoreanDate(expires) + '까지';
+    birthdayLine.textContent = birthdayMessage(month, day, today);
+    copyLabel.textContent = '복사';
+
+    // Store non-sensitive demo record only in this browser
+    try {
+      const last4 = phoneDigits.slice(-4);
+      const payload = {
+        name: name,
+        phoneLast4: last4,
+        birthMonth: String(month).padStart(2, '0'),
+        birthDay: String(day).padStart(2, '0'),
+        couponCode: code,
+        issuedAt: today.toISOString().slice(0,10),
+        expiresAt: expires.toISOString().slice(0,10),
+        marketingConsent: marketingConsent.checked
+      };
+      localStorage.setItem('store_auto_demo_coupon_v1', JSON.stringify(payload));
+    } catch (err) { /* private mode: demo still works */ }
+
+    formView.hidden = true;
+    successView.hidden = false;
+    document.querySelector('.phone').classList.add('success-mode');
+    prog.forEach(p => { p.classList.remove('active'); p.classList.add('done'); });
+    window.scrollTo({top:0, behavior: 'smooth'});
+    successTitle.focus({preventScroll:true});
+    createConfetti();
+  });
+
+  copyBtn.addEventListener('click', async function(){
+    if (!currentCouponCode) return;
+    let ok = false;
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(currentCouponCode);
+        ok = true;
+      }
+    } catch (err) { ok = false; }
+    if (!ok) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = currentCouponCode;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+      } catch (err) { ok = false; }
+    }
+    copyLabel.textContent = ok ? '복사됨!' : '길게 눌러 복사';
+    clearTimeout(copyBtn._timer);
+    copyBtn._timer = setTimeout(() => { copyLabel.textContent = '복사'; }, 1800);
+  });
+
+  resetBtn.addEventListener('click', function(){
+    form.reset();
+    currentCouponCode = '';
+    clearAllErrors();
+    birthMonth.value = '';
+    populateDays('');
+    copyLabel.textContent = '복사';
+    successView.hidden = true;
+    formView.hidden = false;
+    document.querySelector('.phone').classList.remove('success-mode');
+    setProgress('form');
+    window.scrollTo({top:0, behavior:'smooth'});
+    nameInput.focus({preventScroll:true});
+  });
+})();
+</script>
+</body>
+</html>
