@@ -321,7 +321,7 @@ function unlock() {
   $('#app').hidden = false;
   if (!state.started) { state.started = true; startApp(); }
 }
-(function initGate(){
+function initGate(){
   const p = new URLSearchParams(location.search);
   if (p.get('owner') === PIN || p.get('pin') === PIN) { try { localStorage.setItem(LS_KEY, PIN); } catch (e) {} }
   if (isUnlocked()) { unlock(); return; }
@@ -332,7 +332,7 @@ function unlock() {
     if (input.value.trim() === PIN) { unlock(); }
     else { $('#gateErr').textContent = '코드가 맞지 않습니다.'; input.value = ''; input.focus(); }
   });
-})();
+}
 
 /* ---------- static render ---------- */
 function renderChips() {
@@ -620,6 +620,9 @@ function startApp() {
   setInterval(() => { if (!document.hidden) loadData(); }, 60000);
   setInterval(() => { if (!document.hidden) checkLive(); }, 300000);
 }
+
+/* 모듈의 모든 선언(let/const)이 끝난 뒤 게이트 시작 — TDZ 오류 방지 */
+initGate();
 </script>
 </body>
 </html>
