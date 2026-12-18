@@ -1,9 +1,9 @@
-/* 마크리 통합관리 Control Tower — 서비스 워커 v1.0.2
+/* 해 봤어? 통합 관리 센터 — 서비스 워커 v1.0.3
    - 문서(HTML): network-first → 실패 시 캐시된 셸
    - 정적 자산(아이콘·매니페스트): 캐시 우선 + 백그라운드 갱신
    - 외부 도메인(Firebase·gstatic 등)은 가로채지 않는다
 */
-const VERSION = 'markri-control-v1.0.2';
+const VERSION = 'markri-control-v1.0.3';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png', './favicon-32.png', './favicon.ico'];
 const NETWORK_TIMEOUT = 4000;
 

@@ -1,8 +1,8 @@
 {
   "id": "/control/",
-  "name": "마크리 통합관리 — Control Tower",
-  "short_name": "통합관리",
-  "description": "마크리 전체 웹서비스·신청폼·채널·Firebase DB 현황을 한 곳에서 보는 통합관리 대시보드",
+  "name": "해 봤어? — 통합 관리 센터",
+  "short_name": "해 봤어?",
+  "description": "해 봤어? — 전체 웹서비스·신청폼·채널·Firebase DB 현황을 한 곳에서 보는 통합 관리 대시보드",
   "lang": "ko",
   "dir": "ltr",
   "start_url": "/control/",
