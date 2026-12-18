@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /ai-hub/
+
+Sitemap: https://sangjun-park-psj.github.io/ai-hub/sitemap.xml
