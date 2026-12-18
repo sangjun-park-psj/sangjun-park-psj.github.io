@@ -3,7 +3,7 @@
    - 정적 자산(아이콘·매니페스트): 캐시 우선 + 백그라운드 갱신
    - 외부 도메인(Firebase·gstatic 등)은 가로채지 않는다
 */
-const VERSION = 'markri-control-v1.0.0';
+const VERSION = 'markri-control-v1.0.1';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './favicon-32.png'];
 const NETWORK_TIMEOUT = 4000;
 
@@ -31,7 +31,7 @@ function timeout(ms) { return new Promise((resolve) => setTimeout(() => resolve(
 
 async function handleDocument(request) {
   const cache = await caches.open(VERSION);
-  const fresh = fetch(request).then((res) => {
+  const fresh = fetch(request, { cache: 'no-store' }).then((res) => {
     if (res && res.ok) cache.put('./index.html', res.clone()).catch(() => {});
     return res;
   }).catch(() => null);
