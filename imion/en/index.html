@@ -1141,5 +1141,8 @@ const MACRO = ["Southeast Asia","Middle East","Latin America","Central Asia","Af
 document.getElementById("statRegions").textContent = MACRO.filter(m=>ITEMS.some(i=>(i.target||"").includes(m))).length;
 render();
 </script>
+
+<!-- 마크리 공통 트래커 (Firebase Firestore) -->
+<script src="/shared/db-tracker.js" defer data-site="imion-en"></script>
 </body>
 </html>

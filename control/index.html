@@ -1,0 +1,625 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B1826">
+<meta name="robots" content="noindex,nofollow">
+<title>마크리 통합관리 — Control Tower</title>
+<meta name="description" content="마크리 통합관리 컨트롤타워 — 전체 웹서비스·신청폼·채널·Firebase DB 현황 대시보드">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="./favicon-32.png">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<style>
+:root{--bg:#081320;--panel:#10263a;--panel2:#132d45;--line:rgba(214,178,94,.24);--line2:rgba(255,255,255,.08);--gold:#d6b25e;--gold-l:#f0d68c;--text:#e9eff6;--muted:#8fa6bc;--ok:#3ecf9a;--bad:#e5677a;--warn:#f2c14e;--blue:#6cc1ff}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:radial-gradient(1100px 520px at 50% -8%, #15334f 0%, #081320 58%) fixed, var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;-webkit-font-smoothing:antialiased;line-height:1.5;word-break:keep-all}
+a{color:var(--gold-l);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1200px;margin:0 auto;padding:0 18px}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;color:var(--muted);margin-left:6px}
+.empty{color:var(--muted);font-size:13px;padding:14px 4px;margin:0}
+
+/* gate */
+#gate{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:24px;background:radial-gradient(800px 500px at 50% 30%, #14324d 0%, #081320 70%)}
+#gate.hide{display:none}
+.gate-card{width:min(360px,100%);background:linear-gradient(180deg,rgba(19,45,69,.95),rgba(12,28,45,.95));border:1px solid var(--line);border-radius:20px;padding:30px 26px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.gate-badge{width:56px;height:56px;margin:0 auto 14px;border-radius:16px;border:1px solid rgba(214,178,94,.6);display:flex;align-items:center;justify-content:center;color:var(--gold);font-weight:800;font-size:20px;letter-spacing:.04em}
+.gate-card h1{margin:0 0 6px;font-size:1.25rem}
+.gate-card p{margin:6px 0 18px;color:var(--muted);font-size:.86rem}
+#gateForm{display:flex;gap:8px}
+#gateInput{flex:1;min-width:0;padding:12px 14px;border-radius:12px;border:1px solid var(--line2);background:#0b1d30;color:var(--text);font-size:1.05rem;letter-spacing:.3em;text-align:center;outline:none}
+#gateInput:focus{border-color:var(--gold)}
+#gateForm button{padding:0 18px;border-radius:12px;border:0;background:var(--gold);color:#10263a;font-weight:800;font-size:.95rem;cursor:pointer}
+.gate-err{color:var(--bad);font-size:.8rem;min-height:18px;margin:8px 0 0}
+.gate-hint{font-size:.75rem;color:#6d859c;margin-top:4px!important}
+
+/* topbar */
+.topbar{position:sticky;top:0;z-index:20;background:rgba(8,19,32,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line2)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.logo{width:42px;height:42px;border-radius:12px;border:1px solid rgba(214,178,94,.6);display:flex;align-items:center;justify-content:center;color:var(--gold);font-weight:800;flex:none}
+.brand h1{margin:0;font-size:1.08rem;letter-spacing:-.01em;white-space:nowrap}
+.brand h1 small{color:var(--gold);font-weight:600;font-size:.74rem;margin-left:4px;letter-spacing:.02em}
+#syncLine{margin:0;font-size:.73rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:70vw}
+.bar-actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{padding:8px 13px;border-radius:10px;border:1px solid var(--line2);background:rgba(255,255,255,.04);color:var(--text);font-size:.8rem;cursor:pointer}
+.btn:hover{border-color:var(--gold);text-decoration:none}
+.btn.ghost{color:var(--muted)}
+
+/* sections */
+main.wrap{padding-bottom:50px}
+section{margin-top:22px}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 0 10px;flex-wrap:wrap}
+.sec-h h2{margin:0;font-size:1.02rem;letter-spacing:-.01em}
+.sec-h h2 .cnt{color:var(--gold);font-size:.8rem;margin-left:4px}
+.sec-h .sub{color:var(--muted);font-size:.75rem}
+.panel{background:linear-gradient(180deg,rgba(19,45,69,.82),rgba(12,28,45,.86));border:1px solid var(--line2);border-radius:16px;padding:14px 16px}
+.panel h3{margin:0 0 8px;font-size:.86rem;color:var(--gold-l);font-weight:700}
+
+/* kpi */
+#kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:10px}
+.kpi{background:linear-gradient(180deg,rgba(19,45,69,.85),rgba(12,28,45,.9));border:1px solid var(--line2);border-radius:14px;padding:12px 14px}
+.kpi .k{font-size:.73rem;color:var(--muted)}
+.kpi .v{font-size:1.5rem;font-weight:800;color:var(--gold-l);letter-spacing:-.01em;line-height:1.25;margin-top:2px}
+.kpi .s{font-size:.69rem;color:#6d859c;margin-top:2px}
+
+/* charts */
+.grid3{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:12px}
+@media (max-width:900px){.grid3{grid-template-columns:1fr}}
+.chart svg{width:100%;height:auto;display:block}
+.hbar{display:flex;align-items:center;gap:8px;margin:7px 0;font-size:.78rem}
+.hbar-label{width:104px;flex:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#c9d7e5}
+.hbar-track{flex:1;height:9px;border-radius:6px;background:rgba(255,255,255,.07);overflow:hidden}
+.hbar-track i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#b88f3c,#f0d68c)}
+.hbar b{width:44px;text-align:right;font-weight:700;color:var(--gold-l);font-size:.78rem;flex:none}
+.stack{display:flex;height:16px;border-radius:8px;overflow:hidden;background:rgba(255,255,255,.06);margin:4px 0 12px}
+.stack i{display:block;height:100%}
+.legend{display:flex;flex-direction:column;gap:5px;font-size:.78rem;color:#c9d7e5}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.legend b{color:var(--gold-l)}
+
+/* tables */
+.tbl-wrap{overflow-x:auto;border-radius:14px;border:1px solid var(--line2);background:rgba(12,28,45,.7)}
+table{width:100%;border-collapse:collapse;font-size:.78rem;min-width:640px}
+th{position:sticky;top:0;background:#12293f;color:var(--muted);font-weight:600;text-align:left;padding:9px 10px;white-space:nowrap;border-bottom:1px solid var(--line2);font-size:.72rem}
+td{padding:8px 10px;border-bottom:1px solid var(--line2);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
+th.num{text-align:right}
+td .mono{display:inline-block}
+#siteTable td:nth-child(n+2){text-align:right;font-variant-numeric:tabular-nums}
+#siteTable td:last-child,#siteTable th:last-child{text-align:right}
+.tb{display:inline-block;padding:1px 7px;border-radius:999px;font-size:.68rem;font-weight:700;letter-spacing:.01em}
+.tb-pageview{background:rgba(108,193,255,.16);color:var(--blue)}
+.tb-click{background:rgba(214,178,94,.18);color:var(--gold-l)}
+.tb-submit{background:rgba(62,207,154,.18);color:var(--ok)}
+.tb-ping{background:rgba(143,166,188,.18);color:var(--muted)}
+
+/* filters */
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+.filters select,.filters input{background:#0b1d30;color:var(--text);border:1px solid var(--line2);border-radius:9px;padding:6px 9px;font-size:.78rem}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.chip{padding:6px 12px;border-radius:999px;border:1px solid var(--line2);background:rgba(255,255,255,.03);color:var(--muted);font-size:.76rem;cursor:pointer}
+.chip.on{border-color:var(--gold);color:var(--gold-l);background:rgba(214,178,94,.12);font-weight:700}
+
+/* services */
+.cat-title{margin:16px 0 8px}
+.cat-title h3{margin:0;font-size:.88rem;color:var(--gold-l)}
+.cat-title .cnt{color:var(--muted);font-weight:400;font-size:.76rem;margin-left:4px}
+.svc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(264px,1fr));gap:10px}
+.svc-card{display:flex;flex-direction:column;gap:6px;background:linear-gradient(180deg,rgba(19,45,69,.85),rgba(12,28,45,.92));border:1px solid var(--line2);border-radius:14px;padding:13px 14px;transition:border-color .15s,transform .15s}
+.svc-card:hover{border-color:var(--line);transform:translateY(-1px)}
+.svc-head{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.svc-badge{font-size:.66rem;font-weight:700;color:var(--gold);border:1px solid rgba(214,178,94,.4);border-radius:999px;padding:1px 8px;white-space:nowrap}
+.live{display:inline-flex;align-items:center;gap:5px;font-size:.68rem;color:var(--muted);white-space:nowrap}
+.live .st{width:8px;height:8px;border-radius:50%;background:#586c81;display:inline-block}
+.live.ok .st{background:var(--ok);box-shadow:0 0 7px var(--ok)}
+.live.fail .st{background:var(--bad)}
+.live.checking .st{background:var(--warn);animation:pulse 1s infinite}
+.live.ok b{color:var(--ok)} .live.fail b{color:var(--bad)} .live.checking b{color:var(--warn)}
+@keyframes pulse{50%{opacity:.35}}
+.svc-card h4{margin:0;font-size:.92rem;letter-spacing:-.01em}
+.svc-desc{margin:0;font-size:.77rem;color:#b8c8d8;flex:1}
+.svc-tags{display:flex;gap:5px;flex-wrap:wrap}
+.tag{font-size:.66rem;color:var(--muted);background:rgba(255,255,255,.05);border-radius:6px;padding:1px 6px}
+.tag.price{color:var(--gold-l);background:rgba(214,178,94,.1)}
+.svc-links{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:2px}
+.svc-links a{font-size:.78rem;font-weight:700}
+.svc-links .mini-link{font-weight:500;font-size:.72rem}
+.svc-url{font-size:.64rem;color:#5f7891;font-family:ui-monospace,Menlo,Consolas,monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* forms */
+.forms-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:8px}
+.form-card{display:flex;gap:10px;align-items:flex-start;background:rgba(12,28,45,.72);border:1px solid var(--line2);border-radius:12px;padding:10px 12px}
+.form-card .no{flex:none;width:26px;height:26px;border-radius:8px;background:rgba(214,178,94,.16);color:var(--gold-l);font-weight:800;font-size:.76rem;display:flex;align-items:center;justify-content:center}
+.form-card h4{margin:0;font-size:.82rem;line-height:1.35}
+.form-card p{margin:2px 0 4px;font-size:.7rem;color:var(--muted)}
+.form-links{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:.72rem}
+.form-links .ghost-link{color:var(--muted)}
+
+/* channels */
+.chan-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:10px}
+.chan-group h3{margin:0 0 6px;font-size:.8rem;color:var(--gold-l)}
+.chan-list{display:flex;flex-direction:column;gap:5px}
+.chan{display:flex;flex-direction:column;padding:7px 10px;border-radius:10px;border:1px solid var(--line2);background:rgba(255,255,255,.02);color:var(--text)}
+.chan:hover{border-color:var(--gold);text-decoration:none}
+.chan b{font-size:.8rem;font-weight:600}
+.chan span{font-size:.69rem;color:var(--muted)}
+
+/* admin */
+.admin-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+.admin-link{display:block;padding:10px 12px;border-radius:12px;border:1px solid var(--line2);background:rgba(255,255,255,.02);color:var(--text);font-size:.8rem}
+.admin-link:hover{border-color:var(--gold);text-decoration:none}
+.admin-link small{display:block;color:var(--muted);font-size:.68rem;margin-top:2px}
+.admin-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+
+footer{border-top:1px solid var(--line2);margin-top:26px;padding:16px 0 30px;color:#6d859c;font-size:.72rem;text-align:center}
+</style>
+</head>
+<body>
+
+<section id="gate" aria-label="관리자 코드 입력">
+  <div class="gate-card">
+    <div class="gate-badge">CT</div>
+    <h1>마크리 통합관리</h1>
+    <p>전체 웹서비스 · 신청폼 · 채널 · Firebase DB<br>대표자 확인 코드 4자리를 입력해 주세요.</p>
+    <form id="gateForm" autocomplete="off">
+      <input id="gateInput" inputmode="numeric" maxlength="4" placeholder="••••" aria-label="4자리 코드">
+      <button type="submit">열기</button>
+    </form>
+    <p id="gateErr" class="gate-err"></p>
+    <p class="gate-hint">주소 끝에 ?owner=0615 를 붙여도 열립니다.</p>
+  </div>
+</section>
+
+<div id="app" hidden>
+<header class="topbar">
+  <div class="wrap bar">
+    <div class="brand">
+      <span class="logo">CT</span>
+      <div>
+        <h1>마크리 통합관리 <small>CONTROL TOWER</small></h1>
+        <p id="syncLine">동기화 준비 중…</p>
+      </div>
+    </div>
+    <div class="bar-actions">
+      <button id="btnRefresh" class="btn" type="button">↻ 새로고침</button>
+      <button id="btnInstall" class="btn" type="button" hidden>📲 앱 설치</button>
+      <button id="btnLock" class="btn ghost" type="button">🔒 잠금</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="kpi-section">
+    <div id="kpis"></div>
+  </section>
+
+  <section class="grid3">
+    <div class="panel"><h3>📈 최근 14일 일별 방문 (페이지뷰)</h3><div id="chartDays" class="chart"></div></div>
+    <div class="panel"><h3>🏆 서비스별 방문 TOP 8</h3><div id="chartTop"></div></div>
+    <div class="panel"><h3>🧭 이벤트 유형 비율</h3><div id="chartTypes"></div></div>
+  </section>
+
+  <section>
+    <div class="sec-h"><h2>📊 사이트별 집계 <span class="cnt" id="siteCount"></span></h2><span class="sub">오늘·7일·30일은 최근 1000건 기준 · 전체는 Firestore 누적 카운트</span></div>
+    <div class="tbl-wrap"><table id="siteTable">
+      <thead><tr><th>사이트</th><th>오늘 PV</th><th>7일 PV</th><th>30일 PV</th><th>클릭</th><th>신청</th><th>전체 이벤트</th><th>마지막 활동</th></tr></thead>
+      <tbody id="siteTableBody"></tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <div class="sec-h"><h2>🧩 전체 서비스 <span class="cnt" id="svcCount"></span></h2><span class="sub">카드를 누르면 새 창으로 열립니다 · 점이 초록이면 온라인</span></div>
+    <div class="chips" id="catChips"></div>
+    <div id="servicesGrid"></div>
+  </section>
+
+  <section>
+    <div class="sec-h"><h2>📋 신청폼 (Google Forms) <span class="cnt" id="formCount"></span></h2><span class="sub">고객용 응답 링크와 관리자용 편집 링크</span></div>
+    <div class="forms-grid" id="formsGrid"></div>
+  </section>
+
+  <section>
+    <div class="sec-h"><h2>📡 채널 · Drive 자산 <span class="cnt" id="chanCount"></span></h2><span class="sub">유튜브 · 블로그 · 포스타입 · SNS · 무료 홍보</span></div>
+    <div class="chan-grid" id="channelsBox"></div>
+  </section>
+
+  <section>
+    <div class="sec-h"><h2>🕒 최근 이벤트</h2><span class="sub" id="eventsCount"></span></div>
+    <div class="filters">
+      <select id="filterType" aria-label="유형 필터">
+        <option value="all">전체 유형</option>
+        <option value="pageview">페이지뷰</option>
+        <option value="click">클릭</option>
+        <option value="submit">신청 제출</option>
+        <option value="ping">핑</option>
+      </select>
+      <select id="filterSite" aria-label="사이트 필터"><option value="all">전체 사이트</option></select>
+      <button id="btnCsv" class="btn" type="button">⬇ CSV 내보내기</button>
+      <button id="btnTest" class="btn" type="button">🧪 테스트 이벤트 보내기</button>
+    </div>
+    <div class="tbl-wrap"><table id="eventsTable">
+      <thead><tr><th>시각 (KST)</th><th>사이트</th><th>페이지</th><th>유형</th><th>내용</th></tr></thead>
+      <tbody id="eventsBody"></tbody>
+    </table></div>
+  </section>
+
+  <section>
+    <div class="sec-h"><h2>🗄️ Firebase · 운영 도구</h2><span class="sub">프로젝트 markri-hub-db · Firestore asia-northeast3 · Spark 무료</span></div>
+    <div class="panel">
+      <div class="admin-grid">
+        <a class="admin-link" href="https://console.firebase.google.com/project/markri-hub-db/firestore/databases/-default-/data" target="_blank" rel="noopener">🔥 Firebase 콘솔 — Firestore 데이터<small>events 컬렉션 · 실시간 확인</small></a>
+        <a class="admin-link" href="https://console.firebase.google.com/project/markri-hub-db/firestore/databases/-default-/security/rules" target="_blank" rel="noopener">🛡️ Firestore 보안 규칙<small>events 공개 create · update/delete 거부</small></a>
+        <a class="admin-link" href="https://docs.google.com/spreadsheets/d/1zX_nHrTgwl0EJCJEdjlLUebPpDudMgFHPopJ-FHASXA/edit" target="_blank" rel="noopener">📗 마스터 시트 (Google Sheets)<small>웹서비스 · 신청폼 · 채널 · Firebase_DB · 로그</small></a>
+        <a class="admin-link" href="https://docs.google.com/document/d/1MUXEyZza3Z0Q5_otE617xHwF5auNBPAwzpcPZrUg7Mo/edit" target="_blank" rel="noopener">📘 통합관리 안내서 (Google Docs)<small>사용법 · 트래커 붙이는 법 · 주의사항</small></a>
+        <a class="admin-link" href="https://drive.google.com/drive/folders/1TziAWruNbTLw4_anRW3OzKsRMMmbHl-7" target="_blank" rel="noopener">📁 Drive 폴더 — 마크리_통합관리<small>마스터 시트 · 안내서 보관</small></a>
+        <a class="admin-link" href="https://github.com/sangjun-park-psj/sangjun-park-psj.github.io" target="_blank" rel="noopener">💻 GitHub — 루트 사이트<small>/control/ · /shared/db-tracker.js</small></a>
+        <a class="admin-link" href="https://github.com/sangjun-park-psj/daedong-g2b" target="_blank" rel="noopener">💻 GitHub — daedong-g2b<small>/daedong-g2b/</small></a>
+        <a class="admin-link" href="https://github.com/sangjun-park-psj/thehyunjang-auction" target="_blank" rel="noopener">💻 GitHub — thehyunjang-auction<small>/thehyunjang-auction/</small></a>
+      </div>
+      <div class="admin-btns">
+        <button id="btnTest2" class="btn" type="button">🧪 테스트 이벤트 보내기</button>
+        <a class="btn" href="https://sangjun-park-psj.github.io/shared/db-tracker.js" target="_blank" rel="noopener">📜 공통 트래커 스크립트 보기</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  마크리 통합관리 Control Tower · Firebase Firestore <span id="projName">markri-hub-db</span> (asia-northeast3 · Spark 무료) · 수집 이벤트: 페이지뷰 · 클릭 · 신청 시도<br>
+  개인 전화번호·계좌번호 등 민감정보는 이 페이지에서 다루지 않습니다.
+</footer>
+</div>
+
+<noscript><p style="text-align:center;padding:40px">이 페이지는 JavaScript가 필요합니다.</p></noscript>
+
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js';
+import { getFirestore, collection, query, orderBy, limit, getDocs, getCountFromServer, where, serverTimestamp, addDoc } from 'https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js';
+
+const FIREBASE_CONFIG = {"apiKey": "AIzaSyAljggJeRs5rlNJG4tdLkyNB9AiTsjt9qk", "authDomain": "markri-hub-db.firebaseapp.com", "projectId": "markri-hub-db", "storageBucket": "markri-hub-db.firebasestorage.app", "messagingSenderId": "1010722299907", "appId": "1:1010722299907:web:3312860585b38cb4ed6e36"};
+const SERVICES = [{"id": "root", "cat": "기타", "name": "더현장 경매임장센터 루트(도메인 루트)", "desc": "도메인 루트 — 더현장 경매임장센터로 연결", "url": "https://sangjun-park-psj.github.io/", "repo": "sangjun-park-psj/sangjun-park-psj.github.io", "site": "root", "formLabel": "", "price": "-", "status": "라이브", "badge": "기타", "formIds": [], "live": true}, {"id": "thehyunjang-auction", "cat": "주력 사업", "name": "더현장 경매임장센터", "desc": "경매 임장대행 · 법원 경매 입찰대리 (포항·경주·대구경북)", "url": "https://sangjun-park-psj.github.io/thehyunjang-auction/", "repo": "sangjun-park-psj/thehyunjang-auction", "site": "thehyunjang-auction", "formLabel": "", "price": "임장대행·입찰대리 유료(별도 안내)", "status": "라이브", "badge": "핵심", "formIds": [], "live": true}, {"id": "thehyunjang-auction-auction", "cat": "경매·입찰 도구", "name": "더현장 옥션", "desc": "전국 17개 시·도 법원경매 물건 무료 열람", "url": "https://sangjun-park-psj.github.io/thehyunjang-auction/auction.html", "repo": "sangjun-park-psj/thehyunjang-auction", "site": "thehyunjang-auction", "formLabel": "", "price": "무료", "status": "라이브", "badge": "도구", "formIds": [], "live": true}, {"id": "thehyunjang-auction-grants", "cat": "경매·입찰 도구", "name": "숨은 정부지원금 찾기 (더현장)", "desc": "정부지원금·보조금 검색 (인증 필요)", "url": "https://sangjun-park-psj.github.io/thehyunjang-auction/grants.html", "repo": "sangjun-park-psj/thehyunjang-auction", "site": "thehyunjang-auction", "formLabel": "", "price": "무료", "status": "라이브", "badge": "도구", "formIds": [], "live": true}, {"id": "thehyunjang-auction-benefits", "cat": "경매·입찰 도구", "name": "숨은혜택 찾기 (더현장)", "desc": "숨은 혜택·감면 검색 (인증 필요)", "url": "https://sangjun-park-psj.github.io/thehyunjang-auction/benefits.html", "repo": "sangjun-park-psj/thehyunjang-auction", "site": "thehyunjang-auction", "formLabel": "", "price": "무료", "status": "라이브", "badge": "도구", "formIds": [], "live": true}, {"id": "thehyunjang-auction-privacy", "cat": "기타", "name": "개인정보 처리 안내 (더현장)", "desc": "개인정보 처리방침", "url": "https://sangjun-park-psj.github.io/thehyunjang-auction/privacy.html", "repo": "sangjun-park-psj/thehyunjang-auction", "site": "thehyunjang-auction", "formLabel": "", "price": "-", "status": "라이브", "badge": "기타", "formIds": [], "live": true}, {"id": "daedong-g2b", "cat": "주력 사업", "name": "(주)대동기업 공공입찰연구소", "desc": "나라장터 입찰 첫 세팅 0원 · 낙찰 시 성공보수 200만 원", "url": "https://sangjun-park-psj.github.io/daedong-g2b/", "repo": "sangjun-park-psj/daedong-g2b", "site": "daedong-g2b", "formLabel": "", "price": "초기 0원 + 낙찰 시 성공보수 200만 원", "status": "라이브", "badge": "핵심", "formIds": [], "live": true}, {"id": "daedong-g2b-g2b-bid", "cat": "경매·입찰 도구", "name": "공공입찰 추천 투찰금액", "desc": "전국 공고 추천 투찰금액 (인증 필요)", "url": "https://sangjun-park-psj.github.io/daedong-g2b/g2b-bid.html", "repo": "sangjun-park-psj/daedong-g2b", "site": "daedong-g2b", "formLabel": "", "price": "무료", "status": "라이브", "badge": "도구", "formIds": [], "live": true}, {"id": "daedong-g2b-apt-bid", "cat": "경매·입찰 도구", "name": "아파트 입찰 추천 투찰금액", "desc": "아파트 입찰 추천 투찰금액 (인증 필요)", "url": "https://sangjun-park-psj.github.io/daedong-g2b/apt-bid.html", "repo": "sangjun-park-psj/daedong-g2b", "site": "daedong-g2b", "formLabel": "", "price": "무료", "status": "라이브", "badge": "도구", "formIds": [], "live": true}, {"id": "daedong-g2b-purchase-bid", "cat": "경매·입찰 도구", "name": "구매 입찰 추천 투찰금액", "desc": "대구·경북 물품 공고 추천 투찰금액 (인증 필요)", "url": "https://sangjun-park-psj.github.io/daedong-g2b/purchase-bid.html", "repo": "sangjun-park-psj/daedong-g2b", "site": "daedong-g2b", "formLabel": "", "price": "무료", "status": "라이브", "badge": "도구", "formIds": [], "live": true}, {"id": "daedong-g2b-grants", "cat": "경매·입찰 도구", "name": "숨은 정부지원금 찾기 (대동기업)", "desc": "정부지원금·보조금 검색 (인증 필요)", "url": "https://sangjun-park-psj.github.io/daedong-g2b/grants.html", "repo": "sangjun-park-psj/daedong-g2b", "site": "daedong-g2b", "formLabel": "", "price": "무료", "status": "라이브", "badge": "도구", "formIds": [], "live": true}, {"id": "daedong-g2b-benefits", "cat": "경매·입찰 도구", "name": "숨은혜택 찾기 (대동기업)", "desc": "숨은 혜택·감면 검색 (인증 필요)", "url": "https://sangjun-park-psj.github.io/daedong-g2b/benefits.html", "repo": "sangjun-park-psj/daedong-g2b", "site": "daedong-g2b", "formLabel": "", "price": "무료", "status": "라이브", "badge": "도구", "formIds": [], "live": true}, {"id": "auctionkey", "cat": "주력 사업", "name": "옥션키 AUCTIONKEY", "desc": "법원경매 대리입찰·임장 원스톱 (공인중개사 파트너)", "url": "https://sangjun-park-psj.github.io/auctionkey/", "repo": "sangjun-park-psj/sangjun-park-psj.github.io", "site": "auctionkey", "formLabel": "옥션키 의뢰 폼 · 파트너 폼", "price": "별도 안내 (등기우편 서류 방식)", "status": "라이브", "badge": "핵심", "formIds": ["13", "14"], "live": true}, {"id": "naepyeon", "cat": "주력 사업", "name": "내편중개 (BuySide Korea)", "desc": "매수인 편 정액 중개 — 49만·149만 원", "url": "https://sangjun-park-psj.github.io/naepyeon/", "repo": "sangjun-park-psj/sangjun-park-psj.github.io", "site": "naepyeon", "formLabel": "내편중개 상담 폼", "price": "49만·149만 원", "status": "라이브", "badge": "핵심", "formIds": ["15"], "live": true}, {"id": "naepyeon-tracker", "cat": "주력 사업", "name": "내편중개 거래 진행 트래커(고객용 예시)", "desc": "매수 진행 단계를 고객이 확인하는 트래커 예시", "url": "https://sangjun-park-psj.github.io/naepyeon/tracker.html", "repo": "sangjun-park-psj/sangjun-park-psj.github.io", "site": "naepyeon", "formLabel": "", "price": "-", "status": "라이브", "badge": "핵심", "formIds": [], "live": true}, {"id": "mannung-broker", "cat": "주력 사업", "name": "만능중개사", "desc": "공인중개사 유료회원 플랫폼 — 계약 특약·임장진단·매물홍보", "url": "https://sangjun-park-psj.github.io/mannung-broker/", "repo": "sangjun-park-psj/sangjun-park-psj.github.io", "site": "mannung-broker", "formLabel": "", "price": "1기 무료 베타", "status": "라이브", "badge": "핵심", "formIds": [], "live": true}, {"id": "marketing-30", "cat": "주력 사업", "name": "마케팅 30단계 전자책·30강", "desc": "『광고비 0원으로 내 사업 살리는 실전 마케팅 30단계』", "url": "https://sangjun-park-psj.github.io/marketing-30/", "repo": "sangjun-park-psj/sangjun-park-psj.github.io", "site": "marketing-30", "formLabel": "마케팅 30단계 구매 신청서", "price": "29,000·79,000·199,000원", "status": "라이브", "badge": "핵심", "formIds": ["10"], "live": true}, {"id": "ai-studio", "cat": "디지털 1~8탄", "name": "1탄 · 디지털 세팅 대행", "desc": "홈페이지·쇼츠·검색노출 48시간 세팅", "url": "https://sangjun-park-psj.github.io/ai-studio/", "repo": "sangjun-park-psj/sangjun-park-psj.github.io", "site": "ai-studio", "formLabel": "1탄 신청서", "price": "오픈 베타 무료 (정가 39·49·69만 원)", "status": "라이브", "badge": "1탄", "formIds": ["1"], "live": true}, {"id": "store-auto", "cat": "디지털 1~8탄", "name": "2탄 · 매장 단골 자동화 8단계", "desc": "테이블 QR·쿠폰·빈 시간 발송·재방문 자동화", "url": "https://sangjun-park-psj.github.io/store-auto/", "repo": "sangjun-park-psj/sangjun-park-psj.github.io", "site": "store-auto", "formLabel": "2탄 신청서", "price": "오픈 베타 무료 (정가 19·29·49만 원)", "status": "라이브", "badge": "2탄", "formIds": ["2"], "live": true}, {"id": "store-auto-demo", "cat": "디지털 1~8탄", "name": "2탄 · 테이블 QR 체험 데모", "desc": "14일 쿠폰 받기 — 매장 QR 고객 화면 데모", "url": "https://sangjun-park-psj.github.io/store-auto/demo-qr.html", "repo": "sangjun-park-psj/sangjun-park-psj.github.io", "site": "store-auto", "formLabel": "", "price": "-", "status": "라이브", "badge": "2탄", "formIds": [], "live": true}, {"id": "trip-save", "cat": "디지털 1~8탄", "name": "3탄 · 트립세이브 (TripSave)", "desc": "여행 준비물 최저가 조합기 · 맞춤 일정 PDF", "url": "https://sangjun-park-psj.github.io/trip-save/", "repo": "sangjun-park-psj/sangjun-park-psj.github.io", "site": "trip-save", "formLabel": "3탄 신청서", "price": "무료 비교 (정가 9,900~19,000원)", "status": "라이브", "badge": "3탄", "formIds": ["3"], "live": true}, {"id": "oracle", "cat": "디지털 1~8탄", "name": "4탄 · 오라클 아키텍트(개운랩) 한국어", "desc": "8대 문헌 교차 운명 설계", "url": "https://sangjun-park-psj.github.io/oracle/", "repo": "sangjun-park-psj/sangjun-park-psj.github.io", "site": "oracle", "formLabel": "4탄 한국어 신청서", "price": "오픈 베타 무료 (정가 월 4,900·19,000·9,900원)", "status": "라이브", "badge": "4탄", "formIds": ["4"], "live": true}, {"id": "oracle-en", "cat": "디지털 1~8탄", "name": "4탄 · Oracle Architect (영문)", "desc": "8-Tradition Destiny Design", "url": "https://sangjun-park-psj.github.io/oracle/en/", "repo": "sangjun-park-psj/sangjun-park-psj.github.io", "site": "oracle-en", "formLabel": "4탄 영문 신청서", "price": "오픈 베타 무료 (정가 $4.99·$14.99·$7.99)", "status": "라이브", "badge": "4탄", "formIds": ["5"], "live": true}, {"id": "creator-match", "cat": "디지털 1~8탄", "name": "5탄 · 체험단픽", "desc": "소상공인 체험단 적정 인원·도달 계산기와 매칭", "url": "https://sangjun-park-psj.github.io/creator-match/", "repo": "sangjun-park-psj/sangjun-park-psj.github.io", "site": "creator-match", "formLabel": "5탄 신청서", "price": "오픈 베타 무료 (정가 9,900·19,000·월 49,000원)", "status": "라이브", "badge": "5탄", "formIds": ["6"], "live": true}, {"id": "money-back", "cat": "디지털 1~8탄", "name": "6탄 · 새는돈연구소", "desc": "30초 고정비·환급금 절감 진단", "url": "https://sangjun-park-psj.github.io/money-back/", "repo": "sangjun-park-psj/sangjun-park-psj.github.io", "site": "money-back", "formLabel": "6탄 신청서", "price": "오픈 베타 무료 (정가 9,900·29,000원)", "status": "라이브", "badge": "6탄", "formIds": ["7"], "live": true}, {"id": "closing-deal", "cat": "디지털 1~8탄", "name": "7탄 · 라스트픽", "desc": "마감 임박 식품·못난이 농산물·당일 빈방 특가", "url": "https://sangjun-park-psj.github.io/closing-deal/", "repo": "sangjun-park-psj/sangjun-park-psj.github.io", "site": "closing-deal", "formLabel": "7탄 신청서", "price": "오픈 베타 무료 (정가 건당 19,000·VIP 월 4,900원)", "status": "라이브", "badge": "7탄", "formIds": ["8"], "live": true}, {"id": "skylink", "cat": "디지털 1~8탄", "name": "8탄 · 스카이링크 화상과외", "desc": "지방 학생 1:4 소그룹 화상 관리", "url": "https://sangjun-park-psj.github.io/skylink/", "repo": "sangjun-park-psj/sangjun-park-psj.github.io", "site": "skylink", "formLabel": "8탄 신청서", "price": "월 99,000원 (유료)", "status": "라이브", "badge": "8탄", "formIds": ["9"], "live": true}, {"id": "storykey", "cat": "창작·AI 플랫폼", "name": "스토리키 STORYKEY", "desc": "웹소설 · 웹툰 · 숏폼 드라마", "url": "https://sangjun-park-psj.github.io/storykey/", "repo": "sangjun-park-psj/sangjun-park-psj.github.io", "site": "storykey", "formLabel": "스토리키 1기 무료 구독 신청서", "price": "1기 무료 구독", "status": "라이브", "badge": "플랫폼", "formIds": ["12"], "live": true}, {"id": "imion", "cat": "창작·AI 플랫폼", "name": "이미온 IMION (한국어)", "desc": "선진국→한국→후발국 사업 아이템 100선 · 타임머신 사업 플랫폼", "url": "https://sangjun-park-psj.github.io/imion/", "repo": "sangjun-park-psj/sangjun-park-psj.github.io", "site": "imion", "formLabel": "이미온 1기 사전신청", "price": "1기 사전신청", "status": "라이브", "badge": "플랫폼", "formIds": ["11"], "live": true}, {"id": "imion-en", "cat": "창작·AI 플랫폼", "name": "이미온 IMION (English)", "desc": "Korea-proven business models for next markets", "url": "https://sangjun-park-psj.github.io/imion/en/", "repo": "sangjun-park-psj/sangjun-park-psj.github.io", "site": "imion-en", "formLabel": "이미온 1기 사전신청", "price": "1기 사전신청", "status": "라이브", "badge": "플랫폼", "formIds": ["11"], "live": true}, {"id": "imion-med", "cat": "창작·AI 플랫폼", "name": "이미온 병원비·실손 청구 도우미 (준비 중)", "desc": "병원비 영수증 실손 청구 도우미", "url": "https://sangjun-park-psj.github.io/imion/med/", "repo": "sangjun-park-psj/sangjun-park-psj.github.io", "site": "imion-med", "formLabel": "이미온 1기 사전신청", "price": "준비 중", "status": "라이브", "badge": "플랫폼", "formIds": ["11"], "live": true}, {"id": "lumira-fankit", "cat": "창작·AI 플랫폼", "name": "LUMIRA 팬키트 (Fan Gift Pack)", "desc": "6 HD Wallpapers + Free 2026 Fortune Read", "url": "https://sangjun-park-psj.github.io/lumira-fankit/", "repo": "sangjun-park-psj/sangjun-park-psj.github.io", "site": "lumira-fankit", "formLabel": "", "price": "무료", "status": "라이브", "badge": "플랫폼", "formIds": [], "live": true}, {"id": "macho-sticker", "cat": "창작·AI 플랫폼", "name": "마초마린 선장 냥이 스티커팩 24종", "desc": "마초마린카페 무료 스티커팩", "url": "https://sangjun-park-psj.github.io/macho-sticker/", "repo": "sangjun-park-psj/sangjun-park-psj.github.io", "site": "macho-sticker", "formLabel": "", "price": "무료", "status": "라이브", "badge": "플랫폼", "formIds": [], "live": true}, {"id": "ai-hub", "cat": "창작·AI 플랫폼", "name": "AI HUB — 멀티 AI 통합 스튜디오", "desc": "ChatGPT·Claude·Gemini·Perplexity 한 화면 비교 (BYOK)", "url": "https://sangjun-park-psj.github.io/ai-hub/", "repo": "sangjun-park-psj/sangjun-park-psj.github.io", "site": "ai-hub", "formLabel": "", "price": "무료 (본인 API 키)", "status": "라이브", "badge": "플랫폼", "formIds": [], "live": true}, {"id": "control", "cat": "기타", "name": "마크리 통합관리 Control Tower", "desc": "전체 웹서비스·신청폼·채널·Firebase DB 통합 대시보드", "url": "https://sangjun-park-psj.github.io/control/", "repo": "sangjun-park-psj/sangjun-park-psj.github.io", "site": "(관리 전용)", "formLabel": "", "price": "내부 관리용 (코드 0615)", "status": "라이브", "badge": "기타", "formIds": [], "live": false}];
+const FORMS = [{"no": "1", "service": "1탄 · 디지털 세팅 대행", "title": "디지털 세팅 48시간 상담 신청서", "fid": "18-XVX5g331G4sl1TiHE1-zuwzPhj8FDpo13VbchTAmU", "eid": "1FAIpQLSfL5LatiWyU27MVnAm5Wcu7rEqd-En-5nl27EYiQG3kR4OsmQ", "price": "오픈 베타 무료", "view": "https://docs.google.com/forms/d/e/1FAIpQLSfL5LatiWyU27MVnAm5Wcu7rEqd-En-5nl27EYiQG3kR4OsmQ/viewform", "edit": "https://docs.google.com/forms/d/18-XVX5g331G4sl1TiHE1-zuwzPhj8FDpo13VbchTAmU/edit"}, {"no": "2", "service": "2탄 · 매장 단골 자동화 8단계", "title": "매장 단골 자동화 8단계 신청서", "fid": "1lMsApCD53SLiM3PKWP-LTWYDG8WBmF2Ak2mU5fvT3xU", "eid": "1FAIpQLSdG3ztvw07dO3R4fT1QmM6kc1FzGbIicdFzWNw1TZcqnyHpqw", "price": "오픈 베타 무료", "view": "https://docs.google.com/forms/d/e/1FAIpQLSdG3ztvw07dO3R4fT1QmM6kc1FzGbIicdFzWNw1TZcqnyHpqw/viewform", "edit": "https://docs.google.com/forms/d/1lMsApCD53SLiM3PKWP-LTWYDG8WBmF2Ak2mU5fvT3xU/edit"}, {"no": "3", "service": "3탄 · 트립세이브", "title": "트립세이브 맞춤 여행 플랜 신청서", "fid": "1cDfrEn_Y3BCBuLkvyN2lITo5sCi_GnmcOkNUkS4xXcg", "eid": "1FAIpQLSfzbGuAz-WIrpz9oAWQXHrxb1FsWf4JTILJf0mjt4jHOMHJWg", "price": "오픈 베타 무료", "view": "https://docs.google.com/forms/d/e/1FAIpQLSfzbGuAz-WIrpz9oAWQXHrxb1FsWf4JTILJf0mjt4jHOMHJWg/viewform", "edit": "https://docs.google.com/forms/d/1cDfrEn_Y3BCBuLkvyN2lITo5sCi_GnmcOkNUkS4xXcg/edit"}, {"no": "4", "service": "4탄 · 오라클 아키텍트(개운랩) 한국어", "title": "오라클 아키텍트(개운랩) 신청서", "fid": "1rt8pl3rPZiFqkvAHmNtXL71Kh8TND91-4R5bTkV3O58", "eid": "1FAIpQLSfvlarW6AgJKG7svTU9bLq9OXfvR1m9bRthQpF21eWaaPBkyg", "price": "오픈 베타 무료", "view": "https://docs.google.com/forms/d/e/1FAIpQLSfvlarW6AgJKG7svTU9bLq9OXfvR1m9bRthQpF21eWaaPBkyg/viewform", "edit": "https://docs.google.com/forms/d/1rt8pl3rPZiFqkvAHmNtXL71Kh8TND91-4R5bTkV3O58/edit"}, {"no": "5", "service": "4탄 · Oracle Architect (영문)", "title": "Oracle Architect (Gaewoon Lab) — Application", "fid": "1NPNy8mKfkyMCYwS1N4NCCoS46haQRWHmWrEQ5yW-gFQ", "eid": "1FAIpQLScR6PtbV1tOpf3vPIniDG0JmzUoja75ChnBeH2bGZQkERm3LA", "price": "오픈 베타 무료", "view": "https://docs.google.com/forms/d/e/1FAIpQLScR6PtbV1tOpf3vPIniDG0JmzUoja75ChnBeH2bGZQkERm3LA/viewform", "edit": "https://docs.google.com/forms/d/1NPNy8mKfkyMCYwS1N4NCCoS46haQRWHmWrEQ5yW-gFQ/edit"}, {"no": "6", "service": "5탄 · 체험단픽", "title": "체험단픽 체험단 매칭 신청서", "fid": "1JaYQnMNKtE1uNBu7I3EFO_O35WtympD7v1b59zg3oRM", "eid": "1FAIpQLSdteBuJZze5bFClbauCFfboRp2fRJFuNq9PiA_u4eupv1PC6Q", "price": "오픈 베타 무료", "view": "https://docs.google.com/forms/d/e/1FAIpQLSdteBuJZze5bFClbauCFfboRp2fRJFuNq9PiA_u4eupv1PC6Q/viewform", "edit": "https://docs.google.com/forms/d/1JaYQnMNKtE1uNBu7I3EFO_O35WtympD7v1b59zg3oRM/edit"}, {"no": "7", "service": "6탄 · 새는돈연구소", "title": "새는돈연구소 고정비·환급 점검 신청서", "fid": "1meHOuxB70NXhTjyiy60yK8-jdyOvC8WQqQpzI8gw4HQ", "eid": "1FAIpQLSfYwqFuxpLxWe-cyTnMlJH17W2ewKHMaMffsdQyC0uKq6cwkA", "price": "오픈 베타 무료", "view": "https://docs.google.com/forms/d/e/1FAIpQLSfYwqFuxpLxWe-cyTnMlJH17W2ewKHMaMffsdQyC0uKq6cwkA/viewform", "edit": "https://docs.google.com/forms/d/1meHOuxB70NXhTjyiy60yK8-jdyOvC8WQqQpzI8gw4HQ/edit"}, {"no": "8", "service": "7탄 · 라스트픽", "title": "라스트픽 신청서 (판매자 등록 · VIP 알림 패스)", "fid": "1V9kM6xHdeC0svcD8Uf_X0m8X_SEXrp1_iIfn2eqruDU", "eid": "1FAIpQLSfaH5GOrpN_cEhwPDR5iphAUcLODdTufAHhunTwm8I-BHD9_Q", "price": "오픈 베타 무료", "view": "https://docs.google.com/forms/d/e/1FAIpQLSfaH5GOrpN_cEhwPDR5iphAUcLODdTufAHhunTwm8I-BHD9_Q/viewform", "edit": "https://docs.google.com/forms/d/1V9kM6xHdeC0svcD8Uf_X0m8X_SEXrp1_iIfn2eqruDU/edit"}, {"no": "9", "service": "8탄 · 스카이링크 화상과외", "title": "스카이링크 화상과외 — 1:4 소그룹 수업 신청 & 명문대 튜터 지원", "fid": "10VayBeQz93NvQFiPKC0CwhPfyWaXPKGRIDzBMGjalSQ", "eid": "1FAIpQLSf1poCrv7Cnv4FweHt0g9CFKgVkAxBMa_C8RconnUOKc9tLWA", "price": "유료 월 99,000원", "view": "https://docs.google.com/forms/d/e/1FAIpQLSf1poCrv7Cnv4FweHt0g9CFKgVkAxBMa_C8RconnUOKc9tLWA/viewform", "edit": "https://docs.google.com/forms/d/10VayBeQz93NvQFiPKC0CwhPfyWaXPKGRIDzBMGjalSQ/edit"}, {"no": "10", "service": "마케팅 30단계 전자책·30강", "title": "『광고비 0원으로 내 사업 살리는 실전 마케팅 30단계』 구매 신청서", "fid": "1vooGggsCS0ns47IgVOIejwhPAI-1In6w0PeOxLMiajY", "eid": "1FAIpQLScs1DRCD86NkaDO0kIMU_wKWCj0BrumTk2tXdU9hhvQALOrqA", "price": "유료 29,000·79,000·199,000원", "view": "https://docs.google.com/forms/d/e/1FAIpQLScs1DRCD86NkaDO0kIMU_wKWCj0BrumTk2tXdU9hhvQALOrqA/viewform", "edit": "https://docs.google.com/forms/d/1vooGggsCS0ns47IgVOIejwhPAI-1In6w0PeOxLMiajY/edit"}, {"no": "11", "service": "이미온 IMION", "title": "이미온(IMION) 1기 사전신청", "fid": "1xEa-7glgAkx4M1edNKyoTWMEDEYVhRqkaIivrOm3sb8", "eid": "1FAIpQLSdWYmyPKy15mf672-7giCqKrvALFSUbIxEvChSZTJE8GnGjZw", "price": "1기 사전신청", "view": "https://docs.google.com/forms/d/e/1FAIpQLSdWYmyPKy15mf672-7giCqKrvALFSUbIxEvChSZTJE8GnGjZw/viewform", "edit": "https://docs.google.com/forms/d/1xEa-7glgAkx4M1edNKyoTWMEDEYVhRqkaIivrOm3sb8/edit"}, {"no": "12", "service": "스토리키 STORYKEY", "title": "스토리키(STORYKEY) 1기 무료 오픈 구독 신청서", "fid": "1rUahegkb_8TC0NWcUDGqSF6bE7ai94MgijaZOXYB6po", "eid": "1FAIpQLSeYWB4CMDX54zDymt_6lKHeQOaeJtxpbXlcEu3qqbKStZaV5Q", "price": "1기 무료 구독", "view": "https://docs.google.com/forms/d/e/1FAIpQLSeYWB4CMDX54zDymt_6lKHeQOaeJtxpbXlcEu3qqbKStZaV5Q/viewform", "edit": "https://docs.google.com/forms/d/1rUahegkb_8TC0NWcUDGqSF6bE7ai94MgijaZOXYB6po/edit"}, {"no": "13", "service": "옥션키 AUCTIONKEY", "title": "옥션키(AUCTIONKEY) 대리입찰·임장 의뢰 신청서", "fid": "1Xo46k7HWI__KLb9yzE0SFsmlgDcLNnd73peu_oQFMkg", "eid": "1FAIpQLSdyoKzeVi0WmbKzykkQEPRerR-wjPE2XPuT6xq9YEk1FTzqkg", "price": "별도 안내", "view": "https://docs.google.com/forms/d/e/1FAIpQLSdyoKzeVi0WmbKzykkQEPRerR-wjPE2XPuT6xq9YEk1FTzqkg/viewform", "edit": "https://docs.google.com/forms/d/1Xo46k7HWI__KLb9yzE0SFsmlgDcLNnd73peu_oQFMkg/edit"}, {"no": "14", "service": "옥션키 AUCTIONKEY", "title": "옥션키(AUCTIONKEY) 전국 공인중개사 파트너 가입 신청서", "fid": "17fUsUTMNhhOkO1gaFcYi60Oyvyj637Sto9kn-KRieAM", "eid": "1FAIpQLSdpZCX6dme8z5Hyf6Y1FT65_c7kbsC0lC_A-hgKr95qnSlSTw", "price": "파트너 가입", "view": "https://docs.google.com/forms/d/e/1FAIpQLSdpZCX6dme8z5Hyf6Y1FT65_c7kbsC0lC_A-hgKr95qnSlSTw/viewform", "edit": "https://docs.google.com/forms/d/17fUsUTMNhhOkO1gaFcYi60Oyvyj637Sto9kn-KRieAM/edit"}, {"no": "15", "service": "내편중개 (BuySide Korea)", "title": "내편중개_상담신청_설문지", "fid": "1exq1mBjbDzPWmgxOiCStu0UABB7Ygupkmgy-44wwDro", "eid": "1FAIpQLSf9yX3IR5XYXoTNHavz44T7Yq5dNVT8U35IjVQ6JuAJVCp52w", "price": "상담 신청", "view": "https://docs.google.com/forms/d/e/1FAIpQLSf9yX3IR5XYXoTNHavz44T7Yq5dNVT8U35IjVQ6JuAJVCp52w/viewform", "edit": "https://docs.google.com/forms/d/1exq1mBjbDzPWmgxOiCStu0UABB7Ygupkmgy-44wwDro/edit"}];
+const CHANNELS = [{"group": "YouTube", "name": "마초마린 (카페·펜션)", "url": "https://www.youtube.com/@machomarine", "desc": "마초마린카페·경주 보문채펜션 쇼츠"}, {"group": "YouTube", "name": "더현장 경매임장센터", "url": "https://www.youtube.com/@thehyunjang_auction", "desc": "경매 임장·입찰대리"}, {"group": "YouTube", "name": "(주)대동기업 공공입찰연구소", "url": "https://www.youtube.com/@daedong-g2b", "desc": "나라장터 입찰 컨설팅"}, {"group": "YouTube", "name": "이미온 IMION", "url": "https://www.youtube.com/@imion_korea", "desc": "타임머신 사업 플랫폼"}, {"group": "YouTube", "name": "K-Pop Star LUMIRA", "url": "https://www.youtube.com/@KPopStarLUMIRA", "desc": "버추얼 K-POP 걸그룹 LUMIRA"}, {"group": "Google 블로그", "name": "마초마린 (포항갈매기)", "url": "https://machomarine-pohang.blogspot.com", "desc": "마초마린카페·보문채펜션 주간 홍보"}, {"group": "Google 블로그", "name": "더현장 경매임장센터", "url": "https://thehyunjang-auction.blogspot.com", "desc": "경매·연금 정보"}, {"group": "Google 블로그", "name": "대동기업 공공입찰연구소", "url": "https://daedongg2b.blogspot.com", "desc": "나라장터 입찰 정보"}, {"group": "Google 블로그", "name": "스카이링크 화상과외", "url": "https://skylink-study.blogspot.com", "desc": "8탄 화상과외"}, {"group": "Google 블로그", "name": "마케팅 30단계", "url": "https://marketing-30steps.blogspot.com", "desc": "마케팅 30단계"}, {"group": "Google 블로그", "name": "마크리 AI 스튜디오", "url": "https://makri-ai-studio.blogspot.com", "desc": "1~8탄 디지털 서비스"}, {"group": "네이버 블로그", "name": "마초마린카페", "url": "https://blog.naver.com/machomarinecafe", "desc": "마초마린카페·보문채펜션 (원격 로그인 차단 → 복붙 원고)"}, {"group": "티스토리", "name": "마초마린", "url": "https://machomarine.tistory.com", "desc": "마초마린카페·보문채펜션"}, {"group": "포스타입", "name": "스토리키 STORYKEY", "url": "https://www.postype.com/@storykey", "desc": "웹소설·웹툰·숏폼 드라마 연재"}, {"group": "포스타입", "name": "마케팅 30단계", "url": "https://www.postype.com/@marketing30steps", "desc": "마케팅 30단계 판매"}, {"group": "SNS", "name": "Instagram @parksangjun1347", "url": "https://www.instagram.com/parksangjun1347/", "desc": "마초마린·보문채 계정 (폰에서 직접 업로드)"}, {"group": "SNS", "name": "TikTok @user611670305822", "url": "https://www.tiktok.com/@user611670305822", "desc": "콜럼부스 계정 (폰에서 직접 업로드)"}, {"group": "SNS", "name": "카카오 오픈채팅 (내편중개)", "url": "https://open.kakao.com/o/grqahUZi", "desc": "내편중개 상담 오픈채팅"}, {"group": "무료 홍보", "name": "더홍보 (thehongbo)", "url": "https://www.thehongbo.com", "desc": "1~8탄·홍보글 게시"}, {"group": "무료 홍보", "name": "셀팡 (sellpang)", "url": "https://sellpang.net", "desc": "마초마린·보문채 홍보"}, {"group": "무료 홍보", "name": "오늘공짜 (oneulgongjja)", "url": "https://oneulgongjja.kr", "desc": "3일 2건 한도"}, {"group": "Drive 폴더", "name": "마크리_통합관리", "url": "https://drive.google.com/drive/folders/1TziAWruNbTLw4_anRW3OzKsRMMmbHl-7", "desc": "이 폴더 — 마스터 시트·안내서 보관"}, {"group": "Drive 시트", "name": "마크리 통합관리 마스터 (Control Tower)", "url": "https://docs.google.com/spreadsheets/d/1zX_nHrTgwl0EJCJEdjlLUebPpDudMgFHPopJ-FHASXA/edit", "desc": "이 스프레드시트"}, {"group": "Drive 시트", "name": "이미온_1기_사전신청_명단", "url": "https://docs.google.com/spreadsheets/d/1V4jHMBVlgKTwb-qH8XWC0rI3XPZAkCugQVgVBuxDi7g/edit", "desc": "이미온 사전신청 응답 연결 시트"}, {"group": "Drive 폴더", "name": "광고비0원_실전마케팅_30단계_패키지", "url": "https://drive.google.com/drive/folders/1ytr6tilEnuDHX6lRgQ5Fs-xMT8nAqtVe", "desc": "전자책·30강 파일"}, {"group": "Drive 폴더", "name": "음원유통_데모_한결우_윤담희_20261218", "url": "https://drive.google.com/drive/folders/1Gx4ZAS4hMGGlTXsFWSV4R9fUuIynPtUw", "desc": "음원 유통 데모"}];
+const SITE_LABELS = {"root": "더현장 경매임장센터 루트(도메인 루트)", "thehyunjang-auction": "더현장 경매임장센터", "daedong-g2b": "(주)대동기업 공공입찰연구소", "auctionkey": "옥션키 AUCTIONKEY", "naepyeon": "내편중개 (BuySide Korea)", "mannung-broker": "만능중개사", "marketing-30": "마케팅 30단계 전자책·30강", "ai-studio": "1탄 · 디지털 세팅 대행", "store-auto": "2탄 · 매장 단골 자동화 8단계", "trip-save": "3탄 · 트립세이브 (TripSave)", "oracle": "4탄 · 오라클 아키텍트(개운랩) 한국어", "oracle-en": "4탄 · Oracle Architect (영문)", "creator-match": "5탄 · 체험단픽", "money-back": "6탄 · 새는돈연구소", "closing-deal": "7탄 · 라스트픽", "skylink": "8탄 · 스카이링크 화상과외", "storykey": "스토리키 STORYKEY", "imion": "이미온 IMION (한국어)", "imion-en": "이미온 IMION (English)", "imion-med": "이미온 병원비·실손 청구 도우미 (준비 중)", "lumira-fankit": "LUMIRA 팬키트 (Fan Gift Pack)", "macho-sticker": "마초마린 선장 냥이 스티커팩 24종", "ai-hub": "AI HUB — 멀티 AI 통합 스튜디오", "(관리 전용)": "마크리 통합관리 Control Tower"};
+
+const CAT_ORDER = ['주력 사업','경매·입찰 도구','디지털 1~8탄','창작·AI 플랫폼','기타'];
+const CAT_ICON = {'주력 사업':'🏢','경매·입찰 도구':'⚖️','디지털 1~8탄':'🚀','창작·AI 플랫폼':'🎨','기타':'🧭'};
+const PIN = '0615';
+const LS_KEY = 'mk_control_pass';
+
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+const esc = (s) => String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = (n) => (n==null ? '—' : Number(n).toLocaleString('ko-KR'));
+const KST = 9*3600*1000;
+const dayKey = (d) => new Date(d.getTime()+KST).toISOString().slice(0,10);
+const hhmmss = (d) => d ? new Date(d.getTime()+KST).toISOString().slice(11,19) : '';
+const dateTime = (d) => d ? new Date(d.getTime()+KST).toISOString().slice(5,16).replace('T',' ') : '—';
+
+let db = null;
+try { const app = initializeApp(FIREBASE_CONFIG); db = getFirestore(app); } catch (e) { console.warn('firebase init', e); }
+
+const state = { events: [], totals: {}, totalAll: null, live: {}, lastSync: null, cat: 'all', typeFilter: 'all', siteFilter: 'all', started: false };
+
+function shortLabel(id) {
+  const n = SITE_LABELS[id] || id || '알 수 없음';
+  return n.length > 18 ? n.slice(0, 17) + '…' : n;
+}
+
+/* ---------- gate ---------- */
+function isUnlocked() {
+  try { return localStorage.getItem(LS_KEY) === PIN || localStorage.getItem('makri_owner_pass') === PIN; } catch (e) { return false; }
+}
+function unlock() {
+  try { localStorage.setItem(LS_KEY, PIN); } catch (e) {}
+  $('#gate').classList.add('hide');
+  $('#app').hidden = false;
+  if (!state.started) { state.started = true; startApp(); }
+}
+(function initGate(){
+  const p = new URLSearchParams(location.search);
+  if (p.get('owner') === PIN || p.get('pin') === PIN) { try { localStorage.setItem(LS_KEY, PIN); } catch (e) {} }
+  if (isUnlocked()) { unlock(); return; }
+  const input = $('#gateInput');
+  input.focus();
+  $('#gateForm').addEventListener('submit', (ev) => {
+    ev.preventDefault();
+    if (input.value.trim() === PIN) { unlock(); }
+    else { $('#gateErr').textContent = '코드가 맞지 않습니다.'; input.value = ''; input.focus(); }
+  });
+})();
+
+/* ---------- static render ---------- */
+function renderChips() {
+  const box = $('#catChips');
+  box.innerHTML = [['all', '전체'], ...CAT_ORDER.map(c => [c, c])].map(([v, l]) =>
+    `<button type="button" class="chip${state.cat===v?' on':''}" data-cat="${esc(v)}">${esc(l)}</button>`).join('');
+  box.onclick = (ev) => {
+    const b = ev.target.closest('.chip'); if (!b) return;
+    state.cat = b.dataset.cat; renderChips(); renderServices();
+  };
+}
+
+function renderServices() {
+  const box = $('#servicesGrid'); box.innerHTML = '';
+  const cats = state.cat === 'all' ? CAT_ORDER : [state.cat];
+  let count = 0;
+  for (const cat of cats) {
+    const items = SERVICES.filter(s => s.cat === cat);
+    if (!items.length) continue;
+    count += items.length;
+    const h = document.createElement('div'); h.className = 'cat-title';
+    h.innerHTML = `<h3>${CAT_ICON[cat]||''} ${esc(cat)} <span class="cnt">${items.length}</span></h3>`;
+    box.appendChild(h);
+    const grid = document.createElement('div'); grid.className = 'svc-grid';
+    for (const s of items) {
+      const formLinks = (s.formIds||[]).map(no => { const f = FORMS.find(x => x.no === no); return f ? `<a class="mini-link" href="${f.view}" target="_blank" rel="noopener">📋 신청폼 ↗</a>` : ''; }).join('');
+      const liveHtml = s.live !== false
+        ? `<span class="live" data-live="${esc(s.id)}"><i class="st"></i><b>확인 중</b></span>`
+        : `<span class="live ok"><i class="st"></i><b>현재 페이지</b></span>`;
+      const el = document.createElement('article'); el.className = 'svc-card';
+      el.innerHTML = `
+        <div class="svc-head"><span class="svc-badge">${esc(s.badge)}</span>${liveHtml}</div>
+        <h4>${esc(s.name)}</h4>
+        <p class="svc-desc">${esc(s.desc)}</p>
+        <div class="svc-tags"><span class="tag price">${esc(s.price)}</span>${s.formLabel ? `<span class="tag">${esc(s.formLabel)}</span>` : ''}</div>
+        <div class="svc-links"><a href="${esc(s.url)}" target="_blank" rel="noopener">열기 ↗</a>${formLinks}</div>
+        <div class="svc-url">${esc(s.url.replace('https://sangjun-park-psj.github.io',''))}</div>`;
+      grid.appendChild(el);
+    }
+    box.appendChild(grid);
+  }
+  $('#svcCount').textContent = count + '개';
+  for (const s of SERVICES) if (s.live !== false) updateLive(s.id);
+}
+
+function updateLive(id) {
+  const st = state.live[id];
+  if (!st) return;
+  $$(`[data-live="${CSS.escape(id)}"]`).forEach(el => {
+    el.className = 'live ' + st;
+    const b = el.querySelector('b'); if (b) b.textContent = st === 'ok' ? '온라인' : st === 'fail' ? '오프라인' : '확인 중';
+  });
+}
+
+function renderForms() {
+  $('#formCount').textContent = FORMS.length + '종';
+  $('#formsGrid').innerHTML = FORMS.map(f => `
+    <div class="form-card"><span class="no">${esc(f.no)}</span><div>
+      <h4>${esc(f.title)}</h4>
+      <p>${esc(f.service)} · ${esc(f.price)}</p>
+      <div class="form-links"><a href="${f.view}" target="_blank" rel="noopener">응답 링크 ↗</a><a href="${f.edit}" target="_blank" rel="noopener" class="ghost-link">폼 편집</a><span class="mono">${esc(f.fid.slice(0,10))}…</span></div>
+    </div></div>`).join('');
+}
+
+function renderChannels() {
+  $('#chanCount').textContent = CHANNELS.length + '개';
+  const groups = [...new Set(CHANNELS.map(c => c.group))];
+  $('#channelsBox').innerHTML = groups.map(g => {
+    const items = CHANNELS.filter(c => c.group === g);
+    return `<div class="panel chan-group"><h3>${esc(g)} <span class="cnt">${items.length}</span></h3>
+      <div class="chan-list">${items.map(c => `<a class="chan" href="${esc(c.url)}" target="_blank" rel="noopener"><b>${esc(c.name)}</b><span>${esc(c.desc||'')}</span></a>`).join('')}</div></div>`;
+  }).join('');
+}
+
+function renderFilterSiteOptions() {
+  const ids = [...new Set([...Object.keys(SITE_LABELS), ...state.events.map(e => e.site).filter(Boolean)])];
+  const sel = $('#filterSite');
+  const cur = sel.value || 'all';
+  sel.innerHTML = '<option value="all">전체 사이트</option>' + ids.map(id => `<option value="${esc(id)}">${esc(shortLabel(id))}</option>`).join('');
+  sel.value = ids.includes(cur) ? cur : 'all';
+}
+
+/* ---------- charts ---------- */
+function renderCharts() {
+  const pv = state.events.filter(e => e.type === 'pageview');
+  const now = new Date();
+  const days = [];
+  for (let i = 13; i >= 0; i--) {
+    const d = new Date(now.getTime() - i * 864e5);
+    const k = dayKey(d);
+    days.push({ k, label: k.slice(5).replace('-', '/'), v: pv.filter(e => e.ts && dayKey(e.ts) === k).length });
+  }
+  const max = Math.max(1, ...days.map(d => d.v));
+  const W = 560, H = 190, padL = 8, padB = 24, padT = 16, gap = 6;
+  const bw = (W - padL * 2 - gap * (days.length - 1)) / days.length;
+  let bars = '', labels = '';
+  days.forEach((d, i) => {
+    const h = Math.max(2, (d.v / max) * (H - padT - padB));
+    const x = padL + i * (bw + gap), y = H - padB - h;
+    bars += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" rx="3" fill="${d.v ? 'url(#gGold)' : 'rgba(255,255,255,.08)'}"></rect>`;
+    if (d.v) bars += `<text x="${(x + bw / 2).toFixed(1)}" y="${(y - 4).toFixed(1)}" text-anchor="middle" font-size="9" fill="#f0d68c">${d.v}</text>`;
+    labels += `<text x="${(x + bw / 2).toFixed(1)}" y="${H - 8}" text-anchor="middle" font-size="8.5" fill="#8fa6bc">${i % 2 === 0 ? d.label : ''}</text>`;
+  });
+  $('#chartDays').innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="최근 14일 일별 페이지뷰">
+    <defs><linearGradient id="gGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0d68c"/><stop offset="1" stop-color="#b88f3c"/></linearGradient></defs>
+    <line x1="${padL}" y1="${H - padB}" x2="${W - padL}" y2="${H - padB}" stroke="rgba(255,255,255,.15)"/>${bars}${labels}</svg>`;
+
+  const bySite = {};
+  pv.forEach(e => { bySite[e.site] = (bySite[e.site] || 0) + 1; });
+  const top = Object.entries(bySite).sort((a, b) => b[1] - a[1]).slice(0, 8);
+  const tmax = top.length ? top[0][1] : 1;
+  $('#chartTop').innerHTML = top.length
+    ? top.map(([id, v]) => `<div class="hbar"><span class="hbar-label" title="${esc(SITE_LABELS[id]||id)}">${esc(shortLabel(id))}</span><div class="hbar-track"><i style="width:${Math.max(4, Math.round(v / tmax * 100))}%"></i></div><b>${fmt(v)}</b></div>`).join('')
+    : `<p class="empty">아직 방문 데이터가 없습니다.<br>페이지를 열면 실시간으로 쌓입니다.</p>`;
+
+  const types = { pageview: 0, click: 0, submit: 0, ping: 0 };
+  state.events.forEach(e => { if (types[e.type] !== undefined) types[e.type]++; });
+  const total = Object.values(types).reduce((a, b) => a + b, 0);
+  const colors = { pageview: '#6cc1ff', click: '#d6b25e', submit: '#3ecf9a', ping: '#8fa6bc' };
+  const names = { pageview: '페이지뷰', click: '클릭', submit: '신청 제출', ping: '핑' };
+  const denom = total || 1;
+  $('#chartTypes').innerHTML = total
+    ? `<div class="stack">${Object.entries(types).filter(([, v]) => v > 0).map(([k, v]) => `<i style="width:${(v / denom * 100).toFixed(1)}%;background:${colors[k]}" title="${names[k]} ${v}"></i>`).join('')}</div>
+       <div class="legend">${Object.entries(types).map(([k, v]) => `<span><i style="background:${colors[k]}"></i>${names[k]} <b>${fmt(v)}</b> (${Math.round(v / denom * 100)}%)</span>`).join('')}</div>`
+    : `<p class="empty">아직 이벤트가 없습니다.</p>`;
+}
+
+/* ---------- kpi ---------- */
+function renderKpis() {
+  const ev = state.events, now = Date.now();
+  const tk = dayKey(new Date());
+  const t0 = new Date(tk + 'T00:00:00+09:00').getTime();
+  const today = ev.filter(e => e.ts && e.ts.getTime() >= t0);
+  const pvToday = today.filter(e => e.type === 'pageview');
+  const uniqueToday = new Set(pvToday.map(e => e.vid || e.id)).size;
+  const clicksToday = today.filter(e => e.type === 'click').length;
+  const submitsToday = today.filter(e => e.type === 'submit' || (e.type === 'click' && (e.meta || '').startsWith('form-link'))).length;
+  const pv7 = ev.filter(e => e.ts && e.type === 'pageview' && e.ts.getTime() >= now - 7 * 864e5).length;
+  const liveArr = SERVICES.filter(s => s.live !== false);
+  const done = liveArr.filter(s => state.live[s.id] === 'ok' || state.live[s.id] === 'fail').length;
+  const ok = liveArr.filter(s => state.live[s.id] === 'ok').length;
+  const cards = [
+    { k: '라이브 서비스', v: done ? ok + ' / ' + liveArr.length : '확인 중', s: '실시간 상태 체크' },
+    { k: '오늘 페이지뷰', v: fmt(pvToday.length), s: '방문자 ' + fmt(uniqueToday) + '명' },
+    { k: '오늘 클릭', v: fmt(clicksToday), s: '버튼·링크 클릭' },
+    { k: '오늘 신청 시도', v: fmt(submitsToday), s: '폼 제출 + 폼 링크 클릭' },
+    { k: '7일 페이지뷰', v: fmt(pv7), s: '최근 1000건 기준' },
+    { k: '누적 이벤트', v: fmt(state.totalAll), s: 'Firestore events 전체' },
+  ];
+  $('#kpis').innerHTML = cards.map(c => `<div class="kpi"><div class="k">${esc(c.k)}</div><div class="v">${esc(c.v)}</div><div class="s">${esc(c.s)}</div></div>`).join('');
+  if (state.lastSync) $('#syncLine').textContent = `마지막 동기화 ${hhmmss(state.lastSync)} · 최근 이벤트 ${fmt(ev.length)}건 표시`;
+}
+
+/* ---------- site table ---------- */
+function renderSiteTable() {
+  const tk = dayKey(new Date());
+  const t0 = new Date(tk + 'T00:00:00+09:00').getTime();
+  const now = Date.now();
+  const ids = [...new Set([...Object.keys(SITE_LABELS), ...state.events.map(e => e.site).filter(Boolean)])];
+  const rows = ids.map(id => {
+    const es = state.events.filter(e => e.site === id);
+    const pv = es.filter(e => e.type === 'pageview');
+    const today = pv.filter(e => e.ts && e.ts.getTime() >= t0).length;
+    const d7 = pv.filter(e => e.ts && e.ts.getTime() >= now - 7 * 864e5).length;
+    const d30 = pv.filter(e => e.ts && e.ts.getTime() >= now - 30 * 864e5).length;
+    const clicks = es.filter(e => e.type === 'click').length;
+    const submits = es.filter(e => e.type === 'submit' || (e.type === 'click' && (e.meta || '').startsWith('form-link'))).length;
+    let last = null; for (const e of es) if (e.ts && (!last || e.ts > last)) last = e.ts;
+    const total = state.totals[id] !== undefined ? state.totals[id] : null;
+    return { id, today, d7, d30, clicks, submits, last, total, all: total != null ? total : es.length };
+  }).sort((a, b) => b.all - a.all);
+  $('#siteCount').textContent = rows.length + '개';
+  $('#siteTableBody').innerHTML = rows.map(r => `<tr>
+    <td><b>${esc(shortLabel(r.id))}</b><span class="mono">${esc(r.id)}</span></td>
+    <td>${fmt(r.today)}</td><td>${fmt(r.d7)}</td><td>${fmt(r.d30)}</td><td>${fmt(r.clicks)}</td><td>${fmt(r.submits)}</td>
+    <td>${fmt(r.total != null ? r.total : r.all)}</td><td class="mono">${dateTime(r.last)}</td></tr>`).join('');
+}
+
+/* ---------- events ---------- */
+function renderEvents() {
+  const rows = state.events.filter(e => (state.typeFilter === 'all' || e.type === state.typeFilter) && (state.siteFilter === 'all' || e.site === state.siteFilter));
+  const shown = rows.slice(0, 120);
+  const isSubmit = (e) => e.type === 'submit' || (e.type === 'click' && (e.meta || '').startsWith('form-link'));
+  $('#eventsBody').innerHTML = shown.length ? shown.map(e => {
+    const badge = isSubmit(e) ? 'submit' : e.type;
+    return `<tr><td class="mono">${dateTime(e.ts)}</td><td>${esc(shortLabel(e.site))}<span class="mono">${esc(e.site)}</span></td><td class="mono">${esc(e.page)}</td><td><span class="tb tb-${esc(badge)}">${esc(badge)}</span></td><td>${esc((e.meta || '').slice(0, 70))}</td></tr>`;
+  }).join('') : `<tr><td colspan="5" class="empty">표시할 이벤트가 없습니다. 페이지를 열면 실시간으로 쌓입니다.</td></tr>`;
+  $('#eventsCount').textContent = `${fmt(rows.length)}건 중 ${fmt(shown.length)}건 표시`;
+}
+
+function renderAll() {
+  renderKpis(); renderCharts(); renderSiteTable(); renderFilterSiteOptions(); renderEvents();
+}
+
+/* ---------- data ---------- */
+async function loadData() {
+  if (!db) { $('#syncLine').textContent = 'Firebase 설정 오류'; return; }
+  $('#syncLine').textContent = '불러오는 중…';
+  try {
+    const q1 = query(collection(db, 'events'), orderBy('ts', 'desc'), limit(1000));
+    const snap = await getDocs(q1);
+    const evs = [];
+    snap.forEach(d => {
+      const v = d.data();
+      evs.push({ id: d.id, site: v.site || '', page: v.page || '', type: v.type || '', ts: v.ts && v.ts.toDate ? v.ts.toDate() : null,
+        ref: v.ref || '', device: v.device || '', vid: v.vid || '', meta: v.meta || '' });
+    });
+    state.events = evs;
+    try { const c = await getCountFromServer(collection(db, 'events')); state.totalAll = c.data().count; } catch (e) { state.totalAll = null; }
+    const ids = Object.keys(SITE_LABELS);
+    const out = {};
+    await Promise.all(ids.map(async id => {
+      try { const c = await getCountFromServer(query(collection(db, 'events'), where('site', '==', id))); out[id] = c.data().count; }
+      catch (e) { out[id] = null; }
+    }));
+    state.totals = out;
+    state.lastSync = new Date();
+    renderAll();
+  } catch (e) {
+    console.error(e);
+    $('#syncLine').textContent = '불러오기 실패: ' + (e && e.message ? e.message : e);
+  }
+}
+
+let liveRunning = false;
+async function checkLive() {
+  if (liveRunning) return; liveRunning = true;
+  const targets = SERVICES.filter(s => s.live !== false);
+  await Promise.all(targets.map(async s => {
+    state.live[s.id] = 'checking'; updateLive(s.id);
+    try {
+      const res = await fetch(s.url + (s.url.includes('?') ? '&' : '?') + 'v=' + Date.now(), { method: 'HEAD', cache: 'no-store', mode: 'cors' });
+      state.live[s.id] = res.ok ? 'ok' : 'fail';
+    } catch (e) { state.live[s.id] = 'fail'; }
+    updateLive(s.id);
+  }));
+  liveRunning = false;
+  renderKpis();
+}
+
+/* ---------- admin actions ---------- */
+async function sendTestEvent() {
+  if (!db) return;
+  try {
+    let vid = 'admin';
+    try { vid = localStorage.getItem('mk_vid') || 'admin'; } catch (e) {}
+    await addDoc(collection(db, 'events'), {
+      site: 'control', page: '/control/', type: 'ping', ts: serverTimestamp(),
+      ref: '', device: matchMedia('(max-width:768px)').matches ? 'mobile' : 'desktop', vid: vid, meta: '관리자 대시보드 테스트'
+    });
+    setTimeout(loadData, 1200);
+  } catch (e) { alert('테스트 이벤트 실패: ' + (e && e.message ? e.message : e)); }
+}
+
+function exportCsv() {
+  const head = ['ts_kst','site','page','type','meta','ref','device','vid'];
+  const rows = state.events.map(e => [dateTime(e.ts), e.site, e.page, e.type, (e.meta || ''), (e.ref || ''), e.device, e.vid]);
+  const csv = '\ufeff' + [head, ...rows].map(r => r.map(x => '"' + String(x).replace(/"/g, '""') + '"').join(',')).join('\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+  a.download = 'markri-hub-events-' + dayKey(new Date()) + '.csv';
+  document.body.appendChild(a); a.click(); a.remove();
+}
+
+/* ---------- start ---------- */
+let installPrompt = null;
+function startApp() {
+  renderChips(); renderServices(); renderForms(); renderChannels(); renderFilterSiteOptions();
+  renderKpis(); renderCharts(); renderEvents();
+
+  $('#filterType').addEventListener('change', (e) => { state.typeFilter = e.target.value; renderEvents(); });
+  $('#filterSite').addEventListener('change', (e) => { state.siteFilter = e.target.value; renderEvents(); });
+  $('#btnCsv').addEventListener('click', exportCsv);
+  $('#btnTest').addEventListener('click', sendTestEvent);
+  $('#btnTest2').addEventListener('click', sendTestEvent);
+  $('#btnRefresh').addEventListener('click', () => { loadData(); checkLive(); });
+  $('#btnLock').addEventListener('click', () => { try { localStorage.removeItem(LS_KEY); } catch (e) {} location.reload(); });
+
+  window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); installPrompt = e; $('#btnInstall').hidden = false; });
+  $('#btnInstall').addEventListener('click', async () => { if (!installPrompt) return; installPrompt.prompt(); await installPrompt.userChoice; installPrompt = null; $('#btnInstall').hidden = true; });
+  if ('serviceWorker' in navigator) { navigator.serviceWorker.register('./sw.js').catch(() => {}); }
+
+  checkLive();
+  loadData();
+  setInterval(() => { if (!document.hidden) loadData(); }, 60000);
+  setInterval(() => { if (!document.hidden) checkLive(); }, 300000);
+}
+</script>
+</body>
+</html>
