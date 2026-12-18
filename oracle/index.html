@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>오라클 아키텍트 (개운랩) · 8대 문헌 교차 운명 설계</title>
-  <meta name="description" content="동서양 8대 점술 문헌을 교차 분석해 오늘 내가 바꿀 수 있는 행동·타이밍·공간을 설계하는 운명 설계 플랫폼. 사주·점성술·수비학·주역·타로·룬 교차 진단, 성명학·수비학 맞춤 작명, 공간 풍수 리포트, 오라클 회의실, 개운 멤버십. 1기 오픈 베타 무료(0원 · 선착순 100명) 진행 중." />
+  <title>오라클 아키텍트 (개운랩) · 오늘의 운세 · 8대 문헌 교차 운명 설계</title>
+  <meta name="description" content="오늘의 운세를 3초에 확인하고, 8대 점술 문헌으로 교차 진단합니다. 주의·흉운 신호가 나오면 운을 뒤집는 개운 처방전(실천 3가지·피할 것 vs 대안·시간·방향·컬러·숫자)을 제시하는 운명 설계 플랫폼. 사주·점성술·수비학·주역·타로·룬 교차 진단, 성명학·수비학 맞춤 작명, 공간 풍수 리포트, 오라클 회의실, 개운 멤버십. 1기 오픈 베타 무료(0원 · 선착순 100명) 진행 중." />
   <meta name="robots" content="index,follow" />
   <link rel="canonical" href="https://sangjun-park-psj.github.io/oracle/" />
   <link rel="alternate" hreflang="ko" href="https://sangjun-park-psj.github.io/oracle/" />
@@ -13,7 +13,7 @@
   <meta property="og:site_name" content="오라클 아키텍트 · 개운랩" />
   <meta property="og:locale" content="ko_KR" />
   <meta property="og:title" content="오라클 아키텍트 (개운랩) — 8대 문헌 교차 운명 설계" />
-  <meta property="og:description" content="사주·점성술·수비학·주역·타로·룬을 교차 분석해 오늘 바꿀 행동·타이밍·공간을 처방합니다. 지금은 1기 오픈 베타 무료(0원 · 선착순 100명)로 운영합니다." />
+  <meta property="og:description" content="오늘의 운세 점수·신호(길/평/주의)를 8대 문헌으로 교차 진단하고, 주의·흉운이면 운을 뒤집는 개운 처방전을 처방합니다. 지금은 1기 오픈 베타 무료(0원 · 선착순 100명)로 운영합니다." />
   <meta property="og:url" content="https://sangjun-park-psj.github.io/oracle/" />
   <meta name="theme-color" content="#080b14" />
   <meta name="application-name" content="오라클 아키텍트 · 개운랩" />
@@ -242,6 +242,98 @@
     .ob-was{text-decoration:line-through;opacity:.55;font-weight:700;margin-right:6px}
     .ob-free{font-weight:900}
     .ob-note{font-size:11.5px;opacity:.85;font-weight:700;margin-top:4px;line-height:1.55}
+
+    /* ===== 오늘의 운세 · 8대 교차 진단 · 개운 처방전 ===== */
+    .demo-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+    .btn-test { border-radius: 11px; padding: 10px 8px; font-size: 12px; font-weight: 800; cursor: pointer; font-family: inherit; border: 1px solid; background: transparent; transition: .2s; }
+    .btn-test.warn { color: #ffb0a8; border-color: rgba(255,123,123,.5); background: rgba(255,123,123,.08); }
+    .btn-test.warn:hover { background: rgba(255,123,123,.16); }
+    .btn-test.good { color: var(--teal); border-color: rgba(79,209,197,.5); background: rgba(79,209,197,.08); }
+    .btn-test.good:hover { background: rgba(79,209,197,.16); }
+    .demo-note { font-size: 11px; color: var(--muted); margin-top: 8px; line-height: 1.6; }
+
+    .fortune-date { font-size: 11.5px; color: var(--muted); font-weight: 600; white-space: nowrap; }
+    .fortune-hero { display: flex; align-items: center; gap: 14px; padding: 14px; border-radius: 16px; margin-bottom: 12px; border: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.03); }
+    .fortune-hero.tone-good { background: linear-gradient(135deg, rgba(79,209,197,.16), rgba(228,193,90,.12)); border-color: rgba(79,209,197,.4); }
+    .fortune-hero.tone-mid { background: linear-gradient(135deg, rgba(157,140,255,.14), rgba(228,193,90,.08)); border-color: rgba(157,140,255,.35); }
+    .fortune-hero.tone-warn { background: linear-gradient(135deg, rgba(255,123,123,.16), rgba(228,193,90,.08)); border-color: rgba(255,123,123,.45); }
+    .fortune-score { flex: none; width: 86px; text-align: center; }
+    .fortune-score .num { font-size: 32px; font-weight: 900; line-height: 1; letter-spacing: -0.02em; }
+    .fortune-score .num small { font-size: 12px; font-weight: 700; opacity: .7; }
+    .fortune-score .sig { display: inline-block; margin-top: 6px; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 900; }
+    .tone-good .num { color: var(--teal); }
+    .tone-good .sig { background: rgba(79,209,197,.2); color: #9ff3ea; border: 1px solid rgba(79,209,197,.5); }
+    .tone-mid .num { color: var(--violet); }
+    .tone-mid .sig { background: rgba(157,140,255,.2); color: #cfc7ff; border: 1px solid rgba(157,140,255,.5); }
+    .tone-warn .num { color: var(--danger); }
+    .tone-warn .sig { background: rgba(255,123,123,.2); color: #ffc2bb; border: 1px solid rgba(255,123,123,.55); }
+    .fortune-hero .hero-body { flex: 1; min-width: 0; }
+    .fortune-hero .hero-line { font-size: 13.5px; font-weight: 700; color: #fff; line-height: 1.5; }
+    .fortune-hero .hero-meta { font-size: 11.5px; color: var(--muted); margin-top: 5px; line-height: 1.55; }
+
+    .area-list { display: flex; flex-direction: column; gap: 8px; }
+    .area-row { display: grid; grid-template-columns: 98px 1fr 96px; align-items: center; gap: 8px; font-size: 12.5px; }
+    .area-row .area-name { color: #e8edff; font-weight: 600; white-space: nowrap; }
+    .area-row .area-val { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); font-size: 12px; white-space: nowrap; }
+    .area-row .area-val b { color: #fff; font-weight: 800; }
+    .area-row.warn .area-val b { color: var(--danger); }
+    .area-row.good .area-val b { color: var(--teal); }
+    .chip { display: inline-block; padding: 1px 7px; border-radius: 999px; font-size: 10.5px; font-weight: 800; margin-left: 4px; vertical-align: 1px; }
+    .chip.good { background: rgba(79,209,197,.18); color: #8ff0e6; border: 1px solid rgba(79,209,197,.4); }
+    .chip.mid { background: rgba(157,140,255,.16); color: #c9c0ff; border: 1px solid rgba(157,140,255,.38); }
+    .chip.warn { background: rgba(255,123,123,.18); color: #ffb7b0; border: 1px solid rgba(255,123,123,.45); }
+
+    .tally { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+    .sys-row { padding: 10px 12px; border-radius: 12px; background: rgba(255,255,255,.03); border: 1px solid rgba(255,255,255,.08); margin-bottom: 8px; }
+    .sys-row.warn { border-color: rgba(255,123,123,.35); background: rgba(255,123,123,.06); }
+    .sys-row.good { border-color: rgba(79,209,197,.25); }
+    .sys-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 3px; }
+    .sys-name { font-size: 12.5px; font-weight: 800; color: var(--gold); }
+    .sys-text { font-size: 12.5px; color: #dde4f7; line-height: 1.55; }
+
+    .rx-card { border-radius: var(--radius); padding: 18px; margin-bottom: 14px; border: 1px solid; backdrop-filter: blur(12px); box-shadow: 0 12px 32px rgba(0,0,0,.35); }
+    .rx-card.warn { background: linear-gradient(180deg, rgba(60,22,30,.88), rgba(18,24,42,.92)); border-color: rgba(255,123,123,.55); }
+    .rx-card.good { background: linear-gradient(180deg, rgba(16,46,48,.82), rgba(18,24,42,.92)); border-color: rgba(79,209,197,.45); }
+    .rx-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+    .rx-head h3 { font-size: 16.5px; font-weight: 800; color: #fff; }
+    .rx-en { font-size: 10.5px; color: var(--muted); font-weight: 800; letter-spacing: .04em; }
+    .rx-lead { font-size: 13px; color: #f1f4ff; line-height: 1.65; margin-bottom: 12px; }
+    .rx-block { margin-bottom: 14px; }
+    .rx-block:last-child { margin-bottom: 0; }
+    .rx-block h4 { font-size: 13px; font-weight: 800; color: var(--gold); margin-bottom: 7px; }
+    .rx-card.warn .rx-block h4 { color: #ffc9c2; }
+    .rx-card.good .rx-block h4 { color: #8ff0e6; }
+    .rx-why { font-size: 12.5px; color: #ffd9d4; line-height: 1.6; padding: 8px 11px; border-radius: 10px; background: rgba(255,123,123,.09); border-left: 3px solid rgba(255,123,123,.6); margin-bottom: 6px; }
+    .rx-why b { color: #fff; }
+    .rx-action { display: flex; gap: 10px; padding: 10px 11px; border-radius: 12px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); margin-bottom: 7px; }
+    .rx-action .n { flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 11.5px; font-weight: 900; background: linear-gradient(135deg, var(--gold), #c79c2e); color: #11131a; }
+    .rx-action .a-tag { display: block; font-size: 10.5px; font-weight: 700; color: var(--violet); margin-bottom: 2px; }
+    .rx-card.good .rx-action .a-tag { color: #8ff0e6; }
+    .rx-action .a-text { font-size: 13px; color: #f3f5ff; line-height: 1.5; }
+    .rx-pair { display: grid; grid-template-columns: 1fr 18px 1fr; gap: 6px; align-items: stretch; margin-bottom: 7px; }
+    .rx-pair .avoid, .rx-pair .alt { padding: 8px 10px; border-radius: 10px; font-size: 12px; line-height: 1.45; }
+    .rx-pair .avoid { background: rgba(255,123,123,.1); border: 1px solid rgba(255,123,123,.3); color: #ffd2cc; }
+    .rx-pair .alt { background: rgba(79,209,197,.1); border: 1px solid rgba(79,209,197,.3); color: #c9f8f2; }
+    .rx-pair .arrow { display: grid; place-items: center; color: var(--gold); font-size: 13px; font-weight: 900; }
+    .rx-pair .lbl { display: block; font-size: 9.5px; font-weight: 800; letter-spacing: .04em; opacity: .78; margin-bottom: 2px; }
+    .rx-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+    .rx-fact { padding: 9px 10px; border-radius: 11px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.1); }
+    .rx-fact .k { font-size: 10.5px; color: var(--muted); font-weight: 700; margin-bottom: 2px; }
+    .rx-fact .v { font-size: 12.5px; font-weight: 700; color: #fff; line-height: 1.45; }
+    .rx-fact.bad { border-color: rgba(255,123,123,.3); }
+    .rx-fact.bad .v { color: #ffc4bd; }
+    .rx-fact.ok { border-color: rgba(79,209,197,.3); }
+    .rx-fact.ok .v { color: #a8f3ea; }
+    .rx-tip { display: flex; gap: 8px; font-size: 12.5px; color: #e6ebfb; line-height: 1.55; padding: 6px 0; border-bottom: 1px dashed rgba(255,255,255,.08); }
+    .rx-tip:last-child { border-bottom: none; }
+    .rx-tip b { flex: none; color: var(--gold); font-size: 12px; width: 62px; }
+    .rx-mantra { margin-top: 12px; padding: 11px 13px; border-radius: 12px; background: rgba(228,193,90,.1); border: 1px dashed rgba(228,193,90,.45); font-size: 13px; font-weight: 700; color: #fff4d6; line-height: 1.55; }
+    .rx-hint { font-size: 11.5px; color: var(--muted); margin-top: 10px; line-height: 1.6; }
+    @media (max-width: 380px) {
+      .area-row { grid-template-columns: 92px 1fr 90px; font-size: 12px; }
+      .rx-pair { grid-template-columns: 1fr; }
+      .rx-pair .arrow { display: none; }
+    }
   </style>
 </head>
 <body>
@@ -258,16 +350,17 @@
     </header>
 
     <nav class="tabs">
-      <button class="tab-btn active" data-tab="blueprint">운명 설계도</button>
+      <button class="tab-btn active" data-tab="blueprint">오늘의 운세</button>
       <button class="tab-btn" data-tab="council">오라클 회의</button>
       <button class="tab-btn" data-tab="archive">8대 문헌</button>
       <button class="tab-btn" data-tab="plan">개운 플랜</button>
     </nav>
 
-    <!-- TAB 1: 운명 설계도 -->
+    <!-- TAB 1: 오늘의 운세 · 운명 설계도 -->
     <section id="tab-blueprint">
       <div class="card">
-        <div class="card-title">1. 내 운명 교차 진단 입력</div>
+        <div class="card-title">1. 생년월일 입력 → 오늘의 운세 · 8대 교차 진단</div>
+        <p class="sub">생년월일과 태어난 시간만 있으면 <b>오늘의 운세 점수·신호(길/평/주의)</b>와 8대 문헌 교차 진단, <b>운을 바꾸는 개운 처방전</b>이 바로 나옵니다.</p>
         <div class="row-2">
           <div>
             <label for="birthDate">생년월일 (양력)</label>
@@ -303,13 +396,38 @@
           <button type="button" class="pill" data-goal="건강·마음">🌿 에너지·회복</button>
         </div>
 
-        <button class="btn-primary" id="analyzeBtn">동서양 3중 교차 진단 & 개운 처방 받기</button>
+        <button class="btn-primary" id="analyzeBtn">오늘의 운세 · 8대 교차 진단 보기</button>
+
+        <div class="demo-row">
+          <button type="button" class="btn-test warn" id="demoWarnBtn">⚠️ 주의·흉운 사례 체험</button>
+          <button type="button" class="btn-test good" id="demoGoodBtn">🌤️ 길운 사례 체험</button>
+        </div>
+        <p class="demo-note">사례 버튼을 누르면 <b>오늘 날짜 기준</b>으로 ‘주의·흉운’ 또는 ‘길운’이 나오는 생년월일 예시를 자동으로 불러와, <b>개운 처방전</b>이 어떻게 작동하는지 바로 확인할 수 있습니다.</p>
       </div>
 
       <div id="resultArea" class="hidden">
         <div class="card">
           <div class="card-title">
-            <span>2. 동서양 3중 교차 프로필</span>
+            <span>2. 🔮 오늘의 운세 · 8대 종합</span>
+            <span id="fortuneDate" class="fortune-date"></span>
+          </div>
+          <div id="fortuneHero"></div>
+          <div id="areaList" class="area-list"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>3. 🧭 8대 문헌 교차 진단</span>
+            <span id="sysTally" class="tally"></span>
+          </div>
+          <div id="systemList"></div>
+        </div>
+
+        <div id="rxSlot"></div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>5. 동서양 3중 교차 프로필</span>
             <span id="luckyColorBadge" style="font-size:12px; color:var(--teal);"></span>
           </div>
           <div class="grid-3">
@@ -323,7 +441,7 @@
         </div>
 
         <div class="card">
-          <div class="card-title">3. 오늘의 개운(開運) 실천 트래커</div>
+          <div class="card-title">6. 오늘의 개운(開運) 실천 트래커</div>
           <div class="score-wrap">
             <div>
               <div style="font-size:12px; color:var(--muted);">나의 개운 실행 지수</div>
@@ -444,11 +562,356 @@
       });
     });
 
+    /* ============================================================
+       오늘의 운세 · 8대 문헌 교차 진단 · 개운 처방 엔진 (한국어)
+       ============================================================ */
+    function esc(s) {
+      return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+    function hash32(str) {
+      let h = 2166136261 >>> 0;
+      for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+      return h >>> 0;
+    }
+    function mulberry32(a) {
+      return function () {
+        a |= 0; a = (a + 0x6D2B79F5) | 0;
+        let t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+    function pad2(n) { return n < 10 ? '0' + n : '' + n; }
+    function fmtDateYMD(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+    function jdn(y, m, d) {
+      const a = Math.floor((14 - m) / 12);
+      const yy = y + 4800 - a;
+      const mm = m + 12 * a - 3;
+      return d + Math.floor((153 * mm + 2) / 5) + 365 * yy + Math.floor(yy / 4) - Math.floor(yy / 100) + Math.floor(yy / 400) - 32045;
+    }
+    function reduce1(n) { while (n > 9) { n = String(n).split('').reduce((a, b) => a + Number(b), 0); } return n === 0 ? 9 : n; }
+    function flashToast(msg) {
+      const t = document.getElementById('toast');
+      if (!t) return;
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(window.__oracleToastTimer);
+      window.__oracleToastTimer = setTimeout(() => t.classList.remove('show'), 3600);
+    }
+
+    const DOW_KR = ['일', '월', '화', '수', '목', '금', '토'];
+    const ELEM_KR = { '木': '목(木)', '火': '화(火)', '土': '토(土)', '金': '금(金)', '水': '수(水)' };
+    const ELEMDATA = {
+      '木': { color: '에메랄드·그린', dir: '동쪽', nums: '3·8', avoidColor: '화이트·실버', avoidDir: '서쪽', avoidNums: '4·9' },
+      '火': { color: '버건디·골드', dir: '남쪽', nums: '2·7', avoidColor: '네이비·블랙', avoidDir: '북쪽', avoidNums: '1·6' },
+      '土': { color: '베이지·브라운', dir: '중앙(남서쪽 자리)', nums: '5·10', avoidColor: '에메랄드·그린', avoidDir: '동쪽', avoidNums: '3·8' },
+      '金': { color: '화이트·실버', dir: '서쪽', nums: '4·9', avoidColor: '버건디·골드', avoidDir: '남쪽', avoidNums: '2·7' },
+      '水': { color: '네이비·블랙', dir: '북쪽', nums: '1·6', avoidColor: '베이지·브라운', avoidDir: '남서·중앙', avoidNums: '5·10' }
+    };
+    const STEMS = ['甲', '乙', '丙', '丁', '戊', '己', '庚', '辛', '壬', '癸'];
+    const STEM_ELEM = ['木', '木', '火', '火', '土', '土', '金', '金', '水', '水'];
+    const BRANCHES = ['子', '丑', '寅', '卯', '辰', '巳', '午', '未', '申', '酉', '戌', '亥'];
+    const BRANCH_ELEM = ['水', '土', '木', '木', '土', '火', '火', '土', '金', '金', '土', '水'];
+    const BR_HOUR_KR = [
+      '자시 (23:30~01:29)', '축시 (01:30~03:29)', '인시 (03:30~05:29)', '묘시 (05:30~07:29)',
+      '진시 (07:30~09:29)', '사시 (09:30~11:29)', '오시 (11:30~13:29)', '미시 (13:30~15:29)',
+      '신시 (15:30~17:29)', '유시 (17:30~19:29)', '술시 (19:30~21:29)', '해시 (21:30~23:29)'
+    ];
+    const TIME_TO_BRANCH = { '자시': 0, '축시': 1, '인시': 2, '묘시': 3, '진시': 4, '사시': 5, '오시': 6, '미시': 7, '신시': 8, '유시': 9, '술시': 10, '해시': 11 };
+    const LIUHE = [1, 0, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2]; // 육합 짝(시간 지지)
+    const ZODIAC_IDX = { '양자리': 0, '황소자리': 1, '쌍둥이자리': 2, '게자리': 3, '사자자리': 4, '처녀자리': 5, '천칭자리': 6, '전갈자리': 7, '사수자리': 8, '염소자리': 9, '물병자리': 10, '물고기자리': 11 };
+
+    const AREA_KR = {
+      wealth: { name: '재물·사업', icon: '💰' },
+      people: { name: '대인·관계', icon: '🤝' },
+      decide: { name: '결정·계약', icon: '⚖️' },
+      health: { name: '건강·컨디션', icon: '🌿' },
+      move: { name: '이동·변화', icon: '🧭' }
+    };
+    const GOAL_TO_AREA_KR = { '재물·사업': 'wealth', '진로·이직': 'move', '인연·관계': 'people', '건강·마음': 'health' };
+
+    const MOON_KR = [
+      { name: '삭(新月)', tone: 'mid', kw: '시작 전 고요 — 계획과 정리' },
+      { name: '초승달', tone: 'good', kw: '씨앗 심기 — 작은 시작에 좋음' },
+      { name: '상현달', tone: 'good', kw: '추진력 상승 — 밀어붙이기 좋음' },
+      { name: '차오르는 달', tone: 'good', kw: '확장 — 연락·제안·홍보에 유리' },
+      { name: '보름달', tone: 'good', kw: '결실·노출 — 발표와 거래에 좋음' },
+      { name: '기우는 달', tone: 'mid', kw: '나눔·정리 — 감사와 마무리' },
+      { name: '하현달', tone: 'mid', kw: '점검 — 놓아줄 것을 고르기' },
+      { name: '그믐달', tone: 'warn', kw: '비움·회복 — 무리한 추진은 쉬기' }
+    ];
+
+    const TAROT_KR = [
+      ['바보', '새로운 시작·가벼운 도전', '준비 없는 출발 주의', 'mid'],
+      ['마법사', '실행·도구를 쥐었음', '말만 앞서고 실행이 흐림', 'good'],
+      ['여사제', '직관·숨은 정보', '직관을 무시하고 겉만 봄', 'mid'],
+      ['여황제', '풍요·결실·돌봄', '과소비·과보호 주의', 'good'],
+      ['황제', '질서·구조·리더십', '융통성 없는 고집', 'good'],
+      ['교황', '배움·조언·신뢰', '형식에 갇힘', 'good'],
+      ['연인', '관계·선택·조화', '우유부단·관계 균열', 'good'],
+      ['전차', '돌파·추진력', '방향 없는 질주', 'good'],
+      ['힘', '절제된 용기·설득', '감정 조절 실패', 'good'],
+      ['은둔자', '성찰·점검', '고립·회피', 'mid'],
+      ['운명의 수레바퀴', '전환점·기회', '타이밍을 놓침', 'good'],
+      ['정의', '균형·계약·판단', '편견·불공정', 'mid'],
+      ['매달린 사람', '관점 전환·멈춤', '무의미한 희생', 'mid'],
+      ['죽음', '끝과 새 시작', '변화 거부·집착', 'mid'],
+      ['절제', '조율·절제·회복', '과함·균형 상실', 'good'],
+      ['악마', '욕망·집착·유혹', '집착을 끊는 해방', 'warn'],
+      ['탑', '급작스러운 변화·균열', '변화를 미루며 불안 누적', 'warn'],
+      ['별', '희망·장기 비전', '비전 없이 흔들림', 'good'],
+      ['달', '불안·혼란·숨은 것', '안개가 걷히고 진실이 드러남', 'warn'],
+      ['태양', '성과·활력·노출', '과한 자신감·피로', 'good'],
+      ['심판', '부활·재평가·소환', '과거에 붙잡힘', 'good'],
+      ['세계', '완성·마무리·통합', '마무리 미흡', 'good']
+    ];
+
+    const RUNES_KR = [
+      ['페후 Fehu', '재물 유입·결실', 'good'],
+      ['우루즈 Uruz', '원시 에너지·회복', 'good'],
+      ['수리자즈 Thurisaz', '장애물·충돌 주의', 'warn'],
+      ['안수즈 Ansuz', '지혜·소통·메시지', 'good'],
+      ['라이도 Raido', '이동·여정·추진', 'good'],
+      ['케나즈 Kenaz', '통찰·불꽃·배움', 'good'],
+      ['게보 Gebo', '선물·균형 잡힌 교환', 'good'],
+      ['운조 Wunjo', '기쁨·성취', 'good'],
+      ['하갈라즈 Hagalaz', '예기치 않은 변화·정리', 'warn'],
+      ['나우디즈 Nauthiz', '부족·인내·절제 필요', 'warn'],
+      ['이사 Isa', '정지·기다림 — 서두르면 막힘', 'warn'],
+      ['예라 Jera', '수확·시간의 결실', 'good'],
+      ['에이와즈 Eihwaz', '전환점·버팀', 'mid'],
+      ['페르쏘 Perthro', '숨은 변수·운의 주사위', 'mid'],
+      ['알기즈 Algiz', '보호·경계·직관', 'good'],
+      ['소윌로 Sowilo', '승리·햇빛·의지', 'good'],
+      ['티와즈 Tiwaz', '정의·리더십·책임', 'mid'],
+      ['베르카노 Berkano', '성장·돌봄·새싹', 'good'],
+      ['에화즈 Ehwaz', '협력·이동·팀워크', 'good'],
+      ['만나즈 Mannaz', '사람·공동체·지혜', 'mid'],
+      ['라구즈 Laguz', '물·직관·흐름에 맡기기', 'mid'],
+      ['잉구즈 Ingwaz', '씨앗·결실 전 대기', 'good'],
+      ['다가즈 Dagaz', '전환·새벽·돌파', 'good'],
+      ['오달라 Othala', '가족·자산·유산', 'good']
+    ];
+
+    const PDAY_KR = {
+      1: ['시작·독립 — 먼저 움직이기 좋은 날', 'good'],
+      2: ['조율·협력 — 속도보다 균형', 'mid'],
+      3: ['표현·소통 — 말과 콘텐츠로 풀기', 'good'],
+      4: ['정리·설계 — 미뤄 둔 실무 처리', 'mid'],
+      5: ['변화·이동 — 새로운 시도', 'good'],
+      6: ['돌봄·책임 — 관계와 집에 집중', 'good'],
+      7: ['점검·내면 — 서두르면 엇박자, 분석과 휴식', 'warn'],
+      8: ['성취·재물 — 결단과 거래 유리', 'good'],
+      9: ['완성·비움 — 마무리와 정리', 'mid']
+    };
+
+    const JYOTISH_KR = [
+      { lord: '태양(Surya)', dir: '동쪽', tone: 'mid', text: '일요일 — 태양의 날: 주도권과 활력, 다만 주변을 살피며 나서야 빛이 납니다 (유리한 방향: 동쪽)' },
+      { lord: '달(Chandra)', dir: '북서쪽', tone: 'good', text: '월요일 — 달의 날: 감정·직관·돌봄, 관계와 협상에 유리합니다 (유리한 방향: 북서쪽)' },
+      { lord: '화성(Mangal)', dir: '남쪽', tone: 'warn', text: '화요일 — 화성의 날: 충돌·조급함 주의, 결단은 한 박자 늦추고 운동으로 푸세요 (유리한 방향: 남쪽)' },
+      { lord: '수성(Budha)', dir: '북쪽', tone: 'good', text: '수요일 — 수성의 날: 소통·거래·문서에 유리합니다 (유리한 방향: 북쪽)' },
+      { lord: '목성(Guru)', dir: '북동쪽', tone: 'good', text: '목요일 — 목성의 날: 기회·배움·귀인, 확장에 좋은 날입니다 (유리한 방향: 북동쪽)' },
+      { lord: '금성(Shukra)', dir: '남동쪽', tone: 'good', text: '금요일 — 금성의 날: 관계·미·화합, 협상에 유리합니다 (유리한 방향: 남동쪽)' },
+      { lord: '토성(Shani)', dir: '서쪽', tone: 'warn', text: '토요일 — 토성의 날: 지연·점검의 날, 무리보다 정리·절제가 답입니다 (유리한 방향: 서쪽)' }
+    ];
+
+    const TZOLKIN_SIGNS_KR = [
+      ['임익(Imix)', '시작·양육의 물', 'mid'],
+      ['익크(Ik)', '숨결·변화의 바람', 'good'],
+      ['악발(Akbal)', '밤·내면의 집', 'mid'],
+      ['칸(Kan)', '씨앗·성장의 옥수수', 'good'],
+      ['치크찬(Chicchan)', '뱀·열정의 충동', 'warn'],
+      ['키미(Kimi)', '전환·놓아줌', 'mid'],
+      ['마니크(Manik)', '치유·손의 힘', 'good'],
+      ['라마트(Lamat)', '별·풍요의 씨앗', 'good'],
+      ['물룩(Muluc)', '물·감정의 흐름', 'mid'],
+      ['오크(Oc)', '개·충성·동료', 'good'],
+      ['추엔(Chuen)', '원숭이·재주·유희', 'good'],
+      ['에브(Eb)', '길·이동·여정', 'good'],
+      ['벤(Ben)', '갈대·집·지도', 'good'],
+      ['익스(Ix)', '재규어·직관·마법', 'mid'],
+      ['멘(Men)', '독수리·전망', 'good'],
+      ['시브(Cib)', '올빼미·지혜·조상', 'mid'],
+      ['카반(Caban)', '지구·진실·길', 'mid'],
+      ['에츠나브(Etznab)', '칼·진실·균형 — 날카로운 말 주의', 'warn'],
+      ['카우악(Cauac)', '폭풍·변화 — 일정 흔들림 주의', 'warn'],
+      ['아하우(Ajaw)', '태양·꽃·완성', 'good']
+    ];
+    const TZ_TONES_KR = [
+      ['의도·씨앗', 'good'], ['대립·양면', 'warn'], ['활력·흐름', 'good'], ['형태·기반', 'mid'], ['중심·힘', 'good'],
+      ['균형·조율', 'mid'], ['반성·조율', 'mid'], ['정의·조화', 'good'], ['인내·완성', 'mid'], ['표현·정리', 'mid'],
+      ['해방·풀림', 'good'], ['이해·협력', 'good'], ['초월·마무리', 'good']
+    ];
+
+    const MO_KR = [
+      ['모 주사위 1 · 백색 — 길(吉祥): 원하는 일이 부드럽게 열립니다', 'good'],
+      ['모 주사위 2 · 황색 — 평(中): 서두르지 않으면 무난합니다', 'mid'],
+      ['모 주사위 3 · 적색 — 주의: 장애·지연 신호, 일정에 여유를 두세요', 'warn'],
+      ['모 주사위 4 · 녹색 — 길: 성장·배움·치유의 기운', 'good'],
+      ['모 주사위 5 · 청색 — 평: 흐름을 따라가면 편안합니다', 'mid'],
+      ['모 주사위 6 · 흑색 — 주의: 막힘·오해 신호, 말을 아끼고 확인하세요', 'warn']
+    ];
+
+    const CBT_KR = [
+      '“안 된다”는 생각을 “아직 방법을 정하지 않았다”로 바꿔 적어 보세요.',
+      '오늘 통제할 수 있는 것과 아닌 것을 종이에 두 칸으로 나눠 보세요.',
+      '불안은 오지 않은 미래의 가설입니다. 지금 할 수 있는 1가지만 정하세요.',
+      '“최악”이라고 느껴지면, 실제로 일어날 가능성과 대비책을 한 줄씩 적어 보세요.',
+      '남과 비교가 올라오면, 내가 어제보다 1% 나아진 점 하나를 찾아 적으세요.',
+      '결정이 급해질 때 “오늘 하지 않으면 정말 안 되는가?”를 소리 내어 물어보세요.'
+    ];
+
+    /* ---------- 개운 처방전(주의·흉운) 데이터 ---------- */
+    const RX_KR = {
+      wealth: {
+        actions: [
+          { tag: '행동 개운 · 사주+행동과학', text: '오전 11시 전, 미뤄 둔 정산·견적·미수금 연락 1건만 먼저 보내세요.' },
+          { tag: '소비 차단 · 수비학+CBT', text: '오늘 지출은 ‘필수’와 ‘기분’으로 나눠 적고, 기분 지출은 24시간 뒤로 미루세요.' },
+          { tag: '공간 개운 · 풍수+바스투', text: '책상 왼쪽(재물방위)을 3분간 비우고 네이비·골드 소품 1개만 놓으세요.' },
+          { tag: '시선 전환 · 타로+명리', text: '잔고를 들여다보며 걱정하지 말고, ‘다음 유입 1건’을 만드는 일에 먼저 집중하세요.' },
+          { tag: '실험 개운 · 주역+현대전략', text: '오늘 오후 5시 전에 작은 유입 실험 1개(추가 옵션·재고 정리·한정 제안)를 공개하세요.' }
+        ],
+        pairs: [
+          ['충동 결제·기분 지출', '장바구니에 담아 두고 24시간 뒤 다시 결정'],
+          ['“무조건 된다”는 말에 바로 동의', '금액·기한·환불 조건 3가지를 확인하고 서면으로 회신'],
+          ['미수금·정산을 “다음에”로 미루기', '오늘 오전 11시 전 1건만 정중히 요청'],
+          ['남의 수익 인증에 흔들려 급하게 투자', '내 잔고와 고정비부터 10분간 점검']
+        ],
+        tips: {
+          people: '돈 얘기를 꺼내기 전에 상대 일정·형편을 묻는 한마디로 문을 여세요.',
+          money: '들어오는 돈보다 ‘새는 돈(구독·배달·충동)’을 하나 끊는 쪽이 오늘은 더 셉니다.',
+          condition: '숫자만 들여다보며 지치지 말고, 10분 산책 뒤에 잔고를 확인하세요.'
+        },
+        mantra: '오늘 나는 급한 돈보다 다음 흐름을 먼저 봅니다.'
+      },
+      people: {
+        actions: [
+          { tag: '선공 개운 · 이파+명리', text: '고마웠던 지인 1명에게 요청 없는 안부 한 줄과 쓸모 있는 정보 1개를 먼저 보내세요.' },
+          { tag: '대화 리셋 · CBT+모', text: '감정이 올라오는 대화는 답장을 10분 늦추고, 사실–감정–부탁 순서로 한 문장만 쓰세요.' },
+          { tag: '공간 개운 · 풍수+타로', text: '현관 신발을 정돈하고 밝은 톤 상의를 입으세요 — 귀인 기운이 드나드는 자리가 열립니다.' },
+          { tag: '시선 전환 · 융 심리', text: '오늘의 적대감 1건은 “내가 줄 수 있는 가치 1가지”로 바꿔 말해 보세요.' },
+          { tag: '인연 순환 · 명리+수비학', text: '새 사람보다 한 번 도움을 준 사람에게 다시 연락하세요 — 반복 인연이 오늘의 귀인입니다.' }
+        ],
+        pairs: [
+          ['감정 대로 받아치는 답장', '초안만 쓰고 10분 뒤 다시 읽고 보내기'],
+          ['약속을 입으로만 잡기', '시간·장소를 문자로 한 번 확인'],
+          ['상대 약점 짚기', '대신 내가 줄 수 있는 이득 1개를 먼저 말하기'],
+          ['단체 대화방에서 가치 논쟁', '대화를 1:1로 옮기고 질문 1개만 하기']
+        ],
+        tips: {
+          people: '귀인은 새 사람보다 ‘잊었다가 다시 연락한 사람’에게서 옵니다.',
+          money: '오늘 오가는 식대·선물은 기분이 아니라 ‘관계 투자’로 예산 1만 원만 정해 쓰세요.',
+          condition: '사람 기운에 휩쓸린 날은 저녁 혼자 걷기 20분으로 내 기운을 되찾으세요.'
+        },
+        mantra: '오늘 나는 이기려 하지 않고, 먼저 다가가 문을 엽니다.'
+      },
+      decide: {
+        actions: [
+          { tag: '결정 보류 · 주역+행동과학', text: '오늘은 서명·결제·확답을 ‘내일 오전 11시’로 미루고, 조건 3줄만 먼저 적어 두세요.' },
+          { tag: '손실 점검 · 손실회피+CBT', text: '안 A와 대안 B를 종이에 나란히 적고, ‘최악의 경우 손실’을 숫자로 비교하세요.' },
+          { tag: '제안 리셋 · 타로+전략', text: '누구에게나 통하는 말 대신, 상대가 거절하기 어려운 구체적 이득 1줄을 먼저 보내세요.' },
+          { tag: '확인 개운 · 수비학+명리', text: '계약서는 금액·기한·해지 3개 항목만 형광펜으로 표시해 다시 읽으세요.' },
+          { tag: '인지 점검 · CBT', text: '지금 결정이 급한 이유를 소리 내어 말해 보고, ‘급함’이 사실인지 확인하세요.' }
+        ],
+        pairs: [
+          ['오늘 바로 서명·결제·확답', '내일 오전 11시로 미루고 조건 3개 적기'],
+          ['“다들 한다”는 이유로 결정', '내 기준 3줄(예산·기간·적합도)로 비교'],
+          ['머릿속으로만 계산', '종이에 A/B 손익과 최악의 손실을 나란히 적기'],
+          ['재촉하는 전화에 즉답', '“확인 후 1시간 안에 드리겠습니다”로 시간 확보']
+        ],
+        tips: {
+          people: '결정은 혼자만 하지 말고 의견을 주는 1명에게 5분만 상의하세요.',
+          money: '오늘의 결정은 ‘얼마를 버는가’보다 ‘얼마를 잃지 않는가’로 보세요.',
+          condition: '결정 전에 물 한 잔과 심호흡 3회 — 몸이 긴장하면 판단이 좁아집니다.'
+        },
+        mantra: '오늘 나는 빠른 답보다 정확한 답을 고릅니다.'
+      },
+      health: {
+        actions: [
+          { tag: '활동 개운 · 촐킨+오행', text: '오후 2시~4시 사이 햇빛 아래 20분 빠르게 걷기로 막힌 火·木 순환을 여세요.' },
+          { tag: '수면 개운 · 모+바스투', text: '잠들기 1시간 전 휴대폰을 침대 밖에 두고, 물 한 잔과 심호흡 5회를 하세요.' },
+          { tag: '인지 리셋 · 융 심리+CBT', text: '불안은 오지 않은 미래의 가설입니다. 오늘 통제 가능한 일 1개만 끝내고 끕니다.' },
+          { tag: '기운 순환 · 조티시+오행', text: '카페인은 오후 1시 전에 끊고, 대신 따뜻한 물을 한 컵 더 마시세요.' },
+          { tag: '몸 리셋 · 명리+행동과학', text: '어깨를 10초 올렸다 툭 내리며 숨을 길게 내쉬세요. 몸의 긴장을 먼저 풉니다.' }
+        ],
+        pairs: [
+          ['카페인·야식으로 밤 늦게 버티기', '오후 1시 이후 디카페인·따뜻한 물 한 잔'],
+          ['침대에서 쇼츠·영상 보며 시간 잃기', '휴대폰을 침대 밖 1m에 두고 심호흡 5회'],
+          ['“나중에” 하며 운동 미루기', '지금 20분 걷기 또는 계단 3층'],
+          ['무리한 운동·작업으로 몰아붙이기', '전날의 70%만 하고 일찍 쉬기']
+        ],
+        tips: {
+          people: '오늘은 필요한 도움을 먼저 한 문장으로 요청해 보세요. “도와줘”가 회복의 지름길입니다.',
+          money: '회복에 쓰는 돈(식사·마사지·수면)은 아끼지 않되, 충동 지출과는 구분하세요.',
+          condition: '오늘의 컨디션은 70점이면 충분합니다. 남은 30은 내일로 넘기세요.'
+        },
+        mantra: '오늘 나는 몸을 먼저 챙기고, 나머지는 내일로 넘깁니다.'
+      },
+      move: {
+        actions: [
+          { tag: '이동 개운 · 조티시+룬', text: '급한 이동은 30분 앞당겨 출발하고, 길 위에서는 통화 대신 음성 메모로 생각을 남기세요.' },
+          { tag: '변화 개운 · 주역+촐킨', text: '오늘은 새 길(다른 동선·다른 카페·다른 매장)을 한 번 골라 시야를 바꿔 보세요.' },
+          { tag: '방위 개운 · 풍수+바스투', text: '중요한 미팅·면접은 동쪽 또는 북쪽을 바라보고 앉아 진행하세요.' },
+          { tag: '감량 개운 · 룬+명리', text: '가방에서 오늘 안 쓸 종이·물건 1가지를 덜어내면 막힌 흐름이 함께 열립니다.' },
+          { tag: '현존 개운 · 모+융심리', text: '낯선 곳에 도착하면 첫 3분간 숨을 고르고 주변의 소리 3가지를 세어 보세요.' }
+        ],
+        pairs: [
+          ['출발 직전까지 미루다 급하게 이동', '30분 앞당겨 출발'],
+          ['일정 3개 이상을 하루에 밀어 넣기', '핵심 1곳 + 우회로 1개를 미리 준비'],
+          ['운전·대중교통에서 업무 메시지', '도착 후 10분간 집중 처리'],
+          ['낯선 곳에서 바로 큰 결정', '도착 후 3분 호흡하고 먼저 둘러보기']
+        ],
+        tips: {
+          people: '이동 중 만나는 사람에게 먼저 인사·감사를 건네면 귀인의 방향이 열립니다.',
+          money: '이동하다 든 지출은 ‘이동비’와 ‘충동’을 나눠 적으세요.',
+          condition: '오늘은 길에서 속도를 10% 줄이고 물 한 병을 챙기면 피로가 덜합니다.'
+        },
+        mantra: '오늘 나는 서두르지 않고 방향을 먼저 확인합니다.'
+      }
+    };
+
+    /* ---------- 좋은 기운 증폭 보너스 데이터 ---------- */
+    const BOOST_KR = {
+      wealth: [
+        '오전 11시 전, 가장 미뤄 둔 제안·견적·정산 연락 1건을 먼저 보내세요.',
+        '작은 유입 실험(추가 옵션·재고 정리·한정 제안)을 하나 만들어 오늘 공개하세요.',
+        '오늘 들어온 돈의 10%를 ‘다음 씨앗’으로 따로 남겨 두세요.'
+      ],
+      people: [
+        '고마웠던 지인 1명에게 요청 없는 안부와 쓸모 있는 정보 1개를 먼저 건네세요.',
+        '오늘의 대화에서 상대의 장점 1가지를 구체적으로 말해 주세요 — 귀인이 가까워집니다.',
+        '새 인연보다 한 번 도움을 준 사람에게 다시 연락해 ‘반복 인연’을 열어 보세요.'
+      ],
+      decide: [
+        '오늘은 70%의 확신이면 48시간 안에 작게 실행해 반응을 확인하세요.',
+        '큰 결정은 조건 3줄(금액·기한·해지)로 정리해 오늘 안에 서면으로 남기세요.',
+        '기회가 보이면 먼저 연락하고 조건은 그다음에 맞추세요 — 오늘은 타이밍이 이깁니다.'
+      ],
+      health: [
+        '오후 2시~4시 사이 햇빛 아래 20분 빠르게 걷기로 기운을 끌어올리세요.',
+        '잠들기 1시간 전 휴대폰을 침대 밖에 두고 심호흡 5회로 마무리하세요.',
+        '오늘은 평소보다 30분 일찍 잠자리에 들어 회복을 이자로 쌓으세요.'
+      ],
+      move: [
+        '오늘은 새로운 길·새로운 곳에 한 번 발을 들여 시야를 넓히세요.',
+        '중요한 미팅은 동쪽이나 북쪽을 바라보고 앉으세요.',
+        '미뤄 둔 이동·약속·예약 1건을 먼저 잡아 추진하세요.'
+      ]
+    };
+    const BOOST_MANTRA_KR = {
+      wealth: '오늘 나는 흐르는 돈에 박수를 보내고, 다음 씨앗을 심습니다.',
+      people: '오늘 나는 먼저 주는 사람이 되어 귀인을 부릅니다.',
+      decide: '오늘 나는 70%의 확신으로 먼저 움직입니다.',
+      health: '오늘 나는 나의 리듬을 지키며 기운을 채웁니다.',
+      move: '오늘 나는 새 길로 발을 내디뎌 흐름을 바꿉니다.'
+    };
+
+    /* ---------- 기본 진단 유틸 (기존) ---------- */
     function getZodiac(m, d) {
       const signs = [
-        [1,20,'물병자리'],[2,19,'물고기자리'],[3,21,'양자리'],[4,20,'황소자리'],
-        [5,21,'쌍둥이자리'],[6,22,'게자리'],[7,23,'사자자리'],[8,23,'처녀자리'],
-        [9,23,'천칭자리'],[10,23,'전갈자리'],[11,22,'사수자리'],[12,22,'염소자리']
+        [1, 20, '물병자리'], [2, 19, '물고기자리'], [3, 21, '양자리'], [4, 20, '황소자리'],
+        [5, 21, '쌍둥이자리'], [6, 22, '게자리'], [7, 23, '사자자리'], [8, 23, '처녀자리'],
+        [9, 23, '천칭자리'], [10, 23, '전갈자리'], [11, 22, '사수자리'], [12, 22, '염소자리']
       ];
       let sign = '염소자리';
       for (const [sm, sd, name] of signs) {
@@ -502,43 +965,361 @@
       ]
     };
 
-    let baseScore = 64;
-    function renderDiagnostic() {
-      const birthDate = document.getElementById('birthDate').value || '1985-05-15';
-      const [y, m, d] = birthDate.split('-').map(Number);
-      const timeVal = document.getElementById('birthTime').value;
-      const nameVal = document.getElementById('userName').value.trim() || '당신';
+    /* ---------- 오늘 날짜 정보 ---------- */
+    function getTodayInfo(now) {
+      const y = now.getFullYear(), m = now.getMonth() + 1, d = now.getDate();
+      const dow = now.getDay();
+      const idx = (((jdn(y, m, d) + 49) % 60) + 60) % 60;
+      const stemIdx = idx % 10, branchIdx = idx % 12;
+      return {
+        y, m, d, dow, iso: fmtDateYMD(now),
+        stem: STEMS[stemIdx], branch: BRANCHES[branchIdx],
+        stemElem: STEM_ELEM[stemIdx], branchElem: BRANCH_ELEM[branchIdx],
+        branchIdx, sunSign: getZodiac(m, d), sunSignIdx: ZODIAC_IDX[getZodiac(m, d)]
+      };
+    }
 
+    function getMoonPhase(now) {
+      const ref = Date.UTC(2000, 0, 6, 18, 14); // 기준 삭(신월)
+      const days = (Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) - ref) / 86400000;
+      const syn = 29.530588853;
+      const phase = ((days % syn) + syn) % syn;
+      const i = Math.floor(phase / syn * 8) % 8;
+      const m = MOON_KR[i];
+      return { idx: i, name: m.name, tone: m.tone, kw: m.kw };
+    }
+
+    function getAspect(natalIdx, todayIdx) {
+      const diff = (((todayIdx - natalIdx) % 12) + 12) % 12;
+      const angle = diff * 30;
+      if (angle === 0) return { name: '합(0°)', tone: 'good', text: '오늘 태양이 내 태양궁과 겹칩니다 — 새 출발·자기표현의 기운, 단 에너지 과열은 주의' };
+      if (angle === 60) return { name: '육분(60°)', tone: 'good', text: '오늘 태양이 내 태양궁과 60° 육분 — 협력과 기회가 열리는 각' };
+      if (angle === 120) return { name: '삼분(120°)', tone: 'good', text: '오늘 태양이 내 태양궁과 120° 삼분 — 흐름이 순조롭고 밀어붙이기 좋은 각' };
+      if (angle === 90) return { name: '사분(90°)', tone: 'warn', text: '오늘 태양이 내 태양궁과 90° 사분 — 마찰과 긴장, 속도보다 조율이 필요한 각' };
+      if (angle === 180) return { name: '대립(180°)', tone: 'warn', text: '오늘 태양이 내 태양궁과 180° 대립 — 관계·계약에서 긴장, 한 박자 늦추기' };
+      return { name: angle + '°', tone: 'mid', text: '오늘 태양과 내 태양궁은 특별한 각이 없는 평온한 흐름' };
+    }
+
+    const TONE_VAL = { good: 1, mid: 0, warn: -1 };
+    function toneOfSum(v) { return v >= 1 ? 'good' : v <= -1 ? 'warn' : 'mid'; }
+    function toneLabel(t) { return t === 'good' ? '길' : t === 'warn' ? '주의' : '평'; }
+
+    /* ---------- 출생 기반 프로필 ---------- */
+    function computeNatal(birthDate, timeVal, nameVal) {
+      const [y, m, d] = birthDate.split('-').map(Number);
       const seed = (y * 3 + m * 17 + d * 31 + timeVal.length * 7 + nameVal.length * 5);
-      const elems = [
-        { name: '목(木)', val: 12 + (seed % 26), color: '#4ade80' },
-        { name: '화(火)', val: 10 + ((seed * 3) % 28), color: '#f87171' },
-        { name: '토(土)', val: 14 + ((seed * 5) % 24), color: '#fbbf24' },
-        { name: '금(金)', val: 10 + ((seed * 7) % 27), color: '#cbd5e1' },
-        { name: '수(水)', val: 11 + ((seed * 11) % 26), color: '#60a5fa' }
+      const defs = [
+        { key: '木', name: '목(木)', color: '#4ade80' },
+        { key: '火', name: '화(火)', color: '#f87171' },
+        { key: '土', name: '토(土)', color: '#fbbf24' },
+        { key: '金', name: '금(金)', color: '#cbd5e1' },
+        { key: '水', name: '수(水)', color: '#60a5fa' }
       ];
-      const total = elems.reduce((a, b) => a + b.val, 0);
-      elems.forEach(e => e.pct = Math.round((e.val / total) * 100));
+      const vals = [12 + (seed % 26), 10 + ((seed * 3) % 28), 14 + ((seed * 5) % 24), 10 + ((seed * 7) % 27), 11 + ((seed * 11) % 26)];
+      const total = vals.reduce((a, b) => a + b, 0);
+      const elems = defs.map((e, i) => ({ key: e.key, name: e.name, color: e.color, val: vals[i], pct: Math.round(vals[i] / total * 100) }));
       const weakest = [...elems].sort((a, b) => a.pct - b.pct)[0];
       const strongest = [...elems].sort((a, b) => b.pct - a.pct)[0];
-
       const zodiac = getZodiac(m, d);
       const lifeNum = getLifePath(birthDate);
+      return { y, m, d, seed, elems, weakest, strongest, zodiac, zodiacIdx: ZODIAC_IDX[zodiac], lifeNum };
+    }
 
+    /* ---------- 오늘의 운세 · 8대 교차 계산 ---------- */
+    function computeFortune(natal, timeVal, nameVal, goalKey, now) {
+      const today = getTodayInfo(now);
+      const keyBase = [natal.y, natal.m, natal.d, timeVal, nameVal, goalKey, today.iso].join('|');
+      const rng = salt => mulberry32(hash32('oracle|' + keyBase + '|' + salt));
+
+      // 1) 동아시아 명리·역학 — 사주 일진
+      const eWeak = natal.weakest.key, eStrong = natal.strongest.key, eToday = today.stemElem;
+      const KK = { '木': '土', '土': '水', '水': '火', '火': '金', '金': '木' };
+      let saju;
+      if (eToday === eWeak) saju = { tone: 'good', text: `일진 ${today.stem}${today.branch}日의 ${ELEM_KR[eToday]} 기운이 부족한 보완 오행(${natal.weakest.name})을 채웁니다 — 막혔던 흐름이 열리는 날` };
+      else if (KK[eToday] === eWeak) saju = { tone: 'warn', text: `일진의 ${ELEM_KR[eToday]} 기운이 보완 오행(${natal.weakest.name})을 누릅니다 — 조급한 추진·과한 자신감 금지` };
+      else if (eToday === eStrong) saju = { tone: 'mid', text: `이미 강한 ${natal.strongest.name} 기운이 더해집니다 — 과열 주의, 속도만 10% 줄이면 무난` };
+      else saju = { tone: 'mid', text: `일진 ${today.stem}${today.branch}日(${ELEM_KR[eToday]}) — 기운의 균형이 무난해 평소 리듬대로 가면 됩니다` };
+      const birthBranch = TIME_TO_BRANCH[timeVal];
+      if (birthBranch !== undefined && (birthBranch + 6) % 12 === today.branchIdx) {
+        saju.tone = 'warn';
+        saju.text += ` · 태어난 시(${BRANCHES[birthBranch]}시)와 오늘 일진(${today.branch})이 충(冲)해 말·이동에서 마찰이 생기기 쉬움`;
+      }
+
+      // 2) 서양 점성술·타로 (태양 트랜짓 + 달 위상 + 타로)
+      const aspect = getAspect(natal.zodiacIdx, today.sunSignIdx);
+      const moon = getMoonPhase(now);
+      const rT = rng('tarot');
+      const tCard = TAROT_KR[Math.floor(rT() * TAROT_KR.length) % TAROT_KR.length];
+      const tarotUp = rT() >= 0.38;
+      const tarotTone = tarotUp ? tCard[3] : (tCard[3] === 'warn' ? 'mid' : 'warn');
+      const tarotText = `${tCard[0]} ${tarotUp ? '정방향' : '역방향'} — ${tarotUp ? tCard[1] : tCard[2]}`;
+      const westTone = toneOfSum(TONE_VAL[aspect.tone] + TONE_VAL[moon.tone] + TONE_VAL[tarotTone]);
+      const westText = `태양 ${aspect.name}: ${aspect.text} · 달 ${moon.name}: ${moon.kw} · 타로 ${tarotText}`;
+
+      // 3) 북유럽 룬
+      const rR = rng('rune');
+      const rune = RUNES_KR[Math.floor(rR() * RUNES_KR.length) % RUNES_KR.length];
+
+      // 4) 수비학·카발라 — 개인일수
+      const pday = reduce1(natal.m + natal.d + today.m + today.d);
+      const pd = PDAY_KR[pday];
+
+      // 5) 인도 조티시·바스투 — 요일 지배행성
+      const jy = JYOTISH_KR[today.dow];
+
+      // 6) 이파·마야 촐킨 — 260일 주기
+      const daysSince = Math.floor((Date.UTC(today.y, today.m - 1, today.d) - Date.UTC(2000, 0, 1)) / 86400000);
+      const kin = ((daysSince % 260) + 260) % 260;
+      const tzSign = TZOLKIN_SIGNS_KR[kin % 20];
+      const tzTone = TZ_TONES_KR[kin % 13];
+      const tzToneVal = toneOfSum(TONE_VAL[tzSign[2]] + TONE_VAL[tzTone[1]]);
+      const tzText = `촐킨 ${kin % 13 + 1} ${tzSign[0]} ${tzTone[0]} — ${tzSign[1]}`;
+
+      // 7) 티베트 모(Mo) 주사위
+      const rM = rng('mo');
+      const mo = MO_KR[Math.floor(rM() * MO_KR.length) % MO_KR.length];
+
+      // 8) 현대 융 심리·CBT — 오늘의 인지 재구성
+      const rC = rng('cbt');
+      const cbt = CBT_KR[Math.floor(rC() * CBT_KR.length) % CBT_KR.length];
+
+      const systems = [
+        { key: 'bazi', name: '1. 동아시아 명리·역학 (사주·일진)', tone: saju.tone, text: saju.text },
+        { key: 'west', name: '2. 서양 점성술·타로', tone: westTone, text: westText },
+        { key: 'rune', name: '3. 북유럽 룬', tone: rune[2], text: `${rune[0]} — ${rune[1]}` },
+        { key: 'num', name: '4. 수비학·카발라', tone: pd[1], text: `개인일수 ${pday} — ${pd[0]}` },
+        { key: 'jyotish', name: '5. 인도 조티시·바스투', tone: jy.tone, text: jy.text },
+        { key: 'tzolkin', name: '6. 이파·마야 촐킨', tone: tzToneVal, text: tzText },
+        { key: 'mo', name: '7. 티베트 모(Mo) 주사위', tone: mo[1], text: mo[0] },
+        { key: 'cbt', name: '8. 현대 융 심리·행동과학(CBT)', tone: 'mid', text: cbt }
+      ];
+      const gi = systems.filter(s => s.tone === 'good').length;
+      const mi = systems.filter(s => s.tone === 'mid').length;
+      const wi = systems.filter(s => s.tone === 'warn').length;
+
+      // 종합 점수 — 8대 문헌의 길/주의 신호 수에서 산출
+      const rS = rng('score');
+      const jitter = Math.round((rS() * 2 - 1) * 4);
+      const score = Math.max(10, Math.min(96, Math.round(58 + (gi - wi) * 5.2 + jitter)));
+
+      let grade;
+      if (score >= 81) grade = { key: 'great', label: '대길', tone: 'good', headline: '오늘은 밀어붙일수록 커지는 날 — 미뤄 둔 제안·결정을 오전에 실행하세요.' };
+      else if (score >= 71) grade = { key: 'good', label: '길', tone: 'good', headline: '흐름이 열려 있습니다. 큰 승부보다 작은 실행 3개를 오늘 안에 끝내세요.' };
+      else if (score >= 62) grade = { key: 'normal', label: '평', tone: 'mid', headline: '무리하지 않으면 무난한 날 — 하나만 골라 집중하면 충분합니다.' };
+      else if (score >= 43) grade = { key: 'caution', label: '주의', tone: 'warn', headline: '주의 신호가 보입니다. 방향을 바꾸면 충분히 뒤집을 수 있는 날 — 아래 개운 처방전부터 확인하세요.' };
+      else grade = { key: 'bad', label: '흉', tone: 'warn', headline: '흉운 신호가 겹쳤습니다. 밀지 말고 비우기·점검·한 박자 늦추기로 흐름을 뒤집으세요 — 아래 처방전이 오늘의 핵심입니다.' };
+
+      // 영역별 오늘의 운세 (재물·대인·결정·건강·이동)
+      const AREA_KEYS = ['wealth', 'people', 'decide', 'health', 'move'];
+      const goalArea = GOAL_TO_AREA_KR[goalKey] || 'wealth';
+      const relMap = { wealth: ['bazi', 'rune', 'num'], people: ['west', 'mo'], decide: ['west', 'bazi'], health: ['bazi', 'jyotish'], move: ['jyotish', 'tzolkin', 'rune'] };
+      const rA = rng('areas');
+      const areas = AREA_KEYS.map(k => {
+        const off = Math.round((rA() * 2 - 1) * 17);
+        const bonus = k === goalArea ? 7 : 0;
+        const relAdj = relMap[k].reduce((acc, key) => {
+          const t = systems.find(s => s.key === key).tone;
+          return acc + (t === 'warn' ? -4 : t === 'good' ? 2 : 0);
+        }, 0);
+        const sc = Math.max(8, Math.min(98, Math.round(score + off + bonus + relAdj)));
+        const tone = sc >= 70 ? 'good' : sc >= 50 ? 'mid' : 'warn';
+        return { key: k, name: AREA_KR[k].name, icon: AREA_KR[k].icon, score: sc, tone };
+      });
+
+      // 오늘의 시간 처방 — 일진 지지의 六合(유리) / 冲(피할) 시간
+      const goodHour = BR_HOUR_KR[LIUHE[today.branchIdx]];
+      const avoidHour = BR_HOUR_KR[(today.branchIdx + 6) % 12];
+
+      const anyAreaWarn = areas.some(a => a.tone === 'warn');
+      const rxActive = grade.tone === 'warn' || anyAreaWarn;
+
+      return {
+        today, moon, aspect, tarot: { name: tCard[0], up: tarotUp, text: tarotText, tone: tarotTone },
+        rune, pday, jy, tz: { sign: tzSign, tone: tzTone, text: tzText }, mo, cbt,
+        systems, gi, mi, wi, score, grade, areas, goalArea, rxActive, goodHour, avoidHour, keyBase
+      };
+    }
+
+    /* ---------- 렌더링: 오늘의 운세 카드 ---------- */
+    function renderFortuneHero(f, now) {
+      const h = f.today;
+      return `<div class="fortune-hero tone-${f.grade.tone}">
+        <div class="fortune-score">
+          <div class="num">${f.score}<small>점</small></div>
+          <span class="sig">${f.grade.label}</span>
+        </div>
+        <div class="hero-body">
+          <div class="hero-line">${f.grade.headline}</div>
+          <div class="hero-meta">오늘 일진 ${h.stem}${h.branch}日(${ELEM_KR[h.stemElem]}) · 달 ${f.moon.name} · ${DOW_KR[h.dow]}요일 지배 ${f.jy.lord}<br/>8대 문헌 중 <b style="color:var(--teal);">길 ${f.gi}</b> · 평 ${f.mi} · <b style="color:var(--danger);">주의 ${f.wi}</b></div>
+        </div>
+      </div>`;
+    }
+
+    function renderAreaList(f) {
+      return f.areas.map(a => {
+        const color = a.tone === 'good' ? 'var(--teal)' : a.tone === 'warn' ? 'var(--danger)' : 'var(--violet)';
+        return `<div class="area-row ${a.tone}">
+          <span class="area-name">${a.icon} ${a.name}</span>
+          <div class="bar-bg"><div class="bar-fill" style="width:${a.score}%; background:${color};"></div></div>
+          <span class="area-val"><b>${a.score}</b>점<span class="chip ${a.tone}">${toneLabel(a.tone)}</span></span>
+        </div>`;
+      }).join('');
+    }
+
+    function renderSystemList(f) {
+      return f.systems.map(s => `<div class="sys-row ${s.tone}">
+        <div class="sys-head"><span class="sys-name">${s.name}</span><span class="chip ${s.tone}">${toneLabel(s.tone)}</span></div>
+        <div class="sys-text">${s.text}</div>
+      </div>`).join('');
+    }
+
+    /* ---------- 렌더링: 좋은 기운 증폭 보너스 (길·평) ---------- */
+    function renderBonusKR(f, natal) {
+      const best = [...f.areas].sort((a, b) => b.score - a.score)[0];
+      const bank = BOOST_KR[best.key];
+      const tips = RX_KR[best.key].tips;
+      const rng = mulberry32(hash32('boost|' + f.keyBase + '|' + best.key));
+      const start = Math.floor(rng() * bank.length) % bank.length;
+      const acts = [0, 1, 2].map(i => bank[(start + i) % bank.length]);
+      const el = ELEMDATA[natal.weakest.key];
+      return `<div class="rx-card good">
+        <div class="rx-head">
+          <h3>4. ✨ 좋은 기운 증폭 보너스 가이드</h3>
+          <span class="rx-en">BONUS AMPLIFIER</span>
+        </div>
+        <p class="rx-lead">오늘은 <b>${f.grade.label}(${f.score}점)</b> · 8대 문헌 중 길 ${f.gi}개의 흐름입니다. 좋은 운은 ‘쓰는 사람’에게 더 붙습니다 — 가장 강한 <b>${best.icon} ${best.name}(${best.score}점)</b> 기운을 아래 3가지로 오늘 안에 키워 보세요.</p>
+
+        <div class="rx-block">
+          <h4>① 오늘의 증폭 행동 3가지</h4>
+          ${acts.map((t, i) => `<div class="rx-action"><span class="n">${i + 1}</span><div><span class="a-tag">${best.name} 기운 확장</span><span class="a-text">${t}</span></div></div>`).join('')}
+        </div>
+
+        <div class="rx-block">
+          <h4>② 오늘의 황금 시간·방향·컬러·숫자</h4>
+          <div class="rx-facts">
+            <div class="rx-fact ok"><div class="k">밀어붙일 시간</div><div class="v">${f.goodHour}</div></div>
+            <div class="rx-fact ok"><div class="k">행운 방향</div><div class="v">${el.dir}</div></div>
+            <div class="rx-fact ok"><div class="k">행운 컬러</div><div class="v">${el.color}</div></div>
+            <div class="rx-fact ok"><div class="k">행운 숫자</div><div class="v">${el.nums} · 개인일수 ${f.pday}</div></div>
+          </div>
+        </div>
+
+        <div class="rx-block">
+          <h4>③ 영역별 한 줄 팁</h4>
+          <div class="rx-tip"><b>인간관계</b><span>${tips.people}</span></div>
+          <div class="rx-tip"><b>재물</b><span>${tips.money}</span></div>
+          <div class="rx-tip"><b>컨디션</b><span>${tips.condition}</span></div>
+        </div>
+
+        <div class="rx-mantra">오늘의 한 줄 선언 — “${BOOST_MANTRA_KR[best.key]}”</div>
+        <p class="rx-hint">※ 오늘은 주의 신호가 없어 처방전 대신 보너스 가이드를 보여 드립니다. ‘⚠️ 주의·흉운 사례 체험’ 버튼을 누르면 개운 처방전이 작동하는 모습을 바로 확인할 수 있습니다.</p>
+      </div>`;
+    }
+
+    /* ---------- 렌더링: 운을 바꾸는 개운 처방전 (주의·흉운) ---------- */
+    function renderTurnaroundKR(f, natal) {
+      const warns = f.systems.filter(s => s.tone === 'warn');
+      const weakAreas = f.areas.filter(a => a.tone === 'warn').sort((a, b) => a.score - b.score);
+      const primary = weakAreas[0] || [...f.areas].sort((a, b) => a.score - b.score)[0];
+      const bank = RX_KR[primary.key];
+      const rng = mulberry32(hash32('rx|' + f.keyBase + '|' + primary.key));
+      const start = Math.floor(rng() * bank.actions.length) % bank.actions.length;
+      const acts = [0, 1, 2].map(i => bank.actions[(start + i) % bank.actions.length]);
+      const el = ELEMDATA[natal.weakest.key];
+
+      const whyItems = (warns.length ? warns : f.systems.filter(s => s.tone !== 'good').slice(0, 3))
+        .map(s => `<div class="rx-why"><b>${s.name}</b> — ${s.text}</div>`).join('');
+      const weakChips = weakAreas.length
+        ? weakAreas.map(a => `${a.icon} ${a.name} ${a.score}점`).join(' · ')
+        : `${primary.icon} ${primary.name} ${primary.score}점`;
+
+      let lead;
+      if (f.grade.tone === 'warn') {
+        lead = `오늘의 운세는 <b>${f.grade.label}(${f.score}점)</b> — 8대 문헌 중 주의 신호 <b>${f.wi}개</b>가 감지됐습니다. 나쁜 운은 피하는 것으로 끝나지 않습니다. 아래 <b>3가지 실천</b>과 <b>피할 것 → 바꿀 것</b>으로 오늘 안에 흐름을 뒤집으세요.`;
+      } else {
+        lead = `전체 기운은 <b>${f.grade.label}(${f.score}점)</b>으로 좋지만, <b>${weakAreas.map(a => a.name).join(', ')}</b> 영역에서 주의 신호가 나왔습니다. 이 영역만 방향을 바꾸면 하루 전체가 길하게 흐릅니다.`;
+      }
+
+      return `<div class="rx-card warn">
+        <div class="rx-head">
+          <h3>4. ⚠️ 운을 바꾸는 개운 처방전</h3>
+          <span class="rx-en">TURNAROUND &amp; ACTION GUIDE</span>
+        </div>
+        <p class="rx-lead">${lead}</p>
+
+        <div class="rx-block">
+          <h4>① 왜 조심해야 하나 — 8대 시스템 근거 요약</h4>
+          ${whyItems}
+          <div class="rx-why" style="border-left-color:var(--gold); background:rgba(228,193,90,.08); color:#fff3cf;"><b>저조 영역</b> — ${weakChips}</div>
+        </div>
+
+        <div class="rx-block">
+          <h4>② 오늘 바로 흐름을 바꾸는 3가지 실천 행동 <span style="font-size:10.5px; color:var(--muted); font-weight:600;">(${primary.name} 집중 처방)</span></h4>
+          ${acts.map((a, i) => `<div class="rx-action"><span class="n">${i + 1}</span><div><span class="a-tag">${a.tag}</span><span class="a-text">${a.text}</span></div></div>`).join('')}
+        </div>
+
+        <div class="rx-block">
+          <h4>③ 피해야 할 선택 → 흐름을 뒤집는 대안 선택</h4>
+          ${bank.pairs.map(p => `<div class="rx-pair">
+            <div class="avoid"><span class="lbl">피할 선택</span>${p[0]}</div>
+            <div class="arrow">→</div>
+            <div class="alt"><span class="lbl">오늘의 대안</span>${p[1]}</div>
+          </div>`).join('')}
+        </div>
+
+        <div class="rx-block">
+          <h4>④ 시간·방향·컬러·숫자 처방</h4>
+          <div class="rx-facts">
+            <div class="rx-fact bad"><div class="k">피할 시간 (일진 冲)</div><div class="v">${f.avoidHour}</div></div>
+            <div class="rx-fact ok"><div class="k">유리한 시간 (일진 六合)</div><div class="v">${f.goodHour}</div></div>
+            <div class="rx-fact bad"><div class="k">피할 방향</div><div class="v">${el.avoidDir}</div></div>
+            <div class="rx-fact ok"><div class="k">유리한 방향</div><div class="v">${el.dir}</div></div>
+            <div class="rx-fact bad"><div class="k">피할 컬러</div><div class="v">${el.avoidColor}</div></div>
+            <div class="rx-fact ok"><div class="k">추천 컬러</div><div class="v">${el.color}</div></div>
+            <div class="rx-fact bad"><div class="k">피할 숫자</div><div class="v">${el.avoidNums}</div></div>
+            <div class="rx-fact ok"><div class="k">활용 숫자</div><div class="v">${el.nums} · 개인일수 ${f.pday}</div></div>
+          </div>
+        </div>
+
+        <div class="rx-block">
+          <h4>⑤ 영역별 전환 팁 (인간관계 · 재물 · 컨디션)</h4>
+          <div class="rx-tip"><b>인간관계</b><span>${bank.tips.people}</span></div>
+          <div class="rx-tip"><b>재물</b><span>${bank.tips.money}</span></div>
+          <div class="rx-tip"><b>컨디션</b><span>${bank.tips.condition}</span></div>
+        </div>
+
+        <div class="rx-mantra">오늘의 전환 선언 — “${bank.mantra}”</div>
+        <p class="rx-hint">※ 이 처방은 오늘 하루 동안 유효합니다. 아래 ‘오늘의 개운 실천 트래커’에서 실행을 체크하며 개운 지수를 올려 보세요.</p>
+      </div>`;
+    }
+
+    /* ---------- 메인 렌더 ---------- */
+    function renderDiagnostic() {
+      const birthDate = document.getElementById('birthDate').value || '1990-05-15';
+      const timeVal = document.getElementById('birthTime').value;
+      const nameVal = document.getElementById('userName').value.trim() || '당신';
+      const now = new Date();
+
+      const natal = computeNatal(birthDate, timeVal, nameVal);
+      const f = computeFortune(natal, timeVal, nameVal, selectedGoal, now);
+
+      document.getElementById('fortuneDate').textContent =
+        `${now.getMonth() + 1}월 ${now.getDate()}일 (${DOW_KR[now.getDay()]}) 기준`;
+      document.getElementById('fortuneHero').innerHTML = renderFortuneHero(f, now);
+      document.getElementById('areaList').innerHTML = renderAreaList(f);
+      document.getElementById('sysTally').textContent = `길 ${f.gi} · 평 ${f.mi} · 주의 ${f.wi}`;
+      document.getElementById('systemList').innerHTML = renderSystemList(f);
+      document.getElementById('rxSlot').innerHTML = f.rxActive ? renderTurnaroundKR(f, natal) : renderBonusKR(f, natal);
+
+      // 기존: 동서양 3중 교차 프로필
+      const weakest = natal.weakest, strongest = natal.strongest;
       document.getElementById('resSaju').textContent = `보완: ${weakest.name}`;
-      document.getElementById('resZodiac').textContent = zodiac;
-      document.getElementById('resNum').textContent = `${lifeNum}번 (${lifePathDesc[lifeNum].split('·')[0].trim()})`;
+      document.getElementById('resZodiac').textContent = natal.zodiac;
+      document.getElementById('resNum').textContent = `${natal.lifeNum}번 (${lifePathDesc[natal.lifeNum].split('·')[0].trim()})`;
+      const el = ELEMDATA[weakest.key];
+      document.getElementById('luckyColorBadge').textContent = `추천: ${el.color} / ${el.dir}`;
 
-      const colorTip = {
-        '목(木)': '추천: 에메랄드·그린 / 동쪽',
-        '화(火)': '추천: 버건디·골드 / 남쪽',
-        '토(土)': '추천: 베이지·브라운 / 중앙',
-        '금(金)': '추천: 화이트·실버 / 서쪽',
-        '수(水)': '추천: 네이비·블랙 / 북쪽'
-      }[weakest.name];
-      document.getElementById('luckyColorBadge').textContent = colorTip;
-
-      document.getElementById('elemBars').innerHTML = elems.map(e => `
+      document.getElementById('elemBars').innerHTML = natal.elems.map(e => `
         <div class="elem-row">
           <span>${e.name}</span>
           <div class="bar-bg"><div class="bar-fill" style="width:${Math.min(e.pct * 2.5, 100)}%; background:${e.color};"></div></div>
@@ -547,9 +1328,10 @@
       `).join('');
 
       document.getElementById('resSummary').innerHTML =
-        `<strong>${nameVal}</strong>님은 타고난 <strong>${strongest.name}</strong> 추진력과 <strong>${zodiac}</strong>의 실행 감각을 가졌으며, 수비학상 <strong>${lifePathDesc[lifeNum]}</strong> 흐름입니다.<br/>` +
+        `<strong>${esc(nameVal)}</strong>님은 타고난 <strong>${strongest.name}</strong> 추진력과 <strong>${natal.zodiac}</strong>의 실행 감각을 가졌으며, 수비학상 <strong>${lifePathDesc[natal.lifeNum]}</strong> 흐름입니다.<br/>` +
         `현재 <strong>${selectedGoal}</strong> 영역에서는 상대적으로 부족한 <strong>${weakest.name}</strong> 기운을 아래 3가지 현실 행동으로 채울 때 운의 막힘이 풀립니다.`;
 
+      // 기존: 오늘의 개운 실천 트래커
       const missions = missionBank[selectedGoal];
       const saved = JSON.parse(localStorage.getItem('oracle_missions_' + selectedGoal) || '[]');
       const listEl = document.getElementById('missionList');
@@ -566,12 +1348,14 @@
         `;
       }).join('');
 
+      const baseScore = Math.max(20, Math.min(88, f.score));
       const updateScore = () => {
         const cbs = [...listEl.querySelectorAll('input[type="checkbox"]')];
         const doneIdxs = cbs.filter(c => c.checked).map(c => Number(c.dataset.idx));
         localStorage.setItem('oracle_missions_' + selectedGoal, JSON.stringify(doneIdxs));
         cbs.forEach(c => c.closest('.mission-item').classList.toggle('done', c.checked));
-        const sc = Math.min(100, baseScore + doneIdxs.length * 12);
+        const boost = doneIdxs.length === 3 ? 12 : doneIdxs.length * 4;
+        const sc = Math.min(100, baseScore + boost);
         document.getElementById('luckScore').textContent = sc + '%';
         document.getElementById('scoreComment').textContent =
           doneIdxs.length === 3 ? '오늘의 개운 설계 완료! 운의 주도권을 잡으셨습니다.' :
@@ -582,9 +1366,50 @@
       updateScore();
 
       document.getElementById('resultArea').classList.remove('hidden');
+      window.__oracleLastFortune = f;
     }
 
     document.getElementById('analyzeBtn').addEventListener('click', renderDiagnostic);
+
+    /* ---------- 주의·흉운 / 길운 사례 체험 버튼 ---------- */
+    function findDemoBirthdate(kind) {
+      const timeVal = document.getElementById('birthTime').value;
+      const nameVal = document.getElementById('userName').value.trim() || '당신';
+      const now = new Date();
+      let fallback = null;
+      for (let i = 0; i < 2600; i++) {
+        const dt = new Date(1962, 0, 1 + i * 8);
+        if (dt.getFullYear() > 2008) break;
+        const ds = fmtDateYMD(dt);
+        const natal = computeNatal(ds, timeVal, nameVal);
+        const f = computeFortune(natal, timeVal, nameVal, selectedGoal, now);
+        const hasWarnArea = f.areas.some(a => a.tone === 'warn');
+        if (kind === 'warn') {
+          if (f.grade.key === 'bad' && hasWarnArea) return ds;
+          if (f.grade.key === 'caution' && !fallback) fallback = ds;
+        } else {
+          if (f.grade.key === 'great' && !hasWarnArea) return ds;
+          if (f.grade.key === 'good' && !hasWarnArea && !fallback) fallback = ds;
+        }
+      }
+      return fallback;
+    }
+
+    function runDemo(kind) {
+      const ds = findDemoBirthdate(kind);
+      if (!ds) { flashToast('오늘은 해당 사례를 찾지 못했습니다. 잠시 후 다시 시도해 주세요.'); return; }
+      document.getElementById('birthDate').value = ds;
+      renderDiagnostic();
+      const card = document.querySelector('#rxSlot .rx-card') || document.getElementById('resultArea');
+      if (card && card.scrollIntoView) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      flashToast(kind === 'warn'
+        ? `오늘 기준 주의·흉운 사례(생년월일 ${ds})를 불러왔습니다. 개운 처방전을 확인하세요.`
+        : `오늘 기준 길운 사례(생년월일 ${ds})를 불러왔습니다. 보너스 가이드를 확인하세요.`);
+    }
+    const demoWarnBtn = document.getElementById('demoWarnBtn');
+    if (demoWarnBtn) demoWarnBtn.addEventListener('click', () => runDemo('warn'));
+    const demoGoodBtn = document.getElementById('demoGoodBtn');
+    if (demoGoodBtn) demoGoodBtn.addEventListener('click', () => runDemo('good'));
 
     // 오라클 회의실
     document.querySelectorAll('.preset-q').forEach(btn => {

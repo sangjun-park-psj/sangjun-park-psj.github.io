@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Oracle Architect (Gaewoon Lab) · 8-Tradition Destiny Design</title>
-  <meta name="description" content="Oracle Architect cross-reads eight divination traditions — BaZi, I Ching, Western astrology, tarot, Elder Futhark runes, numerology, Vastu, Ifá and CBT — to design the actions, timing and spaces you can change today. Free during the Open Beta — first 100 people." />
+  <title>Oracle Architect (Gaewoon Lab) · Today's Fortune · 8-Tradition Destiny Design</title>
+  <meta name="description" content="See today's fortune score and signal (Good / Neutral / Caution) cross-read through eight divination traditions — BaZi, I Ching, Western astrology, tarot, runes, numerology, Vastu, Ifá and CBT — and, when caution shows, get a turnaround guide: three actions, avoid-vs-alternative swaps, and the time, direction, colour and numbers that turn the flow. Free during the Open Beta — first 100 people." />
   <meta name="robots" content="index,follow" />
   <link rel="canonical" href="https://sangjun-park-psj.github.io/oracle/en/" />
   <link rel="alternate" hreflang="ko" href="https://sangjun-park-psj.github.io/oracle/" />
@@ -13,7 +13,7 @@
   <meta property="og:site_name" content="Oracle Architect · Gaewoon Lab" />
   <meta property="og:locale" content="en_US" />
   <meta property="og:title" content="Oracle Architect — 8-tradition destiny design" />
-  <meta property="og:description" content="Eight traditions, one reading: the action, the timing and the space to change today. Free during Open Beta (First 100) — membership normally $4.99/month." />
+  <meta property="og:description" content="Today's fortune score and signal from eight traditions — and a turnaround guide that turns a caution day around. Free during Open Beta (First 100) — membership normally $4.99/month." />
   <meta property="og:url" content="https://sangjun-park-psj.github.io/oracle/en/" />
   <meta name="theme-color" content="#080b14" />
   <meta name="application-name" content="Oracle Architect" />
@@ -231,6 +231,98 @@
     .ob-was{text-decoration:line-through;opacity:.55;font-weight:700;margin-right:6px}
     .ob-free{font-weight:900}
     .ob-note{font-size:11.5px;opacity:.85;font-weight:700;margin-top:4px;line-height:1.55}
+
+    /* ===== Today's Fortune · 8-tradition cross reading · turnaround guide ===== */
+    .demo-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+    .btn-test { border-radius: 11px; padding: 10px 8px; font-size: 12px; font-weight: 800; cursor: pointer; font-family: inherit; border: 1px solid; background: transparent; transition: .2s; }
+    .btn-test.warn { color: #ffb0a8; border-color: rgba(255,123,123,.5); background: rgba(255,123,123,.08); }
+    .btn-test.warn:hover { background: rgba(255,123,123,.16); }
+    .btn-test.good { color: var(--teal); border-color: rgba(79,209,197,.5); background: rgba(79,209,197,.08); }
+    .btn-test.good:hover { background: rgba(79,209,197,.16); }
+    .demo-note { font-size: 11px; color: var(--muted); margin-top: 8px; line-height: 1.6; }
+
+    .fortune-date { font-size: 11.5px; color: var(--muted); font-weight: 600; white-space: nowrap; }
+    .fortune-hero { display: flex; align-items: center; gap: 14px; padding: 14px; border-radius: 16px; margin-bottom: 12px; border: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.03); }
+    .fortune-hero.tone-good { background: linear-gradient(135deg, rgba(79,209,197,.16), rgba(228,193,90,.12)); border-color: rgba(79,209,197,.4); }
+    .fortune-hero.tone-mid { background: linear-gradient(135deg, rgba(157,140,255,.14), rgba(228,193,90,.08)); border-color: rgba(157,140,255,.35); }
+    .fortune-hero.tone-warn { background: linear-gradient(135deg, rgba(255,123,123,.16), rgba(228,193,90,.08)); border-color: rgba(255,123,123,.45); }
+    .fortune-score { flex: none; width: 86px; text-align: center; }
+    .fortune-score .num { font-size: 32px; font-weight: 900; line-height: 1; letter-spacing: -0.02em; }
+    .fortune-score .num small { font-size: 11px; font-weight: 700; opacity: .7; }
+    .fortune-score .sig { display: inline-block; margin-top: 6px; padding: 3px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 900; }
+    .tone-good .num { color: var(--teal); }
+    .tone-good .sig { background: rgba(79,209,197,.2); color: #9ff3ea; border: 1px solid rgba(79,209,197,.5); }
+    .tone-mid .num { color: var(--violet); }
+    .tone-mid .sig { background: rgba(157,140,255,.2); color: #cfc7ff; border: 1px solid rgba(157,140,255,.5); }
+    .tone-warn .num { color: var(--danger); }
+    .tone-warn .sig { background: rgba(255,123,123,.2); color: #ffc2bb; border: 1px solid rgba(255,123,123,.55); }
+    .fortune-hero .hero-body { flex: 1; min-width: 0; }
+    .fortune-hero .hero-line { font-size: 13px; font-weight: 700; color: #fff; line-height: 1.5; }
+    .fortune-hero .hero-meta { font-size: 11px; color: var(--muted); margin-top: 5px; line-height: 1.55; }
+
+    .area-list { display: flex; flex-direction: column; gap: 8px; }
+    .area-row { display: grid; grid-template-columns: 98px 1fr 98px; align-items: center; gap: 8px; font-size: 12px; }
+    .area-row .area-name { color: #e8edff; font-weight: 600; white-space: nowrap; }
+    .area-row .area-val { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); font-size: 12px; white-space: nowrap; }
+    .area-row .area-val b { color: #fff; font-weight: 800; }
+    .area-row.warn .area-val b { color: var(--danger); }
+    .area-row.good .area-val b { color: var(--teal); }
+    .chip { display: inline-block; padding: 1px 7px; border-radius: 999px; font-size: 10px; font-weight: 800; margin-left: 4px; vertical-align: 1px; }
+    .chip.good { background: rgba(79,209,197,.18); color: #8ff0e6; border: 1px solid rgba(79,209,197,.4); }
+    .chip.mid { background: rgba(157,140,255,.16); color: #c9c0ff; border: 1px solid rgba(157,140,255,.38); }
+    .chip.warn { background: rgba(255,123,123,.18); color: #ffb7b0; border: 1px solid rgba(255,123,123,.45); }
+
+    .tally { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+    .sys-row { padding: 10px 12px; border-radius: 12px; background: rgba(255,255,255,.03); border: 1px solid rgba(255,255,255,.08); margin-bottom: 8px; }
+    .sys-row.warn { border-color: rgba(255,123,123,.35); background: rgba(255,123,123,.06); }
+    .sys-row.good { border-color: rgba(79,209,197,.25); }
+    .sys-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 3px; }
+    .sys-name { font-size: 12.5px; font-weight: 800; color: var(--gold); }
+    .sys-text { font-size: 12.5px; color: #dde4f7; line-height: 1.55; }
+
+    .rx-card { border-radius: var(--radius); padding: 18px; margin-bottom: 14px; border: 1px solid; backdrop-filter: blur(12px); box-shadow: 0 12px 32px rgba(0,0,0,.35); }
+    .rx-card.warn { background: linear-gradient(180deg, rgba(60,22,30,.88), rgba(18,24,42,.92)); border-color: rgba(255,123,123,.55); }
+    .rx-card.good { background: linear-gradient(180deg, rgba(16,46,48,.82), rgba(18,24,42,.92)); border-color: rgba(79,209,197,.45); }
+    .rx-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+    .rx-head h3 { font-size: 16px; font-weight: 800; color: #fff; }
+    .rx-en { font-size: 10px; color: var(--muted); font-weight: 800; letter-spacing: .05em; }
+    .rx-lead { font-size: 13px; color: #f1f4ff; line-height: 1.65; margin-bottom: 12px; }
+    .rx-block { margin-bottom: 14px; }
+    .rx-block:last-child { margin-bottom: 0; }
+    .rx-block h4 { font-size: 13px; font-weight: 800; color: var(--gold); margin-bottom: 7px; }
+    .rx-card.warn .rx-block h4 { color: #ffc9c2; }
+    .rx-card.good .rx-block h4 { color: #8ff0e6; }
+    .rx-why { font-size: 12.5px; color: #ffd9d4; line-height: 1.6; padding: 8px 11px; border-radius: 10px; background: rgba(255,123,123,.09); border-left: 3px solid rgba(255,123,123,.6); margin-bottom: 6px; }
+    .rx-why b { color: #fff; }
+    .rx-action { display: flex; gap: 10px; padding: 10px 11px; border-radius: 12px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); margin-bottom: 7px; }
+    .rx-action .n { flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 11.5px; font-weight: 900; background: linear-gradient(135deg, var(--gold), #c79c2e); color: #11131a; }
+    .rx-action .a-tag { display: block; font-size: 10.5px; font-weight: 700; color: var(--violet); margin-bottom: 2px; }
+    .rx-card.good .rx-action .a-tag { color: #8ff0e6; }
+    .rx-action .a-text { font-size: 12.5px; color: #f3f5ff; line-height: 1.5; }
+    .rx-pair { display: grid; grid-template-columns: 1fr 18px 1fr; gap: 6px; align-items: stretch; margin-bottom: 7px; }
+    .rx-pair .avoid, .rx-pair .alt { padding: 8px 10px; border-radius: 10px; font-size: 12px; line-height: 1.45; }
+    .rx-pair .avoid { background: rgba(255,123,123,.1); border: 1px solid rgba(255,123,123,.3); color: #ffd2cc; }
+    .rx-pair .alt { background: rgba(79,209,197,.1); border: 1px solid rgba(79,209,197,.3); color: #c9f8f2; }
+    .rx-pair .arrow { display: grid; place-items: center; color: var(--gold); font-size: 13px; font-weight: 900; }
+    .rx-pair .lbl { display: block; font-size: 9.5px; font-weight: 800; letter-spacing: .04em; opacity: .78; margin-bottom: 2px; }
+    .rx-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+    .rx-fact { padding: 9px 10px; border-radius: 11px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.1); }
+    .rx-fact .k { font-size: 10.5px; color: var(--muted); font-weight: 700; margin-bottom: 2px; }
+    .rx-fact .v { font-size: 12.5px; font-weight: 700; color: #fff; line-height: 1.45; }
+    .rx-fact.bad { border-color: rgba(255,123,123,.3); }
+    .rx-fact.bad .v { color: #ffc4bd; }
+    .rx-fact.ok { border-color: rgba(79,209,197,.3); }
+    .rx-fact.ok .v { color: #a8f3ea; }
+    .rx-tip { display: flex; gap: 8px; font-size: 12.5px; color: #e6ebfb; line-height: 1.55; padding: 6px 0; border-bottom: 1px dashed rgba(255,255,255,.08); }
+    .rx-tip:last-child { border-bottom: none; }
+    .rx-tip b { flex: none; color: var(--gold); font-size: 12px; width: 68px; }
+    .rx-mantra { margin-top: 12px; padding: 11px 13px; border-radius: 12px; background: rgba(228,193,90,.1); border: 1px dashed rgba(228,193,90,.45); font-size: 13px; font-weight: 700; color: #fff4d6; line-height: 1.55; }
+    .rx-hint { font-size: 11.5px; color: var(--muted); margin-top: 10px; line-height: 1.6; }
+    @media (max-width: 380px) {
+      .area-row { grid-template-columns: 88px 1fr 92px; font-size: 11.5px; }
+      .rx-pair { grid-template-columns: 1fr; }
+      .rx-pair .arrow { display: none; }
+    }
   </style>
 </head>
 <body>
@@ -248,16 +340,17 @@
     </header>
 
     <nav class="tabs">
-      <button class="tab-btn active" data-tab="blueprint">Destiny Blueprint</button>
+      <button class="tab-btn active" data-tab="blueprint">Today's Fortune</button>
       <button class="tab-btn" data-tab="council">Oracle Council</button>
       <button class="tab-btn" data-tab="archive">8 Traditions</button>
       <button class="tab-btn" data-tab="plan">Growth Plans</button>
     </nav>
 
-    <!-- TAB 1: Destiny Blueprint -->
+    <!-- TAB 1: Today's Fortune · Destiny Blueprint -->
     <section id="tab-blueprint">
       <div class="card">
-        <div class="card-title">1. Your cross-reading input</div>
+        <div class="card-title">1. Enter your birth date → today’s fortune · 8-tradition reading</div>
+        <p class="sub">Date and hour of birth are all you need for a <b>today’s fortune score and signal (Good / Neutral / Caution)</b>, an eight-tradition cross reading and a <b>turnaround guide to change your luck</b>.</p>
         <div class="row-2">
           <div>
             <label for="birthDate">Date of birth</label>
@@ -293,13 +386,38 @@
           <button type="button" class="pill" data-goal="energy">🌿 Energy &amp; recovery</button>
         </div>
 
-        <button class="btn-primary" id="analyzeBtn">Get my East–West cross reading</button>
+        <button class="btn-primary" id="analyzeBtn">See today’s fortune · 8-tradition reading</button>
+
+        <div class="demo-row">
+          <button type="button" class="btn-test warn" id="demoWarnBtn">⚠️ Caution / low example</button>
+          <button type="button" class="btn-test good" id="demoGoodBtn">🌤️ Good-luck example</button>
+        </div>
+        <p class="demo-note">The example buttons load a birth date that gives a <b>caution / low</b> or <b>good</b> reading <b>for today</b>, so you can watch the <b>turnaround guide</b> work right away.</p>
       </div>
 
       <div id="resultArea" class="hidden">
         <div class="card">
           <div class="card-title">
-            <span>2. Your East–West cross profile</span>
+            <span>2. 🔮 Today’s fortune · composite</span>
+            <span id="fortuneDate" class="fortune-date"></span>
+          </div>
+          <div id="fortuneHero"></div>
+          <div id="areaList" class="area-list"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>3. 🧭 Eight-tradition cross reading</span>
+            <span id="sysTally" class="tally"></span>
+          </div>
+          <div id="systemList"></div>
+        </div>
+
+        <div id="rxSlot"></div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>5. Your East–West cross profile</span>
             <span id="luckyColorBadge" style="font-size:12px; color:var(--teal);"></span>
           </div>
           <div class="grid-3">
@@ -313,11 +431,11 @@
         </div>
 
         <div class="card">
-          <div class="card-title">3. Today's action tracker</div>
+          <div class="card-title">6. Today’s action tracker</div>
           <div class="score-wrap">
             <div>
               <div style="font-size:12px; color:var(--muted);">Your destiny-in-action index</div>
-              <div style="font-size:12.5px; color:#fff;" id="scoreComment">Tick today's missions to move your luck</div>
+              <div style="font-size:12.5px; color:#fff;" id="scoreComment">Tick today’s missions to move your luck</div>
             </div>
             <div class="score-num" id="luckScore">68%</div>
           </div>
@@ -440,7 +558,355 @@
       people: 'allies and relationships',
       energy: 'energy and peace of mind'
     };
+    const GOAL_TO_AREA = { wealth: 'wealth', career: 'move', people: 'people', energy: 'health' };
 
+    /* ============================================================
+       Today's Fortune · 8-tradition cross reading · turnaround engine (EN)
+       ============================================================ */
+    function esc(s) {
+      return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+    function hash32(str) {
+      let h = 2166136261 >>> 0;
+      for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+      return h >>> 0;
+    }
+    function mulberry32(a) {
+      return function () {
+        a |= 0; a = (a + 0x6D2B79F5) | 0;
+        let t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+    function pad2(n) { return n < 10 ? '0' + n : '' + n; }
+    function fmtDateYMD(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+    function jdn(y, m, d) {
+      const a = Math.floor((14 - m) / 12);
+      const yy = y + 4800 - a;
+      const mm = m + 12 * a - 3;
+      return d + Math.floor((153 * mm + 2) / 5) + 365 * yy + Math.floor(yy / 4) - Math.floor(yy / 100) + Math.floor(yy / 400) - 32045;
+    }
+    function reduce1(n) { while (n > 9) { n = String(n).split('').reduce((a, b) => a + Number(b), 0); } return n === 0 ? 9 : n; }
+    function flashToast(msg) {
+      const t = document.getElementById('toast');
+      if (!t) return;
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(window.__oracleToastTimer);
+      window.__oracleToastTimer = setTimeout(() => t.classList.remove('show'), 3600);
+    }
+
+    const DOW_EN = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+    const DOW_EN_SHORT = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    const MONTH_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    const ELEM_EN = { '木': 'Wood', '火': 'Fire', '土': 'Earth', '金': 'Metal', '水': 'Water' };
+    const ELEMDATA = {
+      '木': { color: 'emerald · green', dir: 'East', nums: '3 · 8', avoidColor: 'white · silver', avoidDir: 'West', avoidNums: '4 · 9' },
+      '火': { color: 'burgundy · gold', dir: 'South', nums: '2 · 7', avoidColor: 'navy · black', avoidDir: 'North', avoidNums: '1 · 6' },
+      '土': { color: 'beige · brown', dir: 'centre (south-west seat)', nums: '5 · 10', avoidColor: 'emerald · green', avoidDir: 'East', avoidNums: '3 · 8' },
+      '金': { color: 'white · silver', dir: 'West', nums: '4 · 9', avoidColor: 'burgundy · gold', avoidDir: 'South', avoidNums: '2 · 7' },
+      '水': { color: 'navy · black', dir: 'North', nums: '1 · 6', avoidColor: 'beige · brown', avoidDir: 'south-west / centre', avoidNums: '5 · 10' }
+    };
+    const STEMS = ['甲', '乙', '丙', '丁', '戊', '己', '庚', '辛', '壬', '癸'];
+    const STEM_ELEM = ['木', '木', '火', '火', '土', '土', '金', '金', '水', '水'];
+    const BRANCHES = ['子', '丑', '寅', '卯', '辰', '巳', '午', '未', '申', '酉', '戌', '亥'];
+    const BRANCH_EN = ['Rat', 'Ox', 'Tiger', 'Rabbit', 'Dragon', 'Snake', 'Horse', 'Goat', 'Monkey', 'Rooster', 'Dog', 'Pig'];
+    const BRANCH_ELEM = ['水', '土', '木', '木', '土', '火', '火', '土', '金', '金', '土', '水'];
+    const BR_HOUR_EN = [
+      'Rat hour (23:30–01:29)', 'Ox hour (01:30–03:29)', 'Tiger hour (03:30–05:29)', 'Rabbit hour (05:30–07:29)',
+      'Dragon hour (07:30–09:29)', 'Snake hour (09:30–11:29)', 'Horse hour (11:30–13:29)', 'Goat hour (13:30–15:29)',
+      'Monkey hour (15:30–17:29)', 'Rooster hour (17:30–19:29)', 'Dog hour (19:30–21:29)', 'Pig hour (21:30–23:29)'
+    ];
+    const TIME_TO_BRANCH = { 'Rat': 0, 'Ox': 1, 'Tiger': 2, 'Rabbit': 3, 'Dragon': 4, 'Snake': 5, 'Horse': 6, 'Goat': 7, 'Monkey': 8, 'Rooster': 9, 'Dog': 10, 'Pig': 11 };
+    const LIUHE = [1, 0, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2];
+    const ZODIAC_IDX = { 'Aries': 0, 'Taurus': 1, 'Gemini': 2, 'Cancer': 3, 'Leo': 4, 'Virgo': 5, 'Libra': 6, 'Scorpio': 7, 'Sagittarius': 8, 'Capricorn': 9, 'Aquarius': 10, 'Pisces': 11 };
+
+    const AREA_EN = {
+      wealth: { name: 'Wealth', icon: '💰' },
+      people: { name: 'People', icon: '🤝' },
+      decide: { name: 'Decisions', icon: '⚖️' },
+      health: { name: 'Health', icon: '🌿' },
+      move: { name: 'Movement', icon: '🧭' }
+    };
+
+    const MOON_EN = [
+      { name: 'New Moon', tone: 'mid', kw: 'quiet before the start — plan and clear' },
+      { name: 'Waxing Crescent', tone: 'good', kw: 'plant seeds — good for small starts' },
+      { name: 'First Quarter', tone: 'good', kw: 'rising drive — push forward' },
+      { name: 'Waxing Gibbous', tone: 'good', kw: 'expansion — outreach, proposals, promo' },
+      { name: 'Full Moon', tone: 'good', kw: 'harvest and visibility — launch and trade' },
+      { name: 'Waning Gibbous', tone: 'mid', kw: 'share and tidy — gratitude, wrap up' },
+      { name: 'Last Quarter', tone: 'mid', kw: 'review — choose what to release' },
+      { name: 'Balsamic Moon', tone: 'warn', kw: 'empty and recover — skip heavy pushes' }
+    ];
+
+    const TAROT_EN = [
+      ['The Fool', 'a fresh start, light-footed courage', 'starting without a plan', 'mid'],
+      ['The Magician', 'you already hold the tools — execute', 'words ahead of action', 'good'],
+      ['The High Priestess', 'intuition, hidden information', 'ignoring intuition and looking only at the surface', 'mid'],
+      ['The Empress', 'abundance, harvest, care', 'overspending or overprotective', 'good'],
+      ['The Emperor', 'order, structure, leadership', 'rigid stubbornness', 'good'],
+      ['The Hierophant', 'learning, advice, trust', 'stuck in formality', 'good'],
+      ['The Lovers', 'relationship, choice, harmony', 'indecision, a rift in a relationship', 'good'],
+      ['The Chariot', 'breakthrough, momentum', 'racing without direction', 'good'],
+      ['Strength', 'quiet courage, persuasion', 'emotions out of control', 'good'],
+      ['The Hermit', 'reflection, review', 'isolation, avoidance', 'mid'],
+      ['Wheel of Fortune', 'turning point, chance', 'missing the timing', 'good'],
+      ['Justice', 'balance, contract, judgement', 'bias, unfairness', 'mid'],
+      ['The Hanged Man', 'a change of view, a pause', 'pointless sacrifice', 'mid'],
+      ['Death', 'an ending and a new start', 'resisting change, clinging', 'mid'],
+      ['Temperance', 'moderation, recovery', 'excess, losing balance', 'good'],
+      ['The Devil', 'desire, attachment, temptation', 'breaking free from attachment', 'warn'],
+      ['The Tower', 'sudden change, a crack', 'postponing change while anxiety piles up', 'warn'],
+      ['The Star', 'hope, long vision', 'shaken for want of a vision', 'good'],
+      ['The Moon', 'anxiety, confusion, hidden things', 'the fog lifts and the truth shows', 'warn'],
+      ['The Sun', 'results, vitality, visibility', 'overconfidence, fatigue', 'good'],
+      ['Judgement', 'revival, re-evaluation, a calling', 'held back by the past', 'good'],
+      ['The World', 'completion, closure, integration', 'loose ends left open', 'good']
+    ];
+
+    const RUNES_EN = [
+      ['Fehu', 'inflow of money, harvest', 'good'],
+      ['Uruz', 'raw energy, recovery', 'good'],
+      ['Thurisaz', 'obstacle, conflict — caution', 'warn'],
+      ['Ansuz', 'wisdom, message, communication', 'good'],
+      ['Raido', 'travel, journey, momentum', 'good'],
+      ['Kenaz', 'insight, spark, learning', 'good'],
+      ['Gebo', 'gift, balanced exchange', 'good'],
+      ['Wunjo', 'joy, achievement', 'good'],
+      ['Hagalaz', 'unexpected change, clearing', 'warn'],
+      ['Nauthiz', 'lack, patience, restraint needed', 'warn'],
+      ['Isa', 'stillness, waiting — rushing gets blocked', 'warn'],
+      ['Jera', 'harvest, reward over time', 'good'],
+      ['Eihwaz', 'turning point, endurance', 'mid'],
+      ['Perthro', 'hidden variable, the dice of fate', 'mid'],
+      ['Algiz', 'protection, boundaries, intuition', 'good'],
+      ['Sowilo', 'victory, sunlight, will', 'good'],
+      ['Tiwaz', 'justice, leadership, responsibility', 'mid'],
+      ['Berkano', 'growth, care, a new shoot', 'good'],
+      ['Ehwaz', 'cooperation, movement, teamwork', 'good'],
+      ['Mannaz', 'people, community, wisdom', 'mid'],
+      ['Laguz', 'water, intuition, go with the flow', 'mid'],
+      ['Ingwaz', 'seed, waiting before the harvest', 'good'],
+      ['Dagaz', 'turning point, dawn, breakthrough', 'good'],
+      ['Othala', 'family, assets, heritage', 'good']
+    ];
+
+    const PDAY_EN = {
+      1: ['Start and independence — a good day to move first', 'good'],
+      2: ['Balance and cooperation — harmony over speed', 'mid'],
+      3: ['Expression and communication — solve it with words and content', 'good'],
+      4: ['Organise and design — clear the admin you postponed', 'mid'],
+      5: ['Change and movement — try something new', 'good'],
+      6: ['Care and responsibility — focus on people and home', 'good'],
+      7: ['Review and inner work — rushing goes off-beat; analyse and rest', 'warn'],
+      8: ['Achievement and money — decisions and deals favour you', 'good'],
+      9: ['Completion and release — wrap up and clear', 'mid']
+    };
+
+    const JYOTISH_EN = [
+      { lord: 'Sun (Surya)', dir: 'East', tone: 'mid', text: 'Sunday — day of the Sun: initiative and vitality, but step forward while watching those around you (favourable direction: East)' },
+      { lord: 'Moon (Chandra)', dir: 'North-west', tone: 'good', text: 'Monday — day of the Moon: emotion, intuition and care; good for relationships and negotiation (favourable direction: North-west)' },
+      { lord: 'Mars (Mangal)', dir: 'South', tone: 'warn', text: 'Tuesday — day of Mars: conflict and impatience; delay the decision a beat and burn it off with exercise (favourable direction: South)' },
+      { lord: 'Mercury (Budha)', dir: 'North', tone: 'good', text: 'Wednesday — day of Mercury: good for communication, trade and documents (favourable direction: North)' },
+      { lord: 'Jupiter (Guru)', dir: 'North-east', tone: 'good', text: 'Thursday — day of Jupiter: opportunity, learning and allies; a day to expand (favourable direction: North-east)' },
+      { lord: 'Venus (Shukra)', dir: 'South-east', tone: 'good', text: 'Friday — day of Venus: relationships, beauty and harmony; good for negotiation (favourable direction: South-east)' },
+      { lord: 'Saturn (Shani)', dir: 'West', tone: 'warn', text: 'Saturday — day of Saturn: delay and review; tidying and restraint beat pushing hard (favourable direction: West)' }
+    ];
+
+    const TZOLKIN_SIGNS_EN = [
+      ['Imix', 'water of beginning and nurture', 'mid'],
+      ['Ik', 'breath, wind of change', 'good'],
+      ['Akbal', 'night, the inner house', 'mid'],
+      ['Kan', 'seed, ripening maize', 'good'],
+      ['Chicchan', 'serpent, passion and impulse', 'warn'],
+      ['Kimi', 'transition, letting go', 'mid'],
+      ['Manik', 'healing, the hand', 'good'],
+      ['Lamat', 'star, seed of abundance', 'good'],
+      ['Muluc', 'water, emotional flow', 'mid'],
+      ['Oc', 'dog, loyalty, companions', 'good'],
+      ['Chuen', 'monkey, craft, play', 'good'],
+      ['Eb', 'road, movement, journey', 'good'],
+      ['Ben', 'reed, home, guidance', 'good'],
+      ['Ix', 'jaguar, intuition, magic', 'mid'],
+      ['Men', 'eagle, perspective', 'good'],
+      ['Cib', 'owl, wisdom, ancestors', 'mid'],
+      ['Caban', 'earth, truth, the road', 'mid'],
+      ['Etznab', 'knife, truth, balance — watch sharp words', 'warn'],
+      ['Cauac', 'storm, change — the schedule shakes, caution', 'warn'],
+      ['Ajaw', 'sun, flower, completion', 'good']
+    ];
+    const TZ_TONES_EN = [
+      ['intention, seed', 'good'], ['duality, opposition', 'warn'], ['vitality, flow', 'good'], ['form, foundation', 'mid'], ['centre, power', 'good'],
+      ['balance, tuning', 'mid'], ['reflection, tuning', 'mid'], ['justice, harmony', 'good'], ['patience, completion', 'mid'], ['expression, wrap-up', 'mid'],
+      ['release, unblocking', 'good'], ['understanding, cooperation', 'good'], ['transcendence, closure', 'good']
+    ];
+
+    const MO_EN = [
+      ['Mo dice 1 · white — auspicious: what you wish for opens smoothly', 'good'],
+      ['Mo dice 2 · yellow — neutral: unhurried, it goes fine', 'mid'],
+      ['Mo dice 3 · red — caution: obstacles and delay; leave slack in the schedule', 'warn'],
+      ['Mo dice 4 · green — auspicious: growth, learning, healing', 'good'],
+      ['Mo dice 5 · blue — neutral: follow the flow and it stays comfortable', 'mid'],
+      ['Mo dice 6 · black — caution: blockage, misunderstanding; hold your words and verify', 'warn']
+    ];
+
+    const CBT_EN = [
+      'Rewrite “I can’t” as “I haven’t chosen the method yet.”',
+      'Draw two columns: what you can control today, and what you can’t.',
+      'Anxiety is a hypothesis about a future that hasn’t arrived. Pick the one thing you can do now.',
+      'When you sense “the worst”, write one line each: how likely it really is, and your backup plan.',
+      'When comparison rises, write one thing you did 1% better than yesterday.',
+      'Before a rushed decision, ask aloud: “If I don’t do this today, does it truly fail?”'
+    ];
+
+    /* ---------- Turnaround guide (caution / low) ---------- */
+    const RX_EN = {
+      wealth: {
+        actions: [
+          { tag: 'Action · BaZi + behavioural science', text: 'Before 11 a.m., send the one overdue follow-up — the invoice, the quote or the settlement note.' },
+          { tag: 'Spend guard · numerology + CBT', text: 'Split today’s spending into “needs” and “mood” and move every mood purchase 24 hours later.' },
+          { tag: 'Space · Feng Shui + Vastu', text: 'Clear the left side of your desk (the wealth sector) for 3 minutes; put back one navy or gold object.' },
+          { tag: 'Reframe · tarot + BaZi', text: 'Stop staring at the balance. Put your energy into creating one next inflow instead.' },
+          { tag: 'Experiment · I Ching + strategy', text: 'Before 5 p.m., publish one small inflow test (an add-on, cleared stock, a limited offer).' }
+        ],
+        pairs: [
+          ['Impulse or mood spending', 'Keep it in the cart and decide again in 24 hours'],
+          ['Saying yes at once to “it is guaranteed”', 'Check amount, deadline and refund terms, then reply in writing'],
+          ['Postponing invoices and settlements “for later”', 'Ask politely for one payment before 11 a.m.'],
+          ['Chasing someone’s profit screenshots into a rushed investment', 'Audit your balance and fixed costs for 10 minutes first']
+        ],
+        tips: {
+          people: 'Before raising money, open the door by asking about the other person’s schedule or situation.',
+          money: 'Cutting one leak (a subscription, delivery, impulse buy) beats chasing inflow today.',
+          condition: 'Don’t exhaust yourself on numbers — check your balance after a 10-minute walk.'
+        },
+        mantra: 'Today I look at the next flow before the urgent money.'
+      },
+      people: {
+        actions: [
+          { tag: 'Give first · Ifá + BaZi', text: 'Send one person who once helped you a plain hello and one useful piece of information — no request attached.' },
+          { tag: 'Conversation reset · CBT + Mo', text: 'For any heated reply, wait 10 minutes and write one sentence in the order: fact – feeling – request.' },
+          { tag: 'Space · Feng Shui + tarot', text: 'Tidy the shoes at your entrance and wear a light-toned top; the door of allies opens there.' },
+          { tag: 'Reframe · Jungian', text: 'Turn today’s one resentment into “one piece of value I can offer” and say it that way.' },
+          { tag: 'Relationship loop · BaZi + numerology', text: 'Reconnect with someone you once helped rather than a new face — repeat ties are today’s allies.' }
+        ],
+        pairs: [
+          ['Replying from raw emotion', 'Draft it, read it again in 10 minutes, then send'],
+          ['Promises kept only verbally', 'Confirm the time and place by message once'],
+          ['Pointing out the other’s weak spot', 'State one benefit you can offer instead'],
+          ['Value debates in a group chat', 'Move to 1:1 and ask just one question']
+        ],
+        tips: {
+          people: 'Allies come more from “someone you reconnected with” than from new faces.',
+          money: 'Treat today’s meals and gifts as a relationship investment; cap it at a set amount.',
+          condition: 'After a day swept by other people’s energy, walk alone for 20 minutes to reclaim your own.'
+        },
+        mantra: 'Today I don’t try to win — I step forward first and open the door.'
+      },
+      decide: {
+        actions: [
+          { tag: 'Deliberate hold · I Ching + behavioural science', text: 'Postpone signing, paying and final answers to 11 a.m. tomorrow; first write down the three terms.' },
+          { tag: 'Loss check · loss aversion + CBT', text: 'Write option A and plan B side by side and compare the worst-case loss in numbers.' },
+          { tag: 'Offer reset · tarot + strategy', text: 'Skip the generic pitch; lead with one concrete gain the other side finds hard to refuse.' },
+          { tag: 'Verify · numerology + BaZi', text: 'Highlight just three clauses — amount, deadline, termination — and read the contract again.' },
+          { tag: 'Cognitive check · CBT', text: 'Say out loud why the decision must be made now, and check whether the urgency is real.' }
+        ],
+        pairs: [
+          ['Signing, paying or answering today', 'Move it to 11 a.m. tomorrow and list three conditions'],
+          ['Deciding because “everyone is doing it”', 'Compare against your three criteria: budget, period, fit'],
+          ['Doing the maths only in your head', 'Write A/B gains and worst-case loss on paper'],
+          ['Answering an urgent-pushing phone call on the spot', 'Buy time: “I’ll confirm within an hour”']
+        ],
+        tips: {
+          people: 'Don’t decide alone — spend 5 minutes with one person whose opinion you trust.',
+          money: 'Today judge a decision by “how much do I avoid losing”, not “how much do I earn”.',
+          condition: 'A glass of water and three slow breaths before deciding — a tense body narrows judgement.'
+        },
+        mantra: 'Today I choose the accurate answer over the fast one.'
+      },
+      health: {
+        actions: [
+          { tag: 'Movement · Tzolkin + five elements', text: 'Walk fast for 20 minutes in daylight between 2 and 4 p.m. to open the blocked fire–wood circulation.' },
+          { tag: 'Sleep · Mo + Vastu', text: 'Put the phone outside the bed an hour before sleep; drink a glass of water and take five slow breaths.' },
+          { tag: 'Cognitive reset · Jungian + CBT', text: 'Anxiety is a hypothesis about a future not yet here. Finish the one thing you can control and close the day.' },
+          { tag: 'Energy flow · Jyotish + five elements', text: 'Stop caffeine before 1 p.m. and drink one extra glass of warm water instead.' },
+          { tag: 'Body reset · BaZi + behavioural science', text: 'Raise your shoulders for 10 seconds, drop them, and breathe out long. Release the body first.' }
+        ],
+        pairs: [
+          ['Surviving late on caffeine and night snacks', 'After 1 p.m. switch to decaf and a glass of warm water'],
+          ['Losing time to shorts in bed', 'Phone 1 m away from the bed and five slow breaths'],
+          ['Postponing exercise “for later”', '20 minutes of walking or three flights of stairs now'],
+          ['Pushing a punishing workout or work marathon', 'Do 70% of yesterday and sleep early']
+        ],
+        tips: {
+          people: 'Ask for the help you need in one sentence today — “could you help?” is the shortcut to recovery.',
+          money: 'Spend on recovery (a meal, a massage, sleep) without guilt, but keep it apart from impulse buys.',
+          condition: 'A 70-point condition is enough today. Leave the other 30 for tomorrow.'
+        },
+        mantra: 'Today I look after my body first and leave the rest for tomorrow.'
+      },
+      move: {
+        actions: [
+          { tag: 'Movement · Jyotish + runes', text: 'Leave 30 minutes early for any urgent trip; on the road, record voice notes instead of calling.' },
+          { tag: 'Change · I Ching + Tzolkin', text: 'Take one new route today (another path, café or shop) to change your view.' },
+          { tag: 'Direction · Feng Shui + Vastu', text: 'Sit facing east or north for any important meeting or interview.' },
+          { tag: 'Subtract · runes + BaZi', text: 'Take one thing you won’t use today out of your bag — the blocked flow opens with it.' },
+          { tag: 'Presence · Mo + Jungian', text: 'On arriving somewhere new, take 3 minutes to breathe and count three sounds around you.' }
+        ],
+        pairs: [
+          ['Leaving at the last minute and rushing', 'Leave 30 minutes earlier'],
+          ['Squeezing three or more stops into one day', 'One core stop, plus a backup route prepared'],
+          ['Work messages while driving or on transit', 'Handle them in 10 focused minutes after arriving'],
+          ['Making a big decision the moment you arrive somewhere new', 'Breathe for 3 minutes and look around first']
+        ],
+        tips: {
+          people: 'Greet or thank someone first as you move today; the direction of allies opens.',
+          money: 'Split what you spend on the move into “transport” and “impulse”, and write both down.',
+          condition: 'Slow down by 10% on the road and carry a bottle of water — you tire less.'
+        },
+        mantra: 'Today I check the direction before I hurry.'
+      }
+    };
+
+    /* ---------- Bonus amplifier (good flow) ---------- */
+    const BOOST_EN = {
+      wealth: [
+        'Before 11 a.m., send the one most-postponed proposal, quote or settlement message.',
+        'Build one small inflow test (an add-on, cleared stock, a limited offer) and publish it today.',
+        'Set aside 10% of what comes in today as the next seed.'
+      ],
+      people: [
+        'Send one person who once helped you a plain hello and one useful piece of information.',
+        'Name one specific strength of the person you talk to today — allies come closer.',
+        'Reconnect with someone you once helped rather than a new face.'
+      ],
+      decide: [
+        'With 70% certainty, run a small version within 48 hours and check the response.',
+        'Write the big decision as three terms (amount, deadline, termination) and put it in writing today.',
+        'When you see the chance, reach out first and fit the terms afterwards — timing wins today.'
+      ],
+      health: [
+        'Walk fast for 20 minutes in daylight between 2 and 4 p.m. to lift your energy.',
+        'An hour before bed, phone outside the bed and five slow breaths to close the day.',
+        'Go to bed 30 minutes earlier tonight and bank the recovery as interest.'
+      ],
+      move: [
+        'Step onto a new road or a new place once today to widen your view.',
+        'Sit facing east or north for an important meeting.',
+        'Book or move one postponed trip, appointment or reservation first today.'
+      ]
+    };
+    const BOOST_MANTRA_EN = {
+      wealth: 'Today I applaud money in motion and plant the next seed.',
+      people: 'Today I become the one who gives first, and allies answer.',
+      decide: 'Today I move first with 70% certainty.',
+      health: 'Today I keep my own rhythm and refill my energy.',
+      move: 'Today I step onto a new road and turn the flow.'
+    };
+
+    /* ---------- Core natal utilities (existing behaviour kept) ---------- */
     function getZodiac(m, d) {
       const signs = [
         [1, 20, 'Aquarius'], [2, 19, 'Pisces'], [3, 21, 'Aries'], [4, 20, 'Taurus'],
@@ -499,43 +965,356 @@
       ]
     };
 
-    const baseScore = 64;
-    function renderDiagnostic() {
-      const birthDate = document.getElementById('birthDate').value || '1990-05-15';
-      const [y, m, d] = birthDate.split('-').map(Number);
-      const timeVal = document.getElementById('birthTime').value;
-      const nameVal = document.getElementById('userName').value.trim() || 'You';
+    /* ---------- Today's date info ---------- */
+    function getTodayInfo(now) {
+      const y = now.getFullYear(), m = now.getMonth() + 1, d = now.getDate();
+      const dow = now.getDay();
+      const idx = (((jdn(y, m, d) + 49) % 60) + 60) % 60;
+      const stemIdx = idx % 10, branchIdx = idx % 12;
+      const sign = getZodiac(m, d);
+      return {
+        y, m, d, dow, iso: fmtDateYMD(now),
+        stem: STEMS[stemIdx], branch: BRANCHES[branchIdx],
+        stemElem: STEM_ELEM[stemIdx], branchElem: BRANCH_ELEM[branchIdx],
+        branchIdx, sunSign: sign, sunSignIdx: ZODIAC_IDX[sign]
+      };
+    }
 
+    function getMoonPhase(now) {
+      const ref = Date.UTC(2000, 0, 6, 18, 14);
+      const days = (Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) - ref) / 86400000;
+      const syn = 29.530588853;
+      const phase = ((days % syn) + syn) % syn;
+      const i = Math.floor(phase / syn * 8) % 8;
+      const mm = MOON_EN[i];
+      return { idx: i, name: mm.name, tone: mm.tone, kw: mm.kw };
+    }
+
+    function getAspect(natalIdx, todayIdx) {
+      const diff = (((todayIdx - natalIdx) % 12) + 12) % 12;
+      const angle = diff * 30;
+      if (angle === 0) return { name: 'Conjunction (0°)', tone: 'good', text: 'the Sun sits on your natal Sun sign today — fresh-start, self-expression energy; watch for overheating' };
+      if (angle === 60) return { name: 'Sextile (60°)', tone: 'good', text: 'the Sun makes a 60° sextile to your natal Sun — cooperation and chances open' };
+      if (angle === 120) return { name: 'Trine (120°)', tone: 'good', text: 'the Sun makes a 120° trine to your natal Sun — the flow is smooth and good to push' };
+      if (angle === 90) return { name: 'Square (90°)', tone: 'warn', text: 'the Sun makes a 90° square to your natal Sun — friction and tension; tune rather than rush' };
+      if (angle === 180) return { name: 'Opposition (180°)', tone: 'warn', text: 'the Sun opposes your natal Sun at 180° — tension in relationships and contracts; slow a beat' };
+      return { name: angle + '°', tone: 'mid', text: 'the Sun makes no major aspect to your natal Sun — a calm, ordinary flow' };
+    }
+
+    const TONE_VAL = { good: 1, mid: 0, warn: -1 };
+    function toneOfSum(v) { return v >= 1 ? 'good' : v <= -1 ? 'warn' : 'mid'; }
+    function toneLabel(t) { return t === 'good' ? 'Good' : t === 'warn' ? 'Caution' : 'Neutral'; }
+
+    function computeNatal(birthDate, timeVal, nameVal) {
+      const [y, m, d] = birthDate.split('-').map(Number);
       const seed = (y * 3 + m * 17 + d * 31 + timeVal.length * 7 + nameVal.length * 5);
-      const elems = [
-        { name: 'Wood', val: 12 + (seed % 26), color: '#4ade80' },
-        { name: 'Fire', val: 10 + ((seed * 3) % 28), color: '#f87171' },
-        { name: 'Earth', val: 14 + ((seed * 5) % 24), color: '#fbbf24' },
-        { name: 'Metal', val: 10 + ((seed * 7) % 27), color: '#cbd5e1' },
-        { name: 'Water', val: 11 + ((seed * 11) % 26), color: '#60a5fa' }
+      const defs = [
+        { key: '木', name: 'Wood', color: '#4ade80' },
+        { key: '火', name: 'Fire', color: '#f87171' },
+        { key: '土', name: 'Earth', color: '#fbbf24' },
+        { key: '金', name: 'Metal', color: '#cbd5e1' },
+        { key: '水', name: 'Water', color: '#60a5fa' }
       ];
-      const total = elems.reduce((a, b) => a + b.val, 0);
-      elems.forEach(e => e.pct = Math.round((e.val / total) * 100));
+      const vals = [12 + (seed % 26), 10 + ((seed * 3) % 28), 14 + ((seed * 5) % 24), 10 + ((seed * 7) % 27), 11 + ((seed * 11) % 26)];
+      const total = vals.reduce((a, b) => a + b, 0);
+      const elems = defs.map((e, i) => ({ key: e.key, name: e.name, color: e.color, val: vals[i], pct: Math.round(vals[i] / total * 100) }));
       const weakest = [...elems].sort((a, b) => a.pct - b.pct)[0];
       const strongest = [...elems].sort((a, b) => b.pct - a.pct)[0];
-
       const zodiac = getZodiac(m, d);
       const lifeNum = getLifePath(birthDate);
+      return { y, m, d, seed, elems, weakest, strongest, zodiac, zodiacIdx: ZODIAC_IDX[zodiac], lifeNum };
+    }
 
+    function computeFortune(natal, timeVal, nameVal, goalKey, now) {
+      const today = getTodayInfo(now);
+      const keyBase = [natal.y, natal.m, natal.d, timeVal, nameVal, goalKey, today.iso].join('|');
+      const rng = salt => mulberry32(hash32('oracle-en|' + keyBase + '|' + salt));
+
+      // 1) East Asian BaZi & I Ching — day pillar
+      const eWeak = natal.weakest.key, eStrong = natal.strongest.key, eToday = today.stemElem;
+      const KK = { '木': '土', '土': '水', '水': '火', '火': '金', '金': '木' };
+      let saju;
+      if (eToday === eWeak) saju = { tone: 'good', text: `The ${ELEM_EN[eToday]} energy of today’s day pillar ${today.stem}${today.branch} fills your lacking balancing element (${natal.weakest.name}) — a blocked flow opens today` };
+      else if (KK[eToday] === eWeak) saju = { tone: 'warn', text: `Today’s ${ELEM_EN[eToday]} energy presses down your balancing element (${natal.weakest.name}) — no rushed pushes or overconfidence` };
+      else if (eToday === eStrong) saju = { tone: 'mid', text: `Your already-strong ${natal.strongest.name} energy is doubled today — watch overheating; slow down 10% and it is fine` };
+      else saju = { tone: 'mid', text: `Today’s day pillar ${today.stem}${today.branch} (${ELEM_EN[eToday]}) — the balance is neutral; keep your usual rhythm` };
+      const birthBranch = TIME_TO_BRANCH[timeVal];
+      if (birthBranch !== undefined && (birthBranch + 6) % 12 === today.branchIdx) {
+        saju.tone = 'warn';
+        saju.text += ` · your birth hour (${BRANCH_EN[birthBranch]} hour) clashes (冲) with today’s day branch (${BRANCH_EN[today.branchIdx]}) — friction in words and travel`;
+      }
+
+      // 2) Western astrology & tarot (sun transit + moon phase + tarot)
+      const aspect = getAspect(natal.zodiacIdx, today.sunSignIdx);
+      const moon = getMoonPhase(now);
+      const rT = rng('tarot');
+      const tCard = TAROT_EN[Math.floor(rT() * TAROT_EN.length) % TAROT_EN.length];
+      const tarotUp = rT() >= 0.38;
+      const tarotTone = tarotUp ? tCard[3] : (tCard[3] === 'warn' ? 'mid' : 'warn');
+      const tarotText = `${tCard[0]} ${tarotUp ? 'upright' : 'reversed'} — ${tarotUp ? tCard[1] : tCard[2]}`;
+      const westTone = toneOfSum(TONE_VAL[aspect.tone] + TONE_VAL[moon.tone] + TONE_VAL[tarotTone]);
+      const westText = `Sun ${aspect.name}: ${aspect.text} · Moon ${moon.name}: ${moon.kw} · Tarot ${tarotText}`;
+
+      // 3) Norse runes
+      const rR = rng('rune');
+      const rune = RUNES_EN[Math.floor(rR() * RUNES_EN.length) % RUNES_EN.length];
+
+      // 4) Numerology & Kabbalah — personal day
+      const pday = reduce1(natal.m + natal.d + today.m + today.d);
+      const pd = PDAY_EN[pday];
+
+      // 5) Indian Jyotish & Vastu — weekday lord
+      const jy = JYOTISH_EN[today.dow];
+
+      // 6) Ifá & Maya Tzolkin — 260-day cycle
+      const daysSince = Math.floor((Date.UTC(today.y, today.m - 1, today.d) - Date.UTC(2000, 0, 1)) / 86400000);
+      const kin = ((daysSince % 260) + 260) % 260;
+      const tzSign = TZOLKIN_SIGNS_EN[kin % 20];
+      const tzTone = TZ_TONES_EN[kin % 13];
+      const tzToneVal = toneOfSum(TONE_VAL[tzSign[2]] + TONE_VAL[tzTone[1]]);
+      const tzText = `Tzolkin ${kin % 13 + 1} ${tzSign[0]} ${tzTone[0]} — ${tzSign[1]}`;
+
+      // 7) Tibetan Mo dice
+      const rM = rng('mo');
+      const mo = MO_EN[Math.floor(rM() * MO_EN.length) % MO_EN.length];
+
+      // 8) Jungian psychology & CBT
+      const rC = rng('cbt');
+      const cbt = CBT_EN[Math.floor(rC() * CBT_EN.length) % CBT_EN.length];
+
+      const systems = [
+        { key: 'bazi', name: '1. East Asian BaZi & I Ching (day pillar)', tone: saju.tone, text: saju.text },
+        { key: 'west', name: '2. Western astrology & tarot', tone: westTone, text: westText },
+        { key: 'rune', name: '3. Norse runes', tone: rune[2], text: `${rune[0]} — ${rune[1]}` },
+        { key: 'num', name: '4. Numerology & Kabbalah', tone: pd[1], text: `Personal day ${pday} — ${pd[0]}` },
+        { key: 'jyotish', name: '5. Indian Jyotish & Vastu', tone: jy.tone, text: jy.text },
+        { key: 'tzolkin', name: '6. Ifá & Maya Tzolkin', tone: tzToneVal, text: tzText },
+        { key: 'mo', name: '7. Tibetan Mo dice', tone: mo[1], text: mo[0] },
+        { key: 'cbt', name: '8. Jungian psychology & CBT', tone: 'mid', text: cbt }
+      ];
+      const gi = systems.filter(s => s.tone === 'good').length;
+      const mi = systems.filter(s => s.tone === 'mid').length;
+      const wi = systems.filter(s => s.tone === 'warn').length;
+
+      const rS = rng('score');
+      const jitter = Math.round((rS() * 2 - 1) * 4);
+      const score = Math.max(10, Math.min(96, Math.round(58 + (gi - wi) * 5.2 + jitter)));
+
+      let grade;
+      if (score >= 81) grade = { key: 'great', label: 'Great', tone: 'good', headline: 'A day that grows the more you push — send the postponed proposal or decision this morning.' };
+      else if (score >= 71) grade = { key: 'good', label: 'Good', tone: 'good', headline: 'The flow is open. Finish three small actions today rather than one big gamble.' };
+      else if (score >= 62) grade = { key: 'normal', label: 'Neutral', tone: 'mid', headline: 'Neutral unless you overreach — pick one thing and focus on it.' };
+      else if (score >= 43) grade = { key: 'caution', label: 'Caution', tone: 'warn', headline: 'Caution signals show. Change direction and you can turn it — read the turnaround guide first.' };
+      else grade = { key: 'bad', label: 'Low', tone: 'warn', headline: 'Several low signals overlap. Don’t push — empty, review and slow a beat to turn the flow; the guide below is today’s core.' };
+
+      const AREA_KEYS = ['wealth', 'people', 'decide', 'health', 'move'];
+      const goalArea = GOAL_TO_AREA[goalKey] || 'wealth';
+      const relMap = { wealth: ['bazi', 'rune', 'num'], people: ['west', 'mo'], decide: ['west', 'bazi'], health: ['bazi', 'jyotish'], move: ['jyotish', 'tzolkin', 'rune'] };
+      const rA = rng('areas');
+      const areas = AREA_KEYS.map(k => {
+        const off = Math.round((rA() * 2 - 1) * 17);
+        const bonus = k === goalArea ? 7 : 0;
+        const relAdj = relMap[k].reduce((acc, key) => {
+          const t = systems.find(s => s.key === key).tone;
+          return acc + (t === 'warn' ? -4 : t === 'good' ? 2 : 0);
+        }, 0);
+        const sc = Math.max(8, Math.min(98, Math.round(score + off + bonus + relAdj)));
+        const tone = sc >= 70 ? 'good' : sc >= 50 ? 'mid' : 'warn';
+        return { key: k, name: AREA_EN[k].name, icon: AREA_EN[k].icon, score: sc, tone };
+      });
+
+      const goodHour = BR_HOUR_EN[LIUHE[today.branchIdx]];
+      const avoidHour = BR_HOUR_EN[(today.branchIdx + 6) % 12];
+
+      const anyAreaWarn = areas.some(a => a.tone === 'warn');
+      const rxActive = grade.tone === 'warn' || anyAreaWarn;
+
+      return {
+        today, moon, aspect, tarot: { name: tCard[0], up: tarotUp, text: tarotText, tone: tarotTone },
+        rune, pday, jy, tz: { sign: tzSign, tone: tzTone, text: tzText }, mo, cbt,
+        systems, gi, mi, wi, score, grade, areas, goalArea, rxActive, goodHour, avoidHour, keyBase
+      };
+    }
+
+    /* ---------- Rendering: today's fortune card ---------- */
+    function renderFortuneHero(f) {
+      const h = f.today;
+      return `<div class="fortune-hero tone-${f.grade.tone}">
+        <div class="fortune-score">
+          <div class="num">${f.score}<small>pt</small></div>
+          <span class="sig">${f.grade.label}</span>
+        </div>
+        <div class="hero-body">
+          <div class="hero-line">${f.grade.headline}</div>
+          <div class="hero-meta">Day pillar ${h.stem}${h.branch} (${ELEM_EN[h.stemElem]}) · Moon ${f.moon.name} · ${DOW_EN[h.dow]} ruled by ${f.jy.lord}<br/>Out of eight traditions: <b style="color:var(--teal);">Good ${f.gi}</b> · Neutral ${f.mi} · <b style="color:var(--danger);">Caution ${f.wi}</b></div>
+        </div>
+      </div>`;
+    }
+
+    function renderAreaList(f) {
+      return f.areas.map(a => {
+        const color = a.tone === 'good' ? 'var(--teal)' : a.tone === 'warn' ? 'var(--danger)' : 'var(--violet)';
+        return `<div class="area-row ${a.tone}">
+          <span class="area-name">${a.icon} ${a.name}</span>
+          <div class="bar-bg"><div class="bar-fill" style="width:${a.score}%; background:${color};"></div></div>
+          <span class="area-val"><b>${a.score}</b>pt<span class="chip ${a.tone}">${toneLabel(a.tone)}</span></span>
+        </div>`;
+      }).join('');
+    }
+
+    function renderSystemList(f) {
+      return f.systems.map(s => `<div class="sys-row ${s.tone}">
+        <div class="sys-head"><span class="sys-name">${s.name}</span><span class="chip ${s.tone}">${toneLabel(s.tone)}</span></div>
+        <div class="sys-text">${s.text}</div>
+      </div>`).join('');
+    }
+
+    /* ---------- Rendering: bonus amplifier (good flow) ---------- */
+    function renderBonusEN(f, natal) {
+      const best = [...f.areas].sort((a, b) => b.score - a.score)[0];
+      const bank = BOOST_EN[best.key];
+      const tips = RX_EN[best.key].tips;
+      const rng = mulberry32(hash32('boost|' + f.keyBase + '|' + best.key));
+      const start = Math.floor(rng() * bank.length) % bank.length;
+      const acts = [0, 1, 2].map(i => bank[(start + i) % bank.length]);
+      const el = ELEMDATA[natal.weakest.key];
+      return `<div class="rx-card good">
+        <div class="rx-head">
+          <h3>4. ✨ Bonus Amplifier Guide</h3>
+          <span class="rx-en">BONUS AMPLIFIER</span>
+        </div>
+        <p class="rx-lead">Today is <b>${f.grade.label} (${f.score})</b> · ${f.gi} good signals out of eight traditions. Good luck sticks to those who spend it — feed your strongest area <b>${best.icon} ${best.name} (${best.score})</b> with the three moves below.</p>
+
+        <div class="rx-block">
+          <h4>① Three amplifying actions for today</h4>
+          ${acts.map((t, i) => `<div class="rx-action"><span class="n">${i + 1}</span><div><span class="a-tag">Expanding ${best.name}</span><span class="a-text">${t}</span></div></div>`).join('')}
+        </div>
+
+        <div class="rx-block">
+          <h4>② Today’s golden time · direction · colour · number</h4>
+          <div class="rx-facts">
+            <div class="rx-fact ok"><div class="k">Time to push</div><div class="v">${f.goodHour}</div></div>
+            <div class="rx-fact ok"><div class="k">Lucky direction</div><div class="v">${el.dir}</div></div>
+            <div class="rx-fact ok"><div class="k">Lucky colour</div><div class="v">${el.color}</div></div>
+            <div class="rx-fact ok"><div class="k">Lucky number</div><div class="v">${el.nums} · personal day ${f.pday}</div></div>
+          </div>
+        </div>
+
+        <div class="rx-block">
+          <h4>③ One-line tips by area</h4>
+          <div class="rx-tip"><b>People</b><span>${tips.people}</span></div>
+          <div class="rx-tip"><b>Money</b><span>${tips.money}</span></div>
+          <div class="rx-tip"><b>Condition</b><span>${tips.condition}</span></div>
+        </div>
+
+        <div class="rx-mantra">Today’s one-line vow — “${BOOST_MANTRA_EN[best.key]}”</div>
+        <p class="rx-hint">※ No caution signal today, so you see the bonus guide instead. Tap “⚠️ Caution / low example” to watch the turnaround guide in action.</p>
+      </div>`;
+    }
+
+    /* ---------- Rendering: turnaround & action guide (caution / low) ---------- */
+    function renderTurnaroundEN(f, natal) {
+      const warns = f.systems.filter(s => s.tone === 'warn');
+      const weakAreas = f.areas.filter(a => a.tone === 'warn').sort((a, b) => a.score - b.score);
+      const primary = weakAreas[0] || [...f.areas].sort((a, b) => a.score - b.score)[0];
+      const bank = RX_EN[primary.key];
+      const rng = mulberry32(hash32('rx|' + f.keyBase + '|' + primary.key));
+      const start = Math.floor(rng() * bank.actions.length) % bank.actions.length;
+      const acts = [0, 1, 2].map(i => bank.actions[(start + i) % bank.actions.length]);
+      const el = ELEMDATA[natal.weakest.key];
+
+      const whyItems = (warns.length ? warns : f.systems.filter(s => s.tone !== 'good').slice(0, 3))
+        .map(s => `<div class="rx-why"><b>${s.name}</b> — ${s.text}</div>`).join('');
+      const weakChips = weakAreas.length
+        ? weakAreas.map(a => `${a.icon} ${a.name} ${a.score}pt`).join(' · ')
+        : `${primary.icon} ${primary.name} ${primary.score}pt`;
+
+      let lead;
+      if (f.grade.tone === 'warn') {
+        lead = `Today’s fortune is <b>${f.grade.label} (${f.score})</b> — <b>${f.wi}</b> caution signal${f.wi === 1 ? '' : 's'} out of eight traditions. A low reading is not the end: flip the flow today with the <b>three actions</b> and the <b>avoid → alternative</b> swaps below.`;
+      } else {
+        lead = `Overall the flow is <b>${f.grade.label} (${f.score})</b>, but <b>${weakAreas.map(a => a.name).join(', ')}</b> shows a caution signal. Change direction in that one area and the whole day turns good.`;
+      }
+
+      return `<div class="rx-card warn">
+        <div class="rx-head">
+          <h3>4. ⚠️ Turnaround Guide — change your luck today</h3>
+          <span class="rx-en">TURNAROUND &amp; ACTION GUIDE</span>
+        </div>
+        <p class="rx-lead">${lead}</p>
+
+        <div class="rx-block">
+          <h4>① Why caution — the evidence from the eight traditions</h4>
+          ${whyItems}
+          <div class="rx-why" style="border-left-color:var(--gold); background:rgba(228,193,90,.08); color:#fff3cf;"><b>Weak areas</b> — ${weakChips}</div>
+        </div>
+
+        <div class="rx-block">
+          <h4>② Three actions that turn the flow today <span style="font-size:10.5px; color:var(--muted); font-weight:600;">(focused on ${primary.name})</span></h4>
+          ${acts.map((a, i) => `<div class="rx-action"><span class="n">${i + 1}</span><div><span class="a-tag">${a.tag}</span><span class="a-text">${a.text}</span></div></div>`).join('')}
+        </div>
+
+        <div class="rx-block">
+          <h4>③ Choice to avoid → the alternative that turns it</h4>
+          ${bank.pairs.map(p => `<div class="rx-pair">
+            <div class="avoid"><span class="lbl">AVOID</span>${p[0]}</div>
+            <div class="arrow">→</div>
+            <div class="alt"><span class="lbl">TODAY’S ALTERNATIVE</span>${p[1]}</div>
+          </div>`).join('')}
+        </div>
+
+        <div class="rx-block">
+          <h4>④ Time · direction · colour · number</h4>
+          <div class="rx-facts">
+            <div class="rx-fact bad"><div class="k">Time to avoid (clash)</div><div class="v">${f.avoidHour}</div></div>
+            <div class="rx-fact ok"><div class="k">Favourable time (harmony)</div><div class="v">${f.goodHour}</div></div>
+            <div class="rx-fact bad"><div class="k">Direction to avoid</div><div class="v">${el.avoidDir}</div></div>
+            <div class="rx-fact ok"><div class="k">Favourable direction</div><div class="v">${el.dir}</div></div>
+            <div class="rx-fact bad"><div class="k">Colour to avoid</div><div class="v">${el.avoidColor}</div></div>
+            <div class="rx-fact ok"><div class="k">Recommended colour</div><div class="v">${el.color}</div></div>
+            <div class="rx-fact bad"><div class="k">Numbers to avoid</div><div class="v">${el.avoidNums}</div></div>
+            <div class="rx-fact ok"><div class="k">Numbers to use</div><div class="v">${el.nums} · personal day ${f.pday}</div></div>
+          </div>
+        </div>
+
+        <div class="rx-block">
+          <h4>⑤ Tips by area (people · money · condition)</h4>
+          <div class="rx-tip"><b>People</b><span>${bank.tips.people}</span></div>
+          <div class="rx-tip"><b>Money</b><span>${bank.tips.money}</span></div>
+          <div class="rx-tip"><b>Condition</b><span>${bank.tips.condition}</span></div>
+        </div>
+
+        <div class="rx-mantra">Today’s turnaround vow — “${bank.mantra}”</div>
+        <p class="rx-hint">※ This guide holds for today. Tick your actions in the tracker below to raise your index.</p>
+      </div>`;
+    }
+
+    /* ---------- Main render ---------- */
+    function renderDiagnostic() {
+      const birthDate = document.getElementById('birthDate').value || '1990-05-15';
+      const timeVal = document.getElementById('birthTime').value;
+      const nameVal = document.getElementById('userName').value.trim() || 'You';
+      const now = new Date();
+
+      const natal = computeNatal(birthDate, timeVal, nameVal);
+      const f = computeFortune(natal, timeVal, nameVal, selectedGoal, now);
+
+      document.getElementById('fortuneDate').textContent =
+        `For ${DOW_EN_SHORT[now.getDay()]} ${now.getDate()} ${MONTH_EN[now.getMonth()].slice(0, 3)} ${now.getFullYear()}`;
+      document.getElementById('fortuneHero').innerHTML = renderFortuneHero(f);
+      document.getElementById('areaList').innerHTML = renderAreaList(f);
+      document.getElementById('sysTally').textContent = `Good ${f.gi} · Neutral ${f.mi} · Caution ${f.wi}`;
+      document.getElementById('systemList').innerHTML = renderSystemList(f);
+      document.getElementById('rxSlot').innerHTML = f.rxActive ? renderTurnaroundEN(f, natal) : renderBonusEN(f, natal);
+
+      const weakest = natal.weakest, strongest = natal.strongest;
       document.getElementById('resSaju').textContent = `Balance: ${weakest.name}`;
-      document.getElementById('resZodiac').textContent = zodiac;
-      document.getElementById('resNum').textContent = `${lifeNum} · ${lifePathDesc[lifeNum][0]}`;
+      document.getElementById('resZodiac').textContent = natal.zodiac;
+      document.getElementById('resNum').textContent = `${natal.lifeNum} · ${lifePathDesc[natal.lifeNum][0]}`;
+      const el = ELEMDATA[weakest.key];
+      document.getElementById('luckyColorBadge').textContent = `Wear: ${el.color} / ${el.dir}`;
 
-      const colorTip = {
-        Wood: 'Wear: emerald, green / face east',
-        Fire: 'Wear: burgundy, gold / face south',
-        Earth: 'Wear: beige, brown / stay central',
-        Metal: 'Wear: white, silver / face west',
-        Water: 'Wear: navy, black / face north'
-      }[weakest.name];
-      document.getElementById('luckyColorBadge').textContent = colorTip;
-
-      document.getElementById('elemBars').innerHTML = elems.map(e => `
+      document.getElementById('elemBars').innerHTML = natal.elems.map(e => `
         <div class="elem-row">
           <span>${e.name}</span>
           <div class="bar-bg"><div class="bar-fill" style="width:${Math.min(e.pct * 2.5, 100)}%; background:${e.color};"></div></div>
@@ -544,7 +1323,7 @@
       `).join('');
 
       document.getElementById('resSummary').innerHTML =
-        `<strong>${nameVal}</strong>, you carry the drive of <strong>${strongest.name}</strong> and the instinct of <strong>${zodiac}</strong>, on the life path of <strong>${lifePathDesc[lifeNum][0]}</strong> — ${lifePathDesc[lifeNum][1]}.<br/>` +
+        `<strong>${esc(nameVal)}</strong>, you carry the drive of <strong>${strongest.name}</strong> and the instinct of <strong>${natal.zodiac}</strong>, on the life path of <strong>${lifePathDesc[natal.lifeNum][0]}</strong> — ${lifePathDesc[natal.lifeNum][1]}.<br/>` +
         `In <strong>${goalLabels[selectedGoal]}</strong>, the block lifts when you feed the <strong>${weakest.name}</strong> element through the three real-world actions below.`;
 
       const missions = missionBank[selectedGoal];
@@ -563,25 +1342,68 @@
         `;
       }).join('');
 
+      const baseScore = Math.max(20, Math.min(88, f.score));
       const updateScore = () => {
         const cbs = [...listEl.querySelectorAll('input[type="checkbox"]')];
         const doneIdxs = cbs.filter(c => c.checked).map(c => Number(c.dataset.idx));
         localStorage.setItem('oracle_en_missions_' + selectedGoal, JSON.stringify(doneIdxs));
         cbs.forEach(c => c.closest('.mission-item').classList.toggle('done', c.checked));
-        const sc = Math.min(100, baseScore + doneIdxs.length * 12);
+        const boost = doneIdxs.length === 3 ? 12 : doneIdxs.length * 4;
+        const sc = Math.min(100, baseScore + boost);
         document.getElementById('luckScore').textContent = sc + '%';
         document.getElementById('scoreComment').textContent =
-          doneIdxs.length === 3 ? 'Today\'s design is complete — you have taken the wheel.' :
+          doneIdxs.length === 3 ? 'Today’s design is complete — you have taken the wheel.' :
           doneIdxs.length > 0 ? `${doneIdxs.length}/3 done — finish the rest to close the loop.` :
-          'Tick today\'s missions to move your luck';
+          'Tick today’s missions to move your luck';
       };
       listEl.querySelectorAll('input').forEach(cb => cb.addEventListener('change', updateScore));
       updateScore();
 
       document.getElementById('resultArea').classList.remove('hidden');
+      window.__oracleLastFortune = f;
     }
 
     document.getElementById('analyzeBtn').addEventListener('click', renderDiagnostic);
+
+    /* ---------- Example buttons: caution / low or good for today ---------- */
+    function findDemoBirthdate(kind) {
+      const timeVal = document.getElementById('birthTime').value;
+      const nameVal = document.getElementById('userName').value.trim() || 'You';
+      const now = new Date();
+      let fallback = null;
+      for (let i = 0; i < 2600; i++) {
+        const dt = new Date(1962, 0, 1 + i * 8);
+        if (dt.getFullYear() > 2008) break;
+        const ds = fmtDateYMD(dt);
+        const natal = computeNatal(ds, timeVal, nameVal);
+        const f = computeFortune(natal, timeVal, nameVal, selectedGoal, now);
+        const hasWarnArea = f.areas.some(a => a.tone === 'warn');
+        if (kind === 'warn') {
+          if (f.grade.key === 'bad' && hasWarnArea) return ds;
+          if (f.grade.key === 'caution' && !fallback) fallback = ds;
+        } else {
+          if (f.grade.key === 'great' && !hasWarnArea) return ds;
+          if (f.grade.key === 'good' && !hasWarnArea && !fallback) fallback = ds;
+        }
+      }
+      return fallback;
+    }
+
+    function runDemo(kind) {
+      const ds = findDemoBirthdate(kind);
+      if (!ds) { flashToast('No example found for today. Please try again shortly.'); return; }
+      document.getElementById('birthDate').value = ds;
+      renderDiagnostic();
+      const card = document.querySelector('#rxSlot .rx-card') || document.getElementById('resultArea');
+      if (card && card.scrollIntoView) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      flashToast(kind === 'warn'
+        ? `Loaded a caution / low example for today (born ${ds}). See the turnaround guide.`
+        : `Loaded a good-luck example for today (born ${ds}). See the bonus guide.`);
+    }
+    const demoWarnBtn = document.getElementById('demoWarnBtn');
+    if (demoWarnBtn) demoWarnBtn.addEventListener('click', () => runDemo('warn'));
+    const demoGoodBtn = document.getElementById('demoGoodBtn');
+    if (demoGoodBtn) demoGoodBtn.addEventListener('click', () => runDemo('good'));
 
     // Oracle Council
     document.querySelectorAll('.preset-q').forEach(btn => {

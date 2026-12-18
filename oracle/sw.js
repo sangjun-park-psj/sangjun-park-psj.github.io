@@ -1,9 +1,9 @@
-/* 오라클 아키텍트 · 개운랩(한/영) — 오프라인 캐시 서비스워커 (v1-owner.0)
+/* 오라클 아키텍트 · 개운랩(한/영) — 오프라인 캐시 서비스워커 (v1-owner.1)
    - 문서(HTML): 네트워크 우선, 실패 시 캐시된 셸
    - 정적 자산(아이콘·매니페스트·이미지): 캐시 우선 + 뒤에서 갱신
    - 외부 도메인(Google Forms 신청서 등)·비GET 요청은 절대 가로채지 않는다
 */
-const CACHE = 'oracle-v3';
+const CACHE = 'oracle-v4';
 const SHELL_KO = '/oracle/index.html';
 const SHELL_EN = '/oracle/en/index.html';
 const ASSETS = [
