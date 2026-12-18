@@ -23,7 +23,7 @@ ChatGPT(OpenAI) · Claude(Anthropic) · Gemini(Google) · Perplexity · DeepSeek
 
 | AI | 엔드포인트 | 기본 모델 |
 | --- | --- | --- |
-| ChatGPT (OpenAI) | `POST https://api.openai.com/v1/chat/completions` | `gpt-6.2-sol` |
+| ChatGPT (OpenAI) | `POST https://api.openai.com/v1/chat/completions` | `gpt-6.3-astra` |
 | Claude (Anthropic) | `POST https://api.anthropic.com/v1/messages` (`anthropic-dangerous-direct-browser-access: true`) | `claude-sonnet-5-5` |
 | Gemini (Google) | `POST https://generativelanguage.googleapis.com/v1beta/models/{model}:streamGenerateContent?alt=sse` | `gemini-4-neon` |
 | Perplexity | `POST https://api.perplexity.ai/v1/agent` (Agent API) | `perplexity/sonar` + `web_search` |
