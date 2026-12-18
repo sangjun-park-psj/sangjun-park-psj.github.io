@@ -7,6 +7,10 @@
 <meta name="robots" content="noindex,nofollow">
 <title>마크리 통합관리 — Control Tower</title>
 <meta name="description" content="마크리 통합관리 컨트롤타워 — 전체 웹서비스·신청폼·채널·Firebase DB 현황 대시보드">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="통합관리">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="./favicon-32.png">
@@ -157,6 +161,37 @@ td .mono{display:inline-block}
 .admin-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 
 footer{border-top:1px solid var(--line2);margin-top:26px;padding:16px 0 30px;color:#6d859c;font-size:.72rem;text-align:center}
+
+/* install */
+.btn.install{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(180deg,#f0d68c,#d6b25e);color:#10263a;border:1px solid rgba(240,214,140,.9);font-weight:800;font-size:.82rem;padding:9px 14px;box-shadow:0 4px 18px rgba(214,178,94,.32)}
+.btn.install:hover{border-color:#fff;filter:brightness(1.05);text-decoration:none}
+.btn.install.ready{animation:ipulse 1.5s ease-in-out infinite}
+@keyframes ipulse{0%,100%{box-shadow:0 4px 18px rgba(214,178,94,.32)}50%{box-shadow:0 0 0 7px rgba(214,178,94,.18),0 4px 22px rgba(214,178,94,.55)}}
+.gate-install{display:flex;width:100%;align-items:center;justify-content:center;gap:8px;margin:0 0 14px;padding:13px 16px;border-radius:14px;border:0;background:linear-gradient(180deg,#f0d68c,#d6b25e);color:#10263a;font-weight:800;font-size:1rem;letter-spacing:-.01em;cursor:pointer;box-shadow:0 10px 26px rgba(214,178,94,.3);animation:ipulse 1.5s ease-in-out infinite}
+.gate-install:active{transform:translateY(1px)}
+
+/* install guide modal */
+#installGuide{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(4,10,18,.72);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);opacity:0;transition:opacity .18s}
+#installGuide[hidden]{display:none}
+#installGuide.open{opacity:1}
+.iguide-card{position:relative;width:min(400px,100%);background:linear-gradient(180deg,#15344f,#0d2135);border:1px solid rgba(214,178,94,.55);border-radius:20px;padding:20px 20px 18px;box-shadow:0 24px 70px rgba(0,0,0,.6);transform:translateY(10px) scale(.98);transition:transform .18s}
+#installGuide.open .iguide-card{transform:none}
+.iguide-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.iguide-badge{font-size:.72rem;font-weight:800;color:var(--gold-l);border:1px solid rgba(214,178,94,.45);border-radius:999px;padding:2px 10px;letter-spacing:.02em}
+.iguide-x{width:32px;height:32px;border-radius:50%;border:1px solid var(--line2);background:rgba(255,255,255,.05);color:var(--text);font-size:.9rem;cursor:pointer}
+.iguide-card h2{margin:0 0 12px;font-size:1.08rem;line-height:1.4}
+.iguide-card h2 .dots,.iguide-steps .dots{display:inline-flex;align-items:center;justify-content:center;width:1.55em;height:1.55em;border-radius:7px;background:rgba(214,178,94,.22);color:var(--gold-l);vertical-align:-.28em;font-weight:800}
+.iguide-done{margin:0 0 12px;padding:10px 12px;border-radius:12px;background:rgba(62,207,154,.14);border:1px solid rgba(62,207,154,.4);color:var(--ok);font-weight:700;font-size:.86rem}
+.iguide-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+.iguide-steps li{display:flex;gap:10px;align-items:flex-start;font-size:.9rem;line-height:1.45;color:#dbe6f1}
+.iguide-steps .n{flex:none;width:24px;height:24px;border-radius:8px;background:rgba(214,178,94,.18);color:var(--gold-l);font-weight:800;font-size:.78rem;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.iguide-steps b{color:#fff}
+.iguide-note{margin:12px 0 14px;font-size:.78rem;color:var(--muted)}
+.iguide-ok{display:block;width:100%;padding:12px;border-radius:12px;border:0;background:var(--gold);color:#10263a;font-weight:800;font-size:.95rem;cursor:pointer}
+
+/* toast */
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);z-index:90;max-width:90vw;padding:12px 18px;border-radius:999px;background:#10263a;border:1px solid var(--gold);color:var(--gold-l);font-size:.85rem;font-weight:700;box-shadow:0 12px 40px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+#toast.show{opacity:1;transform:translate(-50%,0)}
 </style>
 </head>
 <body>
@@ -166,6 +201,7 @@ footer{border-top:1px solid var(--line2);margin-top:26px;padding:16px 0 30px;col
     <div class="gate-badge">CT</div>
     <h1>마크리 통합관리</h1>
     <p>전체 웹서비스 · 신청폼 · 채널 · Firebase DB<br>대표자 확인 코드 4자리를 입력해 주세요.</p>
+    <button id="btnInstallGate" class="gate-install js-install" type="button">📲 앱 설치하기</button>
     <form id="gateForm" autocomplete="off">
       <input id="gateInput" inputmode="numeric" maxlength="4" placeholder="••••" aria-label="4자리 코드">
       <button type="submit">열기</button>
@@ -186,8 +222,8 @@ footer{border-top:1px solid var(--line2);margin-top:26px;padding:16px 0 30px;col
       </div>
     </div>
     <div class="bar-actions">
+      <button id="btnInstallTop" class="btn install js-install" type="button">📲 앱 설치하기</button>
       <button id="btnRefresh" class="btn" type="button">↻ 새로고침</button>
-      <button id="btnInstall" class="btn" type="button" hidden>📲 앱 설치</button>
       <button id="btnLock" class="btn ghost" type="button">🔒 잠금</button>
     </div>
   </div>
@@ -274,6 +310,25 @@ footer{border-top:1px solid var(--line2);margin-top:26px;padding:16px 0 30px;col
   개인 전화번호·계좌번호 등 민감정보는 이 페이지에서 다루지 않습니다.
 </footer>
 </div>
+
+<div id="installGuide" hidden role="dialog" aria-modal="true" aria-labelledby="installGuideTitle">
+  <div class="iguide-card">
+    <div class="iguide-top">
+      <span class="iguide-badge">📲 앱 설치 · 1초 안내</span>
+      <button id="installGuideClose" class="iguide-x" type="button" aria-label="닫기">✕</button>
+    </div>
+    <h2 id="installGuideTitle">크롬 오른쪽 위 <span class="dots">⋮</span> → <b>홈 화면에 추가 / 앱 설치</b></h2>
+    <p id="installGuideStandalone" class="iguide-done" hidden>✅ 이미 앱으로 설치되어 실행 중입니다.</p>
+    <ol class="iguide-steps">
+      <li><span class="n">1</span><div>크롬 <b>오른쪽 위 <span class="dots">⋮</span></b> 메뉴를 누릅니다.</div></li>
+      <li><span class="n">2</span><div><b>홈 화면에 추가</b> 또는 <b>앱 설치</b>를 선택합니다.</div></li>
+      <li><span class="n">3</span><div><b>설치</b>를 누르면 홈 화면에 <b>통합관리</b> 앱 아이콘이 생깁니다.</div></li>
+    </ol>
+    <p class="iguide-note" id="iguideNote">💡 이 안내는 잠시 뒤 자동으로 닫힙니다.</p>
+    <button id="installGuideOk" class="iguide-ok" type="button">확인했어요</button>
+  </div>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
 
 <noscript><p style="text-align:center;padding:40px">이 페이지는 JavaScript가 필요합니다.</p></noscript>
 
@@ -597,8 +652,58 @@ function exportCsv() {
   document.body.appendChild(a); a.click(); a.remove();
 }
 
+/* ---------- PWA 설치 (잠금 화면·대시보드 공통) ---------- */
+let deferredInstall = null;
+let justInstalled = false;
+let guideTimer = null;
+function isStandalone() {
+  try { return matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: fullscreen)').matches || navigator.standalone === true; }
+  catch (e) { return false; }
+}
+function showToast(msg, ms) {
+  const t = $('#toast'); if (!t) return;
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(showToast._t); showToast._t = setTimeout(() => t.classList.remove('show'), ms || 2600);
+}
+function openInstallGuide() {
+  const g = $('#installGuide'); if (!g) return;
+  const done = isStandalone() || justInstalled;
+  const sa = $('#installGuideStandalone'); if (sa) sa.hidden = !done;
+  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const note = $('#iguideNote');
+  if (note) note.textContent = isIOS ? '💡 아이폰 사파리: 아래 공유(⬆) → 홈 화면에 추가' : '💡 크롬·삼성 인터넷 모두 오른쪽 위 메뉴(⋮ 또는 ☰)에 있어요. 이 안내는 잠시 뒤 자동으로 닫힙니다.';
+  g.hidden = false;
+  requestAnimationFrame(() => g.classList.add('open'));
+  clearTimeout(guideTimer);
+  guideTimer = setTimeout(closeInstallGuide, done ? 1200 : 7000);
+}
+function closeInstallGuide() {
+  clearTimeout(guideTimer);
+  const g = $('#installGuide'); if (!g) return;
+  g.classList.remove('open');
+  setTimeout(() => { g.hidden = true; }, 180);
+}
+async function handleInstallClick() {
+  if (deferredInstall) {
+    const ev = deferredInstall; deferredInstall = null;
+    try {
+      ev.prompt();
+      const choice = await ev.userChoice.catch(() => null);
+      if (choice && choice.outcome === 'accepted') { showToast('📲 설치를 시작합니다…'); return; }
+    } catch (e) {}
+  }
+  openInstallGuide();
+}
+function initInstall() {
+  window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredInstall = e; $$('.js-install').forEach(b => b.classList.add('ready')); });
+  window.addEventListener('appinstalled', () => { deferredInstall = null; justInstalled = true; $$('.js-install').forEach(b => b.classList.remove('ready')); showToast('✅ 홈 화면에 앱 아이콘이 생겼어요!'); });
+  $$('.js-install').forEach(b => b.addEventListener('click', handleInstallClick));
+  const g = $('#installGuide');
+  if (g) g.addEventListener('click', (ev) => { if (ev.target === g || ev.target.closest('.iguide-x, .iguide-ok')) closeInstallGuide(); });
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).catch(() => {});
+}
+
 /* ---------- start ---------- */
-let installPrompt = null;
 function startApp() {
   renderChips(); renderServices(); renderForms(); renderChannels(); renderFilterSiteOptions();
   renderKpis(); renderCharts(); renderEvents();
@@ -611,10 +716,6 @@ function startApp() {
   $('#btnRefresh').addEventListener('click', () => { loadData(); checkLive(); });
   $('#btnLock').addEventListener('click', () => { try { localStorage.removeItem(LS_KEY); } catch (e) {} location.reload(); });
 
-  window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); installPrompt = e; $('#btnInstall').hidden = false; });
-  $('#btnInstall').addEventListener('click', async () => { if (!installPrompt) return; installPrompt.prompt(); await installPrompt.userChoice; installPrompt = null; $('#btnInstall').hidden = true; });
-  if ('serviceWorker' in navigator) { navigator.serviceWorker.register('./sw.js').catch(() => {}); }
-
   checkLive();
   loadData();
   setInterval(() => { if (!document.hidden) loadData(); }, 60000);
@@ -622,6 +723,7 @@ function startApp() {
 }
 
 /* 모듈의 모든 선언(let/const)이 끝난 뒤 게이트 시작 — TDZ 오류 방지 */
+initInstall();
 initGate();
 </script>
 </body>
