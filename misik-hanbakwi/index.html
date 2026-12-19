@@ -1,0 +1,2405 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>미식한바퀴 · 전국 맛집·핫플·명소 & 여행 코스</title>
+<meta name="description" content="전국 맛집·핫플·명소를 한 바퀴 도는 미식 여행 가이드! 지역별 추천 여행 코스와 마초마린 카페 대표 대문, 경주 보문채펜션 × 바로숙박 0% 직거래 숙소 연계까지 무료로 담은 웹 플랫폼 미식한바퀴.">
+<meta name="theme-color" content="#0A84B8">
+<meta name="application-name" content="미식한바퀴">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="미식한바퀴">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<meta property="og:type" content="website">
+<meta property="og:title" content="미식한바퀴 · 전국 맛집·핫플·명소 & 여행 코스">
+<meta property="og:url" content="https://sangjun-park-psj.github.io/misik-hanbakwi/">
+<meta property="og:description" content="포항·경주부터 서울, 부산, 강원, 전라, 제주까지! 지역별 검증된 맛집·명소와 당일·1박 2일 추천 여행 코스, 그리고 마초마린 영수증 30% 할인으로 이어지는 경주 보문채펜션 × 바로숙박 0% 연계까지 한눈에.">
+<style>
+/*
+ * Visual concept exploration (off the phone):
+ * 1. Coastal flagship roastery board & Michelin regional travel atlas (warm linen paper, espresso navy, coastal bronze)
+ * 2. Neon night-market street map (charcoal asphalt, glowing tangerine, electric cyan)
+ * 3. Botanical field journal (sage moss, kraft tan, dark olive ink)
+ *
+ * Chosen: #1 — An editorial nationwide gastronomy & travel atlas anchored by Macho Marine Cafe.
+ * Ground: sunlit cream-linen (#F7F4EE) with deep coastal espresso-navy hero (#12202E),
+ * warm roasted bronze accent (#A86E3D), and crisp sea-slate secondary (#255362).
+ * Dark mode dims the harbor atlas to midnight espresso (#0E1318) with amber gold (#DDA466).
+ */
+
+:root {
+  --bg: #F4FAFD;
+  --bg-alt: #E7F4FA;
+  --surface: #FFFFFF;
+  --ink: #133245;
+  --ink-secondary: #3C5F73;
+  --ink-muted: #658496;
+  --accent: #FF6B4A;
+  --accent-strong: #E35130;
+  --accent-soft: #FFF0EB;
+  --navy: #0B86BA;
+  --navy-soft: #E0F3FB;
+  --slate: #0E9FA8;
+  --slate-soft: #E2F7F6;
+  --rose: #F2526B;
+  --line: rgba(11, 134, 186, 0.12);
+  --line-strong: rgba(11, 134, 186, 0.22);
+  --shadow-sm: 0 4px 14px rgba(11, 134, 186, 0.07);
+  --shadow: 0 12px 30px rgba(11, 134, 186, 0.11);
+  --shadow-lg: 0 20px 46px rgba(11, 134, 186, 0.20);
+  --radius: 18px;
+  --radius-sm: 12px;
+  --font-serif: "Hahmlet", "Pretendard", Georgia, serif;
+  --font-body: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+  --font-num: "Barlow Condensed", "Pretendard", sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0E1318;
+    --bg-alt: #161E26;
+    --surface: #1A232C;
+    --ink: #F4F0E8;
+    --ink-secondary: #C8CFD4;
+    --ink-muted: #939CA4;
+    --accent: #DDA466;
+    --accent-strong: #EBB980;
+    --accent-soft: rgba(221, 164, 102, 0.15);
+    --navy: #1E3244;
+    --navy-soft: rgba(114, 161, 199, 0.16);
+    --slate: #5DA7B8;
+    --slate-soft: rgba(93, 167, 184, 0.16);
+    --rose: #E58176;
+    --line: rgba(244, 240, 232, 0.10);
+    --line-strong: rgba(244, 240, 232, 0.19);
+    --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.28);
+    --shadow: 0 12px 30px rgba(0, 0, 0, 0.42);
+    --shadow-lg: 0 24px 56px rgba(0, 0, 0, 0.6);
+  }
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  padding-bottom: calc(92px + env(safe-area-inset-bottom));
+}
+
+button, input, select, textarea { font-family: inherit; color: inherit; }
+button { cursor: pointer; }
+
+.glyph {
+  width: 20px;
+  height: 20px;
+  display: inline-block;
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+
+.wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 16px;
+  min-width: 0;
+}
+
+@media (min-width: 768px) {
+  .wrap { padding: 0 28px; }
+}
+
+/* Top Bar */
+.site-header {
+  background: linear-gradient(135deg, #077EB5 0%, #16A6C8 55%, #37C7C9 100%);
+  color: #FFFFFF;
+  padding: 14px 0 0;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 14px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.brand img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+
+.brand-title {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+}
+
+.brand-pill {
+  font-size: 11px;
+  font-weight: 700;
+  background: linear-gradient(135deg, #FFE066, #FFA931);
+  color: #133245;
+  padding: 3px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.top-tag {
+  font-size: 11px;
+  font-weight: 600;
+  color: rgba(250, 246, 240, 0.78);
+  border: 1px solid rgba(250, 246, 240, 0.24);
+  padding: 4px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+/* PINNED FLAGSHIP COVER: MACHO MARINE */
+.flagship-wrap {
+  padding-bottom: 22px;
+}
+
+.flagship-card {
+  border-radius: 22px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 88% 18%, rgba(255, 224, 102, 0.34), transparent 42%),
+    linear-gradient(135deg, #0B83BA 0%, #1AA8C7 62%, #2FC1C4 100%);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow: var(--shadow-lg);
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 820px) {
+  .flagship-card {
+    grid-template-columns: 1.05fr 1fr;
+    align-items: stretch;
+  }
+}
+
+.flagship-art {
+  position: relative;
+  min-height: 196px;
+  overflow: hidden;
+}
+
+.flagship-art svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.flagship-crest {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  background: linear-gradient(135deg, #FFE066, #FFA931);
+  color: #133245;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 6px 11px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+}
+
+.flagship-body {
+  padding: 20px 20px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  color: #FAF6F0;
+}
+
+.flagship-loc {
+  font-size: 12px;
+  font-weight: 700;
+  color: #FFF0A6;
+  margin-bottom: 4px;
+}
+
+.flagship-name {
+  font-family: var(--font-serif);
+  font-size: 26px;
+  font-weight: 700;
+  margin: 0 0 8px;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+}
+
+.flagship-desc {
+  margin: 0 0 12px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: rgba(250, 246, 240, 0.85);
+}
+
+.flagship-meta {
+  display: grid;
+  gap: 5px;
+  font-size: 12.5px;
+  color: rgba(250, 246, 240, 0.82);
+  margin-bottom: 14px;
+}
+
+.flagship-events {
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #FFFFFF;
+  margin-bottom: 15px;
+}
+
+.flagship-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Views */
+.view { display: none; }
+.view.active { display: block; }
+
+/* Search Bar */
+.search-bar {
+  margin: 18px 0 10px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 15px;
+  padding: 6px 12px;
+  box-shadow: var(--shadow-sm);
+}
+
+.search-bar input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  font-size: 15px;
+  min-height: 40px;
+  outline: none;
+  min-width: 0;
+}
+
+/* Scroll Rails */
+.rail {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 8px 0 6px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.rail::-webkit-scrollbar { display: none; }
+
+.chip {
+  flex: 0 0 auto;
+  height: 38px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink-secondary);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: all 0.14s ease;
+}
+
+.chip.active {
+  background: var(--navy);
+  color: #FAF6F0;
+  border-color: var(--navy);
+}
+
+.cat-chip.active {
+  background: var(--accent);
+  color: #FFFFFF;
+  border-color: var(--accent);
+}
+
+.chip:active { transform: scale(0.96); }
+
+/* Section Head */
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 16px 0 12px;
+}
+
+.section-title {
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.section-note {
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+/* Cards Grid */
+.place-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 15px;
+  margin-bottom: 22px;
+}
+
+@media (min-width: 680px) {
+  .place-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 1024px) {
+  .place-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+.place-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.place-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.place-art {
+  height: 146px;
+  position: relative;
+  overflow: hidden;
+}
+
+.place-art svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.badge-cat {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: rgba(18, 32, 46, 0.78);
+  color: #FAF6F0;
+  backdrop-filter: blur(6px);
+}
+
+.badge-cat.food { background: rgba(255, 107, 74, 0.95); }
+.badge-cat.cafe { background: rgba(14, 159, 168, 0.95); }
+.badge-cat.spot { background: rgba(46, 174, 115, 0.95); }
+
+.badge-source {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.90);
+  color: #14202C;
+}
+
+.fav-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(18, 32, 46, 0.45);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(6px);
+}
+
+.fav-btn.active { background: var(--rose); }
+.fav-btn:active { transform: scale(0.88); }
+
+.place-body {
+  padding: 14px 15px 15px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.place-region {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent-strong);
+  margin-bottom: 3px;
+}
+
+.place-name {
+  font-family: var(--font-serif);
+  font-size: 17px;
+  font-weight: 700;
+  margin: 0 0 5px;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+}
+
+.place-desc {
+  margin: 0 0 10px;
+  font-size: 13px;
+  color: var(--ink-secondary);
+  line-height: 1.48;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: auto;
+}
+
+.mini-tag {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  background: var(--bg-alt);
+  padding: 3px 8px;
+  border-radius: 7px;
+}
+
+/* Buttons */
+.btn {
+  min-height: 44px;
+  padding: 0 15px;
+  border-radius: 12px;
+  border: none;
+  font-size: 14px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-decoration: none;
+  transition: transform 0.12s ease;
+}
+
+.btn:active { transform: scale(0.97); }
+.btn-gold { background: linear-gradient(135deg, #FF7F5C, #FF5B3B); color: #FFFFFF; box-shadow: 0 6px 16px rgba(255,91,59,0.28); }
+.btn-navy { background: var(--navy); color: #FAF6F0; }
+.btn-ghost { background: rgba(255, 255, 255, 0.22); color: #FFFFFF; border: 1px solid rgba(255, 255, 255, 0.45); }
+.btn-soft { background: var(--bg-alt); color: var(--ink); border: 1px solid var(--line-strong); }
+.btn-danger { background: rgba(180, 76, 66, 0.12); color: var(--rose); border: 1px solid rgba(180, 76, 66, 0.28); }
+
+/* Panels & Stats */
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 16px;
+}
+
+.bar-row { margin-bottom: 12px; }
+.bar-label { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; margin-bottom: 5px; }
+.bar-track { height: 12px; border-radius: 999px; background: var(--bg-alt); overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--slate), var(--accent)); }
+
+.food-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+.food-table th, .food-table td {
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+.food-table th { color: var(--ink-muted); font-size: 12px; }
+
+/* Register Form */
+.host-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+@media (min-width: 860px) {
+  .host-layout { grid-template-columns: 1.3fr 0.9fr; align-items: start; }
+}
+
+.field { margin-bottom: 13px; }
+.field label { display: block; font-size: 13px; font-weight: 700; color: var(--ink-secondary); margin-bottom: 5px; }
+.field input, .field select, .field textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--line-strong);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 14.5px;
+}
+.field textarea { min-height: 82px; resize: vertical; }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+/* Modal */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 15, 22, 0.65);
+  backdrop-filter: blur(4px);
+  z-index: 120;
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+}
+.overlay.open { display: flex; }
+@media (min-width: 720px) { .overlay { align-items: center; padding: 20px; } }
+
+.sheet {
+  width: 100%;
+  max-width: 620px;
+  max-height: 90vh;
+  background: var(--surface);
+  border-radius: 22px 22px 0 0;
+  overflow-y: auto;
+  box-shadow: var(--shadow-lg);
+  padding-bottom: calc(20px + env(safe-area-inset-bottom));
+}
+@media (min-width: 720px) { .sheet { border-radius: 22px; } }
+
+.sheet-art { height: 210px; position: relative; overflow: hidden; }
+.sheet-art svg { width: 100%; height: 100%; display: block; }
+
+.sheet-close {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(18, 32, 46, 0.65);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sheet-body { padding: 18px 18px 10px; }
+
+.info-list {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  padding: 12px 14px;
+  margin: 14px 0;
+  display: grid;
+  gap: 8px;
+  font-size: 13.5px;
+}
+
+.info-row { display: flex; gap: 10px; }
+.info-label { min-width: 68px; font-weight: 700; color: var(--ink-muted); }
+
+/* Empty state */
+.empty {
+  text-align: center;
+  padding: 40px 18px;
+  background: var(--surface);
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius);
+  color: var(--ink-muted);
+}
+
+/* Bottom Nav */
+.bottom-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 70;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(16px);
+  border-top: 1px solid var(--line);
+  padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
+}
+@media (prefers-color-scheme: dark) {
+  .bottom-nav { background: rgba(14, 19, 24, 0.94); }
+}
+
+.nav-inner {
+  max-width: 640px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+}
+
+.nav-btn {
+  min-height: 50px;
+  border: none;
+  background: transparent;
+  border-radius: 12px;
+  color: var(--ink-muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  font-size: 11px;
+  font-weight: 700;
+  position: relative;
+}
+
+.nav-btn.active {
+  color: var(--ink);
+  background: var(--accent-soft);
+}
+.nav-btn.active svg { color: var(--accent-strong); }
+
+.nav-badge {
+  position: absolute;
+  top: 5px;
+  right: 22%;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--rose);
+  color: #FFFFFF;
+  font-size: 10px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(84px + env(safe-area-inset-bottom));
+  transform: translateX(-50%) translateY(16px);
+  background: var(--navy);
+  color: #FAF6F0;
+  padding: 11px 18px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: var(--shadow-lg);
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.22s ease;
+  z-index: 200;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+.muted-note { font-size: 12px; color: var(--ink-muted); line-height: 1.5; }
+.hidden { display: none !important; }
+
+/* Standalone Web App Responsive Upgrades */
+.wrap { max-width: 1200px; }
+.desktop-nav { display: none; align-items: center; gap: 6px; }
+@media (min-width: 860px) {
+  body { padding-bottom: 0; }
+  .desktop-nav { display: flex; }
+  .bottom-nav { display: none; }
+}
+.dnav-btn {
+  border: none;
+  background: transparent;
+  color: rgba(250, 246, 240, 0.78);
+  font-size: 14px;
+  font-weight: 700;
+  padding: 8px 14px;
+  border-radius: 999px;
+  transition: all 0.14s ease;
+}
+.dnav-btn:hover { background: rgba(255, 255, 255, 0.1); color: #FFFFFF; }
+.dnav-btn.active { background: rgba(255, 255, 255, 0.26); color: #FFFFFF; }
+.site-footer {
+  margin-top: 34px;
+  border-top: 1px solid var(--line);
+  background: var(--bg-alt);
+  padding: 26px 0 32px;
+  color: var(--ink-muted);
+  font-size: 12.5px;
+  line-height: 1.6;
+}
+.footer-brand {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+
+
+/* Travel Courses / Itineraries */
+.course-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+@media (min-width: 780px) {
+  .course-grid { grid-template-columns: repeat(2, 1fr); }
+}
+.course-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 18px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.course-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+.course-region-pill {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--accent-strong);
+  background: var(--accent-soft);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+.course-dur {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--slate);
+  background: var(--slate-soft);
+  padding: 4px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.course-title {
+  font-family: var(--font-serif);
+  font-size: 19px;
+  font-weight: 700;
+  margin: 4px 0 2px;
+  letter-spacing: -0.02em;
+}
+.course-sub {
+  font-size: 13px;
+  color: var(--ink-secondary);
+  margin: 0;
+}
+.timeline {
+  border-left: 2px solid var(--accent);
+  margin: 4px 0 4px 8px;
+  padding-left: 14px;
+  display: grid;
+  gap: 10px;
+}
+.tl-step {
+  position: relative;
+}
+.tl-step::before {
+  content: "";
+  position: absolute;
+  left: -20px;
+  top: 5px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--surface);
+}
+.tl-time {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--accent-strong);
+}
+.tl-name {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.tl-note {
+  font-size: 12.5px;
+  color: var(--ink-muted);
+}
+.course-tip {
+  background: var(--bg-alt);
+  border-radius: 12px;
+  padding: 9px 12px;
+  font-size: 12.5px;
+  color: var(--ink-secondary);
+}
+.nav-inner { grid-template-columns: repeat(5, 1fr); }
+.nav-btn { font-size: 10.5px; }
+
+
+
+/* ==========================================================================
+   v3.0 라이브 추가 스타일
+   — 마초마린 대문 상호 혜택 배지 · 바로숙박 0% × 경주 보문채펜션 연동
+   — PWA 설치 버튼/안내 시트 · 추천 코스 숙박 단계 · 상세 시트 숙박 CTA
+   ========================================================================== */
+
+/* 상단 설치 버튼 · 액션 묶음 */
+.topbar-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.install-btn {
+  display: inline-flex; align-items: center; gap: 4px;
+  min-height: 30px; padding: 0 11px; border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  background: linear-gradient(135deg, #FFE066, #FFA931);
+  color: #133245; font-size: 12px; font-weight: 800; white-space: nowrap;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
+  transition: transform 0.12s ease;
+}
+.install-btn:hover { filter: brightness(1.04); }
+.install-btn:active { transform: scale(0.95); }
+.install-btn svg { width: 14px; height: 14px; }
+@media (max-width: 470px) {
+  .brand-pill { display: none; }
+  .install-btn { padding: 0 9px; font-size: 11.5px; }
+  .top-tag { padding: 4px 8px; }
+}
+
+/* 대문 상호 혜택 배지 */
+.flagship-benefits { display: grid; gap: 7px; margin-bottom: 12px; }
+.benefit-badge {
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  border-radius: 12px; padding: 9px 11px 9px 12px;
+  color: #FFFFFF; line-height: 1.4;
+  display: grid; gap: 2px; justify-items: start;
+}
+.benefit-badge .bb-tag {
+  font-size: 10px; font-weight: 800; letter-spacing: 0.02em;
+  background: linear-gradient(135deg, #FFE066, #FFA931); color: #133245;
+  padding: 2px 8px; border-radius: 999px;
+}
+.benefit-badge .bb-title { font-size: 13px; font-weight: 800; color: #FFFFFF; }
+.benefit-badge .bb-title em { font-style: normal; color: #FFE986; }
+.benefit-badge .bb-period { font-size: 11px; font-weight: 700; color: rgba(255, 255, 255, 0.82); }
+.benefit-badge.is-coupon {
+  background: repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.20) 0 10px, rgba(255, 255, 255, 0.11) 10px 20px);
+  border: 1.5px dashed #FFE066;
+}
+.flagship-blog-alt { margin-top: 8px; font-size: 11.5px; color: rgba(250, 246, 240, 0.78); }
+.flagship-blog-alt a { color: #FFE986; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+
+/* 모바일 대문 컴팩트 (첫 화면에 연동 배너까지 보이도록) */
+@media (max-width: 640px) {
+  .flagship-wrap { padding-bottom: 10px; }
+  .flagship-art { min-height: 96px; max-height: 104px; }
+  .flagship-body { padding: 12px 15px 12px; }
+  .flagship-loc { font-size: 11px; margin-bottom: 1px; line-height: 1.35; }
+  .flagship-name { font-size: 22px; margin-bottom: 4px; line-height: 1.25; }
+  .flagship-desc {
+    font-size: 12.5px; margin-bottom: 7px; line-height: 1.4;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .flagship-meta { font-size: 11.5px; gap: 1px; margin-bottom: 8px; line-height: 1.4; }
+  .flagship-benefits { gap: 5px; margin-bottom: 9px; }
+  .benefit-badge {
+    padding: 6px 10px 7px; grid-template-columns: 1fr auto; column-gap: 6px; row-gap: 1px; align-items: center;
+  }
+  .benefit-badge .bb-tag { grid-column: 1; grid-row: 1; }
+  .benefit-badge .bb-period { grid-column: 2; grid-row: 1; font-size: 10px; }
+  .benefit-badge .bb-title { grid-column: 1 / -1; grid-row: 2; font-size: 12.5px; line-height: 1.35; }
+  .flagship-actions { gap: 6px; }
+  .flagship-actions .btn { min-height: 38px; padding: 0 11px; font-size: 12.5px; }
+  .flagship-blog-alt { display: none; }
+  .search-bar { margin: 10px 0 8px; }
+}
+
+/* 바로숙박 0% × 경주 보문채펜션 연동 배너 */
+.stay-banner {
+  position: relative; overflow: hidden;
+  border-radius: 20px;
+  background:
+    radial-gradient(circle at 92% 8%, rgba(255, 224, 102, 0.32), transparent 42%),
+    linear-gradient(135deg, #0B4E74 0%, #0B86BA 48%, #0E9FA8 100%);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  color: #FAF6F0;
+  padding: 13px 15px 14px;
+  box-shadow: var(--shadow-lg);
+  margin: 12px 0 12px;
+  display: grid; gap: 5px;
+}
+.stay-banner.compact { margin-top: 4px; padding: 12px 14px 13px; }
+.stay-banner .sb-art {
+  position: absolute; right: -10px; bottom: -16px; width: 148px; height: 118px;
+  opacity: 0.22; pointer-events: none;
+}
+.stay-banner > *:not(.sb-art) { position: relative; }
+.sb-kicker { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+.sb-pill {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 10.5px; font-weight: 800; padding: 3px 9px; border-radius: 999px;
+  background: linear-gradient(135deg, #FFE066, #FFA931); color: #133245;
+}
+.sb-pill.sb-pill-out { background: rgba(255, 255, 255, 0.16); color: #FFFFFF; border: 1px solid rgba(255, 255, 255, 0.4); }
+.stay-banner .sb-title {
+  font-family: var(--font-serif); font-size: 20px; font-weight: 700;
+  margin: 1px 0 0; letter-spacing: -0.02em; color: #FFFFFF;
+}
+.stay-banner .sb-sub { font-size: 12.5px; color: rgba(250, 246, 240, 0.9); line-height: 1.5; margin: 0; }
+.sb-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.sb-chip { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 8px; background: rgba(255, 255, 255, 0.16); color: #FFF6D6; }
+.sb-cta-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+.sb-cta {
+  flex: 1 1 100%; min-height: 44px; border-radius: 13px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  background: linear-gradient(135deg, #FF7F5C, #FF5B3B); color: #FFFFFF;
+  font-size: 14px; font-weight: 800; text-decoration: none;
+  box-shadow: 0 8px 18px rgba(255, 91, 59, 0.32);
+  transition: transform 0.12s ease;
+}
+.sb-cta:active { transform: scale(0.97); }
+.sb-cta svg { width: 16px; height: 16px; }
+.sb-foot { font-size: 10.5px; color: rgba(250, 246, 240, 0.72); }
+@media (max-width: 600px) {
+  .stay-banner { padding: 10px 13px 11px; gap: 3px; margin: 8px 0 10px; }
+  .stay-banner .sb-title { font-size: 18px; line-height: 1.3; }
+  .stay-banner .sb-sub { font-size: 12px; line-height: 1.42; }
+  .sb-chips { display: none; }
+  .sb-cta-row { margin-top: 3px; }
+  .sb-cta { min-height: 40px; font-size: 13.5px; }
+  .sb-foot { display: none; }
+}
+
+@media (min-width: 760px) {
+  .stay-banner { grid-template-columns: minmax(0, 1fr) 300px; column-gap: 20px; row-gap: 4px; align-items: center; }
+  .stay-banner .sb-kicker, .stay-banner .sb-title, .stay-banner .sb-sub, .stay-banner .sb-chips { grid-column: 1; }
+  .stay-banner .sb-cta-row { grid-column: 2; grid-row: 1 / span 4; margin-top: 0; }
+  .stay-banner .sb-cta { min-height: 52px; font-size: 15px; }
+  .stay-banner .sb-foot { grid-column: 1 / -1; }
+}
+
+/* 혜택·연계 흐름 요약 (브릿지) */
+.flow-card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 13px 14px 14px; box-shadow: var(--shadow-sm); margin: 0 0 12px;
+}
+.flow-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 9px; }
+.flow-head h3 { font-family: var(--font-serif); font-size: 16px; margin: 0; letter-spacing: -0.02em; }
+.flow-head span { font-size: 11px; color: var(--ink-muted); white-space: nowrap; }
+.flow-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
+.flow-steps li {
+  position: relative; background: var(--bg); border: 1px solid var(--line);
+  border-radius: 12px; padding: 9px 8px 8px; display: grid; gap: 3px; align-content: start;
+}
+.flow-steps .fs-num {
+  width: 20px; height: 20px; border-radius: 50%; background: var(--navy); color: #FFFFFF;
+  font-size: 11px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center;
+}
+.flow-steps li:nth-child(2) .fs-num { background: var(--accent); }
+.flow-steps li:nth-child(3) .fs-num { background: var(--slate); }
+.flow-steps li:nth-child(4) .fs-num { background: linear-gradient(135deg, #0B4E74, #0E9FA8); }
+.flow-steps .fs-title { font-size: 12px; font-weight: 800; color: var(--ink); line-height: 1.3; }
+.flow-steps .fs-note { font-size: 10.5px; color: var(--ink-muted); line-height: 1.35; }
+.flow-steps li:not(:last-child)::after {
+  content: "›"; position: absolute; right: -7px; top: 50%; transform: translateY(-50%);
+  color: var(--accent); font-weight: 800; font-size: 15px; z-index: 1;
+}
+@media (max-width: 640px) {
+  .flow-steps { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+  .flow-steps li { padding: 8px 9px 8px; }
+  .flow-steps li::after { display: none; }
+  .flow-head span { font-size: 10.5px; }
+}
+
+@media (max-width: 640px) {
+  .section-head { flex-wrap: wrap; row-gap: 1px; }
+  .section-head .section-note { margin-left: auto; }
+}
+
+/* 추천 코스 숙박 단계 */
+.tl-step.tl-stay {
+  background: linear-gradient(135deg, rgba(11, 134, 186, 0.10), rgba(14, 159, 168, 0.10));
+  border: 1px dashed rgba(11, 134, 186, 0.45);
+  border-radius: 12px; padding: 9px 10px 10px; margin-left: -4px;
+}
+.tl-step.tl-stay::before { background: var(--navy); border-color: var(--surface); }
+.tl-step.tl-stay.is-bomunchae {
+  background: linear-gradient(135deg, rgba(255, 107, 74, 0.10), rgba(11, 134, 186, 0.10));
+  border-color: rgba(255, 107, 74, 0.5);
+}
+.tl-step.tl-stay.is-bomunchae::before { background: var(--accent); }
+.tl-stay-head { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.tl-stay-pill {
+  font-size: 10px; font-weight: 800; color: #FFFFFF; background: var(--navy);
+  padding: 2px 7px; border-radius: 999px;
+}
+.tl-stay.is-bomunchae .tl-stay-pill { background: linear-gradient(135deg, #FF7F5C, #FF5B3B); }
+.tl-stay-chip {
+  font-size: 10px; font-weight: 800; color: var(--accent-strong); background: #FFFFFF;
+  border: 1px solid rgba(255, 107, 74, 0.4); padding: 1px 7px; border-radius: 999px;
+}
+.tl-stay-name { font-size: 14px; font-weight: 800; color: var(--ink); margin-top: 3px; }
+.tl-stay-note { font-size: 12px; color: var(--ink-secondary); line-height: 1.45; margin-top: 2px; }
+.tl-stay-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
+.tl-stay-btn {
+  display: inline-flex; align-items: center; gap: 5px; min-height: 36px; padding: 0 12px;
+  border-radius: 10px; background: var(--navy); color: #FFFFFF;
+  font-size: 12px; font-weight: 800; text-decoration: none;
+}
+.tl-stay-btn svg { width: 14px; height: 14px; }
+.tl-stay-btn:active { transform: scale(0.97); }
+
+/* 상세 시트 숙박 연계 CTA */
+.sheet-stay {
+  margin-top: 12px; padding: 12px 13px 13px; border-radius: 14px;
+  background: linear-gradient(135deg, rgba(11, 134, 186, 0.08), rgba(14, 159, 168, 0.10));
+  border: 1px solid rgba(11, 134, 186, 0.28);
+  display: grid; gap: 8px;
+}
+.sheet-stay.is-bomunchae {
+  background: linear-gradient(135deg, rgba(255, 107, 74, 0.09), rgba(11, 134, 186, 0.10));
+  border-color: rgba(255, 107, 74, 0.4);
+}
+.sheet-stay-head { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.sheet-stay-pill {
+  font-size: 10.5px; font-weight: 800; padding: 2px 8px; border-radius: 999px;
+  background: var(--navy); color: #FFFFFF;
+}
+.sheet-stay.is-bomunchae .sheet-stay-pill { background: linear-gradient(135deg, #FF7F5C, #FF5B3B); }
+.sheet-stay-head strong { font-size: 13px; color: var(--ink); }
+.sheet-stay-note { margin: 0; font-size: 12px; color: var(--ink-secondary); line-height: 1.45; }
+.btn-stay {
+  width: 100%; min-height: 46px; border-radius: 13px; border: none;
+  background: linear-gradient(135deg, #0B4E74, #0E9FA8); color: #FFFFFF;
+  font-size: 14px; font-weight: 800;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  text-decoration: none; box-shadow: 0 8px 18px rgba(11, 134, 186, 0.25);
+}
+.btn-stay svg { width: 16px; height: 16px; }
+.btn-stay:active { transform: scale(0.98); }
+
+/* PWA 설치 안내 시트 */
+.mini-sheet {
+  max-width: 440px; margin: auto 12px 0;
+  padding: 22px 18px calc(20px + env(safe-area-inset-bottom));
+  border-radius: 22px;
+}
+@media (min-width: 720px) { .mini-sheet { margin: auto; padding-bottom: 22px; } }
+.mini-sheet h3 { font-family: var(--font-serif); font-size: 20px; margin: 0 0 6px; letter-spacing: -0.02em; }
+.mini-sheet p { font-size: 12.5px; color: var(--ink-secondary); line-height: 1.55; margin: 0 0 12px; }
+.install-steps { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 8px; }
+.install-steps li {
+  display: flex; gap: 9px; background: var(--bg); border: 1px solid var(--line);
+  border-radius: 12px; padding: 10px 11px; font-size: 12.5px;
+  color: var(--ink-secondary); line-height: 1.45;
+}
+.install-steps b { display: block; color: var(--ink); font-size: 12.5px; }
+.install-steps .step-num {
+  flex: 0 0 auto; width: 22px; height: 22px; border-radius: 50%;
+  background: var(--navy); color: #FFFFFF;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 800;
+}
+
+/* 하단 서비스 안내 배지 */
+.v2-preview-note {
+  display: inline-flex; align-items: center; gap: 5px; margin-top: 8px;
+  font-size: 11px; font-weight: 700; color: var(--ink-secondary);
+  background: var(--bg-alt); border: 1px solid var(--line-strong);
+  padding: 4px 9px; border-radius: 999px;
+}
+
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="glyph-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+    <symbol id="glyph-map-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="glyph-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8Z"/></symbol>
+    <symbol id="glyph-star" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8-6.2-3.2-6.2 3.2L7 14.2 2 9.3l6.9-1Z"/></symbol>
+    <symbol id="glyph-coffee" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><path d="M6 2v3M10 2v3M14 2v3"/></symbol>
+    <symbol id="glyph-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="glyph-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="glyph-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="glyph-chart-bar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 16v-5M12 16V8M17 16v-3"/></symbol>
+    <symbol id="glyph-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></symbol>
+    <symbol id="glyph-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+    <symbol id="glyph-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7.1-7.1l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7.1 7.1l1.7-1.7"/></symbol>
+    <symbol id="glyph-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></symbol>
+    <symbol id="glyph-bed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18V8"/><path d="M3 12h18v6"/><path d="M3 18h18"/><path d="M7 12V9h6a4 4 0 0 1 4 3"/><circle cx="8" cy="9" r="1.5"/></symbol>
+    <symbol id="glyph-gift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18"/><path d="M12 8c-2-4-6-4-6-1.5S9 8 12 8Zm0 0c2-4 6-4 6-1.5S15 8 12 8Z"/></symbol>
+  </defs>
+</svg>
+
+<header class="site-header">
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand">
+        <svg width="30" height="30" viewBox="0 0 36 36" aria-hidden="true">
+          <rect width="36" height="36" rx="10" fill="url(#brandGold)"/>
+          <defs><linearGradient id="brandGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFE066"/><stop offset="100%" stop-color="#FF8C42"/></linearGradient></defs>
+          <path d="M18 7c-4.4 0-8 3.5-8 7.9 0 5.6 8 13.6 8 13.6s8-8 8-13.6C26 10.5 22.4 7 18 7z" fill="#FFFFFF"/>
+          <circle cx="18" cy="14.8" r="3" fill="#FF6B4A"/>
+        </svg>
+        <span class="brand-title">미식한바퀴</span>
+        <span class="brand-pill">전국 맛집·핫플·명소</span>
+      </div>
+      <nav class="desktop-nav" aria-label="데스크톱 메뉴">
+        <button type="button" class="dnav-btn active" data-view="explore">전국 탐색</button>
+        <button type="button" class="dnav-btn" data-view="courses">추천 코스</button>
+        <button type="button" class="dnav-btn" data-view="saved">내 코스</button>
+        <button type="button" class="dnav-btn" data-view="register">무료 등록</button>
+        <button type="button" class="dnav-btn" data-view="atlas">권역 요약</button>
+      </nav>
+      <div class="topbar-actions">
+        <button type="button" class="install-btn" id="pwaInstallBtn" aria-label="앱으로 설치"><svg class="glyph" aria-hidden="true"><use href="#glyph-download"></use></svg>설치</button>
+        <button type="button" class="top-tag" id="shareAppBtn" style="background:rgba(255,255,255,0.08); cursor:pointer;">공유하기</button>
+      </div>
+    </div>
+
+    <!-- PINNED FLAGSHIP COVER: MACHO MARINE CAFE -->
+    <div class="flagship-wrap">
+      <article class="flagship-card" aria-label="최상단 고정 대문 마초마린 카페">
+        <div class="flagship-art">
+          <svg viewBox="0 0 480 300" preserveAspectRatio="xMidYMin slice" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="mmSky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#38BDF8"/>
+                <stop offset="60%" stop-color="#9BE7FF"/>
+                <stop offset="100%" stop-color="#FFF4D2"/>
+              </linearGradient>
+            </defs>
+            <rect width="480" height="300" fill="url(#mmSky)"/>
+            <circle cx="388" cy="76" r="34" fill="#FFD94A"/>
+            <ellipse cx="115" cy="64" rx="44" ry="16" fill="#FFFFFF" opacity="0.88"/>
+            <ellipse cx="145" cy="58" rx="28" ry="13" fill="#FFFFFF" opacity="0.88"/>
+            <ellipse cx="290" cy="84" rx="34" ry="12" fill="#FFFFFF" opacity="0.72"/>
+            <rect y="182" width="480" height="118" fill="#18B6CC"/>
+            <path d="M0 202 Q120 194 240 204 T480 198" stroke="#FFFFFF" stroke-width="2.5" opacity="0.6" fill="none"/>
+            <path d="M0 226 Q150 218 300 228 T480 222" stroke="#D9F9FF" stroke-width="2" opacity="0.55" fill="none"/>
+            <!-- Sunlit White Seaside Cafe -->
+            <rect x="44" y="116" width="270" height="148" rx="8" fill="#FFFFFF"/>
+            <rect x="36" y="108" width="286" height="16" rx="4" fill="#FF784E"/>
+            <rect x="64" y="142" width="112" height="72" rx="4" fill="#C9F0FA"/>
+            <rect x="190" y="142" width="104" height="72" rx="4" fill="#B5E8F7"/>
+            <path d="M120 142 V214 M242 142 V214" stroke="#0B86BA" stroke-width="2.5"/>
+            <rect x="64" y="222" width="230" height="14" rx="4" fill="#F4A261"/>
+            <text x="179" y="135" text-anchor="middle" fill="#0B5F85" font-size="11.5" font-weight="900" letter-spacing="3">MACHO MARINE</text>
+            <!-- Sunny Palm & Terrace -->
+            <path d="M368 258 Q372 204 392 164" stroke="#9C6B3F" stroke-width="7" fill="none" stroke-linecap="round"/>
+            <ellipse cx="392" cy="162" rx="36" ry="12" fill="#2DC27A"/>
+            <ellipse cx="366" cy="172" rx="26" ry="9" fill="#39D186"/>
+          </svg>
+          <span class="flagship-crest">
+            <svg class="glyph" style="width:13px;height:13px"><use href="#glyph-star"></use></svg>
+            최상위 고정 대문 · PICK
+          </span>
+        </div>
+        <div class="flagship-body">
+          <div class="flagship-loc">경북 포항시 북구 흥해읍 · 대표 카페</div>
+          <h1 class="flagship-name">마초마린 카페</h1>
+          <p class="flagship-desc">포항 흥해읍의 여유로운 커피와 브런치 공간. 전국 유명 맛집·핫플·명소 플랫폼 「미식한바퀴」의 최상위 고정 대문 대표 공간입니다.</p>
+          <div class="flagship-meta">
+            <div>위치: 경북 포항시 북구 흥해읍 이인로20번길 6-7</div>
+            <div>영업: 수~월 09:00~22:00 (화요일 휴무, 브런치 11:00부터)</div>
+          </div>
+            <div class="flagship-benefits" aria-label="마초마린 카페 × 경주 보문채펜션 상호 혜택 배지">
+            <div class="benefit-badge">
+              <span class="bb-tag">혜택 ① 수험표</span>
+              <strong class="bb-title">수험표 지참 시 <em>음료 1잔 무료</em></strong>
+              <span class="bb-period">2026.12.31까지</span>
+            </div>
+            <div class="benefit-badge is-coupon">
+              <span class="bb-tag">혜택 ② · 경주 보문채펜션 연계</span>
+              <strong class="bb-title">5만 원 이상 현금 결제 영수증 지참 시 <em>경주 보문채펜션 현금 결제 30% 할인권</em></strong>
+              <span class="bb-period">2027.06.30까지</span>
+            </div>
+          </div>
+          <div class="flagship-actions">
+            <a class="btn btn-gold" href="https://place.map.kakao.com/791428211" target="_blank" rel="noopener">
+              <svg class="glyph" style="width:15px;height:15px"><use href="#glyph-map-pin"></use></svg>
+              카카오맵 열기
+            </a>
+            <a class="btn btn-ghost" href="https://machomarine-pohang.blogspot.com/" target="_blank" rel="noopener">
+              <svg class="glyph" style="width:15px;height:15px"><use href="#glyph-link"></use></svg>
+              공식 블로그
+            </a>
+            <a class="btn btn-ghost" href="https://sangjun-park-psj.github.io/barosukbak/" target="_blank" rel="noopener">
+              <svg class="glyph" style="width:15px;height:15px"><use href="#glyph-bed"></use></svg>
+              바로숙박 0% 숙소
+            </a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <!-- VIEW 1: EXPLORE -->
+  <main id="view-explore" class="view active">
+    <div class="search-bar">
+      <svg class="glyph" style="color:var(--ink-muted)"><use href="#glyph-search"></use></svg>
+      <input id="qInput" type="search" placeholder="지역, 맛집, 메뉴, 명소 검색 (예: 경주, 비빔밥, 바다)">
+    </div>
+
+    <!-- v2: 바로숙박 0% × 경주 보문채펜션 연동 배너 -->
+    <div id="exploreStayBanner"></div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; background:var(--accent-soft); border:1px solid rgba(255,107,74,0.32); border-radius:14px; padding:11px 14px; margin:4px 0 6px;">
+      <div style="font-size:13px; color:var(--ink);">
+        <strong>어디부터 갈지 고민된다면?</strong> 지역별 추천 여행 코스 7선을 준비했어요.
+      </div>
+      <button type="button" class="btn btn-navy" data-view="courses" style="min-height:36px; padding:0 12px; font-size:12.5px; white-space:nowrap;">코스 보기</button>
+    </div>
+    <!-- v2: 혜택·연계 흐름 요약 (마초마린 브런치 → 5만 원 영수증 → 보문채 30% 할인 → 바로숙박 0%) -->
+    <div id="exploreFlowCard"></div>
+    <div class="rail" id="regionRail" aria-label="권역 필터"></div>
+    <div class="rail" id="catRail" style="padding-top:2px;" aria-label="분류 필터"></div>
+
+    <div class="section-head">
+      <h2 class="section-title" id="listTitle">전국 지역별 추천</h2>
+      <span class="section-note" id="listCount">0곳</span>
+    </div>
+
+    <section class="place-grid" id="placeGrid"></section>
+
+    <p class="muted-note" style="margin-bottom:24px;">
+      자료 안내: 한국관광공사 「2025~2026 한국관광 100선」, 「블루리본 서베이 2026」, 지역 공식·관광 안내 자료를 바탕으로 정리했습니다. 실제 영업시간·휴무·가격은 변동될 수 있으니 방문 전 카카오맵 등에서 꼭 확인해 주세요.
+    </p>
+  </main>
+
+    <!-- VIEW 1.5: CURATED TRAVEL COURSES -->
+  <section id="view-courses" class="view">
+    <div class="section-head" style="margin-top:20px;">
+      <h2 class="section-title">지역별 추천 여행 코스</h2>
+      <span class="section-note">맛집·핫플·명소를 한 번에 묶은 동선</span>
+    </div>
+    <!-- v2: 추천 코스 상단 바로숙박 0% × 경주 보문채펜션 연계 카드 -->
+    <div id="courseStayBanner"></div>
+    <div class="rail" id="courseRegionRail" style="padding-top:0; margin-bottom:10px;"></div>
+    <div class="course-grid" id="courseGrid"></div>
+    <p class="muted-note" style="margin-bottom:20px;">
+      ※ 각 코스의 이동 시간·운영시간은 교통 상황 및 업체 사정에 따라 달라질 수 있습니다. "코스 전체 담기"를 누르면 해당 코스의 장소들이 [내 코스] 탭에 한 번에 저장됩니다.
+    </p>
+  </section>
+
+  <!-- VIEW 2: MY COURSE / SAVED -->
+  <section id="view-saved" class="view">
+    <div class="section-head" style="margin-top:20px;">
+      <h2 class="section-title">내 여행 코스</h2>
+      <span class="section-note">찜한 맛집·핫플·명소 모아 보기</span>
+    </div>
+    <div class="place-grid" id="savedGrid"></div>
+  </section>
+
+  <!-- VIEW 3: FREE REGISTER -->
+  <section id="view-register" class="view">
+    <div class="section-head" style="margin-top:20px;">
+      <h2 class="section-title">무료 업체 등록</h2>
+      <span class="section-note">홍보비·등록비 0원 · 전국 사장님 환영</span>
+    </div>
+    <div class="host-layout">
+      <form id="regForm" class="panel" novalidate>
+        <div class="field">
+          <label for="rName">가게 / 명소 이름 *</label>
+          <input id="rName" type="text" required placeholder="예: 포항 영일대 회센타 맛집">
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="rRegion">권역 *</label>
+            <select id="rRegion">
+              <option value="포항·경주">포항·경주</option>
+              <option value="부산·대구·경남">부산·대구·경남</option>
+              <option value="서울·수도권">서울·수도권</option>
+              <option value="강원">강원</option>
+              <option value="충청">충청</option>
+              <option value="전라">전라</option>
+              <option value="제주">제주</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="rCat">분류 *</label>
+            <select id="rCat">
+              <option value="맛집">맛집</option>
+              <option value="카페·핫플">카페·핫플</option>
+              <option value="명소">명소</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="rCity">상세 도시</label>
+            <input id="rCity" type="text" placeholder="예: 포항 북구">
+          </div>
+          <div class="field">
+            <label for="rMenu">대표 메뉴 / 특징</label>
+            <input id="rMenu" type="text" placeholder="예: 물회, 핸드드립, 야경">
+          </div>
+        </div>
+        <div class="field">
+          <label for="rAddr">위치 / 주소</label>
+          <input id="rAddr" type="text" placeholder="예: 경북 포항시 북구 ...">
+        </div>
+        <div class="field">
+          <label for="rDesc">한 줄 소개 *</label>
+          <textarea id="rDesc" placeholder="손님들이 꼭 알아야 할 매력 포인트나 꿀팁을 적어 주세요."></textarea>
+        </div>
+        <button type="submit" class="btn btn-gold" style="width:100%;">무료로 전국 지도에 올리기</button>
+      </form>
+      <aside>
+        <div class="section-note" style="margin-bottom:8px; font-weight:700;">노출 미리보기</div>
+        <div id="regPreview"></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- VIEW 4: NATIONWIDE SUMMARY -->
+  <section id="view-atlas" class="view">
+    <div class="section-head" style="margin-top:20px;">
+      <h2 class="section-title">전국 권역 한눈에</h2>
+      <span class="section-note">등록 현황과 지역별 대표 별미</span>
+    </div>
+    <div class="panel" id="regionBars"></div>
+    <div class="panel">
+      <h3 style="font-family:var(--font-serif); margin:0 0 10px; font-size:17px;">전국 지역별 대표 음식 가이드</h3>
+      <table class="food-table">
+        <thead><tr><th>지역</th><th>대표 음식 / 먹거리</th></tr></thead>
+        <tbody>
+          <tr><td><strong>포항·경주</strong></td><td>과메기·물회·대게, 황남빵·순두부</td></tr>
+          <tr><td><strong>부산·대구·울산</strong></td><td>밀면·돼지국밥·씨앗호떡, 막창·뭉티기·납작만두</td></tr>
+          <tr><td><strong>서울·수도권</strong></td><td>육회·빈대떡(광장시장), 평양냉면, 수원왕갈비</td></tr>
+          <tr><td><strong>강원</strong></td><td>초당순두부·장칼국수, 오징어순대·물회·닭갈비</td></tr>
+          <tr><td><strong>충청</strong></td><td>공주 밤·국밥, 단양 마늘요리·올갱이해장국</td></tr>
+          <tr><td><strong>전라</strong></td><td>전주비빔밥·콩나물국밥, 여수 돌게장·돌산갓김치</td></tr>
+          <tr><td><strong>제주</strong></td><td>흑돼지구이·갈치조림·고기국수·몸국</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-brand">미식한바퀴 · 전국 맛집·핫플·명소 & 여행 코스</div>
+    <div>광고비·수수료 없는 전국 지역별 무료 소개 웹 플랫폼 (독립 웹 앱 버전)</div>
+    <div>대표 고정 대문: 포항 흥해읍 마초마린 카페 · 자료 참고: 한국관광공사 「2025~2026 한국관광 100선」, 「블루리본 서베이 2026」 등</div>
+    <div style="margin-top:6px;">※ 각 업체의 영업시간·휴무·가격은 변동될 수 있으니 방문 전 지도 앱 등에서 확인해 주세요.</div>
+    <div>연계 안내: 마초마린 카페(포항) · 경주 보문채펜션 · 바로숙박 0% 직거래 숙소 · SNS 공유 미리보기(OG) 지원</div>
+    <div class="v2-preview-note">미식한바퀴 v3.0 · 로컬 저장 기반 무료 안내 서비스 · 로그인 없음</div>
+  </div>
+</footer>
+
+<!-- DETAIL MODAL -->
+<div class="overlay" id="detailOverlay" role="dialog" aria-modal="true">
+  <div class="sheet">
+    <div class="sheet-art" id="modalArt">
+      <button type="button" class="sheet-close" id="closeModalBtn" aria-label="닫기"><svg class="glyph"><use href="#glyph-x"></use></svg></button>
+      <button type="button" class="fav-btn" id="modalFavBtn" style="top:12px; right:12px;" aria-label="찜하기"><svg class="glyph"><use href="#glyph-heart"></use></svg></button>
+    </div>
+    <div class="sheet-body">
+      <div id="modalRegion" style="font-size:12px; font-weight:700; color:var(--accent-strong); margin-bottom:4px;"></div>
+      <h2 id="modalName" style="font-family:var(--font-serif); font-size:22px; margin:0 0 8px;"></h2>
+      <p id="modalDesc" style="margin:0 0 12px; font-size:14px; color:var(--ink-secondary); line-height:1.58;"></p>
+      <div class="info-list" id="modalInfo"></div>
+      <div class="tag-row" id="modalTags" style="margin-bottom:16px;"></div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <a class="btn btn-navy" id="modalMapLink" target="_blank" rel="noopener" style="flex:1;">
+          <svg class="glyph" style="width:16px;height:16px"><use href="#glyph-map-pin"></use></svg>
+          카카오맵 검색
+        </a>
+        <button type="button" class="btn btn-soft" id="modalDoneBtn" style="flex:1;">방문 완료 체크</button>
+      </div>
+      <div class="sheet-stay" id="modalStayBlock">
+        <div class="sheet-stay-head">
+          <span class="sheet-stay-pill">숙박 연계</span>
+          <strong>근처 직거래 숙소</strong>
+        </div>
+        <p class="sheet-stay-note" id="modalStayNote">수수료 0원 직거래 숙소를 바로숙박 0%에서 확인해 보세요.</p>
+        <a class="btn-stay" id="modalStayLink" href="https://sangjun-park-psj.github.io/barosukbak/" target="_blank" rel="noopener">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-bed"></use></svg>
+          근처 직거래 숙소 보기 (바로숙박 0%)
+        </a>
+      </div>
+      <div id="customDelWrap" class="hidden" style="margin-top:10px;">
+        <button type="button" class="btn btn-danger" id="delStartBtn" style="width:100%;">
+          <svg class="glyph" style="width:16px;height:16px"><use href="#glyph-trash"></use></svg>
+          직접 등록한 항목 삭제
+        </button>
+        <div id="delConfirmRow" class="hidden" style="display:flex; gap:8px; margin-top:8px;">
+          <button type="button" class="btn btn-soft" id="delCancelBtn" style="flex:1;">취소</button>
+          <button type="button" class="btn btn-danger" id="delYesBtn" style="flex:1;">삭제 확정</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PWA INSTALL GUIDE -->
+<div class="overlay" id="installOverlay" role="dialog" aria-modal="true" aria-label="앱 설치 안내">
+  <div class="sheet mini-sheet">
+    <h3>홈 화면에 앱처럼 설치하기</h3>
+    <p>미식한바퀴는 PWA(설치형 웹앱)입니다. 상단 <strong>설치 버튼</strong>을 누르면 지원 브라우저에서는 설치 창이 바로 뜨고, 창이 뜨지 않는 환경에서는 아래 방법으로 홈 화면에 추가할 수 있습니다.</p>
+    <ol class="install-steps">
+      <li><span class="step-num">1</span><div><b>Android · Chrome</b>주소창 오른쪽 메뉴(⋮) → <strong>홈 화면에 추가</strong> 또는 <strong>앱 설치</strong></div></li>
+      <li><span class="step-num">2</span><div><b>iPhone · Safari</b>하단 공유 버튼 → <strong>홈 화면에 추가</strong></div></li>
+      <li><span class="step-num">3</span><div><b>PC · Chrome / Edge</b>주소창 오른쪽의 설치 아이콘 또는 메뉴(⋮) → <strong>앱 설치</strong></div></li>
+    </ol>
+    <p class="muted-note" style="margin-bottom:12px;">무료 안내 서비스 · 로그인 없음 · 찜·방문 기록은 내 기기에만 저장됩니다</p>
+    <button type="button" class="btn btn-navy" id="closeInstallBtn" style="width:100%;">확인</button>
+  </div>
+</div>
+
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav" aria-label="주요 메뉴">
+  <div class="nav-inner">
+    <button type="button" class="nav-btn active" data-view="explore">
+      <svg class="glyph"><use href="#glyph-search"></use></svg>
+      <span>전국 탐색</span>
+    </button>
+    <button type="button" class="nav-btn" data-view="courses">
+      <svg class="glyph"><use href="#glyph-calendar"></use></svg>
+      <span>추천 코스</span>
+    </button>
+    <button type="button" class="nav-btn" data-view="saved">
+      <svg class="glyph"><use href="#glyph-heart"></use></svg>
+      <span>내 코스</span>
+      <span class="nav-badge hidden" id="navFavBadge">0</span>
+    </button>
+    <button type="button" class="nav-btn" data-view="register">
+      <svg class="glyph"><use href="#glyph-plus"></use></svg>
+      <span>무료 등록</span>
+    </button>
+    <button type="button" class="nav-btn" data-view="atlas">
+      <svg class="glyph"><use href="#glyph-chart-bar"></use></svg>
+      <span>권역 요약</span>
+    </button>
+  </div>
+</nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ==========================================================================
+   미식한바퀴 v3.0 — 라이브 (로컬 저장 기반 무료 안내 서비스)
+   · 서비스 워커(sw.js)로 오프라인 셸을 제공하고, 방문 통계는 공통 트래커로만 전송합니다.
+   · 찜·방문완료·직접 등록은 이 기기의 localStorage에만 저장됩니다.
+   · 기존 저장 키 호환: mj365_fav_<id> · mj365_done_<id> · mj365_custom_<id>
+   ========================================================================== */
+const MISIK_CONFIG = Object.freeze({
+  appName: "미식한바퀴",
+  version: "3.0.0-live",
+  mode: "live",                 // 'live' (로컬 저장 기반) | 'remote_ready'
+  networkEnabled: true,         // 공통 트래커(방문 통계)만 전송 · 저장 데이터는 기기에만
+  privacy: "로컬 저장 기반 무료 안내 서비스 · 로그인 없음",
+  storageKeys: { fav: "mj365_fav_", done: "mj365_done_", custom: "mj365_custom_" },
+  firebase: {
+    enabled: false,             // 서버 DB 미연결 — 로컬 저장만 사용
+    projectId: null,            // 방문 통계는 공통 트래커(/shared/db-tracker.js)가 별도 처리
+    collections: { places: "misik_places", customPlaces: "misik_custom_places", favorites: "misik_favorites", visits: "misik_visits" }
+    /* 실서비스 전환 시 예시(현재 코드에서는 호출하지 않음):
+       import { getFirestore, collection, getDocs, addDoc } from "firebase/firestore";
+       const db = getFirestore(app);
+       const snap = await getDocs(collection(db, MISIK_CONFIG.firebase.collections.places));
+    */
+  },
+  partners: {
+    barosukbakUrl: "https://sangjun-park-psj.github.io/barosukbak/",
+    machomarineMapUrl: "https://place.map.kakao.com/791428211",
+    machomarineBlogUrl: "https://machomarine-pohang.blogspot.com/"
+  }
+});
+
+/* 저장 어댑터 — 로컬 저장(localStorage, 실패 시 메모리)만 사용 */
+const MisikStore = (() => {
+  const PREFIX = MISIK_CONFIG.storageKeys;
+  const mem = new Map();
+  let lsOK = true;
+  try {
+    localStorage.setItem("__mj_probe__", "1");
+    localStorage.removeItem("__mj_probe__");
+  } catch (e) { lsOK = false; }
+
+  function rawGet(k) { return lsOK ? localStorage.getItem(k) : (mem.has(k) ? mem.get(k) : null); }
+  function rawSet(k, v) { if (lsOK) localStorage.setItem(k, v); else mem.set(k, v); }
+  function rawRemove(k) { if (lsOK) localStorage.removeItem(k); else mem.delete(k); }
+  function keys() {
+    const out = [];
+    if (lsOK) { for (let i = 0; i < localStorage.length; i++) out.push(localStorage.key(i)); }
+    else { for (const k of mem.keys()) out.push(k); }
+    return out;
+  }
+
+  return {
+    prefix: PREFIX,
+    mode: MISIK_CONFIG.mode,
+    get: rawGet,
+    set: rawSet,
+    remove: rawRemove,
+    keys,
+    /* 비동기 저장 래퍼 — 현재는 로컬 저장만 사용 */
+    async saveCustomPlace(obj) {
+      if (MISIK_CONFIG.mode === "remote_ready" && MISIK_CONFIG.firebase.enabled) {
+        /* remote_ready: await addDoc(collection(db, 'misik_custom_places'), obj); */
+      }
+      rawSet(PREFIX.custom + obj.id, JSON.stringify(obj));
+      return { ok: true, transport: "local" };
+    },
+    async removeCustomPlace(id) {
+      if (MISIK_CONFIG.mode === "remote_ready" && MISIK_CONFIG.firebase.enabled) {
+        /* remote_ready: await deleteDoc(doc(db, 'misik_custom_places', id)); */
+      }
+      rawRemove(PREFIX.custom + id);
+      return { ok: true, transport: "local" };
+    },
+    push() { return { ok: true, skipped: true, reason: "local: 로컬 저장만 사용(서버 전송 없음)" }; }
+  };
+})();
+window.MISIK_CONFIG = MISIK_CONFIG;
+window.MisikStore = MisikStore;
+
+const REGIONS = ["전체", "포항·경주", "부산·대구·경남", "서울·수도권", "강원", "충청", "전라", "제주"];
+const CATS = ["전체", "맛집", "카페·핫플", "명소"];
+
+const PLACES = [
+  // 포항·경주
+  { id: "ph-spacewalk", region: "포항·경주", city: "포항 북구", cat: "명소", name: "포항 스페이스워크", source: "한국관광 100선", menu: "야경·파노라마 전망", addr: "경북 포항시 북구 두호동 환호공원", desc: "곡선형 스틸 트랙 위를 걸으며 영일만 바다와 포항 시내 야경을 한눈에 담는 대표 랜드마크.", tags: ["포항명소", "무료입장", "야경"], art: "ocean" },
+  { id: "ph-obremen", region: "포항·경주", city: "포항 두호동", cat: "카페·핫플", name: "오브레멘", source: "한국관광공사", menu: "모닝 루스터 드립·오렌지커피", addr: "경북 포항시 북구 해안로 (영일대 인근)", desc: "4층 통창으로 포항 앞바다가 시원하게 펼쳐지는 오션뷰 카페. 중학생 미만 안전 제한 안내 참고.", tags: ["오션뷰", "드립커피", "4층"], art: "cafe" },
+  { id: "ph-odin", region: "포항·경주", city: "포항 화진", cat: "카페·핫플", name: "오딘", source: "한국관광공사", menu: "오딘크림라떼·베이커리·브런치", addr: "경북 포항시 북구 송라면 동해대로", desc: "그리스 신전 콘셉트의 3층 대형 베이커리 카페. 지역 농산물 빵과 동해 파노라마 전망이 매력.", tags: ["대형카페", "무료주차", "브런치"], art: "ocean" },
+  { id: "gj-hwangnidan", region: "포항·경주", city: "경주 황남동", cat: "명소", name: "황리단길·대릉원·첨성대", source: "한국관광 100선", menu: "고분 산책·동궁과 월지 야경", addr: "경북 경주시 포석로·첨성로 일대", desc: "신라의 밤을 밝히는 첨성대·동궁과 월지, 한옥 골목 감성의 황리단길을 도보로 잇는 필수 코스.", tags: ["도보코스", "야경", "포토스팟"], art: "hanok" },
+  { id: "gj-bulguksa", region: "포항·경주", city: "경주 진현동", cat: "명소", name: "불국사 & 석굴암", source: "7회 연속 100선", menu: "세계문화유산·가을 단풍", addr: "경북 경주시 불국로 385", desc: "천 년 신라 건축의 정수를 간직한 대표 명소. 사계절 풍경이 수려해 부모님과 찾기 좋은 코스.", tags: ["유네스코", "역사여행", "단풍"], art: "hanok" },
+  { id: "gj-hwangnam", region: "포항·경주", city: "경주 황오동", cat: "맛집", name: "황남빵 본점", source: "지역 대표", menu: "전통 수제 팥빵", addr: "경북 경주시 태종로 783", desc: "얇은 피 속에 팥소를 듬뿍 넣어 구워내는 경주 대표 명물 베이커리. 여행 선물로 꾸준한 인기.", tags: ["기념품", "수제팥빵", "노포"], art: "food" },
+  { id: "gj-olive", region: "포항·경주", city: "경주 사정동", cat: "카페·핫플", name: "올리브 (경주)", source: "한국관광공사", menu: "바닐라 크림 라떼·수플레", addr: "경북 경주시 사정동 (황리단길 인근)", desc: "특제 크림을 올린 라떼와 디저트로 사랑받는 한옥 카페. 첨성대와 교촌마을을 함께 둘러보기 좋아요.", tags: ["한옥카페", "황리단길", "디저트"], art: "cafe" },
+  { id: "gj-araeheon", region: "포항·경주", city: "경주 보문", cat: "카페·핫플", name: "카페 아래헌", source: "지역 대표", menu: "수제쌍화차·흑임자라떼", addr: "경북 경주시 보불로 181", desc: "보문단지와 불국사 사이에 자리한 고즈넉한 한옥 갤러리 카페. 전통차와 조용한 쉼이 매력.", tags: ["한옥갤러리", "보문단지", "전통차"], art: "hanok" },
+
+  // 부산·대구·경남
+  { id: "bs-gwangalli", region: "부산·대구·경남", city: "부산 수영·해운대", cat: "명소", name: "광안리해변 & 해운대", source: "한국관광 100선", menu: "광안대교 야경·해변 산책", addr: "부산 수영구 광안해변로 / 해운대구", desc: "낮에는 에메랄드 바다, 밤에는 광안대교 불빛과 드론 쇼로 빛나는 대한민국 대표 해양 관광지.", tags: ["바다", "야경", "부산필수"], art: "ocean" },
+  { id: "bs-gamcheon", region: "부산·대구·경남", city: "부산 사하구", cat: "명소", name: "감천문화마을", source: "한국관광 100선", menu: "계단식 골목·벽화·전망대", addr: "부산 사하구 감내2로 203", desc: "파스텔빛 지붕과 골목 예술 작품이 어우러진 부산의 대표 사진 명소.", tags: ["포토스팟", "골목여행", "뷰맛집"], art: "sunset" },
+  { id: "bs-geodae", region: "부산·대구·경남", city: "부산 해운대", cat: "맛집", name: "거대갈비", source: "블루리본 2개", menu: "1++ 한우양념갈비·평양냉면", addr: "부산 해운대구 달맞이길 22", desc: "고급스러운 분위기에서 숙성 한우 갈비와 정갈한 곁들임, 평양냉면을 함께 즐기는 해운대 대표 한우집.", tags: ["한우", "달맞이길", "블루리본"], art: "food" },
+  { id: "bs-gomtang", region: "부산·대구·경남", city: "부산 부전동", cat: "맛집", name: "거대곰탕", source: "블루리본 2개", menu: "진한사골곰탕·맑은고기곰탕", addr: "부산 부산진구 중앙대로 672 삼정타워 5층", desc: "투뿔 한우 사골을 푹 고아낸 진하고 깔끔한 국물로 이름난 부산 도심 곰탕 전문점.", tags: ["곰탕", "서면", "블루리본"], art: "food" },
+  { id: "dg-seomun", region: "부산·대구·경남", city: "대구 중구", cat: "맛집", name: "서문시장 & 동성로", source: "한국관광 100선", menu: "납작만두·칼국수·야시장", addr: "대구 중구 달성로 50 일대", desc: "대구의 역사와 먹거리가 집약된 대형 전통시장. 낮에는 칼국수와 납작만두, 밤에는 야시장 열기가 가득해요.", tags: ["전통시장", "야시장", "길거리음식"], art: "food" },
+  { id: "dg-sayuwon", region: "부산·대구·경남", city: "대구 군위", cat: "명소", name: "사유원", source: "신규 100선", menu: "건축·정원·사색 산책", addr: "대구 군위군 부계면 치산효령로", desc: "세계적 건축가들의 공간과 숲·정원이 어우러진 고요한 치유와 사색의 명소.", tags: ["힐링", "건축", "수목원"], art: "forest" },
+  { id: "dg-samsong", region: "부산·대구·경남", city: "대구 동성로", cat: "맛집", name: "삼송빵집 본점", source: "블루리본 2개", menu: "통옥수수빵·구운고로케", addr: "대구 중구 중앙대로 397", desc: "60년 넘는 역사를 지닌 대구 대표 노포 빵집. 튀기지 않고 구운 담백한 고로케와 통옥수수빵이 시그니처.", tags: ["베이커리", "노포", "동성로"], art: "food" },
+  { id: "dg-wanggumi", region: "부산·대구·경남", city: "대구 중구", cat: "맛집", name: "왕거미식당", source: "블루리본 2개", menu: "한우 생고기(뭉티기)·오드레기", addr: "대구 중구 국채보상로 696-8", desc: "쫄깃한 당일 생고기를 고소한 기름장에 찍어 먹는 대구 명물 노포. 저녁 일찍 방문 추천.", tags: ["뭉티기", "노포", "로컬맛집"], art: "food" },
+  { id: "gn-dipirang", region: "부산·대구·경남", city: "통영 / 남해", cat: "명소", name: "통영 디피랑 & 남해 독일마을", source: "한국관광 100선", menu: "디지털 야간 정원·이국적 해안", addr: "경남 통영시 남망산 / 남해군 삼동면", desc: "밤이 아름다운 통영 디피랑 산책과 남해 바다가 내려다보이는 붉은 지붕 독일마을 드라이브 코스.", tags: ["경남여행", "야간명소", "드라이브"], art: "sunset" },
+
+  // 서울·수도권
+  { id: "se-palace", region: "서울·수도권", city: "서울 종로·성동", cat: "명소", name: "5대 고궁 & 성수동 거리", source: "한국관광 100선", menu: "경복궁 한복·성수 팝업·서울숲", addr: "서울 종로구 / 성동구 성수동", desc: "전통 고궁의 고즈넉함과 가장 트렌디한 팝업·로스터리 카페가 공존하는 서울의 대표 대비 코스.", tags: ["서울필수", "팝업", "한복"], art: "hanok" },
+  { id: "se-gwangjang", region: "서울·수도권", city: "서울 종로구", cat: "맛집", name: "광장시장 (부촌육회)", source: "지역 대표", menu: "육회·녹두빈대떡·마약김밥", addr: "서울 종로구 창경궁로 88", desc: "활기찬 시장 골목에서 빈대떡과 신선한 육회를 즐기는 대한민국 대표 먹거리 명소.", tags: ["전통시장", "육회", "빈대떡"], art: "food" },
+  { id: "se-woolaeok", region: "서울·수도권", city: "서울 중구", cat: "맛집", name: "을지로 우래옥", source: "지역 대표", menu: "평양냉면·한우 불고기", addr: "서울 중구 창경궁로 62-29", desc: "깊은 육향의 평양냉면과 전통 불고기로 세대를 이어 사랑받는 을지로의 전설적인 노포.", tags: ["평양냉면", "노포", "을지로"], art: "food" },
+  { id: "gg-dumul", region: "서울·수도권", city: "경기 양평·수원", cat: "명소", name: "양평 두물머리 & 수원 화성", source: "한국관광 100선", menu: "새벽 물안개·연잎핫도그·성곽 야경", addr: "경기 양평군 양서면 / 수원시 팔달구", desc: "남한강·북한강이 만나는 서정적 풍경의 두물머리와 유네스코 세계유산 수원 화성 나들이.", tags: ["수도권", "드라이브", "산책"], art: "forest" },
+  { id: "ic-songdo", region: "서울·수도권", city: "인천 연수·중구", cat: "카페·핫플", name: "송도 센트럴파크 & 상상플랫폼", source: "한국관광 100선", menu: "수상공원·복합문화공간·차이나타운", addr: "인천 연수구 송도동 / 중구 개항장", desc: "도심 속 호수 산책과 옛 곡물창고를 개조한 복합문화공간까지 한 번에 즐기는 인천 핫플.", tags: ["인천핫플", "복합문화", "야경"], art: "ocean" },
+
+  // 강원
+  { id: "gw-gangneung", region: "강원", city: "강릉", cat: "카페·핫플", name: "안목 커피거리 & 바다부채길", source: "한국관광 100선", menu: "해변 드립커피·동해 해안 트레킹", addr: "강원 강릉시 창해로14번길 일대", desc: "동해 파도 소리를 들으며 마시는 드립커피 성지와 투명한 해안 절경이 펼쳐지는 트레킹 명소.", tags: ["커피거리", "오션뷰", "강릉"], art: "cafe" },
+  { id: "gw-chodang", region: "강원", city: "강릉·속초", cat: "맛집", name: "초당순두부 & 속초 관광수산시장", source: "신규 100선", menu: "순두부·장칼국수·닭강정·오징어순대", addr: "강원 강릉시 초당동 / 속초시 중앙로", desc: "담백한 바닷물 간수 순두부부터 속초 시장의 닭강정·물회까지 동해안 미식의 정석.", tags: ["순두부", "닭강정", "물회"], art: "food" },
+  { id: "gw-nami", region: "강원", city: "춘천·인제", cat: "명소", name: "남이섬 & 원대리 자작나무숲", source: "한국관광 100선", menu: "은행나무길·설경 자작나무", addr: "강원 춘천시 남산면 / 인제군 인제읍", desc: "사계절 언제 가도 그림 같은 남이섬 산책로와 겨울에 더욱 빛나는 인제 자작나무숲.", tags: ["힐링숲", "사계절", "인생샷"], art: "forest" },
+
+  // 충청
+  { id: "cc-gongju", region: "충청", city: "대전·공주", cat: "명소", name: "장태산 휴양림 & 공주 백제유적", source: "한국관광 100선", menu: "메타세쿼이아 스카이워크·공산성", addr: "대전 서구 장안동 / 충남 공주시", desc: "초록 숲 위를 걷는 장태산 스카이웨이와 백제의 숨결이 깃든 공산성·무령왕릉 여행.", tags: ["숲길", "역사", "가족여행"], art: "forest" },
+  { id: "cc-cheongnam", region: "충청", city: "청주·단양", cat: "명소", name: "청남대 & 단양 만천하스카이워크", source: "한국관광 100선", menu: "호수 정원·남한강 절경", addr: "충북 청주시 문의면 / 단양군 적성면", desc: "대청호가 한눈에 펼쳐지는 산책 정원 청남대와 아찔한 전망의 단양강 잔도 코스.", tags: ["호수뷰", "단풍", "전망대"], art: "sunset" },
+
+  // 전라
+  { id: "jl-hanok", region: "전라", city: "전주", cat: "명소", name: "전주 한옥마을", source: "7회 연속 100선", menu: "한복 산책·경기전·디저트", addr: "전북 전주시 완산구 기린대로 99", desc: "기와지붕 골목마다 전통과 트렌디한 카페가 공존하는 대한민국 대표 문화·미식 여행지.", tags: ["한옥", "한복", "전주필수"], art: "hanok" },
+  { id: "jl-bibimbap", region: "전라", city: "전주", cat: "맛집", name: "한국집 & PNB 풍년제과", source: "지역 대표", menu: "전주비빔밥·육회비빔밥·수제초코파이", addr: "전북 전주시 완산구 전동·팔달로", desc: "정갈한 전통 전주비빔밥 한 그릇과 여행 선물 필수템 수제 초코파이로 완성하는 미식 투어.", tags: ["비빔밥", "초코파이", "원조"], art: "food" },
+  { id: "jl-yeosu", region: "전라", city: "순천·여수", cat: "맛집", name: "순천만국가정원 & 여수 돌게장", source: "7회 연속 100선", menu: "갈대 습지·간장/양념게장·갓김치", addr: "전남 순천시 국가정원1호길 / 여수시", desc: "광활한 순천만 생태정원을 걷고 여수 밤바다 앞에서 밥도둑 돌게장 백반을 즐기는 남도 코스.", tags: ["남도미식", "게장", "습지"], art: "ocean" },
+
+  // 제주
+  { id: "jj-seongsan", region: "제주", city: "제주 서귀포·성산", cat: "명소", name: "한라산 & 성산일출봉·우도", source: "7회 연속 100선", menu: "오름 트레킹·에메랄드 해변", addr: "제주 서귀포시 성산읍 / 제주시 우도", desc: "한국인 필수 여행지 7회 연속 선정에 빛나는 제주의 웅장한 자연 경관.", tags: ["유네스코", "제주필수", "자연"], art: "ocean" },
+  { id: "jj-dongmun", region: "제주", city: "제주시", cat: "맛집", name: "동문시장 (고객식당) & 애월 숙성도", source: "지역 대표", menu: "갈치조림·흑돼지구이·오메기떡", addr: "제주 제주시 관덕로14길 / 애월읍", desc: "제주의 바다를 담은 갈치조림과 두툼한 숙성 흑돼지를 한 번에 만나는 대표 미식 코스.", tags: ["흑돼지", "갈치조림", "시장"], art: "food" }
+];
+
+
+const COURSES = [
+  {
+    id: "c-ph-gj",
+    region: "포항·경주",
+    duration: "1박 2일",
+    title: "포항 오션 · 경주 신라 야경 미식 코스",
+    sub: "마초마린 카페에서 여유롭게 시작해 동해안과 천년고도를 잇는 대표 동선",
+    tip: "이동 팁: 포항 북구에서 경주 보문·황리단길까지 차량 약 40~50분 소요",
+    placeIds: ["ph-spacewalk", "gj-hwangnidan", "gj-bulguksa", "gj-hwangnam"],
+    steps: [
+      { time: "1일차 11:00", name: "마초마린 카페 (고정 대문)", note: "브런치 & 시그니처 커피로 여행 시작" },
+      { time: "1일차 14:30", name: "포항 스페이스워크", note: "영일만 파노라마 바다 전망 산책" },
+      { time: "1일차 18:30", name: "경주 황리단길·첨성대", note: "한옥 골목 저녁 식사와 야경 감상" },
+      { time: "1일차 20:30", name: "경주 보문채펜션 (바로숙박 0% 연계)", note: "마초마린 카페 5만 원 이상 현금 결제 영수증 지참 시 경주 보문채펜션 현금 결제 30% 할인권(2027.06.30까지) · 수수료 0원 직거래 숙박", stay: true, stayKey: "bomunchae" },
+      { time: "2일차 10:00", name: "불국사 & 황남빵 본점", note: "세계문화유산 탐방 후 기념품 구매" }
+    ]
+  },
+  {
+    id: "c-bs-dg",
+    region: "부산·대구·경남",
+    duration: "1박 2일",
+    title: "영남 핵심 핫플 · 노포 미식 투어",
+    sub: "부산 해안 야경부터 대구 야시장과 블루리본 노포까지 꽉 채운 코스",
+    tip: "이동 팁: 부산~대구 KTX 약 45분, 시내 대중교통 연계 편리",
+    placeIds: ["bs-gwangalli", "bs-geodae", "bs-gamcheon", "dg-seomun", "dg-samsong"],
+    steps: [
+      { time: "1일차 13:00", name: "부산 광안리해변 & 해운대", note: "바다 산책과 해변 카페 타임" },
+      { time: "1일차 18:00", name: "해운대 거대갈비", note: "숙성 한우갈비 & 평양냉면 저녁" },
+      { time: "1일차 20:30", name: "부산 직거래 숙소 (바로숙박 0%)", note: "수수료 0원 직거래 숙소를 바로숙박 0%에서 확인하고 문의하세요.", stay: true },
+      { time: "2일차 10:30", name: "감천문화마을", note: "골목 아트 스팟과 전망대 사진" },
+      { time: "2일차 17:30", name: "대구 서문시장 & 삼송빵집", note: "납작만두·통옥수수빵 야시장 투어" }
+    ]
+  },
+  {
+    id: "c-seoul",
+    region: "서울·수도권",
+    duration: "당일치기",
+    title: "서울 고궁 · 노포 · 성수 핫플 하루 코스",
+    sub: "전통과 트렌드가 공존하는 서울의 매력을 지하철로 편하게 도는 코스",
+    tip: "이동 팁: 3호선·2호선 지하철 이동 추천 (주차 혼잡 지역)",
+    placeIds: ["se-palace", "se-gwangjang", "se-woolaeok"],
+    steps: [
+      { time: "10:00", name: "경복궁 & 5대 고궁", note: "한복 산책과 고즈넉한 궁궐 투어" },
+      { time: "12:30", name: "광장시장 (부촌육회)", note: "육회·빈대떡 점심 먹거리 탐방" },
+      { time: "15:30", name: "성수동 거리 & 서울숲", note: "팝업스토어·감성 카페 거리 산책" },
+      { time: "18:30", name: "을지로 우래옥", note: "깊은 육향의 평양냉면과 불고기 마무리" }
+    ]
+  },
+  {
+    id: "c-gw",
+    region: "강원",
+    duration: "1박 2일",
+    title: "동해안 바다뷰 · 커피 · 시장 미식 코스",
+    sub: "강릉 드립커피 거리부터 속초 시장 별미까지 동해 드라이브 정석",
+    tip: "이동 팁: KTX 강릉선 이용 가능, 해안도로 렌터카 드라이브 추천",
+    placeIds: ["gw-gangneung", "gw-chodang", "gw-nami"],
+    steps: [
+      { time: "1일차 10:30", name: "안목 커피거리 & 바다부채길", note: "오션뷰 드립커피 & 해안 트레킹" },
+      { time: "1일차 13:30", name: "강릉 초당순두부", note: "담백한 바닷물 간수 순두부 점심" },
+      { time: "1일차 17:30", name: "속초 관광수산시장", note: "오징어순대·닭강정·물회 저녁" },
+      { time: "1일차 20:00", name: "강원 직거래 숙소 (바로숙박 0%)", note: "속초·강릉권 수수료 0원 직거래 숙소를 바로숙박 0%에서 확인하세요.", stay: true },
+      { time: "2일차 10:30", name: "남이섬 / 원대리 자작나무숲", note: "계절 따라 빛나는 숲길 힐링" }
+    ]
+  },
+  {
+    id: "c-cc",
+    region: "충청",
+    duration: "당일/1박",
+    title: "충청 숲길 · 백제고도 · 호수 힐링 코스",
+    sub: "가족과 함께 걷기 좋은 메타세쿼이아 숲과 호수 정원 드라이브",
+    tip: "이동 팁: 자차 이동 편리, 가을 단풍 시즌 주말 오전 출발 권장",
+    placeIds: ["cc-gongju", "cc-cheongnam"],
+    steps: [
+      { time: "10:00", name: "대전 장태산 자연휴양림", note: "메타세쿼이아 스카이웨이 산책" },
+      { time: "13:30", name: "공주 백제유적지(공산성)", note: "역사 산책 및 공주 로컬 식사" },
+      { time: "1일차 17:30", name: "충청권 직거래 숙소 (바로숙박 0%)", note: "1박 일정이라면 수수료 0원 직거래 숙소로! 당일 일정이면 생략해도 좋아요.", stay: true },
+      { time: "2일차 10:00", name: "청남대", note: "대청호 호수 정원과 전망대" },
+      { time: "2일차 14:30", name: "단양 만천하스카이워크", note: "남한강 절경 전망과 잔도 걷기" }
+    ]
+  },
+  {
+    id: "c-jl",
+    region: "전라",
+    duration: "1박 2일",
+    title: "남도 맛의 고장 · 한옥·정원·게장 코스",
+    sub: "전주비빔밥부터 순천만 갈대습지와 여수 돌게장까지 이어지는 미식 기행",
+    tip: "이동 팁: 전주~순천~여수 KTX/자동차 약 1시간 30분 구간",
+    placeIds: ["jl-hanok", "jl-bibimbap", "jl-yeosu"],
+    steps: [
+      { time: "1일차 10:30", name: "전주 한옥마을", note: "경기전 은행나무길·한옥 골목 산책" },
+      { time: "1일차 12:30", name: "한국집 & PNB 풍년제과", note: "전주비빔밥 점심 + 초코파이 선물" },
+      { time: "1일차 19:30", name: "순천·여수 직거래 숙소 (바로숙박 0%)", note: "2일차 순천만·여수 동선에 맞춘 수수료 0원 직거래 숙소를 확인하세요.", stay: true },
+      { time: "2일차 10:00", name: "순천만국가정원 & 습지", note: "넓은 생태 정원 힐링 트레킹" },
+      { time: "2일차 17:30", name: "여수 돌게장 백반", note: "밥도둑 게장 정식과 여수 밤바다" }
+    ]
+  },
+  {
+    id: "c-jj",
+    region: "제주",
+    duration: "2박 3일",
+    title: "제주 핵심 자연 · 흑돼지 · 시장 완주 코스",
+    sub: "처음 가도, 또 가도 실패 없는 제주 동·서 대표 명소와 향토 음식",
+    tip: "이동 팁: 렌터카 필수, 동부(성산·우도)와 서부(애월) 권역 나눠 이동",
+    placeIds: ["jj-seongsan", "jj-dongmun"],
+    steps: [
+      { time: "1일차 14:00", name: "제주 동문시장 (고객식당)", note: "갈치조림·오메기떡 시장 투어" },
+      { time: "2일차 09:00", name: "성산일출봉 & 우도", note: "에메랄드 바다와 화산섬 절경" },
+      { time: "2일차 18:30", name: "애월 숙성도 (흑돼지)", note: "멜젓과 곁들이는 두툼한 흑돼지" },
+      { time: "2일차 20:00", name: "제주 직거래 숙소 (바로숙박 0%)", note: "2박 3일 일정에 맞춘 수수료 0원 직거래 숙소를 확인하세요.", stay: true },
+      { time: "3일차 09:30", name: "한라산 숲길 / 오름", note: "상쾌한 아침 트레킹으로 마무리" }
+    ]
+  }
+];
+
+let courseRegion = "전체";
+
+/* v2: 바로숙박 0% × 경주 보문채펜션 연동 배너 HTML */
+function stayBannerHTML(opts) {
+  const compact = !!(opts && opts.compact);
+  const P = MISIK_CONFIG.partners;
+  return `
+    <section class="stay-banner${compact ? " compact" : ""}" aria-label="경주 보문채펜션 × 바로숙박 0% 연계 카드">
+      <svg class="sb-art" viewBox="0 0 200 160" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="152" cy="42" r="30" fill="#FFE066"/>
+        <path d="M8 124 Q58 90 108 124 L150 108 L192 124 L192 152 L8 152Z" fill="#FFFFFF" opacity="0.55"/>
+        <rect x="56" y="84" width="88" height="50" rx="4" fill="#FFFFFF" opacity="0.8"/>
+        <path d="M42 86 Q100 52 158 86 L148 94 Q100 70 52 94Z" fill="#0B4E74" opacity="0.75"/>
+        <rect x="76" y="100" width="20" height="22" fill="#FFD94A" opacity="0.95"/>
+        <rect x="106" y="100" width="20" height="22" fill="#FFD94A" opacity="0.95"/>
+      </svg>
+      <div class="sb-kicker">
+        <span class="sb-pill"><svg class="glyph" style="width:12px;height:12px;" aria-hidden="true"><use href="#glyph-bed"></use></svg>제휴 숙소</span>
+        <span class="sb-pill sb-pill-out">바로숙박 0% · 수수료 0원 직거래</span>
+      </div>
+      <div class="sb-title">경주 보문채펜션 × 바로숙박 0%</div>
+      <p class="sb-sub">${compact
+        ? "마초마린 카페 5만 원 영수증 → 보문채펜션 현금 결제 30% 할인 연계 · 수수료 0원 직거래 숙소"
+        : "마초마린 카페 5만 원 이상 현금 결제 영수증 → 경주 보문채펜션 현금 결제 30% 할인권(2027.06.30까지)"}</p>
+      <div class="sb-chips">
+        <span class="sb-chip">#경주 보문채펜션</span>
+        <span class="sb-chip">#수수료 0원</span>
+        <span class="sb-chip">#영수증 30% 할인 연계</span>
+      </div>
+      <div class="sb-cta-row">
+        <a class="sb-cta" href="${P.barosukbakUrl}" target="_blank" rel="noopener">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-bed"></use></svg>
+          수수료 0원 직거래 숙소 보기
+        </a>
+      </div>
+      <div class="sb-foot">바로숙박 0%는 수수료 0원 직거래 숙박 서비스입니다.</div>
+    </section>
+  `;
+}
+
+/* v2: 혜택·연계 흐름 요약 카드 (브릿지 섹션) */
+function flowCardHTML() {
+  return `
+    <section class="flow-card" aria-label="혜택·연계 흐름 요약">
+      <div class="flow-head">
+        <h3>혜택·연계 흐름 한눈에</h3>
+        <span>브런치 → 영수증 → 30% 할인 → 직거래</span>
+      </div>
+      <ol class="flow-steps">
+        <li>
+          <span class="fs-num">1</span>
+          <span class="fs-title">마초마린 카페 브런치</span>
+          <span class="fs-note">포항 흥해읍 · 화요일 휴무 · 09:00~22:00</span>
+        </li>
+        <li>
+          <span class="fs-num">2</span>
+          <span class="fs-title">5만 원 영수증 혜택</span>
+          <span class="fs-note">5만 원 이상 현금 결제 영수증 지참</span>
+        </li>
+        <li>
+          <span class="fs-num">3</span>
+          <span class="fs-title">보문채펜션 30% 할인</span>
+          <span class="fs-note">현금 결제 시 · 2027.06.30까지</span>
+        </li>
+        <li>
+          <span class="fs-num">4</span>
+          <span class="fs-title">바로숙박 0% 직거래 문의</span>
+          <span class="fs-note">수수료 0원 직거래 숙소 보기</span>
+        </li>
+      </ol>
+    </section>
+  `;
+}
+
+/* v2: 추천 코스 타임라인 속 숙박 단계 */
+function stayStepHTML(st) {
+  const isBom = st.stayKey === "bomunchae";
+  return `
+    <div class="tl-step tl-stay${isBom ? " is-bomunchae" : ""}">
+      <div class="tl-stay-head">
+        <span class="tl-stay-pill">숙박</span>
+        <span class="tl-time">${esc(st.time)}</span>
+        ${isBom ? '<span class="tl-stay-chip">영수증 30% 할인 연계</span>' : ""}
+      </div>
+      <div class="tl-stay-name">${esc(st.name)}</div>
+      <div class="tl-stay-note">${esc(st.note)}</div>
+      <div class="tl-stay-actions">
+        <a class="tl-stay-btn" href="${MISIK_CONFIG.partners.barosukbakUrl}" target="_blank" rel="noopener">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-bed"></use></svg>
+          바로숙박 0%에서 보기
+        </a>
+      </div>
+    </div>
+  `;
+}
+
+function renderStayBanners() {
+  const ex = document.getElementById("exploreStayBanner");
+  const co = document.getElementById("courseStayBanner");
+  const fl = document.getElementById("exploreFlowCard");
+  if (ex) ex.innerHTML = stayBannerHTML();
+  if (co) co.innerHTML = stayBannerHTML({ compact: true });
+  if (fl) fl.innerHTML = flowCardHTML();
+}
+
+function renderCourses() {
+  document.getElementById("courseRegionRail").innerHTML = REGIONS.map(r =>
+    `<button type="button" class="chip ${courseRegion === r ? "active" : ""}" data-cregion="${esc(r)}">${esc(r)}</button>`
+  ).join("");
+
+  const list = COURSES.filter(c => courseRegion === "전체" || c.region === courseRegion);
+  document.getElementById("courseGrid").innerHTML = list.map(c => `
+    <article class="course-card">
+      <div class="course-head">
+        <div>
+          <span class="course-region-pill">${esc(c.region)}</span>
+          <h3 class="course-title">${esc(c.title)}</h3>
+          <p class="course-sub">${esc(c.sub)}</p>
+        </div>
+        <span class="course-dur">${esc(c.duration)}</span>
+      </div>
+      <div class="timeline">
+        ${c.steps.map(st => st.stay ? stayStepHTML(st) : `
+          <div class="tl-step">
+            <div class="tl-time">${esc(st.time)}</div>
+            <div class="tl-name">${esc(st.name)}</div>
+            <div class="tl-note">${esc(st.note)}</div>
+          </div>
+        `).join("")}
+      </div>
+      <div class="course-tip">${esc(c.tip)}</div>
+      <button type="button" class="btn btn-gold" data-save-course="${esc(c.id)}" style="width:100%;">이 코스 전체 내 코스에 담기</button>
+    </article>
+  `).join("");
+}
+
+let state = {
+  view: "explore",
+  region: "전체",
+  cat: "전체",
+  query: "",
+  modalId: null
+};
+
+function esc(s) {
+  return String(s || "").replace(/[&<>"']/g, c => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[c]));
+}
+
+function getFavSet() {
+  const s = new Set();
+  const p = MisikStore.prefix.fav;
+  MisikStore.keys().forEach(k => {
+    if (k && k.startsWith(p) && MisikStore.get(k) === "1") s.add(k.slice(p.length));
+  });
+  return s;
+}
+
+function getDoneSet() {
+  const s = new Set();
+  const p = MisikStore.prefix.done;
+  MisikStore.keys().forEach(k => {
+    if (k && k.startsWith(p) && MisikStore.get(k) === "1") s.add(k.slice(p.length));
+  });
+  return s;
+}
+
+function getCustomPlaces() {
+  const list = [];
+  const p = MisikStore.prefix.custom;
+  MisikStore.keys().forEach(k => {
+    if (k && k.startsWith(p)) {
+      try {
+        const obj = JSON.parse(MisikStore.get(k));
+        if (obj && obj.id) list.push(obj);
+      } catch (e) {}
+    }
+  });
+  return list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+}
+
+function allPlaces() {
+  return [...getCustomPlaces(), ...PLACES];
+}
+
+function makeArtSVG(type) {
+  if (type === "food") {
+    return `<svg viewBox="0 0 360 170" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs><linearGradient id="af" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FF7E5F"/><stop offset="60%" stop-color="#FFA95C"/><stop offset="100%" stop-color="#FFE49E"/></linearGradient></defs>
+      <rect width="360" height="170" fill="url(#af)"/>
+      <circle cx="290" cy="44" r="46" fill="#FFE6C0" opacity="0.22"/>
+      <ellipse cx="180" cy="112" rx="84" ry="26" fill="#FAF4EA"/>
+      <ellipse cx="180" cy="107" rx="70" ry="19" fill="#D48B45"/>
+      <path d="M140 76 Q146 62 140 50 M180 72 Q186 58 180 46 M220 76 Q226 62 220 50" stroke="#FFF4E0" stroke-width="3" fill="none" opacity="0.7" stroke-linecap="round"/>
+    </svg>`;
+  }
+  if (type === "cafe") {
+    return `<svg viewBox="0 0 360 170" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs><linearGradient id="ac" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#22B8CF"/><stop offset="65%" stop-color="#74DAE8"/><stop offset="100%" stop-color="#FFF2CC"/></linearGradient></defs>
+      <rect width="360" height="170" fill="url(#ac)"/>
+      <circle cx="80" cy="46" r="24" fill="#FFF0D4" opacity="0.8"/>
+      <rect x="132" y="76" width="96" height="58" rx="14" fill="#F5EFE6"/>
+      <path d="M228 86 h14 a12 12 0 0 1 0 24 h-14" fill="none" stroke="#F5EFE6" stroke-width="7"/>
+      <ellipse cx="180" cy="76" rx="48" ry="11" fill="#5D3C27"/>
+      <ellipse cx="180" cy="136" rx="74" ry="10" fill="#172A36" opacity="0.45"/>
+    </svg>`;
+  }
+  if (type === "hanok") {
+    return `<svg viewBox="0 0 360 170" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs><linearGradient id="ah" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4AB8E8"/><stop offset="62%" stop-color="#A6E3F5"/><stop offset="100%" stop-color="#FFECC7"/></linearGradient></defs>
+      <rect width="360" height="170" fill="url(#ah)"/>
+      <circle cx="280" cy="44" r="18" fill="#FFF4D8" opacity="0.88"/>
+      <path d="M40 108 Q180 86 320 108 L306 122 Q180 106 54 122Z" fill="#1D1F1D"/>
+      <rect x="78" y="120" width="204" height="50" fill="#EFE4D2"/>
+      <rect x="108" y="130" width="42" height="32" fill="#F3C87B"/>
+      <rect x="159" y="130" width="42" height="32" fill="#E8B968"/>
+      <rect x="210" y="130" width="42" height="32" fill="#F3C87B"/>
+    </svg>`;
+  }
+  if (type === "forest") {
+    return `<svg viewBox="0 0 360 170" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs><linearGradient id="afo" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2ECC8B"/><stop offset="62%" stop-color="#7CE0B0"/><stop offset="100%" stop-color="#EAF9E0"/></linearGradient></defs>
+      <rect width="360" height="170" fill="url(#afo)"/>
+      <polygon points="40,170 86,58 132,170" fill="#1E3F35"/>
+      <polygon points="118,170 178,42 238,170" fill="#152F28"/>
+      <polygon points="222,170 278,64 334,170" fill="#23473C"/>
+      <circle cx="80" cy="40" r="14" fill="#FBF2D7" opacity="0.8"/>
+    </svg>`;
+  }
+  if (type === "sunset") {
+    return `<svg viewBox="0 0 360 170" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs><linearGradient id="asu" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#FF6F91"/><stop offset="52%" stop-color="#FF9F68"/><stop offset="100%" stop-color="#FFE082"/></linearGradient></defs>
+      <rect width="360" height="170" fill="url(#asu)"/>
+      <circle cx="180" cy="108" r="30" fill="#FFE8BC" opacity="0.92"/>
+      <path d="M0 120 Q90 98 180 116 T360 110 V170 H0Z" fill="#221922"/>
+    </svg>`;
+  }
+  // ocean
+  return `<svg viewBox="0 0 360 170" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+    <defs><linearGradient id="ao" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#0EA5E9"/><stop offset="58%" stop-color="#56CCF2"/><stop offset="100%" stop-color="#D9F7FF"/></linearGradient></defs>
+    <rect width="360" height="170" fill="url(#ao)"/>
+    <circle cx="272" cy="64" r="20" fill="#FFE2B3" opacity="0.88"/>
+    <rect y="106" width="360" height="64" fill="#18B6CC"/>
+    <path d="M0 124 Q90 118 180 126 T360 122" stroke="#E8C794" stroke-width="2" opacity="0.45" fill="none"/>
+    <path d="M0 140 Q120 134 240 142 T360 138" stroke="#9AC4D6" stroke-width="1.5" opacity="0.35" fill="none"/>
+  </svg>`;
+}
+
+let toastTimer = null;
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
+}
+
+function catClass(cat) {
+  if (cat === "맛집") return "food";
+  if (cat === "카페·핫플") return "cafe";
+  return "spot";
+}
+
+function placeCardHTML(p, favs, dones) {
+  const isFav = favs.has(p.id);
+  const isDone = dones.has(p.id);
+  return `
+    <article class="place-card" data-open="${esc(p.id)}">
+      <div class="place-art">
+        ${makeArtSVG(p.art || "ocean")}
+        <span class="badge-cat ${catClass(p.cat)}">${esc(p.cat)}</span>
+        <span class="badge-source">${esc(p.source || (p.custom ? "직접 등록" : "지역 추천"))}</span>
+        <button type="button" class="fav-btn ${isFav ? "active" : ""}" data-fav="${esc(p.id)}" aria-label="찜하기">
+          <svg class="glyph"><use href="#glyph-heart"></use></svg>
+        </button>
+      </div>
+      <div class="place-body">
+        <div class="place-region">${esc(p.region)} · ${esc(p.city || "")}${isDone ? " · 방문완료" : ""}</div>
+        <h3 class="place-name">${esc(p.name)}</h3>
+        <p class="place-desc">${esc(p.desc)}</p>
+        <div class="tag-row">
+          ${(p.tags || []).slice(0, 3).map(t => `<span class="mini-tag">#${esc(t)}</span>`).join("")}
+        </div>
+      </div>
+    </article>
+  `;
+}
+
+function filteredPlaces() {
+  const q = state.query.trim().toLowerCase();
+  return allPlaces().filter(p => {
+    if (state.region !== "전체" && p.region !== state.region) return false;
+    if (state.cat !== "전체" && p.cat !== state.cat) return false;
+    if (q) {
+      const hay = `${p.name} ${p.region} ${p.city} ${p.cat} ${p.menu} ${p.desc} ${(p.tags||[]).join(" ")}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+}
+
+function renderRails() {
+  document.getElementById("regionRail").innerHTML = REGIONS.map(r =>
+    `<button type="button" class="chip ${state.region === r ? "active" : ""}" data-region="${esc(r)}">${esc(r)}</button>`
+  ).join("");
+  document.getElementById("catRail").innerHTML = CATS.map(c =>
+    `<button type="button" class="chip cat-chip ${state.cat === c ? "active" : ""}" data-cat="${esc(c)}">${esc(c)}</button>`
+  ).join("");
+}
+
+function renderExplore() {
+  const favs = getFavSet();
+  const dones = getDoneSet();
+  const list = filteredPlaces();
+  document.getElementById("listTitle").textContent = state.region === "전체" ? "전국 지역별 추천" : `${state.region} 추천`;
+  document.getElementById("listCount").textContent = `총 ${list.length}곳`;
+  const grid = document.getElementById("placeGrid");
+  if (!list.length) {
+    grid.innerHTML = `<div class="empty" style="grid-column:1/-1;">조건에 맞는 장소가 없어요. 검색어나 지역을 바꿔 보세요.</div>`;
+    return;
+  }
+  grid.innerHTML = list.map(p => placeCardHTML(p, favs, dones)).join("");
+}
+
+function renderSaved() {
+  const favs = getFavSet();
+  const dones = getDoneSet();
+  const badge = document.getElementById("navFavBadge");
+  if (favs.size > 0) {
+    badge.textContent = favs.size;
+    badge.classList.remove("hidden");
+  } else {
+    badge.classList.add("hidden");
+  }
+  const saved = allPlaces().filter(p => favs.has(p.id));
+  const grid = document.getElementById("savedGrid");
+  if (!saved.length) {
+    grid.innerHTML = `<div class="empty" style="grid-column:1/-1;">아직 담은 곳이 없어요. 하트를 눌러 나만의 전국 맛집·여행 코스를 만들어 보세요!</div>`;
+    return;
+  }
+  grid.innerHTML = saved.map(p => placeCardHTML(p, favs, dones)).join("");
+}
+
+function renderAtlas() {
+  const list = allPlaces();
+  const counts = {};
+  REGIONS.slice(1).forEach(r => counts[r] = 0);
+  list.forEach(p => { counts[p.region] = (counts[p.region] || 0) + 1; });
+  const max = Math.max(1, ...Object.values(counts));
+  document.getElementById("regionBars").innerHTML =
+    `<h3 style="font-family:var(--font-serif); margin:0 0 12px; font-size:17px;">권역별 수록 현황 (총 ${list.length + 1}곳 · 대문 포함)</h3>` +
+    REGIONS.slice(1).map(r => `
+      <div class="bar-row">
+        <div class="bar-label"><span>${esc(r)}</span><span>${counts[r]}곳</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:${Math.round((counts[r]/max)*100)}%"></div></div>
+      </div>
+    `).join("");
+}
+
+function renderRegPreview() {
+  const cat = document.getElementById("rCat").value;
+  const dummy = {
+    id: "__preview__",
+    name: document.getElementById("rName").value.trim() || "가게/명소 이름 미리보기",
+    region: document.getElementById("rRegion").value,
+    city: document.getElementById("rCity").value.trim() || "상세 지역",
+    cat,
+    source: "무료 등록",
+    desc: document.getElementById("rDesc").value.trim() || "작성하신 소개가 이렇게 카드 형태로 노출됩니다.",
+    tags: (document.getElementById("rMenu").value || "무료홍보,직접등록").split(",").map(s => s.trim()).filter(Boolean),
+    art: cat === "맛집" ? "food" : cat === "카페·핫플" ? "cafe" : "ocean"
+  };
+  document.getElementById("regPreview").innerHTML = placeCardHTML(dummy, new Set(), new Set());
+}
+
+function openModal(id) {
+  if (!id || id === "__preview__") return;
+  const p = allPlaces().find(x => x.id === id);
+  if (!p) return;
+  state.modalId = id;
+  const art = document.getElementById("modalArt");
+  const oldSvg = art.querySelector("svg.m-art");
+  if (oldSvg) oldSvg.remove();
+  const d = document.createElement("div");
+  d.innerHTML = makeArtSVG(p.art || "ocean");
+  const svg = d.firstChild;
+  svg.classList.add("m-art");
+  art.insertBefore(svg, art.firstChild);
+
+  document.getElementById("modalFavBtn").classList.toggle("active", getFavSet().has(id));
+  document.getElementById("modalRegion").textContent = `${p.region} · ${p.city || ""} · ${p.cat}`;
+  document.getElementById("modalName").textContent = p.name;
+  document.getElementById("modalDesc").textContent = p.desc;
+  document.getElementById("modalInfo").innerHTML = `
+    <div class="info-row"><span class="info-label">대표 특징</span><span>${esc(p.menu || "-")}</span></div>
+    <div class="info-row"><span class="info-label">위치 안내</span><span>${esc(p.addr || p.city || "-")}</span></div>
+    <div class="info-row"><span class="info-label">출처 기준</span><span>${esc(p.source || "지역 안내")}</span></div>
+  `;
+  document.getElementById("modalTags").innerHTML = (p.tags || []).map(t => `<span class="mini-tag">#${esc(t)}</span>`).join("");
+  document.getElementById("modalMapLink").href = `https://map.kakao.com/link/search/${encodeURIComponent(p.name)}`;
+
+  /* v2: 근처 직거래 숙소 (바로숙박 0%) — 포항·경주는 보문채펜션 30% 할인 연계 안내 */
+  const isPohangGj = p.region === "포항·경주";
+  document.getElementById("modalStayBlock").classList.toggle("is-bomunchae", isPohangGj);
+  document.getElementById("modalStayNote").textContent = isPohangGj
+    ? "포항·경주 숙소는 경주 보문채펜션과 연계됩니다. 마초마린 카페 5만 원 이상 현금 결제 영수증 지참 시 보문채펜션 현금 결제 30% 할인권(2027.06.30까지) · 바로숙박 0% 수수료 0원 직거래."
+    : "수수료 0원 직거래 숙소를 바로숙박 0%에서 확인해 보세요. 마초마린 카페 영수증 30% 할인 연계도 함께 안내합니다.";
+  document.getElementById("modalStayLink").href = MISIK_CONFIG.partners.barosukbakUrl;
+
+  const isDone = getDoneSet().has(id);
+  document.getElementById("modalDoneBtn").textContent = isDone ? "방문 완료 해제" : "방문 완료 체크";
+  document.getElementById("customDelWrap").classList.toggle("hidden", !p.custom);
+  document.getElementById("delConfirmRow").classList.add("hidden");
+  document.getElementById("detailOverlay").classList.add("open");
+}
+
+function closeModal() {
+  document.getElementById("detailOverlay").classList.remove("open");
+  state.modalId = null;
+}
+
+function toggleFav(id) {
+  const k = MisikStore.prefix.fav + id;
+  if (MisikStore.get(k) === "1") {
+    MisikStore.remove(k);
+    showToast("내 코스에서 뺐어요");
+  } else {
+    MisikStore.set(k, "1");
+    showToast("내 코스에 담았어요");
+  }
+  renderExplore();
+  renderSaved();
+  if (state.modalId === id) {
+    document.getElementById("modalFavBtn").classList.toggle("active", getFavSet().has(id));
+  }
+}
+
+function switchView(v) {
+  state.view = v;
+  document.querySelectorAll(".view").forEach(el => el.classList.remove("active"));
+  document.getElementById("view-" + v).classList.add("active");
+  document.querySelectorAll(".nav-btn, .dnav-btn").forEach(b => b.classList.toggle("active", b.dataset.view === v));
+  if (v === "courses") renderCourses();
+  if (v === "saved") renderSaved();
+  if (v === "atlas") renderAtlas();
+  if (v === "register") renderRegPreview();
+renderCourses();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+
+document.getElementById("shareAppBtn").addEventListener("click", async () => {
+  const shareData = {
+    title: "미식한바퀴 · 전국 맛집·핫플·명소 & 여행 코스",
+    text: "마초마린 카페가 대문으로 걸린 전국 맛집·핫플·명소 무료 가이드, 미식한바퀴를 둘러보세요!",
+    url: location.href.startsWith("http") ? location.href : undefined
+  };
+  if (navigator.share) {
+    try { await navigator.share(shareData); return; } catch (e) {}
+  }
+  showToast("브라우저 주소창의 링크를 복사해 공유해 주세요!");
+});
+
+// Events
+document.getElementById("qInput").addEventListener("input", e => {
+  state.query = e.target.value;
+  renderExplore();
+});
+
+document.body.addEventListener("click", e => {
+  const r = e.target.closest("[data-region]");
+  if (r) { state.region = r.dataset.region; renderRails(); renderExplore(); return; }
+  const c = e.target.closest("[data-cat]");
+  if (c) { state.cat = c.dataset.cat; renderRails(); renderExplore(); return; }
+  const f = e.target.closest("[data-fav]");
+  if (f) { e.stopPropagation(); toggleFav(f.dataset.fav); return; }
+  const o = e.target.closest("[data-open]");
+  if (o) { openModal(o.dataset.open); return; }
+    const cr = e.target.closest("[data-cregion]");
+  if (cr) { courseRegion = cr.dataset.cregion; renderCourses(); return; }
+  const sc = e.target.closest("[data-save-course]");
+  if (sc) {
+    const course = COURSES.find(x => x.id === sc.dataset.saveCourse);
+    if (course) {
+      let added = 0;
+      course.placeIds.forEach(pid => {
+        if (MisikStore.get(MisikStore.prefix.fav + pid) !== "1") {
+          MisikStore.set(MisikStore.prefix.fav + pid, "1");
+          added++;
+        }
+      });
+      renderExplore();
+      renderSaved();
+      showToast(added > 0 ? `"${course.region}" 코스 ${added}곳을 내 코스에 담았어요!` : "이미 내 코스에 모두 담겨 있어요!");
+    }
+    return;
+  }
+  const dv = e.target.closest("[data-view]");
+  if (dv && !dv.classList.contains("nav-btn") && !dv.classList.contains("dnav-btn")) {
+    switchView(dv.dataset.view);
+    return;
+  }
+  const n = e.target.closest(".nav-btn, .dnav-btn");
+  if (n) { switchView(n.dataset.view); return; }
+});
+
+document.getElementById("closeModalBtn").addEventListener("click", closeModal);
+document.getElementById("detailOverlay").addEventListener("click", e => {
+  if (e.target.id === "detailOverlay") closeModal();
+});
+document.getElementById("modalFavBtn").addEventListener("click", () => {
+  if (state.modalId) toggleFav(state.modalId);
+});
+document.getElementById("modalDoneBtn").addEventListener("click", () => {
+  if (!state.modalId) return;
+  const k = MisikStore.prefix.done + state.modalId;
+  if (MisikStore.get(k) === "1") {
+    MisikStore.remove(k);
+    showToast("방문 완료를 해제했어요");
+  } else {
+    MisikStore.set(k, "1");
+    showToast("방문 완료로 표시했어요!");
+  }
+  document.getElementById("modalDoneBtn").textContent = getDoneSet().has(state.modalId) ? "방문 완료 해제" : "방문 완료 체크";
+  renderExplore();
+  renderSaved();
+});
+
+document.getElementById("delStartBtn").addEventListener("click", () => {
+  document.getElementById("delConfirmRow").classList.remove("hidden");
+});
+document.getElementById("delCancelBtn").addEventListener("click", () => {
+  document.getElementById("delConfirmRow").classList.add("hidden");
+});
+document.getElementById("delYesBtn").addEventListener("click", () => {
+  if (!state.modalId) return;
+  MisikStore.removeCustomPlace(state.modalId);
+  MisikStore.remove(MisikStore.prefix.fav + state.modalId);
+  MisikStore.remove(MisikStore.prefix.done + state.modalId);
+  closeModal();
+  renderExplore();
+  renderSaved();
+  renderAtlas();
+  showToast("등록한 항목을 삭제했어요");
+});
+
+["rName", "rRegion", "rCat", "rCity", "rMenu", "rDesc"].forEach(id => {
+  document.getElementById(id).addEventListener("input", renderRegPreview);
+  document.getElementById(id).addEventListener("change", renderRegPreview);
+});
+
+document.getElementById("regForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const name = document.getElementById("rName").value.trim();
+  const desc = document.getElementById("rDesc").value.trim();
+  if (!name || !desc) {
+    showToast("이름과 한 줄 소개를 입력해 주세요");
+    return;
+  }
+  const cat = document.getElementById("rCat").value;
+  const id = "c" + Date.now();
+  const item = {
+    id,
+    name,
+    region: document.getElementById("rRegion").value,
+    city: document.getElementById("rCity").value.trim() || "직접 등록",
+    cat,
+    source: "무료 등록",
+    menu: document.getElementById("rMenu").value.trim() || "-",
+    addr: document.getElementById("rAddr").value.trim() || "-",
+    desc,
+    tags: (document.getElementById("rMenu").value || "무료홍보,추천").split(",").map(s => s.trim()).filter(Boolean),
+    art: cat === "맛집" ? "food" : cat === "카페·핫플" ? "cafe" : "ocean",
+    custom: true,
+    createdAt: Date.now()
+  };
+  MisikStore.saveCustomPlace(item);
+  document.getElementById("regForm").reset();
+  renderRegPreview();
+  renderExplore();
+  renderAtlas();
+  switchView("explore");
+  showToast(`"${name}" 무료 등록 완료!`);
+});
+
+/* v2: PWA 설치 버튼 (기본 탑재 원칙) */
+let deferredInstallPrompt = null;
+window.addEventListener("beforeinstallprompt", e => {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+});
+document.getElementById("pwaInstallBtn").addEventListener("click", () => {
+  if (deferredInstallPrompt) {
+    try { deferredInstallPrompt.prompt(); deferredInstallPrompt = null; return; } catch (err) {}
+  }
+  document.getElementById("installOverlay").classList.add("open");
+});
+document.getElementById("closeInstallBtn").addEventListener("click", () => {
+  document.getElementById("installOverlay").classList.remove("open");
+});
+document.getElementById("installOverlay").addEventListener("click", e => {
+  if (e.target.id === "installOverlay") document.getElementById("installOverlay").classList.remove("open");
+});
+window.addEventListener("appinstalled", () => showToast("홈 화면에 설치했어요"));
+
+/* ESC로 상세/설치 시트 닫기 */
+document.addEventListener("keydown", e => {
+  if (e.key !== "Escape") return;
+  const install = document.getElementById("installOverlay");
+  if (install.classList.contains("open")) install.classList.remove("open");
+  if (document.getElementById("detailOverlay").classList.contains("open")) closeModal();
+});
+
+renderStayBanners();
+renderRails();
+renderExplore();
+renderSaved();
+renderAtlas();
+renderRegPreview();
+renderCourses();
+</script>
+<script src="/shared/db-tracker.js" defer data-site="misik-hanbakwi"></script>
+<script>
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js').catch(function () {}); });
+}
+</script>
+</body>
+</html>
