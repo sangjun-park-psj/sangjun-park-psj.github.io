@@ -2450,7 +2450,7 @@ html { scroll-behavior: smooth; }
 }
 
 /* 3) 모바일 대표 배너 — viewBox(400×150)와 같은 비율로 높이를 잡아
-      한옥 지붕·벽·마당이 잘리지 않게 한다 */
+      지붕·벽·마당이 잘리지 않게 한다 */
 @media (max-width: 759px) {
   .sig-visual { height: auto; aspect-ratio: 400 / 150; }
 }
@@ -2547,7 +2547,7 @@ html { scroll-behavior: smooth; }
       <div class="search-grid">
         <div class="search-field">
           <label for="qInput"><svg class="glyph" style="width:13px;height:13px"><use href="#glyph-search"></use></svg> 숙소명 · 지역 · 키워드</label>
-          <input id="qInput" type="search" placeholder="예: 경주 한옥, 풀빌라, 포항 바다">
+          <input id="qInput" type="search" placeholder="예: 경주 가족펜션, 풀빌라, 포항 바다">
         </div>
         <div class="search-field">
           <label for="regionSelect"><svg class="glyph" style="width:13px;height:13px"><use href="#glyph-map-pin"></use></svg> 여행지</label>
@@ -2593,9 +2593,9 @@ html { scroll-behavior: smooth; }
       <article class="sig-card" data-open="bomunchae">
         <div class="sig-visual" id="sigVisual"></div>
         <div class="sig-body">
-          <div class="sig-kicker">에디터 픽 #1 · 경주 천북면 · 독채 프라이빗 펜션</div>
+          <div class="sig-kicker">에디터 픽 #1 · 경주 천북면 · 복층·원룸형 가족·단체형 펜션</div>
           <h3 class="sig-title">경주 보문채펜션</h3>
-          <p class="sig-desc">보문호 인근 천북면, 숲과 정원에 둘러싸인 한옥 독채 힐링 스테이. 스파·개별 바비큐·불멍으로 가족·단체가 온전히 쉬어갑니다(예시 데이터).</p>
+          <p class="sig-desc">보문호 인근 천북면, 복층·원룸형 최대 6인 가족·단체형 펜션. 사계절 실내 대형 난로 숯불 바베큐장·무료 불멍과 공중분무식 새싹인삼 재배동 관람이 있고, 야외 공용 수영장은 하절기(5/30~10/31)에 운영합니다(예시 데이터).</p>
           <div class="sig-trust" id="sigTrust"></div>
           <div class="sig-meta" id="sigMeta"></div>
           <div class="sig-price-row" id="sigPrice"></div>
@@ -2708,6 +2708,7 @@ html { scroll-behavior: smooth; }
             <select id="hCat">
               <option value="오션뷰">오션뷰</option>
               <option value="독채풀빌라">독채풀빌라</option>
+              <option value="가족펜션">가족펜션</option>
               <option value="한옥스테이">한옥스테이</option>
               <option value="스파·노천탕">스파·노천탕</option>
               <option value="감성펜션">감성펜션</option>
@@ -3157,7 +3158,7 @@ const BaroStore = (() => {
 /* --------------------------------------------------------------------------
    2) 상수 · 예시 데이터
    -------------------------------------------------------------------------- */
-const CATEGORIES = ["전체", "오션뷰", "독채풀빌라", "한옥스테이", "스파·노천탕", "감성펜션", "반려견동반"];
+const CATEGORIES = ["전체", "오션뷰", "독채풀빌라", "가족펜션", "스파·노천탕", "감성펜션", "반려견동반"];
 const AMENITY_OPTIONS = ["무료주차", "와이파이", "개별바비큐", "수영장", "스파·욕조", "조식제공", "오션뷰", "반려견동반", "불멍존"];
 const DOW_KO = ["일", "월", "화", "수", "목", "금", "토"];
 const DAY_TYPE = {
@@ -3218,31 +3219,30 @@ const SAMPLE_STAYS = [
     area: "천북면",
     pinned: true,
     signature: true,
-    cat: "한옥스테이",
-    price: 165000,
-    rates: { weekday: 165000, weekend: 198000, peak: 231000 },
-    maxGuests: 8,
+    cat: "가족펜션",
+    price: 99000,
+    rates: { weekday: 99000, weekend: 169000, peak: 119000 },
+    maxGuests: 6,
     rating: 4.9,
     reviewCount: 128,
     phone: "",
-    mood: "hanok",
+    mood: "forest",
     featured: true,
     depositRate: 20,
     policyId: "standard",
     contact: { sms: true, call: true, kakao: false },
     kakao: "",
-    trust: { businessReg: true, licenseType: "농어촌민박업", licenseVerified: true, siteVerified: true, sample: true },
-    desc: "경주 천북면 보문호 인근, 숲과 정원에 둘러싸인 한옥 독채 프라이빗 펜션. 스파·개별 바비큐·불멍으로 가족·단체가 온전히 쉬어가는 힐링 스테이(예시).",
-    amenities: ["무료주차", "와이파이", "개별바비큐", "스파·욕조", "불멍존", "조식제공"],
+    trust: { businessReg: true, licenseType: "숙박업·민박업", licenseVerified: true, siteVerified: true, sample: true },
+    desc: "경북 경주시 천북면 천북남로 516-595, 보문호 인근의 복층·원룸형 최대 6인 가족·단체형 펜션. 사계절 실내 대형 난로 숯불 바베큐장(4인 기준 30,000원·17~23시), 무료 불멍(18~22시), 공중분무식 새싹인삼 재배동 관람이 있고, 야외 공용 수영장(8m×30m)은 하절기(5/30~10/31)에 운영합니다. 입실 15:00·퇴실 11:00. 포항 마초마린 카페 5만 원 이상 현금 결제 영수증 지참 시 현금 결제 30% 할인권(~2027.06.30)도 드립니다. 요금은 2026년 12월 실시간 예약창 기준 참고가(평일 원룸형 99,000원~·토요일 169,000원~·12/24 119,000원~)로 날짜·객실에 따라 변동될 수 있으며, 공식 홈페이지는 storyingps.kr입니다(예시 데이터).",
+    amenities: ["무료주차", "와이파이", "실내 숯불 바베큐장", "무료 불멍", "야외 공용 수영장(하절기 5/30~10/31)", "새싹인삼 재배동 관람"],
     rooms: [
-      { name: "사랑채 · 온돌/침대", spec: "기준 2인 / 최대 4인 · 체크인 15:00", price: 165000 },
-      { name: "안채 · 마당 독채", spec: "기준 4인 / 최대 6인 · 개별 바비큐", price: 245000 },
-      { name: "별채 · 스파 독채", spec: "기준 4인 / 최대 8인 · 스파·바비큐", price: 320000 }
+      { name: "원룸형", spec: "원룸형 객실 · 평일 99,000원~ · 입실 15:00 · 퇴실 11:00", price: 99000 },
+      { name: "복층형", spec: "복층 객실 · 최대 6인 가족·단체 · 입실 15:00 · 퇴실 11:00", price: 99000 }
     ],
     reviews: [
-      { author: "김*연", date: "예시 후기", score: "5.0", text: "마당이 넓고 조용해서 부모님이 정말 좋아하셨어요. 사장님과 바로 소통하니 안내가 깔끔했어요." },
-      { author: "이*훈", date: "예시 후기", score: "4.9", text: "보문호 산책하기 딱 좋고 직거래라 확실히 부담이 적네요." },
-      { author: "최*림", date: "예시 후기", score: "5.0", text: "가족 단체로 독채 전체를 써서 아이들이 마음껏 뛰어놀았어요. 스파까지 있어 겨울 여행으로 딱이었습니다." }
+      { author: "김*연", date: "예시 후기", score: "5.0", text: "복층 객실이 넓어서 가족 6명이 함께 쓰기 좋았어요. 사장님과 바로 소통하니 안내가 깔끔했고요." },
+      { author: "이*훈", date: "예시 후기", score: "4.9", text: "실내 대형 난로 숯불 바베큐장이라 날씨와 상관없이 바베큐를 즐겼어요. 보문호 산책도 가깝고요." },
+      { author: "최*림", date: "예시 후기", score: "5.0", text: "저녁에 무료 불멍 하면서 아이도 부모님도 정말 좋아하셨어요. 직거래라 부담도 적었습니다." }
     ]
   },
   {
@@ -3734,7 +3734,8 @@ function getFilteredStays() {
   const q = state.query.trim().toLowerCase();
   const nights = getNights();
   let list = getAllStays().filter(s => {
-    if (s.pinned) return false; // 대표 고정 숙소는 최상단 배너에 항상 따로 노출
+    /* 대표 고정 숙소는 기본 목록에서 중복을 빼되, 같은 테마 칩을 골랐을 때는 함께 보여 준다 */
+    if (s.pinned && state.cat !== s.cat) return false;
     if (state.cat !== "전체" && s.cat !== state.cat) return false;
     if (state.region !== "전체" && s.region !== state.region) return false;
     if (s.maxGuests < state.guests) return false;
@@ -3812,38 +3813,40 @@ function renderCategories() {
 const PINNED_STAY_ID = "bomunchae";
 /* 대표 배너 전용 파노라마 일러스트 — viewBox 400×150(비율 2.67:1).
    모바일(가로 100%·aspect-ratio 400/150)과 데스크톱(좌측 46% 패널) 모두에서
-   한옥 지붕·벽·마당이 잘리지 않도록 핵심 그림을 x 86~314, y 8~146 안에 배치했습니다. */
+   지붕·벽·마당·달이 잘리지 않도록 핵심 그림을 x 86~314, y 8~146 안에 배치했습니다.
+   경주 보문채펜션(복층·원룸형 가족·단체형 펜션) — 실내 숯불 바베큐장과 불멍 화로, 정원을 담았습니다. */
 function buildSignatureScene() {
-  return `<svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="경주 보문채펜션 한옥 독채 일러스트">
+  return `<svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="경주 보문채펜션 복층 펜션과 정원 일러스트">
     <defs>
       <linearGradient id="sigSkyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2C3E3B"/><stop offset="58%" stop-color="#C8B89E"/><stop offset="100%" stop-color="#F0E5D1"/></linearGradient>
       <linearGradient id="sigGroundG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2C3934"/><stop offset="100%" stop-color="#1A231F"/></linearGradient>
     </defs>
     <rect width="400" height="150" fill="url(#sigSkyG)"/>
-    <circle cx="276" cy="34" r="22" fill="#FFF3D6" opacity="0.14"/>
-    <circle id="sigMoon" cx="276" cy="34" r="13" fill="#FFF3D6" opacity="0.86"/>
+    <circle cx="286" cy="34" r="22" fill="#FFF3D6" opacity="0.14"/>
+    <circle id="sigMoon" cx="286" cy="34" r="12" fill="#FFF3D6" opacity="0.86"/>
     <path d="M0 96 Q70 74 140 90 T280 82 T400 90 V150 H0Z" fill="#6B766D" opacity="0.5"/>
     <path d="M0 106 Q90 90 180 102 T400 98 V150 H0Z" fill="#3C4A44" opacity="0.72"/>
-    <rect id="sigWall" x="114" y="95" width="172" height="39" fill="#EFE4D2"/>
-    <rect x="114" y="95" width="172" height="5" fill="#5A4634"/>
-    <path id="sigRoof" d="M90 91 Q200 62 310 91 L298 105 Q200 81 102 105Z" fill="#1E201E"/>
-    <path d="M90 91 Q200 62 310 91" fill="none" stroke="#3D403C" stroke-width="1.8" stroke-linecap="round"/>
-    <rect x="126" y="107" width="38" height="22" rx="2" fill="#D6BA8A"/>
-    <rect x="181" y="107" width="38" height="22" rx="2" fill="#D6BA8A"/>
-    <rect x="236" y="107" width="38" height="22" rx="2" fill="#CBB084"/>
-    <path d="M126 118 H164 M145 107 V129 M181 118 H219 M200 107 V129 M236 118 H274 M255 107 V129" stroke="#6A513B" stroke-width="1.8"/>
-    <rect x="106" y="133" width="188" height="4" fill="#5A4634"/>
-    <rect id="sigGround" x="0" y="137" width="400" height="13" fill="url(#sigGroundG)"/>
-    <ellipse cx="146" cy="144" rx="12" ry="2.6" fill="#8A958C" opacity="0.5"/>
-    <ellipse cx="210" cy="145" rx="15" ry="2.8" fill="#8A958C" opacity="0.42"/>
-    <ellipse cx="272" cy="144" rx="11" ry="2.4" fill="#8A958C" opacity="0.45"/>
-    <path d="M38 138 Q50 102 64 86 Q56 110 80 100" stroke="#18221F" stroke-width="5" fill="none" stroke-linecap="round"/>
-    <ellipse cx="62" cy="84" rx="24" ry="10" fill="#1E2E27"/>
-    <circle cx="338" cy="121" r="14" fill="#1E2E27"/>
-    <circle cx="352" cy="127" r="9" fill="#253A31"/>
-    <path d="M338 135 V143" stroke="#18221F" stroke-width="3" stroke-linecap="round"/>
-    <path d="M20 143 Q60 132 100 140" stroke="#9AA69C" stroke-width="1.4" opacity="0.35" fill="none"/>
-    <path d="M300 143 Q340 134 382 141" stroke="#9AA69C" stroke-width="1.4" opacity="0.3" fill="none"/>
+    <rect id="sigWall" x="116" y="88" width="168" height="46" fill="#EFE4D2"/>
+    <rect x="116" y="88" width="168" height="4" fill="#5A4634"/>
+    <path id="sigRoof" d="M100 90 L200 54 L300 90 L292 100 L200 66 L108 100 Z" fill="#2A2E2C"/>
+    <rect x="128" y="96" width="34" height="18" rx="2" fill="#F2C678"/>
+    <rect x="183" y="96" width="34" height="18" rx="2" fill="#F2C678"/>
+    <rect x="238" y="96" width="34" height="18" rx="2" fill="#E7B968"/>
+    <path d="M128 114 V128 M162 96 V114 M183 114 V128 M217 96 V114 M238 114 V128 M272 96 V114" stroke="#6A513B" stroke-width="1.6"/>
+    <rect x="186" y="114" width="28" height="20" rx="2" fill="#6A513B"/>
+    <rect x="116" y="130" width="168" height="4" fill="#5A4634"/>
+    <rect id="sigGround" x="0" y="134" width="400" height="16" fill="url(#sigGroundG)"/>
+    <ellipse cx="200" cy="141" rx="15" ry="3" fill="#1B2420"/>
+    <ellipse cx="200" cy="139" rx="6" ry="3" fill="#E88642" opacity="0.9"/>
+    <circle cx="187" cy="141" r="4" fill="#7C8A80" opacity="0.6"/>
+    <circle cx="213" cy="141" r="4" fill="#7C8A80" opacity="0.6"/>
+    <path d="M44 136 Q56 100 70 84 Q62 108 86 98" stroke="#18221F" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <ellipse cx="68" cy="82" rx="24" ry="10" fill="#1E2E27"/>
+    <circle cx="338" cy="116" r="14" fill="#1E2E27"/>
+    <circle cx="352" cy="122" r="9" fill="#253A31"/>
+    <path d="M338 130 V140" stroke="#18221F" stroke-width="3" stroke-linecap="round"/>
+    <path d="M20 141 Q60 130 100 138" stroke="#9AA69C" stroke-width="1.4" opacity="0.35" fill="none"/>
+    <path d="M300 141 Q340 132 382 139" stroke="#9AA69C" stroke-width="1.4" opacity="0.3" fill="none"/>
   </svg>`;
 }
 
@@ -3905,7 +3908,10 @@ function renderStayGrid() {
   const favs = getFavSet();
   const nights = getNights();
   const list = getFilteredStays();
-  document.getElementById("resultCount").innerHTML = `대표 고정 1곳 + 일반 <strong>${list.length}</strong>곳 · ${nights}박 · ${state.guests}명 기준`;
+  const pinnedInList = list.some(s => s.pinned);
+  document.getElementById("resultCount").innerHTML = pinnedInList
+    ? `대표 고정 포함 <strong>${list.length}</strong>곳 · ${nights}박 · ${state.guests}명 기준`
+    : `대표 고정 1곳 + 일반 <strong>${list.length}</strong>곳 · ${nights}박 · ${state.guests}명 기준`;
 
   const grid = document.getElementById("stayGrid");
   if (!list.length) {
