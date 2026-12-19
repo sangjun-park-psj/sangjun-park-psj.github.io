@@ -1,0 +1,2484 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>이웃마루 · 포항·경주 무료 직거래·동네생활</title>
+<meta name="description" content="포항·경주 우리 동네 이웃과 나누는 0원 직거래·동네생활! 흥해·양덕·영일대·황리단·보문 등 포항·경주 51개 전 읍·면·동 중고나눔, 동네생활 소식, 동네가게 정보를 수수료 0원으로 만나보세요.">
+<meta name="keywords" content="포항 중고거래, 경주 중고거래, 포항 무료나눔, 경주 무료나눔, 흥해 중고, 황리단 동네생활, 포항 동네가게, 마초마린 카페, 이웃마루">
+<meta name="theme-color" content="#E8610E">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="대한민국 무료 플랫폼 허브">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="이웃마루 · 포항·경주 무료 직거래·동네생활">
+<meta property="og:url" content="https://sangjun-park-psj.github.io/iutmaru/">
+<meta property="og:image" content="https://sangjun-park-psj.github.io/iutmaru/icon-512.png">
+<meta property="og:description" content="걸어서 10분, 같은 동네 이웃과 나누는 0원 직거래! 포항·경주 51개 전 읍·면·동 중고·나눔, 동네생활, 동네가게를 한곳에서. 이웃마루 v2.0.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="이웃마루 · 포항·경주 무료 직거래·동네생활">
+<meta name="twitter:description" content="포항·경주 우리 동네 이웃과 나누는 0원 직거래·동네생활 플랫폼. 이웃마루 v2.0.">
+<meta name="application-name" content="이웃마루">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="이웃마루">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>
+(function(){try{var t=localStorage.getItem("dn_theme");if(!t){t=(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","light");}})();
+</script>
+<style>
+/* ==========================================================================
+   이웃마루 v2.0 — 라이브 (로컬 저장 기반 무료 안내 서비스)
+   따뜻한 오렌지 + 크림 화이트 + 신뢰 틸 · 한 단계 세련된 동네 커뮤니티
+   ========================================================================== */
+:root{
+  --bg:#FBF8F4;
+  --bg-2:#F5EDE3;
+  --surface:#FFFFFF;
+  --surface-2:#FCF7F0;
+  --ink:#241811;
+  --ink-2:#5A4739;
+  --ink-3:#8B7666;
+  --line:rgba(64,34,10,.09);
+  --line-strong:rgba(64,34,10,.17);
+  --accent:#EE641A;
+  --accent-strong:#C24E0A;
+  --accent-soft:#FDEEDF;
+  --teal:#0D8F86;
+  --teal-strong:#0A6F68;
+  --teal-soft:#DDF2EF;
+  --gold:#D49B3B;
+  --gold-strong:#A2701C;
+  --gold-soft:#FBF0D9;
+  --rose:#DC4559;
+  --rose-soft:#FCE7EA;
+  --blue:#3F6FC4;
+  --blue-soft:#E9F0FC;
+  --green:#2F7D3B;
+  --green-soft:#E7F4E4;
+  --shadow-sm:0 1px 2px rgba(64,34,10,.04),0 4px 14px -6px rgba(64,34,10,.10);
+  --shadow:0 4px 10px rgba(64,34,10,.05),0 18px 40px -18px rgba(64,34,10,.22);
+  --shadow-lg:0 28px 64px -22px rgba(50,22,4,.42);
+  --r-lg:24px;
+  --r:18px;
+  --r-sm:12px;
+  --font-display:"Hahmlet","Noto Serif KR","Nanum Myeongjo",Georgia,"Times New Roman",serif;
+  --font-body:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+}
+html[data-theme="dark"]{
+  --bg:#15100C;
+  --bg-2:#1B1410;
+  --surface:#211812;
+  --surface-2:#291E16;
+  --ink:#F6EEE6;
+  --ink-2:#C6B4A5;
+  --ink-3:#988270;
+  --line:rgba(255,255,255,.08);
+  --line-strong:rgba(255,255,255,.17);
+  --accent:#FF8A45;
+  --accent-strong:#FFA66E;
+  --accent-soft:rgba(255,138,69,.14);
+  --teal:#4CC7BD;
+  --teal-strong:#7CDAD2;
+  --teal-soft:rgba(76,199,189,.14);
+  --gold:#E4B05C;
+  --gold-strong:#EFC77E;
+  --gold-soft:rgba(228,176,92,.14);
+  --rose:#F47C8D;
+  --rose-soft:rgba(244,124,141,.14);
+  --blue:#8FB0EA;
+  --blue-soft:rgba(143,176,234,.14);
+  --green:#7FCB8B;
+  --green-soft:rgba(127,203,139,.14);
+  --shadow-sm:0 2px 10px rgba(0,0,0,.32);
+  --shadow:0 16px 38px -16px rgba(0,0,0,.62);
+  --shadow-lg:0 30px 64px -20px rgba(0,0,0,.72);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html{scroll-behavior:smooth;}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}
+body{padding-bottom:calc(86px + env(safe-area-inset-bottom));background-image:radial-gradient(820px 360px at 100% 0%,rgba(238,100,26,.06),transparent 62%),radial-gradient(700px 400px at 0% 46%,rgba(13,143,134,.05),transparent 60%);background-repeat:no-repeat;}
+html[data-theme="dark"] body{background-image:radial-gradient(820px 360px at 100% 0%,rgba(255,138,69,.05),transparent 62%),radial-gradient(700px 400px at 0% 46%,rgba(76,199,189,.04),transparent 60%);}
+button,input,select,textarea{font-family:inherit;color:inherit;}
+button{cursor:pointer;}
+a{color:inherit;}
+img,svg{max-width:100%;}
+.glyph{width:20px;height:20px;display:inline-block;flex-shrink:0;vertical-align:middle;}
+.hidden{display:none !important;}
+.muted-note{font-size:12px;color:var(--ink-3);line-height:1.55;}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px;min-width:0;}
+@media(min-width:768px){.wrap{padding:0 30px;}}
+
+/* ===== Header ===== */
+.site-header{
+  position:relative;overflow:hidden;color:#FFFFFF;padding:12px 0 0;
+  background:
+    radial-gradient(720px 300px at 90% -20%,rgba(255,222,150,.42),transparent 60%),
+    radial-gradient(560px 320px at 2% 122%,rgba(13,143,134,.36),transparent 62%),
+    linear-gradient(150deg,#C94807 0%,#E8610E 46%,#F18125 82%,#E9761C 100%);
+  border-bottom:1px solid rgba(255,222,150,.35);
+}
+.site-header::before{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.45;
+  background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
+  background-size:46px 46px;mask-image:linear-gradient(180deg,#000,transparent 80%);
+  -webkit-mask-image:linear-gradient(180deg,#000,transparent 80%);
+}
+.site-header::after{
+  content:"";position:absolute;right:-80px;top:-110px;width:320px;height:320px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(255,255,255,.30),rgba(255,255,255,0) 68%);
+}
+html[data-theme="dark"] .site-header{
+  background:
+    radial-gradient(720px 300px at 90% -20%,rgba(255,200,110,.26),transparent 60%),
+    radial-gradient(560px 320px at 2% 122%,rgba(30,150,140,.30),transparent 62%),
+    linear-gradient(150deg,#3A1503 0%,#6E2A06 48%,#8A3D0B 100%);
+}
+.topbar{position:relative;z-index:3;display:flex;align-items:center;gap:8px;padding-bottom:12px;flex-wrap:wrap;}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:#FFFFFF;min-width:0;}
+.brand-logo{width:36px;height:36px;flex-shrink:0;display:block;filter:drop-shadow(0 4px 10px rgba(90,30,0,.35));}
+.brand-title{font-family:var(--font-display);font-size:19px;font-weight:700;letter-spacing:-.01em;color:#FFFFFF;white-space:nowrap;}
+.brand-pill{font-size:10.5px;font-weight:800;letter-spacing:.02em;color:#5A2600;background:linear-gradient(135deg,#FFF3C4,#FFD35E);padding:3px 9px;border-radius:999px;white-space:nowrap;box-shadow:0 3px 10px rgba(90,30,0,.22);}
+.desktop-nav{display:none;align-items:center;gap:2px;margin-left:12px;}
+@media(min-width:1040px){.desktop-nav{display:flex;}}
+.dnav-btn{border:none;background:transparent;color:rgba(255,255,255,.86);font-size:13px;font-weight:700;padding:8px 12px;border-radius:999px;white-space:nowrap;text-decoration:none;transition:background .15s ease,color .15s ease;}
+.dnav-btn:hover{background:rgba(255,255,255,.14);color:#FFFFFF;}
+.dnav-btn.active{background:rgba(255,255,255,.24);color:#FFFFFF;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4);}
+.top-actions{display:flex;align-items:center;gap:6px;margin-left:auto;}
+.hub-link{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:800;color:#B04505;background:#FFFFFF;border-radius:999px;padding:8px 12px;text-decoration:none;white-space:nowrap;box-shadow:0 4px 12px rgba(90,30,0,.22);transition:background .15s ease;}
+.hub-link:hover{background:#FFF4E6;}
+.hub-link .hl-short{display:inline;}
+.hub-link .hl-full{display:none;}
+@media(min-width:760px){.hub-link .hl-short{display:none;}.hub-link .hl-full{display:inline;}}
+.icon-btn{width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.30);background:rgba(255,255,255,.12);color:#FFFFFF;display:inline-flex;align-items:center;justify-content:center;transition:background .15s ease;}
+.icon-btn:hover{background:rgba(255,255,255,.24);}
+.icon-btn .glyph{width:17px;height:17px;}
+.install-btn{display:inline-flex;align-items:center;gap:5px;height:36px;padding:0 13px;border-radius:999px;border:1px solid rgba(255,255,255,.55);background:rgba(255,255,255,.94);color:#B04505;font-size:12.5px;font-weight:800;white-space:nowrap;box-shadow:0 6px 16px -6px rgba(90,30,0,.4);transition:filter .15s ease,transform .12s ease;}
+.install-btn:hover{filter:brightness(1.03);}
+.install-btn:active{transform:scale(.97);}
+.install-btn .glyph{width:15px;height:15px;}
+.share-btn{height:36px;padding:0 12px;border-radius:999px;border:1px solid rgba(255,255,255,.30);background:rgba(255,255,255,.12);color:#FFFFFF;font-size:12px;font-weight:700;white-space:nowrap;transition:background .15s ease;}
+.share-btn:hover{background:rgba(255,255,255,.24);}
+@media(max-width:640px){.share-btn{display:none;}.brand-pill{display:none;}.brand-title{font-size:17px;}.brand-logo{width:32px;height:32px;}}
+@media(max-width:380px){.brand-title{font-size:16px;}.install-btn{padding:0 10px;font-size:12px;}.hub-link{padding:7px 10px;}}
+
+.hero-headline{position:relative;z-index:2;padding:6px 0 24px;}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;letter-spacing:.05em;color:#FFE9B0;background:rgba(255,255,255,.12);border:1px solid rgba(255,233,176,.45);padding:5px 11px;border-radius:999px;margin-bottom:11px;}
+.hero-title{font-family:var(--font-display);font-size:clamp(24px,4.2vw,37px);line-height:1.24;font-weight:700;margin:0 0 10px;letter-spacing:-.02em;color:#FFFFFF;}
+.hero-title em{font-style:normal;color:#FFE9A8;background:linear-gradient(180deg,transparent 62%,rgba(255,222,120,.25) 62%);padding:0 2px;}
+.hero-sub{margin:0;font-size:14px;line-height:1.68;color:rgba(255,255,255,.90);max-width:700px;}
+.hero-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:13px;}
+.hero-chip{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.34);color:#FFFFFF;font-size:11.5px;font-weight:700;padding:5px 10px;border-radius:999px;}
+
+/* ===== Views ===== */
+.view{display:none;}
+.view.active{display:block;}
+
+/* ===== Search bar ===== */
+.search-bar{margin:14px 0 8px;display:flex;gap:8px;align-items:center;background:var(--surface);border:1px solid var(--line-strong);border-radius:16px;padding:6px 14px;box-shadow:var(--shadow-sm);transition:border-color .15s ease,box-shadow .15s ease;}
+.search-bar:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft),var(--shadow-sm);}
+.search-bar .glyph{color:var(--ink-3);}
+.search-bar input{flex:1;border:none;background:transparent;font-size:15px;min-height:40px;outline:none;min-width:0;}
+
+/* ===== Rails & chips ===== */
+.rail{display:flex;gap:8px;overflow-x:auto;padding:8px 0 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch;}
+.rail::-webkit-scrollbar{display:none;}
+.chip{flex:0 0 auto;height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink-2);font-size:13px;font-weight:700;white-space:nowrap;transition:all .14s ease;text-decoration:none;display:inline-flex;align-items:center;gap:4px;}
+.chip.active,.chip[aria-pressed="true"]{background:var(--accent);color:#FFFFFF;border-color:var(--accent);box-shadow:0 6px 14px -6px rgba(238,100,26,.5);}
+.chip.cat-chip.active{background:var(--ink);border-color:var(--ink);box-shadow:none;}
+.chip:active{transform:scale(.96);}
+
+/* ===== Section head ===== */
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;margin:22px 0 12px;flex-wrap:wrap;}
+.section-title{font-family:var(--font-display);font-size:clamp(19px,2.6vw,23px);font-weight:700;letter-spacing:-.02em;margin:0;line-height:1.3;display:flex;align-items:center;gap:8px;}
+.section-note{font-size:12px;color:var(--ink-3);font-weight:600;}
+
+/* ===== Buttons ===== */
+.btn{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid transparent;font-size:14px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;transition:transform .12s ease,filter .15s ease,box-shadow .15s ease;line-height:1.2;white-space:nowrap;}
+.btn:active{transform:scale(.97);}
+.btn-gold{background:linear-gradient(135deg,#F26A15,#D5520A);color:#FFFFFF;box-shadow:0 8px 20px -8px rgba(213,82,10,.55);}
+.btn-gold:hover{filter:brightness(1.04);}
+.btn-navy,.btn-primary{background:linear-gradient(135deg,#F26A15,#D5520A);color:#FFFFFF;box-shadow:0 8px 20px -8px rgba(213,82,10,.5);}
+.btn-teal{background:linear-gradient(135deg,#12A196,#0A746D);color:#FFFFFF;box-shadow:0 8px 20px -10px rgba(10,116,109,.55);}
+.btn-sun{background:linear-gradient(135deg,#FFE58A,#F6BE3C);color:#3B2400;box-shadow:0 8px 20px -8px rgba(246,190,60,.45);}
+.btn-soft{background:var(--surface);color:var(--ink);border:1px solid var(--line-strong);}
+.btn-soft:hover{border-color:var(--accent);}
+.btn-danger{background:var(--rose-soft);color:var(--rose);border:1px solid rgba(220,69,89,.28);}
+.btn-sm{min-height:36px;padding:0 12px;font-size:12.5px;border-radius:10px;}
+.btn-block{width:100%;}
+
+/* ===== Panels & notices ===== */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:18px;box-shadow:var(--shadow-sm);margin-bottom:16px;}
+.notice-box{background:var(--gold-soft);border:1px solid rgba(212,155,59,.28);color:#6A4A10;border-radius:14px;padding:11px 14px;font-size:12.5px;line-height:1.6;margin:12px 0;}
+.notice-box strong{color:#4A3208;}
+.notice-box.blue{background:var(--teal-soft);border-color:rgba(13,143,134,.24);color:#0B4F49;}
+.notice-box.blue strong{color:#073B36;}
+.notice-box.coral{background:var(--accent-soft);border-color:rgba(238,100,26,.28);color:#7A3310;}
+.notice-box code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;background:rgba(255,255,255,.5);border-radius:5px;padding:1px 4px;}
+html[data-theme="dark"] .notice-box{color:#E9CE97;}
+html[data-theme="dark"] .notice-box strong{color:#FBF3E2;}
+html[data-theme="dark"] .notice-box.blue{color:#A9E6E0;}
+html[data-theme="dark"] .notice-box.blue strong{color:#EAFBF9;}
+html[data-theme="dark"] .notice-box.coral{color:#FFC2A0;}
+html[data-theme="dark"] .notice-box code{background:rgba(0,0,0,.25);}
+
+/* ===== Forms ===== */
+.field{margin-bottom:13px;}
+.field label{display:block;font-size:13px;font-weight:700;color:var(--ink-2);margin-bottom:5px;}
+.field input,.field select,.field textarea{width:100%;min-height:44px;padding:10px 12px;border-radius:12px;border:1px solid var(--line-strong);background:var(--bg);color:var(--ink);font-size:14.5px;}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft);}
+.field textarea{min-height:82px;resize:vertical;}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.field-hint{font-size:11.5px;color:var(--ink-3);margin-top:4px;}
+
+/* ===== Modal / sheet ===== */
+.overlay{position:fixed;inset:0;background:rgba(30,14,4,.62);backdrop-filter:blur(6px);z-index:200;display:none;align-items:flex-end;justify-content:center;}
+.overlay.open{display:flex;}
+@media(min-width:720px){.overlay{align-items:center;padding:20px;}}
+.sheet{width:100%;max-width:640px;max-height:90vh;background:var(--surface);border-radius:24px 24px 0 0;overflow-y:auto;box-shadow:var(--shadow-lg);padding-bottom:calc(20px + env(safe-area-inset-bottom));border:1px solid var(--line);}
+@media(min-width:720px){.sheet{border-radius:24px;}}
+.sheet-art{height:210px;position:relative;overflow:hidden;}
+.sheet-art svg{width:100%;height:100%;display:block;}
+.sheet-close{position:absolute;top:12px;left:12px;width:40px;height:40px;border-radius:50%;border:none;background:rgba(36,24,17,.62);color:#FFFFFF;display:flex;align-items:center;justify-content:center;z-index:3;}
+.sheet-body{padding:18px 18px 10px;}
+
+/* ===== Favorites heart ===== */
+.fav-btn{position:absolute;top:8px;right:8px;width:38px;height:38px;border-radius:50%;border:none;background:rgba(36,24,17,.5);color:#FFFFFF;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(6px);z-index:2;transition:transform .12s ease,background .15s ease;}
+.fav-btn.active{background:var(--rose);}
+.fav-btn:active{transform:scale(.88);}
+
+/* ===== Tags & info ===== */
+.tag-row{display:flex;flex-wrap:wrap;gap:5px;}
+.mini-tag{font-size:11px;font-weight:700;color:var(--ink-2);background:var(--surface-2);border:1px solid var(--line);padding:3px 8px;border-radius:8px;}
+.sample-badge{display:inline-flex;align-items:center;font-size:10.5px;font-weight:800;padding:3px 7px;border-radius:7px;background:rgba(255,255,255,.94);color:#2A1A10;border:1px solid rgba(36,24,17,.08);white-space:nowrap;}
+.sample-badge.custom{background:#E4F7EE;color:#0E6B47;border-color:rgba(20,163,111,.3);}
+.sample-badge.live{background:rgba(255,255,255,.2);color:#FFFFFF;border-color:rgba(255,255,255,.4);}
+.info-list{background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:14px 0;display:grid;gap:8px;font-size:13.5px;}
+.info-row{display:flex;gap:10px;}
+.info-label{min-width:74px;font-weight:700;color:var(--ink-3);flex-shrink:0;}
+
+/* ===== Subtabs ===== */
+.subtabs{display:flex;gap:8px;margin:2px 0 14px;flex-wrap:wrap;}
+.subtab{flex:1;min-width:120px;min-height:42px;border-radius:12px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink-2);font-size:13.5px;font-weight:700;padding:0 12px;transition:all .14s ease;}
+.subtab.active{background:var(--accent);border-color:var(--accent);color:#FFFFFF;box-shadow:0 8px 18px -8px rgba(238,100,26,.5);}
+
+/* ===== Empty state ===== */
+.empty-state{text-align:center;padding:36px 18px;background:var(--surface);border:1px dashed var(--line-strong);border-radius:var(--r-lg);color:var(--ink-3);grid-column:1 / -1;}
+.empty-state h3{margin:0 0 6px;font-family:var(--font-display);font-size:17px;color:var(--ink);}
+.empty-state p{margin:0 0 12px;font-size:13.5px;}
+
+/* ===== Bottom nav ===== */
+.bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:70;background:color-mix(in srgb,var(--surface) 93%,transparent);backdrop-filter:blur(16px);border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom));}
+.nav-inner{max-width:680px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;}
+.nav-btn{min-height:50px;border:none;background:transparent;border-radius:12px;color:var(--ink-3);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10.5px;font-weight:700;position:relative;text-decoration:none;padding:0 2px;text-align:center;}
+.nav-btn .glyph{width:19px;height:19px;}
+.nav-btn.active{color:var(--accent-strong);background:var(--accent-soft);}
+.nav-btn.active svg{color:var(--accent-strong);}
+.nav-badge{position:absolute;top:4px;right:16%;min-width:17px;height:17px;padding:0 5px;border-radius:999px;background:var(--rose);color:#FFFFFF;font-size:10px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;}
+
+/* ===== Toast ===== */
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(16px);background:#2A1A10;color:#FBF4EC;padding:11px 18px;border-radius:999px;font-size:13px;font-weight:600;box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;transition:all .22s ease;z-index:300;max-width:calc(100vw - 32px);text-align:center;border:1px solid rgba(255,222,150,.25);}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+/* ===== Footer ===== */
+.site-footer{margin-top:36px;border-top:1px solid var(--line);background:var(--surface-2);padding:26px 0 34px;color:var(--ink-3);font-size:12.5px;line-height:1.7;}
+.footer-brand{font-family:var(--font-display);font-size:17px;font-weight:700;color:var(--ink);margin-bottom:5px;}
+.footer-disclaimer{margin-top:8px;padding:10px 12px;background:var(--surface);border:1px solid var(--line);border-radius:12px;color:var(--ink-2);}
+.footer-links{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px 14px;}
+.footer-links a,.footer-link-btn{color:var(--teal-strong);font-weight:700;text-decoration:none;}
+.footer-links a:hover{text-decoration:underline;}
+.footer-link-btn{border:none;background:none;font-size:12.5px;padding:0;}
+
+/* ===== Home: 동네 선택 ===== */
+.hood-bar{margin-top:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:11px 13px 6px;box-shadow:var(--shadow-sm);}
+.hood-bar-top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 2px 2px;}
+.hood-bar-title{font-size:12.5px;font-weight:800;color:var(--ink);display:flex;align-items:center;gap:5px;}
+.hood-bar-title .glyph{color:var(--accent);width:16px;height:16px;}
+.hood-current{font-size:11.5px;font-weight:800;color:var(--accent-strong);background:var(--accent-soft);padding:3px 10px;border-radius:999px;}
+.hood-rail{padding:6px 0 4px;}
+.hood-chip{height:36px;font-size:12.5px;padding:0 12px;}
+
+/* ===== Partner one-tap links ===== */
+.partner-rail{display:flex;gap:8px;overflow-x:auto;padding:8px 2px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch;}
+.partner-rail::-webkit-scrollbar{display:none;}
+.partner-link{flex:0 0 auto;display:inline-flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:7px 11px 7px 8px;text-decoration:none;box-shadow:var(--shadow-sm);transition:border-color .15s ease,transform .12s ease;}
+.partner-link:hover{border-color:var(--accent);transform:translateY(-1px);}
+.pl-mark{width:30px;height:30px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:900;color:#FFFFFF;flex-shrink:0;letter-spacing:-.02em;}
+.pl-mark.teal{background:linear-gradient(135deg,#12A196,#0A746D);}
+.pl-mark.orange{background:linear-gradient(135deg,#F58A2E,#D5520A);}
+.pl-mark.navy{background:linear-gradient(135deg,#17475C,#0E6C70);}
+.pl-text{display:flex;flex-direction:column;line-height:1.25;}
+.pl-text b{font-size:12.5px;font-weight:800;color:var(--ink);white-space:nowrap;}
+.pl-text small{font-size:10.5px;color:var(--ink-3);font-weight:600;white-space:nowrap;}
+.pl-ext{width:13px;height:13px;color:var(--ink-3);}
+
+/* ===== Safety checklist banner ===== */
+.safety-banner{margin:8px 0 4px;background:linear-gradient(160deg,var(--teal-soft),var(--surface) 70%);border:1px solid rgba(13,143,134,.28);border-radius:var(--r-lg);padding:13px 14px;box-shadow:var(--shadow-sm);}
+.sf-head{display:flex;align-items:center;gap:9px;margin-bottom:9px;}
+.sf-icon{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,#12A196,#0A746D);color:#FFFFFF;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;}
+.sf-icon .glyph{width:18px;height:18px;}
+.sf-head-text{display:flex;flex-direction:column;line-height:1.3;min-width:0;}
+.sf-head-text strong{font-family:var(--font-display);font-size:15.5px;font-weight:700;letter-spacing:-.01em;color:var(--ink);}
+.sf-head-text span{font-size:11.5px;color:var(--ink-3);font-weight:600;}
+.sf-progress{margin-left:auto;font-size:11.5px;font-weight:800;color:var(--teal-strong);background:var(--surface);border:1px solid rgba(13,143,134,.26);padding:4px 9px;border-radius:999px;white-space:nowrap;}
+.sf-progress.done{background:var(--teal);color:#FFFFFF;border-color:var(--teal);}
+.sf-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;}
+@media(min-width:760px){.sf-grid{grid-template-columns:repeat(4,1fr);}}
+.sf-item{display:flex;align-items:flex-start;gap:7px;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 9px;color:var(--ink-2);transition:border-color .15s ease,background .15s ease;}
+.sf-item:hover{border-color:var(--teal);}
+.sf-item .sf-check{width:19px;height:19px;border-radius:6px;border:1.5px solid rgba(13,143,134,.45);background:var(--surface);color:transparent;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;transition:all .15s ease;}
+.sf-item .sf-check .glyph{width:12px;height:12px;}
+.sf-item b{display:block;font-size:12px;font-weight:800;color:var(--ink);line-height:1.35;}
+.sf-item small{display:block;font-size:10.5px;color:var(--ink-3);line-height:1.4;margin-top:2px;font-weight:600;}
+.sf-item[aria-pressed="true"]{border-color:var(--teal);background:var(--teal-soft);}
+.sf-item[aria-pressed="true"] .sf-check{background:var(--teal);border-color:var(--teal);color:#FFFFFF;}
+@media(max-width:560px){.sf-item small{display:none;}.sf-item{padding:8px;}}
+.sf-note{font-size:10.5px;color:var(--ink-3);margin:8px 2px 0;line-height:1.5;font-weight:600;}
+
+/* ===== Macho mini ribbon (home) ===== */
+.macho-mini{margin:10px 0 2px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:linear-gradient(135deg,var(--surface) 40%,var(--gold-soft) 160%);border:1px solid rgba(212,155,59,.34);border-radius:var(--r);padding:11px 13px;box-shadow:var(--shadow-sm);}
+.mm-badge{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:800;color:#5A3A05;background:linear-gradient(135deg,#FFEFB8,#F7CE62);padding:4px 9px;border-radius:999px;white-space:nowrap;}
+.mm-badge .glyph{width:12px;height:12px;}
+.mm-text{flex:1 1 200px;min-width:0;display:flex;flex-direction:column;line-height:1.35;}
+.mm-text b{font-family:var(--font-display);font-size:15px;font-weight:700;letter-spacing:-.01em;color:var(--ink);}
+.mm-text small{font-size:11px;color:var(--ink-2);font-weight:600;}
+.mm-go{border:1px solid var(--line-strong);background:var(--surface);color:var(--accent-strong);font-size:12px;font-weight:800;border-radius:999px;padding:7px 12px;white-space:nowrap;}
+.mm-go:hover{border-color:var(--accent);}
+
+.dn-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0 12px;flex-wrap:wrap;}
+.dn-count{font-size:13px;color:var(--ink-2);}
+.dn-count strong{color:var(--accent-strong);}
+.sort-select{min-height:38px;border-radius:12px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);font-size:12.5px;font-weight:700;padding:0 10px;}
+.item-grid{display:grid;grid-template-columns:1fr;gap:15px;margin-bottom:20px;}
+@media(min-width:640px){.item-grid{grid-template-columns:repeat(2,1fr);}}
+@media(min-width:1024px){.item-grid{grid-template-columns:repeat(3,1fr);}}
+
+.dn-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;cursor:pointer;transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease;position:relative;}
+.dn-card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:var(--line-strong);}
+.dn-art{height:156px;position:relative;overflow:hidden;background:var(--accent-soft);}
+.dn-art > svg{width:100%;height:100%;display:block;}
+.dn-art .badge-cat{position:absolute;top:10px;left:10px;font-size:11px;font-weight:800;padding:4px 9px;border-radius:999px;background:rgba(238,100,26,.96);color:#FFFFFF;box-shadow:0 3px 8px rgba(120,50,0,.25);}
+.dn-art .badge-free{position:absolute;top:40px;left:10px;font-size:11px;font-weight:800;padding:4px 9px;border-radius:999px;background:#FFFFFF;color:var(--accent-strong);border:1px solid rgba(238,100,26,.32);}
+.dn-art .sample-badge{position:absolute;bottom:10px;left:10px;}
+.dn-body{padding:14px 16px 15px;display:flex;flex-direction:column;flex:1;}
+.dn-title{font-family:var(--font-body);font-size:16px;font-weight:800;margin:0 0 4px;letter-spacing:-.02em;line-height:1.32;color:var(--ink);}
+.dn-desc{margin:0 0 8px;font-size:12.5px;color:var(--ink-2);line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.dn-meta-row{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;font-size:11.5px;color:var(--ink-3);margin-bottom:9px;}
+.dn-meta-row .dot{opacity:.5;}
+.dn-foot{margin-top:auto;padding-top:10px;border-top:1px dashed var(--line-strong);display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.dn-price{font-size:17px;font-weight:800;color:var(--ink);letter-spacing:-.01em;}
+.dn-price.free{color:var(--accent-strong);background:var(--accent-soft);padding:2px 10px;border-radius:9px;font-size:14.5px;}
+.dn-heart{font-size:12px;font-weight:700;color:var(--ink-3);display:inline-flex;align-items:center;gap:3px;}
+.dn-heart .glyph{width:14px;height:14px;color:var(--rose);}
+.dn-owner-row{display:flex;align-items:center;gap:6px;margin-top:9px;font-size:11.5px;color:var(--ink-2);min-width:0;}
+.dn-owner-row .owner-name{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.avatar{width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#FFD35E,#F58A2E);color:#5A2A00;font-size:11px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;}
+.avatar.big{width:44px;height:44px;font-size:18px;}
+.temp-pill{margin-left:auto;font-size:10.5px;font-weight:800;color:var(--teal-strong);background:var(--teal-soft);border:1px solid rgba(13,143,134,.24);padding:2px 8px;border-radius:999px;white-space:nowrap;}
+.temp-pill.warm{color:var(--accent-strong);background:var(--accent-soft);border-color:rgba(238,100,26,.28);}
+
+/* ===== 동네생활 ===== */
+.sub-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;}
+.post-list{display:grid;gap:12px;margin-bottom:20px;}
+.post-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:16px 17px;box-shadow:var(--shadow-sm);cursor:pointer;transition:transform .14s ease,box-shadow .14s ease,border-color .14s ease;}
+.post-card:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:var(--line-strong);}
+.post-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:7px;font-size:11.5px;color:var(--ink-3);}
+.post-cat-pill{font-size:10.5px;font-weight:800;padding:3px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent-strong);}
+.post-cat-pill.c-q{background:var(--teal-soft);color:var(--teal-strong);}
+.post-cat-pill.c-food{background:var(--gold-soft);color:var(--gold-strong);}
+.post-cat-pill.c-hobby{background:var(--blue-soft);color:var(--blue);}
+.post-cat-pill.c-lost{background:var(--rose-soft);color:var(--rose);}
+.post-cat-pill.c-news{background:var(--green-soft);color:var(--green);}
+.post-title{font-size:16px;font-weight:800;margin:0 0 5px;letter-spacing:-.02em;line-height:1.35;}
+.post-body-preview{margin:0 0 9px;font-size:13px;color:var(--ink-2);line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.post-foot{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--ink-3);flex-wrap:wrap;}
+.post-foot .avatar{width:20px;height:20px;font-size:10px;}
+.write-panel{margin-bottom:14px;}
+.write-panel .section-title{font-size:17px;}
+.life-filter-note{font-size:12px;color:var(--ink-3);margin:2px 0 4px;}
+
+/* ===== 동네가게 ===== */
+.macho-card{border-radius:var(--r-lg);overflow:hidden;background:var(--surface);border:1px solid rgba(212,155,59,.34);box-shadow:var(--shadow);display:grid;grid-template-columns:1fr;margin-bottom:18px;}
+@media(min-width:860px){.macho-card{grid-template-columns:1.02fr 1fr;align-items:stretch;}}
+.macho-art{position:relative;min-height:210px;overflow:hidden;}
+.macho-art svg{width:100%;height:100%;display:block;}
+.macho-crest{position:absolute;top:14px;left:14px;background:linear-gradient(135deg,#FFE58A,#F5B92E);color:#3B2400;font-size:11px;font-weight:800;padding:6px 11px;border-radius:999px;display:inline-flex;align-items:center;gap:5px;box-shadow:0 4px 12px rgba(0,0,0,.22);}
+.macho-body{padding:20px 20px 22px;display:flex;flex-direction:column;justify-content:center;}
+.macho-loc{font-size:12px;font-weight:800;color:var(--accent-strong);margin-bottom:3px;}
+.macho-name{font-family:var(--font-display);font-size:26px;font-weight:700;margin:0 0 7px;letter-spacing:-.02em;}
+.macho-desc{margin:0 0 10px;font-size:13.5px;color:var(--ink-2);line-height:1.62;}
+.macho-meta{display:grid;gap:5px;font-size:12.5px;color:var(--ink-2);margin-bottom:12px;}
+.macho-meta div{display:flex;gap:7px;align-items:flex-start;}
+.macho-meta .glyph{width:15px;height:15px;color:var(--teal);margin-top:2px;}
+.macho-perks{display:grid;grid-template-columns:1fr;gap:8px;margin-bottom:13px;}
+@media(min-width:520px){.macho-perks{grid-template-columns:1fr 1fr;}}
+.macho-perk{background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:11px 12px;display:flex;flex-direction:column;gap:3px;line-height:1.4;}
+.macho-perk.gold{background:var(--gold-soft);border-color:rgba(212,155,59,.32);}
+.macho-perk .mp-badge{align-self:flex-start;font-size:10px;font-weight:800;padding:3px 8px;border-radius:999px;background:var(--teal-soft);color:var(--teal-strong);border:1px solid rgba(13,143,134,.22);margin-bottom:2px;}
+.macho-perk.gold .mp-badge{background:rgba(255,255,255,.7);color:var(--gold-strong);border-color:rgba(212,155,59,.35);}
+html[data-theme="dark"] .macho-perk.gold .mp-badge{background:rgba(0,0,0,.2);}
+.macho-perk b{font-size:12.5px;font-weight:800;color:var(--ink);}
+.macho-perk em{font-style:normal;color:var(--accent-strong);}
+.macho-perk small{font-size:10.5px;font-weight:800;color:var(--teal-strong);}
+.macho-perk.gold small{color:var(--gold-strong);}
+.macho-actions{display:flex;flex-wrap:wrap;gap:8px;}
+.shop-grid{display:grid;grid-template-columns:1fr;gap:14px;margin-bottom:20px;}
+@media(min-width:640px){.shop-grid{grid-template-columns:repeat(2,1fr);}}
+@media(min-width:1024px){.shop-grid{grid-template-columns:repeat(3,1fr);}}
+.shop-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease;}
+.shop-card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:var(--line-strong);}
+.shop-art{height:122px;position:relative;overflow:hidden;}
+.shop-art svg{width:100%;height:100%;display:block;}
+.shop-art .sample-badge{position:absolute;bottom:8px;left:8px;}
+.shop-body{padding:13px 15px 15px;display:flex;flex-direction:column;flex:1;}
+.shop-cat{font-size:11px;font-weight:800;color:var(--accent-strong);margin-bottom:2px;}
+.shop-name{font-size:16px;font-weight:800;margin:0 0 4px;letter-spacing:-.02em;}
+.shop-desc{margin:0 0 9px;font-size:12.5px;color:var(--ink-2);line-height:1.55;}
+.shop-perk{margin-top:auto;font-size:11.5px;font-weight:700;color:var(--teal-strong);background:var(--teal-soft);border-radius:9px;padding:6px 9px;}
+
+/* ===== 내 활동 ===== */
+.me-layout{display:grid;grid-template-columns:1fr;gap:16px;}
+@media(min-width:900px){.me-layout{grid-template-columns:1.25fr .9fr;align-items:start;}}
+.preview-sticky{position:relative;}
+@media(min-width:900px){.preview-sticky{position:sticky;top:16px;}}
+.art-picker{display:flex;flex-wrap:wrap;gap:8px;}
+.art-opt{width:74px;padding:5px 5px 4px;border-radius:12px;border:1.5px solid var(--line-strong);background:var(--surface);display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;font-weight:700;color:var(--ink-2);}
+.art-opt svg{width:60px;height:36px;border-radius:7px;display:block;}
+.art-opt.selected{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-strong);}
+.free-toggle{display:flex;align-items:center;gap:8px;background:var(--gold-soft);border:1px solid rgba(212,155,59,.3);border-radius:12px;padding:10px 12px;font-size:13px;font-weight:700;color:#5F410B;margin-bottom:12px;cursor:pointer;}
+html[data-theme="dark"] .free-toggle{color:#EBD3A1;}
+.free-toggle input{width:18px;height:18px;accent-color:var(--accent);}
+.my-row{background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;box-shadow:var(--shadow-sm);flex-wrap:wrap;}
+.my-row + .my-row{margin-top:8px;}
+.my-row-main{min-width:0;flex:1;cursor:pointer;}
+.my-row-title{font-size:14px;font-weight:800;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.my-row-meta{font-size:11.5px;color:var(--ink-3);margin-top:2px;}
+.inline-confirm{display:flex;gap:6px;align-items:center;width:100%;justify-content:flex-end;}
+
+/* ===== 상세 시트 공통 ===== */
+.dn-modal-cat{font-size:12px;font-weight:800;color:var(--accent-strong);margin-bottom:4px;}
+.msg-box{white-space:pre-wrap;background:var(--surface-2);border:1.5px dashed var(--line-strong);border-radius:14px;padding:13px 14px;font-size:13px;line-height:1.65;color:var(--ink);user-select:text;-webkit-user-select:text;margin:8px 0 10px;}
+.msg-box::selection{background:#FFE066;color:#3B2600;}
+.msg-tone-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.msg-tone-row select{min-height:38px;border-radius:10px;border:1px solid var(--line-strong);background:var(--surface);font-size:12.5px;font-weight:700;padding:0 10px;}
+.delete-confirm-row{display:flex;gap:8px;margin-top:8px;}
+.detail-actions{display:flex;gap:8px;flex-wrap:wrap;}
+.detail-actions .btn{flex:1;}
+.owner-box{display:flex;gap:11px;align-items:center;background:var(--surface-2);border:1px solid rgba(238,100,26,.16);border-radius:15px;padding:12px 13px;margin:12px 0;}
+.owner-name{font-size:14px;font-weight:800;display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+.temp-bar{height:7px;border-radius:999px;background:var(--accent-soft);overflow:hidden;margin-top:6px;}
+.temp-bar > div{height:100%;border-radius:999px;background:linear-gradient(90deg,#F6BE3C,#12A196);}
+.comment-box{background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:12px 13px;margin:10px 0;}
+.comment-title{font-size:12.5px;font-weight:800;color:var(--ink-2);margin-bottom:7px;}
+.comment-item{font-size:13px;color:var(--ink-2);line-height:1.6;padding:6px 0;border-top:1px dashed var(--line);}
+.comment-item:first-of-type{border-top:none;}
+.comment-item strong{color:var(--ink);margin-right:5px;}
+
+/* ===== 가이드/기타 ===== */
+.guide-grid{display:grid;grid-template-columns:1fr;gap:10px;}
+@media(min-width:720px){.guide-grid{grid-template-columns:repeat(2,1fr);}}
+.guide-item{display:flex;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:13px 15px;font-size:13px;color:var(--ink-2);line-height:1.6;box-shadow:var(--shadow-sm);}
+.guide-item .glyph{color:var(--teal);margin-top:2px;}
+.guide-item strong{display:block;color:var(--ink);font-size:13.5px;margin-bottom:2px;}
+
+/* ===== Install sheet ===== */
+.sheet.mini-sheet{max-width:540px;padding:22px 20px calc(20px + env(safe-area-inset-bottom));}
+.mini-sheet h3{font-family:var(--font-display);font-size:20px;font-weight:700;letter-spacing:-.02em;margin:0 0 8px;}
+.mini-sheet p{font-size:13px;color:var(--ink-2);line-height:1.65;margin:0 0 12px;}
+.install-steps{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:8px;}
+.install-steps li{display:flex;gap:10px;align-items:flex-start;background:var(--surface-2);border:1px solid var(--line);border-radius:13px;padding:11px 12px;font-size:12.5px;color:var(--ink-2);line-height:1.55;}
+.install-steps .step-num{width:24px;height:24px;border-radius:8px;background:linear-gradient(135deg,#F26A15,#D5520A);color:#FFFFFF;font-size:11.5px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;}
+.install-steps b{display:block;color:var(--ink);font-size:13px;}
+.w-100{width:100%;}
+
+@media(min-width:1040px){
+  body{padding-bottom:0;}
+  .bottom-nav{display:none;}
+  .toast{bottom:28px;}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto;}
+  *{transition:none !important;}
+}
+</style>
+</head>
+<body id="top">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="glyph-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+    <symbol id="glyph-map-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="glyph-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8Z"/></symbol>
+    <symbol id="glyph-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="glyph-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="glyph-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="glyph-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></symbol>
+    <symbol id="glyph-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7.1-7.1l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7.1 7.1l1.7-1.7"/></symbol>
+    <symbol id="glyph-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M9 22V12h6v10"/></symbol>
+    <symbol id="glyph-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9"/><path d="M16 3.1a4 4 0 0 1 0 7.8"/></symbol>
+    <symbol id="glyph-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="glyph-message" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></symbol>
+    <symbol id="glyph-star" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8-6.2-3.2-6.2 3.2L7 14.2 2 9.3l6.9-1Z"/></symbol>
+    <symbol id="glyph-edit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></symbol>
+    <symbol id="glyph-store" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9 4.5 4h15L21 9"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/></symbol>
+    <symbol id="glyph-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="glyph-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></symbol>
+    <symbol id="glyph-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="glyph-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/></symbol>
+    <symbol id="glyph-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6M10 14 21 3"/></symbol>
+    <symbol id="glyph-gift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="5" rx="1.5"/><path d="M5 13v7a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 20v-7M12 8v13.5"/><path d="M12 8C10.5 4.5 6 4 6 6.5S9.5 8 12 8Zm0 0c1.5-3.5 6-4 6-1.5S14.5 8 12 8Z"/></symbol>
+  </defs>
+</svg>
+
+<header class="site-header">
+  <div class="wrap">
+    <div class="topbar">
+      <a class="brand" href="#top" aria-label="이웃마루 홈">
+        <svg class="brand-logo" viewBox="0 0 40 40" aria-hidden="true">
+          <defs><linearGradient id="imLogo" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFF6D2"/><stop offset="100%" stop-color="#FFD35E"/></linearGradient></defs>
+          <rect width="40" height="40" rx="12" fill="url(#imLogo)" stroke="rgba(255,255,255,.6)" stroke-width="1.4"/>
+          <path d="M20 31c-6-4-10-8-10-13a6 6 0 0 1 10-4 6 6 0 0 1 10 4c0 5-4 9-10 13Z" fill="#F26A15"/>
+          <path d="M20 14c0-3.5 2.4-6 6-6.6-.2 3.6-2.6 6.1-6 6.6Z" fill="#0D8F86"/>
+        </svg>
+        <span class="brand-title">이웃마루</span>
+        <span class="brand-pill">v2.0 라이브</span>
+      </a>
+      <nav class="desktop-nav" aria-label="데스크톱 메뉴">
+        <button type="button" class="dnav-btn active" data-view="home">홈 · 중고나눔</button>
+        <button type="button" class="dnav-btn" data-view="life">동네생활</button>
+        <button type="button" class="dnav-btn" data-view="shop">동네가게</button>
+        <button type="button" class="dnav-btn" data-view="me">내 활동</button>
+      </nav>
+      <div class="top-actions">
+        <a class="hub-link" href="https://sangjun-park-psj.github.io/korea-free-hub/" aria-label="대한민국 무료 플랫폼 허브로 돌아가기">
+          <span class="hl-short">← 허브</span><span class="hl-full">← 대한민국 무료 플랫폼 허브</span>
+        </a>
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="다크 모드 전환" title="다크 모드 전환">
+          <svg class="glyph" id="themeIcon"><use href="#glyph-moon"></use></svg>
+        </button>
+        <button type="button" class="install-btn" id="pwaInstallBtn" aria-label="앱 설치 안내">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-download"></use></svg>
+          설치
+        </button>
+        <button type="button" class="share-btn" id="shareAppBtn">공유</button>
+      </div>
+    </div>
+    <div class="hero-headline">
+      <div class="hero-eyebrow"><svg class="glyph" style="width:13px;height:13px;" aria-hidden="true"><use href="#glyph-star"></use></svg> 포항·경주 무료 직거래·동네생활 · v2.0 라이브</div>
+      <h1 class="hero-title">포항·경주 우리 동네, <em>가까운 이웃</em>과 나누는 0원 직거래</h1>
+      <p class="hero-sub">걸어서 10분, 같은 동네 이웃과 직거래하는 포항·경주 생활 커뮤니티. 수수료 0원, 광고비 0원, 누구나 무료로 나눔하고 소통해요.</p>
+      <div class="hero-badges">
+        <span class="hero-chip">포항·경주 51개 전 읍·면·동</span>
+        <span class="hero-chip">수수료 0원</span>
+        <span class="hero-chip">매너온도로 믿고 거래</span>
+        <span class="hero-chip">로컬 저장 기반 무료 안내 서비스</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- ============ VIEW: HOME ============ -->
+  <main id="view-home" class="view active">
+    <div class="hood-bar">
+      <div class="hood-bar-top">
+        <span class="hood-bar-title"><svg class="glyph" aria-hidden="true"><use href="#glyph-map-pin"></use></svg> 우리 동네 선택</span>
+        <span class="hood-current" id="hoodCurrent">전체 동네</span>
+      </div>
+      <div class="rail hood-rail" id="hoodRail" aria-label="동네 선택"></div>
+    </div>
+
+    <div class="search-bar">
+      <svg class="glyph" aria-hidden="true"><use href="#glyph-search"></use></svg>
+      <input id="qInput" type="search" placeholder="물건 이름, 동네, 카테고리 검색 (예: 자전거, 흥해, 책)" aria-label="나눔 물건 검색">
+    </div>
+
+    <!-- 원탭 연동 칩 -->
+    <div class="partner-rail" aria-label="함께 쓰는 무료 플랫폼 원탭 연결">
+      <a class="partner-link" href="https://sangjun-park-psj.github.io/barosukbak/" target="_blank" rel="noopener">
+        <span class="pl-mark teal">0%</span>
+        <span class="pl-text"><b>바로숙박 0% v2.1</b><small>수수료 0% 직거래 숙박 · 라이브</small></span>
+        <svg class="glyph pl-ext" aria-hidden="true"><use href="#glyph-external"></use></svg>
+      </a>
+      <a class="partner-link" href="https://sangjun-park-psj.github.io/misik-hanbakwi/" target="_blank" rel="noopener">
+        <span class="pl-mark orange">미</span>
+        <span class="pl-text"><b>미식한바퀴 v3.0</b><small>전국 맛집·핫플·여행 코스 · 라이브</small></span>
+        <svg class="glyph pl-ext" aria-hidden="true"><use href="#glyph-external"></use></svg>
+      </a>
+      <a class="partner-link" href="https://sangjun-park-psj.github.io/korea-free-hub/">
+        <span class="pl-mark navy">허</span>
+        <span class="pl-text"><b>무료 플랫폼 허브</b><small>앱 5선 · 로드맵 · JSON 백업</small></span>
+      </a>
+    </div>
+
+    <!-- 실전 안전 직거래 체크리스트 배너 -->
+    <section class="safety-banner" id="safetyBanner" aria-label="실전 안전 직거래 체크리스트">
+      <div class="sf-head">
+        <span class="sf-icon"><svg class="glyph" aria-hidden="true"><use href="#glyph-shield"></use></svg></span>
+        <div class="sf-head-text">
+          <strong>실전 안전 직거래 체크리스트</strong>
+          <span>거래 전 4가지만 확인하세요 · 항목을 눌러 체크</span>
+        </div>
+        <span class="sf-progress" id="sfProgress">0 / 4</span>
+      </div>
+      <div class="sf-grid" role="group" aria-label="안전거래 체크 항목">
+        <button type="button" class="sf-item" data-safety="0" aria-pressed="false">
+          <span class="sf-check"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg></span>
+          <span><b>공공장소에서 만나기</b><small>편의점 앞·주민센터·영일대처럼 밝은 곳</small></span>
+        </button>
+        <button type="button" class="sf-item" data-safety="1" aria-pressed="false">
+          <span class="sf-check"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg></span>
+          <span><b>선입금·선불 요구 거절</b><small>계좌 이체만 요구하면 거래를 멈춰요</small></span>
+        </button>
+        <button type="button" class="sf-item" data-safety="2" aria-pressed="false">
+          <span class="sf-check"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg></span>
+          <span><b>물건 상태 직접 확인</b><small>전원·작동, 흠집·부품 누락까지</small></span>
+        </button>
+        <button type="button" class="sf-item" data-safety="3" aria-pressed="false">
+          <span class="sf-check"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg></span>
+          <span><b>낮에 만나고 위치 공유</b><small>약속 장소를 가족에게 알려요</small></span>
+        </button>
+      </div>
+      <p class="sf-note">※ 체크 표시는 이 화면에서만 보이는 안내용이며 저장되지 않습니다. 매너온도·거래 횟수는 소개용 예시 지표예요.</p>
+    </section>
+
+    <!-- 마초마린 카페 인증 미니 리본 -->
+    <div class="macho-mini" id="machoMini">
+      <span class="mm-badge"><svg class="glyph" aria-hidden="true"><use href="#glyph-star"></use></svg> 동네 인증 가게</span>
+      <div class="mm-text">
+        <b>마초마린 카페 · 포항 흥해읍</b>
+        <small>수험표 지참 시 음료 1잔 무료(~2026.12.31) · 5만 원 이상 현금 영수증 시 경주 보문채펜션 30% 할인권(~2027.06.30)</small>
+      </div>
+      <button type="button" class="mm-go" data-goto-shop>동네가게에서 보기 →</button>
+    </div>
+
+    <div class="rail" id="catRail" aria-label="카테고리 선택"></div>
+
+    <div class="dn-toolbar">
+      <div class="dn-count" id="listCount">총 <strong>0</strong>개의 동네 나눔</div>
+      <select id="sortSelect" class="sort-select" aria-label="정렬">
+        <option value="latest">최신순</option>
+        <option value="popular">인기(찜)순</option>
+        <option value="free">0원 나눔 우선</option>
+        <option value="priceAsc">낮은 가격순</option>
+      </select>
+    </div>
+
+    <section class="item-grid" id="listGrid" aria-label="중고·나눔 목록"></section>
+
+    <div class="notice-box">
+      <strong>안내:</strong> 이 화면의 기본 물건·가격·닉네임·매너온도는 서비스 소개를 위한 <strong>예시 데이터</strong>이며 실제 거래 정보가 아닙니다. 내가 직접 올린 나눔은 이 브라우저(localStorage <code>dn_item_&lt;id&gt;</code>)에만 저장됩니다.
+    </div>
+
+    <div class="section-head">
+      <h2 class="section-title">포항·경주 동네생활 한눈에</h2>
+      <span class="section-note">동네 질문·소식·모임</span>
+    </div>
+    <div class="guide-grid">
+      <div class="guide-item">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-message"></use></svg>
+        <div><strong>동네생활</strong>우리 동네 질문, 맛집 정보, 취미·모임, 분실·실종, 동네소식을 이웃과 나눠요.</div>
+      </div>
+      <div class="guide-item">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-store"></use></svg>
+        <div><strong>동네가게</strong>수수료 0원으로 동네 가게를 소개해요. 포항 흥해읍 대표 카페 마초마린도 만나보세요.</div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ============ VIEW: LIFE (동네생활) ============ -->
+  <section id="view-life" class="view">
+    <div class="section-head">
+      <h2 class="section-title">동네생활</h2>
+      <button type="button" class="btn btn-navy btn-sm" id="toggleWritePostBtn">
+        <svg class="glyph" style="width:15px;height:15px;" aria-hidden="true"><use href="#glyph-edit"></use></svg>
+        <span id="toggleWritePostLabel">동네생활 글쓰기</span>
+      </button>
+    </div>
+
+    <div class="panel write-panel hidden" id="writePostPanel">
+      <h3 class="section-title" style="margin-bottom:12px;font-size:17px;">동네생활에 글 남기기</h3>
+      <div class="field-row">
+        <div class="field">
+          <label for="pCat">주제 *</label>
+          <select id="pCat">
+            <option value="질문">질문</option>
+            <option value="맛집정보">맛집정보</option>
+            <option value="취미·모임">취미·모임</option>
+            <option value="분실·실종">분실·실종</option>
+            <option value="동네소식">동네소식</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="pHood">동네 *</label>
+          <select id="pHood"></select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="pTitle">제목 *</label>
+        <input id="pTitle" type="text" placeholder="예: 보문호수 근처 주차 팁 공유해요" maxlength="60">
+      </div>
+      <div class="field">
+        <label for="pBody">내용 *</label>
+        <textarea id="pBody" placeholder="동네 이웃과 나누고 싶은 이야기를 적어 주세요."></textarea>
+      </div>
+      <div class="field">
+        <label for="pAuthor">닉네임 (선택)</label>
+        <input id="pAuthor" type="text" placeholder="예: 흥해산책" maxlength="20">
+      </div>
+      <button type="button" class="btn btn-gold btn-block" id="submitPostBtn">동네생활에 올리기</button>
+      <div class="field-hint" style="margin-top:6px;">올린 글은 이 브라우저(localStorage <code>dn_post_&lt;id&gt;</code>)에만 저장됩니다.</div>
+    </div>
+
+    <div class="life-filter-note">우리 동네 필터는 홈과 함께 움직여요. 현재: <strong id="lifeHoodLabel">전체 동네</strong></div>
+    <div class="rail hood-rail" id="lifeHoodRail" aria-label="동네 선택"></div>
+    <div class="rail" id="postCatRail" aria-label="동네생활 주제"></div>
+
+    <div class="post-list" id="postList"></div>
+
+    <div class="notice-box">
+      <strong>안내:</strong> 동네생활의 기본 글과 댓글은 화면 구성을 위한 <strong>예시 데이터</strong>입니다. 실제 이웃의 글·댓글이 아니며, 직접 작성한 글만 내 브라우저에 저장됩니다.
+    </div>
+  </section>
+
+  <!-- ============ VIEW: SHOP (동네가게) ============ -->
+  <section id="view-shop" class="view">
+    <div class="section-head">
+      <h2 class="section-title">동네가게</h2>
+      <span class="section-note">수수료 0원 · 광고비 0원</span>
+    </div>
+
+    <article class="macho-card" aria-label="포항 흥해읍 동네 인증 가게 마초마린 카페">
+      <div class="macho-art">
+        <svg viewBox="0 0 480 300" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="바닷가 카페 마초마린 일러스트">
+          <defs>
+            <linearGradient id="mmSky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#38BDF8"/>
+              <stop offset="60%" stop-color="#9BE7FF"/>
+              <stop offset="100%" stop-color="#FFF4D2"/>
+            </linearGradient>
+          </defs>
+          <rect width="480" height="300" fill="url(#mmSky)"/>
+          <circle cx="388" cy="76" r="34" fill="#FFD94A"/>
+          <ellipse cx="115" cy="64" rx="44" ry="16" fill="#FFFFFF" opacity="0.88"/>
+          <ellipse cx="145" cy="58" rx="28" ry="13" fill="#FFFFFF" opacity="0.88"/>
+          <ellipse cx="290" cy="84" rx="34" ry="12" fill="#FFFFFF" opacity="0.72"/>
+          <rect y="182" width="480" height="118" fill="#18B6CC"/>
+          <path d="M0 202 Q120 194 240 204 T480 198" stroke="#FFFFFF" stroke-width="2.5" opacity="0.6" fill="none"/>
+          <path d="M0 226 Q150 218 300 228 T480 222" stroke="#D9F9FF" stroke-width="2" opacity="0.55" fill="none"/>
+          <rect x="44" y="116" width="270" height="148" rx="8" fill="#FFFFFF"/>
+          <rect x="36" y="108" width="286" height="16" rx="4" fill="#FF784E"/>
+          <rect x="64" y="142" width="112" height="72" rx="4" fill="#C9F0FA"/>
+          <rect x="190" y="142" width="104" height="72" rx="4" fill="#B5E8F7"/>
+          <path d="M120 142 V214 M242 142 V214" stroke="#0B86BA" stroke-width="2.5"/>
+          <rect x="64" y="222" width="230" height="14" rx="4" fill="#F4A261"/>
+          <text x="179" y="135" text-anchor="middle" fill="#0B5F85" font-size="11.5" font-weight="900" letter-spacing="3">MACHO MARINE</text>
+          <path d="M368 258 Q372 204 392 164" stroke="#9C6B3F" stroke-width="7" fill="none" stroke-linecap="round"/>
+          <ellipse cx="392" cy="162" rx="36" ry="12" fill="#2DC27A"/>
+          <ellipse cx="366" cy="172" rx="26" ry="9" fill="#39D186"/>
+        </svg>
+        <span class="macho-crest">
+          <svg class="glyph" style="width:13px;height:13px;" aria-hidden="true"><use href="#glyph-star"></use></svg>
+          동네 인증 · 대표 카페
+        </span>
+      </div>
+      <div class="macho-body">
+        <div class="macho-loc">경북 포항시 북구 흥해읍 · 포항 흥해읍</div>
+        <h3 class="macho-name">마초마린 카페</h3>
+        <p class="macho-desc">포항 흥해읍의 여유로운 커피와 브런치 공간. 대한민국 무료 플랫폼 허브의 대표 대문이자 이웃마루가 동네 인증으로 소개하는 흥해읍 대표 카페입니다.</p>
+        <div class="macho-meta">
+          <div><svg class="glyph" aria-hidden="true"><use href="#glyph-map-pin"></use></svg><span>경북 포항시 북구 흥해읍 이인로20번길 6-7</span></div>
+          <div><svg class="glyph" aria-hidden="true"><use href="#glyph-clock"></use></svg><span>수~월 09:00 ~ 22:00 (브런치 11:00부터 · 매주 화요일 휴무)</span></div>
+        </div>
+        <div class="macho-perks">
+          <div class="macho-perk gold">
+            <span class="mp-badge">현금 영수증</span>
+            <b>5만 원 이상 현금 결제 영수증 → 경주 보문채펜션 <em>30% 할인권</em></b>
+            <small>2027.06.30까지</small>
+          </div>
+          <div class="macho-perk">
+            <span class="mp-badge">수험표 지참</span>
+            <b>수험표 지참하고 방문 → <em>음료 1잔 무료</em></b>
+            <small>2026.12.31까지</small>
+          </div>
+        </div>
+        <div class="macho-actions">
+          <a class="btn btn-teal btn-sm" href="https://place.map.kakao.com/791428211" target="_blank" rel="noopener">
+            <svg class="glyph" style="width:15px;height:15px;" aria-hidden="true"><use href="#glyph-map-pin"></use></svg>
+            카카오맵 열기
+          </a>
+          <a class="btn btn-soft btn-sm" href="https://machomarine-pohang.blogspot.com/" target="_blank" rel="noopener">
+            <svg class="glyph" style="width:15px;height:15px;" aria-hidden="true"><use href="#glyph-link"></use></svg>
+            공식 블로그
+          </a>
+          <a class="btn btn-soft btn-sm" href="https://sangjun-park-psj.github.io/barosukbak/" target="_blank" rel="noopener">
+            <svg class="glyph" style="width:15px;height:15px;" aria-hidden="true"><use href="#glyph-external"></use></svg>
+            보문채펜션 · 바로숙박 0%
+          </a>
+        </div>
+      </div>
+    </article>
+
+    <div class="section-head">
+      <h2 class="section-title">포항·경주 동네가게 둘러보기</h2>
+      <span class="section-note">예시 데이터로 구성한 동네 가게</span>
+    </div>
+    <div class="shop-grid" id="shopGrid"></div>
+
+    <div class="notice-box">
+      <strong>안내:</strong> 마초마린 카페는 실제 매장 정보를 공개 기준으로 안내하며, 그 외 동네가게 카드는 서비스 소개용 <strong>예시 데이터</strong>로 실제 가게가 아닙니다. 가게 등록은 수수료 0원·광고비 0원으로 운영됩니다.
+    </div>
+  </section>
+
+  <!-- ============ VIEW: ME (내 활동) ============ -->
+  <section id="view-me" class="view">
+    <div class="section-head">
+      <h2 class="section-title">내 활동</h2>
+      <span class="section-note">나눔 글쓰기 · 찜한 물건 · 내 글</span>
+    </div>
+    <div class="subtabs">
+      <button type="button" class="subtab active" data-mesub="compose">나눔 글쓰기</button>
+      <button type="button" class="subtab" data-mesub="fav">찜한 물건 (<span id="favCountTab">0</span>)</button>
+      <button type="button" class="subtab" data-mesub="mine">내 글 (<span id="mineCountTab">0</span>)</button>
+    </div>
+
+    <!-- compose -->
+    <div id="me-compose">
+      <div class="me-layout">
+        <form id="postForm" class="panel" novalidate>
+          <div class="field">
+            <label for="fTitle">물건 이름 *</label>
+            <input id="fTitle" type="text" placeholder="예: 1~2인용 미니 전기밥솥" maxlength="60">
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="fCat">카테고리 *</label>
+              <select id="fCat">
+                <option value="생활가전">생활가전</option>
+                <option value="가구">가구</option>
+                <option value="육아·키즈">육아·키즈</option>
+                <option value="스포츠·레저">스포츠·레저</option>
+                <option value="의류·잡화">의류·잡화</option>
+                <option value="도서·티켓">도서·티켓</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="fCondition">물건 상태</label>
+              <select id="fCondition">
+                <option value="새 것 같음">새 것 같음</option>
+                <option value="사용감 적음" selected>사용감 적음</option>
+                <option value="사용감 있음">사용감 있음</option>
+                <option value="수리 필요">수리 필요</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="fHood">동네 *</label>
+            <select id="fHood"></select>
+          </div>
+          <label class="free-toggle" for="fFree">
+            <input id="fFree" type="checkbox">
+            <span>0원 무료 나눔으로 올리기 (이웃에게 그냥 드려요)</span>
+          </label>
+          <div class="field">
+            <label for="fPrice">직거래 가격 (원) · 무료 나눔이면 0원</label>
+            <input id="fPrice" type="number" min="0" step="1000" value="0" inputmode="numeric">
+            <div class="field-hint">무료 나눔을 체크하면 자동으로 0원으로 설정됩니다.</div>
+          </div>
+          <div class="field">
+            <label for="fDesc">설명 *</label>
+            <textarea id="fDesc" placeholder="물건 상태, 사용 기간, 수령 가능한 시간과 장소를 적어 주세요."></textarea>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="fTags">태그 (쉼표로 구분)</label>
+              <input id="fTags" type="text" placeholder="예: 무료나눔, 정상작동, 직거래">
+            </div>
+            <div class="field">
+              <label for="fOwner">닉네임 (선택)</label>
+              <input id="fOwner" type="text" placeholder="예: 흥해살이" maxlength="20">
+            </div>
+          </div>
+          <div class="field">
+            <label>물건 일러스트 선택</label>
+            <div class="art-picker" id="artPicker"></div>
+          </div>
+          <button type="submit" class="btn btn-gold btn-block">수수료 0원으로 나눔 올리기</button>
+        </form>
+
+        <aside class="preview-sticky">
+          <div class="section-note" style="margin-bottom:8px; font-weight:700;">실시간 노출 미리보기</div>
+          <div id="postPreview"></div>
+          <div class="notice-box blue" style="margin-top:12px;">
+            올린 글은 이 브라우저에만 저장되는 개인 시연 데이터입니다. 이웃에게 실제로 전달되려면 상세 화면의 문의 문구를 전체 선택해 문자·카카오톡으로 직접 보내 주세요.
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <!-- fav -->
+    <div id="me-fav" class="hidden">
+      <div class="item-grid" id="favList"></div>
+    </div>
+
+    <!-- mine -->
+    <div id="me-mine" class="hidden">
+      <div class="section-head" style="margin-top:4px;">
+        <h3 class="section-title" style="font-size:17px;">내가 올린 나눔</h3>
+        <span class="section-note">삭제는 인라인 확인 후 처리돼요</span>
+      </div>
+      <div id="myItemList"></div>
+
+      <div class="section-head">
+        <h3 class="section-title" style="font-size:17px;">내가 쓴 동네생활 글</h3>
+        <span class="section-note">동네생활 탭과 함께 연동</span>
+      </div>
+      <div id="myPostList"></div>
+    </div>
+
+    <div class="section-head">
+      <h2 class="section-title">포항·경주 직거래 안전 수칙</h2>
+      <span class="section-note">이웃과 기분 좋게 나누기</span>
+    </div>
+    <div class="guide-grid">
+      <div class="guide-item">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-map-pin"></use></svg>
+        <div><strong>사람 많은 공공장소에서 만나요</strong>아파트 정문, 편의점 앞, 영일대·보문호수 산책로처럼 밝고 사람이 많은 곳이 좋아요.</div>
+      </div>
+      <div class="guide-item">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-shield"></use></svg>
+        <div><strong>선입금·택배 사기 주의</strong>직거래 원칙! 계좌 이체만 요구하거나 택배 선불을 요구하면 거래를 멈춰 주세요.</div>
+      </div>
+      <div class="guide-item">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg>
+        <div><strong>물건 상태를 꼭 확인하세요</strong>전자제품은 전원·작동 여부를, 가구는 흠집과 부품 누락을 직접 확인해요.</div>
+      </div>
+      <div class="guide-item">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-users"></use></svg>
+        <div><strong>매너온도는 예시 지표예요</strong>화면의 매너온도·거래 횟수는 소개용 예시 값입니다. 실제 거래에서는 대화로 신뢰를 쌓아요.</div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-brand">이웃마루 · 포항·경주 무료 직거래·동네생활 (v2.0 라이브)</div>
+    <div>수수료 0원·광고비 0원, 포항·경주 51개 전 읍·면·동 이웃과 나누는 생활 커뮤니티 (독립 웹 앱 · 로컬 저장 기반 무료 안내 서비스)</div>
+    <div class="footer-disclaimer">
+      ※ 안내: 이 앱의 기본 물건·가격·닉네임·매너온도·동네생활 글·댓글·동네가게(마초마린 카페 제외)는 화면 구성과 기능을 소개하기 위한 <strong>예시 데이터</strong>이며 실제 거래·상점 정보가 아닙니다. 마초마린 카페 정보와 혜택은 공개된 안내 기준이며 영업시간·혜택은 변동될 수 있으니 방문 전 확인해 주세요. 직접 등록·찜 정보는 사용자의 브라우저(localStorage)에만 저장되며 외부로 전송되지 않습니다.
+    </div>
+    <div class="footer-links" aria-label="다른 무료 플랫폼 앱">
+      <a href="https://sangjun-park-psj.github.io/korea-free-hub/">대한민국 무료 플랫폼 허브 v2.0</a>
+      <a href="https://sangjun-park-psj.github.io/misik-hanbakwi/" target="_blank" rel="noopener">미식한바퀴 v3.0 라이브 ↗</a>
+      <a href="https://sangjun-park-psj.github.io/barosukbak/" target="_blank" rel="noopener">바로숙박 0% v2.1 라이브 ↗</a>
+      <button type="button" class="footer-link-btn" id="shareAppBtn2">공유하기</button>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ LISTING DETAIL MODAL ============ -->
+<div class="overlay" id="detailOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="sheet">
+    <div class="sheet-art" id="modalArt">
+      <button type="button" class="sheet-close" id="closeModalBtn" aria-label="닫기"><svg class="glyph"><use href="#glyph-x"></use></svg></button>
+      <button type="button" class="fav-btn" id="modalFavBtn" style="top:12px; right:12px;" aria-label="찜하기"><svg class="glyph"><use href="#glyph-heart"></use></svg></button>
+      <span id="modalArtBadge" class="sample-badge" style="position:absolute; bottom:12px; left:12px;"></span>
+    </div>
+    <div class="sheet-body">
+      <div class="dn-modal-cat" id="modalCat"></div>
+      <h2 id="modalTitle" style="font-size:21px; font-weight:800; margin:0 0 4px; letter-spacing:-0.02em;"></h2>
+      <div id="modalPriceRow" style="font-size:18px; font-weight:800; margin-bottom:10px;"></div>
+      <p id="modalDesc" style="margin:0 0 12px; font-size:14px; color:var(--ink-2); line-height:1.65;"></p>
+      <div class="info-list" id="modalInfo"></div>
+      <div class="tag-row" id="modalTags" style="margin-bottom:12px;"></div>
+      <div class="owner-box" id="modalOwner"></div>
+
+      <div style="padding-top:14px; border-top:1px solid var(--line);">
+        <div style="font-size:14px; font-weight:800; color:var(--accent-strong); display:flex; align-items:center; gap:6px;">
+          <svg class="glyph" style="width:17px;height:17px;" aria-hidden="true"><use href="#glyph-message"></use></svg>
+          직거래 채팅 문구 만들기
+        </div>
+        <div class="muted-note" style="margin-top:3px;">아래 문구를 전체 선택한 뒤 길게 눌러 복사해 문자·카카오톡으로 바로 보내세요. (복사는 직접 해 주세요)</div>
+        <div class="msg-tone-row" style="margin-top:8px;">
+          <label for="msgTone" style="font-size:12.5px; font-weight:700; color:var(--ink-2);">문구 말투</label>
+          <select id="msgTone">
+            <option value="polite">정중하게</option>
+            <option value="friendly">친근하게</option>
+          </select>
+        </div>
+        <div class="msg-box" id="modalMsg"></div>
+        <div class="detail-actions">
+          <button type="button" class="btn btn-sun" id="selectMsgBtn" style="flex:1.3;">문구 전체 선택</button>
+          <button type="button" class="btn btn-navy" id="modalFavBtn2" style="flex:1;">찜하기</button>
+        </div>
+        <div id="customDeleteArea" class="hidden" style="margin-top:12px;">
+          <button type="button" class="btn btn-danger btn-block" id="deleteStartBtn">
+            <svg class="glyph" style="width:16px;height:16px;" aria-hidden="true"><use href="#glyph-trash"></use></svg>
+            내가 올린 이 나눔 삭제
+          </button>
+          <div class="delete-confirm-row hidden" id="deleteConfirmRow">
+            <button type="button" class="btn btn-soft" id="deleteCancelBtn" style="flex:1;">취소</button>
+            <button type="button" class="btn btn-danger" id="deleteYesBtn" style="flex:1;">삭제 확정</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ COMMUNITY POST DETAIL MODAL ============ -->
+<div class="overlay" id="postOverlay" role="dialog" aria-modal="true" aria-labelledby="pModalTitle">
+  <div class="sheet">
+    <div class="sheet-body" style="padding-top:22px;">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+        <div class="post-top" id="pModalTop" style="margin-bottom:2px;"></div>
+        <button type="button" class="step-btn" id="closePostBtn" aria-label="닫기" style="border:none;background:var(--bg-2);width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><svg class="glyph"><use href="#glyph-x"></use></svg></button>
+      </div>
+      <h2 id="pModalTitle" style="font-size:20px; font-weight:800; margin:4px 0 8px; letter-spacing:-0.02em;"></h2>
+      <div id="pModalAuthor" style="margin-bottom:10px;"></div>
+      <p id="pModalBody" style="margin:0 0 12px; font-size:14px; color:var(--ink-2); line-height:1.7; white-space:pre-wrap;"></p>
+      <div class="comment-box" id="pModalComments"></div>
+      <div class="detail-actions">
+        <button type="button" class="btn btn-soft" id="pLikeBtn" style="flex:1;">공감 ♡</button>
+        <button type="button" class="btn btn-navy" id="pCloseBtn2" style="flex:1;">닫기</button>
+      </div>
+      <div id="postDeleteArea" class="hidden" style="margin-top:12px;">
+        <button type="button" class="btn btn-danger btn-block" id="postDeleteStartBtn">
+          <svg class="glyph" style="width:16px;height:16px;" aria-hidden="true"><use href="#glyph-trash"></use></svg>
+          내가 쓴 이 글 삭제
+        </button>
+        <div class="delete-confirm-row hidden" id="postDeleteConfirmRow">
+          <button type="button" class="btn btn-soft" id="postDeleteCancelBtn" style="flex:1;">취소</button>
+          <button type="button" class="btn btn-danger" id="postDeleteYesBtn" style="flex:1;">삭제 확정</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ SHOP DETAIL MODAL ============ -->
+<div class="overlay" id="shopOverlay" role="dialog" aria-modal="true" aria-labelledby="shopModalTitle">
+  <div class="sheet">
+    <div class="sheet-art" id="shopModalArt">
+      <button type="button" class="sheet-close" id="closeShopBtn" aria-label="닫기"><svg class="glyph"><use href="#glyph-x"></use></svg></button>
+    </div>
+    <div class="sheet-body">
+      <div class="dn-modal-cat" id="shopModalCat"></div>
+      <h2 id="shopModalTitle" style="font-size:21px; font-weight:800; margin:0 0 6px; letter-spacing:-0.02em;"></h2>
+      <p id="shopModalDesc" style="margin:0 0 10px; font-size:14px; color:var(--ink-2); line-height:1.65;"></p>
+      <div class="info-list" id="shopModalInfo"></div>
+      <div id="shopModalPerk" class="shop-perk" style="margin-bottom:12px;"></div>
+      <div class="tag-row" id="shopModalTags" style="margin-bottom:12px;"></div>
+      <div class="notice-box" style="margin-bottom:12px;">이 동네가게 정보는 <strong>예시 데이터</strong>로 실제 가게가 아닙니다.</div>
+      <button type="button" class="btn btn-navy btn-block" id="shopCloseBtn2">닫기</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ PWA INSTALL GUIDE ============ -->
+<div class="overlay" id="installOverlay" role="dialog" aria-modal="true" aria-labelledby="installTitle">
+  <div class="sheet mini-sheet">
+    <h3 id="installTitle">홈 화면에 앱처럼 설치하기</h3>
+    <p>이웃마루는 설치형 웹앱(PWA)입니다. 위 <strong>설치</strong> 버튼을 누르면 브라우저가 지원하는 경우 설치 창이 바로 뜨고, 그렇지 않으면 아래 방법으로 홈 화면에 추가할 수 있습니다.</p>
+    <ol class="install-steps">
+      <li><span class="step-num">1</span><div><b>Android · Chrome</b>주소창 오른쪽 메뉴(⋮) → <strong>앱 설치</strong> 또는 <strong>홈 화면에 추가</strong></div></li>
+      <li><span class="step-num">2</span><div><b>iPhone · Safari</b>하단 공유 버튼 → <strong>홈 화면에 추가</strong></div></li>
+      <li><span class="step-num">3</span><div><b>PC · Chrome · Edge</b>주소창 오른쪽 설치 아이콘 또는 메뉴 → <strong>앱 설치</strong></div></li>
+    </ol>
+    <p style="font-size:12px;color:var(--ink-3);">※ Android Chrome에서는 오른쪽 위 메뉴(⋮) → <strong>앱 설치</strong>(또는 홈 화면에 추가)로, iPhone Safari에서는 공유 버튼 → 홈 화면에 추가로 설치합니다. 한 번 설치하면 홈 화면 아이콘으로 바로 열립니다.</p>
+    <button type="button" class="btn btn-primary w-100" id="closeInstallBtn">확인</button>
+  </div>
+</div>
+
+<!-- ============ BOTTOM NAV ============ -->
+<nav class="bottom-nav" aria-label="주요 메뉴">
+  <div class="nav-inner">
+    <button type="button" class="nav-btn active" data-view="home">
+      <svg class="glyph"><use href="#glyph-home"></use></svg>
+      <span>홈</span>
+    </button>
+    <button type="button" class="nav-btn" data-view="life">
+      <svg class="glyph"><use href="#glyph-message"></use></svg>
+      <span>동네생활</span>
+    </button>
+    <button type="button" class="nav-btn" data-view="shop">
+      <svg class="glyph"><use href="#glyph-store"></use></svg>
+      <span>동네가게</span>
+    </button>
+    <button type="button" class="nav-btn" data-view="me">
+      <svg class="glyph"><use href="#glyph-users"></use></svg>
+      <span>내 활동</span>
+      <span class="nav-badge hidden" id="navMeBadge">0</span>
+    </button>
+  </div>
+</nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+/* ==========================================================================
+   이웃마루 v2.0 — 라이브 (로컬 저장 기반 무료 안내 서비스)
+   · 사용자 데이터는 이 브라우저(localStorage)에만 저장 · 서버 전송 없음
+   · 방문 통계는 공통 트래커(/shared/db-tracker.js)가 익명 페이지뷰·클릭만 집계
+   · 기존 저장 키 호환: dn_item_<id> · dn_post_<id> · dn_fav_<id> · dn_plike_<id>
+   ========================================================================== */
+const IUTMARU_CONFIG = Object.freeze({
+  appName: "이웃마루",
+  subtitle: "포항·경주 무료 직거래·동네생활",
+  version: "2.0.0",
+  mode: "local",                  // 'local' | 'remote_ready' (현재는 로컬 저장 전용)
+  networkEnabled: false,          // 어댑터는 외부로 데이터를 보내지 않습니다(통계는 공통 트래커가 별도 처리).
+  partners: Object.freeze({
+    hub: "https://sangjun-park-psj.github.io/korea-free-hub/",
+    barosookbak: "https://sangjun-park-psj.github.io/barosukbak/",
+    misik: "https://sangjun-park-psj.github.io/misik-hanbakwi/",
+    machoMap: "https://place.map.kakao.com/791428211",
+    machoBlog: "https://machomarine-pohang.blogspot.com/"
+  }),
+  firebase: Object.freeze({
+    enabled: false,               // 실서비스 전환 전에는 반드시 false 유지
+    projectId: null,              // 배포 후 별도 설정으로 주입 예정
+    collections: Object.freeze({ items: "items", posts: "posts", favs: "favs" })
+    /* 실서비스 전환 시 예시(현재 코드에서는 호출하지 않음):
+       import { getFirestore, collection, addDoc } from "firebase/firestore";
+       await addDoc(collection(getFirestore(app), IUTMARU_CONFIG.firebase.collections.items), obj);
+    */
+  })
+});
+
+/* 저장 어댑터 — 이 앱에서는 localStorage(실패 시 메모리)만 사용 */
+const IutmaruStore = (() => {
+  const PREFIX = Object.freeze({ item: "dn_item_", post: "dn_post_", fav: "dn_fav_", plike: "dn_plike_", theme: "dn_theme" });
+  const mem = new Map();
+  let lsOK = true;
+  try { localStorage.setItem("__im_probe__", "1"); localStorage.removeItem("__im_probe__"); } catch (e) { lsOK = false; }
+  function get(k) { return lsOK ? localStorage.getItem(k) : (mem.has(k) ? mem.get(k) : null); }
+  function set(k, v) { if (lsOK) { try { localStorage.setItem(k, v); } catch (e) { mem.set(k, v); } } else mem.set(k, v); }
+  function remove(k) { if (lsOK) localStorage.removeItem(k); else mem.delete(k); }
+  function keys(prefix) {
+    const out = [];
+    if (lsOK) { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && (!prefix || k.startsWith(prefix))) out.push(k); } }
+    else { for (const k of mem.keys()) { if (!prefix || k.startsWith(prefix)) out.push(k); } }
+    return out;
+  }
+  return {
+    prefix: PREFIX,
+    mode: IUTMARU_CONFIG.mode,
+    get, set, remove, keys,
+    /* 실서비스 전환 준비용 비동기 래퍼 — 지금은 로컬에서만 동작 */
+    async saveItem(obj) {
+      if (IUTMARU_CONFIG.mode === "remote_ready" && IUTMARU_CONFIG.firebase.enabled) {
+        /* remote_ready: await addDoc(collection(db, 'items'), obj); */
+      }
+      set(PREFIX.item + obj.id, JSON.stringify(obj));
+      return { ok: true, transport: "local" };
+    },
+    async savePost(obj) {
+      if (IUTMARU_CONFIG.mode === "remote_ready" && IUTMARU_CONFIG.firebase.enabled) {
+        /* remote_ready: await addDoc(collection(db, 'posts'), obj); */
+      }
+      set(PREFIX.post + obj.id, JSON.stringify(obj));
+      return { ok: true, transport: "local" };
+    },
+    push() { return { ok: true, skipped: true, reason: "로컬 저장 전용 — 서버 전송 없음" }; }
+  };
+})();
+
+/* --------------------------------------------------------------------------
+   예시 데이터 (원본 그대로 유지 — 수정 없음)
+   -------------------------------------------------------------------------- */
+const HOOD_GROUPS = [
+  { label: "포항시 북구 (15)", items: ["포항 흥해읍", "포항 신광면", "포항 청하면", "포항 송라면", "포항 기계면", "포항 죽장면", "포항 기북면", "포항 중앙동", "포항 양학동", "포항 죽도동", "포항 용흥동", "포항 우창동", "포항 두호동", "포항 장량동", "포항 환여동"] },
+  { label: "포항시 남구 (14)", items: ["포항 구룡포읍", "포항 연일읍", "포항 오천읍", "포항 대송면", "포항 동해면", "포항 장기면", "포항 호미곶면", "포항 상대동", "포항 해도동", "포항 송도동", "포항 청림동", "포항 제철동", "포항 효곡동", "포항 대이동"] },
+  { label: "경주시 (22)", items: ["경주 감포읍", "경주 안강읍", "경주 건천읍", "경주 외동읍", "경주 문무대왕면", "경주 양남면", "경주 내남면", "경주 산내면", "경주 서면", "경주 현곡면", "경주 강동면", "경주 천북면", "경주 황오동", "경주 성건동", "경주 황남동", "경주 월성동", "경주 선도동", "경주 용강동", "경주 황성동", "경주 동천동", "경주 불국동", "경주 보덕동"] }
+];
+const HOODS = ["전체", ...HOOD_GROUPS.flatMap(g => g.items)];
+const CATS = ["전체", "무료나눔", "생활가전", "가구", "육아·키즈", "스포츠·레저", "의류·잡화", "도서·티켓"];
+const POST_CATS = ["전체", "질문", "맛집정보", "취미·모임", "분실·실종", "동네소식"];
+const ART_OPTIONS = [
+  { key: "ricecooker", label: "주방·밥솥" },
+  { key: "airfryer", label: "생활가전" },
+  { key: "kettle", label: "전기포트" },
+  { key: "desk", label: "가구" },
+  { key: "drawer", label: "서랍장" },
+  { key: "stroller", label: "육아" },
+  { key: "bike", label: "스포츠" },
+  { key: "camp", label: "캠핑" },
+  { key: "clothes", label: "의류" },
+  { key: "books", label: "도서" },
+  { key: "guitar", label: "악기" },
+  { key: "plant", label: "식물" }
+];
+const CAT_CLASS = { "질문": "c-q", "맛집정보": "c-food", "취미·모임": "c-hobby", "분실·실종": "c-lost", "동네소식": "c-news" };
+
+const HOUR = 3600000;
+const NOW = Date.now();
+
+const SAMPLE_ITEMS = [
+  {
+    id: "pk-ricecooker", title: "1~2인용 미니 전기밥솥", cat: "생활가전", hood: "포항 흥해읍",
+    price: 0, condition: "사용감 적음", status: "나눔중", art: "ricecooker", owner: "흥해살이", temp: 38.2, likes: 34, views: 218,
+    posted: "2시간 전", createdAt: NOW - 2 * HOUR,
+    desc: "이사 정리하면서 내놓아요. 취사·보온 정상 작동하고 내솥 깨끗하게 씻어뒀어요. 오늘 저녁이나 내일 오전에 흥해읍 쪽에서 직접 가져가실 분께 무료로 드립니다.",
+    tags: ["무료나눔", "정상작동", "직거래"]
+  },
+  {
+    id: "pk-bike", title: "접이식 미니 자전거 (20인치)", cat: "스포츠·레저", hood: "포항 장량동",
+    price: 15000, condition: "사용감 있음", status: "나눔중", art: "bike", owner: "양덕러버", temp: 36.8, likes: 21, views: 164,
+    posted: "5시간 전", createdAt: NOW - 5 * HOUR,
+    desc: "몇 년 전 출퇴근용으로 타던 접이식 자전거입니다. 브레이크·기어 확인했고 펑크 없어요. 타이어 공기만 넣으면 바로 탈 수 있습니다.",
+    tags: ["직거래", "상태 양호", "가격 협의"]
+  },
+  {
+    id: "pk-kidsclothes", title: "아동 의류 10벌 묶음 (5~7세)", cat: "의류·잡화", hood: "포항 흥해읍",
+    price: 0, condition: "사용감 적음", status: "나눔중", art: "clothes", owner: "흥해딸맘", temp: 39.0, likes: 16, views: 104,
+    posted: "6시간 전", createdAt: NOW - 6 * HOUR,
+    desc: "아이가 커서 안 입는 5~7세 옷 10벌 일괄 나눔해요. 세탁해서 정리해 뒀고 큰 얼룩 없는 것들만 골랐습니다.",
+    tags: ["무료나눔", "일괄", "세탁완료"]
+  },
+  {
+    id: "pk-books", title: "초등 저학년 동화책 30권", cat: "도서·티켓", hood: "경주 황남동",
+    price: 0, condition: "사용감 적음", status: "나눔중", art: "books", owner: "황리단책방", temp: 40.1, likes: 41, views: 302,
+    posted: "어제", createdAt: NOW - 26 * HOUR,
+    desc: "아이가 커서 안 보는 동화책·전집 일괄 나눔합니다. 책장 정리 겸 한 박스로 드려요. 황리단길 근처에서 가져가실 분 찾아요.",
+    tags: ["무료나눔", "일괄", "한 박스"]
+  },
+  {
+    id: "pk-desk", title: "원목 2단 책상 (폭 100cm)", cat: "가구", hood: "포항 두호동",
+    price: 20000, condition: "사용감 있음", status: "나눔중", art: "desk", owner: "영일대뷰", temp: 37.5, likes: 18, views: 127,
+    posted: "어제", createdAt: NOW - 30 * HOUR,
+    desc: "원목 책상입니다. 생활 기스가 조금 있지만 튼튼해요. 두호동 아파트 1층 출입구까지 내드릴 수 있어요(차량 필요).",
+    tags: ["원목", "직거래", "1층 수령"]
+  },
+  {
+    id: "pk-stroller", title: "접이식 경량 유모차", cat: "육아·키즈", hood: "포항 우창동",
+    price: 0, condition: "사용감 적음", status: "예약중", art: "stroller", owner: "창포두아이맘", temp: 39.4, likes: 27, views: 190,
+    posted: "어제", createdAt: NOW - 33 * HOUR,
+    desc: "둘째가 커서 이제 안 쓰는 접이식 유모차예요. 시트 세탁 완료했고 바퀴도 잘 굴러갑니다. 창포동 직거래, 무료 나눔이에요.",
+    tags: ["무료나눔", "세탁완료", "예약상담"]
+  },
+  {
+    id: "pk-airfryer", title: "5.5L 에어프라이어", cat: "생활가전", hood: "경주 보덕동",
+    price: 12000, condition: "사용감 적음", status: "나눔중", art: "airfryer", owner: "보문호수집사", temp: 37.1, likes: 25, views: 176,
+    posted: "2일 전", createdAt: NOW - 50 * HOUR,
+    desc: "2년 정도 썼고 작동 이상 없어요. 바스켓 코팅 상태도 좋습니다. 보문호수 근처 직거래만 해요.",
+    tags: ["직거래", "작동확인", "보문"]
+  },
+  {
+    id: "pk-camp", title: "캠핑 의자 2개 + 미니 테이블", cat: "스포츠·레저", hood: "포항 죽도동",
+    price: 10000, condition: "사용감 적음", status: "나눔중", art: "camp", owner: "죽도시장러버", temp: 36.6, likes: 15, views: 98,
+    posted: "2일 전", createdAt: NOW - 52 * HOUR,
+    desc: "작년 여름 한 번 쓰고 창고에 있던 캠핑 세트입니다. 의자 2개와 낮은 미니 테이블 일괄이에요. 죽도시장 근처에서 직거래 가능합니다.",
+    tags: ["일괄", "캠핑", "죽도"]
+  },
+  {
+    id: "pk-guitar", title: "어쿠스틱 기타 (입문용)", cat: "도서·티켓", hood: "경주 용강동",
+    price: 0, condition: "사용감 있음", status: "나눔중", art: "guitar", owner: "성건동기타", temp: 38.0, likes: 39, views: 264,
+    posted: "3일 전", createdAt: NOW - 74 * HOUR,
+    desc: "취미로 배우다 접어서 나눔합니다. 줄 상태 괜찮고 케이스는 없어요. 가져가셔서 잘 써주실 분께 드리는 게 좋아요.",
+    tags: ["무료나눔", "입문용", "성건"]
+  },
+  {
+    id: "pk-jacket", title: "겨울 패딩 점퍼 (남성 L)", cat: "의류·잡화", hood: "포항 오천읍",
+    price: 8000, condition: "사용감 있음", status: "나눔중", art: "clothes", owner: "오천바람", temp: 36.5, likes: 11, views: 73,
+    posted: "3일 전", createdAt: NOW - 76 * HOUR,
+    desc: "두 시즌 입은 패딩 점퍼입니다. 보온 잘 되고 지퍼 정상, 소매 끝에 약간의 생활 마모가 있어요. 오천읍 직거래만 해요.",
+    tags: ["겨울옷", "직거래", "오천"]
+  },
+  {
+    id: "pk-drawer", title: "3단 미니 서랍장", cat: "가구", hood: "경주 안강읍",
+    price: 0, condition: "사용감 있음", status: "나눔중", art: "drawer", owner: "안강새댁", temp: 37.8, likes: 12, views: 87,
+    posted: "4일 전", createdAt: NOW - 98 * HOUR,
+    desc: "원룸에 두기 좋은 3단 서랍장입니다. 서랍 2개는 잘 열리고 1개는 손잡이를 조금 잡아야 해요. 그대로 쓰실 분께 무료로 드려요.",
+    tags: ["무료나눔", "원룸", "안강"]
+  },
+  {
+    id: "pk-kettle", title: "무선 전기포트 1.7L", cat: "생활가전", hood: "경주 불국동",
+    price: 5000, condition: "사용감 적음", status: "나눔중", art: "kettle", owner: "불국사진", temp: 36.9, likes: 8, views: 61,
+    posted: "4일 전", createdAt: NOW - 100 * HOUR,
+    desc: "이사하면서 정리하는 무선 전기포트입니다. 끓는 속도 빠르고 누수 없어요. 불국사 인근 직거래 가능합니다.",
+    tags: ["직거래", "작동확인", "불국사"]
+  }
+];
+
+const SAMPLE_POSTS = [
+  {
+    id: "pp-1", cat: "질문", hood: "포항 장량동", title: "양덕동 대형폐기물 신청 어디서 해요?",
+    body: "이사하면서 책상 하나 버리려는데 양덕동 주민센터에서 스티커 떼면 되는 건가요? 온라인으로도 신청 가능한지 경험 있으신 분 알려주세요!",
+    author: "양덕새내기", temp: 36.5, likes: 5, posted: "20분 전", createdAt: NOW - 0.3 * HOUR,
+    comments: [
+      { author: "양덕토박이", text: "주민센터 가면 스티커 바로 팔아요! 인터넷으로도 신고할 수 있다고 하네요." },
+      { author: "포항이사고수", text: "품목마다 금액이 달라서 접수할 때 확인하는 게 좋아요." }
+    ]
+  },
+  {
+    id: "pp-2", cat: "맛집정보", hood: "포항 흥해읍", title: "흥해읍 카페 마초마린 다녀왔어요",
+    body: "흥해읍 이인로 쪽 마초마린 카페 다녀왔어요. 브런치랑 커피가 정갈하고 동해 바다 가는 길에 들르기 좋아요. 수~월 09:00~22:00, 화요일 휴무예요.",
+    author: "흥해산책", temp: 38.7, likes: 18, posted: "1시간 전", createdAt: NOW - 1.2 * HOUR,
+    comments: [
+      { author: "흥해살이", text: "주말엔 자리 잡기 좋게 이른 시간에 가는 걸 추천해요!" },
+      { author: "영일대러버", text: "브런치 시간(11시부터) 맞춰 가면 좋아요." }
+    ]
+  },
+  {
+    id: "pp-3", cat: "취미·모임", hood: "경주 황남동", title: "주말 아침 첨성대 산책 같이 하실 분",
+    body: "토요일 아침 7시 첨성대 앞에서 가볍게 30분 산책하는 모임 있어요. 걸으면서 수다도 나누고 커피 한 잔 하셔도 좋아요. 처음 오셔도 편하게 오세요!",
+    author: "경주아침", temp: 37.9, likes: 9, posted: "2시간 전", createdAt: NOW - 2.4 * HOUR,
+    comments: [
+      { author: "황리단산책자", text: "이번 주 토요일에 참여해 볼게요!" }
+    ]
+  },
+  {
+    id: "pp-4", cat: "분실·실종", hood: "포항 두호동", title: "영일대 해수욕장 근처에서 검은 우산 분실했어요",
+    body: "어제 저녁 영일대 산책로 벤치 근처에 두고 온 것 같아요. 검은색 3단 자동우산이고 손잡이에 노란 스티커가 있어요. 보신 분 계시면 알려주세요.",
+    author: "두호동바람", temp: 36.9, likes: 3, posted: "3시간 전", createdAt: NOW - 3.3 * HOUR,
+    comments: [
+      { author: "영일대산책", text: "산책로 관리실에 분실물 보관하는 곳이 있더라고요!" }
+    ]
+  },
+  {
+    id: "pp-5", cat: "동네소식", hood: "경주 보덕동", title: "보문호수 주말 방문 팁 공유해요",
+    body: "주말 보문호수 쪽은 차량이 많아요. 대중교통을 이용하거나 이른 오전에 방문하면 한적하게 산책할 수 있어요. 호수 둘레길 벤치도 많아요.",
+    author: "보문호수지기", temp: 39.2, likes: 12, posted: "5시간 전", createdAt: NOW - 5.2 * HOUR,
+    comments: []
+  },
+  {
+    id: "pp-6", cat: "질문", hood: "포항 우창동", title: "창포동 근처 초등 방과후 어디가 좋을까요?",
+    body: "아이가 내년에 초등학교 들어가는데 창포동 근처 방과후 프로그램 경험 있으신 부모님 계시면 추천 부탁드려요.",
+    author: "창포맘", temp: 37.2, likes: 6, posted: "1일 전", createdAt: NOW - 25 * HOUR,
+    comments: [
+      { author: "장성초선배맘", text: "학교 공지가 제일 정확해요! 개강 전에 학교에서 안내문 나와요." }
+    ]
+  },
+  {
+    id: "pp-7", cat: "맛집정보", hood: "포항 죽도동", title: "죽도시장 과메기 철 시작했대요",
+    body: "죽도시장 상인분들 말로는 이번 주부터 과메기 철이 시작됐다고 해요. 구룡포 쪽 과메기랑 같이 사는 분들도 많다네요.",
+    author: "죽도촌놈", temp: 38.4, likes: 14, posted: "2일 전", createdAt: NOW - 49 * HOUR,
+    comments: []
+  },
+  {
+    id: "pp-8", cat: "취미·모임", hood: "포항 오천읍", title: "오천에서 배드민턴 치실 분 (주 2회)",
+    body: "오천읍 체육관에서 주 2회 저녁에 배드민턴 치는 동호회 회원 모집해요. 초보자도 환영이고 라켓은 빌려드릴 수 있어요!",
+    author: "오천셔틀콕", temp: 37.6, likes: 7, posted: "2일 전", createdAt: NOW - 51 * HOUR,
+    comments: []
+  },
+  {
+    id: "pp-9", cat: "동네소식", hood: "경주 용강동", title: "성건동 도서관 주말 프로그램 소식",
+    body: "성건동 쪽 도서관에서 주말마다 가족 대상 독서 프로그램을 운영한대요. 홈페이지 공지에서 날짜를 확인해 보세요.",
+    author: "성건책벌레", temp: 38.1, likes: 10, posted: "3일 전", createdAt: NOW - 72 * HOUR,
+    comments: []
+  },
+  {
+    id: "pp-10", cat: "질문", hood: "경주 안강읍", title: "안강 장날 주차 어디가 편한가요?",
+    body: "이번에 처음 안강 장날에 가보려고 해요. 장터 근처에 무료로 잠깐 주차할 수 있는 곳 있을까요?",
+    author: "안강구경", temp: 36.6, likes: 4, posted: "3일 전", createdAt: NOW - 75 * HOUR,
+    comments: [
+      { author: "안강새댁", text: "오전 일찍 가면 장터 근처 골목에 자리가 있어요!" }
+    ]
+  }
+];
+
+const SAMPLE_SHOPS = [
+  {
+    id: "sh-macho", verified: true, name: "마초마린 카페", cat: "카페 · 대표 인증 가게", hood: "포항 흥해읍", art: "macho",
+    desc: "포항 흥해읍의 여유로운 커피와 브런치 공간. 대한민국 무료 플랫폼 허브의 대표 대문이자 흥해읍 인증 카페입니다.",
+    hours: "수~월 09:00 ~ 22:00 (브런치 11:00부터 · 매주 화요일 휴무)",
+    address: "경북 포항시 북구 흥해읍 이인로20번길 6-7",
+    perk: "수험표 지참 시 음료 1잔 무료(2026.12.31까지) · 5만 원 이상 현금 결제 시 보문채펜션 30% 할인권 안내(2027.06.30까지)",
+    tags: ["대표 카페", "브런치", "흥해읍"], links: true
+  },
+  {
+    id: "sh-store-1", name: "흥해 바다식당", cat: "식당", hood: "포항 흥해읍", art: "store",
+    desc: "제철 해산물로 차린 가정식 백반과 물회가 인기 있는 동네 식당입니다. (예시)",
+    hours: "매일 11:00 ~ 21:00 (예시)", address: "포항 흥해읍 일대 (예시)", perk: "이웃마루 이웃 인사 시 음료 서비스 (예시)",
+    tags: ["가정식", "물회", "예시"]
+  },
+  {
+    id: "sh-bakery-1", name: "양덕 베이커리 소란", cat: "베이커리", hood: "포항 장량동", art: "bakery",
+    desc: "매일 아침 구운 소금빵과 식빵을 내놓는 동네 빵집입니다. (예시)",
+    hours: "화~일 09:00 ~ 20:00 (예시)", address: "포항 양덕동 일대 (예시)", perk: "오전 방문 이웃에게 미니 마들렌 1개 (예시)",
+    tags: ["소금빵", "식빵", "예시"]
+  },
+  {
+    id: "sh-cafe-1", name: "영일대 오션커피", cat: "카페", hood: "포항 두호동", art: "cafe",
+    desc: "영일대 바다를 바라보며 커피를 마실 수 있는 로스터리 카페입니다. (예시)",
+    hours: "매일 08:00 ~ 22:00 (예시)", address: "포항 두호동 일대 (예시)", perk: "텀블러 지참 시 500원 할인 (예시)",
+    tags: ["오션뷰", "로스터리", "예시"]
+  },
+  {
+    id: "sh-flower-1", name: "창포 꽃집 하루", cat: "꽃집", hood: "포항 우창동", art: "flower",
+    desc: "계절 꽃다발과 화분을 정성껏 만들어 주는 동네 꽃집입니다. (예시)",
+    hours: "월~토 10:00 ~ 19:00 (예시)", address: "포항 장성동 일대 (예시)", perk: "꽃다발 포장 무료 (예시)",
+    tags: ["꽃다발", "화분", "예시"]
+  },
+  {
+    id: "sh-craft-1", name: "황리단 공방", cat: "공방", hood: "경주 황남동", art: "craft",
+    desc: "도자기 접시·컵을 직접 만들어 보는 원데이 클래스를 운영합니다. (예시)",
+    hours: "수~일 11:00 ~ 19:00 (예시)", address: "경주 황남동 일대 (예시)", perk: "이웃 2인 신청 시 10% 할인 (예시)",
+    tags: ["도자기", "원데이클래스", "예시"]
+  },
+  {
+    id: "sh-cafe-2", name: "보문 호수카페", cat: "카페", hood: "경주 보덕동", art: "cafe",
+    desc: "보문호수 산책 후 들르기 좋은 조용한 카페입니다. (예시)",
+    hours: "매일 10:00 ~ 21:00 (예시)", address: "경주 보문동 일대 (예시)", perk: "아메리카노 리필 1회 무료 (예시)",
+    tags: ["호수뷰", "조용한", "예시"]
+  },
+  {
+    id: "sh-laundry-1", name: "성건 세탁소", cat: "생활서비스", hood: "경주 용강동", art: "laundry",
+    desc: "겨울 의류·명품 세탁을 전문으로 하는 동네 세탁소입니다. (예시)",
+    hours: "월~토 08:30 ~ 19:00 (예시)", address: "경주 성건동 일대 (예시)", perk: "이불 세탁 이웃 할인 (예시)",
+    tags: ["세탁", "겨울의류", "예시"]
+  }
+];
+
+function esc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+function won(n) { return Math.round(Number(n) || 0).toLocaleString("ko-KR") + "원"; }
+function isFree(it) { return Number(it.price) === 0; }
+function cityOf(hood) { return String(hood || "").startsWith("포항") ? "포항" : String(hood || "").startsWith("경주") ? "경주" : ""; }
+function seedOf(id) {
+  let h = 0;
+  String(id).split("").forEach(ch => { h = (h * 31 + ch.charCodeAt(0)) % 97; });
+  return h % 3;
+}
+function tempClass(t) { return Number(t) >= 38 ? "" : "warm"; }
+
+/* ===== 밝은 물건 일러스트 SVG ===== */
+function buildItemArt(key, seed, uid) {
+  const s = typeof seed === "number" ? seed : 0;
+  const bg = s === 0 ? ["#FFE7C7", "#FFF3DF", "#FFFFFF"] : s === 1 ? ["#D8F4EF", "#EFFBF8", "#FFFFFF"] : ["#FFE9D2", "#FFF6E8", "#FFFFFF"];
+  const gid = "pkG-" + String(key).replace(/[^a-z0-9]/gi, "") + "-" + s + "-" + String(uid || "c");
+  let item = "";
+  if (key === "ricecooker") {
+    item = `
+      <rect x="146" y="88" width="108" height="88" rx="20" fill="#FFFFFF" stroke="#FFD9B8" stroke-width="3"/>
+      <rect x="146" y="118" width="108" height="10" fill="#FFD24D"/>
+      <path d="M146 104 Q200 70 254 104 Z" fill="#FF6F0F"/>
+      <rect x="184" y="66" width="32" height="12" rx="6" fill="#D95A00"/>
+      <rect x="162" y="134" width="46" height="24" rx="6" fill="#FFF0E2"/>
+      <circle cx="230" cy="146" r="7" fill="#FFC93C"/><circle cx="230" cy="146" r="3" fill="#FF6F0F"/>
+      <path d="M190 58 q6 -10 0 -20 M210 58 q6 -10 0 -20" stroke="#FFB020" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.9"/>`;
+  } else if (key === "bike") {
+    item = `
+      <circle cx="140" cy="160" r="30" fill="none" stroke="#2A1F16" stroke-width="7"/>
+      <circle cx="260" cy="160" r="30" fill="none" stroke="#2A1F16" stroke-width="7"/>
+      <circle cx="140" cy="160" r="22" fill="none" stroke="#9BD9EE" stroke-width="3"/>
+      <circle cx="260" cy="160" r="22" fill="none" stroke="#9BD9EE" stroke-width="3"/>
+      <path d="M140 160 L184 118 L236 118 L210 160 Z M184 118 L200 160 L260 160 M236 118 L232 100 L252 100" fill="none" stroke="#FF6F0F" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+      <rect x="170" y="104" width="28" height="8" rx="4" fill="#2A1F16"/>`;
+  } else if (key === "books") {
+    item = `
+      <rect x="128" y="150" width="150" height="24" rx="5" fill="#00A896"/>
+      <rect x="136" y="128" width="134" height="24" rx="5" fill="#FF6F0F"/>
+      <rect x="124" y="106" width="146" height="24" rx="5" fill="#FFC93C"/>
+      <rect x="140" y="84" width="118" height="24" rx="5" fill="#FF8A2B"/>
+      <rect x="150" y="158" width="40" height="6" rx="3" fill="#FFFFFF" opacity="0.85"/>
+      <rect x="160" y="136" width="34" height="6" rx="3" fill="#FFFFFF" opacity="0.85"/>
+      <rect x="150" y="114" width="44" height="6" rx="3" fill="#8A5A00" opacity="0.55"/>
+      <rect x="162" y="92" width="32" height="6" rx="3" fill="#FFFFFF" opacity="0.85"/>`;
+  } else if (key === "desk") {
+    item = `
+      <rect x="96" y="96" width="208" height="16" rx="5" fill="#E2A15C"/>
+      <rect x="108" y="112" width="12" height="70" rx="4" fill="#C4823E"/>
+      <rect x="280" y="112" width="12" height="70" rx="4" fill="#C4823E"/>
+      <rect x="222" y="112" width="62" height="44" rx="6" fill="#F0BE82"/>
+      <rect x="232" y="130" width="42" height="6" rx="3" fill="#B4743A"/>
+      <rect x="120" y="86" width="42" height="8" rx="4" fill="#FF6F0F"/>
+      <rect x="170" y="82" width="22" height="12" rx="4" fill="#FFC93C"/>
+      <rect x="200" y="42" width="6" height="54" rx="3" fill="#00A896"/>
+      <path d="M184 42 h38 l-8 -18 h-22 Z" fill="#FFE066" stroke="#FF6F0F" stroke-width="3"/>`;
+  } else if (key === "stroller") {
+    item = `
+      <path d="M150 140 Q150 78 214 76 L214 140 Z" fill="#FF6F0F"/>
+      <path d="M168 140 Q170 94 214 90" fill="none" stroke="#FFE066" stroke-width="6" stroke-linecap="round"/>
+      <rect x="146" y="140" width="96" height="26" rx="10" fill="#FFFFFF" stroke="#FFD9B8" stroke-width="3"/>
+      <path d="M242 138 L288 92 L298 100 L254 148 Z" fill="#2A1F16"/>
+      <path d="M288 92 L304 82" stroke="#2A1F16" stroke-width="8" stroke-linecap="round"/>
+      <circle cx="158" cy="182" r="16" fill="#2A1F16"/><circle cx="158" cy="182" r="6" fill="#9BE7FF"/>
+      <circle cx="268" cy="182" r="16" fill="#2A1F16"/><circle cx="268" cy="182" r="6" fill="#9BE7FF"/>`;
+  } else if (key === "airfryer") {
+    item = `
+      <rect x="142" y="72" width="116" height="104" rx="24" fill="#2F3A42"/>
+      <rect x="156" y="122" width="88" height="44" rx="14" fill="#4A5D6C"/>
+      <rect x="204" y="110" width="8" height="26" rx="4" fill="#FFC93C"/>
+      <rect x="166" y="88" width="68" height="18" rx="8" fill="#131C22"/>
+      <text x="200" y="101" text-anchor="middle" font-size="11" font-weight="800" fill="#7BE3F5">180°C</text>
+      <circle cx="236" cy="155" r="6" fill="#FF6F0F"/>`;
+  } else if (key === "camp") {
+    item = `
+      <path d="M120 150 L160 88 L200 150 Z" fill="#00A896"/>
+      <path d="M150 150 L160 128 L170 150 Z" fill="#FFFFFF" opacity="0.6"/>
+      <rect x="130" y="150" width="62" height="10" rx="5" fill="#2A1F16"/>
+      <rect x="214" y="118" width="76" height="12" rx="5" fill="#E2A15C"/>
+      <rect x="224" y="130" width="10" height="46" rx="4" fill="#C4823E"/>
+      <rect x="270" y="130" width="10" height="46" rx="4" fill="#C4823E"/>
+      <rect x="232" y="98" width="18" height="20" rx="4" fill="#FFC93C"/>
+      <circle cx="258" cy="112" r="8" fill="#FF6F0F"/>`;
+  } else if (key === "guitar") {
+    item = `
+      <circle cx="162" cy="140" r="34" fill="#E2A15C"/>
+      <circle cx="186" cy="116" r="26" fill="#E2A15C"/>
+      <circle cx="172" cy="128" r="10" fill="#7C4A1E"/>
+      <path d="M196 104 L266 40 L278 52 L208 116 Z" fill="#B4743A"/>
+      <rect x="262" y="30" width="24" height="16" rx="4" transform="rotate(-42 274 38)" fill="#2A1F16"/>
+      <path d="M170 126 L268 44 M180 134 L274 52" stroke="#FFF4D2" stroke-width="2" opacity="0.85"/>
+      <rect x="136" y="146" width="20" height="8" rx="4" fill="#7C4A1E"/>`;
+  } else if (key === "plant") {
+    item = `
+      <path d="M164 148 h72 l-10 42 h-52 Z" fill="#FF8C5A"/>
+      <rect x="158" y="142" width="84" height="12" rx="5" fill="#D95A00"/>
+      <path d="M200 142 Q200 100 176 76 Q210 84 210 122" fill="#00A896"/>
+      <path d="M200 142 Q200 94 232 70 Q236 104 208 132" fill="#2CB97F"/>
+      <path d="M200 142 Q176 118 148 116 Q164 96 196 118" fill="#3ED18F"/>
+      <path d="M200 142 Q224 122 254 120 Q244 100 210 116" fill="#00A896"/>`;
+  } else if (key === "drawer") {
+    item = `
+      <rect x="136" y="78" width="128" height="100" rx="10" fill="#FFFFFF" stroke="#FFD9B8" stroke-width="3"/>
+      <rect x="146" y="88" width="108" height="25" rx="6" fill="#FFE7C7"/>
+      <rect x="146" y="118" width="108" height="25" rx="6" fill="#FFF3DF"/>
+      <rect x="146" y="148" width="108" height="25" rx="6" fill="#FFE7C7"/>
+      <rect x="184" y="98" width="32" height="6" rx="3" fill="#FF6F0F"/>
+      <rect x="184" y="128" width="32" height="6" rx="3" fill="#00A896"/>
+      <rect x="184" y="158" width="32" height="6" rx="3" fill="#FFC93C"/>
+      <rect x="136" y="72" width="128" height="10" rx="5" fill="#E2A15C"/>`;
+  } else if (key === "clothes") {
+    item = `
+      <path d="M148 96 L184 80 L200 94 L216 80 L252 96 L272 126 L250 138 V176 H150 V138 L128 126 Z" fill="#4A90D9"/>
+      <path d="M200 94 V176" stroke="#FFFFFF" stroke-width="4"/>
+      <path d="M184 80 L200 94 L216 80" stroke="#FFE066" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <rect x="160" y="146" width="28" height="8" rx="4" fill="#FFFFFF" opacity="0.75"/>
+      <rect x="212" y="146" width="28" height="8" rx="4" fill="#FFFFFF" opacity="0.75"/>
+      <path d="M148 96 L128 126 L150 138" fill="none" stroke="#2F6FB0" stroke-width="4" stroke-linejoin="round"/>`;
+  } else if (key === "kettle") {
+    item = `
+      <path d="M168 108 H232 L246 168 Q248 178 238 178 H162 Q152 178 154 168 Z" fill="#FFFFFF" stroke="#FFD9B8" stroke-width="3"/>
+      <path d="M168 108 H232 L236 126 H164 Z" fill="#00A896"/>
+      <rect x="180" y="88" width="40" height="16" rx="6" fill="#2A1F16"/>
+      <path d="M236 128 Q264 134 256 166" stroke="#2A1F16" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <rect x="182" y="140" width="12" height="26" rx="5" fill="#FFF0E2"/>
+      <circle cx="226" cy="153" r="5" fill="#FF6F0F"/>`;
+  } else {
+    item = `<rect x="146" y="88" width="108" height="86" rx="16" fill="#FFFFFF" stroke="#FF6F0F" stroke-width="4"/><circle cx="200" cy="131" r="22" fill="#FFC93C"/><path d="M190 131 l8 8 l14 -16" stroke="#2A1F16" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+  }
+  return `<svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="물건 일러스트">
+    <defs><linearGradient id="${gid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${bg[0]}"/><stop offset="58%" stop-color="${bg[1]}"/><stop offset="100%" stop-color="${bg[2]}"/></linearGradient></defs>
+    <rect width="400" height="220" fill="url(#${gid})"/>
+    <circle cx="340" cy="44" r="26" fill="#FFD24D"/>
+    <ellipse cx="86" cy="42" rx="42" ry="14" fill="#FFFFFF" opacity="0.85"/>
+    <ellipse cx="116" cy="36" rx="26" ry="11" fill="#FFFFFF" opacity="0.85"/>
+    <ellipse cx="268" cy="52" rx="32" ry="11" fill="#FFFFFF" opacity="0.6"/>
+    <rect y="184" width="400" height="36" fill="#FFE3C2"/>
+    <path d="M0 184 Q100 178 200 184 T400 182" stroke="#FFFFFF" stroke-width="3" opacity="0.55" fill="none"/>
+    ${item}
+  </svg>`;
+}
+
+/* ===== 동네가게 일러스트 ===== */
+function buildShopArt(key, seed, uid) {
+  const s = typeof seed === "number" ? seed : 0;
+  const bg = s === 0 ? ["#FFE7C7", "#FFF3DF"] : s === 1 ? ["#D8F4EF", "#EFFBF8"] : ["#FFE9D2", "#FFF6E8"];
+  const gid = "pkS-" + String(key).replace(/[^a-z0-9]/gi, "") + "-" + s + "-" + String(uid || "c");
+  let item = "";
+  if (key === "bakery") {
+    item = `<rect x="130" y="104" width="140" height="70" rx="8" fill="#FFFFFF"/><path d="M120 104 L148 82 H252 L280 104 Z" fill="#FF8A2B"/><path d="M148 82 L160 104 M180 82 L192 104 M212 82 L224 104 M244 82 L256 104" stroke="#FFFFFF" stroke-width="4" opacity="0.7"/><ellipse cx="172" cy="140" rx="20" ry="12" fill="#E2A15C"/><ellipse cx="228" cy="140" rx="20" ry="12" fill="#F0BE82"/><rect x="130" y="160" width="140" height="8" fill="#2A1F16"/>`;
+  } else if (key === "cafe") {
+    item = `<rect x="140" y="92" width="120" height="82" rx="10" fill="#FFFFFF"/><rect x="128" y="84" width="144" height="14" rx="5" fill="#00A896"/><rect x="158" y="112" width="40" height="34" rx="5" fill="#FFF0E2"/><path d="M214 120 h14 a12 12 0 0 1 0 24 h-14 Z" fill="#FF6F0F"/><rect x="196" y="112" width="26" height="40" rx="5" fill="#FF6F0F"/><path d="M206 104 q6 -8 0 -16 M218 104 q6 -8 0 -16" stroke="#FFFFFF" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+  } else if (key === "flower") {
+    item = `<path d="M170 150 h60 l-8 34 h-44 Z" fill="#FF8C5A"/><rect x="164" y="144" width="72" height="10" rx="4" fill="#D95A00"/><circle cx="200" cy="118" r="16" fill="#EF4B5F"/><circle cx="178" cy="132" r="12" fill="#FFB020"/><circle cx="222" cy="132" r="12" fill="#FF6F0F"/><circle cx="200" cy="118" r="6" fill="#FFE066"/><path d="M200 150 V104 M188 150 V124 M212 150 V124" stroke="#00A896" stroke-width="4" fill="none"/>`;
+  } else if (key === "craft") {
+    item = `<ellipse cx="200" cy="150" rx="46" ry="14" fill="#E2A15C"/><path d="M162 146 Q162 96 200 96 Q238 96 238 146 Z" fill="#00A896"/><path d="M176 146 Q178 110 200 108 Q222 110 224 146" fill="none" stroke="#FFFFFF" stroke-width="3" opacity="0.75"/><rect x="150" y="160" width="100" height="8" rx="4" fill="#2A1F16"/>`;
+  } else if (key === "laundry") {
+    item = `<rect x="144" y="82" width="112" height="96" rx="14" fill="#FFFFFF"/><circle cx="200" cy="130" r="30" fill="#D8F4EF" stroke="#00A896" stroke-width="5"/><circle cx="200" cy="130" r="20" fill="#9BD9EE" opacity="0.6"/><rect x="164" y="92" width="30" height="8" rx="4" fill="#FF6F0F"/><circle cx="236" cy="96" r="5" fill="#FFC93C"/>`;
+  } else {
+    item = `<rect x="132" y="102" width="136" height="78" rx="8" fill="#FFFFFF"/><path d="M122 102 L152 78 H248 L278 102 Z" fill="#FF6F0F"/><path d="M152 78 L164 102 M188 78 L200 102 M224 78 L236 102" stroke="#FFFFFF" stroke-width="4" opacity="0.7"/><rect x="182" y="124" width="36" height="56" rx="4" fill="#FFE066"/><rect x="146" y="126" width="24" height="24" rx="4" fill="#FFF0E2"/><rect x="230" y="126" width="24" height="24" rx="4" fill="#FFF0E2"/><rect x="132" y="166" width="136" height="10" fill="#2A1F16"/>`;
+  }
+  return `<svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="가게 일러스트">
+    <defs><linearGradient id="${gid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${bg[0]}"/><stop offset="100%" stop-color="${bg[1]}"/></linearGradient></defs>
+    <rect width="400" height="220" fill="url(#${gid})"/>
+    <circle cx="336" cy="46" r="24" fill="#FFD24D"/>
+    <ellipse cx="90" cy="44" rx="40" ry="13" fill="#FFFFFF" opacity="0.8"/>
+    <rect y="180" width="400" height="40" fill="#FFE3C2"/>
+    ${item}
+  </svg>`;
+}
+
+/* ===== 저장소 helpers (IutmaruStore 경유) ===== */
+const state = {
+  view: "home",
+  hood: "전체",
+  query: "",
+  cat: "전체",
+  sort: "latest",
+  postCat: "전체",
+  meSubtab: "compose",
+  modalId: null,
+  msgTone: "polite",
+  postModalId: null,
+  shopModalId: null,
+  postArt: "ricecooker",
+  writePostOpen: false,
+  pendingItemDelete: null,
+  pendingPostDelete: null
+};
+const safetyState = [false, false, false, false];
+
+function keysWithPrefix(prefix) { return IutmaruStore.keys(prefix); }
+function getFavSet() {
+  const s = new Set();
+  const p = IutmaruStore.prefix.fav;
+  keysWithPrefix(p).forEach(k => { if (IutmaruStore.get(k) === "1") s.add(k.slice(p.length)); });
+  return s;
+}
+function getCustomItems() {
+  const list = [];
+  keysWithPrefix(IutmaruStore.prefix.item).forEach(k => {
+    try { const o = JSON.parse(IutmaruStore.get(k)); if (o && o.id) list.push(o); } catch (e) {}
+  });
+  return list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+}
+function getCustomPosts() {
+  const list = [];
+  keysWithPrefix(IutmaruStore.prefix.post).forEach(k => {
+    try { const o = JSON.parse(IutmaruStore.get(k)); if (o && o.id) list.push(o); } catch (e) {}
+  });
+  return list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+}
+function getPostLike(id) { return IutmaruStore.get(IutmaruStore.prefix.plike + id) === "1"; }
+function getAllItems() { return [...getCustomItems(), ...SAMPLE_ITEMS]; }
+function getItemById(id) { return getAllItems().find(x => x.id === id) || null; }
+function getAllPosts() { return [...getCustomPosts(), ...SAMPLE_POSTS]; }
+function getPostById(id) { return getAllPosts().find(x => x.id === id) || null; }
+function getShopById(id) { return SAMPLE_SHOPS.find(x => x.id === id) || null; }
+
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => el.classList.remove("show"), 2300);
+}
+
+/* ===== 안전 직거래 체크리스트 ===== */
+function renderSafety() {
+  const items = Array.from(document.querySelectorAll(".sf-item"));
+  let done = 0;
+  items.forEach((btn, i) => {
+    const on = !!safetyState[i];
+    btn.setAttribute("aria-pressed", on ? "true" : "false");
+    if (on) done++;
+  });
+  const p = document.getElementById("sfProgress");
+  p.textContent = `${done} / 4`;
+  p.classList.toggle("done", done === 4);
+  return done;
+}
+function toggleSafety(i) {
+  const before = safetyState.filter(Boolean).length;
+  safetyState[i] = !safetyState[i];
+  const done = renderSafety();
+  if (done === 4 && before < 4) showToast("네 가지 모두 확인했어요. 안전한 직거래 되세요!");
+  else if (safetyState[i]) showToast("체크했어요. 거래 전 꼭 확인해 주세요");
+}
+
+/* ===== 홈 렌더 ===== */
+function renderHoodRails() {
+  const railHTML = () => HOODS.map(h =>
+    `<button type="button" class="chip hood-chip ${state.hood === h ? "active" : ""}" data-hood="${esc(h)}">${h === "전체" ? "전체" : esc(h)}</button>`
+  ).join("");
+  const r1 = document.getElementById("hoodRail");
+  const r2 = document.getElementById("lifeHoodRail");
+  const s1 = r1.scrollLeft, s2 = r2.scrollLeft;
+  r1.innerHTML = railHTML();
+  r2.innerHTML = railHTML();
+  r1.scrollLeft = s1;
+  r2.scrollLeft = s2;
+  const label = state.hood === "전체" ? "전체 동네" : state.hood;
+  document.getElementById("hoodCurrent").textContent = label;
+  document.getElementById("lifeHoodLabel").textContent = label;
+}
+
+function renderCatRail() {
+  document.getElementById("catRail").innerHTML = CATS.map(c =>
+    `<button type="button" class="chip cat-chip ${state.cat === c ? "active" : ""}" data-cat="${esc(c)}">${esc(c)}</button>`
+  ).join("");
+}
+
+function itemCardHTML(it, favs) {
+  const isFav = favs.has(it.id);
+  const free = isFree(it);
+  const statusSuffix = it.status === "예약중" ? " · 예약중" : "";
+  return `
+    <article class="dn-card" data-open="${esc(it.id)}">
+      <div class="dn-art">
+        ${buildItemArt(it.art || "ricecooker", seedOf(it.id), "c")}
+        <span class="badge-cat">${esc(it.cat)}</span>
+        ${free ? `<span class="badge-free">0원 나눔</span>` : ""}
+        <span class="sample-badge ${it.custom ? "custom" : ""}">${it.custom ? "직접 등록" : "예시 데이터"}</span>
+        <button type="button" class="fav-btn ${isFav ? "active" : ""}" data-fav="${esc(it.id)}" aria-label="찜하기">
+          <svg class="glyph"><use href="#glyph-heart"></use></svg>
+        </button>
+      </div>
+      <div class="dn-body">
+        <h3 class="dn-title">${esc(it.title)}</h3>
+        <p class="dn-desc">${esc(it.desc)}</p>
+        <div class="dn-meta-row">
+          <span>${esc(it.hood)}</span><span class="dot">·</span><span>${esc(it.posted || "방금 전")}${statusSuffix}</span>
+        </div>
+        <div class="dn-foot">
+          <span class="dn-price ${free ? "free" : ""}">${free ? "0원 나눔" : won(it.price)}</span>
+          <span class="dn-heart"><svg class="glyph" aria-hidden="true"><use href="#glyph-heart"></use></svg>${Number(it.likes) || 0}</span>
+        </div>
+        <div class="dn-owner-row">
+          <span class="avatar">${esc((it.owner || "이").slice(0, 1))}</span>
+          <span class="owner-name">${esc(it.owner || "동네 이웃")}</span>
+          <span class="temp-pill ${tempClass(it.temp)}">매너온도 ${Number(it.temp || 36.5).toFixed(1)}°C</span>
+        </div>
+      </div>
+    </article>`;
+}
+
+function getFilteredItems() {
+  const q = state.query.trim().toLowerCase();
+  let list = getAllItems().filter(it => {
+    if (state.hood !== "전체" && it.hood !== state.hood) return false;
+    if (state.cat === "무료나눔") { if (!isFree(it)) return false; }
+    else if (state.cat !== "전체" && it.cat !== state.cat) return false;
+    if (q) {
+      const hay = `${it.title} ${it.desc} ${it.hood} ${it.cat} ${(it.tags || []).join(" ")} ${it.owner || ""}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+  if (state.sort === "popular") list.sort((a, b) => (Number(b.likes) || 0) - (Number(a.likes) || 0));
+  else if (state.sort === "free") list.sort((a, b) => (isFree(b) ? 1 : 0) - (isFree(a) ? 1 : 0));
+  else if (state.sort === "priceAsc") list.sort((a, b) => Number(a.price) - Number(b.price));
+  else list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+  return list;
+}
+
+function renderExplore() {
+  const favs = getFavSet();
+  const list = getFilteredItems();
+  document.getElementById("listCount").innerHTML = `${state.hood === "전체" ? "포항·경주 전체" : esc(state.hood)} · 총 <strong>${list.length}</strong>개의 나눔`;
+  const grid = document.getElementById("listGrid");
+  if (!list.length) {
+    grid.innerHTML = `<div class="empty-state"><h3>조건에 맞는 나눔이 없어요</h3><p>동네·카테고리·검색어를 넓혀서 다시 찾아보세요.</p><button type="button" class="btn btn-soft btn-sm" id="emptyResetBtn">조건 초기화</button></div>`;
+    const b = document.getElementById("emptyResetBtn");
+    if (b) b.addEventListener("click", resetFilters);
+    return;
+  }
+  grid.innerHTML = list.map(it => itemCardHTML(it, favs)).join("");
+}
+
+function resetFilters() {
+  state.query = "";
+  state.hood = "전체";
+  state.cat = "전체";
+  state.sort = "latest";
+  document.getElementById("qInput").value = "";
+  document.getElementById("sortSelect").value = "latest";
+  renderHoodRails();
+  renderCatRail();
+  renderExplore();
+  renderLife();
+  showToast("검색 조건을 초기화했어요");
+}
+
+function toggleFav(id) {
+  if (!id || id === "__preview__") return;
+  const k = IutmaruStore.prefix.fav + id;
+  if (IutmaruStore.get(k) === "1") { IutmaruStore.remove(k); showToast("찜 목록에서 뺐어요"); }
+  else { IutmaruStore.set(k, "1"); showToast("찜한 물건에 담았어요"); }
+  renderExplore();
+  renderMe();
+  if (state.modalId === id) updateModalFav(id);
+}
+
+/* ===== 동네생활 렌더 ===== */
+function renderPostCatRail() {
+  document.getElementById("postCatRail").innerHTML = POST_CATS.map(c =>
+    `<button type="button" class="chip ${state.postCat === c ? "active" : ""}" data-postcat="${esc(c)}">${esc(c)}</button>`
+  ).join("");
+}
+
+function getFilteredPosts() {
+  return getAllPosts().filter(p => {
+    if (state.hood !== "전체" && p.hood !== state.hood) return false;
+    if (state.postCat !== "전체" && p.cat !== state.postCat) return false;
+    return true;
+  }).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+}
+
+function postCardHTML(p) {
+  const liked = getPostLike(p.id);
+  const likes = (Number(p.likes) || 0) + (liked ? 1 : 0);
+  const commentCount = (p.comments && p.comments.length) || 0;
+  return `
+    <article class="post-card" data-open-post="${esc(p.id)}">
+      <div class="post-top">
+        <span class="post-cat-pill ${CAT_CLASS[p.cat] || ""}">${esc(p.cat)}</span>
+        <span>${esc(p.hood)}</span><span>·</span><span>${esc(p.posted || "방금 전")}</span>
+        ${p.custom ? `<span class="sample-badge custom" style="margin-left:auto;">직접 등록</span>` : `<span class="sample-badge" style="margin-left:auto;">예시 데이터</span>`}
+      </div>
+      <h3 class="post-title">${esc(p.title)}</h3>
+      <p class="post-body-preview">${esc(p.body)}</p>
+      <div class="post-foot">
+        <span class="avatar">${esc((p.author || "이").slice(0, 1))}</span>
+        <span>${esc(p.author || "동네 이웃")}</span>
+        <span class="temp-pill ${tempClass(p.temp)}" style="margin-left:0;">매너온도 ${Number(p.temp || 36.5).toFixed(1)}°C</span>
+        <span style="margin-left:auto;">♡ ${likes} · 댓글 ${commentCount}</span>
+      </div>
+    </article>`;
+}
+
+function renderLife() {
+  const list = getFilteredPosts();
+  const wrap = document.getElementById("postList");
+  if (!list.length) {
+    wrap.innerHTML = `<div class="empty-state"><h3>이 동네에 아직 글이 없어요</h3><p>첫 글을 남겨 동네 이웃과 이야기를 나눠 보세요.</p></div>`;
+    return;
+  }
+  wrap.innerHTML = list.map(postCardHTML).join("");
+}
+
+/* ===== 동네가게 렌더 ===== */
+function renderShops() {
+  document.getElementById("shopGrid").innerHTML = SAMPLE_SHOPS.filter(s => !s.verified).map(sh => `
+    <article class="shop-card" data-open-shop="${esc(sh.id)}">
+      <div class="shop-art">
+        ${buildShopArt(sh.art, seedOf(sh.id), "c")}
+        <span class="sample-badge">예시 데이터</span>
+      </div>
+      <div class="shop-body">
+        <div class="shop-cat">${esc(sh.cat)} · ${esc(sh.hood)}</div>
+        <h3 class="shop-name">${esc(sh.name)}</h3>
+        <p class="shop-desc">${esc(sh.desc)}</p>
+        <div class="shop-perk">${esc(sh.perk)}</div>
+      </div>
+    </article>`).join("");
+}
+
+/* ===== 내 활동 렌더 ===== */
+function renderMe() {
+  const favs = getFavSet();
+  const mine = getCustomItems();
+  const myPosts = getCustomPosts();
+  document.getElementById("favCountTab").textContent = favs.size;
+  document.getElementById("mineCountTab").textContent = mine.length + myPosts.length;
+
+  const badge = document.getElementById("navMeBadge");
+  const total = favs.size + mine.length + myPosts.length;
+  if (total > 0) { badge.textContent = total > 99 ? "99+" : total; badge.classList.remove("hidden"); }
+  else badge.classList.add("hidden");
+
+  document.querySelectorAll("[data-mesub]").forEach(b => b.classList.toggle("active", b.dataset.mesub === state.meSubtab));
+  document.getElementById("me-compose").classList.toggle("hidden", state.meSubtab !== "compose");
+  document.getElementById("me-fav").classList.toggle("hidden", state.meSubtab !== "fav");
+  document.getElementById("me-mine").classList.toggle("hidden", state.meSubtab !== "mine");
+
+  const favWrap = document.getElementById("favList");
+  const favItems = getAllItems().filter(it => favs.has(it.id));
+  if (!favItems.length) {
+    favWrap.innerHTML = `<div class="empty-state"><h3>아직 찜한 물건이 없어요</h3><p>홈에서 하트를 눌러 마음에 드는 물건을 모아 보세요.</p></div>`;
+  } else {
+    favWrap.innerHTML = favItems.map(it => itemCardHTML(it, favs)).join("");
+  }
+
+  // my items with inline delete confirm
+  const myWrap = document.getElementById("myItemList");
+  if (!mine.length) {
+    myWrap.innerHTML = `<div class="empty-state" style="padding:22px 16px;"><h3 style="font-size:15px;">아직 올린 나눔이 없어요</h3><p style="margin:0;">"나눔 글쓰기"에서 우리 동네 이웃에게 물건을 나눠 보세요.</p></div>`;
+  } else {
+    myWrap.innerHTML = mine.map(it => {
+      const confirming = state.pendingItemDelete === it.id;
+      return `
+        <div class="my-row" data-my-item-row="${esc(it.id)}">
+          <div class="my-row-main" data-open="${esc(it.id)}">
+            <p class="my-row-title">${esc(it.title)}</p>
+            <div class="my-row-meta">${esc(it.hood)} · ${isFree(it) ? "0원 나눔" : won(it.price)} · ${esc(it.posted || "방금 전")}</div>
+          </div>
+          ${confirming ? `
+            <div class="inline-confirm">
+              <span style="font-size:12px; color:var(--ink-2); margin-right:auto;">정말 삭제할까요?</span>
+              <button type="button" class="btn btn-soft btn-sm" data-cancel-del-item="${esc(it.id)}">취소</button>
+              <button type="button" class="btn btn-danger btn-sm" data-confirm-del-item="${esc(it.id)}">삭제 확정</button>
+            </div>` : `
+            <button type="button" class="btn btn-danger btn-sm" data-ask-del-item="${esc(it.id)}">
+              <svg class="glyph" style="width:14px;height:14px;" aria-hidden="true"><use href="#glyph-trash"></use></svg> 삭제
+            </button>`}
+        </div>`;
+    }).join("");
+  }
+
+  const myPostWrap = document.getElementById("myPostList");
+  if (!myPosts.length) {
+    myPostWrap.innerHTML = `<div class="empty-state" style="padding:22px 16px;"><h3 style="font-size:15px;">아직 쓴 동네생활 글이 없어요</h3><p style="margin:0;">동네생활 탭의 "동네생활 글쓰기"로 첫 글을 남겨 보세요.</p></div>`;
+  } else {
+    myPostWrap.innerHTML = myPosts.map(p => {
+      const confirming = state.pendingPostDelete === p.id;
+      return `
+        <div class="my-row" data-my-post-row="${esc(p.id)}">
+          <div class="my-row-main" data-open-post="${esc(p.id)}">
+            <p class="my-row-title"><span class="post-cat-pill ${CAT_CLASS[p.cat] || ""}" style="margin-right:5px;">${esc(p.cat)}</span>${esc(p.title)}</p>
+            <div class="my-row-meta">${esc(p.hood)} · ${esc(p.posted || "방금 전")} · 댓글 ${(p.comments && p.comments.length) || 0}</div>
+          </div>
+          ${confirming ? `
+            <div class="inline-confirm">
+              <span style="font-size:12px; color:var(--ink-2); margin-right:auto;">정말 삭제할까요?</span>
+              <button type="button" class="btn btn-soft btn-sm" data-cancel-del-post="${esc(p.id)}">취소</button>
+              <button type="button" class="btn btn-danger btn-sm" data-confirm-del-post="${esc(p.id)}">삭제 확정</button>
+            </div>` : `
+            <button type="button" class="btn btn-danger btn-sm" data-ask-del-post="${esc(p.id)}">
+              <svg class="glyph" style="width:14px;height:14px;" aria-hidden="true"><use href="#glyph-trash"></use></svg> 삭제
+            </button>`}
+        </div>`;
+    }).join("");
+  }
+}
+
+function deleteCustomItem(id) {
+  IutmaruStore.remove(IutmaruStore.prefix.item + id);
+  IutmaruStore.remove(IutmaruStore.prefix.fav + id);
+  state.pendingItemDelete = null;
+  if (state.modalId === id) closeModal();
+  renderExplore();
+  renderMe();
+  showToast("올린 나눔을 삭제했어요");
+}
+function deleteCustomPost(id) {
+  IutmaruStore.remove(IutmaruStore.prefix.post + id);
+  IutmaruStore.remove(IutmaruStore.prefix.plike + id);
+  state.pendingPostDelete = null;
+  if (state.postModalId === id) closePostModal();
+  renderLife();
+  renderMe();
+  showToast("동네생활 글을 삭제했어요");
+}
+
+/* ===== 물건 상세 모달 ===== */
+function buildMessage(it) {
+  const how = isFree(it) ? "0원 무료 나눔" : `직거래 ${won(it.price)}`;
+  if (state.msgTone === "friendly") {
+    return `안녕하세요~ 이웃마루에서 보고 연락드려요!\n"${it.title}" 아직 있나요?\n• ${it.hood} / ${how}\n오늘 저녁이나 내일 오전에 가져갈 수 있어요. 편한 시간과 장소 알려주세요 :)`;
+  }
+  return `안녕하세요! [이웃마루]에서 보고 연락드립니다.\n• 물건: ${it.title}\n• 동네: ${it.hood}\n• 나눔 방식: ${how}\n• 희망 수령 시간: (예: 오늘 오후 7시 이후)\n\n아직 거래 가능하실까요? 편하신 시간과 장소를 알려주시면 맞춰서 방문하겠습니다. 감사합니다!`;
+}
+
+function updateModalFav(id) {
+  const on = getFavSet().has(id);
+  document.getElementById("modalFavBtn").classList.toggle("active", on);
+  const b2 = document.getElementById("modalFavBtn2");
+  b2.textContent = on ? "찜 해제" : "찜하기";
+  b2.classList.toggle("btn-navy", !on);
+  b2.classList.toggle("btn-soft", on);
+}
+
+function openDetail(id) {
+  if (!id || id === "__preview__") return;
+  const it = getItemById(id);
+  if (!it) return;
+  state.modalId = id;
+
+  const box = document.getElementById("modalArt");
+  const old = box.querySelector("svg.art-svg");
+  if (old) old.remove();
+  const temp = document.createElement("div");
+  temp.innerHTML = buildItemArt(it.art || "ricecooker", seedOf(it.id), "m");
+  const svgEl = temp.firstChild;
+  svgEl.classList.add("art-svg");
+  box.insertBefore(svgEl, box.firstChild);
+  const badge = document.getElementById("modalArtBadge");
+  badge.textContent = it.custom ? "직접 등록한 나눔" : "예시 데이터";
+  badge.className = "sample-badge " + (it.custom ? "custom" : "");
+
+  document.getElementById("modalCat").textContent = `${it.cat} · ${it.hood} · ${it.status || "나눔중"}`;
+  document.getElementById("modalTitle").textContent = it.title;
+  document.getElementById("modalPriceRow").innerHTML = isFree(it)
+    ? `<span class="dn-price free" style="font-size:16px;">0원 나눔</span>`
+    : `<span>${won(it.price)}</span>`;
+  document.getElementById("modalDesc").textContent = it.desc;
+  document.getElementById("modalInfo").innerHTML = `
+    <div class="info-row"><span class="info-label">나눔 방식</span><span>${isFree(it) ? "<strong>0원 무료 나눔</strong>" : "직거래 " + won(it.price)}</span></div>
+    <div class="info-row"><span class="info-label">물건 상태</span><span>${esc(it.condition || "사용감 적음")}</span></div>
+    <div class="info-row"><span class="info-label">동네</span><span>${esc(it.hood)}</span></div>
+    <div class="info-row"><span class="info-label">조회·찜</span><span>조회 ${Number(it.views) || 0} · 찜 ${Number(it.likes) || 0}</span></div>
+    <div class="info-row"><span class="info-label">등록</span><span>${esc(it.posted || "방금 전")}${it.custom ? "" : " (예시 데이터)"}</span></div>`;
+  document.getElementById("modalTags").innerHTML = (it.tags || []).map(t => `<span class="mini-tag">#${esc(t)}</span>`).join("");
+
+  const t = Number(it.temp || 36.5);
+  const pct = Math.max(12, Math.min(100, Math.round(((t - 36.5) / 5.5) * 100)));
+  document.getElementById("modalOwner").innerHTML = `
+    <span class="avatar big">${esc((it.owner || "이").slice(0, 1))}</span>
+    <div style="flex:1; min-width:0;">
+      <div class="owner-name">${esc(it.owner || "동네 이웃")} <span class="temp-pill ${tempClass(t)}" style="margin-left:0;">매너온도 ${t.toFixed(1)}°C</span></div>
+      <div class="muted-note">${esc(it.hood)} · 동네 이웃 · 매너온도는 예시 지표</div>
+      <div class="temp-bar"><div style="width:${pct}%"></div></div>
+    </div>`;
+
+  document.getElementById("msgTone").value = state.msgTone;
+  document.getElementById("modalMsg").textContent = buildMessage(it);
+  document.getElementById("customDeleteArea").classList.toggle("hidden", !it.custom);
+  document.getElementById("deleteConfirmRow").classList.add("hidden");
+  updateModalFav(id);
+  document.getElementById("detailOverlay").classList.add("open");
+}
+function closeModal() {
+  document.getElementById("detailOverlay").classList.remove("open");
+  state.modalId = null;
+}
+
+/* ===== 동네생활 상세 모달 ===== */
+function openPostModal(id) {
+  const p = getPostById(id);
+  if (!p) return;
+  state.postModalId = id;
+  const liked = getPostLike(id);
+  const likes = (Number(p.likes) || 0) + (liked ? 1 : 0);
+
+  document.getElementById("pModalTop").innerHTML = `
+    <span class="post-cat-pill ${CAT_CLASS[p.cat] || ""}">${esc(p.cat)}</span>
+    <span>${esc(p.hood)}</span><span>·</span><span>${esc(p.posted || "방금 전")}</span>
+    ${p.custom ? `<span class="sample-badge custom">직접 등록</span>` : `<span class="sample-badge">예시 데이터</span>`}`;
+  document.getElementById("pModalTitle").textContent = p.title;
+  document.getElementById("pModalAuthor").innerHTML = `
+    <div class="dn-owner-row" style="margin-top:0;">
+      <span class="avatar">${esc((p.author || "이").slice(0, 1))}</span>
+      <span class="owner-name">${esc(p.author || "동네 이웃")}</span>
+      <span class="temp-pill ${tempClass(p.temp)}">매너온도 ${Number(p.temp || 36.5).toFixed(1)}°C</span>
+    </div>`;
+  document.getElementById("pModalBody").textContent = p.body;
+
+  const comments = p.comments || [];
+  const cm = document.getElementById("pModalComments");
+  if (!comments.length) {
+    cm.innerHTML = `<div class="comment-title">댓글</div><div class="comment-item" style="border-top:none;">아직 댓글이 없어요.${p.custom ? " 내가 쓴 글은 이 브라우저에만 저장돼요." : " (예시 데이터)"}</div>`;
+  } else {
+    cm.innerHTML = `<div class="comment-title">댓글 ${comments.length} · 예시 댓글</div>` + comments.map(c =>
+      `<div class="comment-item"><strong>${esc(c.author)}</strong>${esc(c.text)}</div>`).join("");
+  }
+  const likeBtn = document.getElementById("pLikeBtn");
+  likeBtn.textContent = liked ? `공감 해제 (♡ ${likes})` : `공감 ♡ ${likes}`;
+  likeBtn.classList.toggle("btn-navy", liked);
+  likeBtn.classList.toggle("btn-soft", !liked);
+
+  document.getElementById("postDeleteArea").classList.toggle("hidden", !p.custom);
+  document.getElementById("postDeleteConfirmRow").classList.add("hidden");
+  document.getElementById("postOverlay").classList.add("open");
+}
+function closePostModal() {
+  document.getElementById("postOverlay").classList.remove("open");
+  state.postModalId = null;
+}
+
+/* ===== 동네가게 상세 모달 ===== */
+function machoArtSVG() {
+  return `<svg viewBox="0 0 480 300" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="마초마린 카페">
+    <defs><linearGradient id="mmSkyM" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#38BDF8"/><stop offset="60%" stop-color="#9BE7FF"/><stop offset="100%" stop-color="#FFF4D2"/></linearGradient></defs>
+    <rect width="480" height="300" fill="url(#mmSkyM)"/>
+    <circle cx="388" cy="76" r="34" fill="#FFD94A"/>
+    <rect y="182" width="480" height="118" fill="#18B6CC"/>
+    <path d="M0 202 Q120 194 240 204 T480 198" stroke="#FFFFFF" stroke-width="2.5" opacity="0.6" fill="none"/>
+    <rect x="44" y="116" width="270" height="148" rx="8" fill="#FFFFFF"/>
+    <rect x="36" y="108" width="286" height="16" rx="4" fill="#FF784E"/>
+    <rect x="64" y="142" width="112" height="72" rx="4" fill="#C9F0FA"/>
+    <rect x="190" y="142" width="104" height="72" rx="4" fill="#B5E8F7"/>
+    <text x="179" y="135" text-anchor="middle" fill="#0B5F85" font-size="11.5" font-weight="900" letter-spacing="3">MACHO MARINE</text>
+    <path d="M368 258 Q372 204 392 164" stroke="#9C6B3F" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <ellipse cx="392" cy="162" rx="36" ry="12" fill="#2DC27A"/></svg>`;
+}
+function openShopModal(id) {
+  const sh = getShopById(id);
+  if (!sh) return;
+  state.shopModalId = id;
+  const artBox = document.getElementById("shopModalArt");
+  const old = artBox.querySelector("svg.art-svg");
+  if (old) old.remove();
+  const temp = document.createElement("div");
+  if (sh.verified) temp.innerHTML = machoArtSVG();
+  else temp.innerHTML = buildShopArt(sh.art, seedOf(sh.id), "m");
+  const shopSvg = temp.firstChild;
+  shopSvg.classList.add("art-svg");
+  artBox.insertBefore(shopSvg, artBox.firstChild);
+  document.getElementById("shopModalCat").textContent = `${sh.cat} · ${sh.hood}`;
+  document.getElementById("shopModalTitle").textContent = sh.name;
+  document.getElementById("shopModalDesc").textContent = sh.desc;
+  document.getElementById("shopModalInfo").innerHTML = `
+    <div class="info-row"><span class="info-label">영업 시간</span><span>${esc(sh.hours)}</span></div>
+    <div class="info-row"><span class="info-label">위치</span><span>${esc(sh.address)}</span></div>
+    <div class="info-row"><span class="info-label">동네 혜택</span><span>${esc(sh.perk)}</span></div>`;
+  document.getElementById("shopModalPerk").textContent = sh.verified ? "이웃 혜택: " + sh.perk : "이웃 혜택(예시): " + sh.perk;
+  document.getElementById("shopModalTags").innerHTML = (sh.tags || []).map(t => `<span class="mini-tag">#${esc(t)}</span>`).join("") +
+    (sh.links ? ` <a class="btn btn-teal btn-sm" href="${IUTMARU_CONFIG.partners.machoMap}" target="_blank" rel="noopener" style="margin-left:6px;">카카오맵</a> <a class="btn btn-soft btn-sm" href="${IUTMARU_CONFIG.partners.machoBlog}" target="_blank" rel="noopener">공식 블로그</a> <a class="btn btn-soft btn-sm" href="${IUTMARU_CONFIG.partners.barosookbak}" target="_blank" rel="noopener">보문채펜션 · 바로숙박 0%</a>` : "");
+  document.getElementById("shopOverlay").classList.add("open");
+}
+function closeShopModal() {
+  document.getElementById("shopOverlay").classList.remove("open");
+  state.shopModalId = null;
+}
+
+/* ===== 글쓰기 폼 (물건) ===== */
+function renderArtPicker() {
+  document.getElementById("artPicker").innerHTML = ART_OPTIONS.map(o =>
+    `<button type="button" class="art-opt ${state.postArt === o.key ? "selected" : ""}" data-art="${o.key}" aria-pressed="${state.postArt === o.key}">
+      ${buildItemArt(o.key, 0, "mini")}
+      <span>${esc(o.label)}</span>
+    </button>`
+  ).join("");
+}
+
+function readPostForm() {
+  const free = document.getElementById("fFree").checked;
+  const rawPrice = Number(document.getElementById("fPrice").value) || 0;
+  return {
+    id: "__preview__",
+    title: document.getElementById("fTitle").value.trim() || "물건 이름이 여기에 보여요",
+    cat: document.getElementById("fCat").value,
+    hood: document.getElementById("fHood").value,
+    price: free ? 0 : Math.max(0, rawPrice),
+    condition: document.getElementById("fCondition").value,
+    status: "나눔중",
+    desc: document.getElementById("fDesc").value.trim() || "작성하신 설명이 이웃에게 이렇게 보여요.",
+    tags: document.getElementById("fTags").value.split(",").map(s => s.trim()).filter(Boolean),
+    owner: document.getElementById("fOwner").value.trim() || "동네 이웃",
+    temp: 36.5, likes: 0, views: 1, posted: "방금 전",
+    art: state.postArt, custom: true
+  };
+}
+
+function renderPostPreview() {
+  document.getElementById("postPreview").innerHTML = itemCardHTML(readPostForm(), new Set());
+}
+
+function syncFreeToggle() {
+  const free = document.getElementById("fFree").checked;
+  const priceEl = document.getElementById("fPrice");
+  if (free) { priceEl.value = "0"; priceEl.disabled = true; priceEl.style.opacity = "0.55"; }
+  else { priceEl.disabled = false; priceEl.style.opacity = "1"; }
+  renderPostPreview();
+}
+
+/* ===== 뷰 전환 ===== */
+function switchView(v) {
+  state.view = v;
+  document.querySelectorAll(".view").forEach(el => el.classList.remove("active"));
+  document.getElementById("view-" + v).classList.add("active");
+  document.querySelectorAll(".nav-btn, .dnav-btn").forEach(b => b.classList.toggle("active", b.dataset.view === v));
+  if (v === "home") renderExplore();
+  if (v === "life") { renderPostCatRail(); renderLife(); }
+  if (v === "shop") renderShops();
+  if (v === "me") { renderArtPicker(); renderPostPreview(); renderMe(); }
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+/* ===== 테마 전환 (라이트/다크) ===== */
+function applyTheme(theme) {
+  document.documentElement.setAttribute("data-theme", theme);
+  const icon = document.querySelector("#themeIcon use");
+  if (icon) icon.setAttribute("href", theme === "dark" ? "#glyph-sun" : "#glyph-moon");
+  const btn = document.getElementById("themeToggle");
+  if (btn) btn.setAttribute("aria-label", theme === "dark" ? "라이트 모드로 전환" : "다크 모드로 전환");
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute("content", theme === "dark" ? "#15100C" : "#E8610E");
+}
+function initTheme() {
+  applyTheme(document.documentElement.getAttribute("data-theme") || "light");
+  document.getElementById("themeToggle").addEventListener("click", () => {
+    const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    applyTheme(next);
+    IutmaruStore.set(IutmaruStore.prefix.theme, next);
+    showToast(next === "dark" ? "다크 모드로 바꿨어요" : "라이트 모드로 바꿨어요");
+  });
+}
+
+/* ===== PWA 설치 안내 (기본 탑재 원칙) ===== */
+let deferredInstallPrompt = null;
+window.addEventListener("beforeinstallprompt", e => {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+});
+function openInstallGuide() {
+  if (deferredInstallPrompt) {
+    try {
+      deferredInstallPrompt.prompt();
+      if (deferredInstallPrompt.userChoice && deferredInstallPrompt.userChoice.catch) deferredInstallPrompt.userChoice.catch(() => {});
+      deferredInstallPrompt = null;
+      return;
+    } catch (err) {}
+  }
+  document.getElementById("installOverlay").classList.add("open");
+}
+function closeInstallGuide() {
+  document.getElementById("installOverlay").classList.remove("open");
+}
+
+/* ===== 이벤트 ===== */
+document.getElementById("qInput").addEventListener("input", e => { state.query = e.target.value; renderExplore(); });
+document.getElementById("sortSelect").addEventListener("change", e => { state.sort = e.target.value; renderExplore(); });
+
+document.body.addEventListener("click", e => {
+  const safetyBtn = e.target.closest("[data-safety]");
+  if (safetyBtn) { toggleSafety(Number(safetyBtn.dataset.safety)); return; }
+  const gotoShop = e.target.closest("[data-goto-shop]");
+  if (gotoShop) { switchView("shop"); return; }
+  const hoodBtn = e.target.closest("[data-hood]");
+  if (hoodBtn) {
+    state.hood = hoodBtn.dataset.hood;
+    renderHoodRails();
+    renderExplore();
+    renderLife();
+    return;
+  }
+  const catBtn = e.target.closest("[data-cat]");
+  if (catBtn) { state.cat = catBtn.dataset.cat; renderCatRail(); renderExplore(); return; }
+  const pcatBtn = e.target.closest("[data-postcat]");
+  if (pcatBtn) { state.postCat = pcatBtn.dataset.postcat; renderPostCatRail(); renderLife(); return; }
+  const favBtn = e.target.closest("[data-fav]");
+  if (favBtn) { e.stopPropagation(); toggleFav(favBtn.dataset.fav); return; }
+  const openCard = e.target.closest("[data-open]");
+  if (openCard) { openDetail(openCard.dataset.open); return; }
+  const openPost = e.target.closest("[data-open-post]");
+  if (openPost) { openPostModal(openPost.dataset.openPost); return; }
+  const openShop = e.target.closest("[data-open-shop]");
+  if (openShop) { openShopModal(openShop.dataset.openShop); return; }
+  const mesub = e.target.closest("[data-mesub]");
+  if (mesub) { state.meSubtab = mesub.dataset.mesub; state.pendingItemDelete = null; state.pendingPostDelete = null; renderMe(); if (state.meSubtab === "compose") { renderArtPicker(); renderPostPreview(); } return; }
+  const art = e.target.closest("[data-art]");
+  if (art) { state.postArt = art.dataset.art; renderArtPicker(); renderPostPreview(); return; }
+  const askItem = e.target.closest("[data-ask-del-item]");
+  if (askItem) { state.pendingItemDelete = askItem.dataset.askDelItem; renderMe(); return; }
+  const cancelItem = e.target.closest("[data-cancel-del-item]");
+  if (cancelItem) { state.pendingItemDelete = null; renderMe(); return; }
+  const confirmItem = e.target.closest("[data-confirm-del-item]");
+  if (confirmItem) { deleteCustomItem(confirmItem.dataset.confirmDelItem); return; }
+  const askPost = e.target.closest("[data-ask-del-post]");
+  if (askPost) { state.pendingPostDelete = askPost.dataset.askDelPost; renderMe(); return; }
+  const cancelPost = e.target.closest("[data-cancel-del-post]");
+  if (cancelPost) { state.pendingPostDelete = null; renderMe(); return; }
+  const confirmPost = e.target.closest("[data-confirm-del-post]");
+  if (confirmPost) { deleteCustomPost(confirmPost.dataset.confirmDelPost); return; }
+  const nav = e.target.closest(".nav-btn, .dnav-btn");
+  if (nav) { switchView(nav.dataset.view); return; }
+});
+
+/* detail modal controls */
+document.getElementById("closeModalBtn").addEventListener("click", closeModal);
+document.getElementById("detailOverlay").addEventListener("click", e => { if (e.target.id === "detailOverlay") closeModal(); });
+document.getElementById("modalFavBtn").addEventListener("click", () => { if (state.modalId) toggleFav(state.modalId); });
+document.getElementById("modalFavBtn2").addEventListener("click", () => { if (state.modalId) toggleFav(state.modalId); });
+document.getElementById("msgTone").addEventListener("change", e => {
+  state.msgTone = e.target.value;
+  const it = state.modalId ? getItemById(state.modalId) : null;
+  if (it) document.getElementById("modalMsg").textContent = buildMessage(it);
+});
+document.getElementById("selectMsgBtn").addEventListener("click", () => {
+  const el = document.getElementById("modalMsg");
+  const sel = window.getSelection();
+  const range = document.createRange();
+  range.selectNodeContents(el);
+  sel.removeAllRanges();
+  sel.addRange(range);
+  showToast("문구를 전체 선택했어요. 길게 눌러 복사하세요");
+});
+document.getElementById("deleteStartBtn").addEventListener("click", () => {
+  document.getElementById("deleteConfirmRow").classList.remove("hidden");
+});
+document.getElementById("deleteCancelBtn").addEventListener("click", () => {
+  document.getElementById("deleteConfirmRow").classList.add("hidden");
+});
+document.getElementById("deleteYesBtn").addEventListener("click", () => {
+  if (state.modalId && getItemById(state.modalId) && getItemById(state.modalId).custom) deleteCustomItem(state.modalId);
+});
+
+/* post modal controls */
+document.getElementById("closePostBtn").addEventListener("click", closePostModal);
+document.getElementById("pCloseBtn2").addEventListener("click", closePostModal);
+document.getElementById("postOverlay").addEventListener("click", e => { if (e.target.id === "postOverlay") closePostModal(); });
+document.getElementById("pLikeBtn").addEventListener("click", () => {
+  if (!state.postModalId) return;
+  const k = IutmaruStore.prefix.plike + state.postModalId;
+  if (getPostLike(state.postModalId)) { IutmaruStore.remove(k); showToast("공감을 취소했어요"); }
+  else { IutmaruStore.set(k, "1"); showToast("글에 공감했어요 ♡"); }
+  renderLife();
+  renderMe();
+  openPostModal(state.postModalId);
+});
+document.getElementById("postDeleteStartBtn").addEventListener("click", () => {
+  document.getElementById("postDeleteConfirmRow").classList.remove("hidden");
+});
+document.getElementById("postDeleteCancelBtn").addEventListener("click", () => {
+  document.getElementById("postDeleteConfirmRow").classList.add("hidden");
+});
+document.getElementById("postDeleteYesBtn").addEventListener("click", () => {
+  if (state.postModalId) deleteCustomPost(state.postModalId);
+});
+
+/* shop modal controls */
+document.getElementById("closeShopBtn").addEventListener("click", closeShopModal);
+document.getElementById("shopCloseBtn2").addEventListener("click", closeShopModal);
+document.getElementById("shopOverlay").addEventListener("click", e => { if (e.target.id === "shopOverlay") closeShopModal(); });
+
+/* write post (동네생활) inline form */
+document.getElementById("toggleWritePostBtn").addEventListener("click", () => {
+  state.writePostOpen = !state.writePostOpen;
+  document.getElementById("writePostPanel").classList.toggle("hidden", !state.writePostOpen);
+  document.getElementById("toggleWritePostLabel").textContent = state.writePostOpen ? "글쓰기 닫기" : "동네생활 글쓰기";
+  if (state.writePostOpen) {
+    const sel = document.getElementById("pHood");
+    if (state.hood !== "전체") sel.value = state.hood;
+    document.getElementById("writePostPanel").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+});
+
+document.getElementById("submitPostBtn").addEventListener("click", () => {
+  const title = document.getElementById("pTitle").value.trim();
+  const body = document.getElementById("pBody").value.trim();
+  if (!title || !body) { showToast("제목과 내용을 입력해 주세요"); return; }
+  const id = "up" + Date.now();
+  const post = {
+    id,
+    cat: document.getElementById("pCat").value,
+    hood: document.getElementById("pHood").value,
+    title,
+    body,
+    author: document.getElementById("pAuthor").value.trim() || "동네 이웃",
+    temp: 36.5,
+    likes: 0,
+    posted: "방금 전",
+    comments: [],
+    custom: true,
+    createdAt: Date.now()
+  };
+  IutmaruStore.savePost(post);
+  state.hood = "전체";
+  state.postCat = "전체";
+  renderHoodRails();
+  renderPostCatRail();
+  document.getElementById("pTitle").value = "";
+  document.getElementById("pBody").value = "";
+  document.getElementById("pAuthor").value = "";
+  state.writePostOpen = false;
+  document.getElementById("writePostPanel").classList.add("hidden");
+  document.getElementById("toggleWritePostLabel").textContent = "동네생활 글쓰기";
+  renderLife();
+  renderMe();
+  switchView("life");
+  showToast("동네생활에 글을 올렸어요!");
+});
+
+/* listing form */
+["fTitle", "fCat", "fCondition", "fHood", "fPrice", "fDesc", "fTags", "fOwner"].forEach(id => {
+  const el = document.getElementById(id);
+  el.addEventListener("input", renderPostPreview);
+  el.addEventListener("change", renderPostPreview);
+});
+document.getElementById("fFree").addEventListener("change", syncFreeToggle);
+
+document.getElementById("postForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const title = document.getElementById("fTitle").value.trim();
+  const desc = document.getElementById("fDesc").value.trim();
+  if (!title || !desc) { showToast("물건 이름과 설명을 입력해 주세요"); return; }
+  const free = document.getElementById("fFree").checked;
+  const price = free ? 0 : Math.max(0, Number(document.getElementById("fPrice").value) || 0);
+  const id = "u" + Date.now();
+  const it = {
+    id,
+    title,
+    cat: document.getElementById("fCat").value,
+    hood: document.getElementById("fHood").value,
+    price,
+    condition: document.getElementById("fCondition").value,
+    status: "나눔중",
+    desc,
+    tags: document.getElementById("fTags").value.split(",").map(s => s.trim()).filter(Boolean),
+    owner: document.getElementById("fOwner").value.trim() || "동네 이웃",
+    temp: 36.5, likes: 0, views: 1, posted: "방금 전",
+    art: state.postArt, custom: true, createdAt: Date.now()
+  };
+  IutmaruStore.saveItem(it);
+  state.hood = "전체";
+  state.cat = "전체";
+  state.query = "";
+  state.sort = "latest";
+  document.getElementById("qInput").value = "";
+  document.getElementById("sortSelect").value = "latest";
+  renderHoodRails();
+  renderCatRail();
+  document.getElementById("postForm").reset();
+  document.getElementById("fPrice").value = "0";
+  syncFreeToggle();
+  renderExplore();
+  renderMe();
+  switchView("home");
+  showToast(`"${title}" 나눔을 올렸어요!`);
+});
+
+/* share */
+async function shareApp() {
+  const shareData = {
+    title: "이웃마루 · 포항·경주 무료 직거래·동네생활",
+    text: "포항·경주 우리 동네 이웃과 나누는 0원 직거래·동네생활, 이웃마루를 둘러보세요!",
+    url: location.href.startsWith("http") ? location.href : undefined
+  };
+  if (navigator.share) {
+    try { await navigator.share(shareData); return; } catch (err) {}
+  }
+  showToast("브라우저 주소창의 링크를 복사해 공유해 주세요!");
+}
+document.getElementById("shareAppBtn").addEventListener("click", shareApp);
+document.getElementById("shareAppBtn2").addEventListener("click", shareApp);
+
+/* PWA 설치 버튼 */
+document.getElementById("pwaInstallBtn").addEventListener("click", openInstallGuide);
+document.getElementById("closeInstallBtn").addEventListener("click", closeInstallGuide);
+document.getElementById("installOverlay").addEventListener("click", e => { if (e.target.id === "installOverlay") closeInstallGuide(); });
+
+/* ESC로 모달 닫기 */
+document.addEventListener("keydown", e => {
+  if (e.key !== "Escape") return;
+  if (document.getElementById("detailOverlay").classList.contains("open")) closeModal();
+  if (document.getElementById("postOverlay").classList.contains("open")) closePostModal();
+  if (document.getElementById("shopOverlay").classList.contains("open")) closeShopModal();
+  if (document.getElementById("installOverlay").classList.contains("open")) closeInstallGuide();
+});
+
+/* ===== 시작 ===== */
+(function initHoodSelects() {
+  const opts = HOOD_GROUPS.map(g =>
+    `<optgroup label="${esc(g.label)}">` +
+    g.items.map(h => `<option value="${esc(h)}">${esc(h)}</option>`).join("") +
+    `</optgroup>`
+  ).join("");
+  document.getElementById("pHood").innerHTML = opts;
+  document.getElementById("fHood").innerHTML = opts;
+  document.getElementById("fHood").value = "포항 흥해읍";
+  document.getElementById("pHood").value = "포항 흥해읍";
+})();
+initTheme();
+renderHoodRails();
+renderCatRail();
+renderPostCatRail();
+renderSafety();
+renderExplore();
+renderLife();
+renderShops();
+renderArtPicker();
+syncFreeToggle();
+renderMe();
+</script>
+<script src="/shared/db-tracker.js" defer data-site="iutmaru"></script>
+<script>
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js').catch(function () {{}}); });
+}
+</script>
+</body>
+</html>

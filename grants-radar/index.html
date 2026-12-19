@@ -1,0 +1,2366 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>지원금레이더 · 정부·소상공인 지원사업 매칭</title>
+<meta name="description" content="대상 유형·지역·관심 분야를 고르면 조건에 맞는 정부·소상공인 지원사업을 즉시 계산해 보여 주는 무료 생활 정보 웹 앱. 관심 공고, D-day 정렬, 자격·서류 준비 요약 시트, 기업마당·소상공인24·보조금24·복지로·정부24·K-Startup 공식 포털 바로가기까지. (예시 공고 데이터 · 공식 포털에서 최신 공고 확인)">
+<meta name="keywords" content="지원금, 정부지원사업, 소상공인 지원금, 예비창업 지원, 청년 지원금, 보조금24, 복지로, 기업마당, 소상공인24, K-Startup, 정부24, 지원사업 매칭">
+<meta name="theme-color" content="#0B2447">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="지원금레이더">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="지원금레이더 · 정부·소상공인 지원사업 매칭">
+<meta property="og:url" content="https://sangjun-park-psj.github.io/grants-radar/">
+<meta property="og:image" content="https://sangjun-park-psj.github.io/grants-radar/icon-512.png">
+<meta property="og:description" content="소상공인·예비창업·청년·중장년·가구복지까지! 내 조건에 맞는 지원사업을 즉시 매칭하고, D-day 정렬과 자격·서류 준비 요약 시트로 마감 전에 준비하세요. (예시 데이터)">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="지원금레이더 · 정부·소상공인 지원사업 매칭">
+<meta name="twitter:description" content="대상 유형·지역·관심 분야별 정부·소상공인 지원사업 즉시 매칭과 공식 포털 바로가기.">
+<meta name="application-name" content="지원금레이더">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="지원금레이더">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+/* ==========================================================================
+   지원금레이더 v2.0 — Public-finance premium theme
+   Deep navy · Emerald · Warm gold on clean ledger white. Dark mode included.
+   No external fonts / images / scripts. Everything is inline SVG + system fonts.
+   ========================================================================== */
+:root {
+  --bg: #F3F6FB;
+  --bg-alt: #E9EFF7;
+  --surface: #FFFFFF;
+  --surface-2: #F8FAFD;
+  --ink: #0B1F3A;
+  --ink-2: #334A66;
+  --ink-muted: #64748B;
+
+  --accent: #0E8A6B;
+  --accent-strong: #0A6E55;
+  --accent-soft: #E3F4EE;
+  --accent-ink: #FFFFFF;
+  --accent-line: rgba(14, 138, 107, 0.28);
+
+  --sel: #0B2447;
+  --sel-2: #123C6E;
+  --sel-soft: #E7EEF9;
+  --sel-ink: #FFFFFF;
+  --sel-text: #123C6E;
+
+  --gold: #C99A2E;
+  --gold-strong: #A67A1B;
+  --gold-soft: #FBF3DE;
+  --gold-ink: #6B4F0E;
+  --gold-line: rgba(183, 121, 31, 0.30);
+
+  --coral: #C94B36;
+  --coral-strong: #A83A27;
+  --coral-soft: #FCEEEB;
+  --coral-line: rgba(201, 75, 54, 0.28);
+
+  --blue: #2B5FA8;
+  --blue-soft: #E8EFFA;
+  --violet: #6A4CB0;
+  --violet-soft: #EFEAF9;
+  --cyan: #0C7F93;
+  --cyan-soft: #E0F3F7;
+
+  --ok: #0E8A6B;
+  --ok-soft: #E3F4EE;
+
+  --line: rgba(11, 31, 58, 0.09);
+  --line-strong: rgba(11, 31, 58, 0.17);
+  --shadow-sm: 0 1px 2px rgba(11, 31, 58, 0.04), 0 5px 16px rgba(11, 31, 58, 0.05);
+  --shadow: 0 14px 38px rgba(11, 31, 58, 0.10);
+  --shadow-lg: 0 28px 70px rgba(6, 18, 36, 0.30);
+
+  --radius: 20px;
+  --radius-sm: 13px;
+  --font-display: "Hahmlet", "Noto Serif KR", Georgia, "Times New Roman", serif;
+  --font-body: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+  --hero-from: #071A33;
+  --hero-mid: #0B2447;
+  --hero-to: #14406F;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #071426;
+    --bg-alt: #0B1C32;
+    --surface: #0F2138;
+    --surface-2: #132A45;
+    --ink: #EEF4FB;
+    --ink-2: #B9C9DC;
+    --ink-muted: #8AA0B8;
+
+    --accent: #2BB894;
+    --accent-strong: #56D6B4;
+    --accent-soft: rgba(43, 184, 148, 0.16);
+    --accent-ink: #04201A;
+    --accent-line: rgba(43, 184, 148, 0.34);
+
+    --sel: #2B5A94;
+    --sel-2: #3C6EAE;
+    --sel-soft: rgba(86, 140, 230, 0.16);
+    --sel-ink: #FFFFFF;
+    --sel-text: #9CC2FF;
+
+    --gold: #E4BE6A;
+    --gold-strong: #F0D18C;
+    --gold-soft: rgba(228, 190, 106, 0.13);
+    --gold-ink: #EBD5A4;
+    --gold-line: rgba(228, 190, 106, 0.32);
+
+    --coral: #FF8A73;
+    --coral-strong: #FFA593;
+    --coral-soft: rgba(255, 138, 115, 0.14);
+    --coral-line: rgba(255, 138, 115, 0.32);
+
+    --blue: #8AB2F2;
+    --blue-soft: rgba(90, 140, 230, 0.16);
+    --violet: #B69DF2;
+    --violet-soft: rgba(160, 130, 240, 0.16);
+    --cyan: #62D0E0;
+    --cyan-soft: rgba(90, 200, 220, 0.14);
+
+    --ok: #3FD0A8;
+    --ok-soft: rgba(63, 208, 168, 0.14);
+
+    --line: rgba(238, 244, 251, 0.09);
+    --line-strong: rgba(238, 244, 251, 0.18);
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25), 0 6px 18px rgba(0, 0, 0, 0.28);
+    --shadow: 0 16px 42px rgba(0, 0, 0, 0.42);
+    --shadow-lg: 0 30px 76px rgba(0, 0, 0, 0.64);
+  }
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+body { padding-bottom: calc(92px + env(safe-area-inset-bottom)); }
+
+button, input, select, textarea { font-family: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: inherit; }
+img, svg { max-width: 100%; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.glyph { width: 20px; height: 20px; display: inline-block; flex-shrink: 0; vertical-align: middle; }
+.hidden { display: none !important; }
+.muted-note { font-size: 12px; color: var(--ink-muted); line-height: 1.55; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.wrap { max-width: 1220px; margin: 0 auto; padding: 0 16px; min-width: 0; }
+@media (min-width: 768px) { .wrap { padding: 0 28px; } }
+html[data-wide] .wrap { max-width: 1260px; }
+
+/* ===== Preview ribbon ===== */
+.preview-ribbon {
+  background: #06152B;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-align: center;
+  padding: 6px 12px;
+  line-height: 1.4;
+}
+.preview-ribbon b { color: #7FE3C4; font-weight: 800; }
+.preview-ribbon .dot { opacity: 0.4; margin: 0 6px; }
+
+/* ===== Hero / header ===== */
+.site-header {
+  position: relative;
+  color: #FFFFFF;
+  overflow: hidden;
+  background:
+    radial-gradient(900px 380px at 92% -20%, rgba(48, 182, 152, 0.40), rgba(48, 182, 152, 0) 62%),
+    radial-gradient(640px 300px at -8% 118%, rgba(201, 154, 46, 0.24), rgba(201, 154, 46, 0) 60%),
+    linear-gradient(135deg, var(--hero-from) 0%, var(--hero-mid) 46%, var(--hero-to) 100%);
+}
+.site-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: linear-gradient(180deg, rgba(0,0,0,0.7), rgba(0,0,0,0));
+  -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,0.7), rgba(0,0,0,0));
+  pointer-events: none;
+}
+.hero-orbit {
+  position: absolute;
+  right: -90px;
+  top: -110px;
+  width: 420px;
+  height: 420px;
+  opacity: 0.9;
+  pointer-events: none;
+}
+@media (max-width: 760px) { .hero-orbit { width: 280px; height: 280px; right: -120px; top: -80px; opacity: 0.55; } }
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 0 6px;
+  position: relative;
+  z-index: 2;
+  flex-wrap: wrap;
+}
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #FFFFFF; min-width: 0; }
+.brand-logo { width: 40px; height: 40px; flex-shrink: 0; display: block; filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.32)); }
+.brand-text { display: flex; flex-direction: column; min-width: 0; }
+.brand-overline { font-size: 9.5px; font-weight: 800; letter-spacing: 0.16em; color: rgba(127, 227, 196, 0.9); text-transform: uppercase; line-height: 1.2; }
+.brand-title {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #FFFFFF;
+  white-space: nowrap;
+  line-height: 1.25;
+}
+.brand-pill {
+  font-size: 11px;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.10);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: rgba(255, 255, 255, 0.92);
+  padding: 4px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.desktop-nav { display: none; align-items: center; gap: 2px; margin-left: 10px; }
+@media (min-width: 980px) { .desktop-nav { display: flex; } }
+.dnav-btn {
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 13.5px;
+  font-weight: 700;
+  padding: 8px 13px;
+  border-radius: 999px;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+.dnav-btn:hover { background: rgba(255, 255, 255, 0.12); color: #FFFFFF; }
+.dnav-btn.active { background: rgba(255, 255, 255, 0.18); color: #FFFFFF; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22); }
+
+.top-actions { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+.install-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 38px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  background: linear-gradient(135deg, #18A986, #0C7F65);
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 800;
+  white-space: nowrap;
+  box-shadow: 0 8px 18px rgba(4, 34, 26, 0.35);
+  transition: transform 0.12s ease, filter 0.12s ease;
+}
+.install-btn:hover { filter: brightness(1.06); }
+.install-btn:active { transform: scale(0.97); }
+.install-btn .glyph { width: 15px; height: 15px; }
+.share-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  border: 1px solid rgba(255, 255, 255, 0.30);
+  background: rgba(255, 255, 255, 0.08);
+  color: #FFFFFF;
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 0 12px;
+  border-radius: 999px;
+  white-space: nowrap;
+  transition: background 0.14s ease;
+}
+.share-btn:hover { background: rgba(255, 255, 255, 0.18); }
+.share-btn .glyph { width: 15px; height: 15px; }
+@media (max-width: 820px) { .brand-pill { display: none; } }
+@media (max-width: 480px) {
+  .brand-logo { width: 34px; height: 34px; }
+  .brand-title { font-size: 17.5px; }
+  .brand-overline { font-size: 8.5px; }
+  .install-btn { padding: 0 11px; font-size: 12px; }
+  .share-btn { padding: 0 10px; font-size: 11.5px; }
+  .share-btn .share-label { display: none; }
+}
+
+.hero-main { position: relative; z-index: 2; padding: 16px 0 26px; max-width: 760px; }
+.hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #7FE3C4;
+  margin-bottom: 10px;
+}
+.hero-kicker::before { content: ""; width: 22px; height: 1px; background: #7FE3C4; opacity: 0.7; }
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(27px, 4.4vw, 44px);
+  line-height: 1.17;
+  font-weight: 700;
+  margin: 0 0 12px;
+  letter-spacing: -0.025em;
+  color: #FFFFFF;
+  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.25);
+}
+.hero-title em { font-style: normal; color: #7FE3C4; }
+.hero-sub { margin: 0; font-size: 14.5px; line-height: 1.65; color: rgba(255, 255, 255, 0.86); max-width: 640px; }
+.hero-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 16px; max-width: 560px; }
+@media (min-width: 760px) { .hero-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 720px; } }
+.hero-stat {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 12px;
+  padding: 9px 13px;
+  min-width: 0;
+  backdrop-filter: blur(4px);
+}
+.hero-stat b { display: block; font-size: 16px; font-weight: 800; letter-spacing: -0.01em; color: #FFFFFF; line-height: 1.25; }
+.hero-stat span { font-size: 11px; color: rgba(255, 255, 255, 0.68); font-weight: 600; }
+
+/* ===== Views ===== */
+.view { display: none; }
+.view.active { display: block; animation: viewIn 0.22s ease both; }
+@keyframes viewIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ===== Matcher ===== */
+.matcher {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px 18px 16px;
+  box-shadow: var(--shadow);
+  margin-top: 20px;
+}
+.matcher::before {
+  content: "";
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  top: 0;
+  height: 3px;
+  border-radius: 0 0 3px 3px;
+  background: linear-gradient(90deg, var(--accent), var(--gold), transparent);
+  opacity: 0.9;
+}
+.matcher-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+.matcher-title { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 800; color: var(--ink); margin: 0; letter-spacing: -0.01em; }
+.matcher-title .glyph { width: 18px; height: 18px; color: var(--accent); }
+.live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--accent-strong);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-line);
+  padding: 4px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); animation: livePulse 1.9s ease-in-out infinite; }
+@keyframes livePulse {
+  0%, 100% { box-shadow: 0 0 0 0 var(--accent-line); opacity: 1; }
+  50% { box-shadow: 0 0 0 5px rgba(0, 0, 0, 0); opacity: 0.65; }
+}
+.matcher-reset {
+  border: 1px solid var(--line-strong);
+  background: var(--surface-2);
+  color: var(--ink-2);
+  font-size: 12px;
+  font-weight: 700;
+  min-height: 34px;
+  padding: 0 12px;
+  border-radius: 999px;
+}
+.matcher-reset:hover { border-color: var(--accent); color: var(--accent-strong); }
+
+.matcher-step { margin-bottom: 14px; }
+.matcher-step:last-of-type { margin-bottom: 12px; }
+.matcher-label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--ink-2);
+  margin-bottom: 8px;
+  letter-spacing: -0.01em;
+}
+.step-num {
+  width: 21px;
+  height: 21px;
+  border-radius: 7px;
+  background: var(--sel);
+  color: var(--sel-ink);
+  font-size: 11px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+.matcher-label .hint { font-weight: 600; color: var(--ink-muted); font-size: 11.5px; }
+.matcher-row { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+.matcher select {
+  min-height: 40px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 0 14px;
+}
+
+/* Rails & chips */
+.rail { display: flex; gap: 8px; overflow-x: auto; padding: 2px 0; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.rail::-webkit-scrollbar { display: none; }
+.chip {
+  flex: 0 0 auto;
+  height: 40px;
+  padding: 0 13px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: all 0.14s ease;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-variant-numeric: tabular-nums;
+}
+.chip:hover { border-color: var(--accent); color: var(--accent-strong); }
+.chip.active, .chip[aria-pressed="true"] { background: var(--sel); color: var(--sel-ink); border-color: var(--sel); box-shadow: 0 6px 14px rgba(11, 36, 71, 0.20); }
+.chip .chip-cnt {
+  font-size: 10.5px;
+  font-weight: 800;
+  background: var(--bg-alt);
+  color: var(--ink-muted);
+  border-radius: 999px;
+  padding: 2px 6px;
+  min-width: 20px;
+  text-align: center;
+  line-height: 1.3;
+}
+.chip.active .chip-cnt { background: rgba(255, 255, 255, 0.20); color: inherit; }
+.chip.field-chip.active { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); box-shadow: 0 6px 14px rgba(14, 138, 107, 0.24); }
+.chip:active { transform: scale(0.96); }
+
+/* Instant calculation strip */
+.calc-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  background: linear-gradient(135deg, var(--surface-2), var(--bg-alt));
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 12px;
+  margin-top: 4px;
+}
+@media (max-width: 560px) { .calc-strip { gap: 6px; padding: 10px 9px; } }
+.calc-stat { min-width: 0; padding: 2px 4px; }
+.calc-num {
+  display: block;
+  font-size: clamp(20px, 4.6vw, 26px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--sel-text);
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+.calc-num.is-urgent { color: var(--coral); }
+.calc-num.is-ok { color: var(--accent-strong); }
+.calc-label { display: block; font-size: 10.5px; font-weight: 700; color: var(--ink-muted); line-height: 1.35; margin-top: 2px; }
+.calc-conds {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  border-top: 1px dashed var(--line-strong);
+  padding-top: 9px;
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+.cond-tag { display: inline-flex; align-items: center; gap: 4px; background: var(--surface); border: 1px solid var(--line-strong); border-radius: 999px; padding: 3px 9px; font-size: 11px; font-weight: 700; color: var(--ink-2); }
+.cond-tag b { color: var(--accent-strong); font-weight: 800; }
+
+/* ===== Notices ===== */
+.notice-box {
+  background: var(--gold-soft);
+  border: 1px solid var(--gold-line);
+  color: var(--gold-ink);
+  border-radius: 14px;
+  padding: 12px 14px;
+  font-size: 12.5px;
+  line-height: 1.6;
+  margin: 14px 0;
+}
+.notice-box strong { color: inherit; font-weight: 800; }
+.notice-box.info { background: var(--sel-soft); border-color: rgba(43, 95, 168, 0.24); color: var(--ink-2); }
+.notice-box.info strong { color: var(--ink); }
+.notice-box.danger { background: var(--coral-soft); border-color: var(--coral-line); color: var(--coral-strong); }
+.notice-box.danger strong { color: var(--coral-strong); }
+.legal-banner {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  background: var(--gold-soft);
+  border: 1px solid var(--gold-line);
+  border-left: 4px solid var(--gold);
+  color: var(--gold-ink);
+  border-radius: 14px;
+  padding: 12px 14px;
+  font-size: 12.5px;
+  line-height: 1.6;
+  margin: 14px 0 0;
+}
+.legal-banner .glyph { width: 18px; height: 18px; color: var(--gold-strong); margin-top: 1px; }
+.legal-banner strong { font-weight: 800; }
+.legal-banner a { color: inherit; font-weight: 800; text-decoration: underline; text-underline-offset: 2px; }
+@media (prefers-color-scheme: dark) { .legal-banner a { color: #F3DCA6; } }
+
+/* ===== Result bar ===== */
+.result-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  padding: 10px 14px;
+  box-shadow: var(--shadow-sm);
+  margin: 14px 0 14px;
+}
+.result-summary { font-size: 12.5px; color: var(--ink-2); line-height: 1.5; }
+.result-summary strong { color: var(--ink); font-size: 15px; font-weight: 800; }
+.result-summary .sep { color: var(--ink-muted); margin: 0 4px; }
+.result-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.dday-base { font-size: 11px; color: var(--ink-muted); font-weight: 600; white-space: nowrap; }
+.sort-select {
+  min-height: 38px;
+  border-radius: 10px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 0 10px;
+  color: var(--ink);
+}
+
+/* ===== Section head / buttons ===== */
+.section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 22px 0 12px; flex-wrap: wrap; }
+.section-title { font-family: var(--font-display); font-size: 21px; font-weight: 700; letter-spacing: -0.02em; margin: 0; color: var(--ink); }
+.section-note { font-size: 12px; color: var(--ink-muted); }
+
+.btn {
+  min-height: 46px;
+  padding: 0 16px;
+  border-radius: 13px;
+  border: none;
+  font-size: 14px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-decoration: none;
+  transition: transform 0.12s ease, filter 0.12s ease;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+.btn:active { transform: scale(0.97); }
+.btn-primary { background: var(--accent); color: var(--accent-ink); box-shadow: 0 8px 20px rgba(14, 138, 107, 0.24); }
+.btn-primary:hover { filter: brightness(1.05); }
+.btn-navy { background: var(--sel); color: var(--sel-ink); }
+.btn-gold { background: linear-gradient(135deg, #DDB45A, #B98A26); color: #1D1405; box-shadow: 0 8px 20px rgba(120, 86, 16, 0.24); }
+.btn-soft { background: var(--surface-2); color: var(--ink); border: 1px solid var(--line-strong); }
+.btn-soft:hover { border-color: var(--accent); color: var(--accent-strong); }
+.btn-danger { background: var(--coral-soft); color: var(--coral-strong); border: 1px solid var(--coral-line); }
+.btn-sm { min-height: 38px; padding: 0 13px; font-size: 12.5px; border-radius: 11px; }
+.btn-block { width: 100%; }
+
+/* ===== Program cards ===== */
+.jr-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin-bottom: 8px; }
+@media (min-width: 700px) { .jr-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1080px) { .jr-grid { grid-template-columns: repeat(3, 1fr); } }
+
+.jr-card {
+  --f: var(--blue);
+  --f-soft: var(--blue-soft);
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 17px 16px 14px 20px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+  overflow: hidden;
+}
+.jr-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 5px;
+  background: linear-gradient(180deg, var(--f), var(--f) 55%, transparent 130%);
+  opacity: 0.9;
+}
+.jr-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: var(--line-strong); }
+.jr-card.f-loan { --f: var(--blue); --f-soft: var(--blue-soft); }
+.jr-card.f-grant { --f: var(--accent); --f-soft: var(--accent-soft); }
+.jr-card.f-digi { --f: var(--cyan); --f-soft: var(--cyan-soft); }
+.jr-card.f-emp { --f: var(--violet); --f-soft: var(--violet-soft); }
+.jr-card.f-welf { --f: var(--gold-strong); --f-soft: var(--gold-soft); }
+
+.jr-card-top { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; margin-bottom: 9px; padding-right: 42px; min-height: 24px; }
+.jr-field-pill {
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: var(--f-soft);
+  color: var(--f);
+  white-space: nowrap;
+  letter-spacing: -0.01em;
+}
+.jr-match {
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  white-space: nowrap;
+}
+.jr-match.soft { background: var(--bg-alt); color: var(--ink-2); }
+.jr-prep { font-size: 10.5px; font-weight: 800; padding: 4px 8px; border-radius: 999px; background: var(--sel-soft); color: var(--sel-text); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.jr-fav-inline {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.14s ease;
+  z-index: 1;
+}
+.jr-fav-inline:hover { border-color: var(--coral); color: var(--coral); }
+.jr-fav-inline.active { background: var(--coral); border-color: var(--coral); color: #FFFFFF; }
+.jr-fav-inline .glyph { width: 18px; height: 18px; }
+.jr-title { font-family: var(--font-display); font-size: 18px; font-weight: 700; margin: 0 0 4px; letter-spacing: -0.02em; line-height: 1.32; color: var(--ink); }
+.jr-org { font-size: 11.5px; color: var(--ink-muted); margin-bottom: 8px; display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.org-label { font-size: 10px; font-weight: 800; letter-spacing: 0.04em; color: var(--ink-muted); background: var(--bg-alt); border-radius: 5px; padding: 2px 5px; }
+.jr-summary { margin: 0 0 10px; font-size: 13px; color: var(--ink-2); line-height: 1.55; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.jr-benefit {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 9px 11px;
+  font-size: 12.5px;
+  color: var(--ink);
+  line-height: 1.5;
+  margin-bottom: 9px;
+}
+.jr-benefit span { display: block; font-size: 10px; font-weight: 800; letter-spacing: 0.04em; color: var(--ink-muted); margin-bottom: 2px; }
+.jr-amount { font-size: 12px; font-weight: 800; color: var(--ink); margin-bottom: 9px; display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+.jr-amount span { font-size: 10px; font-weight: 800; letter-spacing: 0.04em; color: var(--ink-muted); }
+.jr-amount::after { content: ""; }
+.jr-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 11px; }
+.mini-tag { font-size: 11px; font-weight: 600; color: var(--ink-2); background: var(--bg-alt); padding: 3px 8px; border-radius: 7px; }
+.mini-tag.more { color: var(--ink-muted); }
+
+.jr-foot {
+  margin-top: auto;
+  padding-top: 11px;
+  border-top: 1px dashed var(--line-strong);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.jr-deadline-wrap { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-width: 0; }
+.dl-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11.5px;
+  font-weight: 800;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: var(--sel-soft);
+  color: var(--sel-text);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+.dl-chip .glyph { width: 13px; height: 13px; }
+.dl-chip.urgent { background: var(--coral-soft); color: var(--coral-strong); box-shadow: inset 0 0 0 1px var(--coral-line); }
+.dl-chip.soon { background: var(--gold-soft); color: var(--gold-ink); }
+.dl-chip.always { background: var(--accent-soft); color: var(--accent-strong); }
+.dl-chip.past { background: var(--bg-alt); color: var(--ink-muted); }
+.jr-deadline { font-size: 11px; font-weight: 600; color: var(--ink-muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.jr-foot-actions { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+.jr-summ-btn {
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: 11.5px;
+  font-weight: 800;
+  min-height: 32px;
+  padding: 0 10px;
+  border-radius: 9px;
+  white-space: nowrap;
+}
+.jr-summ-btn:hover { border-color: var(--accent); color: var(--accent-strong); background: var(--accent-soft); }
+.jr-more { font-size: 11.5px; font-weight: 800; color: var(--accent-strong); white-space: nowrap; }
+
+/* ===== Stats strip (saved / check views) ===== */
+.stats-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 4px 0 16px; }
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 14px 14px 12px;
+  box-shadow: var(--shadow-sm);
+  min-width: 0;
+}
+.stat-card b { display: block; font-size: clamp(20px, 4vw, 26px); font-weight: 800; letter-spacing: -0.02em; color: var(--sel-text); line-height: 1.15; font-variant-numeric: tabular-nums; }
+.stat-card b.coral { color: var(--coral); }
+.stat-card b.ok { color: var(--accent-strong); }
+.stat-card span { display: block; font-size: 11px; font-weight: 700; color: var(--ink-muted); margin-top: 3px; }
+@media (max-width: 520px) { .stats-strip { gap: 6px; } .stat-card { padding: 12px 10px; } .stat-card span { font-size: 10px; } }
+
+/* Empty state */
+.empty-state {
+  text-align: center;
+  padding: 40px 18px;
+  background: var(--surface);
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius);
+  color: var(--ink-muted);
+  grid-column: 1 / -1;
+}
+.empty-state h3 { margin: 0 0 6px; font-family: var(--font-display); font-size: 18px; color: var(--ink); }
+.empty-state p { margin: 0 0 14px; font-size: 13.5px; }
+
+/* ===== Portal cards ===== */
+.portal-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 8px; }
+@media (min-width: 720px) { .portal-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1080px) { .portal-grid { grid-template-columns: repeat(3, 1fr); } }
+.portal-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+.portal-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); border-color: var(--accent-line); }
+.portal-ico {
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  background: linear-gradient(135deg, var(--sel), var(--sel-2));
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 10px;
+}
+.portal-card:nth-child(2n) .portal-ico { background: linear-gradient(135deg, #0C7F65, #14A986); }
+.portal-card:nth-child(3n) .portal-ico { background: linear-gradient(135deg, #A67A1B, #C99A2E); }
+.portal-ico .glyph { width: 22px; height: 22px; }
+.portal-name { font-family: var(--font-display); font-size: 18px; font-weight: 700; margin: 0 0 2px; letter-spacing: -0.02em; }
+.portal-sub { font-size: 10.5px; font-weight: 800; color: var(--accent-strong); letter-spacing: 0.02em; margin-bottom: 4px; }
+.portal-url { font-size: 11.5px; font-weight: 700; color: var(--sel-text); margin-bottom: 6px; word-break: break-all; }
+.portal-desc { font-size: 12.5px; color: var(--ink-2); line-height: 1.55; margin: 0 0 10px; }
+.portal-open { margin-top: auto; font-size: 12.5px; font-weight: 800; color: var(--accent-strong); }
+
+.steps-flow { display: grid; grid-template-columns: 1fr; gap: 10px; }
+@media (min-width: 720px) { .steps-flow { grid-template-columns: repeat(4, 1fr); } }
+.flow-card { background: var(--surface); border: 1px solid var(--line); border-radius: 15px; padding: 14px; box-shadow: var(--shadow-sm); }
+.flow-card b { display: inline-flex; width: 26px; height: 26px; border-radius: 8px; background: linear-gradient(135deg, #DDB45A, #B98A26); color: #1D1405; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; margin-bottom: 7px; font-variant-numeric: tabular-nums; }
+.flow-card strong { display: block; font-size: 13.5px; margin-bottom: 3px; color: var(--ink); }
+.flow-card span { font-size: 12px; color: var(--ink-2); line-height: 1.55; display: block; }
+
+/* ===== Check board ===== */
+.check-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 15px 16px;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 11px;
+}
+.check-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.check-card-title { font-family: var(--font-display); font-size: 16px; font-weight: 700; margin: 0 0 3px; letter-spacing: -0.02em; color: var(--ink); }
+.check-card-meta { font-size: 11.5px; color: var(--ink-muted); line-height: 1.5; }
+.progress-track { height: 8px; border-radius: 999px; background: var(--bg-alt); overflow: hidden; margin: 11px 0 7px; }
+.progress-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--accent), var(--gold)); transition: width 0.3s ease; }
+.progress-meta { display: flex; justify-content: space-between; font-size: 12px; color: var(--ink-2); font-weight: 700; font-variant-numeric: tabular-nums; }
+.check-card-memo { font-size: 12.5px; color: var(--ink-2); background: var(--surface-2); border: 1px solid var(--line); border-radius: 11px; padding: 8px 10px; margin-top: 9px; white-space: pre-wrap; line-height: 1.55; }
+.check-card-actions { display: flex; gap: 8px; margin-top: 11px; flex-wrap: wrap; }
+.check-card-actions .btn { flex: 1 1 auto; }
+
+/* ===== Bottom nav ===== */
+.bottom-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 70;
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  backdrop-filter: blur(18px);
+  border-top: 1px solid var(--line);
+  padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
+  box-shadow: 0 -8px 28px rgba(11, 31, 58, 0.06);
+}
+.nav-inner { max-width: 680px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+.nav-btn {
+  min-height: 54px;
+  border: none;
+  background: transparent;
+  border-radius: 13px;
+  color: var(--ink-muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  font-size: 10.5px;
+  font-weight: 700;
+  position: relative;
+  text-decoration: none;
+  padding: 0 2px;
+  text-align: center;
+}
+.nav-btn.active { color: var(--sel-text); background: var(--sel-soft); }
+.nav-btn.active svg { color: var(--accent); }
+.nav-badge {
+  position: absolute;
+  top: 4px;
+  right: 16%;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--coral);
+  color: #FFFFFF;
+  font-size: 10px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ===== Toast ===== */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(88px + env(safe-area-inset-bottom));
+  transform: translateX(-50%) translateY(16px);
+  background: #0B1F3A;
+  color: #FFFFFF;
+  padding: 12px 18px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: var(--shadow-lg);
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.22s ease;
+  z-index: 300;
+  max-width: calc(100vw - 32px);
+  text-align: center;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+@media (prefers-color-scheme: dark) { .toast { background: #EAF2FB; color: #0B1F3A; } }
+
+/* ===== Footer ===== */
+.site-footer {
+  margin-top: 36px;
+  border-top: 1px solid var(--line);
+  background: var(--bg-alt);
+  padding: 28px 0 36px;
+  color: var(--ink-muted);
+  font-size: 12.5px;
+  line-height: 1.65;
+}
+.footer-brand { font-family: var(--font-display); font-size: 17px; font-weight: 700; color: var(--ink); margin-bottom: 5px; }
+.footer-disclaimer {
+  margin-top: 10px;
+  padding: 12px 13px;
+  background: color-mix(in srgb, var(--surface) 70%, transparent);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  color: var(--ink-2);
+}
+.footer-links { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px 12px; }
+.footer-links a { color: var(--sel-text); font-weight: 700; text-decoration: none; }
+.footer-links a:hover { text-decoration: underline; }
+.footer-meta { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; }
+.meta-pill { font-size: 10.5px; font-weight: 800; padding: 4px 9px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line-strong); color: var(--ink-2); }
+.meta-pill.accent { color: var(--accent-strong); border-color: var(--accent-line); background: var(--accent-soft); }
+
+/* ===== Modal / sheet ===== */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 17, 33, 0.62);
+  backdrop-filter: blur(6px);
+  z-index: 200;
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+}
+.overlay.open { display: flex; }
+@media (min-width: 720px) { .overlay { align-items: center; padding: 22px; } }
+.sheet {
+  width: 100%;
+  max-width: 660px;
+  max-height: 90vh;
+  background: var(--surface);
+  border-radius: 24px 24px 0 0;
+  overflow-y: auto;
+  box-shadow: var(--shadow-lg);
+  padding-bottom: calc(22px + env(safe-area-inset-bottom));
+  animation: sheetIn 0.22s ease both;
+  border: 1px solid var(--line);
+}
+@keyframes sheetIn { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+@media (min-width: 720px) { .sheet { border-radius: 24px; animation-name: sheetInCenter; } @keyframes sheetInCenter { from { opacity: 0; transform: translateY(10px) scale(0.985); } to { opacity: 1; transform: translateY(0) scale(1); } } }
+.sheet-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; padding: 18px 18px 0; }
+.sheet-x {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  background: var(--surface-2);
+  color: var(--ink-2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.sheet-x:hover { border-color: var(--coral); color: var(--coral); }
+.sheet-body { padding: 12px 18px 4px; }
+
+.jr-modal-head { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 2px; }
+.jr-modal-title { font-family: var(--font-display); font-size: 23px; font-weight: 700; margin: 6px 0 4px; letter-spacing: -0.02em; line-height: 1.3; color: var(--ink); }
+.jr-org.big { font-size: 12.5px; margin-bottom: 11px; }
+.jr-section-title { font-size: 13.5px; font-weight: 800; color: var(--ink); margin: 18px 0 8px; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.jr-section-title .t { display: inline-flex; align-items: center; gap: 6px; }
+.jr-section-title .glyph { width: 17px; height: 17px; color: var(--accent); }
+.sec-side { font-size: 11px; font-weight: 700; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+
+.info-list {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px 14px;
+  margin: 14px 0;
+  display: grid;
+  gap: 8px;
+  font-size: 13.5px;
+}
+.info-row { display: flex; gap: 10px; line-height: 1.5; }
+.info-label { min-width: 78px; font-weight: 800; color: var(--ink-muted); flex-shrink: 0; font-size: 12px; padding-top: 1px; }
+.info-val { color: var(--ink); min-width: 0; }
+
+.check-list { display: grid; gap: 7px; }
+.check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 13px;
+  color: var(--ink-2);
+  cursor: pointer;
+  line-height: 1.45;
+  transition: background 0.14s ease, border-color 0.14s ease;
+}
+.check-item input { width: 18px; height: 18px; margin-top: 1px; accent-color: var(--accent); flex-shrink: 0; }
+.check-item.done { background: var(--accent-soft); border-color: var(--accent-line); color: var(--ink); }
+.check-item.done span { text-decoration: line-through; text-decoration-color: rgba(100, 116, 139, 0.55); }
+.jr-steps { margin: 0; padding: 0; list-style: none; display: grid; gap: 7px; }
+.jr-steps li { display: flex; gap: 9px; font-size: 13px; color: var(--ink-2); line-height: 1.55; }
+.jr-steps li b { width: 21px; height: 21px; border-radius: 50%; background: var(--gold-soft); color: var(--gold-ink); font-size: 11px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; font-variant-numeric: tabular-nums; }
+.jr-memo {
+  width: 100%;
+  min-height: 82px;
+  border-radius: 13px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface-2);
+  padding: 11px 12px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  resize: vertical;
+  color: var(--ink);
+}
+.jr-memo:focus { border-color: var(--accent); outline: none; }
+.modal-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+.modal-actions .btn { flex: 1 1 140px; }
+.tag-row { display: flex; flex-wrap: wrap; gap: 5px; }
+
+/* Summary sheet */
+.overline { font-size: 10.5px; font-weight: 800; letter-spacing: 0.14em; color: var(--accent-strong); text-transform: uppercase; }
+.sum-head-title { font-family: var(--font-display); font-size: 22px; font-weight: 700; margin: 3px 0 0; letter-spacing: -0.02em; color: var(--ink); }
+.sum-hero { padding: 4px 0 2px; }
+.sum-hero-title { font-family: var(--font-display); font-size: 19px; font-weight: 700; margin: 8px 0 3px; letter-spacing: -0.02em; line-height: 1.32; color: var(--ink); }
+.sum-section { margin-top: 16px; }
+.sum-label { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 12px; font-weight: 800; letter-spacing: 0.02em; color: var(--ink-muted); margin-bottom: 7px; }
+.sum-label b { color: var(--ink); font-size: 13px; font-weight: 800; }
+.cond-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 9px 11px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+.cond-row + .cond-row { margin-top: 6px; }
+.cond-mark { width: 22px; height: 22px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 12px; font-weight: 800; background: var(--bg-alt); color: var(--ink-muted); }
+.cond-row.on .cond-mark { background: var(--accent); color: var(--accent-ink); }
+.cond-row.off .cond-mark { background: var(--coral-soft); color: var(--coral-strong); }
+.cond-text b { color: var(--ink); font-weight: 800; }
+.cond-text small { display: block; color: var(--ink-muted); font-size: 11px; margin-top: 1px; }
+.sum-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 16px; }
+.sum-actions .btn { width: 100%; }
+.sum-actions .span-2 { grid-column: 1 / -1; }
+
+/* Install sheet */
+.mini-sheet { max-width: 540px; }
+.mini-sheet h3 { font-family: var(--font-display); font-size: 20px; margin: 0; letter-spacing: -0.02em; color: var(--ink); }
+.install-steps { list-style: none; margin: 14px 0 12px; padding: 0; display: grid; gap: 8px; }
+.install-steps li { display: flex; align-items: flex-start; gap: 10px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 13px; padding: 10px 12px; font-size: 12.5px; line-height: 1.55; color: var(--ink-2); }
+.install-steps li b { display: block; color: var(--ink); font-size: 12.5px; margin-bottom: 1px; }
+.install-steps .step-num { margin-top: 1px; }
+
+/* ===== Desktop ===== */
+@media (min-width: 980px) {
+  body { padding-bottom: 0; }
+  .bottom-nav { display: none; }
+  .toast { bottom: 30px; }
+  .site-footer { padding-bottom: 30px; }
+}
+</style>
+</head>
+<body id="top">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="glyph-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+    <symbol id="glyph-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8Z"/></symbol>
+    <symbol id="glyph-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="glyph-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="glyph-radar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><path d="M12 12 19 5"/></symbol>
+    <symbol id="glyph-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+    <symbol id="glyph-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></symbol>
+    <symbol id="glyph-check-square" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></symbol>
+    <symbol id="glyph-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></symbol>
+    <symbol id="glyph-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></symbol>
+    <symbol id="glyph-install" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></symbol>
+    <symbol id="glyph-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></symbol>
+    <symbol id="glyph-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5"/></symbol>
+    <symbol id="glyph-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.6 1.9 18a2 2 0 0 0 1.7 3h16.8a2 2 0 0 0 1.7-3L13.7 3.6a2 2 0 0 0-3.4 0Z"/></symbol>
+    <symbol id="glyph-building" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M15 9h4a2 2 0 0 1 2 2v10M9 7h2M9 11h2M9 15h2"/></symbol>
+  </defs>
+</svg>
+
+<div class="preview-ribbon" role="note">
+  <b>라이브 운영 중</b><span class="dot">·</span>예시 공고 데이터<span class="dot">·</span>공식 포털에서 최신 공고 확인
+</div>
+
+<header class="site-header">
+  <svg class="hero-orbit" viewBox="0 0 420 420" aria-hidden="true">
+    <defs>
+      <radialGradient id="heroGlow" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#7FE3C4" stop-opacity="0.22"/>
+        <stop offset="100%" stop-color="#7FE3C4" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <circle cx="210" cy="210" r="200" fill="url(#heroGlow)"/>
+    <circle cx="210" cy="210" r="78" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="1.4"/>
+    <circle cx="210" cy="210" r="132" fill="none" stroke="rgba(255,255,255,0.13)" stroke-width="1.4"/>
+    <circle cx="210" cy="210" r="186" fill="none" stroke="rgba(255,255,255,0.10)" stroke-width="1.4"/>
+    <path d="M210 210 L346 74" stroke="#7FE3C4" stroke-width="2" stroke-linecap="round" opacity="0.75"/>
+    <path d="M210 210 a 132 132 0 0 1 94 -38" fill="none" stroke="#7FE3C4" stroke-width="10" stroke-linecap="round" opacity="0.14"/>
+    <circle cx="295" cy="118" r="7" fill="#E4BE6A"/>
+    <circle cx="342" cy="196" r="5" fill="#7FE3C4" opacity="0.85"/>
+    <circle cx="128" cy="286" r="4.5" fill="#FFFFFF" opacity="0.65"/>
+    <circle cx="210" cy="210" r="5" fill="#FFFFFF"/>
+  </svg>
+
+  <div class="wrap">
+    <div class="topbar">
+      <a class="brand" href="#top" aria-label="지원금레이더 홈">
+        <svg class="brand-logo" viewBox="0 0 40 40" aria-hidden="true">
+          <defs>
+            <linearGradient id="jrLogoBg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#123C6E"/>
+              <stop offset="100%" stop-color="#071A33"/>
+            </linearGradient>
+          </defs>
+          <rect width="40" height="40" rx="11" fill="url(#jrLogoBg)" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+          <circle cx="20" cy="20" r="12" fill="none" stroke="#7FE3C4" stroke-width="2" opacity="0.95"/>
+          <circle cx="20" cy="20" r="6.6" fill="none" stroke="#7FE3C4" stroke-width="2" opacity="0.75"/>
+          <circle cx="20" cy="20" r="2.4" fill="#E4BE6A"/>
+          <path d="M20 20 L29.5 10.5" stroke="#E4BE6A" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-overline">Grants Radar</span>
+          <span class="brand-title">지원금레이더</span>
+        </span>
+        <span class="brand-pill">정부·소상공인 지원사업 매칭</span>
+      </a>
+      <nav class="desktop-nav" aria-label="데스크톱 메뉴">
+        <button type="button" class="dnav-btn active" data-view="match">매칭 찾기</button>
+        <button type="button" class="dnav-btn" data-view="saved">관심 공고</button>
+        <button type="button" class="dnav-btn" data-view="check">마감 체크</button>
+        <button type="button" class="dnav-btn" data-view="portals">공식 포털</button>
+      </nav>
+      <div class="top-actions">
+        <button type="button" class="share-btn" id="shareAppBtn" aria-label="공유하기">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg>
+          <span class="share-label">공유</span>
+        </button>
+        <button type="button" class="install-btn" id="pwaInstallBtn" aria-label="앱으로 설치">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-install"></use></svg>
+          설치
+        </button>
+      </div>
+    </div>
+
+    <div class="hero-main">
+      <div class="hero-kicker">Public &amp; Small-business Grants</div>
+      <h1 class="hero-title">내 조건에 맞는 <em>지원금·지원사업</em>,<br>놓치지 않게 한눈에.</h1>
+      <p class="hero-sub">대상 유형·지역·관심 분야를 고르면 조건에 맞는 정부·소상공인 지원사업을 즉시 계산해 보여 드려요. 관심 공고는 저장하고, D-day 정렬과 자격·서류 준비 요약 시트로 마감 전에 준비하세요.</p>
+      <div class="hero-stats" aria-label="앱 요약">
+        <div class="hero-stat"><b>12건</b><span>안내 예시 공고</span></div>
+        <div class="hero-stat"><b>6곳</b><span>공식 포털 바로가기</span></div>
+        <div class="hero-stat"><b>D-day</b><span>마감 자동 계산</span></div>
+        <div class="hero-stat"><b>요약 시트</b><span>자격·서류 한 장</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- ============ VIEW: MATCH ============ -->
+  <main id="view-match" class="view active">
+    <section class="matcher" aria-label="지원사업 자격 조건 매칭">
+      <div class="matcher-head">
+        <h2 class="matcher-title"><svg class="glyph" aria-hidden="true"><use href="#glyph-radar"></use></svg>조건 맞춤 매칭</h2>
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+          <span class="live-pill"><span class="live-dot" aria-hidden="true"></span>조건을 바꾸면 즉시 계산</span>
+          <button type="button" class="matcher-reset" id="resetMatchTop">조건 초기화</button>
+        </div>
+      </div>
+
+      <div class="matcher-step">
+        <div class="matcher-label"><span class="step-num">1</span> 대상 유형 <span class="hint">(칩 안의 숫자는 현재 조건의 예시 공고 수)</span></div>
+        <div class="rail" id="targetRail" aria-label="대상 유형 선택"></div>
+      </div>
+
+      <div class="matcher-step">
+        <div class="matcher-label"><span class="step-num">2</span> 지역</div>
+        <div class="matcher-row">
+          <select id="regionSelect" aria-label="지역 선택"></select>
+          <span class="muted-note">전국 사업은 모든 지역에서 확인할 수 있어요.</span>
+        </div>
+      </div>
+
+      <div class="matcher-step">
+        <div class="matcher-label"><span class="step-num">3</span> 관심 분야 <span class="hint">(여러 개 선택 가능 · 선택 없으면 전체)</span></div>
+        <div class="matcher-row" id="fieldRow" role="group" aria-label="관심 분야 선택"></div>
+      </div>
+
+      <div class="calc-strip" id="calcStrip" aria-live="polite"></div>
+    </section>
+
+    <div class="legal-banner" role="note">
+      <svg class="glyph" aria-hidden="true"><use href="#glyph-alert"></use></svg>
+      <div><strong>안내 예시 데이터입니다.</strong> 이 앱의 지원사업·금액·마감일·자격은 기능 소개용 <strong>예시</strong>이며 실제 공고와 다를 수 있습니다. 실제 자격·마감·신청은 반드시 공식 포털(<a href="https://www.gov.kr/portal/rcvfvrSvc/main" target="_blank" rel="noopener">보조금24</a> · <a href="https://www.bizinfo.go.kr" target="_blank" rel="noopener">기업마당</a> · <a href="https://www.sbiz24.kr" target="_blank" rel="noopener">소상공인24</a> · <a href="https://www.bokjiro.go.kr" target="_blank" rel="noopener">복지로</a> 등)에서 최신 공고를 직접 확인하세요.</div>
+    </div>
+
+    <div class="result-bar">
+      <div class="result-summary" id="matchSummary"></div>
+      <div class="result-tools">
+        <span class="dday-base" id="ddayBase"></span>
+        <select id="sortSelect" class="sort-select" aria-label="정렬">
+          <option value="match">매칭순</option>
+          <option value="deadline">마감 임박순 (D-day)</option>
+          <option value="name">이름순</option>
+        </select>
+      </div>
+    </div>
+
+    <section class="jr-grid" id="programGrid" aria-label="매칭된 지원사업 목록"></section>
+
+    <div class="section-head">
+      <h2 class="section-title">공식 포털 바로가기</h2>
+      <button type="button" class="btn btn-soft btn-sm" data-view="portals">전체 포털 보기</button>
+    </div>
+    <div class="portal-grid" id="portalQuick"></div>
+  </main>
+
+  <!-- ============ VIEW: SAVED ============ -->
+  <section id="view-saved" class="view">
+    <div class="section-head" style="margin-top:22px;">
+      <h2 class="section-title">관심 공고</h2>
+      <span class="section-note">하트로 저장한 지원사업 · <strong id="savedCountLabel">0</strong>개</span>
+    </div>
+    <div class="stats-strip" id="savedStats" aria-label="관심 공고 요약"></div>
+    <div class="jr-grid" id="savedGrid"></div>
+    <div class="notice-box info">관심 공고는 이 브라우저(localStorage <code>jr_fav_&lt;id&gt;</code>)에만 저장되며 외부로 전송되지 않습니다. 실제 신청은 공식 포털에서 진행해 주세요.</div>
+  </section>
+
+  <!-- ============ VIEW: CHECK ============ -->
+  <section id="view-check" class="view">
+    <div class="section-head" style="margin-top:22px;">
+      <h2 class="section-title">마감 체크 노트</h2>
+      <span class="section-note">관심 공고의 준비 체크리스트와 메모</span>
+    </div>
+    <div class="stats-strip" id="checkStats" aria-label="준비 현황 요약"></div>
+    <div class="notice-box">
+      <strong>마감 체크 안내:</strong> 아래 일정은 모두 <strong>예시</strong>입니다. 실제 마감일은 공식 포털 공고에서 확인하고, 서류 준비·온라인 신청·결과 확인까지 체크리스트에 하나씩 표시해 보세요. D-day는 오늘 날짜를 기준으로 자동 계산됩니다.
+    </div>
+    <div id="checkList"></div>
+  </section>
+
+  <!-- ============ VIEW: PORTALS ============ -->
+  <section id="view-portals" class="view">
+    <div class="section-head" style="margin-top:22px;">
+      <h2 class="section-title">공식 포털 6곳</h2>
+      <span class="section-note">실제 공고·신청은 공식 포털에서</span>
+    </div>
+    <div class="portal-grid" id="portalGrid"></div>
+
+    <div class="section-head">
+      <h2 class="section-title">지원금 신청 기본 절차</h2>
+      <span class="section-note">4단계로 정리해요</span>
+    </div>
+    <div class="steps-flow">
+      <div class="flow-card"><b>1</b><strong>공고 원문 확인</strong><span>공식 포털에서 대상·자격·마감일·제출 서류를 꼭 읽어요.</span></div>
+      <div class="flow-card"><b>2</b><strong>자격·서류 준비</strong><span>사업자등록증·매출 증빙·신청서 등 요구 서류를 준비해요.</span></div>
+      <div class="flow-card"><b>3</b><strong>온라인·방문 신청</strong><span>포털 계정으로 신청하거나 주관기관 방문 접수도 가능해요.</span></div>
+      <div class="flow-card"><b>4</b><strong>심사·결과 확인</strong><span>심사 일정과 선정 결과는 공고문의 안내를 따라 확인해요.</span></div>
+    </div>
+
+    <div class="notice-box danger" style="margin-top:16px;">
+      <strong>안내:</strong> 지원금레이더는 무료로 정보를 정리해 드리는 독립 웹 앱이며, 정부·공공기관의 공식 서비스가 아닙니다. 대출·지원금을 빌미로 수수료나 개인정보를 요구하는 연락은 사기일 수 있으니 공식 포털의 안내만 믿어 주세요.
+    </div>
+  </section>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-brand">지원금레이더 · 정부·소상공인 지원사업 매칭</div>
+    <div>수수료 0원·광고비 0원, 내 조건에 맞는 지원사업을 찾아 주는 무료 생활 정보 웹 앱 · v2.0 라이브</div>
+    <div class="footer-disclaimer">
+      ※ 안내: 이 앱의 지원사업·금액·마감일·자격 정보는 모두 화면 구성과 기능을 소개하기 위한 <strong>안내 예시</strong>이며 실제 공고와 다를 수 있습니다. 신청 전 공식 포털(보조금24 gov.kr · 기업마당 bizinfo.go.kr · 소상공인24 sbiz24.kr · 정부24 gov.kr · 복지로 bokjiro.go.kr · K-Startup k-startup.go.kr)에서 최신 공고를 확인해 주세요. 관심 공고·체크리스트·메모는 사용자의 브라우저(localStorage)에만 저장됩니다.
+    </div>
+    <div class="footer-links" aria-label="공식 포털">
+      <a href="https://www.gov.kr/portal/rcvfvrSvc/main" target="_blank" rel="noopener">보조금24</a>
+      <a href="https://www.bizinfo.go.kr" target="_blank" rel="noopener">기업마당</a>
+      <a href="https://www.sbiz24.kr" target="_blank" rel="noopener">소상공인24</a>
+      <a href="https://www.gov.kr" target="_blank" rel="noopener">정부24</a>
+      <a href="https://www.bokjiro.go.kr" target="_blank" rel="noopener">복지로</a>
+      <a href="https://www.k-startup.go.kr" target="_blank" rel="noopener">K-Startup</a>
+    </div>
+    <div class="footer-meta">
+      <span class="meta-pill accent">로컬 저장</span>
+      <span class="meta-pill">외부 전송 없음</span>
+      <span class="meta-pill">예시 데이터</span>
+      <span class="meta-pill">v2.0 라이브</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ DETAIL MODAL ============ -->
+<div class="overlay" id="detailOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="sheet">
+    <div class="sheet-head">
+      <div class="jr-modal-head" id="modalHead"></div>
+      <button type="button" class="sheet-x" id="closeModalBtn" aria-label="닫기"><svg class="glyph"><use href="#glyph-x"></use></svg></button>
+    </div>
+    <div class="sheet-body">
+      <h2 class="jr-modal-title" id="modalTitle"></h2>
+      <div class="jr-org big" id="modalOrg"></div>
+      <p id="modalSummary" style="margin:0 0 12px; font-size:14px; color:var(--ink-2); line-height:1.65;"></p>
+
+      <div class="info-list" id="modalInfo" style="margin-top:0;"></div>
+      <div class="tag-row" id="modalTags"></div>
+
+      <div class="jr-section-title"><span class="t"><svg class="glyph" aria-hidden="true"><use href="#glyph-check-square"></use></svg>신청 전 체크리스트</span><span class="sec-side" id="modalPrepText"></span></div>
+      <div class="muted-note" style="margin-bottom:7px;">준비되면 체크해 보세요. 체크 상태는 이 브라우저에 저장됩니다.</div>
+      <div class="check-list" id="modalChecklist"></div>
+
+      <div class="jr-section-title"><span class="t"><svg class="glyph" aria-hidden="true"><use href="#glyph-doc"></use></svg>신청 절차</span></div>
+      <ol class="jr-steps" id="modalSteps"></ol>
+
+      <div class="jr-section-title"><span class="t"><svg class="glyph" aria-hidden="true"><use href="#glyph-calendar"></use></svg>내 마감 메모</span><span class="sec-side" id="modalMemoState"></span></div>
+      <textarea id="modalMemo" class="jr-memo" placeholder="예: 1월 10일까지 매출 증빙 준비 · 담당자 확인 후 온라인 신청"></textarea>
+
+      <div class="notice-box" id="modalTip" style="margin:12px 0;"></div>
+
+      <button type="button" class="btn btn-soft btn-block" id="modalSummaryBtn" style="margin-top:2px;">
+        <svg class="glyph" style="width:17px;height:17px;" aria-hidden="true"><use href="#glyph-doc"></use></svg>
+        자격·서류 준비 요약 시트 열기
+      </button>
+
+      <div class="modal-actions">
+        <a class="btn btn-gold" id="modalPortalLink" target="_blank" rel="noopener">
+          <svg class="glyph" style="width:16px;height:16px;" aria-hidden="true"><use href="#glyph-globe"></use></svg>
+          <span id="modalPortalLabel">공식 포털에서 확인</span>
+        </a>
+        <button type="button" class="btn btn-navy" id="modalFavBtn">관심 공고에 저장</button>
+      </div>
+      <div class="muted-note" style="margin-top:8px;">※ 위 링크는 공식 포털 홈으로 연결됩니다. 실제 공고 검색은 포털에서 사업명을 입력해 확인해 주세요. 이 내용은 안내 예시입니다.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ SUMMARY SHEET ============ -->
+<div class="overlay" id="summaryOverlay" role="dialog" aria-modal="true" aria-labelledby="sumHeadTitle">
+  <div class="sheet">
+    <div class="sheet-head">
+      <div>
+        <div class="overline">Preparation Summary</div>
+        <h2 class="sum-head-title" id="sumHeadTitle">자격·서류 준비 요약</h2>
+      </div>
+      <button type="button" class="sheet-x" id="closeSummaryBtn" aria-label="닫기"><svg class="glyph"><use href="#glyph-x"></use></svg></button>
+    </div>
+    <div class="sheet-body" id="summaryBody"></div>
+  </div>
+</div>
+
+<!-- ============ INSTALL SHEET ============ -->
+<div class="overlay" id="installOverlay" role="dialog" aria-modal="true" aria-label="앱 설치 안내">
+  <div class="sheet mini-sheet">
+    <div class="sheet-head">
+      <h3>홈 화면에 앱처럼 설치하기</h3>
+      <button type="button" class="sheet-x" id="closeInstallBtn" aria-label="닫기"><svg class="glyph"><use href="#glyph-x"></use></svg></button>
+    </div>
+    <div class="sheet-body">
+      <p style="font-size:13.5px; line-height:1.65; color:var(--ink-2); margin:6px 0 0;">지원금레이더는 PWA(설치형 웹앱)입니다. 홈 화면에 추가하면 주소창 없이 앱처럼 전체 화면으로 열립니다. 위 <strong>설치</strong> 버튼을 누르면 브라우저가 지원하는 경우 설치 창이 바로 뜨고, 그렇지 않으면 아래 설치 방법을 안내합니다.</p>
+      <ol class="install-steps">
+        <li><span class="step-num">1</span><div><b>Android · Chrome</b>주소창 오른쪽 메뉴(⋮) → <strong>앱 설치</strong> 또는 <strong>홈 화면에 추가</strong></div></li>
+        <li><span class="step-num">2</span><div><b>iPhone · Safari</b>하단 공유 버튼 → <strong>홈 화면에 추가</strong></div></li>
+        <li><span class="step-num">3</span><div><b>PC · Chrome · Edge</b>주소창 오른쪽 설치 아이콘 또는 메뉴 → <strong>앱 설치</strong></div></li>
+      </ol>
+      <p class="muted-note" style="margin-bottom:14px;">설치해도 관심 공고·체크리스트·메모는 이 브라우저에만 저장되며, 사용자 데이터는 외부로 전송되지 않습니다. 방문 통계는 익명 페이지뷰·클릭만 집계합니다.</p>
+      <button type="button" class="btn btn-primary btn-block" id="closeInstallBtn2">확인</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ BOTTOM NAV ============ -->
+<nav class="bottom-nav" aria-label="주요 메뉴">
+  <div class="nav-inner">
+    <button type="button" class="nav-btn active" data-view="match">
+      <svg class="glyph"><use href="#glyph-radar"></use></svg>
+      <span>매칭 찾기</span>
+    </button>
+    <button type="button" class="nav-btn" data-view="saved">
+      <svg class="glyph"><use href="#glyph-heart"></use></svg>
+      <span>관심 공고</span>
+      <span class="nav-badge hidden" id="navSavedBadge">0</span>
+    </button>
+    <button type="button" class="nav-btn" data-view="check">
+      <svg class="glyph"><use href="#glyph-check-square"></use></svg>
+      <span>마감 체크</span>
+    </button>
+    <button type="button" class="nav-btn" data-view="portals">
+      <svg class="glyph"><use href="#glyph-globe"></use></svg>
+      <span>공식 포털</span>
+    </button>
+  </div>
+</nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+/* ==========================================================================
+   지원금레이더 v2.0 — 라이브 (로컬 저장 기반 무료 안내 서비스)
+   · 예시 공고 데이터 · 사용자 데이터는 이 브라우저(localStorage)에만
+   · 방문 통계는 공통 트래커(/shared/db-tracker.js)가 익명 페이지뷰·클릭만 집계
+   · 저장 키 호환: jr_fav_<id> · jr_check_<id>_<n> · jr_memo_<id>
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   0) 설정 & 저장 어댑터 (실서비스 전환 대비, 현재는 네트워크 전송 없음)
+   -------------------------------------------------------------------------- */
+const GRANTS_CONFIG = Object.freeze({
+  appName: "지원금레이더",
+  version: "2.0.0",
+  mode: "local",                // 'local' | 'remote_ready' (현재는 로컬 저장 전용)
+  networkEnabled: false,        // 어댑터는 외부로 데이터를 보내지 않습니다(통계는 공통 트래커가 별도 처리).
+  privacy: "예시 공고 데이터 · 로컬 저장 기반 무료 안내 서비스",
+  urgencyDays: 30,              // D-30 이내를 '마감 임박'으로 표시 (예시 기준)
+  firebase: {
+    enabled: false,             // 실서비스 전환 전에는 반드시 false 유지
+    projectId: null,            // 배포 후 별도 설정 파일로 주입 예정
+    collections: { favorites: "jr_fav", checks: "jr_check", memos: "jr_memo" }
+    /* 실서비스 전환 시 예시(현재 코드에서는 호출하지 않음):
+       import { getFirestore, collection, getDocs, addDoc, serverTimestamp } from "firebase/firestore";
+       const db = getFirestore(app);
+       const snap = await getDocs(collection(db, GRANTS_CONFIG.firebase.collections.favorites));
+    */
+  }
+});
+
+/* 저장 어댑터 — 이 앱에서는 localStorage(실패 시 메모리)만 사용 */
+const GrantsStore = (() => {
+  const PREFIX = { fav: "jr_fav_", check: "jr_check_", memo: "jr_memo_" };
+  const mem = new Map();
+  let lsOK = true;
+  try {
+    localStorage.setItem("__jr_probe__", "1");
+    localStorage.removeItem("__jr_probe__");
+  } catch (e) { lsOK = false; }
+
+  function rawGet(k) { return lsOK ? localStorage.getItem(k) : (mem.has(k) ? mem.get(k) : null); }
+  function rawSet(k, v) { if (lsOK) localStorage.setItem(k, v); else mem.set(k, v); }
+  function rawRemove(k) { if (lsOK) localStorage.removeItem(k); else mem.delete(k); }
+  function allKeys() {
+    const out = [];
+    if (lsOK) { for (let i = 0; i < localStorage.length; i++) out.push(localStorage.key(i)); }
+    else { for (const k of mem.keys()) out.push(k); }
+    return out.filter(Boolean);
+  }
+
+  return {
+    prefix: PREFIX,
+    mode: GRANTS_CONFIG.mode,
+    get: rawGet,
+    set: rawSet,
+    remove: rawRemove,
+    keys: allKeys,
+    keysWithPrefix(prefix) { return allKeys().filter(k => k.startsWith(prefix)); },
+    /* 실서비스 전환 준비용 비동기 래퍼 — 지금은 로컬에서만 동작 */
+    async saveFav(id, on) {
+      if (GRANTS_CONFIG.mode === "remote_ready" && GRANTS_CONFIG.firebase.enabled) {
+        /* remote_ready: await setDoc(doc(db, 'jr_fav', id), { on }); */
+      }
+      if (on) rawSet(PREFIX.fav + id, "1"); else rawRemove(PREFIX.fav + id);
+      return { ok: true, transport: "local" };
+    },
+    async saveCheck(id, idx, on) {
+      if (GRANTS_CONFIG.mode === "remote_ready" && GRANTS_CONFIG.firebase.enabled) {
+        /* remote_ready: await setDoc(doc(db, 'jr_check', id + '_' + idx), { on }); */
+      }
+      const k = PREFIX.check + id + "_" + idx;
+      if (on) rawSet(k, "1"); else rawRemove(k);
+      return { ok: true, transport: "local" };
+    },
+    async saveMemo(id, text) {
+      if (GRANTS_CONFIG.mode === "remote_ready" && GRANTS_CONFIG.firebase.enabled) {
+        /* remote_ready: await setDoc(doc(db, 'jr_memo', id), { text }); */
+      }
+      if (text && text.trim()) rawSet(PREFIX.memo + id, text); else rawRemove(PREFIX.memo + id);
+      return { ok: true, transport: "local" };
+    },
+    push() { return { ok: true, skipped: true, reason: "로컬 저장 전용 — 서버 전송 없음" }; }
+  };
+})();
+
+/* --------------------------------------------------------------------------
+   1) 상수 · 안내 예시 데이터 (원본 시안과 동일한 12개 예시 공고)
+   -------------------------------------------------------------------------- */
+const TARGETS = ["전체", "소상공인·자영업", "예비창업", "청년", "중장년·시니어", "가구·복지"];
+const REGIONS = ["전국", "서울", "부산", "대구", "경기", "강원", "충청", "전라", "경상", "제주"];
+const FIELDS = ["운영자금·대출", "보조금·바우처", "마케팅·디지털", "고용·교육", "생활복지"];
+const FIELD_CLASS = { "운영자금·대출": "f-loan", "보조금·바우처": "f-grant", "마케팅·디지털": "f-digi", "고용·교육": "f-emp", "생활복지": "f-welf" };
+
+const PORTALS = [
+  { id: "bizinfo", name: "기업마당", sub: "중소기업·소상공인 공고 통합검색", url: "https://www.bizinfo.go.kr", desc: "중소기업·소상공인 지원사업 공고를 전국 단위로 통합 검색할 수 있는 대표 포털입니다." },
+  { id: "sbiz24", name: "소상공인24", sub: "정책자금·지원사업 신청", url: "https://www.sbiz24.kr", desc: "소상공인 정책자금·지원사업 공고 확인과 온라인 신청을 할 수 있습니다." },
+  { id: "bojo24", name: "보조금24", sub: "정부24 혜택알리미 · 맞춤 보조금", url: "https://www.gov.kr/portal/rcvfvrSvc/main", desc: "정부24 로그인 후 내가 받을 수 있는 중앙부처·지자체·공공기관 보조금 혜택을 맞춤 안내받을 수 있습니다. (현재 정부24 혜택알리미로 운영)" },
+  { id: "gov24", name: "정부24", sub: "민원·보조금·바우처 신청", url: "https://www.gov.kr", desc: "정부 민원, 보조금·바우처, 국민내일배움카드 등 각종 신청을 한곳에서 안내합니다." },
+  { id: "bokjiro", name: "복지로", sub: "복지 서비스 검색·모의계산", url: "https://www.bokjiro.go.kr", desc: "복지 서비스 검색, 모의계산, 긴급복지·기초생활보장 등 복지 급여 신청을 안내합니다." },
+  { id: "kstartup", name: "K-Startup", sub: "예비·초기 창업 지원사업", url: "https://www.k-startup.go.kr", desc: "예비창업·청년·중장년 창업 지원사업 공고와 사업화 지원을 안내합니다." }
+];
+const PORTAL_BY_ID = {};
+PORTALS.forEach(p => { PORTAL_BY_ID[p.id] = p; });
+
+const PROGRAMS = [
+  {
+    id: "jr-policy-loan", title: "소상공인 정책자금 (운영자금)", org: "소상공인시장진흥공단", field: "운영자금·대출",
+    targets: ["소상공인·자영업"], regions: ["전국"], portalId: "sbiz24",
+    summary: "소상공인의 운영자금과 시설 개선 자금을 저금리로 지원하는 대표 정책자금 안내입니다.",
+    benefit: "시설·운전자금 저리 융자 (사업별 한도·금리 상이)",
+    amount: "최대 1억 원 수준(융자·예시)",
+    deadlineText: "예시 · 예산 소진 시까지", deadlineSort: "9999-12-31",
+    docs: ["사업자등록증 사본", "최근 매출 증빙 자료", "신용조회 동의서"],
+    steps: ["소상공인24에서 공고·자금 종류 확인", "온라인 신청 후 서류 제출", "심사·약정 체결 및 대출 실행"],
+    tip: "자금마다 업력·매출·신용 조건이 다르니 공고문의 지원 대상과 제외 업종을 먼저 확인하세요.",
+    tags: ["소상공인", "운영자금", "융자"]
+  },
+  {
+    id: "jr-facility", title: "소상공인 시설개선·성장 지원", org: "소상공인시장진흥공단", field: "보조금·바우처",
+    targets: ["소상공인·자영업"], regions: ["전국"], portalId: "sbiz24",
+    summary: "점포 환경 개선, 설비 교체, 위생·안전 개선 비용의 일부를 보조하는 사업 안내입니다.",
+    benefit: "점포 환경 개선·설비 교체 비용 일부 보조",
+    amount: "사업별 차등(보조·예시)",
+    deadlineText: "예시 · 공고별 상이", deadlineSort: "2027-02-20",
+    docs: ["사업자등록증", "견적서·공사 계획서", "점포 임대차계약서"],
+    steps: ["기업마당·소상공인24에서 공고 확인", "온라인 신청 및 증빙 제출", "선정 후 시공·정산"],
+    tip: "공사 전 반드시 선정 여부를 확인하고, 사전 승인 없는 지출은 지원되지 않을 수 있어요.",
+    tags: ["소상공인", "시설개선", "보조금"]
+  },
+  {
+    id: "jr-digital", title: "소상공인 디지털 전환·온라인 판로 지원", org: "소상공인시장진흥공단 · 기업마당", field: "마케팅·디지털",
+    targets: ["소상공인·자영업"], regions: ["전국"], portalId: "bizinfo",
+    summary: "온라인몰 입점, 디지털 기기 도입, 온라인 마케팅 교육을 묶어 지원하는 사업 안내입니다.",
+    benefit: "온라인몰 입점·디지털 기기·교육 패키지 지원",
+    amount: "사업별 상이(예시)",
+    deadlineText: "예시 · 2027-01-31", deadlineSort: "2027-01-31",
+    docs: ["사업자등록증", "온라인 판매 현황 또는 계획서", "신청서"],
+    steps: ["기업마당에서 공고 검색·확인", "수행기관과 매칭 신청", "교육·구축 완료 후 결과 보고"],
+    tip: "온라인 판매를 처음 시작하는 점포일수록 우선 지원되는 경우가 많아요. 공고의 우대 조건을 확인하세요.",
+    tags: ["소상공인", "온라인판로", "디지털"]
+  },
+  {
+    id: "jr-insurance", title: "두루누리 사회보험료 지원", org: "근로복지공단 · 기업마당", field: "고용·교육",
+    targets: ["소상공인·자영업"], regions: ["전국"], portalId: "bizinfo",
+    summary: "10명 미만 소규모 사업장의 사회보험료 부담을 덜어 주는 지원 제도 안내입니다.",
+    benefit: "국민연금·고용보험료의 일부 지원",
+    amount: "지원 비율·기준 매년 변동(예시)",
+    deadlineText: "예시 · 상시 신청", deadlineSort: "9999-12-31",
+    docs: ["사업자등록증", "근로자 명부", "보험료 신고 내역"],
+    steps: ["근로복지공단·기업마당 안내 확인", "공단에 지원 신청", "보험료 고지서에서 지원 반영 확인"],
+    tip: "월평균 보수 기준과 지원 기간이 정해져 있으므로 공고문의 최신 기준을 확인하세요.",
+    tags: ["소상공인", "사회보험", "고용"]
+  },
+  {
+    id: "jr-startup-pre", title: "예비창업자 사업화 지원", org: "창업진흥원 (K-Startup)", field: "보조금·바우처",
+    targets: ["예비창업"], regions: ["전국"], portalId: "kstartup",
+    summary: "아이템은 있지만 아직 사업자등록 전인 예비창업자를 위한 사업화 자금·멘토링 안내입니다.",
+    benefit: "사업화 자금, 멘토링, 창업 교육 연계",
+    amount: "사업별 차등(예시)",
+    deadlineText: "예시 · 2027-02-28", deadlineSort: "2027-02-28",
+    docs: ["사업계획서", "대표자 신분증", "창업 교육 이수 증빙(해당 시)"],
+    steps: ["K-Startup 공고 확인", "온라인 사업계획서 접수", "서류·발표 평가 후 협약"],
+    tip: "예비창업자는 사업자등록 여부·업력이 제한 요건이 되는 경우가 있으니 신청 전 꼭 확인하세요.",
+    tags: ["예비창업", "사업화", "창업"]
+  },
+  {
+    id: "jr-startup-youth", title: "청년 창업 사업화 지원", org: "창업진흥원 (K-Startup)", field: "보조금·바우처",
+    targets: ["청년"], regions: ["전국"], portalId: "kstartup",
+    summary: "만 39세 이하 청년 창업자를 대상으로 사업화 자금과 공간·교육을 지원하는 사업 안내입니다.",
+    benefit: "사업화 자금, 창업 공간·교육 프로그램 연계",
+    amount: "사업별 차등(예시)",
+    deadlineText: "예시 · 2027-01-20", deadlineSort: "2027-01-20",
+    docs: ["사업계획서", "사업자등록증(창업 기업)", "대표자 신분증"],
+    steps: ["K-Startup 공고 확인", "온라인 신청·사업계획서 제출", "평가·선정 후 협약 및 지원"],
+    tip: "청년 창업사업은 대부분 온라인 접수 마감이 엄격하니 마감 전날 제출을 피하고 미리 준비하세요.",
+    tags: ["청년", "창업", "사업화"]
+  },
+  {
+    id: "jr-nailbag", title: "국민내일배움카드 (직업훈련)", org: "고용노동부 · 정부24", field: "고용·교육",
+    targets: ["예비창업", "청년", "중장년·시니어", "소상공인·자영업"], regions: ["전국"], portalId: "gov24",
+    summary: "직업훈련 수강료를 지원받아 재취업·창업 역량을 쌓을 수 있는 훈련 지원 제도 안내입니다.",
+    benefit: "직업훈련 수강료 지원 (훈련별 자부담 차등)",
+    amount: "훈련 과정별 상이(예시)",
+    deadlineText: "예시 · 예산 소진 시까지", deadlineSort: "9999-12-31",
+    docs: ["신분증", "계좌 정보", "고용보험 가입 이력(해당 시)"],
+    steps: ["정부24·고용24에서 제도 확인", "내일배움카드 발급 신청", "훈련기관 수강 신청"],
+    tip: "일부 직종·연령은 지원 제한이 있을 수 있으니 훈련 과정 선택 전 공고를 확인하세요.",
+    tags: ["직업훈련", "내일배움카드", "교육"]
+  },
+  {
+    id: "jr-middle-startup", title: "중장년 기술창업 지원", org: "중장년기술창업센터 · K-Startup", field: "보조금·바우처",
+    targets: ["중장년·시니어"], regions: ["전국"], portalId: "kstartup",
+    summary: "40대 이상 예비창업자·초기 창업자가 보유 기술과 경력을 사업화하도록 돕는 사업 안내입니다.",
+    benefit: "사업화 자금, 보육 공간, 멘토링 프로그램",
+    amount: "사업별 차등(예시)",
+    deadlineText: "예시 · 2027-02-10", deadlineSort: "2027-02-10",
+    docs: ["사업계획서", "경력·기술 증빙", "대표자 신분증"],
+    steps: ["K-Startup에서 센터별 공고 확인", "센터 입주·사업화 신청", "선정 후 보육·지원"],
+    tip: "센터마다 모집 분야와 일정이 다르므로 가까운 센터의 공고를 함께 확인해 보세요.",
+    tags: ["중장년", "기술창업", "보육"]
+  },
+  {
+    id: "jr-senior-job", title: "노인 일자리 및 사회활동 지원", org: "시니어클럽 · 복지로", field: "고용·교육",
+    targets: ["중장년·시니어"], regions: ["전국"], portalId: "bokjiro",
+    summary: "어르신이 사회활동에 참여하며 활동비를 받을 수 있는 일자리 사업 안내입니다.",
+    benefit: "공익형·사회서비스형 일자리 참여 활동비",
+    amount: "참여 유형별 상이(예시)",
+    deadlineText: "예시 · 상시(지자체별)", deadlineSort: "9999-12-31",
+    docs: ["신분증", "주민등록초본(해당 시)", "참여 신청서"],
+    steps: ["복지로·주민센터에서 참여 안내 확인", "노인일자리 수행기관 신청", "면접·배치 후 활동 시작"],
+    tip: "참여 자격은 연령·소득 기준과 지역별 모집 일정에 따라 달라요. 주민센터에 먼저 문의해 보세요.",
+    tags: ["시니어", "일자리", "사회활동"]
+  },
+  {
+    id: "jr-youth-rent", title: "청년 월세·주거 지원 사업", org: "지자체 · 복지로", field: "생활복지",
+    targets: ["청년"], regions: ["서울", "경기", "부산", "대구"], portalId: "bokjiro",
+    summary: "주거비 부담이 큰 청년에게 월세 등 주거 비용 일부를 지원하는 지자체 사업 안내입니다.",
+    benefit: "월세 일부 지원 (지자체별 금액·기간 상이)",
+    amount: "지역별 차등(예시)",
+    deadlineText: "예시 · 2027-01-15", deadlineSort: "2027-01-15",
+    docs: ["신분증", "임대차계약서", "소득·재산 확인 서류", "통장 사본"],
+    steps: ["복지로·지자체 공고 확인", "온라인 또는 주민센터 신청", "자격 확인 후 지원금 지급"],
+    tip: "거주 지역·연령·소득 기준이 지자체마다 다르니, 사는 지역의 공고를 먼저 확인하세요. (예시 지역: 서울·경기·부산·대구)",
+    tags: ["청년", "주거", "월세"]
+  },
+  {
+    id: "jr-emergency", title: "긴급복지 지원 (위기 상황)", org: "보건복지부 · 복지로", field: "생활복지",
+    targets: ["가구·복지"], regions: ["전국"], portalId: "bokjiro",
+    summary: "실직·질병·재난 등 갑작스러운 위기 상황에 놓인 가구를 신속히 돕는 제도 안내입니다.",
+    benefit: "생계·의료·주거·교육 등 긴급 지원",
+    amount: "가구원 수·지원 종류별 상이(예시)",
+    deadlineText: "예시 · 상시 신청", deadlineSort: "9999-12-31",
+    docs: ["신분증", "위기 상황 소명 자료", "소득·재산 확인 서류"],
+    steps: ["읍·면·동 행정복지센터 상담", "현장 확인·지원 결정", "긴급 지원금 지급"],
+    tip: "위기 상황이라면 주민센터나 129 보건복지상담센터에 바로 상담해 보세요. 이 앱은 안내 예시만 제공합니다.",
+    tags: ["가구·복지", "긴급복지", "생계"]
+  },
+  {
+    id: "jr-basic", title: "기초생활보장 생계·의료·주거·교육급여", org: "보건복지부 · 복지로", field: "생활복지",
+    targets: ["가구·복지"], regions: ["전국"], portalId: "bokjiro",
+    summary: "소득인정액 기준을 충족하는 저소득 가구에 급여를 지급하는 국가 기초생활보장 제도 안내입니다.",
+    benefit: "생계급여·의료급여·주거급여·교육급여",
+    amount: "급여별 기준 중위소득 연동(예시)",
+    deadlineText: "예시 · 상시 신청", deadlineSort: "9999-12-31",
+    docs: ["신분증", "소득·재산 확인 동의서", "가족관계증명서"],
+    steps: ["복지로 모의계산으로 기준 확인", "주민센터 또는 복지로 신청", "조사·결정 후 급여 지급"],
+    tip: "복지로의 '복지 모의계산'을 먼저 해보면 신청 가능성을 가늠해 볼 수 있어요.",
+    tags: ["가구·복지", "기초생활", "급여"]
+  }
+];
+
+/* --------------------------------------------------------------------------
+   2) 유틸 · 상태
+   -------------------------------------------------------------------------- */
+function esc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+function fieldClass(f) { return FIELD_CLASS[f] || "f-loan"; }
+
+const state = {
+  view: "match",
+  target: "소상공인·자영업",
+  region: "전국",
+  fields: new Set(),
+  sort: "match",
+  modalId: null,
+  summaryId: null
+};
+
+const DAY_MS = 86400000;
+function todayStart() { const n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()).getTime(); }
+function parseYMD(s) { const p = String(s).split("-").map(Number); return new Date(p[0], p[1] - 1, p[2]).getTime(); }
+function fmtToday() {
+  const n = new Date();
+  const w = ["일", "월", "화", "수", "목", "금", "토"][n.getDay()];
+  return `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, "0")}-${String(n.getDate()).padStart(2, "0")} (${w})`;
+}
+/* D-day 계산 — '상시'(9999-12-31)는 상시 유형, 그 외는 오늘 날짜 기준 일수 */
+function deadlineInfo(p) {
+  if (p.deadlineSort === "9999-12-31") {
+    return { kind: "always", chip: "상시", label: "예산 소진 시까지 (예시)", days: null, order: 99999 };
+  }
+  const days = Math.round((parseYMD(p.deadlineSort) - todayStart()) / DAY_MS);
+  const label = p.deadlineSort + " 마감 (예시)";
+  if (days < 0) return { kind: "past", chip: "마감", label, days, order: 100000 + days };
+  const kind = days <= GRANTS_CONFIG.urgencyDays ? "urgent" : (days <= 60 ? "soon" : "normal");
+  let chip = days === 0 ? "D-DAY" : "D-" + days;
+  if (kind === "urgent") chip += " · 마감 임박";
+  return { kind, chip, label, days, order: days };
+}
+
+function keysWithPrefix(prefix) { return GrantsStore.keysWithPrefix(prefix); }
+function getFavSet() {
+  const s = new Set();
+  keysWithPrefix("jr_fav_").forEach(k => { if (GrantsStore.get(k) === "1") s.add(k.replace("jr_fav_", "")); });
+  return s;
+}
+function getProgramById(id) { return PROGRAMS.find(p => p.id === id) || null; }
+function isChecked(pid, idx) { return GrantsStore.get(`jr_check_${pid}_${idx}`) === "1"; }
+function getMemo(pid) { return GrantsStore.get("jr_memo_" + pid) || ""; }
+function getCheckProgress(pid) {
+  const p = getProgramById(pid);
+  if (!p) return { done: 0, total: 0 };
+  const total = p.docs.length;
+  let done = 0;
+  for (let i = 0; i < total; i++) if (isChecked(pid, i)) done++;
+  return { done, total };
+}
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => el.classList.remove("show"), 2300);
+}
+
+/* --------------------------------------------------------------------------
+   3) 조건 계산 · 즉시 매칭
+   -------------------------------------------------------------------------- */
+function targetOK(p, t) { t = t == null ? state.target : t; return t === "전체" || p.targets.includes(t); }
+function regionOK(p, r) { r = r == null ? state.region : r; return r === "전국" || p.regions.includes("전국") || p.regions.includes(r); }
+function fieldOK(p) { return state.fields.size === 0 || state.fields.has(p.field); }
+
+function matchPrograms() {
+  return PROGRAMS.filter(p => targetOK(p) && regionOK(p) && fieldOK(p));
+}
+function scoreProgram(p) {
+  let sc = 0;
+  if (state.target !== "전체" && p.targets.includes(state.target)) sc += 2;
+  if (state.region !== "전국" && (p.regions.includes("전국") || p.regions.includes(state.region))) sc += 1;
+  if (state.fields.size > 0 && state.fields.has(p.field)) sc += 1;
+  return sc;
+}
+/* 칩 안 숫자 = 현재 다른 조건을 고정했을 때 그 선택지로 몇 건이 맞는지 즉시 계산 */
+function countForTarget(t) { return PROGRAMS.filter(p => targetOK(p, t) && regionOK(p) && fieldOK(p)).length; }
+function countForRegion(r) { return PROGRAMS.filter(p => targetOK(p) && regionOK(p, r) && fieldOK(p)).length; }
+function countForField(f) { return PROGRAMS.filter(p => targetOK(p) && regionOK(p) && p.field === f).length; }
+
+function matchReasons(p) {
+  const out = [];
+  if (state.target !== "전체") out.push("대상 일치");
+  if (state.region !== "전국") out.push(p.regions.includes("전국") ? "전국 사업" : "지역 일치");
+  if (state.fields.size > 0) out.push("분야 일치");
+  if (!out.length) out.push("전체 공고");
+  return out.slice(0, 3);
+}
+
+/* --------------------------------------------------------------------------
+   4) 렌더 — 필터 · 카드 · 뷰
+   -------------------------------------------------------------------------- */
+function renderTargets() {
+  document.getElementById("targetRail").innerHTML = TARGETS.map(t =>
+    `<button type="button" class="chip ${state.target === t ? "active" : ""}" data-target="${esc(t)}" aria-pressed="${state.target === t}">${esc(t)}<span class="chip-cnt">${countForTarget(t)}</span></button>`
+  ).join("");
+}
+function renderFields() {
+  document.getElementById("fieldRow").innerHTML = FIELDS.map(f =>
+    `<button type="button" class="chip field-chip ${state.fields.has(f) ? "active" : ""}" data-field="${esc(f)}" aria-pressed="${state.fields.has(f)}">${esc(f)}<span class="chip-cnt">${countForField(f)}</span></button>`
+  ).join("");
+}
+function renderRegionSelect() {
+  const sel = document.getElementById("regionSelect");
+  sel.innerHTML = REGIONS.map(r => `<option value="${esc(r)}">${esc(r === "전국" ? "전국 (모든 지역)" : r)} · ${countForRegion(r)}건</option>`).join("");
+  sel.value = state.region;
+}
+
+function programCardHTML(p, favs) {
+  const isFav = favs.has(p.id);
+  const prog = getCheckProgress(p.id);
+  const dl = deadlineInfo(p);
+  const reasons = matchReasons(p);
+  return `
+    <article class="jr-card ${fieldClass(p.field)}" data-open="${esc(p.id)}" tabindex="0" role="button" aria-label="${esc(p.title)} 상세 보기">
+      <div class="jr-card-top">
+        <span class="jr-field-pill">${esc(p.field)}</span>
+        ${reasons.map(r => `<span class="jr-match">✓ ${esc(r)}</span>`).join("")}
+        ${prog.done > 0 ? `<span class="jr-prep">서류 ${prog.done}/${prog.total}</span>` : ""}
+      </div>
+      <button type="button" class="jr-fav-inline ${isFav ? "active" : ""}" data-fav="${esc(p.id)}" aria-label="${isFav ? "관심 공고 해제" : "관심 공고 저장"}" aria-pressed="${isFav}">
+        <svg class="glyph"><use href="#glyph-heart"></use></svg>
+      </button>
+      <h3 class="jr-title">${esc(p.title)}</h3>
+      <div class="jr-org"><span class="org-label">주관</span>${esc(p.org)}</div>
+      <p class="jr-summary">${esc(p.summary)}</p>
+      <div class="jr-benefit"><span>지원 내용</span>${esc(p.benefit)}</div>
+      <div class="jr-amount"><span>지원 규모</span>${esc(p.amount)}</div>
+      <div class="jr-tags">
+        ${p.targets.slice(0, 3).map(t => `<span class="mini-tag">#${esc(t)}</span>`).join("")}
+        ${p.targets.length > 3 ? `<span class="mini-tag more">+${p.targets.length - 3}</span>` : ""}
+        ${p.regions.includes("전국") ? `<span class="mini-tag">#전국</span>` : `<span class="mini-tag">#${esc(p.regions.join("·"))}</span>`}
+      </div>
+      <div class="jr-foot">
+        <div class="jr-deadline-wrap">
+          <span class="dl-chip ${dl.kind}"><svg class="glyph" aria-hidden="true"><use href="#glyph-calendar"></use></svg>${esc(dl.chip)}</span>
+          <span class="jr-deadline">${esc(dl.label)}</span>
+        </div>
+        <div class="jr-foot-actions">
+          <button type="button" class="jr-summ-btn" data-summary="${esc(p.id)}">준비 요약</button>
+          <span class="jr-more">상세 →</span>
+        </div>
+      </div>
+    </article>`;
+}
+
+function renderCalcStrip(list) {
+  const urgent = list.filter(p => deadlineInfo(p).kind === "urgent").length;
+  const always = list.filter(p => deadlineInfo(p).kind === "always").length;
+  const fieldTxt = state.fields.size ? [...state.fields].join(" + ") : "전체 분야";
+  document.getElementById("calcStrip").innerHTML = `
+    <div class="calc-stat"><span class="calc-num">${list.length}</span><span class="calc-label">조건 일치 공고</span></div>
+    <div class="calc-stat"><span class="calc-num is-urgent">${urgent}</span><span class="calc-label">마감 임박 · ${GRANTS_CONFIG.urgencyDays}일 내</span></div>
+    <div class="calc-stat"><span class="calc-num is-ok">${always}</span><span class="calc-label">상시 · 예산 소진형</span></div>
+    <div class="calc-conds">
+      <span class="cond-tag">대상 <b>${esc(state.target)}</b></span>
+      <span class="cond-tag">지역 <b>${esc(state.region === "전국" ? "전국" : state.region)}</b></span>
+      <span class="cond-tag">분야 <b>${esc(fieldTxt)}</b></span>
+    </div>`;
+}
+
+function renderMatch() {
+  renderRegionSelect();
+  const favs = getFavSet();
+  let list = matchPrograms();
+  if (state.sort === "deadline") list.sort((a, b) => deadlineInfo(a).order - deadlineInfo(b).order);
+  else if (state.sort === "name") list.sort((a, b) => a.title.localeCompare(b.title, "ko"));
+  else list.sort((a, b) => scoreProgram(b) - scoreProgram(a));
+
+  renderCalcStrip(list);
+
+  document.getElementById("matchSummary").innerHTML =
+    `<strong>${list.length}개</strong> 예시 공고<span class="sep">·</span>대상 <b>${esc(state.target)}</b><span class="sep">·</span>지역 <b>${esc(state.region === "전국" ? "전국" : state.region)}</b><span class="sep">·</span>분야 <b>${state.fields.size ? esc([...state.fields].join(", ")) : "전체"}</b>`;
+
+  const grid = document.getElementById("programGrid");
+  if (!list.length) {
+    grid.innerHTML = `<div class="empty-state"><h3>조건에 맞는 안내 예시 사업이 없어요</h3><p>지역이나 관심 분야를 조금 넓혀서 다시 찾아보세요.</p><button type="button" class="btn btn-soft btn-sm" id="resetMatchBtn">조건 초기화</button></div>`;
+    const b = document.getElementById("resetMatchBtn");
+    if (b) b.addEventListener("click", resetMatch);
+    return;
+  }
+  grid.innerHTML = list.map(p => programCardHTML(p, favs)).join("");
+}
+
+function resetMatch() {
+  state.target = "소상공인·자영업";
+  state.region = "전국";
+  state.fields = new Set();
+  state.sort = "match";
+  document.getElementById("sortSelect").value = "match";
+  renderTargets();
+  renderFields();
+  renderMatch();
+  showToast("매칭 조건을 초기화했어요");
+}
+
+function renderSaved() {
+  const favs = getFavSet();
+  const list = PROGRAMS.filter(p => favs.has(p.id));
+  document.getElementById("savedCountLabel").textContent = list.length;
+  const badge = document.getElementById("navSavedBadge");
+  if (list.length > 0) { badge.textContent = list.length > 99 ? "99+" : list.length; badge.classList.remove("hidden"); }
+  else badge.classList.add("hidden");
+
+  let doneSum = 0, totalSum = 0, urgent = 0, nearest = null;
+  list.forEach(p => {
+    const pr = getCheckProgress(p.id);
+    doneSum += pr.done; totalSum += pr.total;
+    const dl = deadlineInfo(p);
+    if (dl.kind === "urgent") urgent++;
+    if (dl.days != null && dl.days >= 0 && (nearest === null || dl.days < nearest)) nearest = dl.days;
+  });
+  const pct = totalSum ? Math.round(doneSum / totalSum * 100) : 0;
+  document.getElementById("savedStats").innerHTML = `
+    <div class="stat-card"><b>${list.length}</b><span>관심 공고 (예시)</span></div>
+    <div class="stat-card"><b class="ok">${pct}%</b><span>평균 서류 준비율</span></div>
+    <div class="stat-card"><b class="${urgent ? "coral" : ""}">${nearest === null ? "—" : (nearest === 0 ? "D-DAY" : "D-" + nearest)}</b><span>가장 가까운 마감 · 임박 ${urgent}건</span></div>`;
+
+  const grid = document.getElementById("savedGrid");
+  if (!list.length) {
+    grid.innerHTML = `<div class="empty-state"><h3>아직 관심 공고가 없어요</h3><p>매칭 찾기에서 마음에 드는 지원사업의 하트를 눌러 저장해 보세요.</p><button type="button" class="btn btn-soft btn-sm" data-view="match">매칭 찾기로 가기</button></div>`;
+  } else {
+    grid.innerHTML = list.map(p => programCardHTML(p, favs)).join("");
+  }
+}
+
+function renderCheck() {
+  const favs = getFavSet();
+  const board = PROGRAMS.filter(p => favs.has(p.id) || getMemo(p.id).trim() || getCheckProgress(p.id).done > 0)
+    .sort((a, b) => deadlineInfo(a).order - deadlineInfo(b).order);
+
+  let doneSum = 0, totalSum = 0, urgent = 0, nearest = null;
+  board.forEach(p => {
+    const pr = getCheckProgress(p.id);
+    doneSum += pr.done; totalSum += pr.total;
+    const dl = deadlineInfo(p);
+    if (dl.kind === "urgent") urgent++;
+    if (dl.days != null && dl.days >= 0 && (nearest === null || dl.days < nearest)) nearest = dl.days;
+  });
+  const pct = totalSum ? Math.round(doneSum / totalSum * 100) : 0;
+  document.getElementById("checkStats").innerHTML = `
+    <div class="stat-card"><b>${board.length}</b><span>준비 중 공고</span></div>
+    <div class="stat-card"><b class="ok">${pct}%</b><span>평균 체크리스트 완료</span></div>
+    <div class="stat-card"><b class="${urgent ? "coral" : ""}">${nearest === null ? "—" : (nearest === 0 ? "D-DAY" : "D-" + nearest)}</b><span>가장 가까운 마감 · 임박 ${urgent}건</span></div>`;
+
+  const wrap = document.getElementById("checkList");
+  if (!board.length) {
+    wrap.innerHTML = `<div class="empty-state"><h3>아직 체크 중인 공고가 없어요</h3><p>관심 공고를 저장하거나, 상세 화면에서 체크리스트·메모를 남기면 여기에 모여요.</p><button type="button" class="btn btn-soft btn-sm" data-view="match">매칭 찾기로 가기</button></div>`;
+    return;
+  }
+  wrap.innerHTML = board.map(p => {
+    const prog = getCheckProgress(p.id);
+    const dl = deadlineInfo(p);
+    const pctOne = prog.total ? Math.round((prog.done / prog.total) * 100) : 0;
+    const memo = getMemo(p.id).trim();
+    return `
+      <div class="check-card">
+        <div class="check-card-top">
+          <div>
+            <h3 class="check-card-title">${esc(p.title)}</h3>
+            <div class="check-card-meta">${esc(p.org)} · ${esc(p.field)} · ${esc(dl.label)}</div>
+          </div>
+          <span class="dl-chip ${dl.kind}"><svg class="glyph" aria-hidden="true"><use href="#glyph-calendar"></use></svg>${esc(dl.chip)}</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" style="width:${pctOne}%"></div></div>
+        <div class="progress-meta"><span>서류 체크리스트 ${prog.done}/${prog.total}</span><span>${pctOne}%</span></div>
+        ${memo ? `<div class="check-card-memo">${esc(memo)}</div>` : ""}
+        <div class="check-card-actions">
+          <button type="button" class="btn btn-navy btn-sm" data-open="${esc(p.id)}">체크리스트·메모 열기</button>
+          <button type="button" class="btn btn-soft btn-sm" data-summary="${esc(p.id)}">준비 요약</button>
+          <a class="btn btn-soft btn-sm" href="${esc(PORTAL_BY_ID[p.portalId].url)}" target="_blank" rel="noopener">${esc(PORTAL_BY_ID[p.portalId].name)} 열기</a>
+        </div>
+      </div>`;
+  }).join("");
+}
+
+function portalCardHTML(p) {
+  return `
+    <a class="portal-card" href="${esc(p.url)}" target="_blank" rel="noopener">
+      <span class="portal-ico"><svg class="glyph" aria-hidden="true"><use href="#glyph-globe"></use></svg></span>
+      <h3 class="portal-name">${esc(p.name)}</h3>
+      <div class="portal-sub">${esc(p.sub || "")}</div>
+      <div class="portal-url">${esc(p.url)}</div>
+      <p class="portal-desc">${esc(p.desc)}</p>
+      <span class="portal-open">공식 포털 열기 →</span>
+    </a>`;
+}
+function renderPortals() {
+  document.getElementById("portalGrid").innerHTML = PORTALS.map(portalCardHTML).join("");
+  document.getElementById("portalQuick").innerHTML = [PORTALS[0], PORTALS[1], PORTALS[2]].map(portalCardHTML).join("");
+}
+
+/* --------------------------------------------------------------------------
+   5) 관심 공고 · 체크 · 메모
+   -------------------------------------------------------------------------- */
+function toggleFav(id) {
+  if (!id) return;
+  const on = GrantsStore.get("jr_fav_" + id) === "1";
+  GrantsStore.saveFav(id, !on);
+  showToast(on ? "관심 공고에서 뺐어요" : "관심 공고에 저장했어요");
+  renderMatch();
+  renderSaved();
+  renderCheck();
+  if (state.modalId === id) updateModalFav(id);
+  if (state.summaryId === id) renderSummary(id);
+}
+function setCheck(pid, idx, checked) {
+  GrantsStore.saveCheck(pid, idx, checked);
+  if (state.modalId === pid) renderModalChecklist(getProgramById(pid));
+  if (state.summaryId === pid) renderSummary(pid);
+  renderCheck();
+  renderSaved();
+  if (checked) showToast("준비 체크 완료!");
+}
+
+/* --------------------------------------------------------------------------
+   6) 상세 모달
+   -------------------------------------------------------------------------- */
+function updateModalFav(id) {
+  const on = getFavSet().has(id);
+  const b = document.getElementById("modalFavBtn");
+  b.textContent = on ? "관심 공고 해제" : "관심 공고에 저장";
+  b.classList.toggle("btn-navy", !on);
+  b.classList.toggle("btn-soft", on);
+}
+function renderModalChecklist(p) {
+  const prog = getCheckProgress(p.id);
+  document.getElementById("modalPrepText").textContent = `서류 ${prog.done}/${prog.total} 준비`;
+  document.getElementById("modalChecklist").innerHTML = p.docs.map((d, i) => {
+    const on = isChecked(p.id, i);
+    return `<label class="check-item ${on ? "done" : ""}">
+      <input type="checkbox" data-check-idx="${i}" ${on ? "checked" : ""}>
+      <span>${esc(d)}</span>
+    </label>`;
+  }).join("");
+}
+function updateMemoState() {
+  if (!state.modalId) return;
+  const v = getMemo(state.modalId);
+  document.getElementById("modalMemoState").textContent = v.trim() ? `저장됨 · ${v.trim().length}자` : "비어 있음";
+}
+
+function openModal(id) {
+  const p = getProgramById(id);
+  if (!p) return;
+  state.modalId = id;
+  const portal = PORTAL_BY_ID[p.portalId];
+  const dl = deadlineInfo(p);
+
+  document.getElementById("modalHead").innerHTML = `
+    <span class="jr-field-pill">${esc(p.field)}</span>
+    <span class="jr-match soft">${esc(p.targets.join(" · "))}</span>
+    <span class="dl-chip ${dl.kind}"><svg class="glyph" aria-hidden="true"><use href="#glyph-calendar"></use></svg>${esc(dl.chip)}</span>`;
+  document.getElementById("modalTitle").textContent = p.title;
+  document.getElementById("modalOrg").textContent = "주관 · " + p.org;
+  document.getElementById("modalSummary").textContent = p.summary;
+  document.getElementById("modalInfo").innerHTML = `
+    <div class="info-row"><span class="info-label">지원 내용</span><span class="info-val">${esc(p.benefit)}</span></div>
+    <div class="info-row"><span class="info-label">지원 규모</span><span class="info-val">${esc(p.amount)}</span></div>
+    <div class="info-row"><span class="info-label">대상·지역</span><span class="info-val">${esc(p.targets.join(", "))} · ${p.regions.includes("전국") ? "전국" : esc(p.regions.join("·"))}</span></div>
+    <div class="info-row"><span class="info-label">마감(예시)</span><span class="info-val">${esc(p.deadlineText)}</span></div>
+    <div class="info-row"><span class="info-label">공식 확인처</span><span class="info-val">${esc(portal.name)} (${esc(portal.url)})</span></div>`;
+  document.getElementById("modalTags").innerHTML = p.tags.map(t => `<span class="mini-tag">#${esc(t)}</span>`).join("");
+
+  renderModalChecklist(p);
+  document.getElementById("modalSteps").innerHTML = p.steps.map((s, i) => `<li><b>${i + 1}</b><span>${esc(s)}</span></li>`).join("");
+  document.getElementById("modalMemo").value = getMemo(p.id);
+  updateMemoState();
+  document.getElementById("modalTip").innerHTML = `<strong>도움말:</strong> ${esc(p.tip)} <br><strong>※</strong> 위 내용은 안내 예시이며 실제 자격·금액·마감은 공식 포털에서 꼭 확인하세요.`;
+  const link = document.getElementById("modalPortalLink");
+  link.href = portal.url;
+  document.getElementById("modalPortalLabel").textContent = portal.name + "에서 확인";
+  updateModalFav(id);
+  document.getElementById("summaryOverlay").classList.remove("open");
+  document.getElementById("detailOverlay").classList.add("open");
+}
+function closeModal() {
+  document.getElementById("detailOverlay").classList.remove("open");
+  state.modalId = null;
+  renderMatch();
+  renderSaved();
+  renderCheck();
+}
+
+/* --------------------------------------------------------------------------
+   7) 자격·서류 준비 요약 시트
+   -------------------------------------------------------------------------- */
+function condCompare(p) {
+  const rows = [];
+  if (state.target === "전체") {
+    rows.push({ on: null, k: "대상 유형", v: "전체 대상으로 탐색 중", note: "공고 대상: " + p.targets.join(" · ") });
+  } else if (p.targets.includes(state.target)) {
+    rows.push({ on: true, k: "대상 유형", v: state.target + " 일치", note: "공고 대상: " + p.targets.join(" · ") });
+  } else {
+    rows.push({ on: false, k: "대상 유형", v: state.target + " 불일치", note: "공고 대상: " + p.targets.join(" · ") });
+  }
+  const regTxt = p.regions.includes("전국") ? "전국" : p.regions.join("·");
+  if (state.region === "전국") {
+    rows.push({ on: null, k: "지역", v: "전국 기준으로 탐색 중", note: "공고 지역: " + regTxt });
+  } else if (p.regions.includes("전국")) {
+    rows.push({ on: true, k: "지역", v: state.region + " 가능 (전국 사업)", note: "공고 지역: 전국" });
+  } else if (p.regions.includes(state.region)) {
+    rows.push({ on: true, k: "지역", v: state.region + " 일치", note: "공고 지역: " + regTxt });
+  } else {
+    rows.push({ on: false, k: "지역", v: state.region + " 불일치", note: "공고 지역: " + regTxt });
+  }
+  if (state.fields.size === 0) {
+    rows.push({ on: null, k: "관심 분야", v: "전체 분야로 탐색 중", note: "공고 분야: " + p.field });
+  } else if (state.fields.has(p.field)) {
+    rows.push({ on: true, k: "관심 분야", v: p.field + " 일치", note: "선택한 분야: " + [...state.fields].join(", ") });
+  } else {
+    rows.push({ on: false, k: "관심 분야", v: state.fields.size ? "선택 분야와 다름" : "전체", note: "공고 분야: " + p.field + " · 선택: " + [...state.fields].join(", ") });
+  }
+  return rows;
+}
+
+function renderSummary(id) {
+  const p = getProgramById(id);
+  if (!p) return;
+  state.summaryId = id;
+  const portal = PORTAL_BY_ID[p.portalId];
+  const dl = deadlineInfo(p);
+  const prog = getCheckProgress(p.id);
+  const pct = prog.total ? Math.round(prog.done / prog.total * 100) : 0;
+  const favOn = getFavSet().has(p.id);
+  const rows = condCompare(p);
+
+  document.getElementById("summaryBody").innerHTML = `
+    <div class="sum-hero">
+      <div class="jr-modal-head">
+        <span class="jr-field-pill">${esc(p.field)}</span>
+        <span class="dl-chip ${dl.kind}"><svg class="glyph" aria-hidden="true"><use href="#glyph-calendar"></use></svg>${esc(dl.chip)}</span>
+        <span class="jr-match soft">예시 안내</span>
+      </div>
+      <h3 class="sum-hero-title">${esc(p.title)}</h3>
+      <div class="jr-org" style="margin-bottom:0;"><span class="org-label">주관</span>${esc(p.org)} · ${esc(dl.label)}</div>
+    </div>
+
+    <div class="sum-section">
+      <div class="sum-label"><b>내 조건과 비교</b><span>현재 매칭 조건 기준</span></div>
+      ${rows.map(r => `<div class="cond-row ${r.on === true ? "on" : (r.on === false ? "off" : "neutral")}">
+        <span class="cond-mark" aria-hidden="true">${r.on === true ? "✓" : (r.on === false ? "!" : "·")}</span>
+        <span class="cond-text"><b>${esc(r.k)}</b> ${esc(r.v)}<small>${esc(r.note)}</small></span>
+      </div>`).join("")}
+    </div>
+
+    <div class="sum-section">
+      <div class="sum-label"><b>자격 요건 요약</b><span>공고문 원문 확인 필수</span></div>
+      <div class="info-list" style="margin-top:0;">
+        <div class="info-row"><span class="info-label">대상 유형</span><span class="info-val">${esc(p.targets.join(" · "))}</span></div>
+        <div class="info-row"><span class="info-label">지역</span><span class="info-val">${p.regions.includes("전국") ? "전국" : esc(p.regions.join("·"))}</span></div>
+        <div class="info-row"><span class="info-label">지원 내용</span><span class="info-val">${esc(p.benefit)}</span></div>
+        <div class="info-row"><span class="info-label">지원 규모</span><span class="info-val">${esc(p.amount)}</span></div>
+        <div class="info-row"><span class="info-label">마감(예시)</span><span class="info-val">${esc(p.deadlineText)}</span></div>
+        <div class="info-row"><span class="info-label">공식 확인처</span><span class="info-val">${esc(portal.name)} (${esc(portal.url)})</span></div>
+      </div>
+      <div class="muted-note">세부 자격(업력·매출·연령·소득 기준·제외 업종 등)은 공고문마다 다르므로 공식 포털 원문을 꼭 확인하세요.</div>
+    </div>
+
+    <div class="sum-section">
+      <div class="sum-label"><b>서류 준비 체크</b><span>${prog.done}/${prog.total} · ${pct}%</span></div>
+      <div class="progress-track" style="margin-top:4px;"><div class="progress-fill" style="width:${pct}%"></div></div>
+      <div class="check-list" id="sumChecklist">
+        ${p.docs.map((d, i) => {
+          const on = isChecked(p.id, i);
+          return `<label class="check-item ${on ? "done" : ""}">
+            <input type="checkbox" data-sum-check-idx="${i}" ${on ? "checked" : ""}>
+            <span>${esc(d)}</span>
+          </label>`;
+        }).join("")}
+      </div>
+    </div>
+
+    <div class="sum-section">
+      <div class="sum-label"><b>신청 절차</b><span>${p.steps.length}단계</span></div>
+      <ol class="jr-steps">${p.steps.map((s, i) => `<li><b>${i + 1}</b><span>${esc(s)}</span></li>`).join("")}</ol>
+    </div>
+
+    <div class="notice-box" style="margin:14px 0 0;"><strong>준비 팁:</strong> ${esc(p.tip)}<br><strong>※</strong> 이 요약은 안내 예시 데이터를 바탕으로 한 준비용 정리이며, 실제 자격·서류·마감은 공식 포털 공고 원문으로 확인해 주세요.</div>
+
+    <div class="sum-actions">
+      <a class="btn btn-gold span-2" href="${esc(portal.url)}" target="_blank" rel="noopener"><svg class="glyph" style="width:16px;height:16px;" aria-hidden="true"><use href="#glyph-globe"></use></svg>${esc(portal.name)}에서 공고 확인</a>
+      <button type="button" class="btn btn-navy" data-open-detail="${esc(p.id)}">상세 정보 보기</button>
+      <button type="button" class="btn ${favOn ? "btn-soft" : "btn-primary"}" data-fav="${esc(p.id)}">${favOn ? "관심 공고 해제" : "관심 공고에 저장"}</button>
+    </div>`;
+}
+function openSummary(id) {
+  if (!getProgramById(id)) return;
+  if (state.modalId) { document.getElementById("detailOverlay").classList.remove("open"); state.modalId = null; }
+  renderSummary(id);
+  document.getElementById("summaryOverlay").classList.add("open");
+  document.getElementById("summaryOverlay").querySelector(".sheet").scrollTop = 0;
+}
+function closeSummary() {
+  document.getElementById("summaryOverlay").classList.remove("open");
+  state.summaryId = null;
+  renderMatch();
+  renderSaved();
+  renderCheck();
+}
+
+/* --------------------------------------------------------------------------
+   8) 뷰 전환 · 이벤트
+   -------------------------------------------------------------------------- */
+function switchView(v) {
+  state.view = v;
+  document.querySelectorAll(".view").forEach(el => el.classList.remove("active"));
+  const targetView = document.getElementById("view-" + v);
+  if (targetView) targetView.classList.add("active");
+  document.querySelectorAll(".nav-btn, .dnav-btn").forEach(b => b.classList.toggle("active", b.dataset.view === v));
+  if (v === "match") renderMatch();
+  if (v === "saved") renderSaved();
+  if (v === "check") renderCheck();
+  if (v === "portals") renderPortals();
+  if (v === "match") {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  } else if (targetView) {
+    const top = targetView.getBoundingClientRect().top + window.scrollY - 14;
+    window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+  }
+}
+
+document.getElementById("regionSelect").addEventListener("change", e => {
+  state.region = e.target.value;
+  renderTargets();
+  renderFields();
+  renderMatch();
+});
+document.getElementById("sortSelect").addEventListener("change", e => { state.sort = e.target.value; renderMatch(); });
+document.getElementById("resetMatchTop").addEventListener("click", resetMatch);
+
+document.body.addEventListener("click", e => {
+  const sum = e.target.closest("[data-summary]");
+  if (sum) { e.stopPropagation(); openSummary(sum.dataset.summary); return; }
+  const od = e.target.closest("[data-open-detail]");
+  if (od) { e.stopPropagation(); const id = od.dataset.openDetail; closeSummary(); openModal(id); return; }
+  const t = e.target.closest("[data-target]");
+  if (t) { state.target = t.dataset.target; renderTargets(); renderFields(); renderMatch(); return; }
+  const f = e.target.closest("[data-field]");
+  if (f) {
+    const val = f.dataset.field;
+    if (state.fields.has(val)) state.fields.delete(val); else state.fields.add(val);
+    renderFields();
+    renderTargets();
+    renderMatch();
+    return;
+  }
+  const fav = e.target.closest("[data-fav]");
+  if (fav) { e.stopPropagation(); toggleFav(fav.dataset.fav); return; }
+  const op = e.target.closest("[data-open]");
+  if (op) { openModal(op.dataset.open); return; }
+  const nav = e.target.closest(".nav-btn, .dnav-btn, [data-view]");
+  if (nav && nav.dataset.view) { switchView(nav.dataset.view); return; }
+});
+
+document.getElementById("modalFavBtn").addEventListener("click", () => { if (state.modalId) toggleFav(state.modalId); });
+document.getElementById("closeModalBtn").addEventListener("click", closeModal);
+document.getElementById("detailOverlay").addEventListener("click", e => { if (e.target.id === "detailOverlay") closeModal(); });
+document.getElementById("modalSummaryBtn").addEventListener("click", () => { if (state.modalId) openSummary(state.modalId); });
+document.getElementById("closeSummaryBtn").addEventListener("click", closeSummary);
+document.getElementById("summaryOverlay").addEventListener("click", e => { if (e.target.id === "summaryOverlay") closeSummary(); });
+
+document.getElementById("modalChecklist").addEventListener("change", e => {
+  const cb = e.target.closest("[data-check-idx]");
+  if (!cb || !state.modalId) return;
+  setCheck(state.modalId, Number(cb.dataset.checkIdx), cb.checked);
+});
+document.getElementById("summaryBody").addEventListener("change", e => {
+  const cb = e.target.closest("[data-sum-check-idx]");
+  if (!cb || !state.summaryId) return;
+  setCheck(state.summaryId, Number(cb.dataset.sumCheckIdx), cb.checked);
+});
+
+document.getElementById("modalMemo").addEventListener("input", e => {
+  if (!state.modalId) return;
+  GrantsStore.saveMemo(state.modalId, e.target.value);
+  updateMemoState();
+});
+document.getElementById("modalMemo").addEventListener("change", () => {
+  if (state.modalId) { renderCheck(); renderMatch(); renderSaved(); }
+});
+
+/* 키보드 — 카드 열기 & ESC 닫기 */
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") {
+    if (document.getElementById("detailOverlay").classList.contains("open")) closeModal();
+    else if (document.getElementById("summaryOverlay").classList.contains("open")) closeSummary();
+    else if (document.getElementById("installOverlay").classList.contains("open")) document.getElementById("installOverlay").classList.remove("open");
+    return;
+  }
+  if ((e.key === "Enter" || e.key === " ") && e.target && e.target.matches && e.target.matches("[data-open]") && e.target.tagName !== "BUTTON" && e.target.tagName !== "A") {
+    e.preventDefault();
+    openModal(e.target.dataset.open);
+  }
+});
+
+document.getElementById("shareAppBtn").addEventListener("click", async () => {
+  const shareData = {
+    title: "지원금레이더 · 정부·소상공인 지원사업 매칭",
+    text: "내 조건에 맞는 정부·소상공인 지원사업을 매칭해 보세요! 지원금레이더",
+    url: location.href.startsWith("http") ? location.href : undefined
+  };
+  if (navigator.share) {
+    try { await navigator.share(shareData); return; } catch (err) {}
+  }
+  showToast("브라우저 주소창의 링크를 복사해 공유해 주세요!");
+});
+
+/* --------------------------------------------------------------------------
+   9) PWA 설치 안내
+   -------------------------------------------------------------------------- */
+let deferredInstallPrompt = null;
+window.addEventListener("beforeinstallprompt", e => {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+});
+function openInstallGuide() {
+  if (deferredInstallPrompt) {
+    try {
+      deferredInstallPrompt.prompt();
+      if (deferredInstallPrompt.userChoice && deferredInstallPrompt.userChoice.catch) deferredInstallPrompt.userChoice.catch(() => {});
+      deferredInstallPrompt = null;
+      return;
+    } catch (err) {}
+  }
+  document.getElementById("installOverlay").classList.add("open");
+}
+document.getElementById("pwaInstallBtn").addEventListener("click", openInstallGuide);
+document.getElementById("closeInstallBtn").addEventListener("click", () => document.getElementById("installOverlay").classList.remove("open"));
+document.getElementById("closeInstallBtn2").addEventListener("click", () => document.getElementById("installOverlay").classList.remove("open"));
+document.getElementById("installOverlay").addEventListener("click", e => { if (e.target.id === "installOverlay") document.getElementById("installOverlay").classList.remove("open"); });
+
+/* --------------------------------------------------------------------------
+   10) 시작
+   -------------------------------------------------------------------------- */
+document.getElementById("ddayBase").textContent = "D-day 기준일 " + fmtToday();
+renderTargets();
+renderFields();
+renderRegionSelect();
+renderMatch();
+renderSaved();
+renderCheck();
+renderPortals();
+</script>
+<script src="/shared/db-tracker.js" defer data-site="grants-radar"></script>
+<script>
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js').catch(function () {{}}); });
+}
+</script>
+</body>
+</html>

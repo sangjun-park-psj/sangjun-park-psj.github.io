@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sangjun-park-psj.github.io/iutmaru/sitemap.xml

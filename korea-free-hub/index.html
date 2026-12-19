@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>대한민국 무료 플랫폼 허브 · 수수료 0원 생활 무료 앱 한곳에</title>
+<meta name="description" content="수수료 0원, 광고비 0원. 생활에 필요한 무료 플랫폼을 한곳에 모은 슈퍼앱 포털. 라이브 운영 중인 이웃마루 v2.0·미식한바퀴 v3.0·바로숙박 0% v2.1·지원금레이더 v2.0·안심메디 24 v2.0, 그리고 6~20위 로드맵까지 한눈에.">
+<meta name="keywords" content="대한민국 무료 플랫폼 허브, 무료 플랫폼, 수수료 0원, 이웃마루, 미식한바퀴, 바로숙박 0%, 지원금레이더, 안심메디 24, 마초마린 카페, 경주 보문채펜션">
+<meta name="theme-color" content="#0B2230">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="대한민국 무료 플랫폼 허브">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="대한민국 무료 플랫폼 허브 · 수수료 0원 생활 무료 앱 한곳에">
+<meta property="og:url" content="https://sangjun-park-psj.github.io/korea-free-hub/">
+<meta property="og:image" content="https://sangjun-park-psj.github.io/korea-free-hub/icon-512.png">
+<meta property="og:description" content="라이브 운영 중 5개(이웃마루·미식한바퀴·바로숙박 0%·지원금레이더·안심메디 24). 수수료 0원 생활 무료 플랫폼을 한 화면에서.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="대한민국 무료 플랫폼 허브 · 수수료 0원 생활 무료 앱 한곳에">
+<meta name="twitter:description" content="수수료 0원·광고비 0원 생활 무료 플랫폼을 한곳에. 이웃마루·미식한바퀴·바로숙박 0%·지원금레이더·안심메디 24 라이브 운영 중.">
+<meta name="application-name" content="대한민국 무료 플랫폼 허브">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="무료플랫폼허브">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>
+(function(){try{var t=localStorage.getItem("hub_theme");if(!t){t=(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","light");}})();
+</script>
+<style>
+/* ==========================================================================
+   대한민국 무료 플랫폼 허브 v2.0 — 라이브 (로컬 저장 기반 무료 슈퍼앱 포털)
+   프리미엄 슈퍼앱 포털 톤 · 딥 하버 네이비 + 샴페인 골드 + 틸 액센트
+   ========================================================================== */
+:root{
+  --bg:#F4F1EA;
+  --bg-2:#EBE6DB;
+  --surface:#FFFFFF;
+  --surface-2:#FAF8F2;
+  --ink:#13222D;
+  --ink-2:#3D5260;
+  --ink-3:#6C808D;
+  --line:rgba(19,34,45,.09);
+  --line-strong:rgba(19,34,45,.17);
+  --gold:#B08133;
+  --gold-strong:#8F6520;
+  --gold-soft:#F5EBD5;
+  --gold-bright:#E4BD74;
+  --teal:#0E8884;
+  --teal-strong:#0A6D6A;
+  --teal-soft:#E0F1EF;
+  --azure:#1C6E9C;
+  --azure-soft:#E2EEF7;
+  --live:#137C55;
+  --live-soft:#DDF2E7;
+  --preview:#9A5F0C;
+  --preview-soft:#F8ECD6;
+  --danger:#BF4330;
+  --danger-soft:#FBEAE6;
+  --shadow-sm:0 1px 2px rgba(15,34,48,.04),0 4px 14px -6px rgba(15,34,48,.10);
+  --shadow:0 4px 10px rgba(15,34,48,.05),0 18px 40px -18px rgba(15,34,48,.22);
+  --shadow-lg:0 28px 64px -22px rgba(8,28,42,.42);
+  --r-lg:26px;
+  --r:18px;
+  --r-sm:12px;
+  --font-display:"Hahmlet","Noto Serif KR","Nanum Myeongjo",Georgia,"Times New Roman",serif;
+  --font-body:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+}
+html[data-theme="dark"]{
+  --bg:#0B141B;
+  --bg-2:#0F1B24;
+  --surface:#12212B;
+  --surface-2:#162934;
+  --ink:#ECF3F6;
+  --ink-2:#B4C7D1;
+  --ink-3:#869CA8;
+  --line:rgba(255,255,255,.08);
+  --line-strong:rgba(255,255,255,.17);
+  --gold:#DDB66C;
+  --gold-strong:#EFCC88;
+  --gold-soft:rgba(221,182,108,.14);
+  --gold-bright:#EBCB8C;
+  --teal:#58C3BC;
+  --teal-strong:#7ED6D0;
+  --teal-soft:rgba(88,195,188,.14);
+  --azure:#86BCE2;
+  --azure-soft:rgba(134,188,226,.14);
+  --live:#62D19E;
+  --live-soft:rgba(98,209,158,.14);
+  --preview:#E8B765;
+  --preview-soft:rgba(232,183,101,.14);
+  --danger:#F08A76;
+  --danger-soft:rgba(240,138,118,.14);
+  --shadow-sm:0 2px 10px rgba(0,0,0,.32);
+  --shadow:0 16px 38px -16px rgba(0,0,0,.62);
+  --shadow-lg:0 30px 64px -20px rgba(0,0,0,.72);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html{scroll-behavior:smooth;}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:16px;line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}
+body{padding-bottom:calc(86px + env(safe-area-inset-bottom));background-image:radial-gradient(900px 380px at 100% 0%,rgba(176,129,51,.07),transparent 62%),radial-gradient(760px 420px at 0% 42%,rgba(14,136,132,.06),transparent 60%);background-repeat:no-repeat;}
+html[data-theme="dark"] body{background-image:radial-gradient(900px 380px at 100% 0%,rgba(221,182,108,.06),transparent 62%),radial-gradient(760px 420px at 0% 42%,rgba(88,195,188,.05),transparent 60%);}
+button,input,select,textarea{font-family:inherit;color:inherit;}
+button{cursor:pointer;}
+a{color:inherit;}
+img,svg{max-width:100%;}
+.glyph{width:20px;height:20px;display:inline-block;flex-shrink:0;vertical-align:middle;}
+.hidden{display:none !important;}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px;min-width:0;}
+@media(min-width:768px){.wrap{padding:0 30px;}}
+.hub-anchor{scroll-margin-top:16px;}
+
+/* ===== Header ===== */
+.site-header{
+  position:relative;overflow:hidden;color:#F2F7F8;padding:12px 0 0;
+  background:
+    radial-gradient(760px 300px at 88% -20%,rgba(228,189,116,.34),transparent 62%),
+    radial-gradient(620px 320px at 4% 118%,rgba(28,160,152,.30),transparent 64%),
+    linear-gradient(152deg,#071722 0%,#0C2837 46%,#0D3A41 100%);
+  border-bottom:1px solid rgba(228,189,116,.22);
+}
+.site-header::before{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+  background-size:46px 46px;mask-image:linear-gradient(180deg,#000,transparent 78%);
+  -webkit-mask-image:linear-gradient(180deg,#000,transparent 78%);
+}
+.site-header::after{
+  content:"";position:absolute;right:-90px;top:-120px;width:340px;height:340px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(228,189,116,.30),rgba(228,189,116,0) 68%);
+}
+.topbar{position:relative;z-index:3;display:flex;align-items:center;gap:8px;padding-bottom:12px;flex-wrap:wrap;}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:#FFFFFF;min-width:0;}
+.brand-logo{width:36px;height:36px;flex-shrink:0;display:block;filter:drop-shadow(0 4px 10px rgba(0,0,0,.35));}
+.brand-title{font-family:var(--font-display);font-size:18px;font-weight:700;letter-spacing:-.01em;color:#FFFFFF;white-space:nowrap;}
+.brand-pill{font-size:10.5px;font-weight:800;letter-spacing:.02em;color:#1A1405;background:linear-gradient(135deg,#F3D795,#D5A24A);padding:3px 9px;border-radius:999px;white-space:nowrap;box-shadow:0 3px 10px rgba(0,0,0,.25);}
+.desktop-nav{display:none;align-items:center;gap:2px;margin-left:14px;}
+@media(min-width:1020px){.desktop-nav{display:flex;}}
+.dnav-btn{border:none;background:transparent;color:rgba(236,246,248,.80);font-size:13px;font-weight:700;padding:8px 12px;border-radius:999px;white-space:nowrap;text-decoration:none;transition:background .15s ease,color .15s ease;}
+.dnav-btn:hover{background:rgba(255,255,255,.10);color:#FFFFFF;}
+.dnav-btn.active{background:rgba(228,189,116,.20);color:#F3D795;box-shadow:inset 0 0 0 1px rgba(228,189,116,.36);}
+.top-actions{display:flex;align-items:center;gap:6px;margin-left:auto;}
+.icon-btn{width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.08);color:#FFFFFF;display:inline-flex;align-items:center;justify-content:center;transition:background .15s ease;}
+.icon-btn:hover{background:rgba(255,255,255,.18);}
+.icon-btn .glyph{width:17px;height:17px;}
+.install-btn{display:inline-flex;align-items:center;gap:5px;height:36px;padding:0 13px;border-radius:999px;border:1px solid rgba(228,189,116,.55);background:linear-gradient(135deg,#F1D28E,#CFA04C);color:#1E1604;font-size:12.5px;font-weight:800;white-space:nowrap;box-shadow:0 6px 16px -6px rgba(0,0,0,.5);transition:filter .15s ease,transform .12s ease;}
+.install-btn:hover{filter:brightness(1.05);}
+.install-btn:active{transform:scale(.97);}
+.install-btn .glyph{width:15px;height:15px;}
+.share-btn{height:36px;padding:0 12px;border-radius:999px;border:1px solid rgba(255,255,255,.26);background:rgba(255,255,255,.08);color:#FFFFFF;font-size:12px;font-weight:700;white-space:nowrap;transition:background .15s ease;}
+.share-btn:hover{background:rgba(255,255,255,.18);}
+@media(max-width:660px){.share-btn{display:none;}.brand-pill{display:none;}.brand-title{font-size:16px;}.brand-logo{width:32px;height:32px;}}
+@media(max-width:430px){.hero-title{font-size:23px;line-height:1.28;}}
+@media(max-width:380px){.brand-title{font-size:15px;}.install-btn{padding:0 10px;font-size:12px;}}
+
+/* ===== Hero ===== */
+.hub-hero{position:relative;z-index:2;padding:10px 0 28px;display:grid;grid-template-columns:1fr;gap:14px;align-items:center;}
+@media(min-width:920px){.hub-hero{grid-template-columns:1.16fr .84fr;gap:24px;padding:14px 0 34px;}}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:7px;color:#F3D795;background:rgba(228,189,116,.12);border:1px solid rgba(228,189,116,.38);font-size:12px;font-weight:800;letter-spacing:.04em;padding:6px 12px;border-radius:999px;margin-bottom:14px;}
+.hero-eyebrow .glyph{width:13px;height:13px;}
+.hero-title{font-family:var(--font-display);font-size:clamp(25px,4.2vw,41px);line-height:1.22;font-weight:700;letter-spacing:-.02em;margin:0 0 12px;color:#FFFFFF;}
+.hero-title em{font-style:normal;color:#F3D795;background:linear-gradient(180deg,transparent 62%,rgba(228,189,116,.22) 62%);padding:0 2px;}
+.hero-sub{margin:0;font-size:14.5px;line-height:1.7;color:rgba(230,242,245,.82);max-width:640px;}
+.hub-cta-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;}
+.hub-cta-row .btn{min-height:46px;}
+.hero-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;}
+.hero-meta span{font-size:11.5px;font-weight:700;color:rgba(236,246,248,.88);background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);padding:5px 10px;border-radius:999px;}
+.hub-hero-art{display:none;}
+@media(min-width:920px){.hub-hero-art{display:block;}}
+.hub-hero-art svg{width:100%;height:auto;display:block;filter:drop-shadow(0 24px 38px rgba(0,0,0,.38));}
+
+/* ===== Buttons ===== */
+.btn{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid transparent;font-size:14px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;transition:transform .12s ease,filter .15s ease,box-shadow .15s ease;line-height:1.2;white-space:nowrap;}
+.btn:active{transform:scale(.97);}
+.btn-gold{background:linear-gradient(135deg,#F1D28E,#CFA04C);color:#1E1604;box-shadow:0 8px 20px -8px rgba(207,160,76,.65);}
+.btn-gold:hover{filter:brightness(1.04);}
+.btn-sun{background:linear-gradient(135deg,#FFE9A8,#F2C14E);color:#2B1D00;box-shadow:0 8px 20px -8px rgba(242,193,78,.5);}
+.btn-navy{background:linear-gradient(135deg,#123B4E,#0E5E63);color:#FFFFFF;box-shadow:0 8px 20px -10px rgba(14,94,99,.55);}
+.btn-primary{background:linear-gradient(135deg,#0E8884,#0B6F73);color:#FFFFFF;box-shadow:0 8px 20px -10px rgba(14,136,132,.55);}
+.btn-live{background:linear-gradient(135deg,#16855C,#0F6E66);color:#FFFFFF;box-shadow:0 8px 20px -10px rgba(19,124,85,.55);}
+.btn-soft{background:var(--surface);color:var(--ink);border:1px solid var(--line-strong);}
+.btn-soft:hover{border-color:var(--gold);}
+.btn-ghost{background:rgba(255,255,255,.08);color:#FFFFFF;border:1px solid rgba(255,255,255,.30);}
+.btn-ghost:hover{background:rgba(255,255,255,.16);}
+.btn-disabled{background:var(--surface-2);color:var(--ink-3);border:1px dashed var(--line-strong);cursor:default;font-weight:700;}
+.btn-sm{min-height:36px;padding:0 12px;font-size:12.5px;border-radius:10px;}
+.btn-block{width:100%;}
+
+/* ===== Stats / status strip ===== */
+.stat-row{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:16px 0 4px;}
+@media(min-width:860px){.stat-row{grid-template-columns:repeat(4,1fr);gap:12px;}}
+.stat-card{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:15px 16px;box-shadow:var(--shadow-sm);overflow:hidden;}
+.stat-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--gold-bright),var(--teal));opacity:.85;}
+.stat-kicker{font-size:11px;font-weight:800;letter-spacing:.06em;color:var(--ink-3);text-transform:uppercase;}
+.stat-num{font-family:var(--font-display);font-size:24px;font-weight:700;letter-spacing:-.02em;color:var(--ink);line-height:1.25;margin-top:3px;}
+.stat-num.gold{color:var(--gold-strong);}
+.stat-num.teal{color:var(--teal-strong);}
+.stat-num.live{color:var(--live);}
+.stat-label{font-size:11.5px;color:var(--ink-3);font-weight:700;margin-top:2px;line-height:1.45;}
+
+/* ===== Section head ===== */
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;margin:30px 0 10px;flex-wrap:wrap;}
+.section-kicker{display:block;font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--gold-strong);text-transform:uppercase;margin-bottom:3px;}
+.section-title{font-family:var(--font-display);font-size:clamp(20px,2.6vw,25px);font-weight:700;letter-spacing:-.02em;margin:0;line-height:1.3;}
+.section-note{font-size:12px;color:var(--ink-3);font-weight:600;}
+.section-lead{font-size:13.5px;color:var(--ink-2);line-height:1.65;margin:0 0 14px;max-width:840px;}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin:2px 0 14px;font-size:12px;font-weight:700;color:var(--ink-2);}
+.legend span{display:inline-flex;align-items:center;gap:6px;}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex-shrink:0;}
+.dot.live{background:var(--live);box-shadow:0 0 0 3px var(--live-soft);}
+.dot.preview{background:var(--gold);box-shadow:0 0 0 3px var(--gold-soft);}
+
+/* ===== App cards ===== */
+.apps-grid{display:grid;grid-template-columns:1fr;gap:14px;margin:6px 0 8px;}
+@media(min-width:720px){.apps-grid{grid-template-columns:repeat(2,1fr);}}
+@media(min-width:1120px){.apps-grid{grid-template-columns:repeat(6,1fr);}.app-card{grid-column:span 2;}.app-card.featured{grid-column:span 6;}.app-card.span3{grid-column:span 3;}}
+.app-card{position:relative;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow-sm);overflow:hidden;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;}
+.app-card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:var(--line-strong);}
+.app-card.featured{border-color:rgba(176,129,51,.42);box-shadow:0 18px 44px -22px rgba(176,129,51,.42),var(--shadow-sm);background:linear-gradient(160deg,var(--surface) 55%,var(--gold-soft) 145%);}
+@media(min-width:1120px){
+  .app-card.featured{display:grid;grid-template-columns:1fr 1.05fr;align-items:center;}
+  .app-card.featured .app-side{padding:26px;align-self:stretch;display:flex;flex-direction:column;justify-content:center;}
+  .app-card.featured .app-top{padding:0 0 10px;}
+  .app-card.featured .app-badge-row{padding:0;}
+  .app-card.featured .app-body{grid-column:2;grid-row:1;padding:26px;border-left:1px solid var(--line);align-self:stretch;justify-content:center;}
+}
+.app-card.is-live::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,var(--live),var(--teal));opacity:.85;}
+.app-top{display:flex;align-items:flex-start;gap:12px;padding:18px 18px 10px;}
+.app-rank{width:46px;height:46px;border-radius:15px;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;color:#FFFFFF;line-height:1;font-weight:800;box-shadow:0 8px 18px -8px rgba(0,0,0,.35);}
+.app-rank small{font-size:8px;letter-spacing:.12em;opacity:.85;font-weight:800;margin-bottom:2px;}
+.app-rank b{font-family:var(--font-display);font-size:19px;}
+.app-rank.r1{background:linear-gradient(135deg,#E9C479,#B08133);color:#1F1604;}
+.app-rank.r2{background:linear-gradient(135deg,#2E91C4,#1C6E9C);}
+.app-rank.r3{background:linear-gradient(135deg,#1FA9A2,#0E8884);}
+.app-rank.r4{background:linear-gradient(135deg,#5F79C9,#3A56A8);}
+.app-rank.r5{background:linear-gradient(135deg,#D6586E,#B23F58);}
+.app-head{min-width:0;flex:1;}
+.app-title{font-family:var(--font-display);font-size:20px;font-weight:700;letter-spacing:-.02em;line-height:1.25;margin:0 0 3px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+.app-card.featured .app-title{font-size:24px;}
+.app-title .ver{font-family:var(--font-body);font-size:10.5px;font-weight:800;letter-spacing:.02em;padding:2px 8px;border-radius:999px;background:var(--gold-soft);color:var(--gold-strong);border:1px solid rgba(176,129,51,.25);}
+.app-tagline{font-size:12.5px;color:var(--ink-2);line-height:1.45;font-weight:600;}
+.app-badge-row{padding:0 18px 10px;display:flex;flex-wrap:wrap;gap:5px;}
+.status-pill{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:800;padding:4px 9px;border-radius:999px;white-space:nowrap;letter-spacing:.01em;}
+.status-pill.live{background:var(--live-soft);color:var(--live);border:1px solid rgba(19,124,85,.22);}
+.status-pill.preview{background:var(--preview-soft);color:var(--preview);border:1px solid rgba(154,95,12,.22);}
+.status-pill.muted{background:var(--surface-2);color:var(--ink-3);border:1px solid var(--line);}
+.status-pill .dot{width:6px;height:6px;box-shadow:none;background:currentColor;}
+.app-body{padding:0 18px 18px;display:flex;flex-direction:column;flex:1;}
+.app-desc{font-size:13px;color:var(--ink-2);line-height:1.62;margin:0 0 10px;}
+.app-features{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:11px;}
+.mini-tag{font-size:11px;font-weight:700;color:var(--ink-2);background:var(--surface-2);border:1px solid var(--line);padding:3px 8px;border-radius:8px;}
+.app-note{font-size:11.5px;line-height:1.55;background:var(--surface-2);border:1px solid var(--line);color:var(--ink-2);border-radius:11px;padding:8px 11px;margin-bottom:12px;}
+.app-note.gold{background:var(--gold-soft);border-color:rgba(176,129,51,.26);color:var(--gold-strong);}
+.app-note.live{background:var(--live-soft);border-color:rgba(19,124,85,.22);color:var(--live);}
+.app-actions{margin-top:auto;display:flex;flex-wrap:wrap;gap:7px;}
+.app-actions .btn{flex:1;min-height:42px;font-size:13px;padding:0 12px;}
+.app-actions .btn.wide{flex:1 1 100%;}
+.app-live-url{font-size:11px;color:var(--ink-3);word-break:break-all;margin-top:8px;font-weight:600;}
+.app-live-url code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:10.5px;color:var(--ink-2);}
+
+/* ===== Benefits mini highlight ===== */
+.benefit-card{position:relative;overflow:hidden;border-radius:var(--r-lg);border:1px solid rgba(176,129,51,.30);background:linear-gradient(150deg,var(--surface) 40%,var(--gold-soft) 150%);box-shadow:var(--shadow);padding:18px;}
+@media(min-width:820px){.benefit-card{padding:22px 24px;}}
+.benefit-card::before{content:"";position:absolute;right:-70px;top:-90px;width:230px;height:230px;border-radius:50%;background:radial-gradient(circle,rgba(228,189,116,.30),transparent 68%);pointer-events:none;}
+.benefit-head{position:relative;display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;}
+.benefit-partners{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.partner-chip{display:inline-flex;align-items:center;gap:7px;font-family:var(--font-display);font-size:15px;font-weight:700;letter-spacing:-.01em;}
+.partner-mark{width:30px;height:30px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:14px;font-weight:700;color:#FFFFFF;flex-shrink:0;}
+.partner-mark.mm{background:linear-gradient(135deg,#2E9AC6,#0F6B7E);}
+.partner-mark.bm{background:linear-gradient(135deg,#D9A441,#A9761F);color:#211604;}
+.partner-x{color:var(--gold-strong);font-weight:800;font-size:15px;}
+.benefit-kicker{font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--gold-strong);margin-left:auto;}
+.benefit-grid{position:relative;display:grid;grid-template-columns:1fr;gap:10px;}
+@media(min-width:700px){.benefit-grid{grid-template-columns:1fr 1fr;}}
+.benefit-tile{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 15px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:4px;}
+.benefit-tag{align-self:flex-start;font-size:10.5px;font-weight:800;letter-spacing:.02em;padding:3px 8px;border-radius:999px;background:var(--teal-soft);color:var(--teal-strong);border:1px solid rgba(14,136,132,.22);margin-bottom:3px;}
+.benefit-tag.gold{background:var(--gold-soft);color:var(--gold-strong);border-color:rgba(176,129,51,.26);}
+.benefit-when{font-size:12px;font-weight:700;color:var(--ink-3);}
+.benefit-main{font-family:var(--font-display);font-size:19px;font-weight:700;letter-spacing:-.02em;line-height:1.32;color:var(--ink);}
+.benefit-main em{font-style:normal;color:var(--gold-strong);}
+.benefit-until{font-size:11.5px;font-weight:800;color:var(--teal-strong);}
+.benefit-desc{font-size:12px;color:var(--ink-2);line-height:1.55;margin-top:2px;}
+.benefit-foot{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px;}
+.benefit-loc{font-size:12px;color:var(--ink-2);line-height:1.55;flex:1 1 240px;min-width:0;}
+.benefit-foot .btn{min-height:38px;font-size:12.5px;padding:0 12px;border-radius:10px;}
+.benefit-caution{position:relative;font-size:11px;color:var(--ink-3);line-height:1.55;margin-top:10px;}
+
+/* ===== Roadmap ===== */
+.roadmap-grid{display:grid;grid-template-columns:1fr;gap:10px;margin:6px 0 8px;}
+@media(min-width:620px){.roadmap-grid{grid-template-columns:repeat(2,1fr);}}
+@media(min-width:1020px){.roadmap-grid{grid-template-columns:repeat(3,1fr);}}
+.road-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 15px;display:flex;gap:11px;align-items:flex-start;box-shadow:var(--shadow-sm);transition:border-color .15s ease,transform .15s ease;}
+.road-card:hover{border-color:var(--gold);transform:translateY(-2px);}
+.road-num{width:34px;height:34px;border-radius:11px;background:linear-gradient(160deg,var(--gold-soft),var(--surface-2));border:1px solid rgba(176,129,51,.28);color:var(--gold-strong);font-family:var(--font-display);font-weight:700;font-size:14px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;}
+.road-main{min-width:0;flex:1;}
+.road-title{font-size:14px;font-weight:800;margin:0 0 3px;display:flex;align-items:center;gap:5px;flex-wrap:wrap;letter-spacing:-.01em;}
+.road-title .status-pill{font-size:9.5px;padding:2px 7px;}
+.road-desc{margin:0;font-size:12px;color:var(--ink-2);line-height:1.55;}
+.road-cat{display:inline-block;margin-top:6px;font-size:10.5px;font-weight:700;color:var(--ink-3);background:var(--surface-2);border:1px solid var(--line);padding:2px 7px;border-radius:7px;}
+
+/* ===== DB panel ===== */
+.db-panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:20px;box-shadow:var(--shadow-sm);margin-bottom:14px;}
+@media(min-width:820px){.db-panel{padding:26px 28px;}}
+.db-head{display:flex;align-items:flex-start;gap:13px;margin-bottom:12px;}
+.db-ico{width:46px;height:46px;border-radius:15px;background:linear-gradient(135deg,#123B4E,#0E8884);color:#F3D795;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 10px 20px -10px rgba(14,94,99,.6);}
+.db-ico .glyph{width:22px;height:22px;}
+.db-title{font-family:var(--font-display);font-size:20px;font-weight:700;margin:0 0 4px;letter-spacing:-.02em;}
+.db-sub{font-size:13px;color:var(--ink-2);line-height:1.65;margin:0;}
+.db-sub code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;background:var(--surface-2);border:1px solid var(--line);border-radius:6px;padding:1px 5px;color:var(--teal-strong);}
+.table-wrap{overflow-x:auto;margin:12px 0;border:1px solid var(--line);border-radius:14px;}
+.db-table{width:100%;border-collapse:collapse;font-size:12.5px;min-width:720px;}
+.db-table th,.db-table td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;}
+.db-table th{background:var(--surface-2);color:var(--ink-2);font-size:11px;font-weight:800;letter-spacing:.04em;white-space:nowrap;}
+.db-table tr:last-child td{border-bottom:none;}
+.db-table code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11.5px;background:var(--surface-2);border:1px solid var(--line);border-radius:6px;padding:1px 5px;white-space:nowrap;color:var(--teal-strong);}
+.db-table td small{display:block;color:var(--ink-3);margin-top:3px;line-height:1.45;}
+.db-flow-title{font-size:13px;font-weight:800;margin:16px 0 6px;}
+.sync-flow{display:grid;grid-template-columns:1fr;gap:9px;margin:8px 0;}
+@media(min-width:760px){.sync-flow{grid-template-columns:repeat(4,1fr);}}
+.sync-step{background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:12px 13px;font-size:12px;color:var(--ink-2);line-height:1.55;}
+.sync-step b{display:inline-flex;width:22px;height:22px;border-radius:7px;background:linear-gradient(135deg,#F1D28E,#CFA04C);color:#1E1604;align-items:center;justify-content:center;font-size:11px;margin-bottom:6px;font-weight:800;}
+.sync-step strong{display:block;color:var(--ink);font-size:13px;margin-bottom:2px;}
+.sync-step code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;color:var(--teal-strong);}
+.notice-box{border-radius:14px;padding:11px 14px;font-size:12.5px;line-height:1.6;margin:12px 0;background:var(--gold-soft);border:1px solid rgba(176,129,51,.26);color:var(--gold-strong);}
+.notice-box strong{color:var(--ink);}
+.notice-box.blue{background:var(--azure-soft);border-color:rgba(28,110,156,.22);color:var(--azure);}
+.notice-box.blue strong{color:var(--ink);}
+.notice-box a{color:var(--azure);font-weight:800;}
+.db-live{display:grid;grid-template-columns:1fr;gap:12px;margin-top:14px;}
+@media(min-width:760px){.db-live{grid-template-columns:1.2fr .8fr;align-items:center;}}
+.db-counts{display:flex;flex-wrap:wrap;gap:6px;}
+.db-count{font-size:11.5px;font-weight:700;background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:5px 10px;color:var(--ink-2);}
+.db-count strong{color:var(--gold-strong);}
+.db-live-actions{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end;}
+.db-live-actions .btn{min-height:42px;font-size:12.5px;}
+
+/* ===== Sheet / overlay ===== */
+.overlay{position:fixed;inset:0;background:rgba(5,18,28,.66);backdrop-filter:blur(6px);z-index:200;display:none;align-items:flex-end;justify-content:center;}
+.overlay.open{display:flex;}
+@media(min-width:720px){.overlay{align-items:center;padding:20px;}}
+.sheet{width:100%;max-width:560px;max-height:88vh;overflow-y:auto;background:var(--surface);border-radius:24px 24px 0 0;box-shadow:var(--shadow-lg);padding:22px 20px calc(20px + env(safe-area-inset-bottom));border:1px solid var(--line);}
+@media(min-width:720px){.sheet{border-radius:24px;}}
+.sheet h3{font-family:var(--font-display);font-size:20px;font-weight:700;letter-spacing:-.02em;margin:0 0 8px;}
+.sheet p{font-size:13px;color:var(--ink-2);line-height:1.65;margin:0 0 12px;}
+.install-steps{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:8px;}
+.install-steps li{display:flex;gap:10px;align-items:flex-start;background:var(--surface-2);border:1px solid var(--line);border-radius:13px;padding:11px 12px;font-size:12.5px;color:var(--ink-2);line-height:1.55;}
+.install-steps .step-num{width:24px;height:24px;border-radius:8px;background:linear-gradient(135deg,#123B4E,#0E8884);color:#F3D795;font-size:11.5px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;}
+.install-steps b{display:block;color:var(--ink);font-size:13px;}
+
+/* ===== Footer ===== */
+.site-footer{margin-top:38px;border-top:1px solid var(--line);background:var(--surface-2);padding:28px 0 36px;color:var(--ink-3);font-size:12.5px;line-height:1.7;}
+.footer-brand{font-family:var(--font-display);font-size:17px;font-weight:700;color:var(--ink);margin-bottom:5px;}
+.footer-disclaimer{margin-top:10px;padding:11px 13px;background:var(--surface);border:1px solid var(--line);border-radius:13px;color:var(--ink-2);}
+.footer-links{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;}
+.footer-links a{color:var(--teal-strong);font-weight:700;text-decoration:none;}
+.footer-links a:hover{text-decoration:underline;}
+.footer-link-btn{border:none;background:none;color:var(--teal-strong);font-weight:700;font-size:12.5px;padding:0;text-decoration:underline;}
+
+/* ===== Bottom nav ===== */
+.bottom-nav{position:fixed;left:0;right:0;bottom:0;z-index:70;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(16px);border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom));}
+.nav-inner{max-width:680px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;}
+.nav-btn{min-height:50px;border:none;background:transparent;border-radius:12px;color:var(--ink-3);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10.5px;font-weight:700;position:relative;text-decoration:none;padding:0 2px;text-align:center;}
+.nav-btn .glyph{width:19px;height:19px;}
+.nav-btn.active{color:var(--gold-strong);background:var(--gold-soft);}
+.nav-btn.active svg{color:var(--gold-strong);}
+
+/* ===== Toast ===== */
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(16px);background:#0D2432;color:#F3F8F9;padding:11px 18px;border-radius:999px;font-size:13px;font-weight:600;box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;transition:all .22s ease;z-index:300;max-width:calc(100vw - 32px);text-align:center;border:1px solid rgba(228,189,116,.3);}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+@media(min-width:1020px){
+  body{padding-bottom:0;}
+  .bottom-nav{display:none;}
+  .toast{bottom:28px;}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto;}
+  *{transition:none !important;}
+}
+</style>
+</head>
+<body id="top">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="glyph-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="glyph-star" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8-6.2-3.2-6.2 3.2L7 14.2 2 9.3l6.9-1Z"/></symbol>
+    <symbol id="glyph-map-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="glyph-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7.1-7.1l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7.1 7.1l1.7-1.7"/></symbol>
+    <symbol id="glyph-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M9 22V12h6v10"/></symbol>
+    <symbol id="glyph-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="glyph-flag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22V4M4 4h13l-2 4 2 4H4"/></symbol>
+    <symbol id="glyph-database" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
+    <symbol id="glyph-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/></symbol>
+    <symbol id="glyph-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6M10 14 21 3"/></symbol>
+    <symbol id="glyph-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></symbol>
+    <symbol id="glyph-gift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="5" rx="1.5"/><path d="M5 13v7a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 20v-7M12 8v13.5"/><path d="M12 8C10.5 4.5 6 4 6 6.5S9.5 8 12 8Zm0 0c1.5-3.5 6-4 6-1.5S14.5 8 12 8Z"/></symbol>
+    <symbol id="glyph-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></symbol>
+    <symbol id="glyph-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="glyph-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></symbol>
+  </defs>
+</svg>
+
+<header class="site-header">
+  <div class="wrap">
+    <div class="topbar">
+      <a class="brand" href="#top" aria-label="대한민국 무료 플랫폼 허브 홈">
+        <svg class="brand-logo" viewBox="0 0 40 40" aria-hidden="true">
+          <defs>
+            <linearGradient id="hubMark" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#F3D795"/><stop offset="100%" stop-color="#C08E3A"/></linearGradient>
+            <linearGradient id="hubMark2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5CC5BD"/><stop offset="100%" stop-color="#1C8C8A"/></linearGradient>
+          </defs>
+          <rect width="40" height="40" rx="12" fill="#0B2230" stroke="url(#hubMark)" stroke-width="1.6"/>
+          <path d="M8 30V17.5L20 8l12 9.5V30" fill="none" stroke="url(#hubMark)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+          <path d="M14 30V20h12v10" fill="none" stroke="url(#hubMark2)" stroke-width="2.4" stroke-linejoin="round"/>
+          <circle cx="20" cy="14.2" r="1.8" fill="#F3D795"/>
+        </svg>
+        <span class="brand-title">대한민국 무료 플랫폼 허브</span>
+        <span class="brand-pill">v2.0 라이브</span>
+      </a>
+      <nav class="desktop-nav" aria-label="데스크톱 메뉴">
+        <a class="dnav-btn" href="#apps">앱 5선</a>
+        <a class="dnav-btn" href="#benefits">상호 혜택</a>
+        <a class="dnav-btn" href="#roadmap">로드맵</a>
+        <a class="dnav-btn" href="#db">데이터 설계</a>
+      </nav>
+      <div class="top-actions">
+        <button type="button" class="icon-btn" id="themeToggle" aria-label="다크 모드 전환" title="다크 모드 전환">
+          <svg class="glyph" id="themeIcon"><use href="#glyph-moon"></use></svg>
+        </button>
+        <button type="button" class="install-btn" id="pwaInstallBtn" aria-label="앱 설치 안내">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-download"></use></svg>
+          설치
+        </button>
+        <button type="button" class="share-btn" id="shareAppBtn">공유</button>
+      </div>
+    </div>
+
+    <div class="hub-hero">
+      <div>
+        <div class="hero-eyebrow"><svg class="glyph" aria-hidden="true"><use href="#glyph-star"></use></svg> SUPER APP PORTAL · 포항·경주에서 전국으로</div>
+        <h1 class="hero-title">수수료 0원, 광고비 0원.<br>생활 무료 플랫폼을 <em>한곳에</em>.</h1>
+        <p class="hero-sub">대한민국 무료 플랫폼 허브는 지역 생활 서비스를 한 화면에서 연결하는 무료 슈퍼앱 포털입니다. 지금 라이브로 운영 중인 5개 앱을 상태 그대로 정직하게 안내합니다.</p>
+        <div class="hub-cta-row">
+          <a class="btn btn-gold" href="https://sangjun-park-psj.github.io/iutmaru/" target="_blank" rel="noopener">
+            <svg class="glyph" style="width:16px;height:16px;" aria-hidden="true"><use href="#glyph-home"></use></svg>
+            1위 이웃마루 v2.0 라이브 열기 ↗
+          </a>
+          <a class="btn btn-ghost" href="#apps">앱 5선 상태 보기 ↓</a>
+        </div>
+        <div class="hero-meta">
+          <span>● 라이브 운영 중 5</span>
+          <span>◐ 로드맵 준비 중 15</span>
+          <span>수수료 0원 · 광고비 0원</span>
+        </div>
+      </div>
+      <div class="hub-hero-art" aria-hidden="true">
+        <svg viewBox="0 0 480 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="무료 플랫폼 다섯 가지를 하나로 모은 허브 일러스트">
+          <defs>
+            <linearGradient id="hvGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#F5DC9F"/><stop offset="100%" stop-color="#C08E3A"/></linearGradient>
+            <linearGradient id="hvTeal" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#3FB8B0"/><stop offset="100%" stop-color="#0D6C70"/></linearGradient>
+            <linearGradient id="hvGlass" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="rgba(255,255,255,.22)"/><stop offset="100%" stop-color="rgba(255,255,255,.05)"/></linearGradient>
+            <linearGradient id="hvCenter" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#12404F"/><stop offset="100%" stop-color="#0C2B39"/></linearGradient>
+          </defs>
+          <circle cx="240" cy="150" r="128" fill="none" stroke="url(#hvGold)" stroke-opacity=".38" stroke-width="1.4" stroke-dasharray="2 8"/>
+          <circle cx="240" cy="150" r="92" fill="none" stroke="#6CCFC8" stroke-opacity=".28" stroke-width="1.4"/>
+          <circle cx="240" cy="150" r="150" fill="none" stroke="url(#hvGold)" stroke-opacity=".16" stroke-width="1"/>
+          <path d="M118 82 L210 128 M362 78 L272 126 M136 232 L206 176 M346 226 L274 176" stroke="url(#hvGold)" stroke-opacity=".45" stroke-width="1.4" stroke-dasharray="3 6"/>
+          <!-- side tiles -->
+          <g>
+            <rect x="52" y="52" width="112" height="72" rx="18" fill="url(#hvGlass)" stroke="rgba(255,255,255,.35)"/>
+            <circle cx="80" cy="80" r="11" fill="url(#hvTeal)"/>
+            <rect x="98" y="74" width="48" height="8" rx="4" fill="rgba(255,255,255,.72)"/>
+            <rect x="98" y="88" width="34" height="6" rx="3" fill="rgba(255,255,255,.36)"/>
+            <rect x="70" y="102" width="76" height="6" rx="3" fill="rgba(255,255,255,.28)"/>
+          </g>
+          <g>
+            <rect x="316" y="48" width="112" height="72" rx="18" fill="url(#hvGlass)" stroke="rgba(255,255,255,.35)"/>
+            <circle cx="344" cy="76" r="11" fill="url(#hvGold)"/>
+            <rect x="362" y="70" width="48" height="8" rx="4" fill="rgba(255,255,255,.72)"/>
+            <rect x="362" y="84" width="30" height="6" rx="3" fill="rgba(255,255,255,.36)"/>
+            <rect x="334" y="98" width="76" height="6" rx="3" fill="rgba(255,255,255,.28)"/>
+          </g>
+          <g>
+            <rect x="76" y="206" width="104" height="66" rx="17" fill="url(#hvGlass)" stroke="rgba(255,255,255,.30)"/>
+            <circle cx="102" cy="232" r="10" fill="url(#hvTeal)"/>
+            <rect x="118" y="226" width="46" height="7" rx="3.5" fill="rgba(255,255,255,.68)"/>
+            <rect x="118" y="239" width="30" height="5" rx="2.5" fill="rgba(255,255,255,.34)"/>
+          </g>
+          <g>
+            <rect x="300" y="202" width="104" height="66" rx="17" fill="url(#hvGlass)" stroke="rgba(255,255,255,.30)"/>
+            <circle cx="326" cy="228" r="10" fill="url(#hvGold)"/>
+            <rect x="342" y="222" width="46" height="7" rx="3.5" fill="rgba(255,255,255,.68)"/>
+            <rect x="342" y="235" width="30" height="5" rx="2.5" fill="rgba(255,255,255,.34)"/>
+          </g>
+          <!-- center card -->
+          <g>
+            <rect x="162" y="106" width="156" height="96" rx="24" fill="url(#hvCenter)" stroke="url(#hvGold)" stroke-width="2"/>
+            <rect x="162" y="106" width="156" height="96" rx="24" fill="none" stroke="rgba(255,255,255,.10)" stroke-width="6"/>
+            <path d="M196 180v-34l44-32 44 32v34" fill="none" stroke="url(#hvGold)" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+            <path d="M220 180v-24h40v24" fill="none" stroke="#5CC5BD" stroke-width="4" stroke-linejoin="round"/>
+            <circle cx="240" cy="136" r="5" fill="#F3D795"/>
+            <rect x="196" y="188" width="88" height="0" rx="0" fill="none"/>
+          </g>
+          <circle cx="92" cy="150" r="3" fill="#F3D795"/>
+          <circle cx="404" cy="146" r="3" fill="#F3D795"/>
+          <circle cx="248" cy="34" r="2.5" fill="#8FDDD6"/>
+          <path d="M432 180l4 9 9 4-9 4-4 9-4-9-9-4 9-4Z" fill="#F3D795" opacity=".8"/>
+          <path d="M52 152l3 7 7 3-7 3-3 7-3-7-7-3 7-3Z" fill="#8FDDD6" opacity=".8"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="stat-row" aria-label="서비스 현황 요약">
+    <div class="stat-card">
+      <div class="stat-kicker">LIVE NOW</div>
+      <div class="stat-num live">5개</div>
+      <div class="stat-label">라이브 운영 중 · 이웃마루, 미식한바퀴, 바로숙박 0%, 지원금레이더, 안심메디 24</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-kicker">ROADMAP</div>
+      <div class="stat-num gold">15개</div>
+      <div class="stat-label">6~20위 로드맵 · 다음 무료 플랫폼 준비 중</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-kicker">FEE ZERO</div>
+      <div class="stat-num teal">0원</div>
+      <div class="stat-label">입점·거래 수수료 0원 · 광고비 0원</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-kicker">COVERAGE</div>
+      <div class="stat-num">51개</div>
+      <div class="stat-label">포항·경주 전 읍·면·동 동네생활 커버</div>
+    </div>
+  </div>
+
+  <!-- ============ APPS ============ -->
+  <section id="apps" class="hub-anchor" aria-label="1~5위 무료 웹 앱">
+    <div class="section-head">
+      <div>
+        <span class="section-kicker">Apps · 1위 ~ 5위</span>
+        <h2 class="section-title">지금 상태 그대로, 무료 웹 앱 5선</h2>
+      </div>
+      <span class="section-note">모두 독립 실행형 · 설치 없이 무료</span>
+    </div>
+    <p class="section-lead">1~5위 앱 5개가 모두 <strong>라이브 운영 중</strong>입니다. 카드를 누르면 실제 주소로 연결되며, 6~20위 로드맵은 아직 준비 중입니다.</p>
+    <div class="legend" aria-label="상태 범례">
+      <span><i class="dot live"></i> 라이브 운영 중 — 실제 주소로 연결</span>
+      <span><i class="dot preview"></i> 준비 중 — 6~20위 로드맵</span>
+    </div>
+
+    <div class="apps-grid">
+      <!-- 1위 -->
+      <article class="app-card featured is-live" id="app-1">
+        <div class="app-side">
+        <div class="app-top">
+          <div class="app-rank r1"><small>RANK</small><b>1</b></div>
+          <div class="app-head">
+            <h3 class="app-title">이웃마루 <span class="ver">v2.0</span></h3>
+            <div class="app-tagline">포항·경주 특화 무료 직거래·동네생활</div>
+          </div>
+        </div>
+        <div class="app-badge-row">
+          <span class="status-pill live"><i class="dot"></i>라이브 운영 중</span>
+          <span class="status-pill muted">예시 데이터 시연</span>
+          <span class="status-pill muted">설치형 웹앱(PWA) · 로컬 저장</span>
+        </div>
+        </div>
+        <div class="app-body">
+          <p class="app-desc">포항·경주 51개 전 읍·면·동의 중고·무료나눔(매너온도), 동네생활 게시판(질문·맛집·모임·분실·소식), 동네가게(마초마린 카페 인증), 내 활동 글쓰기·찜까지 한곳에. v2.0은 안전거래 체크리스트와 원탭 연동 칩, 설치형 웹앱(PWA)을 더했습니다.</p>
+          <div class="app-features">
+            <span class="mini-tag">#중고·나눔</span><span class="mini-tag">#동네생활</span><span class="mini-tag">#동네가게</span><span class="mini-tag">#매너온도</span><span class="mini-tag">#안전거래</span>
+          </div>
+          <div class="app-note live">v2.0 업그레이드를 마치고 실제 주소에서 운영 중인 버전입니다.</div>
+          <div class="app-actions">
+            <a class="btn btn-live wide" href="https://sangjun-park-psj.github.io/iutmaru/" target="_blank" rel="noopener">이웃마루 v2.0 라이브 열기 ↗</a>
+            <a class="btn btn-soft" href="#benefits">마초마린 카페 혜택 보기</a>
+          </div>
+          <div class="app-live-url">라이브 주소 · <code>sangjun-park-psj.github.io/iutmaru/</code></div>
+        </div>
+      </article>
+
+      <!-- 2위 -->
+      <article class="app-card is-live span3" id="app-2">
+        <div class="app-top">
+          <div class="app-rank r2"><small>RANK</small><b>2</b></div>
+          <div class="app-head">
+            <h3 class="app-title">미식한바퀴 <span class="ver">v3.0</span></h3>
+            <div class="app-tagline">전국 맛집·핫플·명소 &amp; 여행 코스</div>
+          </div>
+        </div>
+        <div class="app-badge-row">
+          <span class="status-pill live"><i class="dot"></i>라이브 운영 중</span>
+          <span class="status-pill muted">전국 맛집·여행 코스</span>
+        </div>
+        <div class="app-body">
+          <p class="app-desc">마초마린 카페가 대표 대문으로 걸린 전국 맛집·핫플·명소 가이드. 32곳 전국 스팟과 7개 추천 여행 코스를 지역별로 둘러볼 수 있습니다.</p>
+          <div class="app-features">
+            <span class="mini-tag">#전국맛집</span><span class="mini-tag">#핫플</span><span class="mini-tag">#여행코스</span><span class="mini-tag">#마초마린</span>
+          </div>
+          <div class="app-note live">v3.0 리브랜딩까지 마치고 실제 주소에서 운영 중인 버전입니다.</div>
+          <div class="app-actions">
+            <a class="btn btn-live wide" href="https://sangjun-park-psj.github.io/misik-hanbakwi/" target="_blank" rel="noopener">미식한바퀴 v3.0 라이브 열기 ↗</a>
+          </div>
+          <div class="app-live-url">라이브 주소 · <code>sangjun-park-psj.github.io/misik-hanbakwi/</code></div>
+        </div>
+      </article>
+
+      <!-- 3위 -->
+      <article class="app-card is-live span3" id="app-3">
+        <div class="app-top">
+          <div class="app-rank r3"><small>RANK</small><b>3</b></div>
+          <div class="app-head">
+            <h3 class="app-title">바로숙박 0% <span class="ver">v2.1</span></h3>
+            <div class="app-tagline">수수료 0% 직거래 숙박 · 경주 보문채펜션</div>
+          </div>
+        </div>
+        <div class="app-badge-row">
+          <span class="status-pill live"><i class="dot"></i>라이브 운영 중</span>
+          <span class="status-pill muted">수수료 0% 직거래 숙박</span>
+        </div>
+        <div class="app-body">
+          <p class="app-desc">중개 수수료 0%로 사장님과 여행자를 바로 연결하는 직거래 숙박. 통합 검색, 3개월 예약 달력, 15% 수수료 비교, 무료 등록까지 v2.1 기능을 담았습니다.</p>
+          <div class="app-features">
+            <span class="mini-tag">#직거래숙박</span><span class="mini-tag">#수수료0%</span><span class="mini-tag">#보문채펜션</span><span class="mini-tag">#예약달력</span>
+          </div>
+          <div class="app-note live">v2.1 업그레이드·배포본이 실제 주소에서 운영 중입니다.</div>
+          <div class="app-actions">
+            <a class="btn btn-live wide" href="https://sangjun-park-psj.github.io/barosukbak/" target="_blank" rel="noopener">바로숙박 0% v2.1 라이브 열기 ↗</a>
+          </div>
+          <div class="app-live-url">라이브 주소 · <code>sangjun-park-psj.github.io/barosukbak/</code></div>
+        </div>
+      </article>
+
+      <!-- 4위 -->
+      <article class="app-card is-live span3" id="app-4">
+        <div class="app-top">
+          <div class="app-rank r4"><small>RANK</small><b>4</b></div>
+          <div class="app-head">
+            <h3 class="app-title">지원금레이더 <span class="ver">v2.0</span></h3>
+            <div class="app-tagline">정부·소상공인 지원사업 매칭</div>
+          </div>
+        </div>
+        <div class="app-badge-row">
+          <span class="status-pill live"><i class="dot"></i>라이브 운영 중</span>
+          <span class="status-pill muted">안내 예시 데이터</span>
+        </div>
+        <div class="app-body">
+          <p class="app-desc">대상 유형·지역·관심 분야를 고르면 맞는 지원사업을 매칭. 기업마당·소상공인24·보조금24·정부24·복지로·K-Startup 공식 포털 바로가기와 마감 체크리스트·메모를 제공합니다.</p>
+          <div class="app-features">
+            <span class="mini-tag">#지원금매칭</span><span class="mini-tag">#소상공인</span><span class="mini-tag">#공식포털</span><span class="mini-tag">#마감체크</span>
+          </div>
+          <div class="app-note live">v2.0 업그레이드를 마치고 실제 주소에서 운영 중인 버전입니다.</div>
+          <div class="app-actions">
+            <a class="btn btn-live wide" href="https://sangjun-park-psj.github.io/grants-radar/" target="_blank" rel="noopener">지원금레이더 v2.0 라이브 열기 ↗</a>
+          </div>
+          <div class="app-live-url">라이브 주소 · <code>sangjun-park-psj.github.io/grants-radar/</code></div>
+        </div>
+      </article>
+
+      <!-- 5위 -->
+      <article class="app-card is-live span3" id="app-5">
+        <div class="app-top">
+          <div class="app-rank r5"><small>RANK</small><b>5</b></div>
+          <div class="app-head">
+            <h3 class="app-title">안심메디 24 <span class="ver">v2.0</span></h3>
+            <div class="app-tagline">야간·휴일 병원·약국 안내</div>
+          </div>
+        </div>
+        <div class="app-badge-row">
+          <span class="status-pill live"><i class="dot"></i>라이브 운영 중</span>
+          <span class="status-pill muted">예시 안내 데이터</span>
+        </div>
+        <div class="app-body">
+          <p class="app-desc">밤·휴일 진료 병원과 당번약국을 상황별로 찾기. 119·129·응급의료포털 E-Gen·휴일지킴이약국 바로 연결, 상비약 체크리스트와 응급 가이드까지.</p>
+          <div class="app-features">
+            <span class="mini-tag">#야간진료</span><span class="mini-tag">#당번약국</span><span class="mini-tag">#119·129</span><span class="mini-tag">#상비약</span>
+          </div>
+          <div class="app-note live">v2.0 업그레이드를 마치고 실제 주소에서 운영 중인 버전입니다.</div>
+          <div class="app-actions">
+            <a class="btn btn-live wide" href="https://sangjun-park-psj.github.io/ansim-medi/" target="_blank" rel="noopener">안심메디 24 v2.0 라이브 열기 ↗</a>
+          </div>
+          <div class="app-live-url">라이브 주소 · <code>sangjun-park-psj.github.io/ansim-medi/</code></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ BENEFITS (mini highlight) ============ -->
+  <section id="benefits" class="hub-anchor" aria-label="마초마린 카페와 경주 보문채펜션 상호 혜택">
+    <div class="section-head">
+      <div>
+        <span class="section-kicker">Partner Benefit</span>
+        <h2 class="section-title">마초마린 카페 × 경주 보문채펜션 상호 혜택</h2>
+      </div>
+      <span class="section-note">공개 안내 기준 · 방문 전 확인</span>
+    </div>
+    <div class="benefit-card">
+      <div class="benefit-head">
+        <div class="benefit-partners">
+          <span class="partner-chip"><span class="partner-mark mm">M</span>마초마린 카페</span>
+          <span class="partner-x">×</span>
+          <span class="partner-chip"><span class="partner-mark bm">보</span>경주 보문채펜션</span>
+        </div>
+        <span class="benefit-kicker">상호 혜택 2장</span>
+      </div>
+      <div class="benefit-grid">
+        <div class="benefit-tile">
+          <span class="benefit-tag gold">현금 영수증</span>
+          <span class="benefit-when">5만 원 이상 현금 결제 영수증 지참 시</span>
+          <span class="benefit-main">경주 보문채펜션 <em>30% 할인권</em></span>
+          <span class="benefit-until">2027.06.30까지</span>
+          <span class="benefit-desc">마초마린 카페에서 5만 원 이상 현금으로 결제하고 받은 영수증을 보문채펜션 현금 결제 시 제시하면 30% 할인권을 드립니다.</span>
+        </div>
+        <div class="benefit-tile">
+          <span class="benefit-tag">수험표 지참</span>
+          <span class="benefit-when">수험표를 지참하고 방문 시</span>
+          <span class="benefit-main">음료 <em>1잔 무료</em></span>
+          <span class="benefit-until">2026.12.31까지</span>
+          <span class="benefit-desc">마초마린 카페에서 수험표를 보여 주시면 음료 1잔을 무료로 드립니다.</span>
+        </div>
+      </div>
+      <div class="benefit-foot">
+        <div class="benefit-loc">마초마린 카페 · 경북 포항시 북구 흥해읍 이인로20번길 6-7 · 수~월 09:00~22:00 (브런치 11:00부터 · 매주 화요일 휴무)</div>
+        <a class="btn btn-soft" href="https://place.map.kakao.com/791428211" target="_blank" rel="noopener">
+          <svg class="glyph" style="width:15px;height:15px;" aria-hidden="true"><use href="#glyph-map-pin"></use></svg>
+          카카오맵
+        </a>
+        <a class="btn btn-soft" href="https://machomarine-pohang.blogspot.com/" target="_blank" rel="noopener">
+          <svg class="glyph" style="width:15px;height:15px;" aria-hidden="true"><use href="#glyph-link"></use></svg>
+          공식 블로그
+        </a>
+        <a class="btn btn-primary" href="https://sangjun-park-psj.github.io/barosukbak/" target="_blank" rel="noopener">
+          <svg class="glyph" style="width:15px;height:15px;" aria-hidden="true"><use href="#glyph-external"></use></svg>
+          보문채펜션 · 바로숙박 0%
+        </a>
+      </div>
+      <p class="benefit-caution">※ 위 혜택은 공개된 안내 기준이며, 영업시간·혜택 내용은 매장 사정에 따라 변동될 수 있습니다. 방문 전 카카오맵·공식 블로그에서 최신 안내를 확인해 주세요.</p>
+    </div>
+  </section>
+
+  <!-- ============ ROADMAP ============ -->
+  <section id="roadmap" class="hub-anchor" aria-label="6~20위 로드맵">
+    <div class="section-head">
+      <div>
+        <span class="section-kicker">Roadmap · 6위 ~ 20위</span>
+        <h2 class="section-title">다음 무료 플랫폼 로드맵</h2>
+      </div>
+      <span class="section-note">준비 중 · 아이디어 단계</span>
+    </div>
+    <p class="section-lead">포항·경주에서 검증한 수수료 0원·광고비 0원 모델을 전국 생활 영역으로 넓혀 갑니다. 아래 6~20위는 아직 제작 전인 <strong>로드맵 아이디어</strong>입니다.</p>
+    <div class="roadmap-grid" id="roadmapGrid"></div>
+  </section>
+
+  <!-- ============ DB DESIGN ============ -->
+  <section id="db" class="hub-anchor" aria-label="통합 데이터 및 구글 드라이브 DB 설계">
+    <div class="section-head">
+      <div>
+        <span class="section-kicker">Data &amp; Backup</span>
+        <h2 class="section-title">통합 데이터 &amp; 백업 설계</h2>
+      </div>
+      <span class="section-note">localStorage → JSON 백업 → Sheets / Drive 설계</span>
+    </div>
+    <div class="db-panel">
+      <div class="db-head">
+        <div class="db-ico"><svg class="glyph" aria-hidden="true"><use href="#glyph-database"></use></svg></div>
+        <div>
+          <h3 class="db-title">한 줄 설계 요약</h3>
+          <p class="db-sub">모든 앱은 <code>접두어_&lt;id&gt;</code> 규칙의 <strong>키별 localStorage JSON</strong>에 저장합니다. 이 구조는 그대로 <strong>Google Sheets의 행</strong>과 <strong>Google Drive의 JSON 파일 1개</strong>에 1:1로 옮겨 담을 수 있어, 나중에 중앙 데이터베이스·공동 편집·백업으로 매끄럽게 확장됩니다.</p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="db-table">
+          <thead>
+            <tr><th>순위 · 앱</th><th>localStorage 키 (현재)</th><th>Google Sheets 탭</th><th>Google Drive JSON 경로 (설계)</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1위 이웃마루 v2.0</strong><small>라이브 운영 중</small></td>
+              <td><code>dn_item_&lt;id&gt;</code><br><code>dn_post_&lt;id&gt;</code><br><code>dn_fav_&lt;id&gt;</code><br><code>dn_plike_&lt;id&gt;</code></td>
+              <td>나눔목록<br>동네생활<br>찜·공감</td>
+              <td><code>korea-free-hub-db/dongnaenanoom/items/*.json</code><br><code>korea-free-hub-db/dongnaenanoom/posts/*.json</code><br><code>korea-free-hub-db/dongnaenanoom/favs/*.json</code></td>
+            </tr>
+            <tr>
+              <td><strong>2위 미식한바퀴 v3.0</strong><small>라이브 운영 중</small></td>
+              <td><code>mj365_fav_&lt;id&gt;</code><br><code>mj365_done_&lt;id&gt;</code><br><code>mj365_custom_&lt;id&gt;</code></td>
+              <td>맛집_찜<br>방문완료<br>사용자등록</td>
+              <td><code>korea-free-hub-db/matjido365/favs/*.json</code><br><code>korea-free-hub-db/matjido365/done/*.json</code><br><code>korea-free-hub-db/matjido365/custom/*.json</code></td>
+            </tr>
+            <tr>
+              <td><strong>3위 바로숙박 0% v2.1</strong><small>라이브 운영 중</small></td>
+              <td><code>stay_fav_&lt;id&gt;</code><br><code>stay_custom_&lt;id&gt;</code><br><code>stay_inq_&lt;id&gt;</code></td>
+              <td>숙소_찜<br>등록숙소<br>문의내역</td>
+              <td><code>korea-free-hub-db/barosookbak/favs/*.json</code><br><code>korea-free-hub-db/barosookbak/stays/*.json</code><br><code>korea-free-hub-db/barosookbak/inquiries/*.json</code></td>
+            </tr>
+            <tr>
+              <td><strong>4위 지원금레이더 v2.0</strong><small>라이브 운영 중</small></td>
+              <td><code>jr_fav_&lt;id&gt;</code><br><code>jr_check_&lt;id&gt;_&lt;n&gt;</code><br><code>jr_memo_&lt;id&gt;</code></td>
+              <td>관심공고<br>체크리스트<br>마감메모</td>
+              <td><code>korea-free-hub-db/jiwonradar/favs/*.json</code><br><code>korea-free-hub-db/jiwonradar/checks/*.json</code><br><code>korea-free-hub-db/jiwonradar/memos/*.json</code></td>
+            </tr>
+            <tr>
+              <td><strong>5위 안심메디 24 v2.0</strong><small>라이브 운영 중</small></td>
+              <td><code>am_fav_&lt;id&gt;</code><br><code>am_memo_&lt;id&gt;</code></td>
+              <td>즐겨찾기<br>상비약·응급메모</td>
+              <td><code>korea-free-hub-db/ansimmedi24/favs/*.json</code><br><code>korea-free-hub-db/ansimmedi24/memos/*.json</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="db-flow-title">동기화 흐름 (4단계)</div>
+      <div class="sync-flow">
+        <div class="sync-step"><b>1</b><strong>로컬 저장</strong>각 앱이 키별 localStorage에 즉시 저장 (오프라인에서도 동작)</div>
+        <div class="sync-step"><b>2</b><strong>JSON 내보내기</strong>허브의 '내 데이터 JSON 내보내기'로 5개 앱 데이터를 한 파일로 백업</div>
+        <div class="sync-step"><b>3</b><strong>Drive 폴더 동기화</strong>JSON을 Google Drive <code>korea-free-hub-db/</code> 폴더에 업로드 (추후 Apps Script 자동화)</div>
+        <div class="sync-step"><b>4</b><strong>Sheets에서 집계</strong>Google Sheets 탭별로 행 추가·현황 집계·공유 대시보드 운영</div>
+      </div>
+
+      <div class="notice-box blue">
+        <strong>현재 상태:</strong> 이 허브는 <code>HUB_CONFIG.mode = 'local'</code>로 동작합니다. 브라우저 localStorage 저장과 JSON 내보내기만 실제로 동작하며, 허브 자체는 사용자 데이터를 어디로도 전송하지 않습니다. 방문 통계는 공통 트래커(<code>/shared/db-tracker.js</code>)가 익명 페이지뷰·클릭만 집계합니다. 3~4단계(Google Drive·Sheets 자동 동기화)는 설계 예정으로 아직 구현되지 않았습니다. 전체 스키마 문서는 <a href="db-schema.json" target="_blank" rel="noopener">db-schema.json</a>에 정리되어 있습니다.
+      </div>
+
+      <div class="db-live">
+        <div>
+          <div style="font-size:12.5px;font-weight:800;color:var(--ink-2);margin-bottom:6px;">이 브라우저에 저장된 데이터 현황 (실시간)</div>
+          <div class="db-counts" id="dbCounts"></div>
+        </div>
+        <div class="db-live-actions">
+          <button type="button" class="btn btn-primary" id="exportJsonBtn">
+            <svg class="glyph" style="width:16px;height:16px;" aria-hidden="true"><use href="#glyph-download"></use></svg>
+            내 데이터 JSON 내보내기
+          </button>
+          <a class="btn btn-soft" href="db-schema.json" target="_blank" rel="noopener">
+            <svg class="glyph" style="width:16px;height:16px;" aria-hidden="true"><use href="#glyph-file"></use></svg>
+            스키마 보기
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-brand">대한민국 무료 플랫폼 허브 · v2.0 라이브</div>
+    <div>수수료 0원·광고비 0원, 누구나 무료로 쓰는 대한민국 생활 웹 플랫폼 모음 (독립 웹 앱 · 로컬 저장 기반 무료 안내 서비스)</div>
+    <div class="footer-disclaimer">
+      ※ 안내: 1~5위 앱의 기본 물건·맛집·숙소·지원사업·병원 정보는 각 앱 화면에 표시된 대로 기능 소개용 <strong>예시 데이터</strong>이며 실제 거래·예약·공고·진료 정보가 아닙니다(마초마린 카페·경주 보문채펜션 혜택은 공개 안내 기준). 1위 이웃마루 v2.0·2위 미식한바퀴 v3.0·3위 바로숙박 0% v2.1·4위 지원금레이더 v2.0·5위 안심메디 24 v2.0은 모두 현재 라이브 운영 중인 버전입니다. 실제 예약·신청·방문 전 각 공식 포털과 기관에서 최신 정보를 꼭 확인해 주세요.
+    </div>
+    <div class="footer-links" aria-label="앱 바로가기">
+      <a href="https://sangjun-park-psj.github.io/iutmaru/" target="_blank" rel="noopener">1위 이웃마루 v2.0 라이브 ↗</a>
+      <a href="https://sangjun-park-psj.github.io/misik-hanbakwi/" target="_blank" rel="noopener">2위 미식한바퀴 v3.0 라이브 ↗</a>
+      <a href="https://sangjun-park-psj.github.io/barosukbak/" target="_blank" rel="noopener">3위 바로숙박 0% v2.1 라이브 ↗</a>
+      <a href="https://sangjun-park-psj.github.io/grants-radar/" target="_blank" rel="noopener">4위 지원금레이더 v2.0 라이브 ↗</a>
+      <a href="https://sangjun-park-psj.github.io/ansim-medi/" target="_blank" rel="noopener">5위 안심메디 24 v2.0 라이브 ↗</a>
+      <a href="db-schema.json" target="_blank" rel="noopener">db-schema.json</a>
+      <button type="button" class="footer-link-btn" id="shareAppBtn2">공유하기</button>
+    </div>
+  </div>
+</footer>
+
+<nav class="bottom-nav" aria-label="주요 메뉴">
+  <div class="nav-inner">
+    <a class="nav-btn active" href="#top" data-nav="top">
+      <svg class="glyph" aria-hidden="true"><use href="#glyph-home"></use></svg>
+      <span>홈</span>
+    </a>
+    <a class="nav-btn" href="#apps" data-nav="apps">
+      <svg class="glyph" aria-hidden="true"><use href="#glyph-grid"></use></svg>
+      <span>앱 5선</span>
+    </a>
+    <a class="nav-btn" href="#benefits" data-nav="benefits">
+      <svg class="glyph" aria-hidden="true"><use href="#glyph-gift"></use></svg>
+      <span>상호 혜택</span>
+    </a>
+    <a class="nav-btn" href="#roadmap" data-nav="roadmap">
+      <svg class="glyph" aria-hidden="true"><use href="#glyph-flag"></use></svg>
+      <span>로드맵</span>
+    </a>
+    <a class="nav-btn" href="#db" data-nav="db">
+      <svg class="glyph" aria-hidden="true"><use href="#glyph-database"></use></svg>
+      <span>데이터</span>
+    </a>
+  </div>
+</nav>
+
+<!-- PWA INSTALL GUIDE -->
+<div class="overlay" id="installOverlay" role="dialog" aria-modal="true" aria-labelledby="installTitle">
+  <div class="sheet">
+    <h3 id="installTitle">홈 화면에 앱처럼 설치하기</h3>
+    <p>대한민국 무료 플랫폼 허브는 설치형 웹앱(PWA)입니다. 위 <strong>설치</strong> 버튼을 누르면 브라우저가 지원하는 경우 설치 창이 바로 뜨고, 그렇지 않으면 아래 방법으로 홈 화면에 추가할 수 있습니다.</p>
+    <ol class="install-steps">
+      <li><span class="step-num">1</span><div><b>Android · Chrome</b>주소창 오른쪽 메뉴(⋮) → <strong>앱 설치</strong> 또는 <strong>홈 화면에 추가</strong></div></li>
+      <li><span class="step-num">2</span><div><b>iPhone · Safari</b>하단 공유 버튼 → <strong>홈 화면에 추가</strong></div></li>
+      <li><span class="step-num">3</span><div><b>PC · Chrome · Edge</b>주소창 오른쪽 설치 아이콘 또는 메뉴 → <strong>앱 설치</strong></div></li>
+    </ol>
+    <p style="font-size:12px;color:var(--ink-3);">※ Android Chrome에서는 오른쪽 위 메뉴(⋮) → <strong>앱 설치</strong>(또는 홈 화면에 추가)로, iPhone Safari에서는 공유 버튼 → 홈 화면에 추가로 설치합니다. 한 번 설치하면 홈 화면 아이콘으로 바로 열립니다.</p>
+    <button type="button" class="btn btn-primary btn-block" id="closeInstallBtn">확인</button>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+/* ==========================================================================
+   대한민국 무료 플랫폼 허브 v2.0 — 라이브 (로컬 저장 기반 무료 슈퍼앱 포털)
+   · 사용자 데이터는 이 브라우저(localStorage)에만 저장 · 허브 자체의 서버 전송 없음
+   · 방문 통계는 공통 트래커(/shared/db-tracker.js)가 익명 페이지뷰·클릭만 집계
+   ========================================================================== */
+const HUB_CONFIG = Object.freeze({
+  appName: "대한민국 무료 플랫폼 허브",
+  version: "2.0.0",
+  mode: "local",                  // 'local' | 'remote_ready' (현재는 로컬 저장 전용)
+  networkEnabled: false,          // 허브 어댑터는 외부로 데이터를 보내지 않습니다(통계는 공통 트래커가 별도 처리).
+  liveApps: Object.freeze({
+    iutmaru: "https://sangjun-park-psj.github.io/iutmaru/",
+    matjido365: "https://sangjun-park-psj.github.io/misik-hanbakwi/",
+    barosookbak: "https://sangjun-park-psj.github.io/barosukbak/",
+    grantsRadar: "https://sangjun-park-psj.github.io/grants-radar/",
+    ansimMedi: "https://sangjun-park-psj.github.io/ansim-medi/"
+  }),
+  firebase: Object.freeze({
+    enabled: false,               // 실서비스 전환 전에는 반드시 false 유지
+    projectId: null,              // 배포 후 별도 설정으로 주입 예정
+    collections: Object.freeze({ backups: "backups", hubSettings: "hubSettings" })
+    /* 실서비스 전환 시 예시(현재 코드에서는 호출하지 않음):
+       import { getFirestore, collection, addDoc } from "firebase/firestore";
+       await addDoc(collection(getFirestore(app), HUB_CONFIG.firebase.collections.backups), payload);
+    */
+  })
+});
+
+/* 저장 어댑터 — 이 허브에서는 localStorage(실패 시 메모리)만 사용 */
+const HubStore = (() => {
+  const mem = new Map();
+  let lsOK = true;
+  try { localStorage.setItem("__hub_probe__", "1"); localStorage.removeItem("__hub_probe__"); } catch (e) { lsOK = false; }
+  function get(k) { return lsOK ? localStorage.getItem(k) : (mem.has(k) ? mem.get(k) : null); }
+  function set(k, v) { if (lsOK) { try { localStorage.setItem(k, v); } catch (e) { mem.set(k, v); } } else mem.set(k, v); }
+  function remove(k) { if (lsOK) localStorage.removeItem(k); else mem.delete(k); }
+  function keys() {
+    const out = [];
+    if (lsOK) { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k) out.push(k); } }
+    else { for (const k of mem.keys()) out.push(k); }
+    return out;
+  }
+  return {
+    mode: HUB_CONFIG.mode,
+    get, set, remove, keys,
+    /* 실서비스 전환 준비용 비동기 래퍼 — 지금은 로컬에서만 동작 */
+    async saveBackup(payload) {
+      if (HUB_CONFIG.mode === "remote_ready" && HUB_CONFIG.firebase.enabled) {
+        /* remote_ready: await addDoc(collection(db, 'backups'), payload); */
+      }
+      return { ok: true, transport: "local" };
+    },
+    push() { return { ok: true, skipped: true, reason: "로컬 저장 전용 — 서버 전송 없음" }; }
+  };
+})();
+
+const ROADMAP = [
+  { rank: 6, title: "우리동네 소식통", desc: "동네 공지·축제·행사·휴무 소식을 이웃이 공유하는 생활 알림판.", cat: "동네생활" },
+  { rank: 7, title: "알바·단기일자리 0원", desc: "수수료 0원으로 동네 단기 일자리와 지원자를 바로 연결해요.", cat: "일자리" },
+  { rank: 8, title: "반려동물 동반 지도", desc: "반려견·반려묘와 갈 수 있는 카페·숙소·산책 코스를 모아 보여줘요.", cat: "반려동물" },
+  { rank: 9, title: "전국 축제·행사 캘린더", desc: "지역 축제와 문화 행사 일정을 한눈에 보고 여행 계획을 세워요.", cat: "여가·문화" },
+  { rank: 10, title: "중고차 직거래 0%", desc: "수수료 0원으로 중고차 매물과 구매자를 직접 연결하는 장터.", cat: "자동차" },
+  { rank: 11, title: "분리수거·재활용 지도", desc: "동네별 분리수거 요일과 재활용 수거함 위치를 안내해요.", cat: "생활정보" },
+  { rank: 12, title: "무료 법률·세무 상담 안내", desc: "마을 변호사·세무 상담 창구와 무료 상담 일정을 정리해요.", cat: "생활정보" },
+  { rank: 13, title: "무료 와이파이·충전소 지도", desc: "공공 와이파이와 무료 충전 스테이션을 지도에서 찾아요.", cat: "생활편의" },
+  { rank: 14, title: "시니어 디지털 배움터", desc: "스마트폰·키오스크 사용법을 배울 수 있는 무료 교육 기관 지도.", cat: "교육" },
+  { rank: 15, title: "지역 농산물 직거래 0%", desc: "포항·경주 농가와 소비자를 직접 이어 주는 수수료 0원 장터.", cat: "농산물" },
+  { rank: 16, title: "캠핑·차박 명소 지도", desc: "예약 없이 즐길 수 있는 캠핑장과 야영지 정보를 지역별로.", cat: "여행" },
+  { rank: 17, title: "공공도서관·문화강좌 모아", desc: "전국 공공도서관 프로그램과 무료 문화강좌를 한곳에 모아요.", cat: "교육·문화" },
+  { rank: 18, title: "전국 무료 체육시설 지도", desc: "무료로 이용할 수 있는 체육관·운동장을 동네별로 안내해요.", cat: "건강" },
+  { rank: 19, title: "우리동네 재능나눔", desc: "재능을 가진 이웃과 배우고 싶은 이웃을 무료로 이어 주는 강좌.", cat: "커뮤니티" },
+  { rank: 20, title: "전국 야경·일출 명소", desc: "포항 영일대 일출부터 전국 야경 스팟까지 타이밍 가이드.", cat: "여행·명소" }
+];
+
+const DB_PREFIX = {
+  dongnaenanoom: ["dn_item_", "dn_post_", "dn_fav_", "dn_plike_"],
+  matjido365: ["mj365_fav_", "mj365_done_", "mj365_custom_"],
+  barosookbak: ["stay_fav_", "stay_custom_", "stay_inq_"],
+  jiwonradar: ["jr_fav_", "jr_check_", "jr_memo_"],
+  ansimmedi24: ["am_fav_", "am_memo_"]
+};
+const DB_LABEL = {
+  dongnaenanoom: "1위 이웃마루",
+  matjido365: "2위 미식한바퀴",
+  barosookbak: "3위 바로숙박",
+  jiwonradar: "4위 지원금레이더",
+  ansimmedi24: "5위 안심메디 24"
+};
+
+function esc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => el.classList.remove("show"), 2300);
+}
+
+function renderRoadmap() {
+  document.getElementById("roadmapGrid").innerHTML = ROADMAP.map(r => `
+    <div class="road-card">
+      <div class="road-num">${r.rank}</div>
+      <div class="road-main">
+        <h3 class="road-title">${esc(r.title)} <span class="status-pill muted">준비 중</span></h3>
+        <p class="road-desc">${esc(r.desc)}</p>
+        <span class="road-cat">${esc(r.cat)}</span>
+      </div>
+    </div>`).join("");
+}
+
+function readAppData(app) {
+  const out = {};
+  const prefixes = DB_PREFIX[app];
+  HubStore.keys().forEach(k => {
+    if (!k) return;
+    if (prefixes.some(p => k.startsWith(p))) out[k] = HubStore.get(k);
+  });
+  return out;
+}
+
+function renderDbCounts() {
+  const wrap = document.getElementById("dbCounts");
+  wrap.innerHTML = Object.keys(DB_PREFIX).map(app => {
+    const n = Object.keys(readAppData(app)).length;
+    return `<span class="db-count">${esc(DB_LABEL[app])} <strong>${n}</strong>건</span>`;
+  }).join("");
+}
+
+function exportAllJson() {
+  const data = {
+    exportedAt: new Date().toISOString(),
+    hub: HUB_CONFIG.appName,
+    version: HUB_CONFIG.version,
+    mode: HUB_CONFIG.mode,
+    note: "localStorage key-value backup for Google Drive / Sheets sync. Sample data is not included; only this browser's saved keys are exported.",
+    apps: {}
+  };
+  Object.keys(DB_PREFIX).forEach(app => { data.apps[app] = readAppData(app); });
+  const now = new Date();
+  const stamp = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, "0")}${String(now.getDate()).padStart(2, "0")}`;
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `korea-free-hub-backup-${stamp}.json`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1500);
+  const total = Object.keys(DB_PREFIX).reduce((acc, app) => acc + Object.keys(data.apps[app]).length, 0);
+  if (HUB_CONFIG.mode === "local") HubStore.saveBackup({ total });
+  showToast(total > 0 ? `저장된 데이터 ${total}건을 JSON으로 내보냈어요` : "저장된 데이터가 없어 빈 JSON을 내보냈어요");
+}
+
+/* 공유 (Web Share API → 미지원 시 안내 토스트) */
+async function shareHub() {
+  const shareData = {
+    title: "대한민국 무료 플랫폼 허브 · 수수료 0원 생활 무료 앱 한곳에",
+    text: "수수료 0원, 광고비 부담 없이 누구나 쓰는 대한민국 생활 무료 플랫폼을 한곳에! 대한민국 무료 플랫폼 허브",
+    url: location.href.startsWith("http") ? location.href : undefined
+  };
+  if (navigator.share) {
+    try { await navigator.share(shareData); return; } catch (err) { /* 사용자가 취소한 경우 포함 */ }
+  }
+  showToast("브라우저 주소창의 링크를 복사해 공유해 주세요!");
+}
+
+/* 테마 전환 (라이트/다크) — hub_theme 키에 저장 */
+function applyTheme(theme) {
+  document.documentElement.setAttribute("data-theme", theme);
+  const icon = document.querySelector("#themeIcon use");
+  if (icon) icon.setAttribute("href", theme === "dark" ? "#glyph-sun" : "#glyph-moon");
+  const btn = document.getElementById("themeToggle");
+  if (btn) btn.setAttribute("aria-label", theme === "dark" ? "라이트 모드로 전환" : "다크 모드로 전환");
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute("content", theme === "dark" ? "#0B141B" : "#0B2230");
+}
+function initTheme() {
+  const cur = document.documentElement.getAttribute("data-theme") || "light";
+  applyTheme(cur);
+  document.getElementById("themeToggle").addEventListener("click", () => {
+    const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    applyTheme(next);
+    HubStore.set("hub_theme", next);
+    showToast(next === "dark" ? "다크 모드로 바꿨어요" : "라이트 모드로 바꿨어요");
+  });
+}
+
+/* PWA 설치 안내 (기본 탑재 원칙) */
+let deferredInstallPrompt = null;
+window.addEventListener("beforeinstallprompt", e => {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+});
+function openInstallGuide() {
+  if (deferredInstallPrompt) {
+    try {
+      deferredInstallPrompt.prompt();
+      if (deferredInstallPrompt.userChoice && deferredInstallPrompt.userChoice.catch) deferredInstallPrompt.userChoice.catch(() => {});
+      deferredInstallPrompt = null;
+      return;
+    } catch (err) {}
+  }
+  document.getElementById("installOverlay").classList.add("open");
+}
+function closeInstallGuide() {
+  document.getElementById("installOverlay").classList.remove("open");
+}
+
+/* 하단 내비 active 상태 */
+function initNavActive() {
+  const btns = Array.from(document.querySelectorAll(".bottom-nav .nav-btn"));
+  const setActive = id => btns.forEach(b => b.classList.toggle("active", b.dataset.nav === id));
+  btns.forEach(b => b.addEventListener("click", () => setActive(b.dataset.nav)));
+  const ids = ["top", "apps", "benefits", "roadmap", "db"];
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(en => { if (en.isIntersecting) setActive(en.target.id); });
+    }, { rootMargin: "-35% 0px -55% 0px", threshold: 0 });
+    ids.forEach(id => { const el = document.getElementById(id); if (el) io.observe(el); });
+  }
+}
+
+/* 이벤트 바인딩 */
+document.getElementById("exportJsonBtn").addEventListener("click", exportAllJson);
+document.getElementById("shareAppBtn").addEventListener("click", shareHub);
+document.getElementById("shareAppBtn2").addEventListener("click", shareHub);
+document.getElementById("pwaInstallBtn").addEventListener("click", openInstallGuide);
+document.getElementById("closeInstallBtn").addEventListener("click", closeInstallGuide);
+document.getElementById("installOverlay").addEventListener("click", e => { if (e.target.id === "installOverlay") closeInstallGuide(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeInstallGuide(); });
+window.addEventListener("storage", renderDbCounts);
+
+/* 시작 */
+initTheme();
+renderRoadmap();
+renderDbCounts();
+initNavActive();
+</script>
+<script src="/shared/db-tracker.js" defer data-site="korea-free-hub"></script>
+<script>
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js').catch(function () {{}}); });
+}
+</script>
+</body>
+</html>

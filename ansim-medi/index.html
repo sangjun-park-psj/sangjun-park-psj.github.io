@@ -1,0 +1,1894 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>안심메디 24 · 야간·휴일 병원·약국 안내</title>
+<meta name="description" content="밤이나 휴일에 아플 때! 야간진료·휴일진료·응급실·소아과·내과·당번약국·치과를 지역별로 찾아보고 119·129·응급의료포털 E-Gen·휴일지킴이약국으로 바로 연결하세요. 증상·진료과 빠른 가이드와 상비약·응급 메모까지. (예시 안내 데이터 · 응급 시 119·129 확인)">
+<meta name="keywords" content="야간진료, 휴일진료, 당번약국, 응급실, 소아과 야간, 내과 야간, 치과 야간, E-Gen, 휴일지킴이약국, 119, 129, 포항 야간병원, 경주 당번약국">
+<meta name="theme-color" content="#0A474D">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="안심메디 24">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="안심메디 24 · 야간·휴일 병원·약국 안내">
+<meta property="og:url" content="https://sangjun-park-psj.github.io/ansim-medi/">
+<meta property="og:image" content="https://sangjun-park-psj.github.io/ansim-medi/icon-512.png">
+<meta property="og:description" content="밤·휴일 진료 병원·약국 찾기 + 119·129·E-Gen·휴일지킴이약국 바로 연결! 증상별 빠른 가이드와 상비약 메모까지 챙기는 무료 생활 안전 웹 앱. (예시 안내 데이터)">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="안심메디 24 · 야간·휴일 병원·약국 안내">
+<meta name="twitter:description" content="야간·휴일 병원·약국 안내와 119·129·E-Gen·휴일지킴이약국 바로 연결.">
+<meta name="application-name" content="안심메디 24">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="안심메디 24">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+/* ==========================================================================
+   안심메디 24 v2.0 — Calm medical night theme
+   Clean white · Deep teal · Emergency coral · Warm moon gold. Dark mode included.
+   Everything is inline SVG + system fonts. No external requests.
+   ========================================================================== */
+:root {
+  --bg: #F4F8F8;
+  --bg-alt: #E9F1F1;
+  --surface: #FFFFFF;
+  --surface-2: #F7FBFB;
+  --ink: #0C2A2E;
+  --ink-2: #2F5157;
+  --ink-muted: #638187;
+
+  --teal: #0D5C63;
+  --teal-2: #0F7A80;
+  --teal-strong: #0A4A50;
+  --teal-soft: #E1F1F2;
+  --teal-line: rgba(13, 92, 99, 0.26);
+  --teal-text: #0A4A50;
+  --teal-ink: #FFFFFF;
+
+  --coral: #D24B35;
+  --coral-strong: #B23A26;
+  --coral-soft: #FCEBE7;
+  --coral-line: rgba(210, 75, 53, 0.30);
+  --coral-ink: #FFFFFF;
+
+  --amber: #B67A14;
+  --amber-strong: #94620C;
+  --amber-soft: #FBF1DC;
+  --amber-line: rgba(182, 122, 20, 0.30);
+  --amber-ink: #6A4A09;
+
+  --mint: #0F8068;
+  --mint-soft: #E1F3EE;
+  --mint-line: rgba(15, 128, 104, 0.28);
+
+  --blue: #2A6AA0;
+  --blue-soft: #E6F0F9;
+
+  --line: rgba(12, 42, 46, 0.09);
+  --line-strong: rgba(12, 42, 46, 0.17);
+  --shadow-sm: 0 1px 2px rgba(12, 42, 46, 0.04), 0 5px 16px rgba(12, 42, 46, 0.05);
+  --shadow: 0 14px 38px rgba(12, 42, 46, 0.10);
+  --shadow-lg: 0 28px 70px rgba(4, 20, 22, 0.32);
+
+  --radius: 20px;
+  --radius-sm: 13px;
+  --font-display: "Hahmlet", "Noto Serif KR", Georgia, "Times New Roman", serif;
+  --font-body: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+
+  --eb-bg: #FFFFFF;
+  --eb-out-bg: #F7FBFB;
+  --hero-from: #042226;
+  --hero-mid: #083E44;
+  --hero-to: #0E6067;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #051316;
+    --bg-alt: #0A1E22;
+    --surface: #0D2428;
+    --surface-2: #112C31;
+    --ink: #E9F5F5;
+    --ink-2: #B3CDD1;
+    --ink-muted: #83A2A7;
+
+    --teal: #1C8A91;
+    --teal-2: #24979E;
+    --teal-strong: #7AD9DF;
+    --teal-soft: rgba(89, 199, 206, 0.15);
+    --teal-line: rgba(89, 199, 206, 0.32);
+    --teal-text: #8FDDE2;
+    --teal-ink: #FFFFFF;
+
+    --coral: #FF8B75;
+    --coral-strong: #FFA593;
+    --coral-soft: rgba(255, 139, 117, 0.14);
+    --coral-line: rgba(255, 139, 117, 0.32);
+    --coral-ink: #2A0B05;
+
+    --amber: #E6BD6B;
+    --amber-strong: #F0CE8E;
+    --amber-soft: rgba(230, 189, 107, 0.14);
+    --amber-line: rgba(230, 189, 107, 0.32);
+    --amber-ink: #EED9AC;
+
+    --mint: #48C7A6;
+    --mint-soft: rgba(72, 199, 166, 0.14);
+    --mint-line: rgba(72, 199, 166, 0.30);
+
+    --blue: #8CB9E6;
+    --blue-soft: rgba(90, 150, 210, 0.16);
+
+    --line: rgba(233, 245, 245, 0.09);
+    --line-strong: rgba(233, 245, 245, 0.18);
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25), 0 6px 18px rgba(0, 0, 0, 0.28);
+    --shadow: 0 16px 42px rgba(0, 0, 0, 0.42);
+    --shadow-lg: 0 30px 76px rgba(0, 0, 0, 0.64);
+
+    --eb-bg: #0A1C20;
+    --eb-out-bg: #0F272C;
+  }
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  overflow-x: hidden;
+  overflow-x: clip; /* hidden 대신 clip: 상단 고정 긴급 바(position: sticky)가 스크롤 중에도 유지되도록 */
+  -webkit-font-smoothing: antialiased;
+}
+body { padding-bottom: calc(92px + env(safe-area-inset-bottom)); }
+
+button, input, select, textarea { font-family: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: inherit; }
+img, svg { max-width: 100%; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
+  outline: 2px solid var(--teal-2);
+  outline-offset: 2px;
+}
+
+.glyph { width: 20px; height: 20px; display: inline-block; flex-shrink: 0; vertical-align: middle; }
+.hidden { display: none !important; }
+.muted-note { font-size: 12px; color: var(--ink-muted); line-height: 1.55; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.wrap { max-width: 1220px; margin: 0 auto; padding: 0 16px; min-width: 0; }
+@media (min-width: 768px) { .wrap { padding: 0 28px; } }
+html[data-wide] .wrap { max-width: 1260px; }
+
+/* ===== 최상단 원탭 긴급 바 (sticky) ===== */
+.emergency-bar {
+  position: sticky;
+  top: 0;
+  z-index: 120;
+  background: var(--eb-bg);
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 4px 18px rgba(4, 22, 24, 0.10);
+  padding: 8px 8px 7px;
+  padding-top: calc(8px + env(safe-area-inset-top));
+}
+.eb-inner {
+  max-width: 1260px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+.eb-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-height: 58px;
+  padding: 6px 3px;
+  border-radius: 14px;
+  text-decoration: none;
+  font-weight: 800;
+  color: #FFFFFF;
+  border: 1px solid transparent;
+  transition: transform 0.12s ease, filter 0.12s ease;
+}
+.eb-btn:active { transform: scale(0.97); }
+.eb-btn:hover { filter: brightness(1.05); }
+.eb-ico {
+  width: 26px;
+  height: 26px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.eb-ico .glyph { width: 16px; height: 16px; }
+.eb-txt { display: flex; flex-direction: column; align-items: center; min-width: 0; }
+.eb-name { font-size: 11px; font-weight: 800; letter-spacing: -0.04em; white-space: nowrap; line-height: 1.25; }
+.eb-sub { display: none; }
+.eb-119 { background: linear-gradient(135deg, #E0533C, #C33A26); box-shadow: 0 6px 14px rgba(195, 58, 38, 0.26); }
+.eb-129 { background: linear-gradient(135deg, #0F7A80, #0A5359); box-shadow: 0 6px 14px rgba(10, 83, 89, 0.24); }
+.eb-egen { background: var(--eb-out-bg); color: var(--teal-text); border-color: var(--teal-line); }
+.eb-egen .eb-ico { background: var(--teal-soft); color: var(--teal-text); }
+.eb-pharm { background: var(--eb-out-bg); color: var(--amber-ink); border-color: var(--amber-line); }
+.eb-pharm .eb-ico { background: var(--amber-soft); color: var(--amber-ink); }
+@media (min-width: 720px) {
+  .emergency-bar { padding: 9px 20px; }
+  .eb-inner { gap: 9px; }
+  .eb-btn { flex-direction: row; justify-content: flex-start; gap: 10px; min-height: 60px; padding: 8px 16px; border-radius: 16px; }
+  .eb-ico { width: 36px; height: 36px; border-radius: 11px; }
+  .eb-ico .glyph { width: 20px; height: 20px; }
+  .eb-txt { align-items: flex-start; }
+  .eb-name { font-size: 14.5px; letter-spacing: -0.01em; }
+  .eb-sub { display: block; font-size: 10.5px; font-weight: 600; opacity: 0.86; line-height: 1.3; margin-top: 1px; letter-spacing: 0; }
+}
+
+/* ===== 최상단 고지 ===== */
+.critical-notice {
+  background: var(--coral-soft);
+  border-bottom: 1px solid var(--coral-line);
+  color: var(--coral-strong);
+  font-size: 12px;
+  line-height: 1.55;
+  padding: 9px 14px;
+}
+.cn-inner { max-width: 1260px; margin: 0 auto; display: flex; align-items: flex-start; gap: 8px; }
+.cn-inner .glyph { width: 17px; height: 17px; margin-top: 1px; flex-shrink: 0; }
+.cn-inner p { margin: 0; min-width: 0; }
+.cn-inner strong { font-weight: 800; margin-right: 4px; }
+.critical-notice a { color: inherit; font-weight: 800; text-decoration: underline; text-underline-offset: 2px; }
+@media (min-width: 720px) { .critical-notice { font-size: 12.5px; padding: 10px 28px; } }
+
+/* ===== Header / hero ===== */
+.site-header {
+  position: relative;
+  color: #FFFFFF;
+  overflow: hidden;
+  background:
+    radial-gradient(820px 360px at 90% -10%, rgba(255, 217, 138, 0.24), rgba(255, 217, 138, 0) 62%),
+    radial-gradient(700px 320px at -6% 118%, rgba(89, 199, 206, 0.24), rgba(89, 199, 206, 0) 60%),
+    linear-gradient(135deg, var(--hero-from) 0%, var(--hero-mid) 46%, var(--hero-to) 100%);
+}
+.site-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(1.6px 1.6px at 12% 22%, rgba(255,255,255,0.55), transparent 100%),
+    radial-gradient(1.4px 1.4px at 28% 12%, rgba(255,255,255,0.45), transparent 100%),
+    radial-gradient(1.8px 1.8px at 42% 30%, rgba(255,255,255,0.4), transparent 100%),
+    radial-gradient(1.3px 1.3px at 66% 16%, rgba(255,255,255,0.5), transparent 100%),
+    radial-gradient(1.6px 1.6px at 84% 34%, rgba(255,255,255,0.4), transparent 100%),
+    radial-gradient(1.3px 1.3px at 56% 52%, rgba(255,255,255,0.32), transparent 100%),
+    radial-gradient(1.4px 1.4px at 8% 56%, rgba(255,255,255,0.3), transparent 100%);
+  pointer-events: none;
+}
+.hero-night { position: absolute; right: -40px; top: -30px; width: 300px; height: 300px; opacity: 0.95; pointer-events: none; }
+@media (max-width: 760px) { .hero-night { width: 210px; height: 210px; right: -72px; top: -40px; opacity: 0.6; } }
+
+.topbar { display: flex; align-items: center; gap: 10px; padding: 15px 0 6px; position: relative; z-index: 2; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #FFFFFF; min-width: 0; }
+.brand-logo { width: 40px; height: 40px; flex-shrink: 0; display: block; filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.32)); }
+.brand-text { display: flex; flex-direction: column; min-width: 0; }
+.brand-overline { font-size: 9.5px; font-weight: 800; letter-spacing: 0.16em; color: rgba(143, 221, 226, 0.92); text-transform: uppercase; line-height: 1.2; }
+.brand-title { font-family: var(--font-display); font-size: 20px; font-weight: 700; letter-spacing: -0.02em; color: #FFFFFF; white-space: nowrap; line-height: 1.25; }
+.brand-pill { font-size: 11px; font-weight: 700; background: rgba(255, 255, 255, 0.10); border: 1px solid rgba(255, 255, 255, 0.22); color: rgba(255, 255, 255, 0.92); padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+.desktop-nav { display: none; align-items: center; gap: 2px; margin-left: 10px; }
+@media (min-width: 980px) { .desktop-nav { display: flex; } }
+.dnav-btn { border: none; background: transparent; color: rgba(255, 255, 255, 0.82); font-size: 13.5px; font-weight: 700; padding: 8px 13px; border-radius: 999px; white-space: nowrap; text-decoration: none; transition: background 0.14s ease, color 0.14s ease; }
+.dnav-btn:hover { background: rgba(255, 255, 255, 0.12); color: #FFFFFF; }
+.dnav-btn.active { background: rgba(255, 255, 255, 0.18); color: #FFFFFF; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22); }
+.top-actions { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+.install-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  min-height: 38px; padding: 0 14px; border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: linear-gradient(135deg, #1C9AA1, #0C6A71);
+  color: #FFFFFF; font-size: 13px; font-weight: 800; white-space: nowrap;
+  box-shadow: 0 8px 18px rgba(2, 30, 32, 0.36);
+  transition: transform 0.12s ease, filter 0.12s ease;
+}
+.install-btn:hover { filter: brightness(1.07); }
+.install-btn:active { transform: scale(0.97); }
+.install-btn .glyph { width: 15px; height: 15px; }
+.share-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 38px; border: 1px solid rgba(255, 255, 255, 0.30); background: rgba(255, 255, 255, 0.08); color: #FFFFFF; font-size: 12.5px; font-weight: 700; padding: 0 12px; border-radius: 999px; white-space: nowrap; }
+.share-btn:hover { background: rgba(255, 255, 255, 0.18); }
+.share-btn .glyph { width: 15px; height: 15px; }
+@media (max-width: 820px) { .brand-pill { display: none; } }
+@media (max-width: 480px) {
+  .brand-logo { width: 34px; height: 34px; }
+  .brand-title { font-size: 17.5px; }
+  .brand-overline { font-size: 8.5px; }
+  .install-btn { padding: 0 11px; font-size: 12px; }
+  .share-btn { padding: 0 10px; font-size: 11.5px; }
+  .share-btn .share-label { display: none; }
+}
+
+.hero-main { position: relative; z-index: 2; padding: 16px 0 26px; max-width: 760px; }
+.hero-kicker { display: inline-flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: #FFD98A; margin-bottom: 10px; }
+.hero-kicker::before { content: ""; width: 22px; height: 1px; background: #FFD98A; opacity: 0.75; }
+.hero-title { font-family: var(--font-display); font-size: clamp(27px, 4.4vw, 44px); line-height: 1.17; font-weight: 700; margin: 0 0 12px; letter-spacing: -0.025em; color: #FFFFFF; text-shadow: 0 2px 20px rgba(0, 0, 0, 0.25); }
+.hero-title em { font-style: normal; color: #FFD98A; }
+.hero-sub { margin: 0; font-size: 14.5px; line-height: 1.65; color: rgba(255, 255, 255, 0.88); max-width: 640px; }
+.hero-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 16px; max-width: 560px; }
+@media (min-width: 760px) { .hero-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 720px; } }
+.hero-stat { background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 12px; padding: 9px 13px; min-width: 0; backdrop-filter: blur(4px); }
+.hero-stat b { display: block; font-size: 16px; font-weight: 800; letter-spacing: -0.01em; color: #FFFFFF; line-height: 1.25; }
+.hero-stat span { font-size: 11px; color: rgba(255, 255, 255, 0.68); font-weight: 600; }
+
+/* ===== Views ===== */
+.view { display: none; }
+.view.active { display: block; animation: viewIn 0.22s ease both; }
+@keyframes viewIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ===== Search bar ===== */
+.search-bar {
+  margin: 16px 0 10px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 16px;
+  padding: 6px 14px;
+  box-shadow: var(--shadow-sm);
+}
+.search-bar .glyph { color: var(--ink-muted); }
+.search-bar input { flex: 1; border: none; background: transparent; font-size: 15px; min-height: 44px; outline: none; min-width: 0; color: var(--ink); }
+.search-bar:focus-within { border-color: var(--teal-2); box-shadow: 0 0 0 3px var(--teal-soft); }
+
+/* ===== Notices ===== */
+.notice-box { background: var(--amber-soft); border: 1px solid var(--amber-line); color: var(--amber-ink); border-radius: 14px; padding: 12px 14px; font-size: 12.5px; line-height: 1.6; margin: 14px 0; }
+.notice-box strong { font-weight: 800; }
+.notice-box.info { background: var(--teal-soft); border-color: var(--teal-line); color: var(--ink-2); }
+.notice-box.info strong { color: var(--ink); }
+.notice-box.danger { background: var(--coral-soft); border-color: var(--coral-line); color: var(--coral-strong); }
+.legal-banner {
+  display: flex; gap: 10px; align-items: flex-start;
+  background: var(--amber-soft); border: 1px solid var(--amber-line); border-left: 4px solid var(--amber);
+  color: var(--amber-ink); border-radius: 14px; padding: 12px 14px; font-size: 12.5px; line-height: 1.6; margin: 14px 0 0;
+}
+.legal-banner .glyph { width: 18px; height: 18px; color: var(--amber-strong); margin-top: 1px; }
+.legal-banner strong { font-weight: 800; }
+.legal-banner a { color: inherit; font-weight: 800; text-decoration: underline; text-underline-offset: 2px; }
+
+/* ===== Section head ===== */
+.section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 20px 0 12px; flex-wrap: wrap; }
+.section-title { font-family: var(--font-display); font-size: 21px; font-weight: 700; letter-spacing: -0.02em; margin: 0; color: var(--ink); }
+.section-note { font-size: 12px; color: var(--ink-muted); }
+.sample-badge { display: inline-flex; align-items: center; font-size: 10px; font-weight: 800; padding: 3px 7px; border-radius: 7px; background: var(--amber-soft); color: var(--amber-ink); border: 1px solid var(--amber-line); white-space: nowrap; }
+.sample-badge.teal { background: var(--teal-soft); color: var(--teal-text); border-color: var(--teal-line); }
+
+/* ===== Quick guide (증상·진료과 빠른 가이드) ===== */
+.quick-guide { margin: 4px 0 6px; }
+.qg-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 9px; }
+.qg-head .qg-title { font-family: var(--font-display); font-size: 18px; font-weight: 700; margin: 0; letter-spacing: -0.02em; color: var(--ink); }
+.qg-head .qg-note { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; color: var(--ink-muted); font-weight: 600; }
+.qg-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+@media (min-width: 760px) { .qg-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; } }
+.qg-tile {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 4px;
+  min-height: 118px; padding: 13px 12px 11px; text-align: left;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+  box-shadow: var(--shadow-sm); transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+  position: relative;
+}
+.qg-tile:hover { transform: translateY(-2px); box-shadow: var(--shadow); border-color: var(--teal-line); }
+.qg-tile:active { transform: scale(0.98); }
+.qg-ico { width: 36px; height: 36px; border-radius: 11px; display: flex; align-items: center; justify-content: center; margin-bottom: 4px; flex-shrink: 0; }
+.qg-ico .glyph { width: 19px; height: 19px; }
+.qg-tile.kids .qg-ico { background: #FFE9C7; color: #A15A00; }
+.qg-tile.dental .qg-ico { background: var(--teal-soft); color: var(--teal-text); }
+.qg-tile.med .qg-ico { background: var(--coral-soft); color: var(--coral-strong); }
+.qg-tile.pharm .qg-ico { background: var(--mint-soft); color: var(--mint); }
+.qg-title { font-size: 15px; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); line-height: 1.25; }
+.qg-sym { font-size: 11px; font-weight: 600; color: var(--ink-muted); line-height: 1.4; }
+.qg-arrow { position: absolute; right: 10px; top: 12px; color: var(--ink-muted); }
+.qg-arrow .glyph { width: 15px; height: 15px; }
+
+/* ===== Rails & chips ===== */
+.rail { display: flex; gap: 8px; overflow-x: auto; padding: 4px 0 2px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.rail::-webkit-scrollbar { display: none; }
+.chip {
+  flex: 0 0 auto; height: 44px; padding: 0 15px; border-radius: 999px;
+  border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink-2);
+  font-size: 13.5px; font-weight: 700; white-space: nowrap;
+  transition: all 0.14s ease; text-decoration: none;
+  display: inline-flex; align-items: center; gap: 5px; font-variant-numeric: tabular-nums;
+}
+.chip:hover { border-color: var(--teal-2); color: var(--teal-text); }
+.chip.active, .chip[aria-pressed="true"] { background: var(--teal); color: #FFFFFF; border-color: var(--teal); box-shadow: 0 6px 14px rgba(13, 92, 99, 0.24); }
+.chip:active { transform: scale(0.96); }
+
+.region-tools { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+.am-count { font-size: 13px; color: var(--ink-2); font-weight: 600; }
+.am-count strong { color: var(--teal-text); font-size: 16px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.mini-btn { border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink-2); font-size: 12px; font-weight: 700; min-height: 36px; padding: 0 12px; border-radius: 999px; }
+.mini-btn:hover { border-color: var(--teal-2); color: var(--teal-text); }
+
+/* ===== Place cards ===== */
+.am-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin: 12px 0 8px; }
+@media (min-width: 640px) { .am-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1060px) { .am-grid { grid-template-columns: repeat(3, 1fr); } }
+.am-card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  overflow: hidden; box-shadow: var(--shadow-sm); display: flex; flex-direction: column;
+  cursor: pointer; transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+.am-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: var(--line-strong); }
+.am-art { height: 146px; position: relative; overflow: hidden; background: var(--teal-soft); }
+.am-art svg { width: 100%; height: 100%; display: block; }
+.am-type-pill { position: absolute; top: 10px; left: 10px; font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 999px; color: #FFFFFF; box-shadow: 0 3px 8px rgba(0, 0, 0, 0.20); letter-spacing: -0.01em; }
+.am-type-pill.hosp { background: rgba(13, 92, 99, 0.95); }
+.am-type-pill.pharm { background: rgba(210, 75, 53, 0.95); }
+.am-art .sample-badge { position: absolute; bottom: 9px; left: 9px; background: rgba(255, 255, 255, 0.94); color: #0C2A2E; border-color: rgba(12, 42, 46, 0.10); }
+.am-art .fav-btn { position: absolute; top: 8px; right: 8px; width: 40px; height: 40px; border-radius: 50%; border: none; background: rgba(8, 36, 40, 0.52); color: #FFFFFF; display: flex; align-items: center; justify-content: center; backdrop-filter: blur(6px); z-index: 2; }
+.am-art .fav-btn.active { background: var(--coral); }
+.am-art .fav-btn:active { transform: scale(0.9); }
+.am-body { padding: 13px 15px 14px; display: flex; flex-direction: column; flex: 1; }
+.am-name { font-family: var(--font-display); font-size: 17px; font-weight: 700; margin: 0 0 3px; letter-spacing: -0.02em; line-height: 1.32; color: var(--ink); }
+.am-loc { font-size: 11.5px; font-weight: 700; color: var(--teal-text); margin-bottom: 7px; }
+.am-hours { font-size: 12.5px; font-weight: 700; color: var(--ink); background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: 6px 9px; margin-bottom: 8px; line-height: 1.45; }
+.am-hours .glyph { width: 13px; height: 13px; vertical-align: -2px; margin-right: 3px; color: var(--teal-text); }
+.am-desc { font-size: 12.5px; color: var(--ink-2); line-height: 1.5; margin: 0 0 10px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.am-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: auto; }
+.am-tag { font-size: 10.5px; font-weight: 700; padding: 3px 8px; border-radius: 7px; background: var(--teal-soft); color: var(--teal-text); }
+.am-tag.er { background: var(--coral-soft); color: var(--coral-strong); }
+.am-tag.rx { background: var(--amber-soft); color: var(--amber-ink); }
+
+/* ===== Stats strip ===== */
+.stats-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 4px 0 16px; }
+.stat-card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 14px 14px 12px; box-shadow: var(--shadow-sm); min-width: 0; }
+.stat-card b { display: block; font-size: clamp(20px, 4vw, 26px); font-weight: 800; letter-spacing: -0.02em; color: var(--teal-text); line-height: 1.15; font-variant-numeric: tabular-nums; }
+.stat-card b.coral { color: var(--coral-strong); }
+.stat-card span { display: block; font-size: 11px; font-weight: 700; color: var(--ink-muted); margin-top: 3px; }
+@media (max-width: 520px) { .stats-strip { gap: 6px; } .stat-card { padding: 12px 10px; } .stat-card span { font-size: 10px; } }
+
+/* ===== Empty state ===== */
+.empty-state { text-align: center; padding: 40px 18px; background: var(--surface); border: 1px dashed var(--line-strong); border-radius: var(--radius); color: var(--ink-muted); grid-column: 1 / -1; }
+.empty-state h3 { margin: 0 0 6px; font-family: var(--font-display); font-size: 18px; color: var(--ink); }
+.empty-state p { margin: 0 0 14px; font-size: 13.5px; }
+
+/* ===== Buttons ===== */
+.btn {
+  min-height: 46px; padding: 0 16px; border-radius: 13px; border: none;
+  font-size: 14px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center;
+  gap: 6px; text-decoration: none; transition: transform 0.12s ease, filter 0.12s ease; line-height: 1.2; letter-spacing: -0.01em;
+}
+.btn:active { transform: scale(0.97); }
+.btn-primary { background: var(--teal); color: #FFFFFF; box-shadow: 0 8px 20px rgba(13, 92, 99, 0.24); }
+.btn-primary:hover { filter: brightness(1.07); }
+.btn-coral { background: linear-gradient(135deg, #E0533C, #C33A26); color: #FFFFFF; box-shadow: 0 8px 20px rgba(195, 58, 38, 0.22); }
+.btn-amber { background: linear-gradient(135deg, #DDA233, #B67A14); color: #1F1403; box-shadow: 0 8px 20px rgba(130, 90, 12, 0.22); }
+.btn-soft { background: var(--surface-2); color: var(--ink); border: 1px solid var(--line-strong); }
+.btn-soft:hover { border-color: var(--teal-2); color: var(--teal-text); }
+.btn-danger { background: var(--coral-soft); color: var(--coral-strong); border: 1px solid var(--coral-line); }
+.btn-sm { min-height: 38px; padding: 0 13px; font-size: 12.5px; border-radius: 11px; }
+.btn-block { width: 100%; }
+
+/* ===== Memo view ===== */
+.memo-layout { display: grid; grid-template-columns: 1fr; gap: 16px; }
+@media (min-width: 900px) { .memo-layout { grid-template-columns: 1.15fr 0.85fr; align-items: start; } }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow-sm); margin-bottom: 16px; }
+.panel-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+.panel-title { font-family: var(--font-display); font-size: 18px; font-weight: 700; margin: 0; display: flex; align-items: center; gap: 7px; letter-spacing: -0.02em; color: var(--ink); }
+.panel-title .glyph { width: 19px; height: 19px; color: var(--teal-text); }
+.progress-track { height: 8px; border-radius: 999px; background: var(--bg-alt); overflow: hidden; margin: 8px 0 6px; }
+.progress-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--teal-2), var(--mint)); transition: width 0.3s ease; }
+.med-row { display: flex; align-items: flex-start; gap: 11px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 13px; padding: 11px 12px; }
+.med-row + .med-row { margin-top: 8px; }
+.med-row.done { background: var(--teal-soft); border-color: var(--teal-line); }
+.med-row input[type="checkbox"] { width: 22px; height: 22px; accent-color: var(--teal-2); margin-top: 1px; flex-shrink: 0; }
+.med-main { flex: 1; min-width: 0; }
+.med-name { font-size: 14px; font-weight: 800; cursor: pointer; color: var(--ink); display: inline-block; }
+.med-row.done .med-name { text-decoration: line-through; text-decoration-color: rgba(99, 129, 135, 0.55); }
+.med-note { font-size: 12px; color: var(--ink-2); margin-top: 2px; line-height: 1.45; }
+.med-actions { display: flex; gap: 6px; align-items: center; flex-shrink: 0; }
+.memo-textarea { width: 100%; min-height: 190px; border-radius: 13px; border: 1px solid var(--line-strong); background: var(--surface-2); padding: 11px 12px; font-size: 13.5px; line-height: 1.6; resize: vertical; color: var(--ink); }
+.memo-textarea:focus { border-color: var(--teal-2); outline: none; box-shadow: 0 0 0 3px var(--teal-soft); }
+.save-state { font-size: 11.5px; color: var(--mint); font-weight: 700; margin-top: 6px; min-height: 16px; }
+.field { margin-bottom: 10px; }
+.field label { display: block; font-size: 12.5px; font-weight: 800; color: var(--ink-2); margin-bottom: 5px; }
+.field input { width: 100%; min-height: 46px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line-strong); background: var(--surface-2); color: var(--ink); font-size: 14.5px; }
+.field input:focus { border-color: var(--teal-2); outline: none; box-shadow: 0 0 0 3px var(--teal-soft); }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.add-med-wrap { margin-top: 15px; padding-top: 14px; border-top: 1px dashed var(--line-strong); }
+.add-med-title { font-size: 13px; font-weight: 800; margin-bottom: 8px; color: var(--ink); }
+
+/* ===== Guide view ===== */
+.guide-list { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 18px; }
+@media (min-width: 760px) { .guide-list { grid-template-columns: repeat(2, 1fr); } }
+.guide-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow-sm); }
+.guide-card h3 { margin: 0 0 8px; font-family: var(--font-display); font-size: 17px; font-weight: 700; display: flex; align-items: center; gap: 7px; letter-spacing: -0.02em; color: var(--ink); }
+.guide-card h3 .glyph { width: 19px; height: 19px; color: var(--coral-strong); }
+.guide-card p { margin: 0 0 8px; font-size: 13px; color: var(--ink-2); line-height: 1.62; }
+.guide-steps { margin: 0 0 10px; padding: 0; list-style: none; display: grid; gap: 5px; }
+.guide-steps li { display: flex; gap: 7px; font-size: 12.5px; color: var(--ink-2); line-height: 1.55; }
+.guide-steps li::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--teal-2); margin-top: 7px; flex-shrink: 0; }
+.guide-call { display: inline-flex; align-items: center; gap: 5px; min-height: 40px; padding: 0 12px; border-radius: 10px; font-size: 12.5px; font-weight: 800; color: var(--teal-text); background: var(--teal-soft); border: 1px solid var(--teal-line); text-decoration: none; margin-top: 2px; }
+.guide-call:hover { filter: brightness(1.04); }
+.guide-call .glyph { width: 15px; height: 15px; }
+.guide-call.coral { color: var(--coral-strong); background: var(--coral-soft); border-color: var(--coral-line); }
+.guide-call.amber { color: var(--amber-ink); background: var(--amber-soft); border-color: var(--amber-line); }
+
+.matrix { display: grid; grid-template-columns: 1fr; gap: 8px; }
+.matrix-row { display: flex; align-items: flex-start; gap: 11px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; box-shadow: var(--shadow-sm); }
+.matrix-row .m-ico { width: 36px; height: 36px; border-radius: 11px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; background: var(--teal-soft); color: var(--teal-text); }
+.matrix-row .m-ico.coral { background: var(--coral-soft); color: var(--coral-strong); }
+.matrix-row .m-ico.amber { background: var(--amber-soft); color: var(--amber-ink); }
+.matrix-row .m-ico .glyph { width: 18px; height: 18px; }
+.matrix-row b { display: block; font-size: 13.5px; color: var(--ink); margin-bottom: 2px; }
+.matrix-row span { display: block; font-size: 12.5px; color: var(--ink-2); line-height: 1.55; }
+
+/* ===== Bottom nav ===== */
+.bottom-nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 70; background: color-mix(in srgb, var(--surface) 92%, transparent); backdrop-filter: blur(18px); border-top: 1px solid var(--line); padding: 8px 8px calc(8px + env(safe-area-inset-bottom)); box-shadow: 0 -8px 28px rgba(12, 42, 46, 0.06); }
+.nav-inner { max-width: 680px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+.nav-btn { min-height: 54px; border: none; background: transparent; border-radius: 13px; color: var(--ink-muted); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 10.5px; font-weight: 700; position: relative; text-decoration: none; padding: 0 2px; text-align: center; }
+.nav-btn.active { color: var(--teal-text); background: var(--teal-soft); }
+.nav-btn.active svg { color: var(--teal-2); }
+.nav-badge { position: absolute; top: 4px; right: 16%; min-width: 17px; height: 17px; padding: 0 5px; border-radius: 999px; background: var(--coral); color: #FFFFFF; font-size: 10px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; }
+@media (prefers-color-scheme: dark) { .nav-badge { color: #2A0B05; } }
+
+/* ===== Toast ===== */
+.toast { position: fixed; left: 50%; bottom: calc(88px + env(safe-area-inset-bottom)); transform: translateX(-50%) translateY(16px); background: #0C2A2E; color: #FFFFFF; padding: 12px 18px; border-radius: 999px; font-size: 13px; font-weight: 600; box-shadow: var(--shadow-lg); opacity: 0; pointer-events: none; transition: all 0.22s ease; z-index: 300; max-width: calc(100vw - 32px); text-align: center; }
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+@media (prefers-color-scheme: dark) { .toast { background: #E9F5F5; color: #0C2A2E; } }
+
+/* ===== Footer ===== */
+.site-footer { margin-top: 36px; border-top: 1px solid var(--line); background: var(--bg-alt); padding: 28px 0 36px; color: var(--ink-muted); font-size: 12.5px; line-height: 1.65; }
+.footer-brand { font-family: var(--font-display); font-size: 17px; font-weight: 700; color: var(--ink); margin-bottom: 5px; }
+.footer-disclaimer { margin-top: 10px; padding: 12px 13px; background: color-mix(in srgb, var(--surface) 70%, transparent); border: 1px solid var(--line); border-radius: 13px; color: var(--ink-2); }
+.footer-links { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px 12px; }
+.footer-links a { color: var(--teal-text); font-weight: 700; text-decoration: none; }
+.footer-links a:hover { text-decoration: underline; }
+.footer-meta { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; }
+.meta-pill { font-size: 10.5px; font-weight: 800; padding: 4px 9px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line-strong); color: var(--ink-2); }
+.meta-pill.accent { color: var(--teal-text); border-color: var(--teal-line); background: var(--teal-soft); }
+
+/* ===== Modal / sheet ===== */
+.overlay { position: fixed; inset: 0; background: rgba(3, 20, 22, 0.64); backdrop-filter: blur(6px); z-index: 200; display: none; align-items: flex-end; justify-content: center; }
+.overlay.open { display: flex; }
+@media (min-width: 720px) { .overlay { align-items: center; padding: 22px; } }
+.sheet { width: 100%; max-width: 660px; max-height: 90vh; background: var(--surface); border-radius: 24px 24px 0 0; overflow-y: auto; box-shadow: var(--shadow-lg); padding-bottom: calc(22px + env(safe-area-inset-bottom)); animation: sheetIn 0.22s ease both; border: 1px solid var(--line); }
+@keyframes sheetIn { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+@media (min-width: 720px) { .sheet { border-radius: 24px; animation-name: sheetInCenter; } @keyframes sheetInCenter { from { opacity: 0; transform: translateY(10px) scale(0.985); } to { opacity: 1; transform: translateY(0) scale(1); } } }
+.sheet-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; padding: 18px 18px 0; }
+.sheet-x { width: 40px; height: 40px; flex-shrink: 0; border-radius: 50%; border: 1px solid var(--line-strong); background: var(--surface-2); color: var(--ink-2); display: flex; align-items: center; justify-content: center; }
+.sheet-x:hover { border-color: var(--coral); color: var(--coral-strong); }
+.sheet-body { padding: 12px 18px 4px; }
+.sheet-art { height: 200px; position: relative; overflow: hidden; }
+.sheet-art svg { width: 100%; height: 100%; display: block; }
+.sheet-art .sheet-x { position: absolute; top: 12px; left: 12px; z-index: 3; background: rgba(8, 36, 40, 0.62); color: #FFFFFF; border: none; }
+.sheet-art .sheet-x:hover { background: rgba(8, 36, 40, 0.8); color: #FFFFFF; }
+.sheet-art .fav-btn { position: absolute; top: 12px; right: 12px; width: 40px; height: 40px; border-radius: 50%; border: none; background: rgba(8, 36, 40, 0.55); color: #FFFFFF; display: flex; align-items: center; justify-content: center; z-index: 3; }
+.sheet-art .fav-btn.active { background: var(--coral); }
+.sheet-art .sample-badge { position: absolute; bottom: 12px; left: 12px; background: rgba(255, 255, 255, 0.94); color: #0C2A2E; }
+
+.am-modal-type { display: inline-flex; font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 999px; color: #FFFFFF; letter-spacing: -0.01em; }
+.am-modal-type.hosp { background: var(--teal); }
+.am-modal-type.pharm { background: var(--coral); }
+.am-modal-title { font-family: var(--font-display); font-size: 23px; font-weight: 700; margin: 8px 0 4px; letter-spacing: -0.02em; line-height: 1.3; color: var(--ink); }
+.am-modal-loc { font-size: 12.5px; font-weight: 700; color: var(--teal-text); margin-bottom: 9px; }
+.info-list { background: var(--surface-2); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; margin: 14px 0; display: grid; gap: 8px; font-size: 13.5px; }
+.info-row { display: flex; gap: 10px; line-height: 1.5; }
+.info-label { min-width: 76px; font-weight: 800; color: var(--ink-muted); flex-shrink: 0; font-size: 12px; padding-top: 1px; }
+.info-val { color: var(--ink); min-width: 0; }
+.tag-row { display: flex; flex-wrap: wrap; gap: 5px; }
+.confirm-list { display: grid; gap: 6px; margin-top: 6px; }
+.confirm-item { display: flex; gap: 8px; font-size: 12.5px; color: var(--ink-2); line-height: 1.55; background: var(--surface-2); border: 1px solid var(--line); border-radius: 11px; padding: 9px 11px; }
+.confirm-item .glyph { width: 16px; height: 16px; color: var(--teal-2); flex-shrink: 0; margin-top: 1px; }
+.jr-section-title { font-size: 13.5px; font-weight: 800; color: var(--ink); margin: 17px 0 6px; display: flex; align-items: center; gap: 6px; }
+.jr-section-title .glyph { width: 17px; height: 17px; color: var(--teal-2); }
+.modal-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+.modal-actions .btn { width: 100%; }
+.modal-actions .span-2 { grid-column: 1 / -1; }
+
+/* Guide sheet */
+.overline { font-size: 10.5px; font-weight: 800; letter-spacing: 0.14em; color: var(--teal-text); text-transform: uppercase; }
+.gs-title { font-family: var(--font-display); font-size: 22px; font-weight: 700; margin: 3px 0 0; letter-spacing: -0.02em; color: var(--ink); }
+.gs-sym { display: flex; align-items: center; gap: 9px; margin: 10px 0 2px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 13px; padding: 10px 12px; font-size: 12.5px; font-weight: 700; color: var(--ink-2); line-height: 1.5; }
+.gs-sym .glyph { width: 20px; height: 20px; color: var(--teal-2); }
+.gs-steps { margin: 0; padding: 0; list-style: none; display: grid; gap: 7px; }
+.gs-steps li { display: flex; gap: 9px; font-size: 13px; color: var(--ink-2); line-height: 1.55; }
+.gs-steps li b { width: 21px; height: 21px; border-radius: 50%; background: var(--teal-soft); color: var(--teal-text); font-size: 11px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; font-variant-numeric: tabular-nums; }
+.flag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.flag-chip { display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; font-weight: 800; padding: 4px 9px; border-radius: 999px; background: var(--coral-soft); color: var(--coral-strong); border: 1px solid var(--coral-line); }
+.flag-chip .glyph { width: 12px; height: 12px; }
+
+/* ===== Desktop ===== */
+@media (min-width: 980px) {
+  body { padding-bottom: 0; }
+  .bottom-nav { display: none; }
+  .toast { bottom: 30px; }
+  .site-footer { padding-bottom: 30px; }
+}
+</style>
+</head>
+<body id="top">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="glyph-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+    <symbol id="glyph-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8Z"/></symbol>
+    <symbol id="glyph-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="glyph-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="glyph-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="glyph-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></symbol>
+    <symbol id="glyph-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7A2 2 0 0 1 22 16.9Z"/></symbol>
+    <symbol id="glyph-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.6 1.9 18a2 2 0 0 0 1.7 3h16.8a2 2 0 0 0 1.7-3L13.7 3.6a2 2 0 0 0-3.4 0Z"/></symbol>
+    <symbol id="glyph-cross" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6Z"/></symbol>
+    <symbol id="glyph-pill" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 20.5a6.4 6.4 0 0 1-9-9l8-8a6.4 6.4 0 0 1 9 9Z"/><path d="m8.5 8.5 7 7"/></symbol>
+    <symbol id="glyph-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></symbol>
+    <symbol id="glyph-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></symbol>
+    <symbol id="glyph-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="glyph-clipboard" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6M9 16h4"/></symbol>
+    <symbol id="glyph-kit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M9 7V4h6v3M12 11v6M9 14h6"/></symbol>
+    <symbol id="glyph-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></symbol>
+    <symbol id="glyph-install" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></symbol>
+    <symbol id="glyph-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></symbol>
+    <symbol id="glyph-child" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="3.2"/><path d="M5.5 21v-3.2a6.5 6.5 0 0 1 13 0V21"/><path d="M9.5 11.2c1.6 1.2 3.4 1.2 5 0"/></symbol>
+    <symbol id="glyph-tooth" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5c-3.8 0-6.8 2.3-6.3 6.2.4 2.8 1.5 3.3 2 6.1.4 2.6 1.5 5 2.8 5 1 0 1-2 1.5-4 .4-1.6 1.6-1.6 2 0 .5 2 .5 4 1.5 4 1.3 0 2.4-2.4 2.8-5 .5-2.8 1.6-3.3 2-6.1.5-3.9-2.5-6.2-6.3-6.2Z"/></symbol>
+    <symbol id="glyph-pulse" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2.2-5.5 4.2 11L15.6 12H21"/></symbol>
+    <symbol id="glyph-bed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18V7M3 14h18v4M21 14v-3a3 3 0 0 0-3-3h-6v6"/><circle cx="7" cy="10.5" r="1.8"/></symbol>
+    <symbol id="glyph-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.5 3 8.2 7 10 4-1.8 7-5.5 7-10V6Z"/><path d="m9 12 2.2 2.2L15.2 10"/></symbol>
+    <symbol id="glyph-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="glyph-bag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l1 12H4Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></symbol>
+  </defs>
+</svg>
+
+<!-- ============ 최상단 원탭 긴급 바 ============ -->
+<div class="emergency-bar" role="region" aria-label="응급·공식 바로 연결">
+  <div class="eb-inner">
+    <a class="eb-btn eb-119" href="tel:119" aria-label="119 응급 신고 — 위급 상황 즉시 전화">
+      <span class="eb-ico"><svg class="glyph" aria-hidden="true"><use href="#glyph-phone"></use></svg></span>
+      <span class="eb-txt"><span class="eb-name">119 응급</span><span class="eb-sub">위급 상황 즉시 전화</span></span>
+    </a>
+    <a class="eb-btn eb-129" href="tel:129" aria-label="129 보건복지상담 — 건강·복지 전화 상담">
+      <span class="eb-ico"><svg class="glyph" aria-hidden="true"><use href="#glyph-phone"></use></svg></span>
+      <span class="eb-txt"><span class="eb-name">129 상담</span><span class="eb-sub">건강·복지 전화 상담</span></span>
+    </a>
+    <a class="eb-btn eb-egen" href="https://www.e-gen.or.kr" target="_blank" rel="noopener" aria-label="E-Gen 응급실 — 중앙응급의료센터 응급의료포털에서 실시간 확인">
+      <span class="eb-ico"><svg class="glyph" aria-hidden="true"><use href="#glyph-globe"></use></svg></span>
+      <span class="eb-txt"><span class="eb-name">E-Gen 응급실</span><span class="eb-sub">실시간 응급실·병원 확인</span></span>
+    </a>
+    <a class="eb-btn eb-pharm" href="https://www.pharm114.or.kr" target="_blank" rel="noopener" aria-label="휴일지킴이약국 — 휴일·야간 운영 약국 확인">
+      <span class="eb-ico"><svg class="glyph" aria-hidden="true"><use href="#glyph-pill"></use></svg></span>
+      <span class="eb-txt"><span class="eb-name">휴일지킴이약국</span><span class="eb-sub">휴일·야간 운영 약국 확인</span></span>
+    </a>
+  </div>
+</div>
+
+<!-- ============ 최상단 고지 ============ -->
+<div class="critical-notice" role="note">
+  <div class="cn-inner">
+    <svg class="glyph" aria-hidden="true"><use href="#glyph-alert"></use></svg>
+    <p><strong>꼭 기억하세요.</strong> 이 앱은 응급 의료 판단을 대체하지 않습니다. 위급 상황은 즉시 <a href="tel:119">119</a>, 보건복지상담은 <a href="tel:129">129</a>로 전화하세요. 실시간 당직 병원·약국은 <a href="https://www.e-gen.or.kr" target="_blank" rel="noopener">E-Gen(중앙응급의료센터)</a>과 <a href="https://www.pharm114.or.kr" target="_blank" rel="noopener">휴일지킴이약국</a> 공식 사이트에서 확인하세요.</p>
+  </div>
+</div>
+
+<header class="site-header">
+  <svg class="hero-night" viewBox="0 0 300 300" aria-hidden="true">
+    <defs>
+      <radialGradient id="moonGlow" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#FFD98A" stop-opacity="0.42"/>
+        <stop offset="100%" stop-color="#FFD98A" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <circle cx="196" cy="92" r="112" fill="url(#moonGlow)"/>
+    <path d="M212 46a52 52 0 1 0 34 92 42 42 0 1 1-34-92Z" fill="#FFD98A" opacity="0.92"/>
+    <circle cx="84" cy="70" r="2.4" fill="#FFFFFF" opacity="0.85"/>
+    <circle cx="52" cy="128" r="1.8" fill="#FFFFFF" opacity="0.65"/>
+    <circle cx="120" cy="34" r="1.6" fill="#FFFFFF" opacity="0.7"/>
+    <circle cx="142" cy="170" r="2" fill="#FFFFFF" opacity="0.55"/>
+    <circle cx="70" cy="196" r="1.5" fill="#FFFFFF" opacity="0.5"/>
+    <path d="M58 104h14M65 97v14" stroke="#8FDDE2" stroke-width="3" stroke-linecap="round" opacity="0.55"/>
+  </svg>
+
+  <div class="wrap">
+    <div class="topbar">
+      <a class="brand" href="#top" aria-label="안심메디 24 홈">
+        <svg class="brand-logo" viewBox="0 0 40 40" aria-hidden="true">
+          <defs>
+            <linearGradient id="amLogoBg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#0F6B72"/>
+              <stop offset="100%" stop-color="#052A2E"/>
+            </linearGradient>
+          </defs>
+          <rect width="40" height="40" rx="11" fill="url(#amLogoBg)" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+          <path d="M16.5 9h7v7.5H31v7h-7.5V31h-7v-7.5H9v-7h7.5Z" fill="#FF8B75"/>
+          <circle cx="29.5" cy="10.5" r="3.2" fill="#FFD98A"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-overline">Ansim Medi 24</span>
+          <span class="brand-title">안심메디 24</span>
+        </span>
+        <span class="brand-pill">야간·휴일 병원·약국 안내</span>
+      </a>
+      <nav class="desktop-nav" aria-label="데스크톱 메뉴">
+        <button type="button" class="dnav-btn active" data-view="find">병원·약국</button>
+        <button type="button" class="dnav-btn" data-view="favs">즐겨찾기</button>
+        <button type="button" class="dnav-btn" data-view="memo">상비약 메모</button>
+        <button type="button" class="dnav-btn" data-view="guide">응급 가이드</button>
+      </nav>
+      <div class="top-actions">
+        <button type="button" class="share-btn" id="shareAppBtn" aria-label="공유하기">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg>
+          <span class="share-label">공유</span>
+        </button>
+        <button type="button" class="install-btn" id="pwaInstallBtn" aria-label="앱으로 설치">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-install"></use></svg>
+          설치
+        </button>
+      </div>
+    </div>
+
+    <div class="hero-main">
+      <div class="hero-kicker">Night &amp; Holiday Care Guide</div>
+      <h1 class="hero-title">밤이나 휴일에 아플 때,<br><em>야간·휴일 병원·약국</em> 한눈에.</h1>
+      <p class="hero-sub">지역과 상황을 고르면 야간진료·휴일진료·응급실·소아과·내과·당번약국·치과를 빠르게 찾을 수 있어요. 위급할 땐 119, 상담은 129로 바로 연결! 증상별 빠른 가이드도 함께 확인하세요.</p>
+      <div class="hero-stats" aria-label="앱 요약">
+        <div class="hero-stat"><b>13곳</b><span>예시 안내 병원·약국</span></div>
+        <div class="hero-stat"><b>원탭 4개</b><span>119·129·E-Gen·약국</span></div>
+        <div class="hero-stat"><b>증상 가이드</b><span>소아·치과·내과·약국</span></div>
+        <div class="hero-stat"><b>상비약 메모</b><span>응급 메모 로컬 저장</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- ============ VIEW: FIND ============ -->
+  <main id="view-find" class="view active">
+    <div class="legal-banner" role="note">
+      <svg class="glyph" aria-hidden="true"><use href="#glyph-alert"></use></svg>
+      <div><strong>예시 안내 데이터입니다.</strong> 아래 병원·약국 카드와 운영시간은 기능 소개용 <strong>예시</strong>이며 실제 의료기관 정보가 아닙니다. 방문 전 <strong>응급의료포털 E-Gen(e-gen.or.kr)</strong>, <strong>휴일지킴이약국(pharm114.or.kr)</strong>, 114 전화번호 안내 또는 <strong>119·129</strong>로 실제 실시간 진료·운영 여부를 반드시 확인하세요.</div>
+    </div>
+
+    <div class="search-bar">
+      <svg class="glyph" aria-hidden="true"><use href="#glyph-search"></use></svg>
+      <input id="qInput" type="search" placeholder="병원·약국 이름, 동네, 진료 상황 검색 (예: 포항, 소아과, 당번)" aria-label="병원·약국 검색">
+    </div>
+
+    <section class="quick-guide" aria-label="증상·진료과 빠른 가이드">
+      <div class="qg-head">
+        <h2 class="qg-title">증상·진료과 빠른 가이드</h2>
+        <span class="qg-note"><span class="sample-badge">예시 안내</span> 의학적 진단이 아닙니다</span>
+      </div>
+      <div class="qg-grid" id="quickGuideRow"></div>
+    </section>
+
+    <div class="rail" id="regionRail" aria-label="지역 선택"></div>
+    <div class="rail" id="situationRail" aria-label="진료 상황·과목 필터"></div>
+
+    <div class="region-tools">
+      <div class="am-count" id="listCount" aria-live="polite">총 <strong>0</strong>곳의 예시 안내</div>
+      <button type="button" class="mini-btn" id="resetFiltersBtn">조건 초기화</button>
+    </div>
+
+    <section class="am-grid" id="placeGrid" aria-label="병원·약국 목록"></section>
+
+    <div class="notice-box">
+      <strong>꼭 확인하세요:</strong> 아래 병원·약국 카드는 기능 소개를 위한 <strong>예시 안내 데이터</strong>이며 실제 의료기관 정보가 아닙니다. 방문 전 <strong>응급의료포털 E-Gen(e-gen.or.kr)</strong>, <strong>휴일지킴이약국(pharm114.or.kr)</strong>, <strong>114 전화번호 안내</strong>, 또는 <strong>119·129</strong>로 실제 실시간 진료·운영 여부를 반드시 확인해 주세요.
+    </div>
+    <div style="display:flex; justify-content:center; margin: 4px 0 22px;">
+      <button type="button" class="btn btn-soft btn-sm" data-view="guide"><svg class="glyph" style="width:16px;height:16px;" aria-hidden="true"><use href="#glyph-book"></use></svg>응급 상황 대처 가이드 보기</button>
+    </div>
+  </main>
+
+  <!-- ============ VIEW: FAVS ============ -->
+  <section id="view-favs" class="view">
+    <div class="section-head" style="margin-top:22px;">
+      <h2 class="section-title">즐겨찾기</h2>
+      <span class="section-note">저장한 병원·약국 · <strong id="favCountLabel">0</strong>곳</span>
+    </div>
+    <div class="stats-strip" id="favStats" aria-label="즐겨찾기 요약"></div>
+    <div class="am-grid" id="favGrid"></div>
+    <div class="notice-box info">즐겨찾기는 이 브라우저(localStorage <code>am_fav_&lt;id&gt;</code>)에만 저장되며 외부로 전송되지 않습니다. 실제 운영 여부는 방문 전 공식 포털에서 확인해 주세요.</div>
+  </section>
+
+  <!-- ============ VIEW: MEMO ============ -->
+  <section id="view-memo" class="view">
+    <div class="section-head" style="margin-top:22px;">
+      <h2 class="section-title">상비약·응급 메모</h2>
+      <span class="section-note">우리 집 상비약 체크리스트와 가족 응급 메모</span>
+    </div>
+    <div class="memo-layout">
+      <div class="panel">
+        <div class="panel-head">
+          <h3 class="panel-title"><svg class="glyph" aria-hidden="true"><use href="#glyph-kit"></use></svg>우리 집 상비약 체크리스트</h3>
+          <span class="muted-note" id="medProgressText">0 / 0 준비</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="medProgressBar" style="width:0%"></div></div>
+        <div class="muted-note" style="margin-bottom:10px;">체크하면 이 브라우저(localStorage <code>am_memo_&lt;id&gt;</code>)에 저장돼요. 유효기간이 지난 약은 약국에 폐기 방법을 문의하세요.</div>
+        <div id="medList"></div>
+
+        <div class="add-med-wrap">
+          <div class="add-med-title">상비약 추가</div>
+          <div class="field-row">
+            <div class="field">
+              <label for="newMedName">약·물품 이름 *</label>
+              <input id="newMedName" type="text" placeholder="예: 멀미약" maxlength="40">
+            </div>
+            <div class="field">
+              <label for="newMedNote">메모 (선택)</label>
+              <input id="newMedNote" type="text" placeholder="예: 차량용 · 2통" maxlength="60">
+            </div>
+          </div>
+          <button type="button" class="btn btn-primary btn-block" id="addMedBtn">
+            <svg class="glyph" style="width:16px;height:16px;" aria-hidden="true"><use href="#glyph-plus"></use></svg>
+            상비약 목록에 추가
+          </button>
+        </div>
+      </div>
+
+      <aside>
+        <div class="panel" style="position:relative;">
+          <h3 class="panel-title" style="margin-bottom:6px;"><svg class="glyph" aria-hidden="true"><use href="#glyph-clipboard"></use></svg>가족 응급 메모</h3>
+          <div class="muted-note" style="margin-bottom:8px;">알레르기, 복용 중인 약, 단골 소아과·병원, 보험·비상 연락처 등을 적어 두세요. 이 브라우저(localStorage <code>am_memo_family-card</code>)에만 저장됩니다.</div>
+          <textarea id="familyMemo" class="memo-textarea" placeholder="예) 둘째: 견과류 알레르기 / 혈압약 복용 중 / 단골 소아과: ○○소아과 / 보호자 연락처: ..."></textarea>
+          <div class="save-state" id="familyMemoState"></div>
+        </div>
+        <div class="notice-box">
+          <strong>안내:</strong> 상비약 목록과 응급 메모는 일반적인 준비를 돕기 위한 참고용입니다. 복용 중인 약이나 증상에 따라 약사·의사와 상담하세요.
+        </div>
+        <div class="panel">
+          <h3 class="panel-title" style="font-size:16px; margin-bottom:8px;"><svg class="glyph" aria-hidden="true"><use href="#glyph-bag"></use></svg>응급실·야간 진료 지참물</h3>
+          <div class="confirm-list">
+            <div class="confirm-item"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg><span>신분증 · 건강보험증(또는 모바일 건강보험증)</span></div>
+            <div class="confirm-item"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg><span>복용 중인 약 · 알레르기 · 최근 병력 메모</span></div>
+            <div class="confirm-item"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg><span>증상이 시작된 시각과 변화 기록</span></div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============ VIEW: GUIDE ============ -->
+  <section id="view-guide" class="view">
+    <div class="section-head" style="margin-top:22px;">
+      <h2 class="section-title">응급 상황 대처 가이드</h2>
+      <span class="section-note">위급하면 망설이지 말고 119</span>
+    </div>
+    <div class="notice-box danger" style="margin-top:0;">
+      <strong>먼저 기억하세요:</strong> 의식이 없거나 호흡이 곤란한 위급 상황은 <strong>즉시 119에 신고</strong>하세요. 아래 내용은 일반적인 <strong>예시 안내</strong>이며 의학적 진단이나 처방이 아닙니다. 판단이 어려우면 119 또는 129(보건복지상담)로 상담하세요.
+    </div>
+
+    <div class="guide-list">
+      <article class="guide-card">
+        <h3><svg class="glyph" aria-hidden="true"><use href="#glyph-alert"></use></svg>의식 없음 · 심정지 의심</h3>
+        <ul class="guide-steps">
+          <li>즉시 119에 신고하고 주변에 AED(자동심장충격기)를 요청하세요.</li>
+          <li>119 상담원의 안내에 따라 가슴압박을 이어가세요.</li>
+          <li>호흡과 반응을 계속 확인하며 구급대가 도착할 때까지 멈추지 마세요.</li>
+        </ul>
+        <div class="flag-row"><span class="flag-chip"><svg class="glyph" aria-hidden="true"><use href="#glyph-alert"></use></svg>반응 없음</span><span class="flag-chip"><svg class="glyph" aria-hidden="true"><use href="#glyph-alert"></use></svg>호흡 정지</span></div>
+        <div style="margin-top:10px;"><a class="guide-call coral" href="tel:119"><svg class="glyph" aria-hidden="true"><use href="#glyph-phone"></use></svg>119 바로 전화</a></div>
+      </article>
+
+      <article class="guide-card">
+        <h3><svg class="glyph" aria-hidden="true"><use href="#glyph-alert"></use></svg>아이 고열 · 경련</h3>
+        <ul class="guide-steps">
+          <li>체온을 확인하고 옷을 느슨하게 해 주세요.</li>
+          <li>경련이 있으면 옆으로 눕혀 기도를 확보하고, 억지로 약을 먹이지 마세요.</li>
+          <li>경련이 있거나 축 처지고 물도 못 마시면 119 또는 가까운 소아과·응급실에 바로 연락하세요.</li>
+        </ul>
+        <div class="flag-row"><span class="flag-chip"><svg class="glyph" aria-hidden="true"><use href="#glyph-alert"></use></svg>경련</span><span class="flag-chip"><svg class="glyph" aria-hidden="true"><use href="#glyph-alert"></use></svg>축 처짐</span><span class="flag-chip"><svg class="glyph" aria-hidden="true"><use href="#glyph-alert"></use></svg>물도 못 마심</span></div>
+        <div style="margin-top:10px; display:flex; gap:6px; flex-wrap:wrap;"><a class="guide-call coral" href="tel:119"><svg class="glyph" aria-hidden="true"><use href="#glyph-phone"></use></svg>119 응급</a><a class="guide-call" href="tel:129"><svg class="glyph" aria-hidden="true"><use href="#glyph-phone"></use></svg>129 상담</a></div>
+      </article>
+
+      <article class="guide-card">
+        <h3><svg class="glyph" aria-hidden="true"><use href="#glyph-alert"></use></svg>화상</h3>
+        <ul class="guide-steps">
+          <li>흐르는 시원한 물에 15~20분 식히고, 물집은 터뜨리지 마세요.</li>
+          <li>얼음·기름·된장 등 민간요법은 붙이지 마세요.</li>
+          <li>넓거나 깊은 화상, 얼굴·손·관절 부위는 바로 병원 진료가 필요합니다.</li>
+        </ul>
+        <div class="flag-row"><span class="flag-chip"><svg class="glyph" aria-hidden="true"><use href="#glyph-alert"></use></svg>넓은 화상</span><span class="flag-chip"><svg class="glyph" aria-hidden="true"><use href="#glyph-alert"></use></svg>얼굴·손·관절</span></div>
+        <div style="margin-top:10px;"><a class="guide-call" href="https://www.e-gen.or.kr" target="_blank" rel="noopener"><svg class="glyph" aria-hidden="true"><use href="#glyph-globe"></use></svg>E-Gen에서 응급실 확인</a></div>
+      </article>
+
+      <article class="guide-card">
+        <h3><svg class="glyph" aria-hidden="true"><use href="#glyph-alert"></use></svg>출혈</h3>
+        <ul class="guide-steps">
+          <li>깨끗한 천으로 상처를 직접 누르고 압박하세요.</li>
+          <li>출혈이 계속되면 누른 채로 한 번 더 덧대어 계속 압박하세요.</li>
+          <li>피가 멈추지 않거나 출혈량이 많으면 119에 신고하세요.</li>
+        </ul>
+        <div class="flag-row"><span class="flag-chip"><svg class="glyph" aria-hidden="true"><use href="#glyph-alert"></use></svg>피가 멈추지 않음</span><span class="flag-chip"><svg class="glyph" aria-hidden="true"><use href="#glyph-alert"></use></svg>출혈량 많음</span></div>
+        <div style="margin-top:10px;"><a class="guide-call coral" href="tel:119"><svg class="glyph" aria-hidden="true"><use href="#glyph-phone"></use></svg>119 바로 전화</a></div>
+      </article>
+
+      <article class="guide-card">
+        <h3><svg class="glyph" aria-hidden="true"><use href="#glyph-alert"></use></svg>벌레 물림 · 알레르기</h3>
+        <ul class="guide-steps">
+          <li>온몸 두드러기, 입술·눈 부종, 숨쉬기 힘듦이 있으면 즉시 119에 연락하세요.</li>
+          <li>가벼운 증상은 차가운 찜질로 붓기를 가라앉히세요.</li>
+          <li>가까운 응급실·야간 진료 기관을 확인하세요.</li>
+        </ul>
+        <div class="flag-row"><span class="flag-chip"><svg class="glyph" aria-hidden="true"><use href="#glyph-alert"></use></svg>온몸 두드러기</span><span class="flag-chip"><svg class="glyph" aria-hidden="true"><use href="#glyph-alert"></use></svg>입술·눈 부종</span><span class="flag-chip"><svg class="glyph" aria-hidden="true"><use href="#glyph-alert"></use></svg>숨쉬기 힘듦</span></div>
+        <div style="margin-top:10px;"><a class="guide-call" href="https://www.e-gen.or.kr" target="_blank" rel="noopener"><svg class="glyph" aria-hidden="true"><use href="#glyph-globe"></use></svg>E-Gen에서 응급실 확인</a></div>
+      </article>
+
+      <article class="guide-card">
+        <h3><svg class="glyph" aria-hidden="true"><use href="#glyph-alert"></use></svg>식중독 의심 · 탈수</h3>
+        <ul class="guide-steps">
+          <li>물을 조금씩 자주 마시게 하고, 탈수를 막아 주세요.</li>
+          <li>심한 구토·설사나 소변이 나오지 않으면 병원 진료를 받으세요.</li>
+          <li>야간·휴일 진료 기관과 당번약국을 확인해 보세요.</li>
+        </ul>
+        <div class="flag-row"><span class="flag-chip"><svg class="glyph" aria-hidden="true"><use href="#glyph-alert"></use></svg>심한 구토·설사</span><span class="flag-chip"><svg class="glyph" aria-hidden="true"><use href="#glyph-alert"></use></svg>소변이 나오지 않음</span></div>
+        <div style="margin-top:10px;"><a class="guide-call amber" href="https://www.pharm114.or.kr" target="_blank" rel="noopener"><svg class="glyph" aria-hidden="true"><use href="#glyph-pill"></use></svg>휴일지킴이약국 확인</a></div>
+      </article>
+    </div>
+
+    <div class="section-head">
+      <h2 class="section-title">상황별 어디로 갈까요?</h2>
+      <span class="section-note">예시 안내 · 증상이 심하면 119</span>
+    </div>
+    <div class="matrix">
+      <div class="matrix-row">
+        <span class="m-ico coral"><svg class="glyph" aria-hidden="true"><use href="#glyph-alert"></use></svg></span>
+        <div><b>응급실 · 119</b><span>의식 없음, 호흡 곤란, 가슴 통증, 심한 출혈, 경련 등 <strong>위급한 상황</strong>은 망설이지 말고 119에 신고하세요. 실시간 응급실 병상은 E-Gen에서 확인할 수 있어요.</span></div>
+      </div>
+      <div class="matrix-row">
+        <span class="m-ico"><svg class="glyph" aria-hidden="true"><use href="#glyph-moon"></use></svg></span>
+        <div><b>야간 · 휴일 진료 병원·의원</b><span>열, 복통, 감기, 소아·치과 진료 등 <strong>위급하지는 않지만 오늘 진료가 필요한</strong> 경우 지역 필터에서 야간진료·휴일진료·소아과·내과·치과를 찾아보세요.</span></div>
+      </div>
+      <div class="matrix-row">
+        <span class="m-ico amber"><svg class="glyph" aria-hidden="true"><use href="#glyph-pill"></use></svg></span>
+        <div><b>당번 · 휴일 약국</b><span>처방 없이 상비약이 필요할 때 <strong>휴일지킴이약국(pharm114.or.kr)</strong>에서 오늘 운영하는 약국을 확인하세요. 복용 중인 약·알레르기는 약사에게 꼭 알려 주세요.</span></div>
+      </div>
+      <div class="matrix-row">
+        <span class="m-ico"><svg class="glyph" aria-hidden="true"><use href="#glyph-phone"></use></svg></span>
+        <div><b>129 보건복지상담</b><span>건강·복지·응급 대처에 대해 <strong>전화로 상담</strong>이 필요할 때 129로 연결하세요. 응급 상황이면 119가 먼저입니다.</span></div>
+      </div>
+    </div>
+
+    <div class="notice-box info" style="margin-top:16px;">
+      <strong>병원 방문 전:</strong> 응급실·야간 병원은 대기 상황이 수시로 바뀝니다. <strong>응급의료포털 E-Gen</strong>에서 실시간 병상·진료 가능 여부를 확인하거나 전화로 먼저 문의해 주세요. 약국은 <strong>휴일지킴이약국</strong>에서 오늘 운영하는 곳을 확인할 수 있어요.
+    </div>
+  </section>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-brand">안심메디 24 · 야간·휴일 병원·약국 안내</div>
+    <div>수수료 0원·광고비 0원, 밤·휴일 의료·약국 정보를 빠르게 찾아 주는 무료 생활 안전 웹 앱 · v2.0 라이브</div>
+    <div class="footer-disclaimer">
+      ※ 안내: 이 앱은 응급 의료 판단을 대체하지 않습니다. 위급 상황은 즉시 119, 보건복지상담은 129로 연락하세요. 병원·약국 카드, 운영시간, 진료 상황은 기능을 소개하기 위한 <strong>예시 안내 데이터</strong>이며 실제 의료기관·약국 정보가 아닙니다. 방문 전 <strong>응급의료포털 E-Gen(www.e-gen.or.kr)</strong>, <strong>휴일지킴이약국(www.pharm114.or.kr)</strong>, <strong>114 전화번호 안내</strong>, <strong>119·129</strong> 또는 해당 기관에 직접 문의해 실시간 운영 여부를 확인하세요. 상비약·응급 가이드 내용은 일반적인 참고용이며 의학적 진단·처방이 아닙니다. 즐겨찾기와 메모는 사용자의 브라우저(localStorage)에만 저장됩니다.
+    </div>
+    <div class="footer-links" aria-label="공식 확인처">
+      <a href="https://www.e-gen.or.kr" target="_blank" rel="noopener">응급의료포털 E-Gen</a>
+      <a href="https://www.pharm114.or.kr" target="_blank" rel="noopener">휴일지킴이약국</a>
+      <a href="tel:119">119 응급신고</a>
+      <a href="tel:129">129 보건복지상담</a>
+    </div>
+    <div class="footer-meta">
+      <span class="meta-pill accent">로컬 저장</span>
+      <span class="meta-pill">외부 전송 없음</span>
+      <span class="meta-pill">예시 안내 데이터</span>
+      <span class="meta-pill">v2.0 라이브</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ DETAIL MODAL ============ -->
+<div class="overlay" id="detailOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="sheet">
+    <div class="sheet-art" id="modalArt">
+      <button type="button" class="sheet-x" id="closeModalBtn" aria-label="닫기"><svg class="glyph"><use href="#glyph-x"></use></svg></button>
+      <button type="button" class="fav-btn" id="modalFavBtn" aria-label="즐겨찾기"><svg class="glyph"><use href="#glyph-heart"></use></svg></button>
+      <span id="modalArtBadge" class="sample-badge">예시 안내 데이터</span>
+    </div>
+    <div class="sheet-body">
+      <span class="am-modal-type hosp" id="modalType"></span>
+      <h2 class="am-modal-title" id="modalTitle"></h2>
+      <div class="am-modal-loc" id="modalLoc"></div>
+      <p id="modalDesc" style="margin:0 0 12px; font-size:14px; color:var(--ink-2); line-height:1.65;"></p>
+      <div class="info-list" id="modalInfo" style="margin-top:0;"></div>
+      <div class="tag-row" id="modalTags" style="margin-bottom:6px;"></div>
+
+      <div class="jr-section-title"><svg class="glyph" aria-hidden="true"><use href="#glyph-shield"></use></svg>방문 전 꼭 확인하세요</div>
+      <div class="confirm-list">
+        <div class="confirm-item"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg><span>응급의료포털 E-Gen · 휴일지킴이약국 · 114 전화번호 안내에서 오늘 실제 운영 여부 확인</span></div>
+        <div class="confirm-item"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg><span>방문 전 전화로 진료 가능 시간·대기 상황 확인</span></div>
+        <div class="confirm-item"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg><span>신분증·건강보험증(또는 모바일 건강보험증)·복용 중인 약 지참</span></div>
+      </div>
+
+      <div class="notice-box" style="margin:12px 0;">이 카드는 <strong>예시 안내 데이터</strong>로 실제 병원·약국이 아닙니다. 정확한 정보는 아래 공식 포털에서 확인해 주세요.</div>
+
+      <div class="modal-actions">
+        <a class="btn btn-primary" id="modalEgen" href="https://www.e-gen.or.kr" target="_blank" rel="noopener">
+          <svg class="glyph" style="width:16px;height:16px;" aria-hidden="true"><use href="#glyph-globe"></use></svg>
+          E-Gen에서 확인
+        </a>
+        <a class="btn btn-coral" id="modalPharm" href="https://www.pharm114.or.kr" target="_blank" rel="noopener">
+          <svg class="glyph" style="width:16px;height:16px;" aria-hidden="true"><use href="#glyph-pill"></use></svg>
+          휴일지킴이약국
+        </a>
+        <a class="btn btn-soft" href="tel:119"><svg class="glyph" style="width:15px;height:15px;" aria-hidden="true"><use href="#glyph-phone"></use></svg>119 응급신고</a>
+        <a class="btn btn-soft" href="tel:129"><svg class="glyph" style="width:15px;height:15px;" aria-hidden="true"><use href="#glyph-phone"></use></svg>129 상담</a>
+        <button type="button" class="btn btn-amber span-2" id="modalFavBtn2">즐겨찾기에 저장</button>
+      </div>
+      <div class="muted-note" style="margin-top:8px;">※ 위 버튼은 공식 포털·전화로 연결됩니다. 위급 상황이면 망설이지 말고 119에 먼저 연락하세요.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ QUICK GUIDE SHEET ============ -->
+<div class="overlay" id="guideOverlay" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+  <div class="sheet">
+    <div class="sheet-head">
+      <div>
+        <div class="overline">Symptom Quick Guide</div>
+        <h2 class="gs-title" id="guideTitle">증상·진료과 빠른 가이드</h2>
+      </div>
+      <button type="button" class="sheet-x" id="closeGuideBtn" aria-label="닫기"><svg class="glyph"><use href="#glyph-x"></use></svg></button>
+    </div>
+    <div class="sheet-body" id="guideBody"></div>
+  </div>
+</div>
+
+<!-- ============ INSTALL SHEET ============ -->
+<div class="overlay" id="installOverlay" role="dialog" aria-modal="true" aria-label="앱 설치 안내">
+  <div class="sheet" style="max-width:540px;">
+    <div class="sheet-head">
+      <h3 style="font-family:var(--font-display); font-size:20px; margin:0; letter-spacing:-0.02em; color:var(--ink);">홈 화면에 앱처럼 설치하기</h3>
+      <button type="button" class="sheet-x" id="closeInstallBtn" aria-label="닫기"><svg class="glyph"><use href="#glyph-x"></use></svg></button>
+    </div>
+    <div class="sheet-body">
+      <p style="font-size:13.5px; line-height:1.65; color:var(--ink-2); margin:6px 0 0;">안심메디 24는 PWA(설치형 웹앱)입니다. 홈 화면에 추가하면 주소창 없이 앱처럼 전체 화면으로 열립니다. 위 <strong>설치</strong> 버튼을 누르면 브라우저가 지원하는 경우 설치 창이 바로 뜨고, 그렇지 않으면 아래 설치 방법을 안내합니다.</p>
+      <ol style="list-style:none; margin:14px 0 12px; padding:0; display:grid; gap:8px;">
+        <li style="display:flex; gap:10px; align-items:flex-start; background:var(--surface-2); border:1px solid var(--line); border-radius:13px; padding:10px 12px; font-size:12.5px; line-height:1.55; color:var(--ink-2);"><span class="step-num" style="width:21px;height:21px;border-radius:7px;background:var(--teal);color:#fff;font-size:11px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;">1</span><div><b style="display:block;color:var(--ink);">Android · Chrome</b>주소창 오른쪽 메뉴(⋮) → <strong>앱 설치</strong> 또는 <strong>홈 화면에 추가</strong></div></li>
+        <li style="display:flex; gap:10px; align-items:flex-start; background:var(--surface-2); border:1px solid var(--line); border-radius:13px; padding:10px 12px; font-size:12.5px; line-height:1.55; color:var(--ink-2);"><span class="step-num" style="width:21px;height:21px;border-radius:7px;background:var(--teal);color:#fff;font-size:11px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;">2</span><div><b style="display:block;color:var(--ink);">iPhone · Safari</b>하단 공유 버튼 → <strong>홈 화면에 추가</strong></div></li>
+        <li style="display:flex; gap:10px; align-items:flex-start; background:var(--surface-2); border:1px solid var(--line); border-radius:13px; padding:10px 12px; font-size:12.5px; line-height:1.55; color:var(--ink-2);"><span class="step-num" style="width:21px;height:21px;border-radius:7px;background:var(--teal);color:#fff;font-size:11px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;">3</span><div><b style="display:block;color:var(--ink);">PC · Chrome · Edge</b>주소창 오른쪽 설치 아이콘 또는 메뉴 → <strong>앱 설치</strong></div></li>
+      </ol>
+      <p class="muted-note" style="margin-bottom:14px;">설치해도 즐겨찾기·상비약 체크·응급 메모는 이 브라우저에만 저장되며, 사용자 데이터는 외부로 전송되지 않습니다. 방문 통계는 익명 페이지뷰·클릭만 집계합니다.</p>
+      <button type="button" class="btn btn-primary btn-block" id="closeInstallBtn2">확인</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ BOTTOM NAV ============ -->
+<nav class="bottom-nav" aria-label="주요 메뉴">
+  <div class="nav-inner">
+    <button type="button" class="nav-btn active" data-view="find">
+      <svg class="glyph"><use href="#glyph-cross"></use></svg>
+      <span>병원·약국</span>
+    </button>
+    <button type="button" class="nav-btn" data-view="favs">
+      <svg class="glyph"><use href="#glyph-heart"></use></svg>
+      <span>즐겨찾기</span>
+      <span class="nav-badge hidden" id="navFavBadge">0</span>
+    </button>
+    <button type="button" class="nav-btn" data-view="memo">
+      <svg class="glyph"><use href="#glyph-kit"></use></svg>
+      <span>상비약 메모</span>
+    </button>
+    <button type="button" class="nav-btn" data-view="guide">
+      <svg class="glyph"><use href="#glyph-book"></use></svg>
+      <span>응급 가이드</span>
+    </button>
+  </div>
+</nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+/* ==========================================================================
+   안심메디 24 v2.0 — 라이브 (로컬 저장 기반 무료 안내 서비스)
+   · 예시 안내 데이터 · 사용자 데이터는 이 브라우저(localStorage)에만
+   · 방문 통계는 공통 트래커(/shared/db-tracker.js)가 익명 페이지뷰·클릭만 집계
+   · 저장 키 호환: am_fav_<id> · am_memo_<id> (상비약 항목 / family-card 응급 메모)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   0) 설정 & 저장 어댑터 (실서비스 전환 대비, 현재는 네트워크 전송 없음)
+   -------------------------------------------------------------------------- */
+const MEDI_CONFIG = Object.freeze({
+  appName: "안심메디 24",
+  version: "2.0.0",
+  mode: "local",                // 'local' | 'remote_ready' (현재는 로컬 저장 전용)
+  networkEnabled: false,        // 어댑터는 외부로 데이터를 보내지 않습니다(통계는 공통 트래커가 별도 처리).
+  privacy: "예시 안내 데이터 · 로컬 저장 기반 무료 안내 서비스",
+  emergency: { call: "119", counseling: "129", portal: "https://www.e-gen.or.kr", pharmacy: "https://www.pharm114.or.kr" },
+  firebase: {
+    enabled: false,             // 실서비스 전환 전에는 반드시 false 유지
+    projectId: null,            // 배포 후 별도 설정 파일로 주입 예정
+    collections: { favorites: "am_fav", memos: "am_memo" }
+    /* 실서비스 전환 시 예시(현재 코드에서는 호출하지 않음):
+       import { getFirestore, collection, getDocs, addDoc, serverTimestamp } from "firebase/firestore";
+       const db = getFirestore(app);
+       const snap = await getDocs(collection(db, MEDI_CONFIG.firebase.collections.favorites));
+    */
+  }
+});
+
+/* 저장 어댑터 — 이 앱에서는 localStorage(실패 시 메모리)만 사용 */
+const MediStore = (() => {
+  const PREFIX = { fav: "am_fav_", memo: "am_memo_" };
+  const mem = new Map();
+  let lsOK = true;
+  try {
+    localStorage.setItem("__am_probe__", "1");
+    localStorage.removeItem("__am_probe__");
+  } catch (e) { lsOK = false; }
+
+  function rawGet(k) { return lsOK ? localStorage.getItem(k) : (mem.has(k) ? mem.get(k) : null); }
+  function rawSet(k, v) { if (lsOK) localStorage.setItem(k, v); else mem.set(k, v); }
+  function rawRemove(k) { if (lsOK) localStorage.removeItem(k); else mem.delete(k); }
+  function allKeys() {
+    const out = [];
+    if (lsOK) { for (let i = 0; i < localStorage.length; i++) out.push(localStorage.key(i)); }
+    else { for (const k of mem.keys()) out.push(k); }
+    return out.filter(Boolean);
+  }
+
+  return {
+    prefix: PREFIX,
+    mode: MEDI_CONFIG.mode,
+    get: rawGet,
+    set: rawSet,
+    remove: rawRemove,
+    keys: allKeys,
+    keysWithPrefix(prefix) { return allKeys().filter(k => k.startsWith(prefix)); },
+    /* 실서비스 전환 준비용 비동기 래퍼 — 지금은 로컬에서만 동작 */
+    async saveFav(id, on) {
+      if (MEDI_CONFIG.mode === "remote_ready" && MEDI_CONFIG.firebase.enabled) {
+        /* remote_ready: await setDoc(doc(db, 'am_fav', id), { on }); */
+      }
+      if (on) rawSet(PREFIX.fav + id, "1"); else rawRemove(PREFIX.fav + id);
+      return { ok: true, transport: "local" };
+    },
+    async saveMemoObj(id, obj) {
+      if (MEDI_CONFIG.mode === "remote_ready" && MEDI_CONFIG.firebase.enabled) {
+        /* remote_ready: await setDoc(doc(db, 'am_memo', id), obj); */
+      }
+      rawSet(PREFIX.memo + id, JSON.stringify(Object.assign({ id }, obj, { updatedAt: Date.now() })));
+      return { ok: true, transport: "local" };
+    },
+    async removeMemo(id) {
+      if (MEDI_CONFIG.mode === "remote_ready" && MEDI_CONFIG.firebase.enabled) {
+        /* remote_ready: await deleteDoc(doc(db, 'am_memo', id)); */
+      }
+      rawRemove(PREFIX.memo + id);
+      return { ok: true, transport: "local" };
+    },
+    push() { return { ok: true, skipped: true, reason: "로컬 저장 전용 — 서버 전송 없음" }; }
+  };
+})();
+
+/* --------------------------------------------------------------------------
+   1) 상수 · 예시 안내 데이터
+   -------------------------------------------------------------------------- */
+const REGIONS = ["전국", "포항", "경주", "부산", "대구", "서울", "강원", "제주"];
+const SITUATIONS = ["전체", "야간진료", "휴일진료", "응급실", "소아과", "내과", "당번약국", "치과"];
+
+const PLACES = [
+  {
+    id: "am-pohang-er", name: "포항 동해응급의료센터 (예시)", type: "병원", region: "포항", district: "남구 대이동",
+    situations: ["응급실", "야간진료", "휴일진료"], hours: "24시간 응급실 운영 (예시)", art: "emergency",
+    desc: "응급실·야간·휴일 진료가 가능한 것으로 안내하는 예시 의료기관입니다. 실제 운영 여부는 E-Gen에서 확인하세요."
+  },
+  {
+    id: "am-pohang-kids", name: "포항 영일소아청소년과 (예시)", type: "병원", region: "포항", district: "북구 두호동",
+    situations: ["소아과", "야간진료"], hours: "평일 09:00~22:00 · 주말 09:00~18:00 (예시)", art: "kids",
+    desc: "소아과 야간·주말 진료를 안내하는 예시 의료기관입니다. 방문 전 전화로 진료 시간을 확인하세요."
+  },
+  {
+    id: "am-pohang-med", name: "포항 양덕 야간내과 (예시)", type: "병원", region: "포항", district: "북구 양덕동",
+    situations: ["내과", "야간진료", "휴일진료"], hours: "평일 18:00~24:00 · 주말 09:00~18:00 (예시)", art: "night",
+    desc: "열·복통·감기 등 내과 야간·휴일 진료를 안내하는 예시 의원입니다. 실제 진료 여부는 E-Gen에서 확인하세요."
+  },
+  {
+    id: "am-pohang-pharm", name: "포항 흥해 24시 약국 (예시)", type: "약국", region: "포항", district: "북구 흥해읍",
+    situations: ["당번약국", "야간진료"], hours: "평일 09:00~24:00 · 주말 당번 운영 (예시)", art: "pharmacy",
+    desc: "야간·당번 약국 운영을 안내하는 예시 약국입니다. 실제 당번 여부는 휴일지킴이약국에서 확인하세요."
+  },
+  {
+    id: "am-gyeongju-night", name: "경주 보문365의원 (예시)", type: "병원", region: "경주", district: "보문동",
+    situations: ["내과", "야간진료", "휴일진료"], hours: "매일 08:00~23:00 (예시)", art: "night",
+    desc: "보문호수 인근의 야간·휴일 진료를 안내하는 예시 의원입니다. 실제 진료 여부는 E-Gen에서 확인하세요."
+  },
+  {
+    id: "am-gyeongju-dental", name: "경주 황리단 치과의원 (예시)", type: "병원", region: "경주", district: "황남동",
+    situations: ["치과", "야간진료"], hours: "평일 10:00~21:00 (예시)", art: "dental",
+    desc: "야간 치과 진료를 안내하는 예시 치과 의원입니다. 야간 진료는 예약이 필요할 수 있어요."
+  },
+  {
+    id: "am-gyeongju-pharm", name: "경주 성건 당번약국 (예시)", type: "약국", region: "경주", district: "성건동",
+    situations: ["당번약국", "휴일진료"], hours: "일요일·공휴일 10:00~20:00 (예시)", art: "pharmacy",
+    desc: "일요일·공휴일 당번 약국 운영을 안내하는 예시 약국입니다. 실제 운영은 휴일지킴이약국에서 확인하세요."
+  },
+  {
+    id: "am-busan-er", name: "부산 해운대 응급의료센터 (예시)", type: "병원", region: "부산", district: "해운대구 좌동",
+    situations: ["응급실", "야간진료"], hours: "24시간 응급실 운영 (예시)", art: "emergency",
+    desc: "응급실 운영을 안내하는 예시 의료기관입니다. 응급실 병상 상황은 E-Gen에서 실시간으로 확인하세요."
+  },
+  {
+    id: "am-daegu-kids", name: "대구 수성 소아응급클리닉 (예시)", type: "병원", region: "대구", district: "수성구 만촌동",
+    situations: ["소아과", "응급실", "야간진료"], hours: "24시간 소아 진료 (예시)", art: "kids",
+    desc: "소아 환자 응급·야간 진료를 안내하는 예시 의료기관입니다. 방문 전 전화 상담을 권해요."
+  },
+  {
+    id: "am-seoul-pharm", name: "서울 마포 야간약국 (예시)", type: "약국", region: "서울", district: "마포구 성산동",
+    situations: ["당번약국", "야간진료"], hours: "매일 09:00~01:00 (예시)", art: "pharmacy",
+    desc: "심야 시간까지 운영하는 것으로 안내하는 예시 약국입니다. 실제 운영 시간은 휴일지킴이약국에서 확인하세요."
+  },
+  {
+    id: "am-gangwon-er", name: "강원 강릉 응급의료센터 (예시)", type: "병원", region: "강원", district: "강릉시 강문동",
+    situations: ["응급실", "야간진료", "휴일진료"], hours: "24시간 응급실 운영 (예시)", art: "emergency",
+    desc: "강릉 지역 응급실·야간·휴일 진료를 안내하는 예시 의료기관입니다. E-Gen에서 실시간 확인 후 방문하세요."
+  },
+  {
+    id: "am-jeju-pharm", name: "제주 연동 24시 약국 (예시)", type: "약국", region: "제주", district: "제주시 연동",
+    situations: ["당번약국", "야간진료"], hours: "매일 09:00~24:00 (예시)", art: "pharmacy",
+    desc: "제주 연동의 야간·당번 약국 운영을 안내하는 예시 약국입니다. 실제 당번 여부를 확인하세요."
+  },
+  {
+    id: "am-jeju-holiday", name: "제주 서귀포 휴일의원 (예시)", type: "병원", region: "제주", district: "서귀포시 동홍동",
+    situations: ["내과", "휴일진료", "소아과"], hours: "주말·공휴일 09:00~18:00 (예시)", art: "night",
+    desc: "주말·공휴일 진료를 안내하는 예시 의원입니다. 소아과·내과 진료 가능 여부는 전화로 확인하세요."
+  }
+];
+
+const DEFAULT_MEDS = [
+  { id: "med-fever", name: "해열·진통제 (어른용)", note: "체온계와 함께 보관 · 사용기한 확인" },
+  { id: "med-kids-fever", name: "소아 해열제 (시럽·좌약)", note: "아이 체중에 맞는 용량 · 두 가지 성분 섞지 않기" },
+  { id: "med-cold", name: "감기약", note: "콧물·기침 증상별로 겹치지 않게 확인" },
+  { id: "med-digest", name: "소화제", note: "체함·속쓰림용" },
+  { id: "med-diarrhea", name: "지사제·정수제", note: "물갈이 대비 · 물 보충 함께" },
+  { id: "med-allergy", name: "알레르기약", note: "벌레 물림·두드러기용" },
+  { id: "med-ointment", name: "연고·소독약·밴드", note: "상처 소독 · 화상 연고 · 반창고" },
+  { id: "med-thermo", name: "체온계", note: "작동 확인 · 건전지 점검" },
+  { id: "med-mask", name: "마스크·장갑", note: "응급 처치 시 위생용" }
+];
+
+/* 증상·진료과 빠른 가이드 (예시 안내 · 의학적 진단 아님) */
+const QUICK_GUIDES = [
+  {
+    key: "kids", title: "소아", icon: "#glyph-child", sym: "고열 · 경련 · 심한 기침 · 축 처짐", situation: "소아과",
+    when: "아이가 열이 높거나 경련을 하거나, 물도 못 마시고 축 처져 있을 때",
+    steps: [
+      "체온을 확인하고 옷을 느슨하게 해 주세요.",
+      "경련이 있거나 의식이 흐리면 즉시 119에 신고하세요.",
+      "그 밖에는 가까운 소아과 야간·휴일 진료 기관을 확인하세요."
+    ],
+    redflags: ["경련", "의식 저하", "호흡 곤란", "물도 못 마심"],
+    call: "119", primaryGuide: "egen"
+  },
+  {
+    key: "dental", title: "치과", icon: "#glyph-tooth", sym: "갑작스러운 치통 · 잇몸 출혈 · 부기", situation: "치과",
+    when: "밤이나 휴일에 갑자기 이가 아프거나 잇몸에서 피가 나고 부었을 때",
+    steps: [
+      "찬물로 입안을 헹구고 아픈 부위를 자극하지 마세요.",
+      "출혈이 계속되면 깨끗한 거즈로 10~15분 눌러 주세요.",
+      "야간 치과 진료는 예약이 필요할 수 있으니 먼저 전화로 확인하세요."
+    ],
+    redflags: ["얼굴·목 부기로 숨쉬기 힘듦", "피가 멈추지 않음", "턱이 부러진 외상"],
+    call: "129", primaryGuide: "egen"
+  },
+  {
+    key: "med", title: "내과", icon: "#glyph-pulse", sym: "열 · 복통 · 구토 · 설사 · 감기", situation: "내과",
+    when: "열이 나거나 배가 아프고, 구토·설사가 있거나 감기 증상이 심할 때",
+    steps: [
+      "물을 조금씩 자주 마셔 탈수를 막으세요.",
+      "복용 중인 약과 증상을 메모해 두면 진료에 도움이 돼요.",
+      "야간·휴일 내과 진료 기관을 확인하고, 심한 통증·호흡 곤란은 119에 연락하세요."
+    ],
+    redflags: ["가슴 통증·호흡 곤란", "피를 토하거나 검은 변", "소변이 나오지 않음", "심한 복통"],
+    call: "119", primaryGuide: "egen"
+  },
+  {
+    key: "pharm", title: "약국", icon: "#glyph-pill", sym: "처방 없이 상비약 · 해열제 · 소화제", situation: "당번약국",
+    when: "가벼운 감기·소화 불량·두통 등으로 상비약이 필요할 때",
+    steps: [
+      "운영 중인 당번·휴일 약국을 휴일지킴이약국에서 먼저 확인하세요.",
+      "복용 중인 약·알레르기·임신 여부를 약사에게 꼭 알려 주세요.",
+      "증상이 계속되거나 심해지면 의사·약사와 상담하세요."
+    ],
+    redflags: ["고열이 계속됨", "심한 복통·구토", "알레르기 반응(두드러기·부종)"],
+    call: "129", primaryGuide: "pharm"
+  }
+];
+
+const state = {
+  view: "find",
+  query: "",
+  region: "전국",
+  situation: "전체",
+  modalId: null,
+  pendingMedDelete: null,
+  guideKey: null
+};
+
+/* --------------------------------------------------------------------------
+   2) 유틸
+   -------------------------------------------------------------------------- */
+function esc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+function seedOf(id) {
+  let h = 0;
+  String(id).split("").forEach(ch => { h = (h * 31 + ch.charCodeAt(0)) % 97; });
+  return h % 3;
+}
+function keysWithPrefix(prefix) { return MediStore.keysWithPrefix(prefix); }
+
+/* ===== 밝은 일러스트 SVG (메디컬 틸·코랄 팔레트) ===== */
+function buildClinicArt(key, seed, uid) {
+  const s = typeof seed === "number" ? seed : 0;
+  const bg = s === 0 ? ["#DDF3F4", "#EFFBFA", "#FFFFFF"] : s === 1 ? ["#FFECE1", "#FFF6EF", "#FFFFFF"] : ["#E3F1F7", "#F2FAFC", "#FFFFFF"];
+  const gid = "amG-" + String(key).replace(/[^a-z0-9]/gi, "") + "-" + s + "-" + String(uid || "c");
+  let item = "";
+  if (key === "emergency") {
+    item = `
+      <rect x="126" y="76" width="148" height="104" rx="12" fill="#FFFFFF" stroke="#CBE3E6" stroke-width="3"/>
+      <rect x="182" y="106" width="16" height="44" rx="4" fill="#D24B35"/>
+      <rect x="166" y="122" width="48" height="16" rx="4" fill="#D24B35"/>
+      <rect x="126" y="70" width="148" height="12" rx="6" fill="#0D5C63"/>
+      <rect x="190" y="46" width="20" height="22" rx="5" fill="#E9B24A"/>
+      <path d="M170 46 L184 34 M230 46 L216 34" stroke="#D24B35" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="200" cy="46" r="10" fill="#D24B35"/>
+      <rect x="146" y="150" width="30" height="30" rx="4" fill="#DDF3F4"/>
+      <rect x="224" y="150" width="30" height="30" rx="4" fill="#DDF3F4"/>`;
+  } else if (key === "pharmacy") {
+    item = `
+      <rect x="132" y="82" width="136" height="96" rx="14" fill="#FFFFFF" stroke="#F5D2C2" stroke-width="3"/>
+      <path d="M132 100 h136 v14 a8 8 0 0 1 -8 8 h-120 a8 8 0 0 1 -8 -8 Z" fill="#D24B35"/>
+      <path d="M168 140 a22 22 0 0 1 44 0 Z" fill="#0F7A80"/>
+      <rect x="170" y="140" width="60" height="10" rx="5" fill="#0F7A80"/>
+      <rect x="224" y="112" width="22" height="52" rx="11" transform="rotate(35 235 138)" fill="#E9B24A"/>
+      <path d="M224 112 L246 112" stroke="#FFFFFF" stroke-width="4"/>
+      <circle cx="200" cy="126" r="5" fill="#D24B35"/>`;
+  } else if (key === "kids") {
+    item = `
+      <circle cx="200" cy="120" r="44" fill="#FFE2C2"/>
+      <circle cx="176" cy="88" r="16" fill="#FFE2C2"/>
+      <circle cx="224" cy="88" r="16" fill="#FFE2C2"/>
+      <circle cx="186" cy="114" r="5" fill="#2A1F16"/><circle cx="214" cy="114" r="5" fill="#2A1F16"/>
+      <ellipse cx="200" cy="130" rx="12" ry="9" fill="#FFFFFF"/>
+      <ellipse cx="200" cy="126" rx="6" ry="4" fill="#2A1F16"/>
+      <path d="M200 134 v6 M190 140 q10 8 20 0" stroke="#2A1F16" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <rect x="176" y="160" width="48" height="20" rx="10" fill="#0D5C63"/>
+      <rect x="190" y="166" width="20" height="8" rx="3" fill="#D24B35"/>`;
+  } else if (key === "dental") {
+    item = `
+      <path d="M200 58 C164 58 148 84 152 118 C156 148 170 152 176 180 C180 196 192 190 196 168 C198 156 202 156 204 168 C208 190 220 196 224 180 C230 152 244 148 248 118 C252 84 236 58 200 58 Z" fill="#FFFFFF" stroke="#CBE3E6" stroke-width="4"/>
+      <path d="M200 96 v34 M184 112 h32" stroke="#0D5C63" stroke-width="7" stroke-linecap="round"/>
+      <path d="M150 44 l8 10 M250 44 l-8 10" stroke="#E9B24A" stroke-width="4" stroke-linecap="round"/>`;
+  } else if (key === "night") {
+    item = `
+      <path d="M326 40 a20 20 0 1 0 12 36 a16 16 0 1 1 -12 -36 Z" fill="#FFE9A6"/>
+      <circle cx="84" cy="46" r="3" fill="#FFFFFF"/><circle cx="112" cy="70" r="2.4" fill="#FFFFFF"/><circle cx="60" cy="80" r="2" fill="#FFFFFF"/>
+      <rect x="132" y="84" width="136" height="94" rx="10" fill="#FFFFFF" stroke="#CBE3E6" stroke-width="3"/>
+      <rect x="132" y="78" width="136" height="12" rx="6" fill="#0D5C63"/>
+      <rect x="152" y="108" width="30" height="28" rx="4" fill="#FFE066"/>
+      <rect x="218" y="108" width="30" height="28" rx="4" fill="#FFE066"/>
+      <rect x="186" y="140" width="28" height="38" rx="4" fill="#9BE3EC"/>
+      <path d="M168 122 h30 M234 122 h30" stroke="#E9A93A" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="200" cy="96" r="6" fill="#D24B35"/>`;
+  } else {
+    item = `
+      <rect x="128" y="76" width="144" height="104" rx="12" fill="#FFFFFF" stroke="#CBE3E6" stroke-width="3"/>
+      <rect x="184" y="98" width="16" height="40" rx="4" fill="#0D5C63"/>
+      <rect x="172" y="110" width="40" height="16" rx="4" fill="#0D5C63"/>
+      <rect x="146" y="148" width="28" height="32" rx="4" fill="#DDF3F4"/>
+      <rect x="226" y="148" width="28" height="32" rx="4" fill="#DDF3F4"/>
+      <rect x="128" y="66" width="144" height="12" rx="6" fill="#0F7A80"/>
+      <rect x="188" y="50" width="24" height="16" rx="4" fill="#E9B24A"/>`;
+  }
+  /* 'meet' + 확장 배경: 카드·상세 모달의 가로세로 비율이 달라도 일러스트가 잘리지 않고 가득 차도록 */
+  return `<svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="병원·약국 일러스트 (예시)">
+    <defs><linearGradient id="${gid}" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="400" y2="220"><stop offset="0%" stop-color="${bg[0]}"/><stop offset="60%" stop-color="${bg[1]}"/><stop offset="100%" stop-color="${bg[2]}"/></linearGradient></defs>
+    <rect x="-800" y="-400" width="2000" height="1020" fill="url(#${gid})"/>
+    <rect x="-800" y="184" width="2000" height="300" fill="#E3F1F2"/>
+    <circle cx="342" cy="42" r="22" fill="#FFE066" opacity="0.9"/>
+    <ellipse cx="88" cy="40" rx="40" ry="13" fill="#FFFFFF" opacity="0.85"/>
+    <ellipse cx="118" cy="34" rx="24" ry="10" fill="#FFFFFF" opacity="0.85"/>
+    ${item}
+  </svg>`;
+}
+
+/* ===== 저장소 ===== */
+function getFavSet() {
+  const s = new Set();
+  keysWithPrefix("am_fav_").forEach(k => { if (MediStore.get(k) === "1") s.add(k.replace("am_fav_", "")); });
+  return s;
+}
+function getPlaceById(id) { return PLACES.find(p => p.id === id) || null; }
+function getMemoObj(id) {
+  try { const raw = MediStore.get("am_memo_" + id); return raw ? JSON.parse(raw) : null; } catch (e) { return null; }
+}
+function saveMemoObj(id, obj) { MediStore.saveMemoObj(id, obj); }
+function getAllMeds() {
+  const customs = [];
+  keysWithPrefix("am_memo_").forEach(k => {
+    const id = k.replace("am_memo_", "");
+    if (id === "family-card" || id.startsWith("med-")) return;
+    try {
+      const o = JSON.parse(MediStore.get(k));
+      if (o && o.id && o.name) customs.push(Object.assign({ custom: true }, o));
+    } catch (e) {}
+  });
+  customs.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+  const defaults = DEFAULT_MEDS.map(m => {
+    const o = getMemoObj(m.id);
+    return { id: m.id, name: (o && o.name) || m.name, note: (o && o.note != null) ? o.note : m.note, checked: !!(o && o.checked) };
+  });
+  const customMapped = customs.map(c => ({ id: c.id, name: c.name, note: c.note || "", checked: !!c.checked, custom: true, createdAt: c.createdAt }));
+  return [...defaults, ...customMapped];
+}
+
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => el.classList.remove("show"), 2300);
+}
+
+/* --------------------------------------------------------------------------
+   3) 렌더: 찾기
+   -------------------------------------------------------------------------- */
+function renderQuickGuide() {
+  document.getElementById("quickGuideRow").innerHTML = QUICK_GUIDES.map(g => `
+    <button type="button" class="qg-tile ${esc(g.key)}" data-guide="${esc(g.key)}" aria-label="${esc(g.title)} 빠른 가이드 — ${esc(g.sym)}">
+      <span class="qg-arrow"><svg class="glyph" aria-hidden="true"><use href="#glyph-chevron"></use></svg></span>
+      <span class="qg-ico"><svg class="glyph" aria-hidden="true"><use href="${g.icon}"></use></svg></span>
+      <span class="qg-title">${esc(g.title)}</span>
+      <span class="qg-sym">${esc(g.sym)}</span>
+    </button>`).join("");
+}
+
+function renderRails() {
+  document.getElementById("regionRail").innerHTML = REGIONS.map(r =>
+    `<button type="button" class="chip ${state.region === r ? "active" : ""}" data-region="${esc(r)}" aria-pressed="${state.region === r}">${esc(r)}</button>`
+  ).join("");
+  document.getElementById("situationRail").innerHTML = SITUATIONS.map(s =>
+    `<button type="button" class="chip ${state.situation === s ? "active" : ""}" data-situation="${esc(s)}" aria-pressed="${state.situation === s}">${esc(s === "전체" ? "전체 상황" : s)}</button>`
+  ).join("");
+}
+
+function getFilteredPlaces() {
+  const q = state.query.trim().toLowerCase();
+  return PLACES.filter(p => {
+    if (state.region !== "전국" && p.region !== state.region) return false;
+    if (state.situation !== "전체" && !p.situations.includes(state.situation)) return false;
+    if (q) {
+      const hay = `${p.name} ${p.type} ${p.region} ${p.district} ${p.desc} ${p.hours} ${p.situations.join(" ")}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+}
+
+function placeCardHTML(p, favs) {
+  const isFav = favs.has(p.id);
+  const isPharm = p.type === "약국";
+  return `
+    <article class="am-card" data-open="${esc(p.id)}" tabindex="0" role="button" aria-label="${esc(p.name)} 상세 보기">
+      <div class="am-art">
+        ${buildClinicArt(p.art || "hospital", seedOf(p.id), "c")}
+        <span class="am-type-pill ${isPharm ? "pharm" : "hosp"}">${esc(p.type)}</span>
+        <span class="sample-badge">예시 안내 데이터</span>
+        <button type="button" class="fav-btn ${isFav ? "active" : ""}" data-fav="${esc(p.id)}" aria-label="${isFav ? "즐겨찾기 해제" : "즐겨찾기"}" aria-pressed="${isFav}">
+          <svg class="glyph"><use href="#glyph-heart"></use></svg>
+        </button>
+      </div>
+      <div class="am-body">
+        <h3 class="am-name">${esc(p.name)}</h3>
+        <div class="am-loc">${esc(p.region)} · ${esc(p.district)}</div>
+        <div class="am-hours"><svg class="glyph" aria-hidden="true"><use href="#glyph-clock"></use></svg>${esc(p.hours)}</div>
+        <p class="am-desc">${esc(p.desc)}</p>
+        <div class="am-tags">
+          ${p.situations.map(s => `<span class="am-tag ${(s === "응급실" || s === "소아과") ? "er" : (isPharm ? "rx" : "")}">${esc(s)}</span>`).join("")}
+        </div>
+      </div>
+    </article>`;
+}
+
+function renderFind() {
+  const favs = getFavSet();
+  const list = getFilteredPlaces();
+  document.getElementById("listCount").innerHTML = `총 <strong>${list.length}</strong>곳의 예시 안내`;
+  const grid = document.getElementById("placeGrid");
+  if (!list.length) {
+    grid.innerHTML = `<div class="empty-state"><h3>조건에 맞는 예시 안내가 없어요</h3><p>지역·상황·검색어를 넓혀서 다시 찾아보세요.</p><button type="button" class="btn btn-soft btn-sm" id="emptyResetBtn">조건 초기화</button></div>`;
+    const b = document.getElementById("emptyResetBtn");
+    if (b) b.addEventListener("click", resetFilters);
+    return;
+  }
+  grid.innerHTML = list.map(p => placeCardHTML(p, favs)).join("");
+}
+
+function resetFilters() {
+  state.query = "";
+  state.region = "전국";
+  state.situation = "전체";
+  document.getElementById("qInput").value = "";
+  renderRails();
+  renderFind();
+  showToast("검색 조건을 초기화했어요");
+}
+
+function renderFavs() {
+  const favs = getFavSet();
+  const list = PLACES.filter(p => favs.has(p.id));
+  document.getElementById("favCountLabel").textContent = list.length;
+  const badge = document.getElementById("navFavBadge");
+  if (list.length > 0) { badge.textContent = list.length > 99 ? "99+" : list.length; badge.classList.remove("hidden"); }
+  else badge.classList.add("hidden");
+
+  const hosp = list.filter(p => p.type === "병원").length;
+  const pharm = list.filter(p => p.type === "약국").length;
+  document.getElementById("favStats").innerHTML = `
+    <div class="stat-card"><b>${list.length}</b><span>즐겨찾기 (예시)</span></div>
+    <div class="stat-card"><b>${hosp}</b><span>병원</span></div>
+    <div class="stat-card"><b class="coral">${pharm}</b><span>약국</span></div>`;
+
+  const grid = document.getElementById("favGrid");
+  if (!list.length) {
+    grid.innerHTML = `<div class="empty-state"><h3>아직 즐겨찾기한 곳이 없어요</h3><p>병원·약국 찾기에서 하트를 눌러 저장해 보세요.</p><button type="button" class="btn btn-soft btn-sm" data-view="find">병원·약국 찾기로 가기</button></div>`;
+  } else {
+    grid.innerHTML = list.map(p => placeCardHTML(p, favs)).join("");
+  }
+}
+
+function toggleFav(id) {
+  if (!id) return;
+  const on = MediStore.get("am_fav_" + id) === "1";
+  MediStore.saveFav(id, !on);
+  showToast(on ? "즐겨찾기에서 뺐어요" : "즐겨찾기에 저장했어요");
+  renderFind();
+  renderFavs();
+  if (state.modalId === id) updateModalFav(id);
+}
+
+/* --------------------------------------------------------------------------
+   4) 상세 모달
+   -------------------------------------------------------------------------- */
+function updateModalFav(id) {
+  const on = getFavSet().has(id);
+  document.getElementById("modalFavBtn").classList.toggle("active", on);
+  const b2 = document.getElementById("modalFavBtn2");
+  b2.textContent = on ? "즐겨찾기 해제" : "즐겨찾기에 저장";
+  b2.classList.toggle("btn-soft", on);
+  b2.classList.toggle("btn-amber", !on);
+}
+
+function openModal(id) {
+  const p = getPlaceById(id);
+  if (!p) return;
+  state.modalId = id;
+  const box = document.getElementById("modalArt");
+  const old = box.querySelector("svg.art-svg");
+  if (old) old.remove();
+  const temp = document.createElement("div");
+  temp.innerHTML = buildClinicArt(p.art || "hospital", seedOf(p.id), "m");
+  const svgEl = temp.firstChild;
+  svgEl.classList.add("art-svg");
+  box.insertBefore(svgEl, box.firstChild);
+
+  const typeEl = document.getElementById("modalType");
+  typeEl.textContent = p.type;
+  typeEl.className = "am-modal-type " + (p.type === "약국" ? "pharm" : "hosp");
+  document.getElementById("modalTitle").textContent = p.name;
+  document.getElementById("modalLoc").textContent = `${p.region} · ${p.district} · 예시 안내`;
+  document.getElementById("modalDesc").textContent = p.desc;
+  document.getElementById("modalInfo").innerHTML = `
+    <div class="info-row"><span class="info-label">진료 유형</span><span class="info-val">${esc(p.situations.join(" · "))}</span></div>
+    <div class="info-row"><span class="info-label">운영 시간</span><span class="info-val">${esc(p.hours)}</span></div>
+    <div class="info-row"><span class="info-label">지역</span><span class="info-val">${esc(p.region)} ${esc(p.district)}</span></div>
+    <div class="info-row"><span class="info-label">데이터</span><span class="info-val">예시 안내 데이터 (실제 기관 정보 아님)</span></div>`;
+  document.getElementById("modalTags").innerHTML = p.situations.map(s => `<span class="am-tag ${(s === "응급실" || s === "소아과") ? "er" : ""}">${esc(s)}</span>`).join("");
+
+  const egen = document.getElementById("modalEgen");
+  const pharm = document.getElementById("modalPharm");
+  if (p.type === "약국") {
+    egen.style.opacity = "0.55";
+    pharm.style.boxShadow = "0 0 0 3px rgba(210, 75, 53, 0.25)";
+  } else {
+    pharm.style.opacity = "0.55";
+    egen.style.boxShadow = "0 0 0 3px rgba(13, 92, 99, 0.25)";
+  }
+  updateModalFav(id);
+  document.getElementById("detailOverlay").classList.add("open");
+  document.getElementById("detailOverlay").querySelector(".sheet").scrollTop = 0;
+}
+function closeModal() {
+  document.getElementById("detailOverlay").classList.remove("open");
+  state.modalId = null;
+  renderFind();
+  renderFavs();
+}
+
+/* --------------------------------------------------------------------------
+   5) 증상·진료과 빠른 가이드 시트
+   -------------------------------------------------------------------------- */
+function applyGuide(key) {
+  const g = QUICK_GUIDES.find(x => x.key === key);
+  if (!g) return;
+  state.guideKey = key;
+  state.situation = g.situation;
+  if (state.region !== "전국") {
+    const test = PLACES.filter(p => p.region === state.region && p.situations.includes(g.situation));
+    if (!test.length) state.region = "전국";
+  }
+  renderRails();
+  renderFind();
+  openGuideSheet(g);
+}
+function openGuideSheet(g) {
+  const isPharm = g.primaryGuide === "pharm";
+  document.getElementById("guideTitle").textContent = g.title + " 빠른 가이드";
+  document.getElementById("guideBody").innerHTML = `
+    <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-top:2px;">
+      <span class="sample-badge">예시 안내</span>
+      <span class="muted-note" style="margin:0;">일반적인 참고 안내이며 의학적 진단·처방이 아닙니다</span>
+    </div>
+    <div class="gs-sym"><svg class="glyph" aria-hidden="true"><use href="${g.icon}"></use></svg><span><b>이럴 때</b> · ${esc(g.when)}</span></div>
+
+    <div class="jr-section-title"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg>이렇게 하세요</div>
+    <ol class="gs-steps">${g.steps.map((s, i) => `<li><b>${i + 1}</b><span>${esc(s)}</span></li>`).join("")}</ol>
+
+    <div class="jr-section-title"><svg class="glyph" aria-hidden="true"><use href="#glyph-alert"></use></svg>이런 경우 즉시 119</div>
+    <div class="flag-row">${g.redflags.map(f => `<span class="flag-chip"><svg class="glyph" aria-hidden="true"><use href="#glyph-alert"></use></svg>${esc(f)}</span>`).join("")}</div>
+
+    <div class="notice-box danger" style="margin:14px 0 0;">
+      <strong>예시 안내 고지:</strong> 이 가이드는 일반적인 참고용이며 의학적 진단·처방이 아닙니다. 증상이 심하거나 판단이 어려우면 망설이지 말고 <strong>119</strong> 또는 <strong>129</strong>로 상담하세요.
+    </div>
+
+    <div class="modal-actions" style="margin-top:14px;">
+      <button type="button" class="btn btn-primary span-2" id="guideApplyBtn" data-guide-apply="${esc(g.key)}">이 조건(${esc(g.situation)})으로 병원·약국 보기</button>
+      ${isPharm
+        ? `<a class="btn btn-amber" href="https://www.pharm114.or.kr" target="_blank" rel="noopener"><svg class="glyph" style="width:16px;height:16px;" aria-hidden="true"><use href="#glyph-pill"></use></svg>휴일지킴이약국</a>
+           <a class="btn btn-soft" href="https://www.e-gen.or.kr" target="_blank" rel="noopener"><svg class="glyph" style="width:16px;height:16px;" aria-hidden="true"><use href="#glyph-globe"></use></svg>E-Gen 응급실</a>`
+        : `<a class="btn btn-primary" href="https://www.e-gen.or.kr" target="_blank" rel="noopener"><svg class="glyph" style="width:16px;height:16px;" aria-hidden="true"><use href="#glyph-globe"></use></svg>E-Gen 응급실 확인</a>
+           <a class="btn btn-amber" href="https://www.pharm114.or.kr" target="_blank" rel="noopener"><svg class="glyph" style="width:16px;height:16px;" aria-hidden="true"><use href="#glyph-pill"></use></svg>휴일지킴이약국</a>`}
+      <a class="btn btn-coral" href="tel:119"><svg class="glyph" style="width:15px;height:15px;" aria-hidden="true"><use href="#glyph-phone"></use></svg>119 응급</a>
+      <a class="btn btn-soft" href="tel:129"><svg class="glyph" style="width:15px;height:15px;" aria-hidden="true"><use href="#glyph-phone"></use></svg>129 상담</a>
+    </div>`;
+  document.getElementById("guideOverlay").classList.add("open");
+  document.getElementById("guideOverlay").querySelector(".sheet").scrollTop = 0;
+}
+function closeGuideSheet() {
+  document.getElementById("guideOverlay").classList.remove("open");
+}
+function scrollToResults() {
+  const el = document.getElementById("listCount");
+  if (!el) return;
+  const top = el.getBoundingClientRect().top + window.scrollY - 84;
+  window.scrollTo({ top: top > 0 ? top : 0, behavior: "smooth" });
+}
+
+/* --------------------------------------------------------------------------
+   6) 상비약 메모 · 가족 응급 메모
+   -------------------------------------------------------------------------- */
+function renderMedList() {
+  const meds = getAllMeds();
+  const done = meds.filter(m => m.checked).length;
+  document.getElementById("medProgressText").textContent = `${done} / ${meds.length} 준비`;
+  document.getElementById("medProgressBar").style.width = meds.length ? Math.round((done / meds.length) * 100) + "%" : "0%";
+
+  const wrap = document.getElementById("medList");
+  wrap.innerHTML = meds.map(m => {
+    const confirming = state.pendingMedDelete === m.id;
+    const cbId = "medc-" + m.id;
+    return `
+      <div class="med-row ${m.checked ? "done" : ""}" data-med-row="${esc(m.id)}">
+        <input type="checkbox" id="${esc(cbId)}" data-med-check="${esc(m.id)}" ${m.checked ? "checked" : ""} aria-label="${esc(m.name)} 준비 체크">
+        <div class="med-main">
+          <label class="med-name" for="${esc(cbId)}">${esc(m.name)}</label>
+          ${m.note ? `<div class="med-note">${esc(m.note)}</div>` : ""}
+        </div>
+        <div class="med-actions">
+          ${m.custom ? (confirming ? `
+            <button type="button" class="btn btn-soft btn-sm" data-cancel-del-med="${esc(m.id)}">취소</button>
+            <button type="button" class="btn btn-danger btn-sm" data-confirm-del-med="${esc(m.id)}">삭제 확정</button>
+          ` : `<button type="button" class="btn btn-danger btn-sm" data-ask-del-med="${esc(m.id)}" aria-label="삭제"><svg class="glyph" style="width:14px;height:14px;" aria-hidden="true"><use href="#glyph-trash"></use></svg></button>`) : ""}
+        </div>
+      </div>`;
+  }).join("");
+}
+
+function setMedChecked(id, checked) {
+  const meds = getAllMeds();
+  const m = meds.find(x => x.id === id);
+  if (!m) return;
+  if (checked) {
+    saveMemoObj(id, { name: m.name, note: m.note, checked: true, custom: !!m.custom, createdAt: m.createdAt });
+  } else if (m.custom) {
+    saveMemoObj(id, { name: m.name, note: m.note, checked: false, custom: true, createdAt: m.createdAt });
+  } else {
+    /* 기본 항목을 체크 해제하면 저장 키를 지워 원래 기본 상태로 되돌립니다. */
+    MediStore.removeMemo(id);
+  }
+  renderMedList();
+}
+
+function renderFamilyMemo() {
+  const obj = getMemoObj("family-card");
+  const ta = document.getElementById("familyMemo");
+  if (document.activeElement !== ta) ta.value = (obj && obj.text) || "";
+}
+function saveFamilyMemo() {
+  const ta = document.getElementById("familyMemo");
+  const text = ta.value;
+  if (text.trim()) saveMemoObj("family-card", { text });
+  else MediStore.removeMemo("family-card");
+  const st = document.getElementById("familyMemoState");
+  st.textContent = "저장됨 · 이 브라우저에만 보관돼요";
+  clearTimeout(saveFamilyMemo._t);
+  saveFamilyMemo._t = setTimeout(() => { st.textContent = ""; }, 2200);
+}
+
+/* --------------------------------------------------------------------------
+   7) 뷰 전환 · 이벤트
+   -------------------------------------------------------------------------- */
+function switchView(v) {
+  state.view = v;
+  document.querySelectorAll(".view").forEach(el => el.classList.remove("active"));
+  const tv = document.getElementById("view-" + v);
+  if (tv) tv.classList.add("active");
+  document.querySelectorAll(".nav-btn, .dnav-btn").forEach(b => b.classList.toggle("active", b.dataset.view === v));
+  if (v === "find") renderFind();
+  if (v === "favs") renderFavs();
+  if (v === "memo") { renderMedList(); renderFamilyMemo(); }
+  if (v === "find") {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  } else if (tv) {
+    /* 상단 고정 긴급 바에 가리지 않는 위치로 이동 */
+    const top = tv.getBoundingClientRect().top + window.scrollY - 86;
+    window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+  }
+}
+
+document.getElementById("qInput").addEventListener("input", e => { state.query = e.target.value; renderFind(); });
+document.getElementById("resetFiltersBtn").addEventListener("click", resetFilters);
+
+document.body.addEventListener("click", e => {
+  const r = e.target.closest("[data-region]");
+  if (r) { state.region = r.dataset.region; renderRails(); renderFind(); return; }
+  const s = e.target.closest("[data-situation]");
+  if (s) { state.situation = s.dataset.situation; renderRails(); renderFind(); return; }
+  const gd = e.target.closest("[data-guide]");
+  if (gd) { applyGuide(gd.dataset.guide); return; }
+  const ga = e.target.closest("[data-guide-apply]");
+  if (ga) { closeGuideSheet(); scrollToResults(); return; }
+  const f = e.target.closest("[data-fav]");
+  if (f) { e.stopPropagation(); toggleFav(f.dataset.fav); return; }
+  const o = e.target.closest("[data-open]");
+  if (o) { openModal(o.dataset.open); return; }
+  const nav = e.target.closest(".nav-btn, .dnav-btn, [data-view]");
+  if (nav && nav.dataset.view) { switchView(nav.dataset.view); return; }
+  const askMed = e.target.closest("[data-ask-del-med]");
+  if (askMed) { state.pendingMedDelete = askMed.dataset.askDelMed; renderMedList(); return; }
+  const cancelMed = e.target.closest("[data-cancel-del-med]");
+  if (cancelMed) { state.pendingMedDelete = null; renderMedList(); return; }
+  const confirmMed = e.target.closest("[data-confirm-del-med]");
+  if (confirmMed) {
+    const id = confirmMed.dataset.confirmDelMed;
+    MediStore.removeMemo(id);
+    state.pendingMedDelete = null;
+    renderMedList();
+    showToast("상비약 항목을 삭제했어요");
+    return;
+  }
+});
+
+document.getElementById("medList").addEventListener("change", e => {
+  const cb = e.target.closest("[data-med-check]");
+  if (!cb) return;
+  setMedChecked(cb.dataset.medCheck, cb.checked);
+  if (cb.checked) showToast("준비 완료로 체크했어요");
+});
+
+document.getElementById("addMedBtn").addEventListener("click", () => {
+  const nameEl = document.getElementById("newMedName");
+  const noteEl = document.getElementById("newMedNote");
+  const name = nameEl.value.trim();
+  if (!name) { showToast("추가할 상비약 이름을 입력해 주세요"); nameEl.focus(); return; }
+  const id = "u" + Date.now();
+  saveMemoObj(id, { name, note: noteEl.value.trim(), checked: false, custom: true, createdAt: Date.now() });
+  nameEl.value = "";
+  noteEl.value = "";
+  renderMedList();
+  showToast(`"${name}" 항목을 추가했어요`);
+});
+document.getElementById("newMedName").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); document.getElementById("addMedBtn").click(); } });
+
+document.getElementById("familyMemo").addEventListener("input", () => {
+  clearTimeout(saveFamilyMemo._t2);
+  saveFamilyMemo._t2 = setTimeout(saveFamilyMemo, 350);
+});
+document.getElementById("familyMemo").addEventListener("blur", saveFamilyMemo);
+
+document.getElementById("closeModalBtn").addEventListener("click", closeModal);
+document.getElementById("detailOverlay").addEventListener("click", e => { if (e.target.id === "detailOverlay") closeModal(); });
+document.getElementById("modalFavBtn").addEventListener("click", () => { if (state.modalId) toggleFav(state.modalId); });
+document.getElementById("modalFavBtn2").addEventListener("click", () => { if (state.modalId) toggleFav(state.modalId); });
+document.getElementById("closeGuideBtn").addEventListener("click", closeGuideSheet);
+document.getElementById("guideOverlay").addEventListener("click", e => { if (e.target.id === "guideOverlay") closeGuideSheet(); });
+
+/* 키보드 — 카드 열기 & ESC 닫기 */
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") {
+    if (document.getElementById("detailOverlay").classList.contains("open")) closeModal();
+    else if (document.getElementById("guideOverlay").classList.contains("open")) closeGuideSheet();
+    else if (document.getElementById("installOverlay").classList.contains("open")) document.getElementById("installOverlay").classList.remove("open");
+    return;
+  }
+  if ((e.key === "Enter" || e.key === " ") && e.target && e.target.matches && e.target.matches("[data-open]") && e.target.tagName !== "BUTTON" && e.target.tagName !== "A") {
+    e.preventDefault();
+    openModal(e.target.dataset.open);
+  }
+});
+
+document.getElementById("shareAppBtn").addEventListener("click", async () => {
+  const shareData = {
+    title: "안심메디 24 · 야간·휴일 병원·약국 안내",
+    text: "밤이나 휴일에 아플 때! 야간·휴일 병원·약국과 119·129·E-Gen·휴일지킴이약국을 한눈에, 안심메디 24",
+    url: location.href.startsWith("http") ? location.href : undefined
+  };
+  if (navigator.share) {
+    try { await navigator.share(shareData); return; } catch (err) {}
+  }
+  showToast("브라우저 주소창의 링크를 복사해 공유해 주세요!");
+});
+
+/* --------------------------------------------------------------------------
+   8) PWA 설치 안내
+   -------------------------------------------------------------------------- */
+let deferredInstallPrompt = null;
+window.addEventListener("beforeinstallprompt", e => {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+});
+function openInstallGuide() {
+  if (deferredInstallPrompt) {
+    try {
+      deferredInstallPrompt.prompt();
+      if (deferredInstallPrompt.userChoice && deferredInstallPrompt.userChoice.catch) deferredInstallPrompt.userChoice.catch(() => {});
+      deferredInstallPrompt = null;
+      return;
+    } catch (err) {}
+  }
+  document.getElementById("installOverlay").classList.add("open");
+}
+document.getElementById("pwaInstallBtn").addEventListener("click", openInstallGuide);
+document.getElementById("closeInstallBtn").addEventListener("click", () => document.getElementById("installOverlay").classList.remove("open"));
+document.getElementById("closeInstallBtn2").addEventListener("click", () => document.getElementById("installOverlay").classList.remove("open"));
+document.getElementById("installOverlay").addEventListener("click", e => { if (e.target.id === "installOverlay") document.getElementById("installOverlay").classList.remove("open"); });
+
+/* --------------------------------------------------------------------------
+   9) 시작
+   -------------------------------------------------------------------------- */
+renderQuickGuide();
+renderRails();
+renderFind();
+renderFavs();
+renderMedList();
+renderFamilyMemo();
+</script>
+<script src="/shared/db-tracker.js" defer data-site="ansim-medi"></script>
+<script>
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js').catch(function () {{}}); });
+}
+</script>
+</body>
+</html>

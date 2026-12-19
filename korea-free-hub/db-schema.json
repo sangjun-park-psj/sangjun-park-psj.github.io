@@ -1,0 +1,343 @@
+{
+  "meta": {
+    "name": "대한민국 무료 플랫폼 허브",
+    "hubFile": "korea-free-hub/index.html",
+    "schemaVersion": "1.0.0",
+    "updatedAt": "2026-12-19",
+    "storageEngine": "Browser localStorage (per-key, key = prefix + id)",
+    "syncImplement": "localStorage only (Google Drive / Google Sheets sync is a design plan, not yet implemented)",
+    "exportFilePattern": "korea-free-hub-backup-YYYYMMDD.json",
+    "driveRootFolder": "korea-free-hub-db",
+    "conventions": [
+      "Flag keys store the string \"1\"; removing the key means unset.",
+      "Record keys store a JSON.stringify object with at least an `id` and `createdAt` (epoch ms).",
+      "All sample/catalog data lives in the HTML as read-only constants and is NOT stored in localStorage.",
+      "Only data the user creates or toggles (posts, listings, favorites, checklists, memos) is persisted.",
+      "Apps are linked by relative paths (../<app>/index.html) so the whole web-apps folder can be deployed as-is."
+    ]
+  },
+  "platforms": {
+    "dongnaenanoom": {
+      "rank": 1,
+      "name": "이웃마루",
+      "subtitle": "포항·경주 특화 무료 직거래·동네생활",
+      "folder": "dongnaenanoom/index.html",
+      "source": "built-in-this-task",
+      "keys": [
+        {
+          "pattern": "dn_item_<id>",
+          "valueType": "json",
+          "description": "사용자가 '내 활동 > 나눔 글쓰기'에서 올린 중고·무료나눔 물건",
+          "fields": {
+            "id": "string (u + epoch ms)",
+            "title": "string",
+            "cat": "string (생활가전 | 가구 | 육아·키즈 | 스포츠·레저 | 의류·잡화 | 도서·티켓)",
+            "hood": "string (예: '포항 흥해읍', '경주 황남·황리단' — 51개 전 읍·면·동 중 하나)",
+            "price": "number (0 = 0원 무료나눔)",
+            "condition": "string (새 것 같음 | 사용감 적음 | 사용감 있음 | 수리 필요)",
+            "status": "string ('나눔중')",
+            "desc": "string",
+            "tags": "string[]",
+            "owner": "string (닉네임)",
+            "temp": "number (매너온도, 신규 작성자 기본 36.5 — 예시 지표)",
+            "likes": "number",
+            "views": "number",
+            "posted": "string ('방금 전')",
+            "art": "string (인라인 SVG 일러스트 키)",
+            "custom": "boolean (true)",
+            "createdAt": "number (epoch ms)"
+          }
+        },
+        {
+          "pattern": "dn_post_<id>",
+          "valueType": "json",
+          "description": "동네생활 게시판에 사용자가 작성한 글",
+          "fields": {
+            "id": "string (up + epoch ms)",
+            "cat": "string (질문 | 맛집정보 | 취미·모임 | 분실·실종 | 동네소식)",
+            "hood": "string",
+            "title": "string",
+            "body": "string",
+            "author": "string",
+            "temp": "number",
+            "likes": "number",
+            "posted": "string",
+            "comments": "array (사용자 글 기본 [])",
+            "custom": "boolean (true)",
+            "createdAt": "number (epoch ms)"
+          }
+        },
+        {
+          "pattern": "dn_fav_<id>",
+          "valueType": "flag",
+          "value": "1",
+          "description": "물건 찜하기 (예시 물건 id 또는 dn_item_ id)"
+        },
+        {
+          "pattern": "dn_plike_<id>",
+          "valueType": "flag",
+          "value": "1",
+          "description": "동네생활 글 공감(좋아요)"
+        }
+      ],
+      "sheetsTabs": ["나눔목록", "동네생활", "찜", "공감"],
+      "driveFolder": "korea-free-hub-db/dongnaenanoom/",
+      "driveLayout": {
+        "items": "korea-free-hub-db/dongnaenanoom/items/<id>.json",
+        "posts": "korea-free-hub-db/dongnaenanoom/posts/<id>.json",
+        "favs": "korea-free-hub-db/dongnaenanoom/favs/<id>.json",
+        "plikes": "korea-free-hub-db/dongnaenanoom/plikes/<id>.json"
+      },
+      "sampleData": "기본 물건 12개, 동네생활 글 10개, 동네가게 8곳은 HTML 내장 예시 데이터(마초마린 카페 1곳은 공개 기준 실제 안내)."
+    },
+    "matjido365": {
+      "rank": 2,
+      "name": "미식한바퀴",
+      "version": "2.0",
+      "subtitle": "전국 맛집·핫플·명소 & 여행 코스",
+      "folder": "matjido365/index.html",
+      "source": "received-verbatim (park-sangjun pickle, 2026-12-19)",
+      "integrationNote": "박상준님 쪽 업그레이드본(v2.0, local_preview) 통합 완료 · 네이밍·블로그 단일화 검토 중. 원본 파일을 수정 없이 복사.",
+      "keys": [
+        {
+          "pattern": "mj365_fav_<id>",
+          "valueType": "flag",
+          "value": "1",
+          "description": "내 코스(찜)에 담은 장소"
+        },
+        {
+          "pattern": "mj365_done_<id>",
+          "valueType": "flag",
+          "value": "1",
+          "description": "방문 완료 체크"
+        },
+        {
+          "pattern": "mj365_custom_<id>",
+          "valueType": "json",
+          "description": "사용자가 '무료 등록'으로 추가한 장소",
+          "fields": {
+            "id": "string (c + epoch ms)",
+            "name": "string",
+            "region": "string",
+            "city": "string",
+            "cat": "string (맛집 | 카페·핫플 | 명소)",
+            "source": "string ('무료 등록')",
+            "menu": "string",
+            "addr": "string",
+            "desc": "string",
+            "tags": "string[]",
+            "art": "string (food | cafe | ocean | hanok)",
+            "custom": "boolean (true)",
+            "createdAt": "number (epoch ms)"
+          }
+        }
+      ],
+      "sheetsTabs": ["맛집_찜", "방문완료", "사용자등록"],
+      "driveFolder": "korea-free-hub-db/matjido365/",
+      "driveLayout": {
+        "favs": "korea-free-hub-db/matjido365/favs/<id>.json",
+        "done": "korea-free-hub-db/matjido365/done/<id>.json",
+        "custom": "korea-free-hub-db/matjido365/custom/<id>.json"
+      },
+      "notes": "원본 내부 설정 MATJIDO_CONFIG.storageKeys 와 호환됨. 파일에 localStorage 실패 시 메모리 폴백 어댑터(MatjiStore)가 포함되어 있음."
+    },
+    "barosookbak": {
+      "rank": 3,
+      "name": "바로숙박 0%",
+      "version": "2.1",
+      "subtitle": "수수료 0% 직거래 숙박",
+      "folder": "barosookbak/index.html",
+      "source": "received-verbatim (park-sangjun pickle, 2026-12-19)",
+      "integrationNote": "박상준님 쪽 업그레이드·배포본(v2.1) 통합 완료. 원본 파일을 수정 없이 복사. 라이브 배포본: https://sangjun-park-psj.github.io/barosukbak/",
+      "keys": [
+        {
+          "pattern": "stay_fav_<id>",
+          "valueType": "flag",
+          "value": "1",
+          "description": "찜한 숙소"
+        },
+        {
+          "pattern": "stay_custom_<id>",
+          "valueType": "json",
+          "description": "호스트가 '무료 등록'으로 올린 숙소",
+          "fields": {
+            "id": "string (u + epoch ms)",
+            "name": "string",
+            "region": "string",
+            "cat": "string",
+            "price": "number (평일 1박 요금)",
+            "rates": { "weekday": "number", "weekend": "number", "peak": "number" },
+            "maxGuests": "number",
+            "rating": "number",
+            "reviewCount": "number",
+            "phone": "string",
+            "kakao": "string",
+            "contact": { "sms": "boolean", "call": "boolean", "kakao": "boolean" },
+            "mood": "string",
+            "desc": "string",
+            "amenities": "string[]",
+            "rooms": "array",
+            "trust": {
+              "businessReg": "boolean",
+              "licenseType": "string",
+              "licenseVerified": "boolean",
+              "siteVerified": "boolean",
+              "pending": "boolean",
+              "sample": "boolean"
+            },
+            "custom": "boolean (true)",
+            "featured": "boolean",
+            "createdAt": "number (epoch ms)"
+          }
+        },
+        {
+          "pattern": "stay_inq_<id>",
+          "valueType": "json",
+          "description": "저장한 직거래 문의 기록",
+          "fields": {
+            "id": "string (epoch ms)",
+            "stayId": "string",
+            "stayName": "string",
+            "region": "string",
+            "roomName": "string",
+            "checkIn": "string (YYYY-MM-DD)",
+            "checkOut": "string (YYYY-MM-DD)",
+            "nights": "number",
+            "guests": "number",
+            "total": "number",
+            "status": "string (pending | confirmed | booked — 원본 STATUS_LABELS: 대기/확인/확정)",
+            "createdAt": "number",
+            "updatedAt": "number"
+          }
+        }
+      ],
+      "sheetsTabs": ["숙소_찜", "등록숙소", "문의내역"],
+      "driveFolder": "korea-free-hub-db/barosookbak/",
+      "driveLayout": {
+        "favs": "korea-free-hub-db/barosookbak/favs/<id>.json",
+        "stays": "korea-free-hub-db/barosookbak/stays/<id>.json",
+        "inquiries": "korea-free-hub-db/barosookbak/inquiries/<id>.json"
+      },
+      "notes": "원본 내부 설정 BAROSUKBAK_CONFIG 의 PREFIX(stay_fav_/stay_custom_/stay_inq_) 와 호환됨. localStorage 실패 시 메모리 폴백 어댑터(BaroStore)가 포함되어 있음."
+    },
+    "jiwonradar": {
+      "rank": 4,
+      "name": "지원금레이더",
+      "subtitle": "정부·소상공인 지원사업 매칭",
+      "folder": "jiwonradar/index.html",
+      "source": "built-in-this-task",
+      "keys": [
+        {
+          "pattern": "jr_fav_<id>",
+          "valueType": "flag",
+          "value": "1",
+          "description": "관심 공고로 저장한 지원사업 (예: jr-policy-loan, jr-nailbag)"
+        },
+        {
+          "pattern": "jr_check_<id>_<n>",
+          "valueType": "flag",
+          "value": "1",
+          "description": "지원사업 신청 전 체크리스트 n번째 항목 체크 (n = docs 배열 인덱스, 0부터)"
+        },
+        {
+          "pattern": "jr_memo_<id>",
+          "valueType": "text",
+          "description": "마감·준비 메모 (사용자가 비우면 키 삭제)"
+        }
+      ],
+      "sheetsTabs": ["관심공고", "체크리스트", "마감메모"],
+      "driveFolder": "korea-free-hub-db/jiwonradar/",
+      "driveLayout": {
+        "favs": "korea-free-hub-db/jiwonradar/favs/<id>.json",
+        "checks": "korea-free-hub-db/jiwonradar/checks/<id>_<n>.json",
+        "memos": "korea-free-hub-db/jiwonradar/memos/<id>.json"
+      },
+      "sampleData": "지원사업 12개 카탈로그와 금액·마감일은 HTML 내장 '안내 예시'이며 저장 대상이 아님. 공식 포털 링크: bizinfo.go.kr, sbiz24.kr, gov.kr, bokjiro.go.kr, k-startup.go.kr."
+    },
+    "ansimmedi24": {
+      "rank": 5,
+      "name": "안심메디 24",
+      "subtitle": "야간·휴일 병원·약국 안내",
+      "folder": "ansimmedi24/index.html",
+      "source": "built-in-this-task",
+      "keys": [
+        {
+          "pattern": "am_fav_<id>",
+          "valueType": "flag",
+          "value": "1",
+          "description": "즐겨찾기한 병원·약국 (예시 카드 id, 예: am-pohang-er)"
+        },
+        {
+          "pattern": "am_memo_<id>",
+          "valueType": "json",
+          "description": "상비약 체크리스트 항목(기본 med-* 또는 사용자 추가 u<timestamp>) 또는 가족 응급 메모(id='family-card')",
+          "fields": {
+            "id": "string ('med-fever' 등 기본 항목 | 'u' + epoch ms 사용자 추가 | 'family-card')",
+            "name": "string (상비약 항목명)",
+            "note": "string (메모)",
+            "checked": "boolean (준비 체크)",
+            "custom": "boolean (사용자 추가 항목)",
+            "createdAt": "number (epoch ms)",
+            "updatedAt": "number (epoch ms)",
+            "text": "string (id가 'family-card'인 경우 가족 응급 메모 본문)"
+          }
+        }
+      ],
+      "sheetsTabs": ["즐겨찾기", "상비약", "응급메모"],
+      "driveFolder": "korea-free-hub-db/ansimmedi24/",
+      "driveLayout": {
+        "favs": "korea-free-hub-db/ansimmedi24/favs/<id>.json",
+        "memos": "korea-free-hub-db/ansimmedi24/memos/<id>.json"
+      },
+      "sampleData": "병원·약국 카드 12곳과 운영시간은 HTML 내장 '예시 안내 데이터'이며 저장 대상이 아님. 공식 확인처: e-gen.or.kr, pharm114.or.kr, 119, 129."
+    }
+  },
+  "hubExport": {
+    "fileName": "korea-free-hub-backup-YYYYMMDD.json",
+    "trigger": "korea-free-hub/index.html > DB 설계 > '내 데이터 JSON 내보내기' 버튼",
+    "example": {
+      "exportedAt": "2026-12-19T09:00:00.000Z",
+      "hub": "대한민국 무료 플랫폼 허브",
+      "version": "1.0",
+      "note": "localStorage key-value backup for Google Drive / Sheets sync. Sample data is not included; only this browser's saved keys are exported.",
+      "apps": {
+        "dongnaenanoom": { "dn_fav_pk-bike": "1", "dn_item_u1766100000000": "{\"id\":\"u1766100000000\",\"title\":\"...\"}" },
+        "matjido365": { "mj365_fav_gj-hwangnam": "1" },
+        "barosookbak": { "stay_fav_bomunchae": "1" },
+        "jiwonradar": { "jr_fav_jr-policy-loan": "1", "jr_check_jr-policy-loan_0": "1", "jr_memo_jr-policy-loan": "1월 10일까지 매출 증빙 준비" },
+        "ansimmedi24": { "am_fav_am-pohang-er": "1", "am_memo_med-fever": "{\"id\":\"med-fever\",\"name\":\"해열·진통제\",\"checked\":true}" }
+      }
+    }
+  },
+  "driveLayout": {
+    "root": "korea-free-hub-db/",
+    "folders": [
+      "korea-free-hub-db/dongnaenanoom/{items,posts,favs,plikes}/",
+      "korea-free-hub-db/matjido365/{favs,done,custom}/",
+      "korea-free-hub-db/barosookbak/{favs,stays,inquiries}/",
+      "korea-free-hub-db/jiwonradar/{favs,checks,memos}/",
+      "korea-free-hub-db/ansimmedi24/{favs,memos}/"
+    ],
+    "sheets": {
+      "spreadsheetName": "대한민국 무료 플랫폼 허브 DB",
+      "tabs": {
+        "dongnaenanoom": ["나눔목록", "동네생활", "찜", "공감"],
+        "matjido365": ["맛집_찜", "방문완료", "사용자등록"],
+        "barosookbak": ["숙소_찜", "등록숙소", "문의내역"],
+        "jiwonradar": ["관심공고", "체크리스트", "마감메모"],
+        "ansimmedi24": ["즐겨찾기", "상비약", "응급메모"]
+      }
+    },
+    "syncSteps": [
+      "1. 각 앱이 localStorage 키별로 즉시 저장 (현재 구현)",
+      "2. 허브에서 '내 데이터 JSON 내보내기'로 단일 JSON 백업 (현재 구현)",
+      "3. 내보낸 JSON을 Google Drive korea-free-hub-db/ 폴더에 업로드 — 추후 Apps Script로 자동화 예정 (미구현)",
+      "4. Google Sheets 앱별 탭으로 가져와 집계·공유 대시보드 운영 (미구현)"
+    ]
+  },
+  "disclaimers": [
+    "허브·이웃마루·지원금레이더·안심메디 24의 기본 데이터는 모두 예시 데이터이며 실제 거래·공고·진료 정보가 아니다.(마초마린 카페 1곳은 공개 기준 실제 안내)",
+    "미식한바퀴 v3.0과 바로숙박 0% v2.1은 박상준님의 Pickle이 전달한 HTML을 수정 없이 복사한 것이다.",
+    "이 스키마는 2026-12-19 기준 현재 코드에 실제로 쓰이는 localStorage 키만 기록한다."
+  ]
+}

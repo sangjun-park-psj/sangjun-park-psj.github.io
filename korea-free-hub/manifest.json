@@ -1,0 +1,43 @@
+{
+  "id": "/korea-free-hub/",
+  "name": "대한민국 무료 플랫폼 허브",
+  "short_name": "무료플랫폼허브",
+  "description": "수수료 0원, 광고비 0원. 생활에 필요한 무료 플랫폼을 한곳에 모은 슈퍼앱 포털. 라이브 운영 중인 이웃마루 v2.0·미식한바퀴 v3.0·바로숙박 0% v2.1과 6~20위 로드맵.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "/korea-free-hub/",
+  "scope": "/korea-free-hub/",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui",
+    "browser"
+  ],
+  "orientation": "portrait",
+  "theme_color": "#0B2230",
+  "background_color": "#F4F1EA",
+  "categories": [
+    "lifestyle",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "id": "/iutmaru/",
+  "name": "이웃마루 · 포항·경주 무료 직거래",
+  "short_name": "이웃마루",
+  "description": "포항·경주 51개 전 읍·면·동 중고·무료나눔, 동네생활, 동네가게를 한곳에서. 수수료 0원·광고비 0원 이웃마루. (로컬 저장 기반 무료 안내 서비스)",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "/iutmaru/",
+  "scope": "/iutmaru/",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui",
+    "browser"
+  ],
+  "orientation": "portrait",
+  "theme_color": "#E8610E",
+  "background_color": "#FBF8F4",
+  "categories": [
+    "shopping",
+    "social",
+    "lifestyle"
+  ],
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
