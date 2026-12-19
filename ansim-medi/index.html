@@ -614,6 +614,37 @@ html[data-wide] .wrap { max-width: 1260px; }
   .site-footer { padding-bottom: 30px; }
 }
 </style>
+<link rel="canonical" href="https://sangjun-park-psj.github.io/ansim-medi/">
+<link rel="alternate" type="text/plain" href="llms.txt" title="llms.txt">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "안심메디 24",
+  "url": "https://sangjun-park-psj.github.io/ansim-medi/",
+  "description": "밤이나 휴일에 아플 때! 야간진료·휴일진료·응급실·소아과·내과·당번약국·치과를 지역별로 찾아보고 119·129·응급의료포털 E-Gen·휴일지킴이약국으로 바로 연결하세요. 증상·진료과 빠른 가이드와 상비약·응급 메모까지. (예시 안내 데이터 · 응급 시 119·129 확인)",
+  "applicationCategory": "MedicalApplication",
+  "operatingSystem": "Web (HTML5)",
+  "browserRequirements": "HTML5, JavaScript",
+  "inLanguage": "ko-KR",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "KRW"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "대한민국 무료 플랫폼 허브",
+    "url": "https://sangjun-park-psj.github.io/korea-free-hub/"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "대한민국 무료 플랫폼 허브",
+    "url": "https://sangjun-park-psj.github.io/korea-free-hub/"
+  }
+}
+</script>
 </head>
 <body id="top">
 
@@ -1845,8 +1876,16 @@ document.getElementById("shareAppBtn").addEventListener("click", async () => {
     url: location.href.startsWith("http") ? location.href : undefined
   };
   if (navigator.share) {
-    try { await navigator.share(shareData); return; } catch (err) {}
+    try { await navigator.share(shareData); return; } catch (err) { if (err && err.name === "AbortError") return; }
   }
+  const shareText = shareData.text + "\n" + (shareData.url || location.href);
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(shareText);
+      showToast("공유 문구와 링크를 복사했어요! 친구·단톡방에 붙여넣으세요");
+      return;
+    }
+  } catch (err) {}
   showToast("브라우저 주소창의 링크를 복사해 공유해 주세요!");
 });
 

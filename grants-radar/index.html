@@ -1116,6 +1116,37 @@ html[data-wide] .wrap { max-width: 1260px; }
   .site-footer { padding-bottom: 30px; }
 }
 </style>
+<link rel="canonical" href="https://sangjun-park-psj.github.io/grants-radar/">
+<link rel="alternate" type="text/plain" href="llms.txt" title="llms.txt">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "지원금레이더",
+  "url": "https://sangjun-park-psj.github.io/grants-radar/",
+  "description": "대상 유형·지역·관심 분야를 고르면 조건에 맞는 정부·소상공인 지원사업을 즉시 계산해 보여 주는 무료 생활 정보 웹 앱. 관심 공고, D-day 정렬, 자격·서류 준비 요약 시트, 기업마당·소상공인24·보조금24·복지로·정부24·K-Startup 공식 포털 바로가기까지. (예시 공고 데이터 · 공식 포털에서 최신 공고 확인)",
+  "applicationCategory": "GovernmentApplication",
+  "operatingSystem": "Web (HTML5)",
+  "browserRequirements": "HTML5, JavaScript",
+  "inLanguage": "ko-KR",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "KRW"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "대한민국 무료 플랫폼 허브",
+    "url": "https://sangjun-park-psj.github.io/korea-free-hub/"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "대한민국 무료 플랫폼 허브",
+    "url": "https://sangjun-park-psj.github.io/korea-free-hub/"
+  }
+}
+</script>
 </head>
 <body id="top">
 
@@ -2315,8 +2346,16 @@ document.getElementById("shareAppBtn").addEventListener("click", async () => {
     url: location.href.startsWith("http") ? location.href : undefined
   };
   if (navigator.share) {
-    try { await navigator.share(shareData); return; } catch (err) {}
+    try { await navigator.share(shareData); return; } catch (err) { if (err && err.name === "AbortError") return; }
   }
+  const shareText = shareData.text + "\n" + (shareData.url || location.href);
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(shareText);
+      showToast("공유 문구와 링크를 복사했어요! 친구·단톡방에 붙여넣으세요");
+      return;
+    }
+  } catch (err) {}
   showToast("브라우저 주소창의 링크를 복사해 공유해 주세요!");
 });
 

@@ -505,6 +505,37 @@ html[data-theme="dark"] .free-toggle{color:#EBD3A1;}
   *{transition:none !important;}
 }
 </style>
+<link rel="canonical" href="https://sangjun-park-psj.github.io/iutmaru/">
+<link rel="alternate" type="text/plain" href="llms.txt" title="llms.txt">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "이웃마루",
+  "url": "https://sangjun-park-psj.github.io/iutmaru/",
+  "description": "포항·경주 우리 동네 이웃과 나누는 0원 직거래·동네생활! 흥해·양덕·영일대·황리단·보문 등 포항·경주 51개 전 읍·면·동 중고나눔, 동네생활 소식, 동네가게 정보를 수수료 0원으로 만나보세요.",
+  "applicationCategory": "SocialNetworkingApplication",
+  "operatingSystem": "Web (HTML5)",
+  "browserRequirements": "HTML5, JavaScript",
+  "inLanguage": "ko-KR",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "KRW"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "대한민국 무료 플랫폼 허브",
+    "url": "https://sangjun-park-psj.github.io/korea-free-hub/"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "대한민국 무료 플랫폼 허브",
+    "url": "https://sangjun-park-psj.github.io/korea-free-hub/"
+  }
+}
+</script>
 </head>
 <body id="top">
 
@@ -2429,8 +2460,16 @@ async function shareApp() {
     url: location.href.startsWith("http") ? location.href : undefined
   };
   if (navigator.share) {
-    try { await navigator.share(shareData); return; } catch (err) {}
+    try { await navigator.share(shareData); return; } catch (err) { if (err && err.name === "AbortError") return; }
   }
+  const shareText = shareData.text + "\n" + (shareData.url || location.href);
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(shareText);
+      showToast("공유 문구와 링크를 복사했어요! 친구·단톡방에 붙여넣으세요");
+      return;
+    }
+  } catch (err) {}
   showToast("브라우저 주소창의 링크를 복사해 공유해 주세요!");
 }
 document.getElementById("shareAppBtn").addEventListener("click", shareApp);

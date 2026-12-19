@@ -1,4 +1,33 @@
 User-agent: *
 Allow: /
 
+# 네이버 검색 로봇(Yeti) 명시 허용
+User-agent: Yeti
+Allow: /
+
+# AI 검색 크롤러 허용 (llms.txt: https://sangjun-park-psj.github.io/grants-radar/llms.txt)
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
 Sitemap: https://sangjun-park-psj.github.io/grants-radar/sitemap.xml

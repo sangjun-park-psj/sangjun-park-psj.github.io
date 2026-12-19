@@ -5,6 +5,31 @@ Allow: /
 User-agent: Yeti
 Allow: /
 
+# AI 검색 크롤러 허용 (무료 생활 플랫폼 허브 llms.txt: https://sangjun-park-psj.github.io/korea-free-hub/llms.txt)
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
 Sitemap: https://sangjun-park-psj.github.io/thehyunjang-auction/sitemap.xml
 Sitemap: https://sangjun-park-psj.github.io/daedong-g2b/sitemap.xml
 Sitemap: https://sangjun-park-psj.github.io/marketing-30/sitemap.xml
@@ -14,3 +39,9 @@ Sitemap: https://sangjun-park-psj.github.io/oracle/sitemap.xml
 Sitemap: https://sangjun-park-psj.github.io/trip-save/sitemap.xml
 Sitemap: https://sangjun-park-psj.github.io/closing-deal/sitemap.xml
 Sitemap: https://sangjun-park-psj.github.io/skylink/sitemap.xml
+Sitemap: https://sangjun-park-psj.github.io/korea-free-hub/sitemap.xml
+Sitemap: https://sangjun-park-psj.github.io/iutmaru/sitemap.xml
+Sitemap: https://sangjun-park-psj.github.io/misik-hanbakwi/sitemap.xml
+Sitemap: https://sangjun-park-psj.github.io/barosukbak/sitemap.xml
+Sitemap: https://sangjun-park-psj.github.io/grants-radar/sitemap.xml
+Sitemap: https://sangjun-park-psj.github.io/ansim-medi/sitemap.xml

@@ -2469,7 +2469,71 @@ html { scroll-behavior: smooth; }
   .signature-ribbon { margin-bottom: 4px; }
 }
 
+
+/* 공유 버튼 (친구·단톡방에 공유) */
+.hero-share-row { margin-top: 12px; display: flex; }
+.hero-share-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(231, 200, 150, 0.5);
+  background: rgba(231, 200, 150, 0.12);
+  color: #F0DDC0;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background 0.15s ease, transform 0.12s ease;
+}
+.hero-share-btn:hover { background: rgba(231, 200, 150, 0.22); }
+.hero-share-btn:active { transform: scale(0.96); }
+.hero-share-btn svg { width: 14px; height: 14px; }
 </style>
+<link rel="canonical" href="https://sangjun-park-psj.github.io/barosukbak/">
+<meta name="robots" content="index,follow">
+<meta name="keywords" content="바로숙박 0%, 수수료 0% 숙박, 직거래 숙박, 경주 보문채펜션, 경주 가족펜션, 복층 펜션, 원룸형 펜션, 6인 가족 펜션, 보문호 숙소">
+<meta property="og:site_name" content="바로숙박 0%">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://sangjun-park-psj.github.io/barosukbak/icon-512.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="바로숙박 0% · 수수료 없는 직거래 숙박">
+<meta name="twitter:description" content="중개 수수료 0원, 경주 보문채펜션 대표 추천. 3개월 예약 달력과 직거래 직통 문의. (예시 데이터 시연)">
+<meta name="application-name" content="바로숙박 0%">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="바로숙박 0%">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="alternate" type="text/plain" href="llms.txt" title="llms.txt">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "바로숙박 0%",
+  "url": "https://sangjun-park-psj.github.io/barosukbak/",
+  "description": "바로숙박 0% — 중개 수수료 없는 숙박 직거래 플랫폼. 3개월 예약 달력·평일/주말/성수기 요금·중복예약 방지·직통 문의. (예시 데이터 시연)",
+  "applicationCategory": "TravelApplication",
+  "operatingSystem": "Web (HTML5)",
+  "browserRequirements": "HTML5, JavaScript",
+  "inLanguage": "ko-KR",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "KRW"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "대한민국 무료 플랫폼 허브",
+    "url": "https://sangjun-park-psj.github.io/korea-free-hub/"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "대한민국 무료 플랫폼 허브",
+    "url": "https://sangjun-park-psj.github.io/korea-free-hub/"
+  }
+}
+</script>
 </head>
 <meta name="theme-color" content="#141517">
 <link rel="manifest" href="manifest.json">
@@ -2503,6 +2567,7 @@ html { scroll-behavior: smooth; }
     <symbol id="glyph-message" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8.5 8.5 0 0 1-12.4 7.5L3 21l1.6-5.1A8.5 8.5 0 1 1 21 12Z"/></symbol>
     <symbol id="glyph-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></symbol>
     <symbol id="glyph-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4V5Z"/><path d="M8 10h8M8 13h5"/></symbol>
+    <symbol id="glyph-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></symbol>
   </defs>
 </svg>
 
@@ -2536,6 +2601,11 @@ html { scroll-behavior: smooth; }
     <div class="hero-headline">
       <h1 class="hero-title">중개 수수료 없는<br>가장 우아한 <em>직거래 스테이</em></h1>
       <p class="hero-sub">사장님의 정성과 여행자의 예산 사이, 플랫폼 수수료 0원.<br><span class="hero-sub2">예약 가능일을 달력에서 고르고 사장님과 바로 연결하세요.</span></p>
+      <div class="hero-share-row">
+        <button type="button" class="hero-share-btn" id="shareAppBtn" aria-label="친구·단톡방에 공유">
+          <svg><use href="#glyph-share"></use></svg>친구·단톡방에 공유
+        </button>
+      </div>
     </div>
   </div>
 </header>
@@ -4812,6 +4882,28 @@ function bindEvents() {
   });
 
   /* PWA 설치 버튼 (기본 탑재 원칙) */
+/* 페이지 공유 — Web Share API, 미지원 환경은 클립보드 복사 */
+async function sharePage() {
+  const shareData = {
+    title: "바로숙박 0% · 수수료 없는 직거래 숙박",
+    text: "중개 수수료 0원, 사장님과 여행자가 바로 연결되는 직거래 숙박 — 바로숙박 0%",
+    url: location.href.startsWith("http") ? location.href.split("#")[0] : undefined
+  };
+  if (navigator.share) {
+    try { await navigator.share(shareData); return; } catch (err) { if (err && err.name === "AbortError") return; }
+  }
+  const shareText = shareData.text + "\n" + (shareData.url || "https://sangjun-park-psj.github.io/barosukbak/");
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(shareText);
+      showToast("공유 문구와 링크를 복사했어요! 친구·단톡방에 붙여넣으세요");
+      return;
+    }
+  } catch (err) {}
+  showToast("브라우저 주소창의 링크를 복사해 공유해 주세요!");
+}
+document.getElementById("shareAppBtn").addEventListener("click", sharePage);
+
   document.getElementById("pwaInstallBtn").addEventListener("click", openInstallGuide);
   document.getElementById("closeInstallBtn").addEventListener("click", () => {
     document.getElementById("installOverlay").classList.remove("open");

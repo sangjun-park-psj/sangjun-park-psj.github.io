@@ -18,6 +18,14 @@
 <meta property="og:title" content="미식한바퀴 · 전국 맛집·핫플·명소 & 여행 코스">
 <meta property="og:url" content="https://sangjun-park-psj.github.io/misik-hanbakwi/">
 <meta property="og:description" content="포항·경주부터 서울, 부산, 강원, 전라, 제주까지! 지역별 검증된 맛집·명소와 당일·1박 2일 추천 여행 코스, 그리고 마초마린 영수증 30% 할인으로 이어지는 경주 보문채펜션 × 바로숙박 0% 연계까지 한눈에.">
+<meta name="robots" content="index,follow">
+<meta name="keywords" content="포항 맛집, 경주 맛집, 포항 여행 코스, 경주 여행 코스, 황리단길, 불국사, 마초마린 카페, 경주 보문채펜션, 바로숙박 0%, 미식한바퀴">
+<meta property="og:site_name" content="미식한바퀴">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://sangjun-park-psj.github.io/misik-hanbakwi/icon-512.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="미식한바퀴 · 전국 맛집·핫플·명소 & 여행 코스">
+<meta name="twitter:description" content="전국 맛집·핫플·명소와 지역별 당일·1박 2일 추천 여행 코스, 마초마린 카페·경주 보문채펜션 연계까지.">
 <style>
 /*
  * Visual concept exploration (off the phone):
@@ -1157,6 +1165,37 @@ button { cursor: pointer; }
 }
 
 </style>
+<link rel="canonical" href="https://sangjun-park-psj.github.io/misik-hanbakwi/">
+<link rel="alternate" type="text/plain" href="llms.txt" title="llms.txt">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "미식한바퀴",
+  "url": "https://sangjun-park-psj.github.io/misik-hanbakwi/",
+  "description": "전국 맛집·핫플·명소를 한 바퀴 도는 미식 여행 가이드! 지역별 추천 여행 코스와 마초마린 카페 대표 대문, 경주 보문채펜션 × 바로숙박 0% 직거래 숙소 연계까지 무료로 담은 웹 플랫폼 미식한바퀴.",
+  "applicationCategory": "TravelApplication",
+  "operatingSystem": "Web (HTML5)",
+  "browserRequirements": "HTML5, JavaScript",
+  "inLanguage": "ko-KR",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "KRW"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "대한민국 무료 플랫폼 허브",
+    "url": "https://sangjun-park-psj.github.io/korea-free-hub/"
+  },
+  "isPartOf": {
+    "@type": "WebSite",
+    "name": "대한민국 무료 플랫폼 허브",
+    "url": "https://sangjun-park-psj.github.io/korea-free-hub/"
+  }
+}
+</script>
 </head>
 <body>
 
@@ -2232,8 +2271,16 @@ document.getElementById("shareAppBtn").addEventListener("click", async () => {
     url: location.href.startsWith("http") ? location.href : undefined
   };
   if (navigator.share) {
-    try { await navigator.share(shareData); return; } catch (e) {}
+    try { await navigator.share(shareData); return; } catch (e) { if (e && e.name === "AbortError") return; }
   }
+  const shareText = shareData.text + "\n" + (shareData.url || location.href);
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(shareText);
+      showToast("공유 문구와 링크를 복사했어요! 친구·단톡방에 붙여넣으세요");
+      return;
+    }
+  } catch (e) {}
   showToast("브라우저 주소창의 링크를 복사해 공유해 주세요!");
 });
 

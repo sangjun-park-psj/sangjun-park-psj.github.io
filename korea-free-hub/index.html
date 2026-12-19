@@ -381,6 +381,111 @@ img,svg{max-width:100%;}
   *{transition:none !important;}
 }
 </style>
+<link rel="canonical" href="https://sangjun-park-psj.github.io/korea-free-hub/">
+<link rel="alternate" type="text/plain" href="llms.txt" title="llms.txt">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "대한민국 무료 플랫폼 허브",
+      "url": "https://sangjun-park-psj.github.io/korea-free-hub/",
+      "description": "수수료 0원, 광고비 0원. 생활에 필요한 무료 플랫폼을 한곳에 모은 슈퍼앱 포털. 라이브 운영 중인 이웃마루 v2.0·미식한바퀴 v3.0·바로숙박 0% v2.1·지원금레이더 v2.0·안심메디 24 v2.0, 그리고 6~20위 로드맵까지 한눈에.",
+      "applicationCategory": "LifestyleApplication",
+      "operatingSystem": "Web (HTML5)",
+      "browserRequirements": "HTML5, JavaScript",
+      "inLanguage": "ko-KR",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "대한민국 무료 플랫폼 허브",
+        "url": "https://sangjun-park-psj.github.io/korea-free-hub/"
+      },
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "대한민국 무료 플랫폼 허브",
+        "url": "https://sangjun-park-psj.github.io/korea-free-hub/"
+      },
+      "hasPart": [
+        {
+          "@type": "WebApplication",
+          "name": "이웃마루",
+          "url": "https://sangjun-park-psj.github.io/iutmaru/"
+        },
+        {
+          "@type": "WebApplication",
+          "name": "미식한바퀴",
+          "url": "https://sangjun-park-psj.github.io/misik-hanbakwi/"
+        },
+        {
+          "@type": "WebApplication",
+          "name": "바로숙박 0%",
+          "url": "https://sangjun-park-psj.github.io/barosukbak/"
+        },
+        {
+          "@type": "WebApplication",
+          "name": "지원금레이더",
+          "url": "https://sangjun-park-psj.github.io/grants-radar/"
+        },
+        {
+          "@type": "WebApplication",
+          "name": "안심메디 24",
+          "url": "https://sangjun-park-psj.github.io/ansim-medi/"
+        }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "name": "대한민국 무료 생활 플랫폼 6개 공식 URL",
+      "numberOfItems": 6,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "대한민국 무료 플랫폼 허브",
+          "url": "https://sangjun-park-psj.github.io/korea-free-hub/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "이웃마루",
+          "url": "https://sangjun-park-psj.github.io/iutmaru/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "미식한바퀴",
+          "url": "https://sangjun-park-psj.github.io/misik-hanbakwi/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "바로숙박 0%",
+          "url": "https://sangjun-park-psj.github.io/barosukbak/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "지원금레이더",
+          "url": "https://sangjun-park-psj.github.io/grants-radar/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "안심메디 24",
+          "url": "https://sangjun-park-psj.github.io/ansim-medi/"
+        }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body id="top">
 
@@ -1076,8 +1181,16 @@ async function shareHub() {
     url: location.href.startsWith("http") ? location.href : undefined
   };
   if (navigator.share) {
-    try { await navigator.share(shareData); return; } catch (err) { /* 사용자가 취소한 경우 포함 */ }
+    try { await navigator.share(shareData); return; } catch (err) { if (err && err.name === "AbortError") return; }
   }
+  const shareText = shareData.text + "\n" + (shareData.url || location.href);
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(shareText);
+      showToast("공유 문구와 링크를 복사했어요! 친구·단톡방에 붙여넣으세요");
+      return;
+    }
+  } catch (err) {}
   showToast("브라우저 주소창의 링크를 복사해 공유해 주세요!");
 }
 
