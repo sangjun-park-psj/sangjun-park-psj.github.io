@@ -31,7 +31,7 @@
 </script>
 <style>
 /* ==========================================================================
-   이웃마루 v2.0 — 라이브 (로컬 저장 기반 무료 안내 서비스)
+   이웃마루 v2.1 — 라이브 (실시간 글 공유 · 앱 내 1:1 채팅)
    따뜻한 오렌지 + 크림 화이트 + 신뢰 틸 · 한 단계 세련된 동네 커뮤니티
    ========================================================================== */
 :root{
@@ -495,6 +495,62 @@ html[data-theme="dark"] .free-toggle{color:#EBD3A1;}
 .install-steps b{display:block;color:var(--ink);font-size:13px;}
 .w-100{width:100%;}
 
+/* ===== 2단계: 실시간 채팅 · 거래 상태 · 신고 ===== */
+.nav-inner{grid-template-columns:repeat(5,1fr);}
+.status-badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;white-space:nowrap;border:1px solid transparent;line-height:1.25;}
+.status-badge.st-ing{background:var(--accent-soft);color:var(--accent-strong);border-color:rgba(238,100,26,.28);}
+.status-badge.st-res{background:var(--gold-soft);color:var(--gold-strong);border-color:rgba(212,155,59,.4);}
+.status-badge.st-done{background:var(--teal-soft);color:var(--teal-strong);border-color:rgba(13,143,134,.3);}
+.status-pick{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;}
+.status-pick button{min-height:36px;padding:0 13px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface);font-size:12.5px;font-weight:800;color:var(--ink-2);}
+.status-pick button.active{background:var(--accent);border-color:var(--accent);color:#FFFFFF;}
+.warn-soft{display:none;margin-top:6px;padding:8px 11px;border-radius:10px;background:var(--gold-soft);color:var(--gold-strong);font-size:12px;font-weight:700;line-height:1.5;}
+.warn-soft.show{display:block;}
+.live-pill{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;color:var(--teal-strong);background:var(--teal-soft);border-radius:999px;padding:4px 10px;}
+.live-pill.off{color:var(--ink-3);background:var(--bg-2);}
+.live-dot{width:7px;height:7px;border-radius:50%;background:currentColor;display:inline-block;}
+.chat-shell{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow-sm);overflow:hidden;margin-bottom:16px;}
+.chat-idcard{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line);background:var(--surface-2);flex-wrap:wrap;}
+.chat-idcard .avatar{width:34px;height:34px;font-size:14px;}
+.chat-id-nick{font-weight:800;font-size:14px;}
+.chat-id-uid{font-size:11px;color:var(--ink-3);line-height:1.4;}
+.chat-idcard input{min-height:36px;border:1px solid var(--line-strong);border-radius:10px;padding:0 10px;background:var(--surface);font-size:13px;width:128px;}
+.chat-list{display:flex;flex-direction:column;}
+.chat-row{display:flex;gap:11px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line);cursor:pointer;background:var(--surface);width:100%;text-align:left;border-left:none;border-right:none;border-top:none;}
+.chat-row:hover{background:var(--surface-2);}
+.chat-thumb{width:52px;height:52px;border-radius:14px;overflow:hidden;flex-shrink:0;background:var(--accent-soft);display:block;}
+.chat-thumb svg{width:100%;height:100%;display:block;}
+.chat-row-main{flex:1;min-width:0;display:block;}
+.chat-row-title{display:block;font-size:13.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0 0 2px;}
+.chat-row-sub{display:block;font-size:12px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0;}
+.chat-row-meta{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex-shrink:0;}
+.chat-row-time{font-size:11px;color:var(--ink-3);}
+.chat-unread{min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:var(--rose);color:#FFFFFF;font-size:10px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;}
+.chat-room{display:flex;flex-direction:column;}
+.chat-room-head{display:flex;align-items:center;gap:10px;padding:11px 14px;border-bottom:1px solid var(--line);background:var(--surface-2);flex-wrap:wrap;}
+.chat-back{border:1px solid var(--line-strong);background:var(--surface);border-radius:999px;min-height:34px;padding:0 12px;font-size:12.5px;font-weight:800;color:var(--ink);}
+.chat-room-title{font-size:13.5px;font-weight:800;line-height:1.3;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.chat-room-sub{font-size:11.5px;color:var(--ink-3);line-height:1.4;}
+.chat-msgs{padding:14px;display:flex;flex-direction:column;gap:8px;min-height:240px;max-height:52vh;overflow-y:auto;background:var(--bg);}
+.msg-line{display:flex;flex-direction:column;max-width:82%;}
+.msg-line.me{align-self:flex-end;align-items:flex-end;}
+.msg-line.other{align-self:flex-start;align-items:flex-start;}
+.msg-bubble{padding:9px 13px;border-radius:16px;font-size:13.5px;line-height:1.5;white-space:pre-wrap;word-break:break-word;}
+.msg-line.me .msg-bubble{background:linear-gradient(135deg,#F26A15,#D5520A);color:#FFFFFF;border-bottom-right-radius:5px;}
+.msg-line.other .msg-bubble{background:var(--surface);border:1px solid var(--line);color:var(--ink);border-bottom-left-radius:5px;}
+.msg-meta{font-size:10.5px;color:var(--ink-3);margin-top:3px;padding:0 3px;}
+.chat-quick{display:flex;gap:6px;overflow-x:auto;padding:8px 12px 2px;scrollbar-width:none;}
+.chat-quick button{flex:0 0 auto;min-height:34px;padding:0 11px;border-radius:999px;border:1px solid var(--line-strong);background:var(--surface);font-size:12px;font-weight:700;color:var(--ink-2);white-space:nowrap;}
+.chat-quick button:hover{border-color:var(--accent);color:var(--accent-strong);}
+.chat-input-row{display:flex;gap:6px;padding:10px 12px 8px;border-top:1px solid var(--line);align-items:flex-end;}
+.chat-input-row textarea{flex:1;min-height:44px;max-height:110px;resize:none;border:1.5px solid var(--line-strong);border-radius:14px;padding:10px 12px;background:var(--surface);font-size:14px;line-height:1.45;}
+.chat-input-row textarea:focus{outline:none;border-color:var(--accent);}
+.chat-send{min-height:44px;padding:0 16px;border-radius:14px;}
+.chat-phone-wrap{padding:0 12px 12px;}
+.report-reasons{display:flex;flex-direction:column;gap:8px;margin:10px 0;}
+.report-reasons button{text-align:left;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line-strong);background:var(--surface);font-size:13.5px;font-weight:700;color:var(--ink);}
+.report-reasons button.active{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-strong);}
+html[data-theme="dark"] .msg-line.me .msg-bubble{color:#FFFFFF;}
 @media(min-width:1040px){
   body{padding-bottom:0;}
   .bottom-nav{display:none;}
@@ -576,12 +632,13 @@ html[data-theme="dark"] .free-toggle{color:#EBD3A1;}
           <path d="M20 14c0-3.5 2.4-6 6-6.6-.2 3.6-2.6 6.1-6 6.6Z" fill="#0D8F86"/>
         </svg>
         <span class="brand-title">이웃마루</span>
-        <span class="brand-pill">v2.0 라이브</span>
+        <span class="brand-pill">v2.1 실시간 채팅</span>
       </a>
       <nav class="desktop-nav" aria-label="데스크톱 메뉴">
         <button type="button" class="dnav-btn active" data-view="home">홈 · 중고나눔</button>
         <button type="button" class="dnav-btn" data-view="life">동네생활</button>
         <button type="button" class="dnav-btn" data-view="shop">동네가게</button>
+        <button type="button" class="dnav-btn" data-view="chat">채팅</button>
         <button type="button" class="dnav-btn" data-view="me">내 활동</button>
       </nav>
       <div class="top-actions">
@@ -599,14 +656,14 @@ html[data-theme="dark"] .free-toggle{color:#EBD3A1;}
       </div>
     </div>
     <div class="hero-headline">
-      <div class="hero-eyebrow"><svg class="glyph" style="width:13px;height:13px;" aria-hidden="true"><use href="#glyph-star"></use></svg> 포항·경주 무료 직거래·동네생활 · v2.0 라이브</div>
+      <div class="hero-eyebrow"><svg class="glyph" style="width:13px;height:13px;" aria-hidden="true"><use href="#glyph-star"></use></svg> 포항·경주 무료 직거래·동네생활 · v2.1 실시간 채팅 라이브</div>
       <h1 class="hero-title">포항·경주 우리 동네, <em>가까운 이웃</em>과 나누는 0원 직거래</h1>
-      <p class="hero-sub">걸어서 10분, 같은 동네 이웃과 직거래하는 포항·경주 생활 커뮤니티. 수수료 0원, 광고비 0원, 누구나 무료로 나눔하고 소통해요.</p>
+      <p class="hero-sub">걸어서 10분, 같은 동네 이웃과 직거래하는 포항·경주 생활 커뮤니티. 이웃이 올린 나눔이 모든 기기에 실시간으로 보이고, 앱 안에서 바로 1:1 채팅할 수 있어요. 수수료 0원, 광고비 0원.</p>
       <div class="hero-badges">
         <span class="hero-chip">포항·경주 51개 전 읍·면·동</span>
         <span class="hero-chip">수수료 0원</span>
-        <span class="hero-chip">매너온도로 믿고 거래</span>
-        <span class="hero-chip">로컬 저장 기반 무료 안내 서비스</span>
+        <span class="hero-chip">실시간 이웃 글 공유</span>
+        <span class="hero-chip">앱 내 1:1 채팅 · 오픈채팅 보조</span>
       </div>
     </div>
   </div>
@@ -700,10 +757,15 @@ html[data-theme="dark"] .free-toggle{color:#EBD3A1;}
       </select>
     </div>
 
+    <div id="liveStatusRow" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:-2px 0 10px;">
+      <span class="live-pill off" id="livePill"><span class="live-dot"></span><span id="livePillText">실시간 연결 준비 중…</span></span>
+      <span class="muted-note">새로 올라온 이웃 글과 1:1 채팅이 모든 기기에 실시간으로 보여요.</span>
+    </div>
+
     <section class="item-grid" id="listGrid" aria-label="중고·나눔 목록"></section>
 
     <div class="notice-box">
-      <strong>안내:</strong> 이 화면의 기본 물건·가격·닉네임·매너온도는 서비스 소개를 위한 <strong>예시 데이터</strong>이며 실제 거래 정보가 아닙니다. 내가 직접 올린 나눔은 이 브라우저(localStorage <code>dn_item_&lt;id&gt;</code>)에만 저장됩니다.
+      <strong>안내:</strong> 이 화면의 기본 물건·가격·닉네임·매너온도는 서비스 소개를 위한 <strong>예시 데이터</strong>이며 실제 거래 정보가 아닙니다. 이웃이 직접 올린 나눔은 <strong>실시간으로 모든 사용자에게 공유</strong>되고, 인터넷 연결이 끊겼을 때만 이 브라우저에 임시 저장돼요.
     </div>
 
     <div class="section-head">
@@ -924,6 +986,7 @@ html[data-theme="dark"] .free-toggle{color:#EBD3A1;}
           <div class="field">
             <label for="fDesc">설명 *</label>
             <textarea id="fDesc" placeholder="물건 상태, 사용 기간, 수령 가능한 시간과 장소를 적어 주세요."></textarea>
+            <div class="warn-soft" id="writePhoneWarn">개인 전화번호 직접 입력보다 앱 내 채팅·오픈채팅 이용을 권장해요.</div>
           </div>
           <div class="field-row">
             <div class="field">
@@ -936,6 +999,11 @@ html[data-theme="dark"] .free-toggle{color:#EBD3A1;}
             </div>
           </div>
           <div class="field">
+            <label for="fKakao">카카오톡 오픈채팅 링크 (선택)</label>
+            <input id="fKakao" type="url" placeholder="https://open.kakao.com/o/..." inputmode="url" autocomplete="off">
+            <div class="field-hint">앱이 꺼져 있으면 휴대폰 푸시 알림이 오지 않아요. 오픈채팅 링크를 함께 걸어 두면 0원으로 대화를 이어갈 수 있어요. <strong>https://open.kakao.com/</strong> 주소만 등록됩니다.</div>
+          </div>
+          <div class="field">
             <label>물건 일러스트 선택</label>
             <div class="art-picker" id="artPicker"></div>
           </div>
@@ -946,7 +1014,7 @@ html[data-theme="dark"] .free-toggle{color:#EBD3A1;}
           <div class="section-note" style="margin-bottom:8px; font-weight:700;">실시간 노출 미리보기</div>
           <div id="postPreview"></div>
           <div class="notice-box blue" style="margin-top:12px;">
-            올린 글은 이 브라우저에만 저장되는 개인 시연 데이터입니다. 이웃에게 실제로 전달되려면 상세 화면의 문의 문구를 전체 선택해 문자·카카오톡으로 직접 보내 주세요.
+            올린 글은 <strong>모든 이웃에게 실시간으로 공유</strong>돼요(수수료 0원). 앱이 꺼져 있을 때의 푸시 알림은 오지 않으니, 필요하면 카카오톡 오픈채팅 링크도 함께 걸어 주세요.
           </div>
         </aside>
       </div>
@@ -995,14 +1063,69 @@ html[data-theme="dark"] .free-toggle{color:#EBD3A1;}
       </div>
     </div>
   </section>
+
+  <!-- ============ VIEW: CHAT (앱 내 1:1 실시간 채팅) ============ -->
+  <section id="view-chat" class="view">
+    <div class="section-head">
+      <h2 class="section-title">채팅</h2>
+      <span class="section-note">앱 내 1:1 실시간 직거래 대화</span>
+    </div>
+
+    <div class="notice-box blue" id="chatPushNotice" style="margin-bottom:12px;">
+      <strong>알림 안내:</strong> 이웃마루는 무료 웹앱이라 <strong>앱이 꺼져 있으면 휴대폰 푸시 알림이 오지 않아요.</strong> 대화를 놓치기 싫다면 글에 <strong>카카오톡 오픈채팅 링크</strong>를 함께 걸어 두세요(0원 보조 수단). 앱을 열고 있으면 새 메시지가 바로 표시됩니다.
+    </div>
+
+    <div id="chatListView">
+      <div class="chat-shell">
+        <div class="chat-idcard">
+          <span class="avatar" id="myAvatar">이</span>
+          <div style="flex:1;min-width:120px;">
+            <div class="chat-id-nick" id="myNickLabel">이웃</div>
+            <div class="chat-id-uid" id="myUidLabel">내 익명 ID: 준비 중</div>
+          </div>
+          <input type="text" id="nickInput" maxlength="12" placeholder="새 닉네임 (2~12자)" aria-label="닉네임 변경">
+          <button type="button" class="btn btn-soft btn-sm" id="nickSaveBtn">닉네임 변경</button>
+        </div>
+        <div id="chatRooms" class="chat-list"></div>
+      </div>
+      <div class="notice-box">
+        <strong>안내:</strong> 채팅은 이 기기의 익명 ID로만 구분됩니다. 이름·전화번호·계좌번호 같은 개인정보는 보내지 마세요. 만남은 밝고 사람 많은 공공장소에서, 선입금은 거절해 주세요.
+      </div>
+    </div>
+
+    <div id="chatRoomView" class="hidden">
+      <div class="chat-shell chat-room">
+        <div class="chat-room-head" id="chatRoomHead">
+          <button type="button" class="chat-back" id="chatBackBtn">← 채팅 목록</button>
+          <div style="flex:1;min-width:0;">
+            <div class="chat-room-title" id="chatRoomTitle">대화</div>
+            <div class="chat-room-sub" id="chatRoomSub"></div>
+          </div>
+          <a id="chatRoomKakao" class="btn btn-gold btn-sm hidden" target="_blank" rel="noopener" href="#">오픈채팅</a>
+        </div>
+        <div class="chat-msgs" id="chatMsgs" aria-live="polite"></div>
+        <div class="chat-quick" id="chatQuick" aria-label="빠른 문구"></div>
+        <div class="chat-input-row">
+          <textarea id="chatInput" rows="1" maxlength="500" placeholder="메시지를 입력하세요 (최대 500자)"></textarea>
+          <button type="button" class="btn btn-primary chat-send" id="chatSendBtn">보내기</button>
+        </div>
+        <div class="chat-phone-wrap">
+          <div class="warn-soft" id="chatPhoneWarn" style="margin-top:0;">개인 전화번호 직접 입력보다 앱 내 채팅·오픈채팅 이용을 권장해요.</div>
+        </div>
+      </div>
+      <div class="notice-box">
+        새 메시지는 앱을 열고 있을 때 실시간으로 도착해요. 앱이 꺼져 있으면 알림이 오지 않아요.
+      </div>
+    </div>
+  </section>
 </div>
 
 <footer class="site-footer">
   <div class="wrap">
-    <div class="footer-brand">이웃마루 · 포항·경주 무료 직거래·동네생활 (v2.0 라이브)</div>
-    <div>수수료 0원·광고비 0원, 포항·경주 51개 전 읍·면·동 이웃과 나누는 생활 커뮤니티 (독립 웹 앱 · 로컬 저장 기반 무료 안내 서비스)</div>
+    <div class="footer-brand">이웃마루 · 포항·경주 무료 직거래·동네생활 (v2.1 실시간 채팅 라이브)</div>
+    <div>수수료 0원·광고비 0원, 포항·경주 51개 전 읍·면·동 이웃과 나누는 생활 커뮤니티 (독립 웹 앱 · 실시간 이웃 글 공유 · 앱 내 1:1 채팅)</div>
     <div class="footer-disclaimer">
-      ※ 안내: 이 앱의 기본 물건·가격·닉네임·매너온도·동네생활 글·댓글·동네가게(마초마린 카페 제외)는 화면 구성과 기능을 소개하기 위한 <strong>예시 데이터</strong>이며 실제 거래·상점 정보가 아닙니다. 마초마린 카페 정보와 혜택은 공개된 안내 기준이며 영업시간·혜택은 변동될 수 있으니 방문 전 확인해 주세요. 직접 등록·찜 정보는 사용자의 브라우저(localStorage)에만 저장되며 외부로 전송되지 않습니다.
+      ※ 안내: 이 앱의 기본 물건·가격·닉네임·매너온도·동네생활 글·댓글·동네가게(마초마린 카페 제외)는 화면 구성과 기능을 소개하기 위한 <strong>예시 데이터</strong>이며 실제 거래·상점 정보가 아닙니다. 마초마린 카페 정보와 혜택은 공개된 안내 기준이며 영업시간·혜택은 변동될 수 있으니 방문 전 확인해 주세요. 직접 등록한 나눔 글과 1:1 채팅 메시지는 이웃마루 실시간 저장소(Firestore)에 저장되어 참여 이웃에게 공유되며, 찜·테마·닉네임만 이 브라우저에 저장됩니다.
     </div>
     <div class="footer-links" aria-label="다른 무료 플랫폼 앱">
       <a href="https://sangjun-park-psj.github.io/korea-free-hub/">대한민국 무료 플랫폼 허브 v2.0</a>
@@ -1029,6 +1152,28 @@ html[data-theme="dark"] .free-toggle{color:#EBD3A1;}
       <div class="info-list" id="modalInfo"></div>
       <div class="tag-row" id="modalTags" style="margin-bottom:12px;"></div>
       <div class="owner-box" id="modalOwner"></div>
+
+      <div id="modalTradeArea" style="margin-top:12px;padding:12px 14px;border:1px solid var(--line);border-radius:16px;background:var(--surface-2);">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span class="status-badge st-ing" id="modalStatusBadge">거래중</span>
+          <span class="muted-note" id="modalStatusHint">거래 상태</span>
+        </div>
+        <div class="status-pick hidden" id="modalStatusPick" role="group" aria-label="거래 상태 변경">
+          <button type="button" data-set-status="거래중">거래중</button>
+          <button type="button" data-set-status="예약중">예약중</button>
+          <button type="button" data-set-status="완료">완료</button>
+        </div>
+        <div class="detail-actions" style="margin-top:10px;">
+          <button type="button" class="btn btn-primary" id="startChatBtn" style="flex:1.4;">앱 내 1:1 채팅 시작</button>
+          <a class="btn btn-gold hidden" id="kakaoChatBtn" target="_blank" rel="noopener" href="#">오픈채팅으로 바로 대화</a>
+        </div>
+        <button type="button" class="btn btn-soft btn-sm hidden" id="ownerOpenChatBtn" style="margin-top:8px;">채팅 탭에서 확인</button>
+        <div class="muted-note hidden" id="modalOwnerChatNote" style="margin-top:8px;"></div>
+        <div class="muted-note hidden" id="modalSampleNote" style="margin-top:8px;">이 물건은 서비스 소개용 예시 데이터라 1:1 채팅 대상이 없어요. 아래 문의 문구를 복사해 연락해 보세요.</div>
+        <div style="margin-top:10px;display:flex;justify-content:flex-end;">
+          <button type="button" class="btn btn-danger btn-sm" id="reportBtn">신고하기</button>
+        </div>
+      </div>
 
       <div style="padding-top:14px; border-top:1px solid var(--line);">
         <div style="font-size:14px; font-weight:800; color:var(--accent-strong); display:flex; align-items:center; gap:6px;">
@@ -1112,6 +1257,24 @@ html[data-theme="dark"] .free-toggle{color:#EBD3A1;}
   </div>
 </div>
 
+<!-- ============ REPORT MODAL ============ -->
+<div class="overlay" id="reportOverlay" role="dialog" aria-modal="true" aria-labelledby="reportTitle">
+  <div class="sheet mini-sheet">
+    <h3 id="reportTitle" style="margin:0 0 6px;font-size:18px;font-weight:800;">신고하기</h3>
+    <p class="muted-note" id="reportTarget" style="margin:0 0 6px;"></p>
+    <div class="report-reasons" id="reportReasons"></div>
+    <div class="field">
+      <label for="reportDetail">추가 설명 (선택)</label>
+      <textarea id="reportDetail" maxlength="300" placeholder="어떤 점이 문제인지 간단히 적어 주세요."></textarea>
+    </div>
+    <div class="detail-actions" style="margin-top:10px;">
+      <button type="button" class="btn btn-soft" id="reportCancelBtn">취소</button>
+      <button type="button" class="btn btn-danger" id="reportSubmitBtn">신고 접수</button>
+    </div>
+    <p class="muted-note" style="margin-top:8px;">접수된 신고는 운영자가 확인합니다. 허위 신고는 삼가 주세요.</p>
+  </div>
+</div>
+
 <!-- ============ PWA INSTALL GUIDE ============ -->
 <div class="overlay" id="installOverlay" role="dialog" aria-modal="true" aria-labelledby="installTitle">
   <div class="sheet mini-sheet">
@@ -1142,6 +1305,11 @@ html[data-theme="dark"] .free-toggle{color:#EBD3A1;}
       <svg class="glyph"><use href="#glyph-store"></use></svg>
       <span>동네가게</span>
     </button>
+    <button type="button" class="nav-btn" data-view="chat">
+      <svg class="glyph"><use href="#glyph-message"></use></svg>
+      <span>채팅</span>
+      <span class="nav-badge hidden" id="navChatBadge">0</span>
+    </button>
     <button type="button" class="nav-btn" data-view="me">
       <svg class="glyph"><use href="#glyph-users"></use></svg>
       <span>내 활동</span>
@@ -1155,17 +1323,19 @@ html[data-theme="dark"] .free-toggle{color:#EBD3A1;}
 <script>
 "use strict";
 /* ==========================================================================
-   이웃마루 v2.0 — 라이브 (로컬 저장 기반 무료 안내 서비스)
-   · 사용자 데이터는 이 브라우저(localStorage)에만 저장 · 서버 전송 없음
+   이웃마루 v2.1 — 실시간 직거래·앱 내 1:1 채팅 (markri-hub-db Firestore · 무료 Spark)
+   · 이웃이 올린 나눔 글(iutmaru_items)은 모든 사용자 기기에 실시간(onSnapshot) 공유
+   · 1:1 채팅(iutmaru_chats/{roomId}/messages) · 신고(iutmaru_reports) · 익명 인증(UID)
+   · 인터넷이 없거나 규칙에 막히면 이 브라우저(localStorage)에 임시 저장하는 폴백 유지
    · 방문 통계는 공통 트래커(/shared/db-tracker.js)가 익명 페이지뷰·클릭만 집계
    · 기존 저장 키 호환: dn_item_<id> · dn_post_<id> · dn_fav_<id> · dn_plike_<id>
    ========================================================================== */
 const IUTMARU_CONFIG = Object.freeze({
   appName: "이웃마루",
   subtitle: "포항·경주 무료 직거래·동네생활",
-  version: "2.0.0",
-  mode: "local",                  // 'local' | 'remote_ready' (현재는 로컬 저장 전용)
-  networkEnabled: false,          // 어댑터는 외부로 데이터를 보내지 않습니다(통계는 공통 트래커가 별도 처리).
+  version: "2.1.0",
+  mode: "remote",                 // 'remote'(Firestore 실시간) | 'local'(오프라인 폴백)
+  networkEnabled: true,
   partners: Object.freeze({
     hub: "https://sangjun-park-psj.github.io/korea-free-hub/",
     barosookbak: "https://sangjun-park-psj.github.io/barosukbak/",
@@ -1174,13 +1344,18 @@ const IUTMARU_CONFIG = Object.freeze({
     machoBlog: "https://machomarine-pohang.blogspot.com/"
   }),
   firebase: Object.freeze({
-    enabled: false,               // 실서비스 전환 전에는 반드시 false 유지
-    projectId: null,              // 배포 후 별도 설정으로 주입 예정
-    collections: Object.freeze({ items: "items", posts: "posts", favs: "favs" })
-    /* 실서비스 전환 시 예시(현재 코드에서는 호출하지 않음):
-       import { getFirestore, collection, addDoc } from "firebase/firestore";
-       await addDoc(collection(getFirestore(app), IUTMARU_CONFIG.firebase.collections.items), obj);
-    */
+    enabled: true,
+    projectId: "markri-hub-db",
+    config: Object.freeze({
+      apiKey: "AIzaSyAljggJeRs5rlNJG4tdLkyNB9AiTsjt9qk",
+      authDomain: "markri-hub-db.firebaseapp.com",
+      projectId: "markri-hub-db",
+      storageBucket: "markri-hub-db.firebasestorage.app",
+      messagingSenderId: "1010722299907",
+      appId: "1:1010722299907:web:3312860585b38cb4ed6e36"
+    }),
+    sdk: "https://www.gstatic.com/firebasejs/10.14.1/",
+    collections: Object.freeze({ items: "iutmaru_items", chats: "iutmaru_chats", reports: "iutmaru_reports" })
   })
 });
 
@@ -1220,6 +1395,159 @@ const IutmaruStore = (() => {
     },
     push() { return { ok: true, skipped: true, reason: "로컬 저장 전용 — 서버 전송 없음" }; }
   };
+})();
+
+
+/* ==========================================================================
+   익명 신원(IutmaruID) · 실시간 저장소(IutmaruRemote)
+   · 브라우저마다 고유 익명 UID(localStorage + Firebase 익명 인증) · 닉네임 변경 가능
+   ========================================================================== */
+const IutmaruID = (() => {
+  const K_UID = "dn_uid", K_NICK = "dn_nick";
+  let uid = null, fbUid = null, nick = "이웃", settled = false;
+  let resolveReady;
+  const readyP = new Promise(r => { resolveReady = r; });
+  function initLocal() {
+    try {
+      uid = IutmaruStore.get(K_UID);
+      if (!uid) { uid = "loc_" + Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4); IutmaruStore.set(K_UID, uid); }
+      nick = IutmaruStore.get(K_NICK);
+      if (!nick) { nick = "이웃" + String(Math.floor(1000 + Math.random() * 9000)); IutmaruStore.set(K_NICK, nick); }
+    } catch (e) { if (!uid) uid = "loc_anon"; if (!nick) nick = "이웃"; }
+  }
+  function applyFirebaseUid(u) { if (!u) return; fbUid = u; uid = u; try { localStorage.setItem(K_UID, u); } catch (e) {} }
+  function authSettled(ok) { if (settled) return; settled = true; resolveReady(uid); }
+  function isSettled() { return settled; }
+  function ready() { return readyP; }
+  function isFirebase() { return !!fbUid; }
+  function nickname() { return nick || "이웃"; }
+  function setNick(v) { const n = String(v || "").trim().slice(0, 12); if (n) { nick = n; IutmaruStore.set(K_NICK, nick); } return nick; }
+  function uidShort() { return uid ? String(uid).slice(0, 10) : ""; }
+  return { initLocal, applyFirebaseUid, authSettled, isSettled, ready, isFirebase, nickname, setNick, uidShort, get uid() { return uid; } };
+})();
+
+function renderIdentity() {
+  const nick = IutmaruID.nickname();
+  const uid = IutmaruID.uid || "";
+  const av = document.getElementById("myAvatar"); if (av) av.textContent = nick.slice(0, 1);
+  const nl = document.getElementById("myNickLabel"); if (nl) nl.textContent = nick;
+  const ul = document.getElementById("myUidLabel");
+  if (ul) ul.textContent = "내 익명 ID: " + (uid ? (uid.length > 10 ? uid.slice(0, 10) + "…" : uid) : "준비 중") + " · 이 기기에 저장";
+  const fo = document.getElementById("fOwner"); if (fo) fo.placeholder = "예: " + nick + " (비우면 내 닉네임)";
+}
+
+const IutmaruRemote = (() => {
+  const C = IUTMARU_CONFIG.firebase;
+  const S = { fs: null, db: null, auth: null, app: null, authUid: null, online: false, itemsMap: new Map(), roomsMap: new Map(), unsubItems: null, unsubRooms: null, started: false };
+
+  function isReady() { return !!(S.db && S.fs && S.authUid); }
+  function fs() { return S.fs; }
+  function doc(col, id) { return S.fs.doc(S.db, C.collections[col], id); }
+  function items() { return Array.from(S.itemsMap.values()); }
+  function rooms() { return Array.from(S.roomsMap.values()); }
+  function patchItemLocal(id, patch) { const cur = S.itemsMap.get(id); if (cur) Object.assign(cur, patch); }
+
+  function normalizeItem(id, v) {
+    const raw = v && v.createdAt;
+    const ms = raw && typeof raw.toMillis === "function" ? raw.toMillis() : Date.now();
+    return Object.assign({}, v, { id: id, remote: true, custom: true, createdAt: ms, posted: relTime(ms), status: v.status || "거래중", kakaoLink: v.kakaoLink || "" });
+  }
+
+  function subscribeItems() {
+    const f = S.fs;
+    if (!S.db || S.unsubItems) return;
+    try {
+      const q = f.query(f.collection(S.db, C.collections.items), f.orderBy("createdAt", "desc"), f.limit(150));
+      S.unsubItems = f.onSnapshot(q, snap => {
+        S.online = true;
+        const next = new Map();
+        snap.forEach(d => next.set(d.id, normalizeItem(d.id, d.data())));
+        S.itemsMap = next;
+        setLiveStatus("live", next.size);
+        renderExplore(); renderLife(); renderMe(); refreshOpenDetailStatus();
+      }, err => { console.warn("iutmaru items snapshot", err); S.online = false; setLiveStatus("local"); });
+    } catch (e) { console.warn("subscribeItems", e); }
+  }
+
+  function subscribeRooms() {
+    const f = S.fs;
+    if (!S.db || !S.authUid || S.unsubRooms) return;
+    try {
+      const q = f.query(f.collection(S.db, C.collections.chats), f.where("participants", "array-contains", S.authUid));
+      S.unsubRooms = f.onSnapshot(q, snap => {
+        const next = new Map();
+        snap.forEach(d => next.set(d.id, Object.assign({}, d.data(), { id: d.id })));
+        S.roomsMap = next;
+        renderChatList(); updateChatBadge();
+      }, err => { console.warn("iutmaru rooms snapshot", err); });
+    } catch (e) { console.warn("subscribeRooms", e); }
+  }
+
+  async function init() {
+    setLiveStatus("connecting");
+    if (S.started) return; S.started = true;
+    let sdk = false;
+    try {
+      const base = C.sdk;
+      const appMod = await import(base + "firebase-app.js");
+      const fsMod = await import(base + "firebase-firestore.js");
+      const authMod = await import(base + "firebase-auth.js");
+      S.fs = fsMod;
+      S.app = (appMod.getApps && appMod.getApps().length) ? appMod.getApp() : appMod.initializeApp(C.config);
+      S.db = fsMod.getFirestore(S.app);
+      sdk = true;
+      try {
+        S.auth = authMod.getAuth(S.app);
+        const cred = await authMod.signInAnonymously(S.auth);
+        S.authUid = cred && cred.user ? cred.user.uid : null;
+      } catch (ae) { console.warn("iutmaru anonymous auth", ae); S.authUid = null; }
+      if (S.authUid) IutmaruID.applyFirebaseUid(S.authUid);
+      IutmaruID.authSettled(!!S.authUid);
+      subscribeItems();
+      subscribeRooms();
+    } catch (e) {
+      console.warn("iutmaru firebase sdk", e);
+      IutmaruID.authSettled(false);
+      setLiveStatus("local");
+    }
+    renderIdentity(); renderMe(); renderChatList();
+    if (!sdk) setLiveStatus("local");
+  }
+
+  async function addItem(p) {
+    if (!isReady()) throw new Error("not-ready");
+    const f = S.fs;
+    const data = {
+      title: String(p.title).slice(0, 60), cat: String(p.cat).slice(0, 20), hood: String(p.hood).slice(0, 30),
+      price: Number(p.price) || 0, condition: String(p.condition || "사용감 적음").slice(0, 20),
+      status: "거래중", desc: String(p.desc).slice(0, 1000),
+      tags: Array.isArray(p.tags) ? p.tags.slice(0, 10).map(t => String(t).slice(0, 20)) : [],
+      owner: String(p.owner || "동네 이웃").slice(0, 20), ownerUid: IutmaruID.uid, temp: 36.5, likes: 0, views: 1,
+      art: String(p.art || "ricecooker").slice(0, 20), kakaoLink: safeKakao(p.kakaoLink), custom: true,
+      createdAt: f.serverTimestamp(), updatedAt: f.serverTimestamp()
+    };
+    const ref = await f.addDoc(f.collection(S.db, C.collections.items), data);
+    return ref.id;
+  }
+  async function setStatus(id, status) {
+    if (!isReady()) throw new Error("not-ready");
+    await S.fs.updateDoc(doc("items", id), { status, updatedAt: S.fs.serverTimestamp() });
+  }
+  async function deleteItem(id) {
+    if (!isReady()) throw new Error("not-ready");
+    await S.fs.deleteDoc(doc("items", id));
+  }
+  async function addReport(p) {
+    if (!isReady()) throw new Error("not-ready");
+    const f = S.fs;
+    await f.addDoc(f.collection(S.db, C.collections.reports), {
+      itemId: String(p.itemId).slice(0, 80), itemTitle: String(p.itemTitle || "").slice(0, 80),
+      reason: String(p.reason).slice(0, 40), detail: String(p.detail || "").slice(0, 300),
+      reporterUid: IutmaruID.uid, createdAt: f.serverTimestamp()
+    });
+  }
+
+  return { init, isReady, fs, doc, items, rooms, patchItemLocal, addItem, setStatus, deleteItem, addReport };
 })();
 
 /* --------------------------------------------------------------------------
@@ -1482,6 +1810,45 @@ function seedOf(id) {
 }
 function tempClass(t) { return Number(t) >= 38 ? "" : "warm"; }
 
+/* ===== 2단계 공통 helpers ===== */
+function tsMs(v) { if (v == null) return Date.now(); if (typeof v.toMillis === "function") return v.toMillis(); if (typeof v === "number") return v; const t = Date.parse(v); return isNaN(t) ? Date.now() : t; }
+function tsMs0(v) { if (v == null) return 0; if (typeof v.toMillis === "function") return v.toMillis(); if (typeof v === "number") return v; const t = Date.parse(v); return isNaN(t) ? 0 : t; }
+function relTime(ms) {
+  const diff = Date.now() - Number(ms || 0);
+  if (!isFinite(diff) || diff < 60000) return "방금 전";
+  if (diff < 3600000) return Math.floor(diff / 60000) + "분 전";
+  if (diff < 86400000) return Math.floor(diff / 3600000) + "시간 전";
+  if (diff < 172800000) return "어제";
+  if (diff < 604800000) return Math.floor(diff / 86400000) + "일 전";
+  const d = new Date(Number(ms));
+  return (d.getMonth() + 1) + "." + d.getDate();
+}
+function postedOf(it) { return it && it.remote ? relTime(it.createdAt || Date.now()) : ((it && it.posted) || "방금 전"); }
+function isMine(it) { return !!(it && it.ownerUid && IutmaruID.uid && it.ownerUid === IutmaruID.uid); }
+function itemBadgeLabel(it) { if (it.id === "__preview__") return "미리보기"; if (it.remote) return isMine(it) ? "내가 올린 나눔" : "이웃 등록"; if (it.custom) return "내 글 · 오프라인"; return "예시 데이터"; }
+const STATUS_LIST = ["거래중", "예약중", "완료"];
+function statusClass(s) { return s === "완료" ? "st-done" : s === "예약중" ? "st-res" : "st-ing"; }
+function safeKakao(u) { const s = String(u || "").trim(); return /^https:\/\/open\.kakao\.com\/[A-Za-z0-9_\-/]+$/.test(s) ? s : ""; }
+const PHONE_RE = /(?:^|[^\d])(0\d{1,2})[-.\s]?(\d{3,4})[-.\s]?(\d{4})(?:$|[^\d])/;
+function hasPhone(s) { return PHONE_RE.test(String(s || "")); }
+function setLiveStatus(mode, count) {
+  const pill = document.getElementById("livePill");
+  const txt = document.getElementById("livePillText");
+  if (!pill || !txt) return;
+  if (mode === "live") { pill.classList.remove("off"); txt.textContent = `실시간 연결됨 · 이웃 글 ${Number(count) || 0}개 공유 중`; }
+  else if (mode === "local") { pill.classList.add("off"); txt.textContent = "오프라인 저장 모드 · 이 기기에만 저장돼요"; }
+  else { pill.classList.add("off"); txt.textContent = "실시간 연결 준비 중…"; }
+}
+function checkWritePhone() {
+  const w = document.getElementById("writePhoneWarn"); if (!w) return;
+  const v = (document.getElementById("fTitle").value || "") + " " + (document.getElementById("fDesc").value || "");
+  w.classList.toggle("show", hasPhone(v));
+}
+function checkChatPhone() {
+  const w = document.getElementById("chatPhoneWarn"); if (!w) return;
+  w.classList.toggle("show", hasPhone(document.getElementById("chatInput").value));
+}
+
 /* ===== 밝은 물건 일러스트 SVG ===== */
 function buildItemArt(key, seed, uid) {
   const s = typeof seed === "number" ? seed : 0;
@@ -1657,7 +2024,10 @@ const state = {
   postArt: "ricecooker",
   writePostOpen: false,
   pendingItemDelete: null,
-  pendingPostDelete: null
+  pendingPostDelete: null,
+  chatRoomId: null,
+  reportItemId: null,
+  reportReason: ""
 };
 const safetyState = [false, false, false, false];
 
@@ -1668,12 +2038,19 @@ function getFavSet() {
   keysWithPrefix(p).forEach(k => { if (IutmaruStore.get(k) === "1") s.add(k.slice(p.length)); });
   return s;
 }
-function getCustomItems() {
+function getLocalItems() {
   const list = [];
   keysWithPrefix(IutmaruStore.prefix.item).forEach(k => {
-    try { const o = JSON.parse(IutmaruStore.get(k)); if (o && o.id) list.push(o); } catch (e) {}
+    try { const o = JSON.parse(IutmaruStore.get(k)); if (o && o.id) { o.custom = true; o.localOnly = true; list.push(o); } } catch (e) {}
   });
   return list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+}
+function getRemoteItems() { return IutmaruRemote.items(); }
+function getCustomItems() {
+  const remoteMine = getRemoteItems().filter(x => x.ownerUid && x.ownerUid === IutmaruID.uid);
+  const local = getLocalItems();
+  const seen = new Set(remoteMine.map(x => x.id));
+  return [...remoteMine, ...local.filter(x => !seen.has(x.id))].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
 }
 function getCustomPosts() {
   const list = [];
@@ -1683,7 +2060,7 @@ function getCustomPosts() {
   return list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
 }
 function getPostLike(id) { return IutmaruStore.get(IutmaruStore.prefix.plike + id) === "1"; }
-function getAllItems() { return [...getCustomItems(), ...SAMPLE_ITEMS]; }
+function getAllItems() { return [...getRemoteItems(), ...getLocalItems(), ...SAMPLE_ITEMS]; }
 function getItemById(id) { return getAllItems().find(x => x.id === id) || null; }
 function getAllPosts() { return [...getCustomPosts(), ...SAMPLE_POSTS]; }
 function getPostById(id) { return getAllPosts().find(x => x.id === id) || null; }
@@ -1745,14 +2122,17 @@ function renderCatRail() {
 function itemCardHTML(it, favs) {
   const isFav = favs.has(it.id);
   const free = isFree(it);
-  const statusSuffix = it.status === "예약중" ? " · 예약중" : "";
+  const st = it.status || "거래중";
+  const statusChip = it.remote
+    ? `<span class="status-badge ${statusClass(st)}" style="margin-left:6px;vertical-align:middle;">${esc(st)}</span>`
+    : (it.status === "예약중" ? `<span class="status-badge st-res" style="margin-left:6px;vertical-align:middle;">예약중</span>` : "");
   return `
     <article class="dn-card" data-open="${esc(it.id)}">
       <div class="dn-art">
         ${buildItemArt(it.art || "ricecooker", seedOf(it.id), "c")}
         <span class="badge-cat">${esc(it.cat)}</span>
         ${free ? `<span class="badge-free">0원 나눔</span>` : ""}
-        <span class="sample-badge ${it.custom ? "custom" : ""}">${it.custom ? "직접 등록" : "예시 데이터"}</span>
+        <span class="sample-badge ${(it.custom || it.remote) ? "custom" : ""}">${itemBadgeLabel(it)}</span>
         <button type="button" class="fav-btn ${isFav ? "active" : ""}" data-fav="${esc(it.id)}" aria-label="찜하기">
           <svg class="glyph"><use href="#glyph-heart"></use></svg>
         </button>
@@ -1761,7 +2141,7 @@ function itemCardHTML(it, favs) {
         <h3 class="dn-title">${esc(it.title)}</h3>
         <p class="dn-desc">${esc(it.desc)}</p>
         <div class="dn-meta-row">
-          <span>${esc(it.hood)}</span><span class="dot">·</span><span>${esc(it.posted || "방금 전")}${statusSuffix}</span>
+          <span>${esc(it.hood)}</span><span class="dot">·</span><span>${esc(postedOf(it))}${statusChip}</span>
         </div>
         <div class="dn-foot">
           <span class="dn-price ${free ? "free" : ""}">${free ? "0원 나눔" : won(it.price)}</span>
@@ -1934,7 +2314,7 @@ function renderMe() {
         <div class="my-row" data-my-item-row="${esc(it.id)}">
           <div class="my-row-main" data-open="${esc(it.id)}">
             <p class="my-row-title">${esc(it.title)}</p>
-            <div class="my-row-meta">${esc(it.hood)} · ${isFree(it) ? "0원 나눔" : won(it.price)} · ${esc(it.posted || "방금 전")}</div>
+            <div class="my-row-meta">${esc(it.hood)} · ${isFree(it) ? "0원 나눔" : won(it.price)} · ${esc(postedOf(it))} · ${esc(it.status || "거래중")}</div>
           </div>
           ${confirming ? `
             <div class="inline-confirm">
@@ -1975,7 +2355,16 @@ function renderMe() {
   }
 }
 
-function deleteCustomItem(id) {
+async function deleteCustomItem(id) {
+  const cur = getItemById(id);
+  if (cur && cur.remote) {
+    try { await IutmaruRemote.deleteItem(id); }
+    catch (e) {
+      console.warn("deleteItem", e);
+      showToast(e && e.code === "permission-denied" ? "내가 올린 글만 삭제할 수 있어요" : "삭제하지 못했어요. 연결을 확인해 주세요");
+      return;
+    }
+  }
   IutmaruStore.remove(IutmaruStore.prefix.item + id);
   IutmaruStore.remove(IutmaruStore.prefix.fav + id);
   state.pendingItemDelete = null;
@@ -1992,6 +2381,306 @@ function deleteCustomPost(id) {
   renderLife();
   renderMe();
   showToast("동네생활 글을 삭제했어요");
+}
+
+/* ==========================================================================
+   앱 내 1:1 실시간 채팅 · 거래 상태 · 신고 (2단계)
+   ========================================================================== */
+const chat = { roomId: null, room: null, msgs: [], unsubRoom: null, unsubMsgs: null, lastSentAt: 0, readPending: 0 };
+const QUICK_BUYER = ["아직 거래 가능하신가요?", "오늘 오후 7시에 동네 편의점 앞에서 뵐 수 있을까요?", "내일 오전 10시쯤 가능해요", "가격 조정 가능할까요?", "잘 받았습니다. 감사합니다!"];
+const QUICK_OWNER = ["네, 아직 거래 가능해요!", "오늘 저녁 7시 이후에 편하게 오세요", "예약중으로 바꿨어요", "거래 완료 처리했어요. 감사합니다!"];
+
+function fmtClock(ms) {
+  try { return new Date(ms).toLocaleTimeString("ko-KR", { hour: "numeric", minute: "2-digit" }); }
+  catch (e) { return ""; }
+}
+function closeChatRoom() {
+  if (chat.unsubRoom) { try { chat.unsubRoom(); } catch (e) {} chat.unsubRoom = null; }
+  if (chat.unsubMsgs) { try { chat.unsubMsgs(); } catch (e) {} chat.unsubMsgs = null; }
+  chat.roomId = null; chat.room = null; chat.msgs = [];
+}
+function showChatList() {
+  closeChatRoom();
+  const lv = document.getElementById("chatListView");
+  const rv = document.getElementById("chatRoomView");
+  if (lv) lv.classList.remove("hidden");
+  if (rv) rv.classList.add("hidden");
+  renderChatList();
+}
+function renderChatList() {
+  const listEl = document.getElementById("chatRooms");
+  if (!listEl) return;
+  if (!IutmaruID.isFirebase() || !IutmaruRemote.isReady()) {
+    listEl.innerHTML = `<div class="empty-state" style="padding:26px 16px;"><h3 style="font-size:15px;">실시간 채팅 연결을 준비 중이에요</h3><p style="margin:0;">인터넷 연결이 확인되면 내 대화 목록이 여기에 나타나요.</p></div>`;
+    return;
+  }
+  const uid = IutmaruID.uid;
+  const rooms = IutmaruRemote.rooms().filter(r => Array.isArray(r.participants) && r.participants.indexOf(uid) >= 0);
+  rooms.sort((a, b) => tsMs0(b.lastAt || b.updatedAt || b.createdAt) - tsMs0(a.lastAt || a.updatedAt || a.createdAt));
+  if (!rooms.length) {
+    listEl.innerHTML = `<div class="empty-state" style="padding:26px 16px;"><h3 style="font-size:15px;">아직 대화가 없어요</h3><p style="margin:0;">마음에 드는 나눔 글에서 <strong>[앱 내 1:1 채팅 시작]</strong>을 누르면 이곳에 대화가 모여요.</p></div>`;
+    return;
+  }
+  listEl.innerHTML = rooms.map(r => {
+    const iAmOwner = r.itemOwnerUid === uid;
+    const other = iAmOwner ? (r.buyerNick || "이웃") : (r.ownerNick || r.itemOwnerName || "이웃");
+    const seen = tsMs0(r.lastRead && r.lastRead[uid]);
+    const lastMs = tsMs0(r.lastAt || r.updatedAt || r.createdAt);
+    const unread = r.lastSenderUid && r.lastSenderUid !== uid && lastMs > seen;
+    const preview = r.lastText ? ((r.lastSenderUid === uid ? "나: " : "") + r.lastText) : "아직 메시지가 없어요. 첫 인사를 건네 보세요.";
+    return `<button type="button" class="chat-row" data-open-room="${esc(r.id)}">
+      <span class="chat-thumb">${buildItemArt(r.itemArt || "ricecooker", seedOf(r.itemId || r.id), "t" + String(r.id).slice(-4))}</span>
+      <span class="chat-row-main">
+        <span class="chat-row-title">${esc(other)} · ${esc(r.itemTitle || "나눔")}</span>
+        <span class="chat-row-sub">${esc(preview)}</span>
+      </span>
+      <span class="chat-row-meta">
+        <span class="chat-row-time">${lastMs ? esc(relTime(lastMs)) : ""}</span>
+        ${unread ? `<span class="chat-unread">NEW</span>` : ""}
+      </span>
+    </button>`;
+  }).join("");
+}
+function updateChatBadge() {
+  const b = document.getElementById("navChatBadge");
+  if (!b) return;
+  const uid = IutmaruID.uid || "";
+  let n = 0;
+  IutmaruRemote.rooms().forEach(r => {
+    if (!Array.isArray(r.participants) || r.participants.indexOf(uid) < 0) return;
+    const seen = tsMs0(r.lastRead && r.lastRead[uid]);
+    const last = tsMs0(r.lastAt || r.updatedAt || r.createdAt);
+    if (r.lastSenderUid && r.lastSenderUid !== uid && last > seen) n++;
+  });
+  if (n > 0) { b.textContent = n > 9 ? "9+" : String(n); b.classList.remove("hidden"); }
+  else b.classList.add("hidden");
+}
+function openChatRoom(roomId) {
+  if (!roomId || !IutmaruRemote.isReady()) { showToast("실시간 채팅 연결을 준비 중이에요"); return; }
+  closeChatRoom();
+  chat.roomId = roomId;
+  document.getElementById("chatListView").classList.add("hidden");
+  document.getElementById("chatRoomView").classList.remove("hidden");
+  document.getElementById("chatMsgs").innerHTML = `<div class="muted-note" style="padding:8px;">대화를 불러오는 중…</div>`;
+  document.getElementById("chatRoomTitle").textContent = "대화";
+  document.getElementById("chatRoomSub").textContent = "";
+  document.getElementById("chatRoomKakao").classList.add("hidden");
+  document.getElementById("chatInput").value = "";
+  document.getElementById("chatPhoneWarn").classList.remove("show");
+  const fs = IutmaruRemote.fs();
+  const ref = IutmaruRemote.doc("chats", roomId);
+  chat.unsubRoom = fs.onSnapshot(ref, snap => {
+    if (!snap.exists()) { document.getElementById("chatRoomTitle").textContent = "대화를 찾을 수 없어요"; return; }
+    chat.room = Object.assign({}, snap.data(), { id: snap.id });
+    renderChatRoomHead();
+    renderChatMsgs();
+    markRoomRead();
+  }, err => { console.warn("room snapshot", err); });
+  const mq = fs.query(fs.collection(ref, "messages"), fs.orderBy("createdAt", "asc"), fs.limit(200));
+  chat.unsubMsgs = fs.onSnapshot(mq, snap => {
+    chat.msgs = snap.docs.map(d => { const v = d.data(); return Object.assign({ id: d.id }, v, { createdAtMs: tsMs(v.createdAt) }); });
+    renderChatMsgs();
+    markRoomRead();
+  }, err => { console.warn("messages snapshot", err); });
+}
+function renderChatRoomHead() {
+  const r = chat.room;
+  if (!r) return;
+  const uid = IutmaruID.uid;
+  const iAmOwner = r.itemOwnerUid === uid;
+  const other = iAmOwner ? (r.buyerNick || "이웃") : (r.ownerNick || r.itemOwnerName || "이웃");
+  document.getElementById("chatRoomTitle").textContent = `${other} · ${r.itemTitle || "나눔"}`;
+  document.getElementById("chatRoomSub").textContent = `${iAmOwner ? "내가 올린 나눔 · 구매 희망 이웃" : "이웃이 올린 나눔"} · ${r.itemHood || ""} · 밝은 공공장소에서 만나세요`;
+  const k = document.getElementById("chatRoomKakao");
+  const item = getItemById(r.itemId);
+  const link = safeKakao(item && item.kakaoLink);
+  if (link) { k.href = link; k.classList.remove("hidden"); } else { k.classList.add("hidden"); k.removeAttribute("href"); }
+  const quick = document.getElementById("chatQuick");
+  const list = iAmOwner ? QUICK_OWNER : QUICK_BUYER;
+  quick.innerHTML = list.map(t => `<button type="button" data-quick-text="${esc(t)}">${esc(t)}</button>`).join("");
+}
+function renderChatMsgs() {
+  const box = document.getElementById("chatMsgs");
+  if (!box) return;
+  const uid = IutmaruID.uid;
+  const r = chat.room || {};
+  const otherUid = r.itemOwnerUid === uid ? r.buyerUid : r.itemOwnerUid;
+  const otherReadMs = tsMs0(r.lastRead && otherUid ? r.lastRead[otherUid] : null);
+  if (!chat.msgs.length) {
+    box.innerHTML = `<div class="muted-note" style="padding:10px 4px;text-align:center;">아직 메시지가 없어요. 아래 빠른 문구로 첫 인사를 건네 보세요.</div>`;
+    return;
+  }
+  box.textContent = "";
+  chat.msgs.forEach(m => {
+    const mine = m.senderUid === uid;
+    const line = document.createElement("div");
+    line.className = "msg-line " + (mine ? "me" : "other");
+    const b = document.createElement("div");
+    b.className = "msg-bubble";
+    b.textContent = m.text || "";
+    const meta = document.createElement("div");
+    meta.className = "msg-meta";
+    const t = m.createdAtMs ? fmtClock(m.createdAtMs) : "";
+    let readTxt = "";
+    if (mine) readTxt = otherReadMs && otherReadMs >= m.createdAtMs ? " · 읽음" : " · 전달됨";
+    meta.textContent = `${mine ? "나" : (m.senderName || "이웃")} · ${t}${readTxt}`;
+    line.appendChild(b);
+    line.appendChild(meta);
+    box.appendChild(line);
+  });
+  box.scrollTop = box.scrollHeight;
+}
+function markRoomRead() {
+  const r = chat.room;
+  if (!r || !chat.msgs.length) return;
+  const uid = IutmaruID.uid;
+  const last = chat.msgs[chat.msgs.length - 1];
+  if (!last || last.senderUid === uid) return;
+  const seen = tsMs0(r.lastRead && r.lastRead[uid]);
+  const lastMs = last.createdAtMs || Date.now();
+  if (seen >= lastMs) return;
+  if (chat.readPending && Date.now() - chat.readPending < 1200) return;
+  chat.readPending = Date.now();
+  try {
+    const fs = IutmaruRemote.fs();
+    fs.updateDoc(IutmaruRemote.doc("chats", r.id), new fs.FieldPath("lastRead", uid), fs.serverTimestamp()).catch(e => console.warn("markRead", e));
+  } catch (e) { console.warn("markRead", e); }
+}
+function autoGrowChatInput() {
+  const inp = document.getElementById("chatInput");
+  if (!inp) return;
+  inp.style.height = "auto";
+  inp.style.height = Math.min(inp.scrollHeight, 110) + "px";
+}
+function applyQuickPhrase(text) {
+  const inp = document.getElementById("chatInput");
+  if (!inp) return;
+  const cur = inp.value.trim();
+  inp.value = cur ? cur + " " + text : text;
+  inp.focus();
+  autoGrowChatInput();
+  checkChatPhone();
+}
+async function sendChatMessage() {
+  const input = document.getElementById("chatInput");
+  const text = input.value.trim();
+  if (!text) { showToast("보낼 메시지를 입력해 주세요"); return; }
+  if (!chat.roomId || !chat.room) { showToast("대화를 여는 중이에요. 잠시 후 다시 시도해 주세요"); return; }
+  const now = Date.now();
+  if (now - chat.lastSentAt < 1200) { showToast("연속 도배는 잠시 쉬어 주세요. 1초 뒤 다시 보낼 수 있어요"); return; }
+  if (text.length > 500) { showToast("메시지는 500자까지 보낼 수 있어요"); return; }
+  chat.lastSentAt = now;
+  const uid = IutmaruID.uid;
+  const fs = IutmaruRemote.fs();
+  const roomRef = IutmaruRemote.doc("chats", chat.roomId);
+  input.value = "";
+  autoGrowChatInput();
+  document.getElementById("chatPhoneWarn").classList.remove("show");
+  try {
+    await fs.addDoc(fs.collection(roomRef, "messages"), { senderUid: uid, senderName: IutmaruID.nickname(), text, type: "text", createdAt: fs.serverTimestamp() });
+    fs.updateDoc(roomRef, { lastText: text.slice(0, 120), lastSenderUid: uid, lastAt: fs.serverTimestamp(), updatedAt: fs.serverTimestamp() }).catch(e => console.warn("room touch", e));
+  } catch (e) {
+    console.warn("send", e);
+    if (!input.value.trim()) { input.value = text; autoGrowChatInput(); checkChatPhone(); }
+    showToast(e && e.code === "permission-denied" ? "메시지를 보낼 권한이 없어요. 이 대화의 참여자인지 확인해 주세요" : "메시지를 보내지 못했어요. 연결을 확인해 주세요");
+  }
+}
+async function startChatWith(itemId) {
+  const it = getItemById(itemId);
+  if (!it) return;
+  if (!it.remote) { showToast(it.custom ? "오프라인에 저장된 글은 아직 서버에 공유되지 않았어요" : "예시 데이터에는 1:1 채팅을 시작할 수 없어요"); return; }
+  await IutmaruID.ready();
+  if (!IutmaruRemote.isReady()) { showToast("지금은 실시간 연결이 안 돼 채팅을 시작할 수 없어요. 잠시 후 다시 시도해 주세요"); return; }
+  const uid = IutmaruID.uid;
+  if (it.ownerUid === uid) { switchView("chat"); return; }
+  const roomId = it.id + "__" + uid;
+  try {
+    const fs = IutmaruRemote.fs();
+    const ref = IutmaruRemote.doc("chats", roomId);
+    let exists = false;
+    try { const snap = await fs.getDoc(ref); exists = snap.exists(); }
+    catch (ge) { if (ge && ge.code === "permission-denied") { exists = false; } else { throw ge; } }
+    if (!exists) {
+      try { await fs.setDoc(ref, {
+        itemId: it.id, itemTitle: it.title, itemHood: it.hood, itemArt: it.art || "ricecooker", itemPrice: Number(it.price) || 0,
+        itemOwnerUid: it.ownerUid, itemOwnerName: it.owner || "동네 이웃", ownerNick: it.owner || "동네 이웃",
+        buyerUid: uid, buyerNick: IutmaruID.nickname(), participants: [it.ownerUid, uid],
+        lastText: "", lastSenderUid: "", lastAt: fs.serverTimestamp(),
+        createdAt: fs.serverTimestamp(), updatedAt: fs.serverTimestamp()
+      }); } catch (se) { if (!(se && se.code === "already-exists")) throw se; }
+    }
+    closeModal();
+    switchView("chat");
+    openChatRoom(roomId);
+  } catch (e) {
+    console.warn("startChat", e);
+    showToast(e && e.code === "permission-denied" ? "채팅방을 만들 권한이 없어요. 잠시 후 다시 시도해 주세요" : "채팅방을 열지 못했어요. 잠시 후 다시 시도해 주세요");
+  }
+}
+async function changeItemStatus(status) {
+  if (STATUS_LIST.indexOf(status) < 0 || !state.modalId) return;
+  const it = getItemById(state.modalId);
+  if (!it || !isMine(it)) { showToast("내가 올린 글만 상태를 바꿀 수 있어요"); return; }
+  if (it.remote) {
+    try { await IutmaruRemote.setStatus(it.id, status); }
+    catch (e) {
+      console.warn("setStatus", e);
+      showToast(e && e.code === "permission-denied" ? "내가 올린 글만 상태를 바꿀 수 있어요" : "상태를 바꾸지 못했어요. 연결을 확인해 주세요");
+      return;
+    }
+    IutmaruRemote.patchItemLocal(it.id, { status });
+  } else {
+    it.status = status;
+    try { IutmaruStore.set(IutmaruStore.prefix.item + it.id, JSON.stringify(it)); } catch (e) {}
+  }
+  refreshOpenDetailStatus();
+  renderExplore(); renderMe();
+  showToast(`거래 상태를 '${status}'(으)로 바꿨어요`);
+}
+async function saveNick() {
+  const inp = document.getElementById("nickInput");
+  const v = (inp.value || "").trim();
+  if (v.length < 2 || v.length > 12) { showToast("닉네임은 2~12자로 입력해 주세요"); return; }
+  IutmaruID.setNick(v);
+  inp.value = "";
+  renderIdentity(); renderMe();
+  showToast(`닉네임을 '${IutmaruID.nickname()}'(으)로 바꿨어요`);
+}
+
+const REPORT_REASONS = ["사기·선입금 요구", "허위·과장된 물건 정보", "욕설·불쾌한 대화", "개인정보(전화번호) 노출", "판매 금지 물건", "기타"];
+function openReport() {
+  const it = state.modalId ? getItemById(state.modalId) : null;
+  if (!it) return;
+  state.reportItemId = it.id;
+  state.reportReason = "";
+  document.getElementById("reportTarget").textContent = `대상: ${it.title} (${it.hood})`;
+  document.getElementById("reportReasons").innerHTML = REPORT_REASONS.map(r => `<button type="button" data-report-reason="${esc(r)}">${esc(r)}</button>`).join("");
+  document.getElementById("reportDetail").value = "";
+  document.getElementById("reportOverlay").classList.add("open");
+}
+function closeReport() {
+  document.getElementById("reportOverlay").classList.remove("open");
+}
+function getLocalReports() { try { return JSON.parse(localStorage.getItem("dn_reports") || "[]"); } catch (e) { return []; } }
+async function submitReport() {
+  const it = state.reportItemId ? getItemById(state.reportItemId) : null;
+  if (!it) return;
+  if (!state.reportReason) { showToast("신고 사유를 선택해 주세요"); return; }
+  const detail = document.getElementById("reportDetail").value.trim().slice(0, 300);
+  await IutmaruID.ready();
+  const payload = { itemId: it.id, itemTitle: String(it.title || "").slice(0, 80), reason: state.reportReason, detail: detail, reporterUid: IutmaruID.uid };
+  let ok = false;
+  if (IutmaruRemote.isReady()) {
+    try { await IutmaruRemote.addReport(payload); ok = true; }
+    catch (e) { console.warn("report", e); }
+  }
+  if (!ok) {
+    const local = getLocalReports();
+    local.push(Object.assign({ localOnly: true, createdAt: Date.now() }, payload));
+    try { localStorage.setItem("dn_reports", JSON.stringify(local.slice(-20))); } catch (e) {}
+  }
+  closeReport();
+  showToast(ok ? "신고가 접수되었어요. 운영자가 확인할게요" : "지금은 접수 서버에 연결하지 못해 이 기기에 저장했어요. 공식 블로그(machomarine-pohang.blogspot.com)로도 알려 주세요");
 }
 
 /* ===== 물건 상세 모달 ===== */
@@ -2027,8 +2716,8 @@ function openDetail(id) {
   svgEl.classList.add("art-svg");
   box.insertBefore(svgEl, box.firstChild);
   const badge = document.getElementById("modalArtBadge");
-  badge.textContent = it.custom ? "직접 등록한 나눔" : "예시 데이터";
-  badge.className = "sample-badge " + (it.custom ? "custom" : "");
+  badge.textContent = it.remote ? itemBadgeLabel(it) : (it.custom ? "직접 등록한 나눔" : "예시 데이터");
+  badge.className = "sample-badge " + ((it.custom || it.remote) ? "custom" : "");
 
   document.getElementById("modalCat").textContent = `${it.cat} · ${it.hood} · ${it.status || "나눔중"}`;
   document.getElementById("modalTitle").textContent = it.title;
@@ -2041,7 +2730,7 @@ function openDetail(id) {
     <div class="info-row"><span class="info-label">물건 상태</span><span>${esc(it.condition || "사용감 적음")}</span></div>
     <div class="info-row"><span class="info-label">동네</span><span>${esc(it.hood)}</span></div>
     <div class="info-row"><span class="info-label">조회·찜</span><span>조회 ${Number(it.views) || 0} · 찜 ${Number(it.likes) || 0}</span></div>
-    <div class="info-row"><span class="info-label">등록</span><span>${esc(it.posted || "방금 전")}${it.custom ? "" : " (예시 데이터)"}</span></div>`;
+    <div class="info-row"><span class="info-label">등록</span><span>${esc(postedOf(it))}${(it.remote || it.custom) ? "" : " (예시 데이터)"}</span></div>`;
   document.getElementById("modalTags").innerHTML = (it.tags || []).map(t => `<span class="mini-tag">#${esc(t)}</span>`).join("");
 
   const t = Number(it.temp || 36.5);
@@ -2056,10 +2745,48 @@ function openDetail(id) {
 
   document.getElementById("msgTone").value = state.msgTone;
   document.getElementById("modalMsg").textContent = buildMessage(it);
-  document.getElementById("customDeleteArea").classList.toggle("hidden", !it.custom);
+  document.getElementById("customDeleteArea").classList.toggle("hidden", !(isMine(it) && (it.remote || it.custom)));
   document.getElementById("deleteConfirmRow").classList.add("hidden");
+  bindDetailTradeArea(it);
   updateModalFav(id);
   document.getElementById("detailOverlay").classList.add("open");
+}
+function bindDetailTradeArea(it) {
+  const mine = isMine(it);
+  const st = it.status || "거래중";
+  const badge = document.getElementById("modalStatusBadge");
+  badge.textContent = (it.remote || it.custom) ? st : (it.status || "나눔중");
+  badge.className = "status-badge " + statusClass(st);
+  const pick = document.getElementById("modalStatusPick");
+  const canPick = mine && !!(it.remote || it.custom);
+  pick.classList.toggle("hidden", !canPick);
+  pick.querySelectorAll("[data-set-status]").forEach(b => b.classList.toggle("active", b.dataset.setStatus === st));
+  document.getElementById("modalStatusHint").textContent = canPick
+    ? "내가 올린 글이에요 · 눌러서 원탭 변경"
+    : (it.remote ? "이웃이 올린 나눔 · 거래 상태" : "예시 데이터");
+
+  const startBtn = document.getElementById("startChatBtn");
+  const kakaoBtn = document.getElementById("kakaoChatBtn");
+  const ownerNote = document.getElementById("modalOwnerChatNote");
+  const ownerBtn = document.getElementById("ownerOpenChatBtn");
+  const sampleNote = document.getElementById("modalSampleNote");
+  const reportBtn = document.getElementById("reportBtn");
+  const link = safeKakao(it.kakaoLink);
+
+  startBtn.classList.toggle("hidden", !it.remote || mine);
+  startBtn.disabled = !IutmaruRemote.isReady();
+  ownerNote.classList.toggle("hidden", !(it.remote && mine));
+  ownerNote.textContent = "내가 올린 나눔이에요. 이웃이 보낸 1:1 채팅은 [채팅] 탭에서 확인할 수 있어요.";
+  ownerBtn.classList.toggle("hidden", !(it.remote && mine));
+  sampleNote.classList.toggle("hidden", !!(it.remote || it.custom));
+  if (link && !mine) { kakaoBtn.href = link; kakaoBtn.classList.remove("hidden"); }
+  else { kakaoBtn.classList.add("hidden"); kakaoBtn.removeAttribute("href"); }
+  reportBtn.classList.toggle("hidden", !(it.remote && !mine));
+}
+function refreshOpenDetailStatus() {
+  if (!state.modalId || !document.getElementById("detailOverlay").classList.contains("open")) return;
+  const it = getItemById(state.modalId);
+  if (it) bindDetailTradeArea(it);
 }
 function closeModal() {
   document.getElementById("detailOverlay").classList.remove("open");
@@ -2206,6 +2933,8 @@ function switchView(v) {
   if (v === "life") { renderPostCatRail(); renderLife(); }
   if (v === "shop") renderShops();
   if (v === "me") { renderArtPicker(); renderPostPreview(); renderMe(); }
+  if (v === "chat") { renderIdentity(); renderChatList(); }
+  else if (chat.roomId) showChatList();
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
@@ -2255,6 +2984,18 @@ document.getElementById("qInput").addEventListener("input", e => { state.query =
 document.getElementById("sortSelect").addEventListener("change", e => { state.sort = e.target.value; renderExplore(); });
 
 document.body.addEventListener("click", e => {
+  const openRoom = e.target.closest("[data-open-room]");
+  if (openRoom) { openChatRoom(openRoom.dataset.openRoom); return; }
+  const quickBtn = e.target.closest("[data-quick-text]");
+  if (quickBtn) { applyQuickPhrase(quickBtn.dataset.quickText); return; }
+  const setStBtn = e.target.closest("[data-set-status]");
+  if (setStBtn) { changeItemStatus(setStBtn.dataset.setStatus); return; }
+  const repReasonBtn = e.target.closest("[data-report-reason]");
+  if (repReasonBtn) {
+    state.reportReason = repReasonBtn.dataset.reportReason;
+    document.querySelectorAll("[data-report-reason]").forEach(b => b.classList.toggle("active", b === repReasonBtn));
+    return;
+  }
   const safetyBtn = e.target.closest("[data-safety]");
   if (safetyBtn) { toggleSafety(Number(safetyBtn.dataset.safety)); return; }
   const gotoShop = e.target.closest("[data-goto-shop]");
@@ -2325,7 +3066,8 @@ document.getElementById("deleteCancelBtn").addEventListener("click", () => {
   document.getElementById("deleteConfirmRow").classList.add("hidden");
 });
 document.getElementById("deleteYesBtn").addEventListener("click", () => {
-  if (state.modalId && getItemById(state.modalId) && getItemById(state.modalId).custom) deleteCustomItem(state.modalId);
+  const cur = state.modalId ? getItemById(state.modalId) : null;
+  if (cur && isMine(cur)) deleteCustomItem(state.modalId);
 });
 
 /* post modal controls */
@@ -2412,44 +3154,72 @@ document.getElementById("submitPostBtn").addEventListener("click", () => {
 });
 document.getElementById("fFree").addEventListener("change", syncFreeToggle);
 
-document.getElementById("postForm").addEventListener("submit", e => {
+document.getElementById("postForm").addEventListener("submit", async e => {
   e.preventDefault();
   const title = document.getElementById("fTitle").value.trim();
   const desc = document.getElementById("fDesc").value.trim();
   if (!title || !desc) { showToast("물건 이름과 설명을 입력해 주세요"); return; }
-  const free = document.getElementById("fFree").checked;
-  const price = free ? 0 : Math.max(0, Number(document.getElementById("fPrice").value) || 0);
-  const id = "u" + Date.now();
-  const it = {
-    id,
-    title,
-    cat: document.getElementById("fCat").value,
-    hood: document.getElementById("fHood").value,
-    price,
-    condition: document.getElementById("fCondition").value,
-    status: "나눔중",
-    desc,
-    tags: document.getElementById("fTags").value.split(",").map(s => s.trim()).filter(Boolean),
-    owner: document.getElementById("fOwner").value.trim() || "동네 이웃",
-    temp: 36.5, likes: 0, views: 1, posted: "방금 전",
-    art: state.postArt, custom: true, createdAt: Date.now()
-  };
-  IutmaruStore.saveItem(it);
-  state.hood = "전체";
-  state.cat = "전체";
-  state.query = "";
-  state.sort = "latest";
-  document.getElementById("qInput").value = "";
-  document.getElementById("sortSelect").value = "latest";
-  renderHoodRails();
-  renderCatRail();
-  document.getElementById("postForm").reset();
-  document.getElementById("fPrice").value = "0";
-  syncFreeToggle();
-  renderExplore();
-  renderMe();
-  switchView("home");
-  showToast(`"${title}" 나눔을 올렸어요!`);
+  const kakaoRaw = document.getElementById("fKakao").value.trim();
+  let kakaoLink = "";
+  if (kakaoRaw) {
+    if (!/^https:\/\/open\.kakao\.com\/[A-Za-z0-9_\-/]+$/.test(kakaoRaw)) {
+      showToast("오픈채팅 주소는 https://open.kakao.com/... 형식만 등록할 수 있어요");
+      document.getElementById("fKakao").focus();
+      return;
+    }
+    kakaoLink = kakaoRaw;
+  }
+  const submitBtn = e.target.querySelector("button[type=submit]");
+  if (submitBtn) submitBtn.disabled = true;
+  try {
+    const free = document.getElementById("fFree").checked;
+    const price = free ? 0 : Math.max(0, Number(document.getElementById("fPrice").value) || 0);
+    const uid = await IutmaruID.ready();
+    const nick = IutmaruID.nickname();
+    const base = {
+      title,
+      cat: document.getElementById("fCat").value,
+      hood: document.getElementById("fHood").value,
+      price,
+      condition: document.getElementById("fCondition").value,
+      status: "거래중",
+      desc,
+      tags: document.getElementById("fTags").value.split(",").map(s => s.trim()).filter(Boolean),
+      owner: document.getElementById("fOwner").value.trim() || nick,
+      temp: 36.5, likes: 0, views: 1,
+      art: state.postArt, kakaoLink
+    };
+    let savedRemote = false;
+    if (IutmaruRemote.isReady()) {
+      try { await IutmaruRemote.addItem(base); savedRemote = true; }
+      catch (err) {
+        console.warn("addItem", err);
+        showToast(err && err.code === "permission-denied" ? "서버에 올릴 권한이 없어 이 기기에만 저장했어요" : "서버 연결이 원활하지 않아 이 기기에 임시 저장했어요");
+      }
+    }
+    if (!savedRemote) {
+      const id = "u" + Date.now();
+      IutmaruStore.saveItem(Object.assign({ id, custom: true, ownerUid: uid, posted: "방금 전", createdAt: Date.now() }, base));
+    }
+    state.hood = "전체";
+    state.cat = "전체";
+    state.query = "";
+    state.sort = "latest";
+    document.getElementById("qInput").value = "";
+    document.getElementById("sortSelect").value = "latest";
+    renderHoodRails();
+    renderCatRail();
+    document.getElementById("postForm").reset();
+    document.getElementById("fPrice").value = "0";
+    syncFreeToggle();
+    document.getElementById("writePhoneWarn").classList.remove("show");
+    renderExplore();
+    renderMe();
+    switchView("home");
+    showToast(savedRemote ? `"${title}" 나눔을 올렸어요! 이웃에게 실시간으로 보여요` : `"${title}" 나눔을 이 기기에 저장했어요 (오프라인)`);
+  } finally {
+    if (submitBtn) submitBtn.disabled = false;
+  }
 });
 
 /* share */
@@ -2475,6 +3245,23 @@ async function shareApp() {
 document.getElementById("shareAppBtn").addEventListener("click", shareApp);
 document.getElementById("shareAppBtn2").addEventListener("click", shareApp);
 
+/* 2단계: 채팅·신고·거래 상태·닉네임·전화번호 안내 */
+document.getElementById("reportBtn").addEventListener("click", openReport);
+document.getElementById("reportCancelBtn").addEventListener("click", closeReport);
+document.getElementById("reportSubmitBtn").addEventListener("click", submitReport);
+document.getElementById("reportOverlay").addEventListener("click", e => { if (e.target.id === "reportOverlay") closeReport(); });
+document.getElementById("startChatBtn").addEventListener("click", () => { if (state.modalId) startChatWith(state.modalId); });
+document.getElementById("ownerOpenChatBtn").addEventListener("click", () => { closeModal(); switchView("chat"); });
+document.getElementById("chatBackBtn").addEventListener("click", showChatList);
+document.getElementById("chatSendBtn").addEventListener("click", sendChatMessage);
+document.getElementById("nickSaveBtn").addEventListener("click", saveNick);
+document.getElementById("chatInput").addEventListener("input", () => { autoGrowChatInput(); checkChatPhone(); });
+document.getElementById("chatInput").addEventListener("keydown", e => {
+  if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); sendChatMessage(); }
+});
+["fTitle", "fDesc"].forEach(id => { const el = document.getElementById(id); if (el) el.addEventListener("input", checkWritePhone); });
+checkWritePhone();
+
 /* PWA 설치 버튼 */
 document.getElementById("pwaInstallBtn").addEventListener("click", openInstallGuide);
 document.getElementById("closeInstallBtn").addEventListener("click", closeInstallGuide);
@@ -2487,6 +3274,7 @@ document.addEventListener("keydown", e => {
   if (document.getElementById("postOverlay").classList.contains("open")) closePostModal();
   if (document.getElementById("shopOverlay").classList.contains("open")) closeShopModal();
   if (document.getElementById("installOverlay").classList.contains("open")) closeInstallGuide();
+  if (document.getElementById("reportOverlay").classList.contains("open")) closeReport();
 });
 
 /* ===== 시작 ===== */
@@ -2502,6 +3290,7 @@ document.addEventListener("keydown", e => {
   document.getElementById("pHood").value = "포항 흥해읍";
 })();
 initTheme();
+IutmaruID.initLocal();
 renderHoodRails();
 renderCatRail();
 renderPostCatRail();
@@ -2512,6 +3301,10 @@ renderShops();
 renderArtPicker();
 syncFreeToggle();
 renderMe();
+renderIdentity();
+renderChatList();
+setTimeout(() => { if (!IutmaruID.isSettled()) IutmaruID.authSettled(false); }, 9000);
+IutmaruRemote.init().catch(err => { console.warn("realtime boot", err); IutmaruID.authSettled(false); setLiveStatus("local"); });
 </script>
 <script src="/shared/db-tracker.js" defer data-site="iutmaru"></script>
 <script>
