@@ -3,7 +3,7 @@
    - 정적 자산(아이콘·매니페스트): 캐시 우선 + 백그라운드 갱신
    - /iutmaru/ 범위 밖(/shared/db-tracker.js 등)·외부 도메인(Firebase·gstatic)은 가로채지 않는다
 */
-const VERSION = 'iutmaru-v2.1.0';
+const VERSION = 'iutmaru-v2.2.0';
 const SHELL_CACHE = VERSION + '-shell';
 const ASSET_CACHE = VERSION + '-assets';
 const SCOPE_PATH = '/iutmaru/';

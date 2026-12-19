@@ -14,10 +14,10 @@
 <meta property="og:title" content="이웃마루 · 포항·경주 무료 직거래·동네생활">
 <meta property="og:url" content="https://sangjun-park-psj.github.io/iutmaru/">
 <meta property="og:image" content="https://sangjun-park-psj.github.io/iutmaru/icon-512.png">
-<meta property="og:description" content="걸어서 10분, 같은 동네 이웃과 나누는 0원 직거래! 포항·경주 51개 전 읍·면·동 중고·나눔, 동네생활, 동네가게를 한곳에서. 이웃마루 v2.0.">
+<meta property="og:description" content="걸어서 10분, 같은 동네 이웃과 나누는 0원 직거래! 포항·경주 51개 전 읍·면·동 중고·나눔, 동네생활, 동네가게를 한곳에서. 이웃마루 v2.2.">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="이웃마루 · 포항·경주 무료 직거래·동네생활">
-<meta name="twitter:description" content="포항·경주 우리 동네 이웃과 나누는 0원 직거래·동네생활 플랫폼. 이웃마루 v2.0.">
+<meta name="twitter:description" content="포항·경주 우리 동네 이웃과 나누는 0원 직거래·동네생활 플랫폼. 이웃마루 v2.2.">
 <meta name="application-name" content="이웃마루">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="이웃마루">
@@ -31,7 +31,7 @@
 </script>
 <style>
 /* ==========================================================================
-   이웃마루 v2.1 — 라이브 (실시간 글 공유 · 앱 내 1:1 채팅)
+   이웃마루 v2.2 — 라이브 (실시간 글 공유 · 1:1 채팅 · 실물 사진 갤러리)
    따뜻한 오렌지 + 크림 화이트 + 신뢰 틸 · 한 단계 세련된 동네 커뮤니티
    ========================================================================== */
 :root{
@@ -560,6 +560,61 @@ html[data-theme="dark"] .msg-line.me .msg-bubble{color:#FFFFFF;}
   html{scroll-behavior:auto;}
   *{transition:none !important;}
 }
+
+/* ===== v2.2: 실물 사진 첨부 · 자동 압축 · 갤러리 · 라이트박스 ===== */
+.photo-field{position:relative;}
+.photo-field input[type="file"]{position:absolute;left:0;top:34px;width:1px;height:1px;opacity:0;overflow:hidden;clip:rect(0 0 0 0);}
+.photo-add{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border:1.5px dashed var(--line-strong);border-radius:14px;background:var(--surface-2);color:var(--ink-2);font-size:13.5px;font-weight:800;cursor:pointer;transition:border-color .15s ease,background .15s ease;text-align:center;padding:8px 12px;}
+.photo-add:hover{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-strong);}
+.photo-add .glyph{color:var(--accent);}
+.photo-preview{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:9px;}
+.photo-preview:empty{display:none;}
+.photo-thumb{position:relative;aspect-ratio:1 / 1;border-radius:12px;overflow:hidden;border:1.5px solid var(--line-strong);background:var(--bg-2);}
+.photo-thumb[data-photo-main]{cursor:pointer;}
+.photo-thumb[data-photo-main]:hover{border-color:var(--accent);}
+.photo-thumb.is-main{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft);}
+.photo-thumb img{width:100%;height:100%;object-fit:cover;display:block;}
+.photo-thumb .ph-main{position:absolute;left:5px;top:5px;font-size:9.5px;font-weight:800;background:var(--accent);color:#FFFFFF;border-radius:999px;padding:2px 6px;letter-spacing:-.01em;border:none;line-height:1.4;}
+.photo-thumb .ph-del{position:absolute;right:4px;top:4px;width:24px;height:24px;border-radius:50%;border:none;background:rgba(36,24,17,.72);color:#FFFFFF;font-size:14px;font-weight:800;display:flex;align-items:center;justify-content:center;line-height:1;padding:0;}
+.photo-thumb .ph-size{position:absolute;left:0;right:0;bottom:0;padding:12px 5px 3px;font-size:9.5px;font-weight:700;color:#FFFFFF;background:linear-gradient(180deg,transparent,rgba(0,0,0,.62));text-align:center;}
+.photo-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:7px;}
+.photo-meta:empty{display:none;}
+.photo-meta .pm-chip{font-size:11px;font-weight:800;color:var(--teal-strong);background:var(--teal-soft);border:1px solid rgba(13,143,134,.24);border-radius:999px;padding:3px 9px;}
+.photo-meta .pm-note{font-size:11.5px;color:var(--ink-3);}
+
+.dn-art > img.dn-photo{width:100%;height:100%;object-fit:cover;display:block;}
+.photo-count{position:absolute;right:10px;bottom:10px;font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:999px;background:rgba(36,24,17,.74);color:#FFFFFF;backdrop-filter:blur(6px);display:inline-flex;align-items:center;gap:3px;box-shadow:0 3px 8px rgba(0,0,0,.25);}
+.chat-thumb img{width:100%;height:100%;object-fit:cover;display:block;}
+
+.sheet-art .gallery{display:none;width:100%;height:100%;}
+.sheet-art.has-gallery .gallery{display:block;position:relative;height:100%;}
+.sheet-art.has-gallery > svg.art-svg{display:none;}
+.gallery-track{display:flex;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;}
+.gallery-track::-webkit-scrollbar{display:none;}
+.gallery-slide{flex:0 0 100%;width:100%;height:100%;scroll-snap-align:center;scroll-snap-stop:always;margin:0;padding:0;border:none;background:#000;cursor:zoom-in;display:block;overflow:hidden;}
+.gallery-slide img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;user-select:none;-webkit-user-drag:none;}
+.gal-nav{position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;border:none;background:rgba(36,24,17,.64);color:#FFFFFF;font-size:22px;line-height:1;display:flex;align-items:center;justify-content:center;z-index:4;backdrop-filter:blur(4px);padding:0 0 2px;}
+.gal-nav.prev{left:10px;}
+.gal-nav.next{right:10px;}
+.gal-nav[disabled]{opacity:.28;pointer-events:none;}
+.gal-indicator{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font-size:11px;font-weight:800;padding:3px 10px;border-radius:999px;background:rgba(36,24,17,.74);color:#FFFFFF;z-index:4;letter-spacing:.02em;white-space:nowrap;}
+.gal-dots{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);display:flex;gap:5px;z-index:4;align-items:center;}
+.gal-dots span{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.6);box-shadow:0 1px 3px rgba(0,0,0,.4);transition:width .15s ease;}
+.gal-dots span.on{background:#FFFFFF;width:16px;border-radius:999px;}
+.sheet-art.has-gallery #modalArtBadge{background:rgba(36,24,17,.74);color:#FFFFFF;border-color:transparent;bottom:14px;left:12px;}
+
+.lightbox{position:fixed;inset:0;z-index:420;background:rgba(8,5,3,.97);display:none;align-items:center;justify-content:center;flex-direction:column;}
+.lightbox.open{display:flex;}
+.lightbox-stage{flex:1;width:100%;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:56px 12px 66px;touch-action:none;}
+.lightbox-img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px;transition:transform .2s ease;cursor:zoom-in;user-select:none;-webkit-user-drag:none;display:block;}
+.lightbox-img.zoomed{transform:scale(2);cursor:zoom-out;}
+.lightbox-close{position:absolute;top:14px;right:14px;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.12);color:#FFFFFF;display:flex;align-items:center;justify-content:center;z-index:5;}
+.lightbox-count{position:absolute;top:22px;left:50%;transform:translateX(-50%);color:#FFFFFF;font-size:12px;font-weight:800;background:rgba(255,255,255,.14);border-radius:999px;padding:4px 12px;z-index:5;}
+.lightbox-nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.12);color:#FFFFFF;font-size:26px;line-height:1;display:flex;align-items:center;justify-content:center;z-index:5;padding:0 0 2px;}
+.lightbox-nav.prev{left:12px;}
+.lightbox-nav.next{right:12px;}
+.lightbox-nav[disabled]{opacity:.25;pointer-events:none;}
+.lightbox-tip{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);color:rgba(255,255,255,.82);font-size:11.5px;font-weight:600;background:rgba(255,255,255,.1);padding:5px 12px;border-radius:999px;white-space:nowrap;max-width:calc(100vw - 24px);text-align:center;}
 </style>
 <link rel="canonical" href="https://sangjun-park-psj.github.io/iutmaru/">
 <link rel="alternate" type="text/plain" href="llms.txt" title="llms.txt">
@@ -618,6 +673,7 @@ html[data-theme="dark"] .msg-line.me .msg-bubble{color:#FFFFFF;}
     <symbol id="glyph-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/></symbol>
     <symbol id="glyph-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6M10 14 21 3"/></symbol>
     <symbol id="glyph-gift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="5" rx="1.5"/><path d="M5 13v7a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 20v-7M12 8v13.5"/><path d="M12 8C10.5 4.5 6 4 6 6.5S9.5 8 12 8Zm0 0c1.5-3.5 6-4 6-1.5S14.5 8 12 8Z"/></symbol>
+    <symbol id="glyph-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.6-2.2h6.8L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13.5" r="3.2"/></symbol>
   </defs>
 </svg>
 
@@ -632,7 +688,7 @@ html[data-theme="dark"] .msg-line.me .msg-bubble{color:#FFFFFF;}
           <path d="M20 14c0-3.5 2.4-6 6-6.6-.2 3.6-2.6 6.1-6 6.6Z" fill="#0D8F86"/>
         </svg>
         <span class="brand-title">이웃마루</span>
-        <span class="brand-pill">v2.1 실시간 채팅</span>
+        <span class="brand-pill">v2.2 실물 사진</span>
       </a>
       <nav class="desktop-nav" aria-label="데스크톱 메뉴">
         <button type="button" class="dnav-btn active" data-view="home">홈 · 중고나눔</button>
@@ -656,13 +712,14 @@ html[data-theme="dark"] .msg-line.me .msg-bubble{color:#FFFFFF;}
       </div>
     </div>
     <div class="hero-headline">
-      <div class="hero-eyebrow"><svg class="glyph" style="width:13px;height:13px;" aria-hidden="true"><use href="#glyph-star"></use></svg> 포항·경주 무료 직거래·동네생활 · v2.1 실시간 채팅 라이브</div>
+      <div class="hero-eyebrow"><svg class="glyph" style="width:13px;height:13px;" aria-hidden="true"><use href="#glyph-star"></use></svg> 포항·경주 무료 직거래·동네생활 · v2.2 실물 사진 라이브</div>
       <h1 class="hero-title">포항·경주 우리 동네, <em>가까운 이웃</em>과 나누는 0원 직거래</h1>
-      <p class="hero-sub">걸어서 10분, 같은 동네 이웃과 직거래하는 포항·경주 생활 커뮤니티. 이웃이 올린 나눔이 모든 기기에 실시간으로 보이고, 앱 안에서 바로 1:1 채팅할 수 있어요. 수수료 0원, 광고비 0원.</p>
+      <p class="hero-sub">걸어서 10분, 같은 동네 이웃과 직거래하는 포항·경주 생활 커뮤니티. 이웃이 올린 나눔이 모든 기기에 실시간으로 보이고, 물건 상태를 담은 실물 사진 최대 4장을 갤러리로 보여 주며, 앱 안에서 바로 1:1 채팅할 수 있어요. 수수료 0원, 광고비 0원.</p>
       <div class="hero-badges">
         <span class="hero-chip">포항·경주 51개 전 읍·면·동</span>
         <span class="hero-chip">수수료 0원</span>
         <span class="hero-chip">실시간 이웃 글 공유</span>
+        <span class="hero-chip">실물 사진 최대 4장 · 갤러리</span>
         <span class="hero-chip">앱 내 1:1 채팅 · 오픈채팅 보조</span>
       </div>
     </div>
@@ -1003,8 +1060,19 @@ html[data-theme="dark"] .msg-line.me .msg-bubble{color:#FFFFFF;}
             <input id="fKakao" type="url" placeholder="https://open.kakao.com/o/..." inputmode="url" autocomplete="off">
             <div class="field-hint">앱이 꺼져 있으면 휴대폰 푸시 알림이 오지 않아요. 오픈채팅 링크를 함께 걸어 두면 0원으로 대화를 이어갈 수 있어요. <strong>https://open.kakao.com/</strong> 주소만 등록됩니다.</div>
           </div>
+          <div class="field photo-field">
+            <label for="fPhotos">사진 첨부 (최대 4장 · 선택)</label>
+            <input id="fPhotos" type="file" accept="image/*" multiple>
+            <label class="photo-add" for="fPhotos" id="photoAddLabel">
+              <svg class="glyph" style="width:17px;height:17px;" aria-hidden="true"><use href="#glyph-camera"></use></svg>
+              사진 추가 (카메라 촬영 · 갤러리에서 선택)
+            </label>
+            <div class="photo-preview" id="photoPreview" aria-live="polite"></div>
+            <div class="photo-meta" id="photoMeta" aria-live="polite"></div>
+            <div class="field-hint">휴대폰 카메라 촬영과 갤러리 선택 모두 가능해요. 사진은 자동으로 압축(긴 변 880px 이하 · 장당 약 40~100KB)되어 실시간 공유돼요. 첫 번째 사진이 대표 사진이고, 다른 사진을 누르면 대표로 바뀌어요.</div>
+          </div>
           <div class="field">
-            <label>물건 일러스트 선택</label>
+            <label>물건 일러스트 선택 (사진이 없을 때 카드에 표시)</label>
             <div class="art-picker" id="artPicker"></div>
           </div>
           <button type="submit" class="btn btn-gold btn-block">수수료 0원으로 나눔 올리기</button>
@@ -1122,10 +1190,10 @@ html[data-theme="dark"] .msg-line.me .msg-bubble{color:#FFFFFF;}
 
 <footer class="site-footer">
   <div class="wrap">
-    <div class="footer-brand">이웃마루 · 포항·경주 무료 직거래·동네생활 (v2.1 실시간 채팅 라이브)</div>
-    <div>수수료 0원·광고비 0원, 포항·경주 51개 전 읍·면·동 이웃과 나누는 생활 커뮤니티 (독립 웹 앱 · 실시간 이웃 글 공유 · 앱 내 1:1 채팅)</div>
+    <div class="footer-brand">이웃마루 · 포항·경주 무료 직거래·동네생활 (v2.2 실물 사진 라이브)</div>
+    <div>수수료 0원·광고비 0원, 포항·경주 51개 전 읍·면·동 이웃과 나누는 생활 커뮤니티 (독립 웹 앱 · 실시간 이웃 글 공유 · 앱 내 1:1 채팅 · 실물 사진 갤러리)</div>
     <div class="footer-disclaimer">
-      ※ 안내: 이 앱의 기본 물건·가격·닉네임·매너온도·동네생활 글·댓글·동네가게(마초마린 카페 제외)는 화면 구성과 기능을 소개하기 위한 <strong>예시 데이터</strong>이며 실제 거래·상점 정보가 아닙니다. 마초마린 카페 정보와 혜택은 공개된 안내 기준이며 영업시간·혜택은 변동될 수 있으니 방문 전 확인해 주세요. 직접 등록한 나눔 글과 1:1 채팅 메시지는 이웃마루 실시간 저장소(Firestore)에 저장되어 참여 이웃에게 공유되며, 찜·테마·닉네임만 이 브라우저에 저장됩니다.
+      ※ 안내: 이 앱의 기본 물건·가격·닉네임·매너온도·동네생활 글·댓글·동네가게(마초마린 카페 제외)는 화면 구성과 기능을 소개하기 위한 <strong>예시 데이터</strong>이며 실제 거래·상점 정보가 아닙니다. 마초마린 카페 정보와 혜택은 공개된 안내 기준이며 영업시간·혜택은 변동될 수 있으니 방문 전 확인해 주세요. 직접 등록한 나눔 글·사진과 1:1 채팅 메시지는 이웃마루 실시간 저장소(Firestore)에 저장되어 참여 이웃에게 공유되며, 찜·테마·닉네임만 이 브라우저에 저장됩니다.
     </div>
     <div class="footer-links" aria-label="다른 무료 플랫폼 앱">
       <a href="https://sangjun-park-psj.github.io/korea-free-hub/">대한민국 무료 플랫폼 허브 v2.0</a>
@@ -1142,6 +1210,13 @@ html[data-theme="dark"] .msg-line.me .msg-bubble{color:#FFFFFF;}
     <div class="sheet-art" id="modalArt">
       <button type="button" class="sheet-close" id="closeModalBtn" aria-label="닫기"><svg class="glyph"><use href="#glyph-x"></use></svg></button>
       <button type="button" class="fav-btn" id="modalFavBtn" style="top:12px; right:12px;" aria-label="찜하기"><svg class="glyph"><use href="#glyph-heart"></use></svg></button>
+      <div class="gallery" id="modalGallery" aria-label="실물 사진 갤러리">
+        <div class="gallery-track" id="galleryTrack"></div>
+        <button type="button" class="gal-nav prev hidden" id="galPrev" aria-label="이전 사진">‹</button>
+        <button type="button" class="gal-nav next hidden" id="galNext" aria-label="다음 사진">›</button>
+        <div class="gal-dots" id="galDots" aria-hidden="true"></div>
+        <div class="gal-indicator" id="galIndicator" aria-live="polite">1 / 1</div>
+      </div>
       <span id="modalArtBadge" class="sample-badge" style="position:absolute; bottom:12px; left:12px;"></span>
     </div>
     <div class="sheet-body">
@@ -1290,6 +1365,18 @@ html[data-theme="dark"] .msg-line.me .msg-bubble{color:#FFFFFF;}
   </div>
 </div>
 
+<!-- ============ PHOTO LIGHTBOX (전체화면 확대 보기) ============ -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="실물 사진 크게 보기">
+  <div class="lightbox-count" id="lightboxCount">1 / 1</div>
+  <button type="button" class="lightbox-close" id="lightboxClose" aria-label="사진 닫기"><svg class="glyph"><use href="#glyph-x"></use></svg></button>
+  <div class="lightbox-stage" id="lightboxStage">
+    <img class="lightbox-img" id="lightboxImg" alt="실물 사진 크게 보기" draggable="false">
+  </div>
+  <button type="button" class="lightbox-nav prev hidden" id="lightboxPrev" aria-label="이전 사진">‹</button>
+  <button type="button" class="lightbox-nav next hidden" id="lightboxNext" aria-label="다음 사진">›</button>
+  <div class="lightbox-tip">사진을 누르면 확대/원래 크기 · 좌우 버튼이나 스와이프로 넘겨요</div>
+</div>
+
 <!-- ============ BOTTOM NAV ============ -->
 <nav class="bottom-nav" aria-label="주요 메뉴">
   <div class="nav-inner">
@@ -1323,7 +1410,7 @@ html[data-theme="dark"] .msg-line.me .msg-bubble{color:#FFFFFF;}
 <script>
 "use strict";
 /* ==========================================================================
-   이웃마루 v2.1 — 실시간 직거래·앱 내 1:1 채팅 (markri-hub-db Firestore · 무료 Spark)
+   이웃마루 v2.2 — 실시간 직거래·앱 내 1:1 채팅·실물 사진 갤러리 (markri-hub-db Firestore · 무료 Spark)
    · 이웃이 올린 나눔 글(iutmaru_items)은 모든 사용자 기기에 실시간(onSnapshot) 공유
    · 1:1 채팅(iutmaru_chats/{roomId}/messages) · 신고(iutmaru_reports) · 익명 인증(UID)
    · 인터넷이 없거나 규칙에 막히면 이 브라우저(localStorage)에 임시 저장하는 폴백 유지
@@ -1333,7 +1420,7 @@ html[data-theme="dark"] .msg-line.me .msg-bubble{color:#FFFFFF;}
 const IUTMARU_CONFIG = Object.freeze({
   appName: "이웃마루",
   subtitle: "포항·경주 무료 직거래·동네생활",
-  version: "2.1.0",
+  version: "2.2.0",
   mode: "remote",                 // 'remote'(Firestore 실시간) | 'local'(오프라인 폴백)
   networkEnabled: true,
   partners: Object.freeze({
@@ -1450,7 +1537,8 @@ const IutmaruRemote = (() => {
   function normalizeItem(id, v) {
     const raw = v && v.createdAt;
     const ms = raw && typeof raw.toMillis === "function" ? raw.toMillis() : Date.now();
-    return Object.assign({}, v, { id: id, remote: true, custom: true, createdAt: ms, posted: relTime(ms), status: v.status || "거래중", kakaoLink: v.kakaoLink || "" });
+    const photos = Array.isArray(v && v.photos) ? v.photos.filter(x => typeof x === "string" && /^data:image\/(jpeg|webp|png);base64,/.test(x)).slice(0, 4) : [];
+    return Object.assign({}, v, { id: id, remote: true, custom: true, createdAt: ms, posted: relTime(ms), status: v.status || "거래중", kakaoLink: v.kakaoLink || "", photos: photos });
   }
 
   function subscribeItems() {
@@ -1517,6 +1605,7 @@ const IutmaruRemote = (() => {
   async function addItem(p) {
     if (!isReady()) throw new Error("not-ready");
     const f = S.fs;
+    const photos = sanitizePhotos(p.photos);
     const data = {
       title: String(p.title).slice(0, 60), cat: String(p.cat).slice(0, 20), hood: String(p.hood).slice(0, 30),
       price: Number(p.price) || 0, condition: String(p.condition || "사용감 적음").slice(0, 20),
@@ -1526,6 +1615,7 @@ const IutmaruRemote = (() => {
       art: String(p.art || "ricecooker").slice(0, 20), kakaoLink: safeKakao(p.kakaoLink), custom: true,
       createdAt: f.serverTimestamp(), updatedAt: f.serverTimestamp()
     };
+    if (photos.length) data.photos = photos;
     const ref = await f.addDoc(f.collection(S.db, C.collections.items), data);
     return ref.id;
   }
@@ -2123,16 +2213,20 @@ function itemCardHTML(it, favs) {
   const isFav = favs.has(it.id);
   const free = isFree(it);
   const st = it.status || "거래중";
+  const photos = sanitizePhotos(it.photos);
   const statusChip = it.remote
     ? `<span class="status-badge ${statusClass(st)}" style="margin-left:6px;vertical-align:middle;">${esc(st)}</span>`
     : (it.status === "예약중" ? `<span class="status-badge st-res" style="margin-left:6px;vertical-align:middle;">예약중</span>` : "");
   return `
     <article class="dn-card" data-open="${esc(it.id)}">
       <div class="dn-art">
-        ${buildItemArt(it.art || "ricecooker", seedOf(it.id), "c")}
+        ${photos.length
+          ? `<img class="dn-photo" src="${esc(photos[0])}" alt="${esc(it.title)} 실물 사진" loading="lazy" draggable="false">`
+          : buildItemArt(it.art || "ricecooker", seedOf(it.id), "c")}
         <span class="badge-cat">${esc(it.cat)}</span>
         ${free ? `<span class="badge-free">0원 나눔</span>` : ""}
         <span class="sample-badge ${(it.custom || it.remote) ? "custom" : ""}">${itemBadgeLabel(it)}</span>
+        ${photos.length > 1 ? `<span class="photo-count" aria-label="사진 ${photos.length}장">1/${photos.length}</span>` : ""}
         <button type="button" class="fav-btn ${isFav ? "active" : ""}" data-fav="${esc(it.id)}" aria-label="찜하기">
           <svg class="glyph"><use href="#glyph-heart"></use></svg>
         </button>
@@ -2428,8 +2522,10 @@ function renderChatList() {
     const lastMs = tsMs0(r.lastAt || r.updatedAt || r.createdAt);
     const unread = r.lastSenderUid && r.lastSenderUid !== uid && lastMs > seen;
     const preview = r.lastText ? ((r.lastSenderUid === uid ? "나: " : "") + r.lastText) : "아직 메시지가 없어요. 첫 인사를 건네 보세요.";
+    const roomItem = getItemById(r.itemId);
+    const roomPhoto = roomItem ? (sanitizePhotos(roomItem.photos)[0] || "") : "";
     return `<button type="button" class="chat-row" data-open-room="${esc(r.id)}">
-      <span class="chat-thumb">${buildItemArt(r.itemArt || "ricecooker", seedOf(r.itemId || r.id), "t" + String(r.id).slice(-4))}</span>
+      <span class="chat-thumb">${roomPhoto ? `<img src="${esc(roomPhoto)}" alt="" loading="lazy">` : buildItemArt(r.itemArt || "ricecooker", seedOf(r.itemId || r.id), "t" + String(r.id).slice(-4))}</span>
       <span class="chat-row-main">
         <span class="chat-row-title">${esc(other)} · ${esc(r.itemTitle || "나눔")}</span>
         <span class="chat-row-sub">${esc(preview)}</span>
@@ -2710,11 +2806,19 @@ function openDetail(id) {
   const box = document.getElementById("modalArt");
   const old = box.querySelector("svg.art-svg");
   if (old) old.remove();
-  const temp = document.createElement("div");
-  temp.innerHTML = buildItemArt(it.art || "ricecooker", seedOf(it.id), "m");
-  const svgEl = temp.firstChild;
-  svgEl.classList.add("art-svg");
-  box.insertBefore(svgEl, box.firstChild);
+  const photos = sanitizePhotos(it.photos);
+  if (photos.length) {
+    box.classList.add("has-gallery");
+    setGalleryPhotos(photos, it);
+  } else {
+    box.classList.remove("has-gallery");
+    clearGallery();
+    const temp = document.createElement("div");
+    temp.innerHTML = buildItemArt(it.art || "ricecooker", seedOf(it.id), "m");
+    const svgEl = temp.firstChild;
+    svgEl.classList.add("art-svg");
+    box.insertBefore(svgEl, box.firstChild);
+  }
   const badge = document.getElementById("modalArtBadge");
   badge.textContent = it.remote ? itemBadgeLabel(it) : (it.custom ? "직접 등록한 나눔" : "예시 데이터");
   badge.className = "sample-badge " + ((it.custom || it.remote) ? "custom" : "");
@@ -2789,7 +2893,11 @@ function refreshOpenDetailStatus() {
   if (it) bindDetailTradeArea(it);
 }
 function closeModal() {
+  closeLightbox();
+  clearGallery();
   document.getElementById("detailOverlay").classList.remove("open");
+  const ma = document.getElementById("modalArt");
+  if (ma) ma.classList.remove("has-gallery");
   state.modalId = null;
 }
 
@@ -2882,6 +2990,238 @@ function closeShopModal() {
   state.shopModalId = null;
 }
 
+/* ==========================================================================
+   v2.2 — 실물 사진 첨부 · 자동 압축 · 갤러리 · 라이트박스
+   · 무료 Spark 플랜(Firestore 문서 1MB 한도) 안에서 Canvas로 사진을 자동 압축해
+     data URL 문자열 배열(photos, 최대 4장)로 iutmaru_items 문서에 저장
+   ========================================================================== */
+const PHOTO_MAX = 4;
+const PHOTO_TARGET_BYTES = 100 * 1024;
+const PHOTO_MAX_CHARS = 145000;
+const PHOTO_PREFIX_RE = /^data:image\/(jpeg|webp|png);base64,/;
+function sanitizePhotos(arr) {
+  if (!Array.isArray(arr)) return [];
+  return arr.filter(x => typeof x === "string" && PHOTO_PREFIX_RE.test(x) && x.length <= PHOTO_MAX_CHARS + 8000).slice(0, PHOTO_MAX);
+}
+function bytesOfDataUrl(u) {
+  const s = String(u || "");
+  const i = s.indexOf(",");
+  if (i < 0) return 0;
+  const b = s.slice(i + 1).replace(/=+$/, "");
+  return Math.floor(b.length * 3 / 4);
+}
+function fmtBytes(b) { const n = Number(b) || 0; return n >= 1024 ? Math.round(n / 1024) + "KB" : n + "B"; }
+const photoState = { items: [], busy: 0 };
+const gallery = { photos: [], idx: 0, itemId: null };
+const lightbox = { photos: [], idx: 0 };
+
+function renderPhotoPreview() {
+  const wrap = document.getElementById("photoPreview");
+  const meta = document.getElementById("photoMeta");
+  const add = document.getElementById("photoAddLabel");
+  if (!wrap || !meta) return;
+  const items = photoState.items;
+  wrap.innerHTML = items.map((p, i) => `
+    <div class="photo-thumb ${i === 0 ? "is-main" : ""}" data-photo-idx="${i}"${i === 0 ? "" : ` data-photo-main="${i}" role="button" tabindex="0" aria-label="사진 ${i + 1}을 대표 사진으로 지정"`}>
+      <img src="${esc(p.dataUrl)}" alt="첨부 사진 ${i + 1}" draggable="false">
+      ${i === 0 ? `<span class="ph-main">대표</span>` : ""}
+      <button type="button" class="ph-del" data-photo-del="${i}" aria-label="사진 ${i + 1} 삭제">×</button>
+      <span class="ph-size">${fmtBytes(p.bytes)}</span>
+    </div>`).join("");
+  const total = items.reduce((a, p) => a + p.bytes, 0);
+  if (photoState.busy > 0) {
+    meta.innerHTML = `<span class="pm-chip">사진 압축 중…</span><span class="pm-note">긴 변 880px 이하로 자동 압축하고 있어요</span>`;
+  } else if (items.length) {
+    meta.innerHTML = `<span class="pm-chip">${items.length}/${PHOTO_MAX}장 · ${fmtBytes(total)}</span><span class="pm-note">자동 압축 완료 · 다른 사진을 누르면 대표 변경</span>`;
+  } else {
+    meta.innerHTML = "";
+  }
+  if (add) {
+    add.classList.toggle("hidden", items.length >= PHOTO_MAX);
+    add.setAttribute("aria-disabled", photoState.busy > 0 ? "true" : "false");
+    add.style.opacity = photoState.busy > 0 ? ".55" : "";
+  }
+}
+function loadPhotoImage(file) {
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => resolve({ img, url });
+    img.onerror = () => { try { URL.revokeObjectURL(url); } catch (e) {} reject(new Error("image-load")); };
+    img.src = url;
+  });
+}
+function drawPhotoUrl(img, maxSide, quality) {
+  const ow = img.naturalWidth || img.width || 1, oh = img.naturalHeight || img.height || 1;
+  const scale = Math.min(1, maxSide / Math.max(ow, oh));
+  const w = Math.max(1, Math.round(ow * scale)), h = Math.max(1, Math.round(oh * scale));
+  const cv = document.createElement("canvas");
+  cv.width = w; cv.height = h;
+  const ctx = cv.getContext("2d");
+  ctx.fillStyle = "#FFFFFF"; ctx.fillRect(0, 0, w, h);
+  try { ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high"; } catch (e) {}
+  ctx.drawImage(img, 0, 0, w, h);
+  return { dataUrl: cv.toDataURL("image/jpeg", quality), w: w, h: h };
+}
+async function compressPhotoFile(file) {
+  if (!file || !/^image\//i.test(file.type || "")) throw new Error("not-image");
+  const { img, url } = await loadPhotoImage(file);
+  try {
+    const plans = [[880, 0.70], [840, 0.66], [800, 0.62], [740, 0.58], [700, 0.55], [640, 0.50], [560, 0.45], [480, 0.42]];
+    let best = null;
+    for (let i = 0; i < plans.length; i++) {
+      const side = plans[i][0], q = plans[i][1];
+      const out = drawPhotoUrl(img, side, q);
+      best = { dataUrl: out.dataUrl, bytes: bytesOfDataUrl(out.dataUrl), w: out.w, h: out.h, q: q, side: side };
+      if (best.bytes <= PHOTO_TARGET_BYTES && best.dataUrl.length <= PHOTO_MAX_CHARS) break;
+    }
+    return best;
+  } finally { try { URL.revokeObjectURL(url); } catch (e) {} }
+}
+async function addPhotoFiles(fileList) {
+  const files = Array.from(fileList || []).filter(f => f && /^image\//i.test(f.type || ""));
+  if (!files.length) { showToast("사진 파일(JPG · PNG · WebP)만 첨부할 수 있어요"); return; }
+  const room = PHOTO_MAX - photoState.items.length;
+  if (room <= 0) { showToast(`사진은 최대 ${PHOTO_MAX}장까지 첨부할 수 있어요`); return; }
+  if (files.length > room) showToast(`사진은 최대 ${PHOTO_MAX}장까지라 ${room}장만 추가했어요`);
+  photoState.busy += 1;
+  renderPhotoPreview();
+  for (const f of files.slice(0, room)) {
+    try {
+      const p = await compressPhotoFile(f);
+      if (photoState.items.length < PHOTO_MAX) photoState.items.push(p);
+    } catch (e) {
+      console.warn("photo compress", e);
+      showToast("사진을 읽지 못했어요. 다른 사진으로 다시 시도해 주세요");
+    }
+    renderPhotoPreview();
+  }
+  photoState.busy = Math.max(0, photoState.busy - 1);
+  renderPhotoPreview();
+  renderPostPreview();
+}
+function removePhotoAt(i) {
+  if (i < 0 || i >= photoState.items.length) return;
+  photoState.items.splice(i, 1);
+  renderPhotoPreview();
+  renderPostPreview();
+  showToast("사진을 뺐어요");
+}
+function setMainPhotoAt(i) {
+  if (i <= 0 || i >= photoState.items.length) return;
+  const picked = photoState.items.splice(i, 1)[0];
+  photoState.items.unshift(picked);
+  renderPhotoPreview();
+  renderPostPreview();
+  showToast("대표 사진을 바꿨어요");
+}
+function resetPhotoState() {
+  photoState.items = [];
+  photoState.busy = 0;
+  renderPhotoPreview();
+  renderPostPreview();
+}
+
+/* ===== 상세 갤러리 (좌우 스와이프·버튼 슬라이드) ===== */
+function setGalleryPhotos(photos, it) {
+  gallery.photos = sanitizePhotos(photos);
+  gallery.idx = 0;
+  gallery.itemId = it && it.id ? it.id : null;
+  const track = document.getElementById("galleryTrack");
+  const dots = document.getElementById("galDots");
+  const indicator = document.getElementById("galIndicator");
+  if (!track) return;
+  track.textContent = "";
+  gallery.photos.forEach((src, i) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "gallery-slide";
+    btn.dataset.galleryOpen = String(i);
+    btn.setAttribute("aria-label", `${it && it.title ? it.title : "물건"} 사진 ${i + 1} 크게 보기`);
+    const im = document.createElement("img");
+    im.src = src;
+    im.alt = `${it && it.title ? it.title : "물건"} 실물 사진 ${i + 1}`;
+    im.draggable = false;
+    btn.appendChild(im);
+    track.appendChild(btn);
+  });
+  dots.innerHTML = gallery.photos.map((_, i) => `<span class="${i === 0 ? "on" : ""}"></span>`).join("");
+  dots.style.display = gallery.photos.length > 1 ? "flex" : "none";
+  indicator.style.display = gallery.photos.length > 1 ? "block" : "none";
+  document.getElementById("galPrev").classList.toggle("hidden", gallery.photos.length <= 1);
+  document.getElementById("galNext").classList.toggle("hidden", gallery.photos.length <= 1);
+  track.scrollLeft = 0;
+  track.onscroll = () => {
+    const w = track.clientWidth || 1;
+    const i = Math.max(0, Math.min(gallery.photos.length - 1, Math.round(track.scrollLeft / w)));
+    if (i !== gallery.idx) { gallery.idx = i; updateGalleryUI(); }
+  };
+  updateGalleryUI();
+}
+function updateGalleryUI() {
+  const n = gallery.photos.length;
+  const ind = document.getElementById("galIndicator");
+  if (ind) ind.textContent = `${Math.min(gallery.idx + 1, Math.max(n, 1))} / ${Math.max(n, 1)}`;
+  document.querySelectorAll("#galDots span").forEach((s, i) => s.classList.toggle("on", i === gallery.idx));
+  const prev = document.getElementById("galPrev"), next = document.getElementById("galNext");
+  if (prev) prev.disabled = gallery.idx <= 0;
+  if (next) next.disabled = gallery.idx >= n - 1;
+}
+function galleryGo(i) {
+  const n = gallery.photos.length;
+  if (!n) return;
+  const idx = Math.max(0, Math.min(n - 1, i));
+  gallery.idx = idx;
+  const track = document.getElementById("galleryTrack");
+  if (track) track.scrollLeft = idx * (track.clientWidth || 0);
+  updateGalleryUI();
+}
+function clearGallery() {
+  gallery.photos = [];
+  gallery.idx = 0;
+  gallery.itemId = null;
+  const track = document.getElementById("galleryTrack");
+  if (track) { track.onscroll = null; track.textContent = ""; }
+}
+
+/* ===== 라이트박스 (전체화면 확대 보기) ===== */
+function renderLightbox() {
+  const n = lightbox.photos.length;
+  const img = document.getElementById("lightboxImg");
+  if (!img) return;
+  img.src = lightbox.photos[lightbox.idx] || "";
+  img.alt = `실물 사진 ${lightbox.idx + 1} / ${n}`;
+  img.classList.remove("zoomed");
+  img.setAttribute("aria-pressed", "false");
+  document.getElementById("lightboxCount").textContent = `${lightbox.idx + 1} / ${n}`;
+  const prev = document.getElementById("lightboxPrev"), next = document.getElementById("lightboxNext");
+  prev.disabled = lightbox.idx <= 0; next.disabled = lightbox.idx >= n - 1;
+  prev.classList.toggle("hidden", n <= 1); next.classList.toggle("hidden", n <= 1);
+}
+function openLightbox(i) {
+  if (!gallery.photos.length) return;
+  lightbox.photos = gallery.photos.slice();
+  lightbox.idx = Math.max(0, Math.min(lightbox.photos.length - 1, Number(i) || 0));
+  document.getElementById("lightbox").classList.add("open");
+  renderLightbox();
+}
+function closeLightbox() {
+  const lb = document.getElementById("lightbox");
+  if (lb) lb.classList.remove("open");
+  const img = document.getElementById("lightboxImg");
+  if (img) { img.classList.remove("zoomed"); img.setAttribute("aria-pressed", "false"); }
+  lightbox.photos = [];
+  lightbox.idx = 0;
+}
+function lightboxGo(d) {
+  const n = lightbox.photos.length;
+  if (n <= 1) return;
+  const idx = Math.max(0, Math.min(n - 1, lightbox.idx + d));
+  if (idx === lightbox.idx) return;
+  lightbox.idx = idx;
+  renderLightbox();
+}
+
 /* ===== 글쓰기 폼 (물건) ===== */
 function renderArtPicker() {
   document.getElementById("artPicker").innerHTML = ART_OPTIONS.map(o =>
@@ -2907,7 +3247,8 @@ function readPostForm() {
     tags: document.getElementById("fTags").value.split(",").map(s => s.trim()).filter(Boolean),
     owner: document.getElementById("fOwner").value.trim() || "동네 이웃",
     temp: 36.5, likes: 0, views: 1, posted: "방금 전",
-    art: state.postArt, custom: true
+    art: state.postArt, custom: true,
+    photos: photoState.items.map(p => p.dataUrl)
   };
 }
 
@@ -2984,6 +3325,12 @@ document.getElementById("qInput").addEventListener("input", e => { state.query =
 document.getElementById("sortSelect").addEventListener("change", e => { state.sort = e.target.value; renderExplore(); });
 
 document.body.addEventListener("click", e => {
+  const photoDel = e.target.closest("[data-photo-del]");
+  if (photoDel) { e.preventDefault(); e.stopPropagation(); removePhotoAt(Number(photoDel.dataset.photoDel)); return; }
+  const photoMain = e.target.closest("[data-photo-main]");
+  if (photoMain) { e.preventDefault(); e.stopPropagation(); setMainPhotoAt(Number(photoMain.dataset.photoMain)); return; }
+  const galleryOpen = e.target.closest("[data-gallery-open]");
+  if (galleryOpen) { e.stopPropagation(); openLightbox(Number(galleryOpen.dataset.galleryOpen)); return; }
   const openRoom = e.target.closest("[data-open-room]");
   if (openRoom) { openChatRoom(openRoom.dataset.openRoom); return; }
   const quickBtn = e.target.closest("[data-quick-text]");
@@ -3189,6 +3536,8 @@ document.getElementById("postForm").addEventListener("submit", async e => {
       temp: 36.5, likes: 0, views: 1,
       art: state.postArt, kakaoLink
     };
+    const photos = photoState.items.map(p => p.dataUrl);
+    if (photos.length) base.photos = photos;
     let savedRemote = false;
     if (IutmaruRemote.isReady()) {
       try { await IutmaruRemote.addItem(base); savedRemote = true; }
@@ -3211,6 +3560,7 @@ document.getElementById("postForm").addEventListener("submit", async e => {
     renderCatRail();
     document.getElementById("postForm").reset();
     document.getElementById("fPrice").value = "0";
+    resetPhotoState();
     syncFreeToggle();
     document.getElementById("writePhoneWarn").classList.remove("show");
     renderExplore();
@@ -3262,6 +3612,37 @@ document.getElementById("chatInput").addEventListener("keydown", e => {
 ["fTitle", "fDesc"].forEach(id => { const el = document.getElementById(id); if (el) el.addEventListener("input", checkWritePhone); });
 checkWritePhone();
 
+/* v2.2: 사진 첨부·갤러리·라이트박스 */
+document.getElementById("fPhotos").addEventListener("change", e => {
+  const files = e.target.files ? Array.from(e.target.files) : [];
+  e.target.value = "";
+  if (files.length) addPhotoFiles(files);
+});
+document.getElementById("galPrev").addEventListener("click", e => { e.stopPropagation(); galleryGo(gallery.idx - 1); });
+document.getElementById("galNext").addEventListener("click", e => { e.stopPropagation(); galleryGo(gallery.idx + 1); });
+document.getElementById("lightboxClose").addEventListener("click", closeLightbox);
+document.getElementById("lightboxPrev").addEventListener("click", () => lightboxGo(-1));
+document.getElementById("lightboxNext").addEventListener("click", () => lightboxGo(1));
+document.getElementById("lightboxImg").addEventListener("click", () => {
+  const img = document.getElementById("lightboxImg");
+  const on = img.classList.toggle("zoomed");
+  img.setAttribute("aria-pressed", on ? "true" : "false");
+});
+document.getElementById("lightboxStage").addEventListener("click", e => { if (e.target.id === "lightboxStage") closeLightbox(); });
+(function initLightboxSwipe() {
+  const stage = document.getElementById("lightboxStage");
+  if (!stage) return;
+  let sx = 0, sy = 0, tracking = false;
+  stage.addEventListener("touchstart", e => { if (!e.touches || e.touches.length !== 1) return; tracking = true; sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+  stage.addEventListener("touchend", e => {
+    if (!tracking) return; tracking = false;
+    if (document.getElementById("lightboxImg").classList.contains("zoomed")) return;
+    const t = e.changedTouches && e.changedTouches[0]; if (!t) return;
+    const dx = t.clientX - sx, dy = t.clientY - sy;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.4) lightboxGo(dx < 0 ? 1 : -1);
+  }, { passive: true });
+})();
+
 /* PWA 설치 버튼 */
 document.getElementById("pwaInstallBtn").addEventListener("click", openInstallGuide);
 document.getElementById("closeInstallBtn").addEventListener("click", closeInstallGuide);
@@ -3269,6 +3650,14 @@ document.getElementById("installOverlay").addEventListener("click", e => { if (e
 
 /* ESC로 모달 닫기 */
 document.addEventListener("keydown", e => {
+  if (document.getElementById("lightbox").classList.contains("open")) {
+    if (e.key === "Escape") closeLightbox();
+    else if (e.key === "ArrowLeft") { e.preventDefault(); lightboxGo(-1); }
+    else if (e.key === "ArrowRight") { e.preventDefault(); lightboxGo(1); }
+    return;
+  }
+  const pmTarget = (e.key === "Enter" || e.key === " ") && e.target && e.target.closest ? e.target.closest("[data-photo-main]") : null;
+  if (pmTarget) { e.preventDefault(); setMainPhotoAt(Number(pmTarget.dataset.photoMain)); return; }
   if (e.key !== "Escape") return;
   if (document.getElementById("detailOverlay").classList.contains("open")) closeModal();
   if (document.getElementById("postOverlay").classList.contains("open")) closePostModal();
