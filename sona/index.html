@@ -1,0 +1,4735 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sona · 실시간 동시통역 — Voice Persona Live Translator</title>
+<meta name="description" content="Sona(소나)는 실시간 동시통역 PWA입니다. 내 말은 상대에게, 상대 말은 나에게 — 성별·연령대(10~80대)·목소리 톤(아나운서·친근·비즈니스·정중 등 8종)을 양방향으로 따로 조절해 원하는 목소리 페르소나로 들려줍니다. 14개 언어, 대면 분할 모드, 회화북, QR 공유, 앱 설치 지원. 기본 무료 모드로 바로 사용하고, 원하면 내 OpenAI API 키로 AI 신경망 음성을 연결할 수 있습니다.">
+<meta name="keywords" content="Sona, 소나, 실시간 동시통역, 동시통역 앱, 양방향 통역, 음성 페르소나, Voice Persona Translator, live interpreter, voice translator, PWA, 무료 통역, AI 음성, BYOK">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#050B16">
+<meta name="color-scheme" content="dark">
+<meta name="application-name" content="Sona">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Sona">
+<meta name="format-detection" content="telephone=no">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sona · 소나">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="Sona · 실시간 동시통역 — Voice Persona Live Translator">
+<meta property="og:description" content="Sona(소나)는 실시간 동시통역 PWA입니다. 내 말은 상대에게, 상대 말은 나에게 — 성별·연령대(10~80대)·목소리 톤(아나운서·친근·비즈니스·정중 등 8종)을 양방향으로 따로 조절해 원하는 목소리 페르소나로 들려줍니다. 14개 언어, 대면 분할 모드, 회화북, QR 공유, 앱 설치 지원. 기본 무료 모드로 바로 사용하고, 원하면 내 OpenAI API 키로 AI 신경망 음성을 연결할 수 있습니다.">
+<meta property="og:url" content="https://sangjun-park-psj.github.io/sona/">
+<meta property="og:image" content="https://sangjun-park-psj.github.io/sona/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sona · 실시간 동시통역 — Voice Persona Live Translator">
+<meta name="twitter:description" content="Sona(소나)는 실시간 동시통역 PWA입니다. 내 말은 상대에게, 상대 말은 나에게 — 성별·연령대(10~80대)·목소리 톤(아나운서·친근·비즈니스·정중 등 8종)을 양방향으로 따로 조절해 원하는 목소리 페르소나로 들려줍니다. 14개 언어, 대면 분할 모드, 회화북, QR 공유, 앱 설치 지원. 기본 무료 모드로 바로 사용하고, 원하면 내 OpenAI API 키로 AI 신경망 음성을 연결할 수 있습니다.">
+<meta name="twitter:image" content="https://sangjun-park-psj.github.io/sona/og-image.png">
+
+<link rel="canonical" href="https://sangjun-park-psj.github.io/sona/">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Sona","alternateName":"소나","url":"https://sangjun-park-psj.github.io/sona/","description":"Sona(소나)는 실시간 동시통역 PWA입니다. 내 말은 상대에게, 상대 말은 나에게 — 성별·연령대(10~80대)·목소리 톤(아나운서·친근·비즈니스·정중 등 8종)을 양방향으로 따로 조절해 원하는 목소리 페르소나로 들려줍니다. 14개 언어, 대면 분할 모드, 회화북, QR 공유, 앱 설치 지원. 기본 무료 모드로 바로 사용하고, 원하면 내 OpenAI API 키로 AI 신경망 음성을 연결할 수 있습니다.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":["ko","en","ja","zh-CN","zh-TW","es","fr","de","vi","th","ru","ar","id","pt","it"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+<style>
+/* =========================================================
+   Sona — 실시간 동시통역 (Voice Persona Live Translator)
+   Design: deep-navy studio, cyan/emerald/gold accents, mobile-first
+   ========================================================= */
+:root{
+  --bg:#050B16; --bg2:#081426; --panel:#0E1B30; --panel2:#12233D; --panel3:#172B49;
+  --line:rgba(255,255,255,.10); --line2:rgba(255,255,255,.17);
+  --txt:#EAF2FF; --muted:#8EA3C0; --muted2:#6F84A3;
+  --cyan:#37E3D0; --cyan2:#3FB6FF; --emerald:#2ED8A2; --gold:#F5C451; --coral:#FF8A6B; --red:#FF6B6B;
+  --grad:linear-gradient(135deg,#37E3D0 0%,#3FB6FF 55%,#2ED8A2 100%);
+  --grad-gold:linear-gradient(135deg,#FFD978,#F5C451 55%,#F0A43C);
+  --r:20px; --r-md:14px; --r-sm:10px;
+  --shadow:0 16px 44px rgba(0,0,0,.45);
+  --sans:"Pretendard","Pretendard Variable",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","Segoe UI",Roboto,sans-serif;
+  --cap:1; /* 자막 글자 크기 배율 */
+  --safe-b:env(safe-area-inset-bottom,0px);
+  --safe-t:env(safe-area-inset-top,0px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;height:100%}
+html{font-size:16px;background:var(--bg)}
+body{
+  font-family:var(--sans); color:var(--txt); line-height:1.5; letter-spacing:-.005em;
+  background:var(--bg);
+  background-image:
+    radial-gradient(900px 520px at 88% -12%,rgba(55,227,208,.16),transparent 62%),
+    radial-gradient(760px 460px at -10% 22%,rgba(63,182,255,.13),transparent 60%),
+    radial-gradient(700px 420px at 50% 112%,rgba(46,216,162,.10),transparent 62%);
+  background-attachment:fixed;
+  -webkit-font-smoothing:antialiased; overflow:hidden;
+  word-break:keep-all; overflow-wrap:anywhere;
+}
+button{font-family:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+input,textarea{font-family:inherit}
+button:focus-visible,input:focus-visible,[role=button]:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.hidden{display:none !important}
+.skip{position:absolute;left:-999px;top:0}
+.skip:focus{left:8px;top:8px;z-index:200;background:#fff;color:#000;padding:6px 10px;border-radius:8px}
+
+/* ---------- App frame ---------- */
+#appMain{
+  height:100dvh; display:flex; flex-direction:column; max-width:960px; margin:0 auto;
+  width:100%; position:relative;
+}
+
+/* ---------- Top bar ---------- */
+.topbar{
+  flex:0 0 auto; display:flex; align-items:center;
+  padding:calc(8px + var(--safe-t)) 12px 8px;
+  background:rgba(5,11,22,.78); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line); z-index:20;
+}
+.topbar-in{display:flex;align-items:center;gap:8px;width:100%}
+.brand{display:flex;align-items:center;gap:8px;min-width:0;flex:1}
+.logo-svg{width:36px;height:36px;flex:0 0 auto;filter:drop-shadow(0 4px 12px rgba(55,227,208,.28))}
+.brand-txt{min-width:0;display:flex;flex-direction:column;line-height:1.12}
+.brand-name{font-weight:800;font-size:1.24rem;letter-spacing:-.02em;white-space:nowrap;
+  background:linear-gradient(92deg,#fff 10%,#B9F8F0 55%,#7FE3FF 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand-ko{font-size:.68rem;font-weight:700;color:var(--gold);margin-left:5px;letter-spacing:.06em;vertical-align:middle;-webkit-text-fill-color:var(--gold)}
+.brand-sub{font-size:.64rem;color:var(--muted);font-weight:600;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar-actions{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+.icon-btn{
+  width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:1.02rem;
+  background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--txt);
+  transition:background .15s, border-color .15s, transform .1s;
+}
+.icon-btn:hover{background:rgba(255,255,255,.1);border-color:var(--line2)}
+.icon-btn:active{transform:scale(.95)}
+.icon-btn .aa{font-weight:800;font-size:.92rem;letter-spacing:-.04em}
+.icon-btn .aa small{font-size:.72rem;opacity:.8}
+.install-btn{
+  display:inline-flex;align-items:center;gap:4px;height:38px;padding:0 12px;border-radius:12px;
+  background:var(--grad-gold); color:#1A1200; font-weight:800; font-size:.86rem; letter-spacing:-.01em;
+  box-shadow:0 6px 18px rgba(245,196,81,.28), inset 0 1px 0 rgba(255,255,255,.4);
+  white-space:nowrap; transition:transform .1s, filter .15s;
+}
+.install-btn:hover{filter:brightness(1.06)}
+.install-btn:active{transform:scale(.96)}
+.install-btn.ready{animation:installPulse 1.8s ease-in-out infinite}
+@keyframes installPulse{0%,100%{box-shadow:0 6px 18px rgba(245,196,81,.28), 0 0 0 0 rgba(245,196,81,.55)}50%{box-shadow:0 6px 22px rgba(245,196,81,.42), 0 0 0 7px rgba(245,196,81,0)}}
+@media (max-width:479px){
+  .brand-sub{display:none}
+  .install-btn{padding:0 9px;font-size:.8rem}
+  .icon-btn{width:34px;height:34px;border-radius:10px}
+  .logo-svg{width:32px;height:32px}
+  .brand-name{font-size:1.12rem}
+}
+
+/* ---------- Stage (langs, personas, viz) ---------- */
+.stage-wrap{flex:0 0 auto;padding:8px 12px 4px;display:flex;flex-direction:column;gap:8px}
+.langbar{display:grid;grid-template-columns:1fr 42px 1fr;gap:6px;align-items:stretch}
+.lang-btn{
+  display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;
+  min-width:0;padding:7px 12px;border-radius:var(--r-md);
+  background:linear-gradient(180deg,rgba(22,44,76,.92),rgba(12,26,48,.92));
+  border:1px solid var(--line);text-align:left;transition:border-color .15s, transform .1s;
+}
+.lang-btn:hover{border-color:rgba(55,227,208,.5)}
+.lang-btn:active{transform:scale(.985)}
+.lang-btn:nth-of-type(2){align-items:flex-end;text-align:right}
+.lb-role{font-size:.62rem;font-weight:700;color:var(--muted);letter-spacing:.04em}
+.lb-val{display:flex;align-items:center;gap:6px;font-size:1.04rem;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lang-btn:nth-of-type(2) .lb-val{flex-direction:row-reverse}
+.cc{
+  display:inline-grid;place-items:center;min-width:30px;height:22px;padding:0 5px;flex:0 0 auto;
+  border-radius:6px;font-size:.62rem;font-weight:800;letter-spacing:.04em;line-height:1;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  background:linear-gradient(180deg,rgba(255,255,255,.17),rgba(255,255,255,.05));
+  border:1px solid rgba(255,255,255,.24);color:#EAF2FF;
+}
+.lb-val .cc{min-width:34px;height:24px;font-size:.66rem;color:#9FF3EA;border-color:rgba(55,227,208,.45);background:rgba(55,227,208,.12)}
+.lang-opt .cc{width:44px;height:30px;font-size:.74rem;color:#BDEFEA;border-color:rgba(55,227,208,.35);background:rgba(55,227,208,.10)}
+.sp-flag .cc{min-width:32px;height:22px;font-size:.62rem;color:#9FF3EA;border-color:rgba(55,227,208,.45);background:rgba(55,227,208,.12)}
+.swap-btn{
+  width:42px;height:42px;align-self:center;border-radius:50%;display:grid;place-items:center;font-size:1.15rem;font-weight:800;
+  background:radial-gradient(circle at 30% 25%,#1B3458,#0E1E37);border:1px solid rgba(55,227,208,.4);color:var(--cyan);
+  box-shadow:0 4px 14px rgba(0,0,0,.35);transition:transform .25s;
+}
+.swap-btn:hover{transform:rotate(180deg)}
+.swap-btn:active{transform:scale(.92) rotate(180deg)}
+
+.persona-deck{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pcard{
+  position:relative; border-radius:var(--r-md); padding:8px 10px 9px 12px; overflow:hidden;
+  background:linear-gradient(160deg,rgba(20,40,70,.95),rgba(10,22,42,.95));
+  border:1px solid var(--line); cursor:pointer; transition:border-color .15s, transform .1s, box-shadow .15s;
+  min-width:0;
+}
+.pcard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;border-radius:4px}
+.pcard.mine::before{background:linear-gradient(180deg,var(--cyan),var(--cyan2))}
+.pcard.theirs::before{background:linear-gradient(180deg,var(--emerald),var(--gold))}
+.pcard:hover{border-color:var(--line2);box-shadow:0 8px 22px rgba(0,0,0,.35)}
+.pcard:active{transform:scale(.985)}
+.pc-top{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.pc-title{font-weight:800;font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc-sub{font-size:.62rem;color:var(--muted);margin-top:-1px;font-weight:600}
+.pc-play{
+  flex:0 0 auto;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:.92rem;
+  background:rgba(55,227,208,.12);border:1px solid rgba(55,227,208,.42);color:var(--cyan);
+  transition:background .15s, transform .1s;
+}
+.pcard.theirs .pc-play{background:rgba(46,216,162,.12);border-color:rgba(46,216,162,.42);color:var(--emerald)}
+.pc-play:hover{background:rgba(55,227,208,.24)}
+.pc-play:active{transform:scale(.9)}
+.pc-chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+.chip{
+  display:inline-flex;align-items:center;font-size:.7rem;font-weight:700;padding:2px 7px;border-radius:999px;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.09);color:#CFE0F5;white-space:nowrap;
+}
+.pcard.mine .chip.tone{background:rgba(55,227,208,.14);border-color:rgba(55,227,208,.35);color:#9FF3EA}
+.pcard.theirs .chip.tone{background:rgba(46,216,162,.14);border-color:rgba(46,216,162,.35);color:#9BF0D3}
+.pc-edit{position:absolute;right:8px;bottom:6px;font-size:.62rem;color:var(--muted2);font-weight:700}
+@media (min-width:720px){
+  .stage-wrap{padding:12px 16px 6px;gap:10px}
+  .persona-deck{gap:10px}
+  .pcard{padding:11px 14px 11px 16px}
+  .pc-title{font-size:.98rem}
+  .chip{font-size:.78rem;padding:3px 9px}
+}
+
+/* visualizer */
+.viz-wrap{position:relative;border-radius:var(--r-md);background:rgba(8,18,34,.75);border:1px solid var(--line);padding:4px 10px 6px;overflow:hidden}
+#viz{display:block;width:100%;height:42px}
+.viz-line{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:22px}
+.status-text{font-size:.72rem;color:var(--muted);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.status-text.on{color:#FFE2A3}
+.engine-badge{
+  flex:0 0 auto;font-size:.64rem;font-weight:800;letter-spacing:.01em;padding:3px 8px;border-radius:999px;
+  background:rgba(55,227,208,.12);border:1px solid rgba(55,227,208,.35);color:#9FF3EA;white-space:nowrap;
+}
+.engine-badge.ai{background:rgba(245,196,81,.14);border-color:rgba(245,196,81,.45);color:#FFE1A1}
+.live-strip{
+  margin-top:4px;font-size:.84rem;color:#BDF6EF;background:rgba(55,227,208,.08);border:1px dashed rgba(55,227,208,.35);
+  border-radius:10px;padding:4px 10px;min-height:28px;font-weight:600;
+}
+.live-strip::before{content:"🎧 ";}
+
+/* ---------- Chat ---------- */
+.chat{
+  flex:1 1 auto; min-height:0; overflow-y:auto; padding:10px 12px 14px;
+  display:flex; flex-direction:column; gap:10px; scroll-behavior:smooth;
+  -webkit-overflow-scrolling:touch;
+}
+.empty{margin:auto;text-align:center;padding:14px 10px 20px;max-width:420px}
+.empty-ico{font-size:2.5rem;line-height:1;filter:drop-shadow(0 6px 16px rgba(55,227,208,.35))}
+.empty h2{margin:10px 0 6px;font-size:1.16rem;font-weight:800;letter-spacing:-.02em}
+.empty p{margin:0;color:var(--muted);font-size:.84rem;line-height:1.7}
+.empty p b{color:#B9F5EE}
+.samples{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:14px}
+.sample{
+  font-size:.8rem;font-weight:700;padding:7px 12px;border-radius:999px;color:#CFE9FF;
+  background:rgba(63,182,255,.10);border:1px solid rgba(63,182,255,.34);transition:background .15s, transform .1s;
+}
+.sample:hover{background:rgba(63,182,255,.2)}
+.sample:active{transform:scale(.96)}
+
+.msg{
+  max-width:92%; border-radius:16px; padding:9px 12px 8px; position:relative;
+  background:linear-gradient(170deg,rgba(20,42,74,.92),rgba(11,24,44,.94)); border:1px solid var(--line);
+  box-shadow:0 6px 18px rgba(0,0,0,.25);
+}
+.msg.anim{animation:msgIn .22s ease-out}
+@keyframes msgIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.msg.mine{align-self:flex-end;border-color:rgba(55,227,208,.30);border-bottom-right-radius:5px}
+.msg.theirs{align-self:flex-start;border-color:rgba(46,216,162,.30);border-bottom-left-radius:5px}
+.msg-meta{display:flex;align-items:center;flex-wrap:wrap;gap:5px;font-size:.64rem;color:var(--muted);font-weight:700}
+.msg .who{color:#CFE0F5;font-weight:800}
+.msg.mine .who{color:#8FF0E5}
+.msg.theirs .who{color:#93EBD0}
+.ptag{display:inline-flex;align-items:center;gap:3px;font-size:.62rem;font-weight:800;padding:2px 7px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.09);color:#D7E6F8}
+.msg.mine .ptag{background:rgba(55,227,208,.12);border-color:rgba(55,227,208,.30);color:#A9F5EC}
+.msg.theirs .ptag{background:rgba(46,216,162,.12);border-color:rgba(46,216,162,.30);color:#A6EFD7}
+.engtag{font-size:.58rem;font-weight:800;padding:1px 6px;border-radius:999px;border:1px solid rgba(245,196,81,.4);color:#FFE1A1}
+.msg-src{font-size:.78rem;color:var(--muted);margin-top:4px;line-height:1.45}
+.msg-dst{
+  font-size:calc(1.12rem * var(--cap)); font-weight:800; line-height:1.38; margin-top:2px; letter-spacing:-.01em;
+  color:#F4F9FF; white-space:pre-wrap;
+}
+.msg.mine .msg-dst{color:#E6FCFF}
+.msg.theirs .msg-dst{color:#E9FFF7}
+.msg-dst.pending{color:var(--muted);font-weight:600;font-size:1rem;display:flex;align-items:center;gap:8px;min-height:28px}
+.msg-dst.err{color:#FFB4A8;font-weight:600;font-size:.86rem}
+.spinner{width:16px;height:16px;border-radius:50%;border:2px solid rgba(55,227,208,.25);border-top-color:var(--cyan);display:inline-block;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.msg-actions{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+.mbtn{
+  font-size:.68rem;font-weight:700;padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.10);color:#C6D8F0;transition:background .15s, transform .1s;
+}
+.mbtn:hover{background:rgba(255,255,255,.13)}
+.mbtn:active{transform:scale(.95)}
+.mbtn.retry{color:#FFD7A1;border-color:rgba(245,196,81,.4);background:rgba(245,196,81,.10)}
+.msg-time{font-size:.58rem;color:var(--muted2);font-weight:600}
+
+/* ---------- Quick row ---------- */
+.quickrow{
+  flex:0 0 auto; display:flex; flex-wrap:wrap; gap:6px; padding:4px 12px 8px; justify-content:flex-start;
+}
+.qchip{
+  flex:0 0 auto; display:inline-flex; align-items:center; gap:5px; height:34px; padding:0 11px; border-radius:999px;
+  font-size:.76rem; font-weight:700; color:#D3E2F6; background:rgba(255,255,255,.055); border:1px solid var(--line);
+  white-space:nowrap; transition:background .15s, border-color .15s;
+}
+.qchip:hover{background:rgba(255,255,255,.11)}
+.qchip.toggle i{font-style:normal;font-size:.64rem;font-weight:800;padding:1px 6px;border-radius:999px;background:rgba(255,255,255,.1);color:var(--muted)}
+.qchip.toggle[aria-pressed="true"]{background:rgba(55,227,208,.14);border-color:rgba(55,227,208,.45);color:#A9F5EC}
+.qchip.toggle[aria-pressed="true"] i{background:var(--cyan);color:#04202A}
+
+/* ---------- Composer ---------- */
+.composer{
+  flex:0 0 auto; padding:6px 12px calc(10px + var(--safe-b));
+  background:rgba(5,11,22,.86); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+  border-top:1px solid var(--line); display:flex; flex-direction:column; gap:8px; z-index:15;
+}
+.type-row{display:flex; align-items:center; gap:6px}
+.dir-btn{
+  flex:0 0 auto; height:44px; padding:0 11px; border-radius:12px; font-size:.8rem; font-weight:800;
+  background:rgba(255,255,255,.06); border:1px solid var(--line); color:#CFE0F5; white-space:nowrap;
+}
+.dir-btn[data-dir="theirs"]{background:rgba(46,216,162,.13);border-color:rgba(46,216,162,.42);color:#A6EFD7}
+.text-input{
+  flex:1 1 auto; min-width:0; height:44px; padding:0 14px; border-radius:12px; font-size:.95rem;
+  background:rgba(12,24,44,.92); border:1px solid var(--line); color:var(--txt); outline:none;
+  transition:border-color .15s, box-shadow .15s;
+}
+.text-input::placeholder{color:var(--muted2)}
+.text-input:focus{border-color:rgba(55,227,208,.6); box-shadow:0 0 0 3px rgba(55,227,208,.14)}
+.send-btn{
+  flex:0 0 auto; width:44px; height:44px; border-radius:12px; font-size:1.05rem; font-weight:900; color:#03202A;
+  background:var(--grad); box-shadow:0 6px 16px rgba(55,227,208,.28); transition:transform .1s, filter .15s;
+}
+.send-btn:hover{filter:brightness(1.07)}
+.send-btn:active{transform:scale(.94)}
+.mic-row{display:grid; grid-template-columns:0.92fr 1.08fr; gap:8px}
+.mic-btn{
+  display:flex; align-items:center; gap:9px; min-height:62px; padding:8px 12px; border-radius:16px; text-align:left;
+  transition:transform .1s, box-shadow .15s, filter .15s; position:relative; overflow:hidden;
+}
+.mic-btn:active{transform:scale(.975)}
+.mic-btn .mic-ico{font-size:1.4rem;line-height:1;flex:0 0 auto}
+.mic-btn .mic-txt{display:flex;flex-direction:column;line-height:1.18;min-width:0}
+.mic-btn .mic-txt b{font-size:.95rem;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mic-btn .mic-txt small{font-size:.66rem;font-weight:700;opacity:.82;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mic-btn.primary{
+  background:var(--grad); color:#03202A; box-shadow:0 10px 26px rgba(55,227,208,.30), inset 0 1px 0 rgba(255,255,255,.45);
+  min-height:66px;
+}
+.mic-btn.primary .mic-ico{font-size:1.6rem}
+.mic-btn.primary .mic-txt b{font-size:1.06rem}
+.mic-btn.primary .mic-txt small{opacity:.78}
+.mic-btn.secondary{
+  background:linear-gradient(170deg,rgba(22,48,62,.95),rgba(10,26,38,.95));
+  border:1px solid rgba(46,216,162,.42); color:#CFF7E9;
+}
+.mic-btn.secondary:hover{filter:brightness(1.1)}
+.mic-btn.listening{
+  background:linear-gradient(135deg,#FFB25C,#FF7A6B) !important; color:#2A0F00 !important;
+  box-shadow:0 0 0 0 rgba(255,138,107,.6), 0 10px 26px rgba(255,138,107,.35) !important;
+  animation:listenPulse 1.3s ease-out infinite;
+}
+@keyframes listenPulse{0%{box-shadow:0 0 0 0 rgba(255,138,107,.55), 0 10px 26px rgba(255,138,107,.3)}100%{box-shadow:0 0 0 16px rgba(255,138,107,0), 0 10px 26px rgba(255,138,107,.3)}}
+.mic-btn .eq{display:none;gap:2px;align-items:flex-end;height:18px;margin-left:auto;flex:0 0 auto}
+.mic-btn.listening .eq{display:flex}
+.mic-btn.listening .eq i{width:3px;background:#2A0F00;border-radius:2px;animation:eq .8s ease-in-out infinite}
+.mic-btn.listening .eq i:nth-child(1){height:8px;animation-delay:0s}
+.mic-btn.listening .eq i:nth-child(2){height:16px;animation-delay:.15s}
+.mic-btn.listening .eq i:nth-child(3){height:10px;animation-delay:.3s}
+@keyframes eq{0%,100%{transform:scaleY(.45)}50%{transform:scaleY(1.15)}}
+@media (min-width:720px){
+  .composer{padding:8px 16px 14px}
+  .mic-row{grid-template-columns:220px 300px; justify-content:center}
+  .type-row{max-width:640px;width:100%;margin:0 auto}
+  .quickrow{padding:4px 16px 8px; justify-content:center}
+  .chat{padding:12px 16px 16px}
+  .msg{max-width:78%}
+}
+
+/* ---------- Split view ---------- */
+.split-view{position:fixed;inset:0;z-index:70;display:none;flex-direction:column;background:var(--bg)}
+body.split .split-view{display:flex}
+body.split #appMain{display:none}
+.split-pane{
+  flex:1 1 50%; min-height:0; display:flex; flex-direction:column; position:relative;
+  padding:calc(8px + var(--safe-t)) 14px 10px;
+  background:
+    radial-gradient(520px 260px at 85% 0%,rgba(55,227,208,.12),transparent 62%),
+    radial-gradient(480px 240px at 10% 100%,rgba(63,182,255,.10),transparent 60%),
+    #060D1C;
+}
+.split-top{transform:rotate(180deg); background:
+    radial-gradient(520px 260px at 85% 0%,rgba(46,216,162,.13),transparent 62%),
+    radial-gradient(480px 240px at 10% 100%,rgba(245,196,81,.08),transparent 60%),
+    #060E1C;}
+.sp-bar{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+.sp-flag{display:inline-flex;align-items:center;gap:5px;font-weight:800;font-size:.86rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.sp-chip{font-size:.66rem;font-weight:800;padding:4px 8px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid var(--line2);color:#DCEBFF;white-space:nowrap;max-width:46%;overflow:hidden;text-overflow:ellipsis}
+.sp-grow{flex:1}
+.sp-icon{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font-size:.86rem;background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--txt)}
+.sp-text{
+  flex:1 1 auto; min-height:0; display:flex; align-items:center; justify-content:center; text-align:center;
+  padding:8px 4px; overflow-y:auto; font-weight:800; letter-spacing:-.02em; line-height:1.32;
+  font-size:calc(1.55rem * var(--cap)); color:#F4FAFF; white-space:pre-wrap; word-break:break-word;
+}
+.sp-text.placeholder{color:var(--muted2);font-weight:700;font-size:calc(1.05rem * var(--cap))}
+.sp-src{flex:0 0 auto;text-align:center;font-size:.8rem;color:var(--muted);font-weight:600;min-height:18px;margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sp-hist{flex:0 0 auto;display:flex;flex-direction:column;gap:2px;margin:0 0 6px;max-height:42px;overflow:hidden}
+.sp-hist div{font-size:.68rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+.sp-foot{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:5px}
+.sp-mic{
+  display:flex;align-items:center;justify-content:center;gap:8px;width:min(360px,100%);min-height:58px;padding:8px 18px;border-radius:999px;
+  background:var(--grad); color:#03202A; font-weight:800; font-size:1.06rem;
+  box-shadow:0 10px 26px rgba(55,227,208,.3), inset 0 1px 0 rgba(255,255,255,.45); transition:transform .1s;
+}
+.split-top .sp-mic{background:linear-gradient(135deg,#2ED8A2,#F5C451); color:#07231A}
+.sp-mic:active{transform:scale(.97)}
+.sp-mic.listening{background:linear-gradient(135deg,#FFB25C,#FF7A6B) !important;color:#2A0F00 !important;animation:listenPulse 1.3s ease-out infinite}
+.sp-hint{font-size:.68rem;color:var(--muted);font-weight:600;text-align:center}
+.split-divider{position:relative;height:3px;flex:0 0 auto;background:linear-gradient(90deg,transparent,var(--cyan),var(--emerald),var(--gold),transparent);z-index:2}
+#splitSwap{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;
+  background:#0E2240;border:1px solid rgba(55,227,208,.5);color:var(--cyan);font-size:1.1rem;font-weight:800;
+  box-shadow:0 6px 16px rgba(0,0,0,.45);display:grid;place-items:center;
+}
+@media (min-width:720px){
+  .sp-text{font-size:calc(2.1rem * var(--cap))}
+  .split-pane{padding-left:28px;padding-right:28px}
+}
+
+/* ---------- Modals / sheets ---------- */
+.modal{position:fixed;inset:0;z-index:90;display:none}
+.modal.open{display:flex}
+.modal-back{position:absolute;inset:0;background:rgba(2,6,14,.72);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.sheet{
+  position:relative;margin:auto auto 0;width:100%;max-height:92dvh;overflow-y:auto;overscroll-behavior:contain;
+  background:linear-gradient(180deg,#0F2039 0%,#0A172B 100%);border:1px solid var(--line2);border-bottom:0;
+  border-radius:24px 24px 0 0;padding:10px 16px calc(18px + var(--safe-b));box-shadow:0 -18px 60px rgba(0,0,0,.55);
+  animation:sheetUp .22s ease-out;
+}
+@keyframes sheetUp{from{opacity:.6;transform:translateY(26px)}to{opacity:1;transform:none}}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 0 10px;position:sticky;top:-10px;z-index:3;background:linear-gradient(180deg,#0F2039 75%,rgba(15,32,57,0))}
+.sheet-head h2{margin:0;font-size:1.08rem;font-weight:800;letter-spacing:-.02em}
+.x{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.07);border:1px solid var(--line);font-size:.86rem;color:#D5E3F5}
+.x:hover{background:rgba(255,255,255,.14)}
+@media (min-width:720px){
+  .sheet{margin:auto;max-width:560px;border-radius:24px;border-bottom:1px solid var(--line2);max-height:88dvh;padding-bottom:20px}
+  .sheet.wide{max-width:680px}
+  #settingsModal .sheet{max-width:600px}
+  .sheet-head{top:-10px}
+}
+
+/* Persona sheet */
+.side-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:rgba(255,255,255,.05);padding:5px;border-radius:14px;border:1px solid var(--line)}
+.side-tabs button{display:flex;flex-direction:column;align-items:center;gap:1px;padding:8px 6px;border-radius:10px;font-weight:800;font-size:.86rem;color:var(--muted);transition:background .15s,color .15s}
+.side-tabs button small{font-size:.62rem;font-weight:600;opacity:.85}
+.side-tabs button.on{background:linear-gradient(180deg,rgba(55,227,208,.22),rgba(55,227,208,.08));color:#C9FBF4;box-shadow:inset 0 0 0 1px rgba(55,227,208,.45)}
+.ps-desc{margin:9px 2px 4px;font-size:.76rem;color:var(--muted);font-weight:600}
+.ps-desc b{color:#BFEFE9}
+.ps-section{margin-top:10px}
+.ps-section>label{display:block;font-size:.72rem;font-weight:800;color:var(--muted);letter-spacing:.03em;margin-bottom:5px}
+.grid{display:grid;gap:6px}
+.g2{grid-template-columns:1fr 1fr}
+.g4{grid-template-columns:repeat(4,1fr)}
+.opt{
+  position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:48px;padding:8px 6px;
+  border-radius:12px;background:rgba(255,255,255,.05);border:1px solid var(--line);font-weight:800;font-size:.92rem;color:#DBE8FA;
+  transition:background .15s, border-color .15s, transform .1s;
+}
+.opt small{font-size:.64rem;font-weight:600;color:var(--muted);line-height:1.2}
+.opt:hover{background:rgba(255,255,255,.1)}
+.opt:active{transform:scale(.97)}
+.opt.on{background:linear-gradient(180deg,rgba(55,227,208,.24),rgba(63,182,255,.10));border-color:var(--cyan);color:#F2FFFD;box-shadow:0 0 0 1px rgba(55,227,208,.35), 0 6px 16px rgba(55,227,208,.18)}
+.opt.on small{color:#B9F1EA}
+.opt.tone{flex-direction:row;justify-content:flex-start;align-items:center;text-align:left;gap:8px;min-height:52px;padding:8px 10px;font-size:.9rem}
+.opt.tone b{display:block;font-weight:800}
+.opt.tone small{display:block}
+.opt.tone .te{font-size:1.18rem;line-height:1}
+.opt.tone>span.tx{display:flex;flex-direction:column;min-width:0}
+.ps-preview{margin-top:12px;padding:10px 12px;border-radius:14px;background:rgba(6,14,28,.7);border:1px dashed rgba(55,227,208,.35)}
+.ps-sample{font-size:.88rem;font-weight:700;color:#D5F6F1;line-height:1.55;margin-bottom:8px;min-height:2.6em}
+.ps-sample::before{content:"“"}.ps-sample::after{content:"”"}
+.ps-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.btn-preview{display:inline-flex;align-items:center;gap:6px;height:42px;padding:0 16px;border-radius:12px;font-weight:800;font-size:.9rem;color:#04222C;background:var(--grad);box-shadow:0 6px 18px rgba(55,227,208,.25)}
+.btn-preview:active{transform:scale(.97)}
+.ps-engine{font-size:.68rem;color:var(--muted);font-weight:600}
+.btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:6px;width:100%;height:50px;border-radius:14px;font-weight:800;font-size:1rem;color:#03202A;background:var(--grad);box-shadow:0 8px 22px rgba(55,227,208,.26);transition:transform .1s, filter .15s}
+.btn-primary:hover{filter:brightness(1.06)}
+.btn-primary:active{transform:scale(.98)}
+.btn-primary[hidden]{display:none}
+.btn-ghost{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:46px;padding:0 14px;border-radius:14px;font-weight:800;font-size:.9rem;color:#CFE6FF;background:rgba(255,255,255,.06);border:1px solid var(--line2)}
+.btn-sm{display:inline-flex;align-items:center;justify-content:center;gap:5px;height:38px;padding:0 12px;border-radius:11px;font-weight:800;font-size:.82rem;color:#D5E5F8;background:rgba(255,255,255,.06);border:1px solid var(--line);white-space:nowrap}
+.btn-sm:hover{background:rgba(255,255,255,.12)}
+.btn-sm.primary{color:#04222C;background:var(--grad);border:0}
+.btn-sm[hidden]{display:none}
+.ps-done{margin-top:12px}
+
+/* Lang sheet */
+.lang-list{display:flex;flex-direction:column;gap:5px;padding-bottom:4px}
+.lang-opt{display:flex;align-items:center;gap:10px;padding:10px 10px;border-radius:13px;background:rgba(255,255,255,.04);border:1px solid var(--line);text-align:left;transition:background .12s, border-color .12s}
+.lang-opt:hover{background:rgba(255,255,255,.09)}
+.lang-opt.on{border-color:var(--cyan);background:rgba(55,227,208,.12)}
+.lang-opt .cc{width:44px;height:30px;font-size:.74rem;color:#BDEFEA;border-color:rgba(55,227,208,.35);background:rgba(55,227,208,.10)}
+.lang-opt .lo-txt{display:flex;flex-direction:column;min-width:0;flex:1}
+.lang-opt .lo-native{font-weight:800;font-size:.98rem}
+.lang-opt .lo-en{font-size:.7rem;color:var(--muted);font-weight:600}
+.lang-opt .lo-check{color:var(--cyan);font-weight:900;font-size:1rem;opacity:0}
+.lang-opt.on .lo-check{opacity:1}
+.lang-opt .lo-code{font-size:.62rem;color:var(--muted2);font-weight:700;border:1px solid var(--line);border-radius:6px;padding:1px 5px}
+
+/* Share sheet */
+.share-body{display:flex;flex-direction:column;align-items:center;gap:11px}
+.qr-wrap{padding:12px;border-radius:20px;background:#fff;box-shadow:0 14px 38px rgba(0,0,0,.45);line-height:0}
+#qrCanvas{width:216px;height:216px;display:block}
+.share-desc{margin:0;text-align:center;color:var(--muted);font-size:.8rem;line-height:1.6}
+.url-row{display:flex;gap:6px;width:100%}
+.url-row input{flex:1;min-width:0;height:42px;border-radius:11px;border:1px solid var(--line);background:rgba(6,14,28,.8);color:#BFE9FF;padding:0 12px;font-size:.82rem;font-weight:700;outline:none}
+.share-btns{display:flex;gap:8px;width:100%}
+.share-btns .btn-primary{flex:1.25;height:46px;font-size:.95rem}
+.share-btns .btn-ghost{flex:1}
+
+/* Install sheet */
+.install-lead{margin:0 0 10px;font-size:.86rem;color:#CFE2F8;line-height:1.6}
+#btnInstallNow{margin-bottom:12px}
+.inst-step{display:flex;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.inst-step .num{flex:0 0 auto;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:.8rem;color:#04222C;background:var(--grad)}
+.inst-step strong{display:block;font-size:.9rem;font-weight:800;margin-bottom:2px}
+.inst-step p{margin:0;font-size:.8rem;color:var(--muted);line-height:1.6}
+.inst-step b{color:#D5ECFF}
+.install-note{margin:10px 0 0;font-size:.72rem;color:var(--muted2)}
+
+/* Settings sheet */
+.set-sec{padding:12px 0 4px;border-top:1px solid var(--line)}
+.set-sec:first-child{border-top:0;padding-top:2px}
+.set-sec h3{margin:0 0 8px;font-size:.86rem;font-weight:800;letter-spacing:-.01em}
+.set-sec h3 small{font-weight:600;font-size:.68rem;color:var(--muted);margin-left:6px}
+.engine-cards{display:flex;flex-direction:column;gap:7px}
+.eng-card{display:flex;gap:9px;align-items:flex-start;padding:10px 11px;border-radius:13px;background:rgba(255,255,255,.045);border:1px solid var(--line);cursor:pointer}
+.eng-card:has(input:checked){border-color:var(--cyan);background:rgba(55,227,208,.10)}
+.eng-card input{margin-top:4px;accent-color:var(--cyan);width:17px;height:17px;flex:0 0 auto}
+.eng-card b{font-size:.9rem;font-weight:800}
+.eng-card b em{font-style:normal;font-size:.62rem;font-weight:800;padding:1px 6px;border-radius:999px;background:var(--grad-gold);color:#1A1200;margin-left:5px;vertical-align:1px}
+.eng-card span{display:block;font-size:.68rem;color:#9FF3EA;font-weight:700;margin-top:1px}
+.eng-card p{margin:4px 0 0;font-size:.74rem;color:var(--muted);line-height:1.55}
+.key-box{margin-top:8px;padding:10px;border-radius:13px;background:rgba(6,14,28,.72);border:1px dashed rgba(245,196,81,.35)}
+.key-box.off{display:none}
+.key-row{display:flex;gap:6px}
+.key-row input{flex:1;min-width:0;height:40px;border-radius:10px;border:1px solid var(--line);background:rgba(10,22,42,.9);color:var(--txt);padding:0 11px;font-size:.84rem;outline:none}
+.key-row input:focus{border-color:var(--gold)}
+.key-note{margin-top:7px;font-size:.7rem;color:var(--muted);line-height:1.55}
+.key-note.ok{color:#9FF3EA}
+.set-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0}
+.set-row>span{font-size:.86rem;font-weight:700}
+.set-row>span small{display:block;font-size:.66rem;font-weight:600;color:var(--muted)}
+.set-row input[type=range]{flex:1;accent-color:var(--cyan);max-width:200px}
+#rateOut{font-size:.8rem;font-weight:800;color:#9FF3EA;min-width:46px;text-align:right}
+.seg{display:inline-flex;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:11px;padding:3px;gap:2px}
+.seg button{padding:6px 10px;border-radius:8px;font-size:.76rem;font-weight:700;color:var(--muted)}
+.seg button.on{background:linear-gradient(180deg,rgba(55,227,208,.28),rgba(55,227,208,.12));color:#E9FFFC;box-shadow:inset 0 0 0 1px rgba(55,227,208,.4)}
+.switch{position:relative;width:48px;height:28px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid var(--line);transition:background .15s}
+.switch i{position:absolute;top:2px;left:2px;width:22px;height:22px;border-radius:50%;background:#C6D6EC;transition:transform .18s, background .18s}
+.switch[aria-checked="true"]{background:rgba(55,227,208,.4);border-color:rgba(55,227,208,.6)}
+.switch[aria-checked="true"] i{transform:translateX(20px);background:#F2FFFD}
+.btn-row{display:flex;flex-wrap:wrap;gap:6px}
+.privacy-note{margin:9px 0 0;font-size:.72rem;color:var(--muted);line-height:1.65}
+.brand-foot{margin-top:10px;font-size:.66rem;color:var(--muted2);text-align:center}
+
+/* Phrasebook */
+.cat-chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}
+.cat-chips::-webkit-scrollbar{display:none}
+.cat-chip{flex:0 0 auto;height:36px;padding:0 12px;border-radius:999px;font-size:.8rem;font-weight:800;background:rgba(255,255,255,.06);border:1px solid var(--line);color:#D3E2F6;white-space:nowrap}
+.cat-chip.on{background:rgba(55,227,208,.18);border-color:rgba(55,227,208,.5);color:#C9FBF4}
+.pb-list{display:flex;flex-direction:column;gap:6px;padding-bottom:4px}
+.pb-item{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:13px;background:rgba(255,255,255,.045);border:1px solid var(--line)}
+.pb-txt{flex:1;min-width:0;display:flex;flex-direction:column}
+.pb-txt b{font-size:.88rem;font-weight:800;line-height:1.4}
+.pb-txt span{font-size:.76rem;color:var(--muted);font-weight:600;line-height:1.4}
+.pb-item .btn-sm{flex:0 0 auto}
+
+/* History */
+.hist-actions{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.hist-list{display:flex;flex-direction:column;gap:6px;max-height:44dvh;overflow-y:auto;padding-right:2px}
+.hist-item{padding:8px 10px;border-radius:11px;background:rgba(255,255,255,.045);border:1px solid var(--line);font-size:.8rem}
+.hist-item .hm{font-size:.64rem;color:var(--muted);font-weight:700;margin-bottom:2px}
+.hist-item .hs{color:var(--muted)}
+.hist-item .hd{font-weight:800;color:#F0F8FF}
+.hist-empty{color:var(--muted);font-size:.84rem;padding:14px 4px;text-align:center}
+
+/* Mic help */
+.help-list{margin:0 0 12px;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.help-list li{display:flex;gap:8px;font-size:.82rem;color:#CFE0F5;line-height:1.55}
+.help-list li b{color:#fff}
+.help-list .hi{flex:0 0 auto}
+
+/* Toast */
+.toast{
+  position:fixed;left:50%;bottom:calc(168px + var(--safe-b));transform:translate(-50%,18px);z-index:120;
+  max-width:min(92vw,460px);padding:10px 16px;border-radius:999px;background:rgba(10,22,42,.96);border:1px solid rgba(55,227,208,.45);
+  color:#E6FDF9;font-size:.84rem;font-weight:700;text-align:center;box-shadow:0 14px 36px rgba(0,0,0,.5);
+  opacity:0;pointer-events:none;transition:opacity .2s, transform .2s;line-height:1.45;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+body.split .toast{bottom:50%;transform:translate(-50%,50%)}
+body.split .toast.show{transform:translate(-50%,50%)}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.001s !important;transition-duration:.001s !important}
+}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#chat">본문으로 건너뛰기</a>
+
+<div id="appMain">
+  <header class="topbar">
+    <div class="topbar-in">
+      <div class="brand">
+        <svg class="logo-svg" viewBox="0 0 48 48" aria-hidden="true">
+          <defs>
+            <linearGradient id="lgS" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#56F4E0"/><stop offset=".55" stop-color="#3CB8FF"/><stop offset="1" stop-color="#2ED8A2"/>
+            </linearGradient>
+          </defs>
+          <rect x="1.5" y="1.5" width="45" height="45" rx="13" fill="#0A1A30" stroke="rgba(255,255,255,.16)"/>
+          <path d="M32.6 15.6c-.5-4.1-4.4-6.2-8.6-6.2-4.7 0-8.6 2.5-8.6 6.6 0 4.8 5.2 5.7 8.9 6.7 3.6 1 7 2 7 5.7 0 4.1-4 6.6-8.7 6.6-4.4 0-8.3-2.1-8.8-6.2" fill="none" stroke="url(#lgS)" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="35.6" cy="34.2" r="2.7" fill="#F5C451"/>
+        </svg>
+        <div class="brand-txt">
+          <div class="brand-name">Sona<span class="brand-ko">소나</span></div>
+          <div class="brand-sub">실시간 동시통역 · Voice Persona Live Translator</div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button id="btnCapCycle" class="icon-btn" type="button" title="자막 글자 크기 (보통·크게·특대)" aria-label="자막 글자 크기 바꾸기"><span class="aa">가<small>A</small></span></button>
+        <button id="btnShare" class="icon-btn" type="button" title="공유 · QR 코드" aria-label="공유 및 QR 코드">🔗</button>
+        <button id="btnSettings" class="icon-btn" type="button" title="설정 · AI 음성 · 말 속도" aria-label="설정">⚙️</button>
+        <button id="btnInstall" class="install-btn js-install" type="button" aria-label="앱 설치하기">📲 <span class="lbl-long">앱 </span>설치하기</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="stage-wrap">
+    <section class="langbar" aria-label="언어 선택">
+      <button id="srcLangBtn" class="lang-btn" type="button" aria-label="내 언어 선택">
+        <span class="lb-role">내 언어</span>
+        <span class="lb-val"><span class="cc" id="srcFlag">KR</span><b id="srcName">한국어</b></span>
+      </button>
+      <button id="swapBtn" class="swap-btn" type="button" title="언어 방향 바꾸기" aria-label="언어 방향 바꾸기">⇄</button>
+      <button id="dstLangBtn" class="lang-btn" type="button" aria-label="상대 언어 선택">
+        <span class="lb-role">상대 언어</span>
+        <span class="lb-val"><span class="cc" id="dstFlag">US</span><b id="dstName">English</b></span>
+      </button>
+    </section>
+
+    <section class="persona-deck" aria-label="양방향 목소리 페르소나">
+      <div class="pcard mine" id="pcardMine" role="button" tabindex="0" aria-label="내 목소리 페르소나 설정 열기">
+        <div class="pc-top">
+          <span class="pc-title">🎙 내 목소리</span>
+          <button class="pc-play" type="button" data-preview="mine" aria-label="내 목소리 미리듣기">🔊</button>
+        </div>
+        <div class="pc-sub">상대에게 이렇게 들려요</div>
+        <div class="pc-chips">
+          <span class="chip" id="pcMineGender">♂ 남성</span>
+          <span class="chip" id="pcMineAge">30대</span>
+          <span class="chip tone" id="pcMineTone">😊 친근하게</span>
+        </div>
+      </div>
+      <div class="pcard theirs" id="pcardTheirs" role="button" tabindex="0" aria-label="상대 목소리 페르소나 설정 열기">
+        <div class="pc-top">
+          <span class="pc-title">👂 상대 목소리</span>
+          <button class="pc-play" type="button" data-preview="theirs" aria-label="상대 목소리 미리듣기">🔊</button>
+        </div>
+        <div class="pc-sub">나는 이렇게 들어요</div>
+        <div class="pc-chips">
+          <span class="chip" id="pcTheirsGender">♀ 여성</span>
+          <span class="chip" id="pcTheirsAge">20대</span>
+          <span class="chip tone" id="pcTheirsTone">🎙 아나운서</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="viz-wrap" aria-label="실시간 음성 파형">
+      <canvas id="viz" height="42"></canvas>
+      <div class="viz-line">
+        <span id="statusText" class="status-text">🎙 마이크 버튼을 누르고 말하세요 · 또는 아래에 텍스트 입력</span>
+        <button id="engineBadge" class="engine-badge" type="button" title="음성 엔진 설정 열기">무료 모드 · 기기 음성</button>
+      </div>
+      <div id="liveStrip" class="live-strip" hidden></div>
+    </section>
+  </div>
+
+  <main id="chat" class="chat" aria-live="polite">
+    <div class="empty" id="emptyState">
+      <div class="empty-ico">🗣️</div>
+      <h2>말을 걸어 보세요</h2>
+      <p>마이크 버튼을 누르고 말하거나 아래에 텍스트를 입력하면,<br>상대 언어로 옮기고 <b>선택한 목소리 페르소나</b>로 바로 들려줘요.</p>
+      <div class="samples">
+        <button class="sample js-sample" type="button" data-text="안녕하세요, 만나서 반갑습니다.">안녕하세요, 만나서 반갑습니다.</button>
+        <button class="sample js-sample" type="button" data-text="화장실이 어디예요?">화장실이 어디예요?</button>
+        <button class="sample js-sample" type="button" data-text="이거 얼마예요?">이거 얼마예요?</button>
+      </div>
+    </div>
+  </main>
+
+  <section class="quickrow" aria-label="빠른 설정">
+    <button class="qchip" id="btnPhrasebook" type="button">📖 회화북</button>
+    <button class="qchip" id="btnHistory" type="button">🗂 기록</button>
+    <button class="qchip toggle" id="btnContinuous" type="button" aria-pressed="false">🔁 연속 동시통역 <i>OFF</i></button>
+    <button class="qchip toggle" id="btnAutoPlay" type="button" aria-pressed="true">🔊 자동 재생 <i>ON</i></button>
+    <button class="qchip" id="btnSplit" type="button">🙃 대면 분할 모드</button>
+  </section>
+
+  <footer class="composer">
+    <div class="type-row">
+      <button id="btnTextDir" class="dir-btn" type="button" data-dir="mine" title="입력 방향 바꾸기 (내 언어 ↔ 상대 언어)" aria-label="입력 방향 바꾸기"><span id="textDirLabel">나</span> ▾</button>
+      <input id="textInput" class="text-input" type="text" autocomplete="off" autocapitalize="sentences" enterkeyhint="send" placeholder="한국어로 입력하세요" aria-label="번역할 텍스트 입력">
+      <button id="btnSend" class="send-btn" type="button" aria-label="번역해서 보내기">➤</button>
+    </div>
+    <div class="mic-row">
+      <button id="btnMicTheirs" class="mic-btn secondary" type="button" aria-label="상대 말 받아쓰기">
+        <span class="mic-ico">🎧</span>
+        <span class="mic-txt"><b>상대 말 받아쓰기</b><small id="micTheirsSub">English → 한국어</small></span>
+        <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button>
+      <button id="btnMicMine" class="mic-btn primary" type="button" aria-label="내 말하기">
+        <span class="mic-ico">🎙</span>
+        <span class="mic-txt"><b>내 말하기</b><small id="micMineSub">한국어 → English</small></span>
+        <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button>
+    </div>
+  </footer>
+</div>
+
+<!-- =============== 대면 분할 모드 (Face-to-Face Split View) =============== -->
+<div id="splitView" class="split-view" aria-hidden="true">
+  <section class="split-pane split-top" id="splitTop" aria-label="상대방 화면 (180도 회전)">
+    <div class="sp-bar">
+      <span class="sp-flag"><span class="cc" id="splitTopFlag">US</span><span id="splitTopLang">English</span></span>
+      <button class="sp-chip" id="splitTopChip" type="button" data-open-persona="mine" title="내 목소리 설정">🎙 ♂ 남성 · 30대 · 친근하게</button>
+      <span class="sp-grow"></span>
+      <button class="sp-icon js-install" type="button" aria-label="앱 설치하기" title="앱 설치하기">📲</button>
+      <button class="sp-icon js-exit-split" type="button" aria-label="분할 모드 닫기" title="분할 모드 닫기">✕</button>
+    </div>
+    <div class="sp-text placeholder" id="splitTopText" dir="ltr">Tap the mic and speak</div>
+    <div class="sp-src" id="splitTopSrc"></div>
+    <div class="sp-hist" id="splitTopHist"></div>
+    <div class="sp-foot">
+      <button class="sp-mic" id="splitMicTop" type="button">🎙 <span id="splitMicTopLabel">Tap to speak</span></button>
+      <div class="sp-hint" id="splitTopHint">Tap to speak</div>
+    </div>
+  </section>
+  <div class="split-divider"><button id="splitSwap" type="button" title="언어 방향 바꾸기" aria-label="언어 방향 바꾸기">⇄</button></div>
+  <section class="split-pane split-bottom" id="splitBottom" aria-label="내 화면">
+    <div class="sp-bar">
+      <span class="sp-flag"><span class="cc" id="splitBottomFlag">KR</span><span id="splitBottomLang">한국어</span></span>
+      <button class="sp-chip" id="splitBottomChip" type="button" data-open-persona="theirs" title="상대 목소리 설정">👂 ♀ 여성 · 20대 · 아나운서</button>
+      <span class="sp-grow"></span>
+      <button class="sp-icon js-install" type="button" aria-label="앱 설치하기" title="앱 설치하기">📲</button>
+      <button class="sp-icon js-exit-split" type="button" aria-label="분할 모드 닫기" title="분할 모드 닫기">✕</button>
+    </div>
+    <div class="sp-text placeholder" id="splitBottomText">마이크를 누르고 말하세요</div>
+    <div class="sp-src" id="splitBottomSrc"></div>
+    <div class="sp-hist" id="splitBottomHist"></div>
+    <div class="sp-foot">
+      <button class="sp-mic" id="splitMicBottom" type="button">🎙 <span id="splitMicBottomLabel">눌러서 말하기</span></button>
+      <div class="sp-hint" id="splitBottomHint">눌러서 말하기 · 다시 누르면 끝</div>
+    </div>
+  </section>
+</div>
+
+<!-- =============== 목소리 페르소나 시트 =============== -->
+<div class="modal" id="personaModal" aria-hidden="true">
+  <div class="modal-back" data-close></div>
+  <div class="sheet wide" role="dialog" aria-modal="true" aria-labelledby="personaTitle">
+    <div class="sheet-head">
+      <h2 id="personaTitle">🎙 목소리 페르소나</h2>
+      <button class="x" type="button" data-close aria-label="닫기">✕</button>
+    </div>
+    <div class="side-tabs" role="tablist" aria-label="페르소나 대상">
+      <button type="button" data-side="mine" class="on">🎙 내 목소리<small>상대에게 들려요</small></button>
+      <button type="button" data-side="theirs">👂 상대 목소리<small>내가 들어요</small></button>
+    </div>
+    <div class="ps-desc" id="psDesc"></div>
+
+    <div class="ps-section">
+      <label>성별</label>
+      <div class="grid g2" id="psGender">
+        <button type="button" class="opt" data-gender="male">♂ 남성</button>
+        <button type="button" class="opt" data-gender="female">♀ 여성</button>
+      </div>
+    </div>
+
+    <div class="ps-section">
+      <label>연령대 — 10대부터 80대까지</label>
+      <div class="grid g4" id="psAge">
+        <button type="button" class="opt" data-age="10">10대</button>
+        <button type="button" class="opt" data-age="20">20대</button>
+        <button type="button" class="opt" data-age="30">30대</button>
+        <button type="button" class="opt" data-age="40">40대</button>
+        <button type="button" class="opt" data-age="50">50대</button>
+        <button type="button" class="opt" data-age="60">60대</button>
+        <button type="button" class="opt" data-age="70">70대</button>
+        <button type="button" class="opt" data-age="80">80대</button>
+      </div>
+    </div>
+
+    <div class="ps-section">
+      <label>목소리 톤 · 감정</label>
+      <div class="grid g2" id="psTone">
+        <button type="button" class="opt tone" data-tone="announcer"><span class="te">🎙</span><span class="tx"><b>아나운서·성우</b><small>또렷한 발성</small></span></button>
+        <button type="button" class="opt tone" data-tone="friendly"><span class="te">😊</span><span class="tx"><b>친근하게</b><small>따뜻하고 편안한</small></span></button>
+        <button type="button" class="opt tone" data-tone="business"><span class="te">💼</span><span class="tx"><b>사무적·비즈니스</b><small>간결하고 단정한</small></span></button>
+        <button type="button" class="opt tone" data-tone="polite"><span class="te">🙇</span><span class="tx"><b>정중하게</b><small>공손하고 예의 바른</small></span></button>
+        <button type="button" class="opt tone" data-tone="bright"><span class="te">✨</span><span class="tx"><b>밝고 경쾌하게</b><small>생기 있고 활기찬</small></span></button>
+        <button type="button" class="opt tone" data-tone="calm"><span class="te">🍃</span><span class="tx"><b>차분하게</b><small>느긋하고 안정된</small></span></button>
+        <button type="button" class="opt tone" data-tone="passionate"><span class="te">🔥</span><span class="tx"><b>열정·설득</b><small>힘 있고 설득력 있는</small></span></button>
+        <button type="button" class="opt tone" data-tone="whisper"><span class="te">🤫</span><span class="tx"><b>조용히·속삭임</b><small>나직하고 부드러운</small></span></button>
+      </div>
+    </div>
+
+    <div class="ps-preview">
+      <div class="ps-sample" id="psSample"></div>
+      <div class="ps-actions">
+        <button class="btn-preview" id="psPreview" type="button">🔊 이 목소리 미리듣기</button>
+        <span class="ps-engine" id="psEngine">기본 무료 모드 · 기기 음성 튜닝</span>
+      </div>
+    </div>
+    <button class="btn-primary ps-done" id="psDone" type="button">완료</button>
+  </div>
+</div>
+
+<!-- =============== 언어 선택 시트 =============== -->
+<div class="modal" id="langModal" aria-hidden="true">
+  <div class="modal-back" data-close></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="langTitle">
+    <div class="sheet-head">
+      <h2 id="langTitle">언어 선택</h2>
+      <button class="x" type="button" data-close aria-label="닫기">✕</button>
+    </div>
+    <div class="lang-list" id="langList"></div>
+  </div>
+</div>
+
+<!-- =============== 공유 · QR 시트 =============== -->
+<div class="modal" id="shareModal" aria-hidden="true">
+  <div class="modal-back" data-close></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
+    <div class="sheet-head">
+      <h2 id="shareTitle">🔗 Sona 공유하기</h2>
+      <button class="x" type="button" data-close aria-label="닫기">✕</button>
+    </div>
+    <div class="share-body">
+      <div class="qr-wrap"><canvas id="qrCanvas" width="480" height="480" aria-label="Sona 공유 QR 코드"></canvas></div>
+      <p class="share-desc">카메라로 QR을 찍거나 링크를 누르면 <b>설치 없이 바로</b> 통역을 시작해요.<br>원하면 홈 화면에 앱처럼 설치할 수 있어요.</p>
+      <div class="url-row">
+        <input id="shareUrl" type="text" readonly value="https://sangjun-park-psj.github.io/sona/" aria-label="공유 링크">
+        <button id="btnCopyLink" class="btn-sm primary" type="button">📋 복사</button>
+      </div>
+      <div class="share-btns">
+        <button id="btnWebShare" class="btn-primary" type="button">📤 공유하기</button>
+        <button id="btnInstallFromShare" class="btn-ghost" type="button">📲 앱 설치 안내</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- =============== 앱 설치 안내 시트 =============== -->
+<div class="modal" id="installModal" aria-hidden="true">
+  <div class="modal-back" data-close></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="installTitle">
+    <div class="sheet-head">
+      <h2 id="installTitle">📲 Sona 앱 설치하기</h2>
+      <button class="x" type="button" data-close aria-label="닫기">✕</button>
+    </div>
+    <p class="install-lead" id="installLead">홈 화면에 설치하면 주소창 없는 <b>전체 화면 앱</b>처럼 열려요. 벨소리·설정과 똑같이 아이콘만 누르면 바로 통역을 시작합니다.</p>
+    <button id="btnInstallNow" class="btn-primary" type="button" hidden>📲 지금 설치하기</button>
+    <div class="inst-step"><span class="num">1</span><div><strong>Android · Chrome</strong><p>위 <b>“지금 설치하기”</b> 버튼이 보이면 누르면 설치 창이 떠요. 버튼이 없으면 주소창 오른쪽 메뉴(<b>⋮</b>) → <b>앱 설치</b> 또는 <b>홈 화면에 추가</b>를 누르세요.</p></div></div>
+    <div class="inst-step"><span class="num">2</span><div><strong>iPhone · iPad · Safari</strong><p>하단의 공유 버튼(<b>□↑</b>) → 목록을 내려 <b>홈 화면에 추가</b> → 오른쪽 위 <b>추가</b>. (카카오톡·인스타그램 앱 내 브라우저에서는 Safari로 열어 주세요.)</p></div></div>
+    <div class="inst-step"><span class="num">3</span><div><strong>PC · Chrome / Edge</strong><p>주소창 오른쪽의 <b>설치 아이콘</b> 또는 메뉴(<b>⋮</b>) → <b>페이지를 앱으로 설치</b>. 바탕화면·작업표시줄에 앱처럼 생겨요.</p></div></div>
+    <p class="install-note">이미 홈 화면·앱으로 열고 있다면 이 안내는 필요 없어요.</p>
+  </div>
+</div>
+
+<!-- =============== 설정 시트 =============== -->
+<div class="modal" id="settingsModal" aria-hidden="true">
+  <div class="modal-back" data-close></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="sheet-head">
+      <h2 id="settingsTitle">⚙️ 설정</h2>
+      <button class="x" type="button" data-close aria-label="닫기">✕</button>
+    </div>
+
+    <section class="set-sec">
+      <h3>음성 엔진 <small>번역 말투 + 목소리 합성</small></h3>
+      <div class="engine-cards">
+        <label class="eng-card">
+          <input type="radio" name="engine" value="free" checked>
+          <div>
+            <b>기본 무료 모드</b><span>기기 음성 튜닝 · 가입·키 없음 · 무료</span>
+            <p>휴대폰·PC에 설치된 음성으로 성별·연령대(10~80대)·톤을 음높이(pitch)·속도·문장 호흡으로 튜닝해 재생합니다. 오프라인에서도 작동해요.</p>
+          </div>
+        </label>
+        <label class="eng-card">
+          <input type="radio" name="engine" value="ai">
+          <div>
+            <b>AI 신경망 음성 <em>BYOK</em></b><span>내 OpenAI API 키로 연결</span>
+            <p><b>gpt-4o-mini</b>가 선택한 성별·연령대·톤에 딱 맞는 자연스러운 말투로 의역하고, <b>gpt-4o-mini-tts</b>가 사람 같은 목소리로 읽어 줍니다. 내 OpenAI 계정에서 사용한 만큼만 과금됩니다.</p>
+          </div>
+        </label>
+      </div>
+      <div class="key-box off" id="keyBox">
+        <div class="key-row">
+          <input id="apiKeyInput" type="password" autocomplete="off" spellcheck="false" placeholder="sk-... (OpenAI API 키)" aria-label="OpenAI API 키">
+          <button id="btnSaveKey" class="btn-sm primary" type="button">저장</button>
+          <button id="btnDelKey" class="btn-sm" type="button" hidden>삭제</button>
+        </div>
+        <div class="key-note" id="keyNote">키는 이 브라우저(localStorage)에만 저장되며 Sona 서버를 거치지 않습니다. 번역·음성 요청은 브라우저에서 OpenAI로 바로 전송됩니다.</div>
+      </div>
+    </section>
+
+    <section class="set-sec">
+      <h3>재생 · 자막</h3>
+      <div class="set-row">
+        <label for="rateRange" style="font-size:.86rem;font-weight:700">말 속도</label>
+        <input id="rateRange" type="range" min="0.7" max="1.4" step="0.05" value="1">
+        <output id="rateOut">1.00×</output>
+      </div>
+      <div class="set-row">
+        <span>자막 글자 크기<small>시니어 배려 — 보통 / 크게 / 특대</small></span>
+        <div class="seg" id="capSeg">
+          <button type="button" data-cap="1">보통</button>
+          <button type="button" data-cap="1.22">크게</button>
+          <button type="button" data-cap="1.48">특대</button>
+        </div>
+      </div>
+      <div class="set-row">
+        <span>자동 재생<small>번역이 나오면 바로 들려주기</small></span>
+        <button class="switch" id="swAutoPlay" type="button" role="switch" aria-checked="true" aria-label="자동 재생"><i></i></button>
+      </div>
+      <div class="set-row">
+        <span>연속 동시통역<small>말이 끝나도 자동으로 다시 듣기</small></span>
+        <button class="switch" id="swContinuous" type="button" role="switch" aria-checked="false" aria-label="연속 동시통역"><i></i></button>
+      </div>
+    </section>
+
+    <section class="set-sec">
+      <h3>앱 · 개인정보</h3>
+      <div class="btn-row">
+        <button id="btnInstall2" class="btn-sm js-install" type="button">📲 앱 설치하기</button>
+        <button id="btnShare2" class="btn-sm" type="button">🔗 공유 · QR</button>
+        <button id="btnHistory2" class="btn-sm" type="button">🗂 기록 내보내기</button>
+      </div>
+      <p class="privacy-note">대화 기록과 설정은 이 기기에만 저장됩니다. 무료 모드의 번역은 입력한 텍스트를 공개 번역 서비스(Google · MyMemory)로 보내 처리하고, AI 모드를 켜면 내 OpenAI 키로 OpenAI에 바로 전송합니다. Sona는 별도 서버를 운영하지 않습니다.</p>
+      <div class="brand-foot">Sona 소나 · v1.0.0 · Voice Persona Live Translator</div>
+    </section>
+  </div>
+</div>
+
+<!-- =============== 회화북 시트 =============== -->
+<div class="modal" id="phraseModal" aria-hidden="true">
+  <div class="modal-back" data-close></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="phraseTitle">
+    <div class="sheet-head">
+      <h2 id="phraseTitle">📖 상황별 회화북</h2>
+      <button class="x" type="button" data-close aria-label="닫기">✕</button>
+    </div>
+    <div class="cat-chips" id="catChips"></div>
+    <div class="pb-list" id="pbList"></div>
+  </div>
+</div>
+
+<!-- =============== 기록 시트 =============== -->
+<div class="modal" id="historyModal" aria-hidden="true">
+  <div class="modal-back" data-close></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="histTitle">
+    <div class="sheet-head">
+      <h2 id="histTitle">🗂 대화 기록</h2>
+      <button class="x" type="button" data-close aria-label="닫기">✕</button>
+    </div>
+    <div class="hist-actions">
+      <button id="btnHistCopy" class="btn-sm" type="button">📋 전체 복사</button>
+      <button id="btnHistTxt" class="btn-sm" type="button">⬇ .txt 저장</button>
+      <button id="btnHistMd" class="btn-sm" type="button">⬇ .md 저장</button>
+      <button id="btnHistClear" class="btn-sm" type="button" style="color:#FFB4A8;border-color:rgba(255,107,107,.35)">🗑 전체 삭제</button>
+    </div>
+    <div class="hist-list" id="histList"></div>
+  </div>
+</div>
+
+<!-- =============== 마이크 도움말 시트 =============== -->
+<div class="modal" id="micHelpModal" aria-hidden="true">
+  <div class="modal-back" data-close></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="micHelpTitle">
+    <div class="sheet-head">
+      <h2 id="micHelpTitle">🎙 마이크를 사용할 수 없어요</h2>
+      <button class="x" type="button" data-close aria-label="닫기">✕</button>
+    </div>
+    <ul class="help-list">
+      <li><span class="hi">🔒</span><div><b>마이크 권한</b> — 주소창 옆 자물쇠(또는 사이트 설정)에서 마이크를 <b>허용</b>으로 바꾸고 다시 눌러 주세요.</div></li>
+      <li><span class="hi">🌐</span><div><b>브라우저</b> — 음성인식은 <b>Chrome(Android·PC)</b> 또는 <b>Safari(iOS 14.5 이상)</b>에서 가장 잘 돼요. 카카오톡·인스타그램 같은 <b>앱 내 브라우저</b>에서는 제한됩니다.</div></li>
+      <li><span class="hi">📶</span><div><b>인터넷 연결</b> — 무료 음성인식은 브라우저의 음성인식 서버를 사용해요. 연결이 불안정하면 다시 시도해 주세요.</div></li>
+      <li><span class="hi">⌨️</span><div>지금 바로 쓸 수 있는 방법 — 아래 <b>텍스트로 입력</b>을 누르면 키보드로 입력해 똑같이 번역·재생할 수 있어요.</div></li>
+    </ul>
+    <button id="btnMicHelpType" class="btn-primary" type="button">⌨️ 텍스트로 입력하기</button>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* =========================================================
+   Sona — data.js : 브랜드 · 언어 · 목소리 페르소나 · 회화북 상수
+   (앱 이름/슬러그 등 브랜드 값은 brand.config.json → build.py 가 주입)
+   ========================================================= */
+const BRAND = {"name": "Sona", "nameKo": "소나", "slug": "sona", "url": "https://sangjun-park-psj.github.io/sona/", "title": "Sona · 실시간 동시통역 — Voice Persona Live Translator", "titleShort": "Sona · 실시간 동시통역", "taglineKo": "실시간 동시통역", "taglineEn": "Voice Persona Live Translator", "manifestName": "Sona · 실시간 동시통역", "manifestShort": "Sona", "description": "Sona(소나)는 실시간 동시통역 PWA입니다. 내 말은 상대에게, 상대 말은 나에게 — 성별·연령대(10~80대)·목소리 톤(아나운서·친근·비즈니스·정중 등 8종)을 양방향으로 따로 조절해 원하는 목소리 페르소나로 들려줍니다. 14개 언어, 대면 분할 모드, 회화북, QR 공유, 앱 설치 지원. 기본 무료 모드로 바로 사용하고, 원하면 내 OpenAI API 키로 AI 신경망 음성을 연결할 수 있습니다.", "theme": "#050B16", "bg": "#050B16", "accent": "#37E3D0", "accent2": "#2ED8A2", "gold": "#F5C451", "version": "1.0.0", "swCacheVersion": "sona-v1.0.0", "trackerSite": "sona", "iconLetter": "S"};
+
+/* 14개 언어 + 중국어 간체/번체 = 15개 항목 */
+const LANGS = [
+  { code:'ko',    tts:'ko-KR', trans:'ko',    cc:'KR', native:'한국어',        ko:'한국어',       en:'Korean',               rtl:false,
+    l10n:{ speak:'눌러서 말하기', listen:'듣는 중…', idle:'마이크를 누르고 말하세요', hint:'눌러서 말하기 · 다시 누르면 끝' } },
+  { code:'en',    tts:'en-US', trans:'en',    cc:'US', native:'English',       ko:'영어',         en:'English',              rtl:false,
+    l10n:{ speak:'Tap to speak', listen:'Listening…', idle:'Tap the mic and speak', hint:'Tap to speak · tap again to stop' } },
+  { code:'ja',    tts:'ja-JP', trans:'ja',    cc:'JP', native:'日本語',         ko:'일본어',       en:'Japanese',             rtl:false,
+    l10n:{ speak:'押して話す', listen:'聞き取り中…', idle:'マイクを押して話してください', hint:'押して話す · もう一度押すと終了' } },
+  { code:'zh-CN', tts:'zh-CN', trans:'zh-CN', cc:'CN', native:'简体中文',       ko:'중국어(간체)', en:'Chinese (Simplified)', rtl:false,
+    l10n:{ speak:'点击说话', listen:'正在聆听…', idle:'点击麦克风开始说话', hint:'点击说话 · 再点一次结束' } },
+  { code:'zh-TW', tts:'zh-TW', trans:'zh-TW', cc:'TW', native:'繁體中文',       ko:'중국어(번체)', en:'Chinese (Traditional)',rtl:false,
+    l10n:{ speak:'點擊說話', listen:'正在聆聽…', idle:'點擊麥克風開始說話', hint:'點擊說話 · 再點一次結束' } },
+  { code:'es',    tts:'es-ES', trans:'es',    cc:'ES', native:'Español',       ko:'스페인어',     en:'Spanish',              rtl:false,
+    l10n:{ speak:'Toca para hablar', listen:'Escuchando…', idle:'Toca el micrófono y habla', hint:'Toca para hablar · toca otra vez para parar' } },
+  { code:'fr',    tts:'fr-FR', trans:'fr',    cc:'FR', native:'Français',      ko:'프랑스어',     en:'French',               rtl:false,
+    l10n:{ speak:'Touchez pour parler', listen:'Écoute en cours…', idle:'Touchez le micro et parlez', hint:'Touchez pour parler · touchez encore pour arrêter' } },
+  { code:'de',    tts:'de-DE', trans:'de',    cc:'DE', native:'Deutsch',       ko:'독일어',       en:'German',               rtl:false,
+    l10n:{ speak:'Zum Sprechen tippen', listen:'Hört zu…', idle:'Mikrofon antippen und sprechen', hint:'Tippen zum Sprechen · nochmal zum Beenden' } },
+  { code:'vi',    tts:'vi-VN', trans:'vi',    cc:'VN', native:'Tiếng Việt',    ko:'베트남어',     en:'Vietnamese',           rtl:false,
+    l10n:{ speak:'Nhấn để nói', listen:'Đang nghe…', idle:'Nhấn micrô và nói', hint:'Nhấn để nói · nhấn lần nữa để dừng' } },
+  { code:'th',    tts:'th-TH', trans:'th',    cc:'TH', native:'ไทย',           ko:'태국어',       en:'Thai',                 rtl:false,
+    l10n:{ speak:'แตะเพื่อพูด', listen:'กำลังฟัง…', idle:'แตะไมโครโฟนแล้วพูด', hint:'แตะเพื่อพูด · แตะอีกครั้งเพื่อหยุด' } },
+  { code:'ru',    tts:'ru-RU', trans:'ru',    cc:'RU', native:'Русский',       ko:'러시아어',     en:'Russian',              rtl:false,
+    l10n:{ speak:'Нажмите, чтобы говорить', listen:'Слушаю…', idle:'Нажмите на микрофон и говорите', hint:'Нажмите, чтобы говорить · ещё раз — стоп' } },
+  { code:'ar',    tts:'ar-SA', trans:'ar',    cc:'SA', native:'العربية',        ko:'아랍어',       en:'Arabic',               rtl:true,
+    l10n:{ speak:'اضغط للتحدث', listen:'جارٍ الاستماع…', idle:'اضغط على الميكروفون وتحدث', hint:'اضغط للتحدث · اضغط مرة أخرى للإيقاف' } },
+  { code:'id',    tts:'id-ID', trans:'id',    cc:'ID', native:'Bahasa Indonesia', ko:'인도네시아어', en:'Indonesian',         rtl:false,
+    l10n:{ speak:'Ketuk untuk bicara', listen:'Mendengarkan…', idle:'Ketuk mikrofon dan bicara', hint:'Ketuk untuk bicara · ketuk lagi untuk berhenti' } },
+  { code:'pt',    tts:'pt-BR', trans:'pt',    cc:'BR', native:'Português',     ko:'포르투갈어',   en:'Portuguese',           rtl:false,
+    l10n:{ speak:'Toque para falar', listen:'Ouvindo…', idle:'Toque no microfone e fale', hint:'Toque para falar · toque de novo para parar' } },
+  { code:'it',    tts:'it-IT', trans:'it',    cc:'IT', native:'Italiano',      ko:'이탈리아어',   en:'Italian',              rtl:false,
+    l10n:{ speak:'Tocca per parlare', listen:'In ascolto…', idle:'Tocca il microfono e parla', hint:'Tocca per parlare · tocca di nuovo per fermare' } }
+];
+const LANG_MAP = {};
+LANGS.forEach(l => { LANG_MAP[l.code] = l; });
+
+/* 8단계 연령대 (10대 ~ 80대) */
+const AGES = [10, 20, 30, 40, 50, 60, 70, 80];
+const AGE_PITCH = { 10:1.22, 20:1.13, 30:1.06, 40:1.00, 50:0.94, 60:0.88, 70:0.82, 80:0.76 };
+
+const GENDERS = {
+  male:   { label:'남성', sym:'♂', en:'man' },
+  female: { label:'여성', sym:'♀', en:'woman' }
+};
+
+/* 목소리 톤 · 감정 8종 — rate/pitch/vol/pause 는 기기 음성(speechSynthesis) 튜닝값,
+   en 은 BYOK 신경망 음성(gpt-4o-mini-tts instructions)과 AI 의역 프롬프트 지시문 */
+const TONES = [
+  { id:'announcer',  emoji:'🎙', label:'아나운서·성우',   short:'아나운서',   desc:'또렷한 발성',        rate:1.00, pitch:1.00, vol:1.00, pause:230, en:'clear, polished news-anchor and voice-actor delivery' },
+  { id:'friendly',   emoji:'😊', label:'친근하게',        short:'친근하게',   desc:'따뜻하고 편안한',    rate:1.05, pitch:1.06, vol:1.00, pause:170, en:'warm, friendly, relaxed and approachable' },
+  { id:'business',   emoji:'💼', label:'사무적·비즈니스', short:'비즈니스',   desc:'간결하고 단정한',    rate:1.04, pitch:0.97, vol:1.00, pause:140, en:'concise, formal and businesslike' },
+  { id:'polite',     emoji:'🙇', label:'정중하게',        short:'정중하게',   desc:'공손하고 예의 바른', rate:0.95, pitch:0.99, vol:0.97, pause:250, en:'respectful, courteous and polite' },
+  { id:'bright',     emoji:'✨', label:'밝고 경쾌하게',   short:'밝게',       desc:'생기 있고 활기찬',   rate:1.11, pitch:1.12, vol:1.00, pause:120, en:'bright, cheerful and upbeat' },
+  { id:'calm',       emoji:'🍃', label:'차분하게',        short:'차분하게',   desc:'느긋하고 안정된',    rate:0.90, pitch:0.95, vol:0.93, pause:300, en:'calm, measured and reassuring' },
+  { id:'passionate', emoji:'🔥', label:'열정·설득',       short:'열정적으로', desc:'힘 있고 설득력 있는', rate:1.07, pitch:1.02, vol:1.00, pause:190, en:'passionate, persuasive and energetic' },
+  { id:'whisper',    emoji:'🤫', label:'조용히·속삭임',   short:'속삭임',     desc:'나직하고 부드러운',  rate:0.85, pitch:0.92, vol:0.45, pause:240, en:'soft, quiet, intimate whisper' }
+];
+const TONE_MAP = {};
+TONES.forEach(t => { TONE_MAP[t.id] = t; });
+
+/* 목소리 미리듣기 문장 (언어별) */
+const PREVIEW = {
+  ko:      '안녕하세요, 만나서 반갑습니다. 오늘 함께 이야기하게 되어 기쁩니다.',
+  en:      "Hello, it's wonderful to meet you. I'm really glad we can talk today.",
+  ja:      'こんにちは、お会いできて嬉しいです。今日はお話しできて光栄です。',
+  'zh-CN': '你好，很高兴认识你。今天能和你交谈，我非常开心。',
+  'zh-TW': '你好，很高興認識你。今天能和你交談，我非常開心。',
+  es:      'Hola, mucho gusto en conocerte. Me alegra mucho poder hablar contigo hoy.',
+  fr:      "Bonjour, ravi de vous rencontrer. Je suis très content de pouvoir échanger avec vous aujourd'hui.",
+  de:      'Hallo, es ist schön, Sie kennenzulernen. Ich freue mich sehr, heute mit Ihnen zu sprechen.',
+  vi:      'Xin chào, rất vui được gặp bạn. Hôm nay tôi rất vui được trò chuyện cùng bạn.',
+  th:      'สวัสดี ยินดีที่ได้รู้จัก วันนี้รู้สึกดีใจมากที่ได้คุยกัน',
+  ru:      'Здравствуйте, очень приятно с вами познакомиться. Сегодня я с радостью поговорю с вами.',
+  ar:      'مرحبًا، يسعدني جدًا أن أتعرف عليك. يسعدني اليوم أن نتحدث معًا.',
+  id:      'Halo, senang sekali berkenalan dengan Anda. Saya senang bisa berbicara dengan Anda hari ini.',
+  pt:      'Olá, muito prazer em conhecê-lo. Fico muito feliz em conversar com você hoje.',
+  it:      'Ciao, è un piacere conoscerti. Sono molto felice di poter parlare con te oggi.'
+};
+
+/* 상황별 회화북 6종 × 6문장 (한국어 + English 기준, 말할 때 선택 언어로 연결) */
+const PHRASEBOOK = [
+  { id:'airport', emoji:'✈️', name:'공항', items:[
+    { ko:'여권과 항공권 여기 있습니다.', en:'Here are my passport and boarding pass.' },
+    { ko:'탑승구가 어디인가요?', en:'Where is the boarding gate?' },
+    { ko:'이 항공편은 몇 시에 출발하나요?', en:'What time does this flight depart?' },
+    { ko:'짐을 맡기고 싶습니다.', en:"I'd like to check in my luggage." },
+    { ko:'환승 시간이 충분한가요?', en:'Do I have enough time for my connection?' },
+    { ko:'세관에 신고할 물건이 없습니다.', en:'I have nothing to declare at customs.' }
+  ]},
+  { id:'hotel', emoji:'🏨', name:'호텔', items:[
+    { ko:'체크인하고 싶습니다. 예약했습니다.', en:"I'd like to check in. I have a reservation." },
+    { ko:'체크아웃은 몇 시인가요?', en:'What time is check-out?' },
+    { ko:'조식은 어디에서 몇 시부터인가요?', en:'Where and what time is breakfast served?' },
+    { ko:'방에 수건을 더 주실 수 있나요?', en:'Could I have some extra towels in my room?' },
+    { ko:'와이파이 비밀번호가 뭐예요?', en:'What is the Wi-Fi password?' },
+    { ko:'짐을 잠시 맡아 주실 수 있나요?', en:'Could you keep my luggage for a while?' }
+  ]},
+  { id:'restaurant', emoji:'🍽️', name:'식당', items:[
+    { ko:'테이블 두 명 부탁합니다.', en:'A table for two, please.' },
+    { ko:'메뉴판 좀 보여 주세요.', en:'Could I see the menu, please?' },
+    { ko:'이 집 추천 메뉴가 뭐예요?', en:'What do you recommend here?' },
+    { ko:'매운 음식은 못 먹어요.', en:"I can't eat spicy food." },
+    { ko:'계산서 주세요.', en:'Could I have the bill, please?' },
+    { ko:'카드로 결제할 수 있나요?', en:'Can I pay by card?' }
+  ]},
+  { id:'business', emoji:'💼', name:'비즈니스', items:[
+    { ko:'만나서 반갑습니다.', en:'Nice to meet you.' },
+    { ko:'이번 회의를 위해 왔습니다.', en:"I'm here for the meeting." },
+    { ko:'제 소개를 하겠습니다.', en:'Let me introduce myself.' },
+    { ko:'명함을 드려도 될까요?', en:'May I give you my business card?' },
+    { ko:'계약 조건을 다시 확인하고 싶습니다.', en:"I'd like to double-check the contract terms." },
+    { ko:'다음 단계는 언제쯤 가능하신가요?', en:'When would the next step be possible?' }
+  ]},
+  { id:'hospital', emoji:'🏥', name:'병원', items:[
+    { ko:'의사 선생님을 만나고 싶습니다.', en:"I'd like to see a doctor." },
+    { ko:'여기가 아파요.', en:'It hurts right here.' },
+    { ko:'열이 나고 기침이 나요.', en:'I have a fever and a cough.' },
+    { ko:'약을 처방해 주세요.', en:'Please prescribe me some medication.' },
+    { ko:'알레르기가 있습니다.', en:'I have an allergy.' },
+    { ko:'보험으로 진료받을 수 있나요?', en:'Can I get treatment with insurance?' }
+  ]},
+  { id:'emergency', emoji:'🚨', name:'긴급', items:[
+    { ko:'도와주세요!', en:'Help me, please!' },
+    { ko:'경찰을 불러 주세요.', en:'Please call the police.' },
+    { ko:'구급차가 필요합니다.', en:'I need an ambulance.' },
+    { ko:'여권을 잃어버렸습니다.', en:'I lost my passport.' },
+    { ko:'가까운 병원이 어디인가요?', en:'Where is the nearest hospital?' },
+    { ko:'길을 잃었습니다.', en:"I'm lost." }
+  ]}
+];
+
+const DEFAULT_STATE = {
+  srcLang: 'ko',
+  dstLang: 'en',
+  persona: {
+    mine:   { gender:'male',   age:30, tone:'friendly' },
+    theirs: { gender:'female', age:20, tone:'announcer' }
+  },
+  settings: { engine:'free', rate:1.0, capSize:1, autoPlay:true, continuous:false },
+  textDir: 'mine'
+};
+
+</script>
+<script>
+//---------------------------------------------------------------------
+//
+// QR Code Generator for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//  http://www.opensource.org/licenses/mit-license.php
+//
+// The word 'QR Code' is registered trademark of
+// DENSO WAVE INCORPORATED
+//  http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+
+var qrcode = function() {
+
+  //---------------------------------------------------------------------
+  // qrcode
+  //---------------------------------------------------------------------
+
+  /**
+   * qrcode
+   * @param typeNumber 1 to 40
+   * @param errorCorrectionLevel 'L','M','Q','H'
+   */
+  var qrcode = function(typeNumber, errorCorrectionLevel) {
+
+    var PAD0 = 0xEC;
+    var PAD1 = 0x11;
+
+    var _typeNumber = typeNumber;
+    var _errorCorrectionLevel = QRErrorCorrectionLevel[errorCorrectionLevel];
+    var _modules = null;
+    var _moduleCount = 0;
+    var _dataCache = null;
+    var _dataList = [];
+
+    var _this = {};
+
+    var makeImpl = function(test, maskPattern) {
+
+      _moduleCount = _typeNumber * 4 + 17;
+      _modules = function(moduleCount) {
+        var modules = new Array(moduleCount);
+        for (var row = 0; row < moduleCount; row += 1) {
+          modules[row] = new Array(moduleCount);
+          for (var col = 0; col < moduleCount; col += 1) {
+            modules[row][col] = null;
+          }
+        }
+        return modules;
+      }(_moduleCount);
+
+      setupPositionProbePattern(0, 0);
+      setupPositionProbePattern(_moduleCount - 7, 0);
+      setupPositionProbePattern(0, _moduleCount - 7);
+      setupPositionAdjustPattern();
+      setupTimingPattern();
+      setupTypeInfo(test, maskPattern);
+
+      if (_typeNumber >= 7) {
+        setupTypeNumber(test);
+      }
+
+      if (_dataCache == null) {
+        _dataCache = createData(_typeNumber, _errorCorrectionLevel, _dataList);
+      }
+
+      mapData(_dataCache, maskPattern);
+    };
+
+    var setupPositionProbePattern = function(row, col) {
+
+      for (var r = -1; r <= 7; r += 1) {
+
+        if (row + r <= -1 || _moduleCount <= row + r) continue;
+
+        for (var c = -1; c <= 7; c += 1) {
+
+          if (col + c <= -1 || _moduleCount <= col + c) continue;
+
+          if ( (0 <= r && r <= 6 && (c == 0 || c == 6) )
+              || (0 <= c && c <= 6 && (r == 0 || r == 6) )
+              || (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+            _modules[row + r][col + c] = true;
+          } else {
+            _modules[row + r][col + c] = false;
+          }
+        }
+      }
+    };
+
+    var getBestMaskPattern = function() {
+
+      var minLostPoint = 0;
+      var pattern = 0;
+
+      for (var i = 0; i < 8; i += 1) {
+
+        makeImpl(true, i);
+
+        var lostPoint = QRUtil.getLostPoint(_this);
+
+        if (i == 0 || minLostPoint > lostPoint) {
+          minLostPoint = lostPoint;
+          pattern = i;
+        }
+      }
+
+      return pattern;
+    };
+
+    var setupTimingPattern = function() {
+
+      for (var r = 8; r < _moduleCount - 8; r += 1) {
+        if (_modules[r][6] != null) {
+          continue;
+        }
+        _modules[r][6] = (r % 2 == 0);
+      }
+
+      for (var c = 8; c < _moduleCount - 8; c += 1) {
+        if (_modules[6][c] != null) {
+          continue;
+        }
+        _modules[6][c] = (c % 2 == 0);
+      }
+    };
+
+    var setupPositionAdjustPattern = function() {
+
+      var pos = QRUtil.getPatternPosition(_typeNumber);
+
+      for (var i = 0; i < pos.length; i += 1) {
+
+        for (var j = 0; j < pos.length; j += 1) {
+
+          var row = pos[i];
+          var col = pos[j];
+
+          if (_modules[row][col] != null) {
+            continue;
+          }
+
+          for (var r = -2; r <= 2; r += 1) {
+
+            for (var c = -2; c <= 2; c += 1) {
+
+              if (r == -2 || r == 2 || c == -2 || c == 2
+                  || (r == 0 && c == 0) ) {
+                _modules[row + r][col + c] = true;
+              } else {
+                _modules[row + r][col + c] = false;
+              }
+            }
+          }
+        }
+      }
+    };
+
+    var setupTypeNumber = function(test) {
+
+      var bits = QRUtil.getBCHTypeNumber(_typeNumber);
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[Math.floor(i / 3)][i % 3 + _moduleCount - 8 - 3] = mod;
+      }
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[i % 3 + _moduleCount - 8 - 3][Math.floor(i / 3)] = mod;
+      }
+    };
+
+    var setupTypeInfo = function(test, maskPattern) {
+
+      var data = (_errorCorrectionLevel << 3) | maskPattern;
+      var bits = QRUtil.getBCHTypeInfo(data);
+
+      // vertical
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 6) {
+          _modules[i][8] = mod;
+        } else if (i < 8) {
+          _modules[i + 1][8] = mod;
+        } else {
+          _modules[_moduleCount - 15 + i][8] = mod;
+        }
+      }
+
+      // horizontal
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 8) {
+          _modules[8][_moduleCount - i - 1] = mod;
+        } else if (i < 9) {
+          _modules[8][15 - i - 1 + 1] = mod;
+        } else {
+          _modules[8][15 - i - 1] = mod;
+        }
+      }
+
+      // fixed module
+      _modules[_moduleCount - 8][8] = (!test);
+    };
+
+    var mapData = function(data, maskPattern) {
+
+      var inc = -1;
+      var row = _moduleCount - 1;
+      var bitIndex = 7;
+      var byteIndex = 0;
+      var maskFunc = QRUtil.getMaskFunction(maskPattern);
+
+      for (var col = _moduleCount - 1; col > 0; col -= 2) {
+
+        if (col == 6) col -= 1;
+
+        while (true) {
+
+          for (var c = 0; c < 2; c += 1) {
+
+            if (_modules[row][col - c] == null) {
+
+              var dark = false;
+
+              if (byteIndex < data.length) {
+                dark = ( ( (data[byteIndex] >>> bitIndex) & 1) == 1);
+              }
+
+              var mask = maskFunc(row, col - c);
+
+              if (mask) {
+                dark = !dark;
+              }
+
+              _modules[row][col - c] = dark;
+              bitIndex -= 1;
+
+              if (bitIndex == -1) {
+                byteIndex += 1;
+                bitIndex = 7;
+              }
+            }
+          }
+
+          row += inc;
+
+          if (row < 0 || _moduleCount <= row) {
+            row -= inc;
+            inc = -inc;
+            break;
+          }
+        }
+      }
+    };
+
+    var createBytes = function(buffer, rsBlocks) {
+
+      var offset = 0;
+
+      var maxDcCount = 0;
+      var maxEcCount = 0;
+
+      var dcdata = new Array(rsBlocks.length);
+      var ecdata = new Array(rsBlocks.length);
+
+      for (var r = 0; r < rsBlocks.length; r += 1) {
+
+        var dcCount = rsBlocks[r].dataCount;
+        var ecCount = rsBlocks[r].totalCount - dcCount;
+
+        maxDcCount = Math.max(maxDcCount, dcCount);
+        maxEcCount = Math.max(maxEcCount, ecCount);
+
+        dcdata[r] = new Array(dcCount);
+
+        for (var i = 0; i < dcdata[r].length; i += 1) {
+          dcdata[r][i] = 0xff & buffer.getBuffer()[i + offset];
+        }
+        offset += dcCount;
+
+        var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+        var rawPoly = qrPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+        var modPoly = rawPoly.mod(rsPoly);
+        ecdata[r] = new Array(rsPoly.getLength() - 1);
+        for (var i = 0; i < ecdata[r].length; i += 1) {
+          var modIndex = i + modPoly.getLength() - ecdata[r].length;
+          ecdata[r][i] = (modIndex >= 0)? modPoly.getAt(modIndex) : 0;
+        }
+      }
+
+      var totalCodeCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalCodeCount += rsBlocks[i].totalCount;
+      }
+
+      var data = new Array(totalCodeCount);
+      var index = 0;
+
+      for (var i = 0; i < maxDcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < dcdata[r].length) {
+            data[index] = dcdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      for (var i = 0; i < maxEcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < ecdata[r].length) {
+            data[index] = ecdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      return data;
+    };
+
+    var createData = function(typeNumber, errorCorrectionLevel, dataList) {
+
+      var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectionLevel);
+
+      var buffer = qrBitBuffer();
+
+      for (var i = 0; i < dataList.length; i += 1) {
+        var data = dataList[i];
+        buffer.put(data.getMode(), 4);
+        buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+        data.write(buffer);
+      }
+
+      // calc num max data.
+      var totalDataCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalDataCount += rsBlocks[i].dataCount;
+      }
+
+      if (buffer.getLengthInBits() > totalDataCount * 8) {
+        throw 'code length overflow. ('
+          + buffer.getLengthInBits()
+          + '>'
+          + totalDataCount * 8
+          + ')';
+      }
+
+      // end code
+      if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+        buffer.put(0, 4);
+      }
+
+      // padding
+      while (buffer.getLengthInBits() % 8 != 0) {
+        buffer.putBit(false);
+      }
+
+      // padding
+      while (true) {
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD0, 8);
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD1, 8);
+      }
+
+      return createBytes(buffer, rsBlocks);
+    };
+
+    _this.addData = function(data, mode) {
+
+      mode = mode || 'Byte';
+
+      var newData = null;
+
+      switch(mode) {
+      case 'Numeric' :
+        newData = qrNumber(data);
+        break;
+      case 'Alphanumeric' :
+        newData = qrAlphaNum(data);
+        break;
+      case 'Byte' :
+        newData = qr8BitByte(data);
+        break;
+      case 'Kanji' :
+        newData = qrKanji(data);
+        break;
+      default :
+        throw 'mode:' + mode;
+      }
+
+      _dataList.push(newData);
+      _dataCache = null;
+    };
+
+    _this.isDark = function(row, col) {
+      if (row < 0 || _moduleCount <= row || col < 0 || _moduleCount <= col) {
+        throw row + ',' + col;
+      }
+      return _modules[row][col];
+    };
+
+    _this.getModuleCount = function() {
+      return _moduleCount;
+    };
+
+    _this.make = function() {
+      if (_typeNumber < 1) {
+        var typeNumber = 1;
+
+        for (; typeNumber < 40; typeNumber++) {
+          var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, _errorCorrectionLevel);
+          var buffer = qrBitBuffer();
+
+          for (var i = 0; i < _dataList.length; i++) {
+            var data = _dataList[i];
+            buffer.put(data.getMode(), 4);
+            buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+            data.write(buffer);
+          }
+
+          var totalDataCount = 0;
+          for (var i = 0; i < rsBlocks.length; i++) {
+            totalDataCount += rsBlocks[i].dataCount;
+          }
+
+          if (buffer.getLengthInBits() <= totalDataCount * 8) {
+            break;
+          }
+        }
+
+        _typeNumber = typeNumber;
+      }
+
+      makeImpl(false, getBestMaskPattern() );
+    };
+
+    _this.createTableTag = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var qrHtml = '';
+
+      qrHtml += '<table style="';
+      qrHtml += ' border-width: 0px; border-style: none;';
+      qrHtml += ' border-collapse: collapse;';
+      qrHtml += ' padding: 0px; margin: ' + margin + 'px;';
+      qrHtml += '">';
+      qrHtml += '<tbody>';
+
+      for (var r = 0; r < _this.getModuleCount(); r += 1) {
+
+        qrHtml += '<tr>';
+
+        for (var c = 0; c < _this.getModuleCount(); c += 1) {
+          qrHtml += '<td style="';
+          qrHtml += ' border-width: 0px; border-style: none;';
+          qrHtml += ' border-collapse: collapse;';
+          qrHtml += ' padding: 0px; margin: 0px;';
+          qrHtml += ' width: ' + cellSize + 'px;';
+          qrHtml += ' height: ' + cellSize + 'px;';
+          qrHtml += ' background-color: ';
+          qrHtml += _this.isDark(r, c)? '#000000' : '#ffffff';
+          qrHtml += ';';
+          qrHtml += '"/>';
+        }
+
+        qrHtml += '</tr>';
+      }
+
+      qrHtml += '</tbody>';
+      qrHtml += '</table>';
+
+      return qrHtml;
+    };
+
+    _this.createSvgTag = function(cellSize, margin, alt, title) {
+
+      var opts = {};
+      if (typeof arguments[0] == 'object') {
+        // Called by options.
+        opts = arguments[0];
+        // overwrite cellSize and margin.
+        cellSize = opts.cellSize;
+        margin = opts.margin;
+        alt = opts.alt;
+        title = opts.title;
+      }
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      // Compose alt property surrogate
+      alt = (typeof alt === 'string') ? {text: alt} : alt || {};
+      alt.text = alt.text || null;
+      alt.id = (alt.text) ? alt.id || 'qrcode-description' : null;
+
+      // Compose title property surrogate
+      title = (typeof title === 'string') ? {text: title} : title || {};
+      title.text = title.text || null;
+      title.id = (title.text) ? title.id || 'qrcode-title' : null;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var c, mc, r, mr, qrSvg='', rect;
+
+      rect = 'l' + cellSize + ',0 0,' + cellSize +
+        ' -' + cellSize + ',0 0,-' + cellSize + 'z ';
+
+      qrSvg += '<svg version="1.1" xmlns="http://www.w3.org/2000/svg"';
+      qrSvg += !opts.scalable ? ' width="' + size + 'px" height="' + size + 'px"' : '';
+      qrSvg += ' viewBox="0 0 ' + size + ' ' + size + '" ';
+      qrSvg += ' preserveAspectRatio="xMinYMin meet"';
+      qrSvg += (title.text || alt.text) ? ' role="img" aria-labelledby="' +
+          escapeXml([title.id, alt.id].join(' ').trim() ) + '"' : '';
+      qrSvg += '>';
+      qrSvg += (title.text) ? '<title id="' + escapeXml(title.id) + '">' +
+          escapeXml(title.text) + '</title>' : '';
+      qrSvg += (alt.text) ? '<description id="' + escapeXml(alt.id) + '">' +
+          escapeXml(alt.text) + '</description>' : '';
+      qrSvg += '<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>';
+      qrSvg += '<path d="';
+
+      for (r = 0; r < _this.getModuleCount(); r += 1) {
+        mr = r * cellSize + margin;
+        for (c = 0; c < _this.getModuleCount(); c += 1) {
+          if (_this.isDark(r, c) ) {
+            mc = c*cellSize+margin;
+            qrSvg += 'M' + mc + ',' + mr + rect;
+          }
+        }
+      }
+
+      qrSvg += '" stroke="transparent" fill="black"/>';
+      qrSvg += '</svg>';
+
+      return qrSvg;
+    };
+
+    _this.createDataURL = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      return createDataURL(size, size, function(x, y) {
+        if (min <= x && x < max && min <= y && y < max) {
+          var c = Math.floor( (x - min) / cellSize);
+          var r = Math.floor( (y - min) / cellSize);
+          return _this.isDark(r, c)? 0 : 1;
+        } else {
+          return 1;
+        }
+      } );
+    };
+
+    _this.createImgTag = function(cellSize, margin, alt) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+
+      var img = '';
+      img += '<img';
+      img += '\u0020src="';
+      img += _this.createDataURL(cellSize, margin);
+      img += '"';
+      img += '\u0020width="';
+      img += size;
+      img += '"';
+      img += '\u0020height="';
+      img += size;
+      img += '"';
+      if (alt) {
+        img += '\u0020alt="';
+        img += escapeXml(alt);
+        img += '"';
+      }
+      img += '/>';
+
+      return img;
+    };
+
+    var escapeXml = function(s) {
+      var escaped = '';
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charAt(i);
+        switch(c) {
+        case '<': escaped += '&lt;'; break;
+        case '>': escaped += '&gt;'; break;
+        case '&': escaped += '&amp;'; break;
+        case '"': escaped += '&quot;'; break;
+        default : escaped += c; break;
+        }
+      }
+      return escaped;
+    };
+
+    var _createHalfASCII = function(margin) {
+      var cellSize = 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r1, r2, p;
+
+      var blocks = {
+        '██': '█',
+        '█ ': '▀',
+        ' █': '▄',
+        '  ': ' '
+      };
+
+      var blocksLastLineNoMargin = {
+        '██': '▀',
+        '█ ': '▀',
+        ' █': ' ',
+        '  ': ' '
+      };
+
+      var ascii = '';
+      for (y = 0; y < size; y += 2) {
+        r1 = Math.floor((y - min) / cellSize);
+        r2 = Math.floor((y + 1 - min) / cellSize);
+        for (x = 0; x < size; x += 1) {
+          p = '█';
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r1, Math.floor((x - min) / cellSize))) {
+            p = ' ';
+          }
+
+          if (min <= x && x < max && min <= y+1 && y+1 < max && _this.isDark(r2, Math.floor((x - min) / cellSize))) {
+            p += ' ';
+          }
+          else {
+            p += '█';
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          ascii += (margin < 1 && y+1 >= max) ? blocksLastLineNoMargin[p] : blocks[p];
+        }
+
+        ascii += '\n';
+      }
+
+      if (size % 2 && margin > 0) {
+        return ascii.substring(0, ascii.length - size - 1) + Array(size+1).join('▀');
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.createASCII = function(cellSize, margin) {
+      cellSize = cellSize || 1;
+
+      if (cellSize < 2) {
+        return _createHalfASCII(margin);
+      }
+
+      cellSize -= 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r, p;
+
+      var white = Array(cellSize+1).join('██');
+      var black = Array(cellSize+1).join('  ');
+
+      var ascii = '';
+      var line = '';
+      for (y = 0; y < size; y += 1) {
+        r = Math.floor( (y - min) / cellSize);
+        line = '';
+        for (x = 0; x < size; x += 1) {
+          p = 1;
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r, Math.floor((x - min) / cellSize))) {
+            p = 0;
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          line += p ? white : black;
+        }
+
+        for (r = 0; r < cellSize; r += 1) {
+          ascii += line + '\n';
+        }
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.renderTo2dContext = function(context, cellSize) {
+      cellSize = cellSize || 2;
+      var length = _this.getModuleCount();
+      for (var row = 0; row < length; row++) {
+        for (var col = 0; col < length; col++) {
+          context.fillStyle = _this.isDark(row, col) ? 'black' : 'white';
+          context.fillRect(row * cellSize, col * cellSize, cellSize, cellSize);
+        }
+      }
+    }
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrcode.stringToBytes
+  //---------------------------------------------------------------------
+
+  qrcode.stringToBytesFuncs = {
+    'default' : function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        bytes.push(c & 0xff);
+      }
+      return bytes;
+    }
+  };
+
+  qrcode.stringToBytes = qrcode.stringToBytesFuncs['default'];
+
+  //---------------------------------------------------------------------
+  // qrcode.createStringToBytes
+  //---------------------------------------------------------------------
+
+  /**
+   * @param unicodeData base64 string of byte array.
+   * [16bit Unicode],[16bit Bytes], ...
+   * @param numChars
+   */
+  qrcode.createStringToBytes = function(unicodeData, numChars) {
+
+    // create conversion map.
+
+    var unicodeMap = function() {
+
+      var bin = base64DecodeInputStream(unicodeData);
+      var read = function() {
+        var b = bin.read();
+        if (b == -1) throw 'eof';
+        return b;
+      };
+
+      var count = 0;
+      var unicodeMap = {};
+      while (true) {
+        var b0 = bin.read();
+        if (b0 == -1) break;
+        var b1 = read();
+        var b2 = read();
+        var b3 = read();
+        var k = String.fromCharCode( (b0 << 8) | b1);
+        var v = (b2 << 8) | b3;
+        unicodeMap[k] = v;
+        count += 1;
+      }
+      if (count != numChars) {
+        throw count + ' != ' + numChars;
+      }
+
+      return unicodeMap;
+    }();
+
+    var unknownChar = '?'.charCodeAt(0);
+
+    return function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        if (c < 128) {
+          bytes.push(c);
+        } else {
+          var b = unicodeMap[s.charAt(i)];
+          if (typeof b == 'number') {
+            if ( (b & 0xff) == b) {
+              // 1byte
+              bytes.push(b);
+            } else {
+              // 2bytes
+              bytes.push(b >>> 8);
+              bytes.push(b & 0xff);
+            }
+          } else {
+            bytes.push(unknownChar);
+          }
+        }
+      }
+      return bytes;
+    };
+  };
+
+  //---------------------------------------------------------------------
+  // QRMode
+  //---------------------------------------------------------------------
+
+  var QRMode = {
+    MODE_NUMBER :    1 << 0,
+    MODE_ALPHA_NUM : 1 << 1,
+    MODE_8BIT_BYTE : 1 << 2,
+    MODE_KANJI :     1 << 3
+  };
+
+  //---------------------------------------------------------------------
+  // QRErrorCorrectionLevel
+  //---------------------------------------------------------------------
+
+  var QRErrorCorrectionLevel = {
+    L : 1,
+    M : 0,
+    Q : 3,
+    H : 2
+  };
+
+  //---------------------------------------------------------------------
+  // QRMaskPattern
+  //---------------------------------------------------------------------
+
+  var QRMaskPattern = {
+    PATTERN000 : 0,
+    PATTERN001 : 1,
+    PATTERN010 : 2,
+    PATTERN011 : 3,
+    PATTERN100 : 4,
+    PATTERN101 : 5,
+    PATTERN110 : 6,
+    PATTERN111 : 7
+  };
+
+  //---------------------------------------------------------------------
+  // QRUtil
+  //---------------------------------------------------------------------
+
+  var QRUtil = function() {
+
+    var PATTERN_POSITION_TABLE = [
+      [],
+      [6, 18],
+      [6, 22],
+      [6, 26],
+      [6, 30],
+      [6, 34],
+      [6, 22, 38],
+      [6, 24, 42],
+      [6, 26, 46],
+      [6, 28, 50],
+      [6, 30, 54],
+      [6, 32, 58],
+      [6, 34, 62],
+      [6, 26, 46, 66],
+      [6, 26, 48, 70],
+      [6, 26, 50, 74],
+      [6, 30, 54, 78],
+      [6, 30, 56, 82],
+      [6, 30, 58, 86],
+      [6, 34, 62, 90],
+      [6, 28, 50, 72, 94],
+      [6, 26, 50, 74, 98],
+      [6, 30, 54, 78, 102],
+      [6, 28, 54, 80, 106],
+      [6, 32, 58, 84, 110],
+      [6, 30, 58, 86, 114],
+      [6, 34, 62, 90, 118],
+      [6, 26, 50, 74, 98, 122],
+      [6, 30, 54, 78, 102, 126],
+      [6, 26, 52, 78, 104, 130],
+      [6, 30, 56, 82, 108, 134],
+      [6, 34, 60, 86, 112, 138],
+      [6, 30, 58, 86, 114, 142],
+      [6, 34, 62, 90, 118, 146],
+      [6, 30, 54, 78, 102, 126, 150],
+      [6, 24, 50, 76, 102, 128, 154],
+      [6, 28, 54, 80, 106, 132, 158],
+      [6, 32, 58, 84, 110, 136, 162],
+      [6, 26, 54, 82, 110, 138, 166],
+      [6, 30, 58, 86, 114, 142, 170]
+    ];
+    var G15 = (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0);
+    var G18 = (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0);
+    var G15_MASK = (1 << 14) | (1 << 12) | (1 << 10) | (1 << 4) | (1 << 1);
+
+    var _this = {};
+
+    var getBCHDigit = function(data) {
+      var digit = 0;
+      while (data != 0) {
+        digit += 1;
+        data >>>= 1;
+      }
+      return digit;
+    };
+
+    _this.getBCHTypeInfo = function(data) {
+      var d = data << 10;
+      while (getBCHDigit(d) - getBCHDigit(G15) >= 0) {
+        d ^= (G15 << (getBCHDigit(d) - getBCHDigit(G15) ) );
+      }
+      return ( (data << 10) | d) ^ G15_MASK;
+    };
+
+    _this.getBCHTypeNumber = function(data) {
+      var d = data << 12;
+      while (getBCHDigit(d) - getBCHDigit(G18) >= 0) {
+        d ^= (G18 << (getBCHDigit(d) - getBCHDigit(G18) ) );
+      }
+      return (data << 12) | d;
+    };
+
+    _this.getPatternPosition = function(typeNumber) {
+      return PATTERN_POSITION_TABLE[typeNumber - 1];
+    };
+
+    _this.getMaskFunction = function(maskPattern) {
+
+      switch (maskPattern) {
+
+      case QRMaskPattern.PATTERN000 :
+        return function(i, j) { return (i + j) % 2 == 0; };
+      case QRMaskPattern.PATTERN001 :
+        return function(i, j) { return i % 2 == 0; };
+      case QRMaskPattern.PATTERN010 :
+        return function(i, j) { return j % 3 == 0; };
+      case QRMaskPattern.PATTERN011 :
+        return function(i, j) { return (i + j) % 3 == 0; };
+      case QRMaskPattern.PATTERN100 :
+        return function(i, j) { return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 == 0; };
+      case QRMaskPattern.PATTERN101 :
+        return function(i, j) { return (i * j) % 2 + (i * j) % 3 == 0; };
+      case QRMaskPattern.PATTERN110 :
+        return function(i, j) { return ( (i * j) % 2 + (i * j) % 3) % 2 == 0; };
+      case QRMaskPattern.PATTERN111 :
+        return function(i, j) { return ( (i * j) % 3 + (i + j) % 2) % 2 == 0; };
+
+      default :
+        throw 'bad maskPattern:' + maskPattern;
+      }
+    };
+
+    _this.getErrorCorrectPolynomial = function(errorCorrectLength) {
+      var a = qrPolynomial([1], 0);
+      for (var i = 0; i < errorCorrectLength; i += 1) {
+        a = a.multiply(qrPolynomial([1, QRMath.gexp(i)], 0) );
+      }
+      return a;
+    };
+
+    _this.getLengthInBits = function(mode, type) {
+
+      if (1 <= type && type < 10) {
+
+        // 1 - 9
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 10;
+        case QRMode.MODE_ALPHA_NUM : return 9;
+        case QRMode.MODE_8BIT_BYTE : return 8;
+        case QRMode.MODE_KANJI     : return 8;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 27) {
+
+        // 10 - 26
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 12;
+        case QRMode.MODE_ALPHA_NUM : return 11;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 10;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 41) {
+
+        // 27 - 40
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 14;
+        case QRMode.MODE_ALPHA_NUM : return 13;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 12;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else {
+        throw 'type:' + type;
+      }
+    };
+
+    _this.getLostPoint = function(qrcode) {
+
+      var moduleCount = qrcode.getModuleCount();
+
+      var lostPoint = 0;
+
+      // LEVEL1
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount; col += 1) {
+
+          var sameCount = 0;
+          var dark = qrcode.isDark(row, col);
+
+          for (var r = -1; r <= 1; r += 1) {
+
+            if (row + r < 0 || moduleCount <= row + r) {
+              continue;
+            }
+
+            for (var c = -1; c <= 1; c += 1) {
+
+              if (col + c < 0 || moduleCount <= col + c) {
+                continue;
+              }
+
+              if (r == 0 && c == 0) {
+                continue;
+              }
+
+              if (dark == qrcode.isDark(row + r, col + c) ) {
+                sameCount += 1;
+              }
+            }
+          }
+
+          if (sameCount > 5) {
+            lostPoint += (3 + sameCount - 5);
+          }
+        }
+      };
+
+      // LEVEL2
+
+      for (var row = 0; row < moduleCount - 1; row += 1) {
+        for (var col = 0; col < moduleCount - 1; col += 1) {
+          var count = 0;
+          if (qrcode.isDark(row, col) ) count += 1;
+          if (qrcode.isDark(row + 1, col) ) count += 1;
+          if (qrcode.isDark(row, col + 1) ) count += 1;
+          if (qrcode.isDark(row + 1, col + 1) ) count += 1;
+          if (count == 0 || count == 4) {
+            lostPoint += 3;
+          }
+        }
+      }
+
+      // LEVEL3
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount - 6; col += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row, col + 1)
+              &&  qrcode.isDark(row, col + 2)
+              &&  qrcode.isDark(row, col + 3)
+              &&  qrcode.isDark(row, col + 4)
+              && !qrcode.isDark(row, col + 5)
+              &&  qrcode.isDark(row, col + 6) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount - 6; row += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row + 1, col)
+              &&  qrcode.isDark(row + 2, col)
+              &&  qrcode.isDark(row + 3, col)
+              &&  qrcode.isDark(row + 4, col)
+              && !qrcode.isDark(row + 5, col)
+              &&  qrcode.isDark(row + 6, col) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      // LEVEL4
+
+      var darkCount = 0;
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount; row += 1) {
+          if (qrcode.isDark(row, col) ) {
+            darkCount += 1;
+          }
+        }
+      }
+
+      var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+      lostPoint += ratio * 10;
+
+      return lostPoint;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // QRMath
+  //---------------------------------------------------------------------
+
+  var QRMath = function() {
+
+    var EXP_TABLE = new Array(256);
+    var LOG_TABLE = new Array(256);
+
+    // initialize tables
+    for (var i = 0; i < 8; i += 1) {
+      EXP_TABLE[i] = 1 << i;
+    }
+    for (var i = 8; i < 256; i += 1) {
+      EXP_TABLE[i] = EXP_TABLE[i - 4]
+        ^ EXP_TABLE[i - 5]
+        ^ EXP_TABLE[i - 6]
+        ^ EXP_TABLE[i - 8];
+    }
+    for (var i = 0; i < 255; i += 1) {
+      LOG_TABLE[EXP_TABLE[i] ] = i;
+    }
+
+    var _this = {};
+
+    _this.glog = function(n) {
+
+      if (n < 1) {
+        throw 'glog(' + n + ')';
+      }
+
+      return LOG_TABLE[n];
+    };
+
+    _this.gexp = function(n) {
+
+      while (n < 0) {
+        n += 255;
+      }
+
+      while (n >= 256) {
+        n -= 255;
+      }
+
+      return EXP_TABLE[n];
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrPolynomial
+  //---------------------------------------------------------------------
+
+  function qrPolynomial(num, shift) {
+
+    if (typeof num.length == 'undefined') {
+      throw num.length + '/' + shift;
+    }
+
+    var _num = function() {
+      var offset = 0;
+      while (offset < num.length && num[offset] == 0) {
+        offset += 1;
+      }
+      var _num = new Array(num.length - offset + shift);
+      for (var i = 0; i < num.length - offset; i += 1) {
+        _num[i] = num[i + offset];
+      }
+      return _num;
+    }();
+
+    var _this = {};
+
+    _this.getAt = function(index) {
+      return _num[index];
+    };
+
+    _this.getLength = function() {
+      return _num.length;
+    };
+
+    _this.multiply = function(e) {
+
+      var num = new Array(_this.getLength() + e.getLength() - 1);
+
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        for (var j = 0; j < e.getLength(); j += 1) {
+          num[i + j] ^= QRMath.gexp(QRMath.glog(_this.getAt(i) ) + QRMath.glog(e.getAt(j) ) );
+        }
+      }
+
+      return qrPolynomial(num, 0);
+    };
+
+    _this.mod = function(e) {
+
+      if (_this.getLength() - e.getLength() < 0) {
+        return _this;
+      }
+
+      var ratio = QRMath.glog(_this.getAt(0) ) - QRMath.glog(e.getAt(0) );
+
+      var num = new Array(_this.getLength() );
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        num[i] = _this.getAt(i);
+      }
+
+      for (var i = 0; i < e.getLength(); i += 1) {
+        num[i] ^= QRMath.gexp(QRMath.glog(e.getAt(i) ) + ratio);
+      }
+
+      // recursive call
+      return qrPolynomial(num, 0).mod(e);
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // QRRSBlock
+  //---------------------------------------------------------------------
+
+  var QRRSBlock = function() {
+
+    var RS_BLOCK_TABLE = [
+
+      // L
+      // M
+      // Q
+      // H
+
+      // 1
+      [1, 26, 19],
+      [1, 26, 16],
+      [1, 26, 13],
+      [1, 26, 9],
+
+      // 2
+      [1, 44, 34],
+      [1, 44, 28],
+      [1, 44, 22],
+      [1, 44, 16],
+
+      // 3
+      [1, 70, 55],
+      [1, 70, 44],
+      [2, 35, 17],
+      [2, 35, 13],
+
+      // 4
+      [1, 100, 80],
+      [2, 50, 32],
+      [2, 50, 24],
+      [4, 25, 9],
+
+      // 5
+      [1, 134, 108],
+      [2, 67, 43],
+      [2, 33, 15, 2, 34, 16],
+      [2, 33, 11, 2, 34, 12],
+
+      // 6
+      [2, 86, 68],
+      [4, 43, 27],
+      [4, 43, 19],
+      [4, 43, 15],
+
+      // 7
+      [2, 98, 78],
+      [4, 49, 31],
+      [2, 32, 14, 4, 33, 15],
+      [4, 39, 13, 1, 40, 14],
+
+      // 8
+      [2, 121, 97],
+      [2, 60, 38, 2, 61, 39],
+      [4, 40, 18, 2, 41, 19],
+      [4, 40, 14, 2, 41, 15],
+
+      // 9
+      [2, 146, 116],
+      [3, 58, 36, 2, 59, 37],
+      [4, 36, 16, 4, 37, 17],
+      [4, 36, 12, 4, 37, 13],
+
+      // 10
+      [2, 86, 68, 2, 87, 69],
+      [4, 69, 43, 1, 70, 44],
+      [6, 43, 19, 2, 44, 20],
+      [6, 43, 15, 2, 44, 16],
+
+      // 11
+      [4, 101, 81],
+      [1, 80, 50, 4, 81, 51],
+      [4, 50, 22, 4, 51, 23],
+      [3, 36, 12, 8, 37, 13],
+
+      // 12
+      [2, 116, 92, 2, 117, 93],
+      [6, 58, 36, 2, 59, 37],
+      [4, 46, 20, 6, 47, 21],
+      [7, 42, 14, 4, 43, 15],
+
+      // 13
+      [4, 133, 107],
+      [8, 59, 37, 1, 60, 38],
+      [8, 44, 20, 4, 45, 21],
+      [12, 33, 11, 4, 34, 12],
+
+      // 14
+      [3, 145, 115, 1, 146, 116],
+      [4, 64, 40, 5, 65, 41],
+      [11, 36, 16, 5, 37, 17],
+      [11, 36, 12, 5, 37, 13],
+
+      // 15
+      [5, 109, 87, 1, 110, 88],
+      [5, 65, 41, 5, 66, 42],
+      [5, 54, 24, 7, 55, 25],
+      [11, 36, 12, 7, 37, 13],
+
+      // 16
+      [5, 122, 98, 1, 123, 99],
+      [7, 73, 45, 3, 74, 46],
+      [15, 43, 19, 2, 44, 20],
+      [3, 45, 15, 13, 46, 16],
+
+      // 17
+      [1, 135, 107, 5, 136, 108],
+      [10, 74, 46, 1, 75, 47],
+      [1, 50, 22, 15, 51, 23],
+      [2, 42, 14, 17, 43, 15],
+
+      // 18
+      [5, 150, 120, 1, 151, 121],
+      [9, 69, 43, 4, 70, 44],
+      [17, 50, 22, 1, 51, 23],
+      [2, 42, 14, 19, 43, 15],
+
+      // 19
+      [3, 141, 113, 4, 142, 114],
+      [3, 70, 44, 11, 71, 45],
+      [17, 47, 21, 4, 48, 22],
+      [9, 39, 13, 16, 40, 14],
+
+      // 20
+      [3, 135, 107, 5, 136, 108],
+      [3, 67, 41, 13, 68, 42],
+      [15, 54, 24, 5, 55, 25],
+      [15, 43, 15, 10, 44, 16],
+
+      // 21
+      [4, 144, 116, 4, 145, 117],
+      [17, 68, 42],
+      [17, 50, 22, 6, 51, 23],
+      [19, 46, 16, 6, 47, 17],
+
+      // 22
+      [2, 139, 111, 7, 140, 112],
+      [17, 74, 46],
+      [7, 54, 24, 16, 55, 25],
+      [34, 37, 13],
+
+      // 23
+      [4, 151, 121, 5, 152, 122],
+      [4, 75, 47, 14, 76, 48],
+      [11, 54, 24, 14, 55, 25],
+      [16, 45, 15, 14, 46, 16],
+
+      // 24
+      [6, 147, 117, 4, 148, 118],
+      [6, 73, 45, 14, 74, 46],
+      [11, 54, 24, 16, 55, 25],
+      [30, 46, 16, 2, 47, 17],
+
+      // 25
+      [8, 132, 106, 4, 133, 107],
+      [8, 75, 47, 13, 76, 48],
+      [7, 54, 24, 22, 55, 25],
+      [22, 45, 15, 13, 46, 16],
+
+      // 26
+      [10, 142, 114, 2, 143, 115],
+      [19, 74, 46, 4, 75, 47],
+      [28, 50, 22, 6, 51, 23],
+      [33, 46, 16, 4, 47, 17],
+
+      // 27
+      [8, 152, 122, 4, 153, 123],
+      [22, 73, 45, 3, 74, 46],
+      [8, 53, 23, 26, 54, 24],
+      [12, 45, 15, 28, 46, 16],
+
+      // 28
+      [3, 147, 117, 10, 148, 118],
+      [3, 73, 45, 23, 74, 46],
+      [4, 54, 24, 31, 55, 25],
+      [11, 45, 15, 31, 46, 16],
+
+      // 29
+      [7, 146, 116, 7, 147, 117],
+      [21, 73, 45, 7, 74, 46],
+      [1, 53, 23, 37, 54, 24],
+      [19, 45, 15, 26, 46, 16],
+
+      // 30
+      [5, 145, 115, 10, 146, 116],
+      [19, 75, 47, 10, 76, 48],
+      [15, 54, 24, 25, 55, 25],
+      [23, 45, 15, 25, 46, 16],
+
+      // 31
+      [13, 145, 115, 3, 146, 116],
+      [2, 74, 46, 29, 75, 47],
+      [42, 54, 24, 1, 55, 25],
+      [23, 45, 15, 28, 46, 16],
+
+      // 32
+      [17, 145, 115],
+      [10, 74, 46, 23, 75, 47],
+      [10, 54, 24, 35, 55, 25],
+      [19, 45, 15, 35, 46, 16],
+
+      // 33
+      [17, 145, 115, 1, 146, 116],
+      [14, 74, 46, 21, 75, 47],
+      [29, 54, 24, 19, 55, 25],
+      [11, 45, 15, 46, 46, 16],
+
+      // 34
+      [13, 145, 115, 6, 146, 116],
+      [14, 74, 46, 23, 75, 47],
+      [44, 54, 24, 7, 55, 25],
+      [59, 46, 16, 1, 47, 17],
+
+      // 35
+      [12, 151, 121, 7, 152, 122],
+      [12, 75, 47, 26, 76, 48],
+      [39, 54, 24, 14, 55, 25],
+      [22, 45, 15, 41, 46, 16],
+
+      // 36
+      [6, 151, 121, 14, 152, 122],
+      [6, 75, 47, 34, 76, 48],
+      [46, 54, 24, 10, 55, 25],
+      [2, 45, 15, 64, 46, 16],
+
+      // 37
+      [17, 152, 122, 4, 153, 123],
+      [29, 74, 46, 14, 75, 47],
+      [49, 54, 24, 10, 55, 25],
+      [24, 45, 15, 46, 46, 16],
+
+      // 38
+      [4, 152, 122, 18, 153, 123],
+      [13, 74, 46, 32, 75, 47],
+      [48, 54, 24, 14, 55, 25],
+      [42, 45, 15, 32, 46, 16],
+
+      // 39
+      [20, 147, 117, 4, 148, 118],
+      [40, 75, 47, 7, 76, 48],
+      [43, 54, 24, 22, 55, 25],
+      [10, 45, 15, 67, 46, 16],
+
+      // 40
+      [19, 148, 118, 6, 149, 119],
+      [18, 75, 47, 31, 76, 48],
+      [34, 54, 24, 34, 55, 25],
+      [20, 45, 15, 61, 46, 16]
+    ];
+
+    var qrRSBlock = function(totalCount, dataCount) {
+      var _this = {};
+      _this.totalCount = totalCount;
+      _this.dataCount = dataCount;
+      return _this;
+    };
+
+    var _this = {};
+
+    var getRsBlockTable = function(typeNumber, errorCorrectionLevel) {
+
+      switch(errorCorrectionLevel) {
+      case QRErrorCorrectionLevel.L :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+      case QRErrorCorrectionLevel.M :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+      case QRErrorCorrectionLevel.Q :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+      case QRErrorCorrectionLevel.H :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+      default :
+        return undefined;
+      }
+    };
+
+    _this.getRSBlocks = function(typeNumber, errorCorrectionLevel) {
+
+      var rsBlock = getRsBlockTable(typeNumber, errorCorrectionLevel);
+
+      if (typeof rsBlock == 'undefined') {
+        throw 'bad rs block @ typeNumber:' + typeNumber +
+            '/errorCorrectionLevel:' + errorCorrectionLevel;
+      }
+
+      var length = rsBlock.length / 3;
+
+      var list = [];
+
+      for (var i = 0; i < length; i += 1) {
+
+        var count = rsBlock[i * 3 + 0];
+        var totalCount = rsBlock[i * 3 + 1];
+        var dataCount = rsBlock[i * 3 + 2];
+
+        for (var j = 0; j < count; j += 1) {
+          list.push(qrRSBlock(totalCount, dataCount) );
+        }
+      }
+
+      return list;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrBitBuffer
+  //---------------------------------------------------------------------
+
+  var qrBitBuffer = function() {
+
+    var _buffer = [];
+    var _length = 0;
+
+    var _this = {};
+
+    _this.getBuffer = function() {
+      return _buffer;
+    };
+
+    _this.getAt = function(index) {
+      var bufIndex = Math.floor(index / 8);
+      return ( (_buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+    };
+
+    _this.put = function(num, length) {
+      for (var i = 0; i < length; i += 1) {
+        _this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+      }
+    };
+
+    _this.getLengthInBits = function() {
+      return _length;
+    };
+
+    _this.putBit = function(bit) {
+
+      var bufIndex = Math.floor(_length / 8);
+      if (_buffer.length <= bufIndex) {
+        _buffer.push(0);
+      }
+
+      if (bit) {
+        _buffer[bufIndex] |= (0x80 >>> (_length % 8) );
+      }
+
+      _length += 1;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrNumber
+  //---------------------------------------------------------------------
+
+  var qrNumber = function(data) {
+
+    var _mode = QRMode.MODE_NUMBER;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _data;
+
+      var i = 0;
+
+      while (i + 2 < data.length) {
+        buffer.put(strToNum(data.substring(i, i + 3) ), 10);
+        i += 3;
+      }
+
+      if (i < data.length) {
+        if (data.length - i == 1) {
+          buffer.put(strToNum(data.substring(i, i + 1) ), 4);
+        } else if (data.length - i == 2) {
+          buffer.put(strToNum(data.substring(i, i + 2) ), 7);
+        }
+      }
+    };
+
+    var strToNum = function(s) {
+      var num = 0;
+      for (var i = 0; i < s.length; i += 1) {
+        num = num * 10 + chatToNum(s.charAt(i) );
+      }
+      return num;
+    };
+
+    var chatToNum = function(c) {
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      }
+      throw 'illegal char :' + c;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrAlphaNum
+  //---------------------------------------------------------------------
+
+  var qrAlphaNum = function(data) {
+
+    var _mode = QRMode.MODE_ALPHA_NUM;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var s = _data;
+
+      var i = 0;
+
+      while (i + 1 < s.length) {
+        buffer.put(
+          getCode(s.charAt(i) ) * 45 +
+          getCode(s.charAt(i + 1) ), 11);
+        i += 2;
+      }
+
+      if (i < s.length) {
+        buffer.put(getCode(s.charAt(i) ), 6);
+      }
+    };
+
+    var getCode = function(c) {
+
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      } else if ('A' <= c && c <= 'Z') {
+        return c.charCodeAt(0) - 'A'.charCodeAt(0) + 10;
+      } else {
+        switch (c) {
+        case ' ' : return 36;
+        case '$' : return 37;
+        case '%' : return 38;
+        case '*' : return 39;
+        case '+' : return 40;
+        case '-' : return 41;
+        case '.' : return 42;
+        case '/' : return 43;
+        case ':' : return 44;
+        default :
+          throw 'illegal char :' + c;
+        }
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qr8BitByte
+  //---------------------------------------------------------------------
+
+  var qr8BitByte = function(data) {
+
+    var _mode = QRMode.MODE_8BIT_BYTE;
+    var _data = data;
+    var _bytes = qrcode.stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _bytes.length;
+    };
+
+    _this.write = function(buffer) {
+      for (var i = 0; i < _bytes.length; i += 1) {
+        buffer.put(_bytes[i], 8);
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrKanji
+  //---------------------------------------------------------------------
+
+  var qrKanji = function(data) {
+
+    var _mode = QRMode.MODE_KANJI;
+    var _data = data;
+
+    var stringToBytes = qrcode.stringToBytesFuncs['SJIS'];
+    if (!stringToBytes) {
+      throw 'sjis not supported.';
+    }
+    !function(c, code) {
+      // self test for sjis support.
+      var test = stringToBytes(c);
+      if (test.length != 2 || ( (test[0] << 8) | test[1]) != code) {
+        throw 'sjis not supported.';
+      }
+    }('\u53cb', 0x9746);
+
+    var _bytes = stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return ~~(_bytes.length / 2);
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _bytes;
+
+      var i = 0;
+
+      while (i + 1 < data.length) {
+
+        var c = ( (0xff & data[i]) << 8) | (0xff & data[i + 1]);
+
+        if (0x8140 <= c && c <= 0x9FFC) {
+          c -= 0x8140;
+        } else if (0xE040 <= c && c <= 0xEBBF) {
+          c -= 0xC140;
+        } else {
+          throw 'illegal char at ' + (i + 1) + '/' + c;
+        }
+
+        c = ( (c >>> 8) & 0xff) * 0xC0 + (c & 0xff);
+
+        buffer.put(c, 13);
+
+        i += 2;
+      }
+
+      if (i < data.length) {
+        throw 'illegal char at ' + (i + 1);
+      }
+    };
+
+    return _this;
+  };
+
+  //=====================================================================
+  // GIF Support etc.
+  //
+
+  //---------------------------------------------------------------------
+  // byteArrayOutputStream
+  //---------------------------------------------------------------------
+
+  var byteArrayOutputStream = function() {
+
+    var _bytes = [];
+
+    var _this = {};
+
+    _this.writeByte = function(b) {
+      _bytes.push(b & 0xff);
+    };
+
+    _this.writeShort = function(i) {
+      _this.writeByte(i);
+      _this.writeByte(i >>> 8);
+    };
+
+    _this.writeBytes = function(b, off, len) {
+      off = off || 0;
+      len = len || b.length;
+      for (var i = 0; i < len; i += 1) {
+        _this.writeByte(b[i + off]);
+      }
+    };
+
+    _this.writeString = function(s) {
+      for (var i = 0; i < s.length; i += 1) {
+        _this.writeByte(s.charCodeAt(i) );
+      }
+    };
+
+    _this.toByteArray = function() {
+      return _bytes;
+    };
+
+    _this.toString = function() {
+      var s = '';
+      s += '[';
+      for (var i = 0; i < _bytes.length; i += 1) {
+        if (i > 0) {
+          s += ',';
+        }
+        s += _bytes[i];
+      }
+      s += ']';
+      return s;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64EncodeOutputStream
+  //---------------------------------------------------------------------
+
+  var base64EncodeOutputStream = function() {
+
+    var _buffer = 0;
+    var _buflen = 0;
+    var _length = 0;
+    var _base64 = '';
+
+    var _this = {};
+
+    var writeEncoded = function(b) {
+      _base64 += String.fromCharCode(encode(b & 0x3f) );
+    };
+
+    var encode = function(n) {
+      if (n < 0) {
+        // error.
+      } else if (n < 26) {
+        return 0x41 + n;
+      } else if (n < 52) {
+        return 0x61 + (n - 26);
+      } else if (n < 62) {
+        return 0x30 + (n - 52);
+      } else if (n == 62) {
+        return 0x2b;
+      } else if (n == 63) {
+        return 0x2f;
+      }
+      throw 'n:' + n;
+    };
+
+    _this.writeByte = function(n) {
+
+      _buffer = (_buffer << 8) | (n & 0xff);
+      _buflen += 8;
+      _length += 1;
+
+      while (_buflen >= 6) {
+        writeEncoded(_buffer >>> (_buflen - 6) );
+        _buflen -= 6;
+      }
+    };
+
+    _this.flush = function() {
+
+      if (_buflen > 0) {
+        writeEncoded(_buffer << (6 - _buflen) );
+        _buffer = 0;
+        _buflen = 0;
+      }
+
+      if (_length % 3 != 0) {
+        // padding
+        var padlen = 3 - _length % 3;
+        for (var i = 0; i < padlen; i += 1) {
+          _base64 += '=';
+        }
+      }
+    };
+
+    _this.toString = function() {
+      return _base64;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64DecodeInputStream
+  //---------------------------------------------------------------------
+
+  var base64DecodeInputStream = function(str) {
+
+    var _str = str;
+    var _pos = 0;
+    var _buffer = 0;
+    var _buflen = 0;
+
+    var _this = {};
+
+    _this.read = function() {
+
+      while (_buflen < 8) {
+
+        if (_pos >= _str.length) {
+          if (_buflen == 0) {
+            return -1;
+          }
+          throw 'unexpected end of file./' + _buflen;
+        }
+
+        var c = _str.charAt(_pos);
+        _pos += 1;
+
+        if (c == '=') {
+          _buflen = 0;
+          return -1;
+        } else if (c.match(/^\s$/) ) {
+          // ignore if whitespace.
+          continue;
+        }
+
+        _buffer = (_buffer << 6) | decode(c.charCodeAt(0) );
+        _buflen += 6;
+      }
+
+      var n = (_buffer >>> (_buflen - 8) ) & 0xff;
+      _buflen -= 8;
+      return n;
+    };
+
+    var decode = function(c) {
+      if (0x41 <= c && c <= 0x5a) {
+        return c - 0x41;
+      } else if (0x61 <= c && c <= 0x7a) {
+        return c - 0x61 + 26;
+      } else if (0x30 <= c && c <= 0x39) {
+        return c - 0x30 + 52;
+      } else if (c == 0x2b) {
+        return 62;
+      } else if (c == 0x2f) {
+        return 63;
+      } else {
+        throw 'c:' + c;
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // gifImage (B/W)
+  //---------------------------------------------------------------------
+
+  var gifImage = function(width, height) {
+
+    var _width = width;
+    var _height = height;
+    var _data = new Array(width * height);
+
+    var _this = {};
+
+    _this.setPixel = function(x, y, pixel) {
+      _data[y * _width + x] = pixel;
+    };
+
+    _this.write = function(out) {
+
+      //---------------------------------
+      // GIF Signature
+
+      out.writeString('GIF87a');
+
+      //---------------------------------
+      // Screen Descriptor
+
+      out.writeShort(_width);
+      out.writeShort(_height);
+
+      out.writeByte(0x80); // 2bit
+      out.writeByte(0);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Global Color Map
+
+      // black
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+
+      // white
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+
+      //---------------------------------
+      // Image Descriptor
+
+      out.writeString(',');
+      out.writeShort(0);
+      out.writeShort(0);
+      out.writeShort(_width);
+      out.writeShort(_height);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Local Color Map
+
+      //---------------------------------
+      // Raster Data
+
+      var lzwMinCodeSize = 2;
+      var raster = getLZWRaster(lzwMinCodeSize);
+
+      out.writeByte(lzwMinCodeSize);
+
+      var offset = 0;
+
+      while (raster.length - offset > 255) {
+        out.writeByte(255);
+        out.writeBytes(raster, offset, 255);
+        offset += 255;
+      }
+
+      out.writeByte(raster.length - offset);
+      out.writeBytes(raster, offset, raster.length - offset);
+      out.writeByte(0x00);
+
+      //---------------------------------
+      // GIF Terminator
+      out.writeString(';');
+    };
+
+    var bitOutputStream = function(out) {
+
+      var _out = out;
+      var _bitLength = 0;
+      var _bitBuffer = 0;
+
+      var _this = {};
+
+      _this.write = function(data, length) {
+
+        if ( (data >>> length) != 0) {
+          throw 'length over';
+        }
+
+        while (_bitLength + length >= 8) {
+          _out.writeByte(0xff & ( (data << _bitLength) | _bitBuffer) );
+          length -= (8 - _bitLength);
+          data >>>= (8 - _bitLength);
+          _bitBuffer = 0;
+          _bitLength = 0;
+        }
+
+        _bitBuffer = (data << _bitLength) | _bitBuffer;
+        _bitLength = _bitLength + length;
+      };
+
+      _this.flush = function() {
+        if (_bitLength > 0) {
+          _out.writeByte(_bitBuffer);
+        }
+      };
+
+      return _this;
+    };
+
+    var getLZWRaster = function(lzwMinCodeSize) {
+
+      var clearCode = 1 << lzwMinCodeSize;
+      var endCode = (1 << lzwMinCodeSize) + 1;
+      var bitLength = lzwMinCodeSize + 1;
+
+      // Setup LZWTable
+      var table = lzwTable();
+
+      for (var i = 0; i < clearCode; i += 1) {
+        table.add(String.fromCharCode(i) );
+      }
+      table.add(String.fromCharCode(clearCode) );
+      table.add(String.fromCharCode(endCode) );
+
+      var byteOut = byteArrayOutputStream();
+      var bitOut = bitOutputStream(byteOut);
+
+      // clear code
+      bitOut.write(clearCode, bitLength);
+
+      var dataIndex = 0;
+
+      var s = String.fromCharCode(_data[dataIndex]);
+      dataIndex += 1;
+
+      while (dataIndex < _data.length) {
+
+        var c = String.fromCharCode(_data[dataIndex]);
+        dataIndex += 1;
+
+        if (table.contains(s + c) ) {
+
+          s = s + c;
+
+        } else {
+
+          bitOut.write(table.indexOf(s), bitLength);
+
+          if (table.size() < 0xfff) {
+
+            if (table.size() == (1 << bitLength) ) {
+              bitLength += 1;
+            }
+
+            table.add(s + c);
+          }
+
+          s = c;
+        }
+      }
+
+      bitOut.write(table.indexOf(s), bitLength);
+
+      // end code
+      bitOut.write(endCode, bitLength);
+
+      bitOut.flush();
+
+      return byteOut.toByteArray();
+    };
+
+    var lzwTable = function() {
+
+      var _map = {};
+      var _size = 0;
+
+      var _this = {};
+
+      _this.add = function(key) {
+        if (_this.contains(key) ) {
+          throw 'dup key:' + key;
+        }
+        _map[key] = _size;
+        _size += 1;
+      };
+
+      _this.size = function() {
+        return _size;
+      };
+
+      _this.indexOf = function(key) {
+        return _map[key];
+      };
+
+      _this.contains = function(key) {
+        return typeof _map[key] != 'undefined';
+      };
+
+      return _this;
+    };
+
+    return _this;
+  };
+
+  var createDataURL = function(width, height, getPixel) {
+    var gif = gifImage(width, height);
+    for (var y = 0; y < height; y += 1) {
+      for (var x = 0; x < width; x += 1) {
+        gif.setPixel(x, y, getPixel(x, y) );
+      }
+    }
+
+    var b = byteArrayOutputStream();
+    gif.write(b);
+
+    var base64 = base64EncodeOutputStream();
+    var bytes = b.toByteArray();
+    for (var i = 0; i < bytes.length; i += 1) {
+      base64.writeByte(bytes[i]);
+    }
+    base64.flush();
+
+    return 'data:image/gif;base64,' + base64;
+  };
+
+  //---------------------------------------------------------------------
+  // returns qrcode function.
+
+  return qrcode;
+}();
+
+// multibyte support
+!function() {
+
+  qrcode.stringToBytesFuncs['UTF-8'] = function(s) {
+    // http://stackoverflow.com/questions/18729405/how-to-convert-utf8-string-to-byte-array
+    function toUTF8Array(str) {
+      var utf8 = [];
+      for (var i=0; i < str.length; i++) {
+        var charcode = str.charCodeAt(i);
+        if (charcode < 0x80) utf8.push(charcode);
+        else if (charcode < 0x800) {
+          utf8.push(0xc0 | (charcode >> 6),
+              0x80 | (charcode & 0x3f));
+        }
+        else if (charcode < 0xd800 || charcode >= 0xe000) {
+          utf8.push(0xe0 | (charcode >> 12),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+        // surrogate pair
+        else {
+          i++;
+          // UTF-16 encodes 0x10000-0x10FFFF by
+          // subtracting 0x10000 and splitting the
+          // 20 bits of 0x0-0xFFFFF into two halves
+          charcode = 0x10000 + (((charcode & 0x3ff)<<10)
+            | (str.charCodeAt(i) & 0x3ff));
+          utf8.push(0xf0 | (charcode >>18),
+              0x80 | ((charcode>>12) & 0x3f),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+      }
+      return utf8;
+    }
+    return toUTF8Array(s);
+  };
+
+}();
+
+(function (factory) {
+  if (typeof define === 'function' && define.amd) {
+      define([], factory);
+  } else if (typeof exports === 'object') {
+      module.exports = factory();
+  }
+}(function () {
+    return qrcode;
+}));
+
+</script>
+<script>
+/* =========================================================
+   Sona — app.js : 실시간 동시통역 · 양방향 목소리 페르소나 · 이중 엔진
+   무료 모드  : Web Speech API(STT) + 무료 번역 폴백 + speechSynthesis(TTS 튜닝)
+   AI 모드    : BYOK OpenAI (gpt-4o-mini 의역 + gpt-4o-mini-tts 신경망 음성)
+   ========================================================= */
+(function () {
+  'use strict';
+
+  /* ---------- helpers ---------- */
+  const $ = (sel, root) => (root || document).querySelector(sel);
+  const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
+  const clamp = (n, a, b) => Math.max(a, Math.min(b, n));
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+  function fmtTime(ts) {
+    try { const d = new Date(ts); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); } catch (e) { return ''; }
+  }
+  function uid(prefix) { return (prefix || 'm') + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+
+  const SLUG = (BRAND && BRAND.slug) || 'sona';
+  const LS = {
+    state: SLUG + '_state_v1',
+    history: SLUG + '_history_v1',
+    key: SLUG + '_openai_key',
+    cache: SLUG + '_tr_cache_v1'
+  };
+  const AI_TEXT_MODEL = 'gpt-4o-mini';
+  const AI_TTS_MODEL = 'gpt-4o-mini-tts';
+  const CAPS = [1, 1.22, 1.48];
+
+  /* ---------- toast ---------- */
+  let toastTimer = null;
+  function toast(msg, ms) {
+    const el = $('#toast'); if (!el) return;
+    el.textContent = msg; el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), ms || 2600);
+  }
+  const warnedOnce = {};
+  function warnOnce(key, msg) { if (warnedOnce[key]) return; warnedOnce[key] = true; toast(msg, 3200); }
+
+  /* ---------- state & storage ---------- */
+  let state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+  let messages = [];
+  let editingSide = 'mine';
+  let langTarget = 'src';
+  let pbCat = PHRASEBOOK[0].id;
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(LS.state);
+      if (!raw) return;
+      const s = JSON.parse(raw);
+      if (LANG_MAP[s.srcLang]) state.srcLang = s.srcLang;
+      if (LANG_MAP[s.dstLang]) state.dstLang = s.dstLang;
+      if (state.srcLang === state.dstLang) state.dstLang = state.srcLang === 'en' ? 'ko' : 'en';
+      ['mine', 'theirs'].forEach((side) => {
+        const p = s.persona && s.persona[side];
+        if (!p) return;
+        state.persona[side] = {
+          gender: p.gender === 'female' ? 'female' : 'male',
+          age: AGES.indexOf(+p.age) >= 0 ? +p.age : DEFAULT_STATE.persona[side].age,
+          tone: TONE_MAP[p.tone] ? p.tone : DEFAULT_STATE.persona[side].tone
+        };
+      });
+      const st = s.settings || {};
+      state.settings.engine = st.engine === 'ai' ? 'ai' : 'free';
+      state.settings.rate = clamp(parseFloat(st.rate) || 1, 0.7, 1.4);
+      state.settings.capSize = CAPS.indexOf(+st.capSize) >= 0 ? +st.capSize : 1;
+      state.settings.autoPlay = st.autoPlay !== false;
+      state.settings.continuous = st.continuous === true;
+      if (s.textDir === 'theirs') state.textDir = 'theirs';
+    } catch (e) { /* ignore */ }
+  }
+  function saveState() { try { localStorage.setItem(LS.state, JSON.stringify(state)); } catch (e) { } }
+
+  function loadHistory() {
+    try {
+      const raw = localStorage.getItem(LS.history);
+      const arr = raw ? JSON.parse(raw) : [];
+      if (Array.isArray(arr)) messages = arr.filter((m) => m && m.id && m.dir && m.src).slice(-200).map((m) => Object.assign(m, { pending: false }));
+    } catch (e) { messages = []; }
+  }
+  function saveHistory() { try { localStorage.setItem(LS.history, JSON.stringify(messages.slice(-200))); } catch (e) { } }
+
+  let trCache = {};
+  function loadCache() { try { trCache = JSON.parse(localStorage.getItem(LS.cache) || '{}') || {}; } catch (e) { trCache = {}; } }
+  let cacheTimer = null;
+  function cacheGet(k) { return Object.prototype.hasOwnProperty.call(trCache, k) ? trCache[k] : null; }
+  function cacheSet(k, v) {
+    trCache[k] = v;
+    const keys = Object.keys(trCache);
+    if (keys.length > 400) keys.slice(0, keys.length - 400).forEach((x) => delete trCache[x]);
+    if (cacheTimer) return;
+    cacheTimer = setTimeout(() => { cacheTimer = null; try { localStorage.setItem(LS.cache, JSON.stringify(trCache)); } catch (e) { } }, 500);
+  }
+
+  function getKey() { try { return (localStorage.getItem(LS.key) || '').trim(); } catch (e) { return ''; } }
+  function hasKey() { return !!getKey(); }
+  function maskKey(k) { return k.length > 12 ? k.slice(0, 6) + '…' + k.slice(-4) : '••••••'; }
+  function activeEngine() { return (state.settings.engine === 'ai' && hasKey()) ? 'ai' : 'free'; }
+
+  /* ---------- UI status ---------- */
+  let ui = { speaking: false, translating: 0 };
+  const IDLE_STATUS = '🎙 마이크를 누르고 말하거나 아래에 텍스트 입력';
+  function refreshStatus() {
+    const el = $('#statusText'); if (!el) return;
+    if (session) { el.textContent = '🎙 듣는 중… (다시 누르면 끝)'; el.classList.add('on'); return; }
+    if (ui.speaking) { el.textContent = '🔊 선택한 목소리 페르소나로 재생 중…'; el.classList.add('on'); return; }
+    if (ui.translating > 0) { el.textContent = '🌐 번역 중…'; el.classList.add('on'); return; }
+    el.textContent = IDLE_STATUS; el.classList.remove('on');
+  }
+
+  /* ---------- render: languages / persona cards / quick row ---------- */
+  function personaChips(p) {
+    const g = GENDERS[p.gender] || GENDERS.male;
+    const t = TONE_MAP[p.tone] || TONES[0];
+    return { g: g.sym + ' ' + g.label, age: p.age + '대', tone: t.emoji + ' ' + t.short, short: g.sym + ' ' + p.age + '대 · ' + t.short };
+  }
+  function renderLangs() {
+    const s = LANG_MAP[state.srcLang], d = LANG_MAP[state.dstLang];
+    $('#srcFlag').textContent = s.cc; $('#srcName').textContent = s.native;
+    $('#dstFlag').textContent = d.cc; $('#dstName').textContent = d.native;
+    $('#textInput').placeholder = state.textDir === 'mine' ? s.native + '(으)로 입력하세요' : d.native + '(으)로 입력 (상대 말)';
+    $('#btnTextDir').dataset.dir = state.textDir;
+    $('#textDirLabel').textContent = state.textDir === 'mine' ? '나' : '상대';
+    updateMicUI();
+    renderSplit();
+  }
+  function renderPersonaCards() {
+    const m = personaChips(state.persona.mine), t = personaChips(state.persona.theirs);
+    $('#pcMineGender').textContent = m.g; $('#pcMineAge').textContent = m.age; $('#pcMineTone').textContent = m.tone;
+    $('#pcTheirsGender').textContent = t.g; $('#pcTheirsAge').textContent = t.age; $('#pcTheirsTone').textContent = t.tone;
+    renderSplit();
+  }
+  function capName(v) { return v === 1 ? '보통' : (v === 1.22 ? '크게' : '특대'); }
+  function applyCap() { document.documentElement.style.setProperty('--cap', String(state.settings.capSize)); }
+  function renderQuick() {
+    const c = $('#btnContinuous'), a = $('#btnAutoPlay');
+    c.setAttribute('aria-pressed', state.settings.continuous ? 'true' : 'false'); c.querySelector('i').textContent = state.settings.continuous ? 'ON' : 'OFF';
+    a.setAttribute('aria-pressed', state.settings.autoPlay ? 'true' : 'false'); a.querySelector('i').textContent = state.settings.autoPlay ? 'ON' : 'OFF';
+    $('#swContinuous').setAttribute('aria-checked', state.settings.continuous ? 'true' : 'false');
+    $('#swAutoPlay').setAttribute('aria-checked', state.settings.autoPlay ? 'true' : 'false');
+    $$('#capSeg button').forEach((b) => b.classList.toggle('on', +b.dataset.cap === +state.settings.capSize));
+    $('#rateRange').value = state.settings.rate;
+    $('#rateOut').textContent = (+state.settings.rate).toFixed(2) + '×';
+    $$('input[name=engine]').forEach((r) => { r.checked = r.value === state.settings.engine; });
+    $('#keyBox').classList.toggle('off', state.settings.engine !== 'ai');
+    renderEngineUI();
+  }
+  function renderEngineUI() {
+    const ai = activeEngine() === 'ai';
+    const b = $('#engineBadge');
+    if (ai) { b.textContent = 'AI 음성 · ' + AI_TTS_MODEL; b.classList.add('ai'); }
+    else { b.textContent = '무료 모드 · 기기 음성'; b.classList.remove('ai'); }
+    const pe = $('#psEngine');
+    if (pe) pe.textContent = ai ? 'AI 신경망 음성 모드 · OpenAI ' + AI_TTS_MODEL : '기본 무료 모드 · 기기 음성 튜닝';
+  }
+  function renderKeyUI() {
+    const k = getKey();
+    const inp = $('#apiKeyInput');
+    if (inp) { inp.value = ''; inp.placeholder = k ? '저장됨 · ' + maskKey(k) + ' (바꾸려면 새 키 입력)' : 'sk-... (OpenAI API 키)'; }
+    const del = $('#btnDelKey'); if (del) del.hidden = !k;
+    const note = $('#keyNote');
+    if (note) {
+      if (k) { note.classList.add('ok'); note.textContent = '✅ 키가 이 브라우저에만 저장돼 있어요 (' + maskKey(k) + '). 번역·음성 요청은 브라우저에서 OpenAI로 바로 전송됩니다.'; }
+      else { note.classList.remove('ok'); note.textContent = '키는 이 브라우저(localStorage)에만 저장되며 Sona 서버를 거치지 않습니다. 번역·음성 요청은 브라우저에서 OpenAI로 바로 전송됩니다.'; }
+    }
+    renderEngineUI();
+  }
+
+  /* ---------- render: chat ---------- */
+  function personaSnap(p) { return { gender: p.gender, age: p.age, tone: p.tone }; }
+  function textForLang(m, code) {
+    if (m.dstLang === code) return m.dst || (m.pending ? '…' : '');
+    return m.src || '';
+  }
+  function buildMsgEl(m) {
+    const el = document.createElement('article');
+    el.className = 'msg ' + (m.dir === 'mine' ? 'mine' : 'theirs');
+    el.dataset.id = m.id;
+    const isMine = m.dir === 'mine';
+    const sl = LANG_MAP[m.srcLang] || LANG_MAP.ko, dl = LANG_MAP[m.dstLang] || LANG_MAP.en;
+    const pc = personaChips(m.persona || state.persona[m.dir]);
+    let html = '<div class="msg-meta">'
+      + '<span class="who">' + (isMine ? '나' : '상대') + '</span>'
+      + '<span>' + esc(sl.native) + ' → ' + esc(dl.native) + '</span>'
+      + '<span class="ptag">' + esc(pc.g) + ' · ' + esc(pc.age) + ' · ' + esc(pc.tone) + '</span>'
+      + (m.engine === 'ai' ? '<span class="engtag">AI</span>' : '')
+      + '<span class="msg-time">' + fmtTime(m.ts) + '</span></div>';
+    html += '<div class="msg-src" dir="' + (sl.rtl ? 'rtl' : 'ltr') + '">' + esc(m.src) + '</div>';
+    if (m.pending) {
+      html += '<div class="msg-dst pending"><span class="spinner"></span>번역하는 중…</div>';
+    } else if (m.error) {
+      html += '<div class="msg-dst err">⚠️ 번역하지 못했어요. 네트워크나 무료 번역 서버 상태를 확인한 뒤 다시 시도해 주세요. '
+        + '<button type="button" class="mbtn retry js-retry">다시 시도</button></div>';
+    } else {
+      html += '<div class="msg-dst" dir="' + (dl.rtl ? 'rtl' : 'ltr') + '">' + esc(m.dst) + '</div>';
+      html += '<div class="msg-actions">'
+        + '<button type="button" class="mbtn js-replay" data-act="replay">🔊 다시 듣기</button>'
+        + '<button type="button" class="mbtn js-replay" data-act="alt" title="반대쪽 목소리 페르소나로 다시 들어요">🔄 반대 톤으로</button>'
+        + '<button type="button" class="mbtn js-copy">📋 복사</button>'
+        + '</div>';
+    }
+    el.innerHTML = html;
+    return el;
+  }
+  function scrollChat() { const c = $('#chat'); if (!c) return; requestAnimationFrame(() => { c.scrollTop = c.scrollHeight; }); }
+  function renderChat(animateLast) {
+    const chat = $('#chat'), empty = $('#emptyState');
+    $$('.msg', chat).forEach((el) => el.remove());
+    if (!messages.length) { empty.hidden = false; return; }
+    empty.hidden = true;
+    const frag = document.createDocumentFragment();
+    messages.forEach((m, i) => {
+      const el = buildMsgEl(m);
+      if (animateLast && i === messages.length - 1) el.classList.add('anim');
+      frag.appendChild(el);
+    });
+    chat.appendChild(frag);
+    scrollChat();
+  }
+  function updateSplitFromLast() { renderSplit(); }
+
+  /* ---------- split view ---------- */
+  function enterSplit() {
+    document.body.classList.add('split');
+    $('#splitView').setAttribute('aria-hidden', 'false');
+    renderSplit();
+  }
+  function exitSplit() {
+    document.body.classList.remove('split');
+    $('#splitView').setAttribute('aria-hidden', 'true');
+  }
+  function renderSplit() {
+    const s = LANG_MAP[state.srcLang], d = LANG_MAP[state.dstLang];
+    if (!$('#splitTopFlag')) return;
+    $('#splitTopFlag').textContent = d.cc; $('#splitTopLang').textContent = d.native;
+    $('#splitBottomFlag').textContent = s.cc; $('#splitBottomLang').textContent = s.native;
+    const pm = personaChips(state.persona.mine), pt = personaChips(state.persona.theirs);
+    $('#splitTopChip').textContent = '🎙 ' + pm.short;
+    $('#splitBottomChip').textContent = '👂 ' + pt.short;
+
+    const topText = $('#splitTopText'), botText = $('#splitBottomText');
+    const topSrc = $('#splitTopSrc'), botSrc = $('#splitBottomSrc');
+    const last = messages[messages.length - 1];
+    if (!last) {
+      topText.textContent = d.l10n.idle; topText.classList.add('placeholder'); topText.setAttribute('dir', d.rtl ? 'rtl' : 'ltr');
+      botText.textContent = s.l10n.idle; botText.classList.add('placeholder'); botText.setAttribute('dir', s.rtl ? 'rtl' : 'ltr');
+      topSrc.textContent = ''; botSrc.textContent = '';
+    } else {
+      const topMain = textForLang(last, state.dstLang) || (last.pending ? '…' : '');
+      const botMain = textForLang(last, state.srcLang) || (last.pending ? '…' : '');
+      const topSub = textForLang(last, state.srcLang);
+      const botSub = textForLang(last, state.dstLang);
+      setPaneText(topText, topMain, d, last.pending);
+      setPaneText(botText, botMain, s, last.pending);
+      topSrc.textContent = topSub || ''; botSrc.textContent = botSub || '';
+      topSrc.setAttribute('dir', s.rtl ? 'rtl' : 'ltr'); botSrc.setAttribute('dir', d.rtl ? 'rtl' : 'ltr');
+    }
+    // previous messages (last 2)
+    const prev = messages.slice(-3, -1);
+    const renderHist = (code) => prev.map((m) => {
+      const t = textForLang(m, code);
+      return t ? '<div dir="' + (LANG_MAP[code].rtl ? 'rtl' : 'ltr') + '">' + esc(t) + '</div>' : '';
+    }).join('');
+    $('#splitTopHist').innerHTML = renderHist(state.dstLang);
+    $('#splitBottomHist').innerHTML = renderHist(state.srcLang);
+    updateMicUI();
+  }
+  function setPaneText(el, txt, lang, pending) {
+    el.textContent = txt || '';
+    el.setAttribute('dir', lang.rtl ? 'rtl' : 'ltr');
+    el.classList.toggle('placeholder', !txt || txt === '…' || !!pending && txt === '');
+  }
+
+  /* ---------- language picker ---------- */
+  function openLangPicker(target) {
+    langTarget = target;
+    $('#langTitle').textContent = target === 'src' ? '내 언어 선택' : '상대 언어 선택';
+    const cur = target === 'src' ? state.srcLang : state.dstLang;
+    $('#langList').innerHTML = LANGS.map((l) =>
+      '<button type="button" class="lang-opt ' + (l.code === cur ? 'on' : '') + '" data-code="' + l.code + '">'
+      + '<span class="cc">' + l.cc + '</span>'
+      + '<span class="lo-txt"><span class="lo-native">' + esc(l.native) + '</span><span class="lo-en">' + esc(l.ko) + ' · ' + esc(l.en) + '</span></span>'
+      + '<span class="lo-code">' + esc(l.code) + '</span><span class="lo-check">✓</span></button>'
+    ).join('');
+    openModal('langModal');
+  }
+  function pickLanguage(code) {
+    if (!LANG_MAP[code]) return;
+    let swapped = false;
+    if (langTarget === 'src') {
+      if (code === state.dstLang) { state.dstLang = state.srcLang; swapped = true; }
+      state.srcLang = code;
+    } else {
+      if (code === state.srcLang) { state.srcLang = state.dstLang; swapped = true; }
+      state.dstLang = code;
+    }
+    if (session) stopSession();
+    saveState(); closeModal($('#langModal'));
+    renderLangs(); renderPersonaCards(); updateMicUI(); refreshStatus();
+    toast((swapped ? '방향을 맞바꿨어요 · ' : '언어를 바꿨어요 · ') + LANG_MAP[state.srcLang].native + ' → ' + LANG_MAP[state.dstLang].native);
+  }
+  function swapLanguages() {
+    if (session) stopSession();
+    const t = state.srcLang; state.srcLang = state.dstLang; state.dstLang = t;
+    saveState(); renderLangs(); renderPersonaCards(); updateMicUI(); refreshStatus();
+    toast('방향을 바꿨어요 · ' + LANG_MAP[state.srcLang].native + ' → ' + LANG_MAP[state.dstLang].native);
+  }
+
+  /* ---------- persona sheet ---------- */
+  function openPersona(side) {
+    editingSide = side === 'theirs' ? 'theirs' : 'mine';
+    renderPersonaSheet();
+    openModal('personaModal');
+  }
+  function renderPersonaSheet() {
+    const p = state.persona[editingSide];
+    $$('#personaModal .side-tabs button').forEach((b) => b.classList.toggle('on', b.dataset.side === editingSide));
+    $$('#psGender .opt').forEach((b) => b.classList.toggle('on', b.dataset.gender === p.gender));
+    $$('#psAge .opt').forEach((b) => b.classList.toggle('on', +b.dataset.age === p.age));
+    $$('#psTone .opt').forEach((b) => b.classList.toggle('on', b.dataset.tone === p.tone));
+    const sampleLang = editingSide === 'mine' ? state.dstLang : state.srcLang;
+    const otherLang = editingSide === 'mine' ? state.srcLang : state.dstLang;
+    const sl = LANG_MAP[sampleLang], ol = LANG_MAP[otherLang], tl = TONE_MAP[p.tone], g = GENDERS[p.gender];
+    $('#psDesc').innerHTML = editingSide === 'mine'
+      ? '내가 <b>' + esc(ol.native) + '</b>로 말하면 → <b>' + esc(sl.native) + '</b>로 옮겨져 상대에게 <b>' + g.sym + ' ' + p.age + '대 · ' + esc(tl.label) + '</b> 목소리로 들려요.'
+      : '상대가 <b>' + esc(ol.native) + '</b>로 말하면 → <b>' + esc(sl.native) + '</b>로 옮겨져 내가 <b>' + g.sym + ' ' + p.age + '대 · ' + esc(tl.label) + '</b> 목소리로 들어요.';
+    const sample = $('#psSample');
+    sample.textContent = PREVIEW[sampleLang] || PREVIEW.en;
+    sample.setAttribute('dir', sl.rtl ? 'rtl' : 'ltr');
+    renderEngineUI();
+  }
+  function setPersonaField(field, value) {
+    const p = state.persona[editingSide];
+    p[field] = value;
+    saveState(); renderPersonaSheet(); renderPersonaCards();
+  }
+  function previewSide(side) {
+    if (state.srcLang === state.dstLang) { toast('두 언어가 같아요. ⇄ 로 방향을 바꾸거나 다른 언어를 골라 주세요.'); return; }
+    const lang = side === 'mine' ? state.dstLang : state.srcLang;
+    speak(PREVIEW[lang] || PREVIEW.en, lang, state.persona[side]);
+  }
+  function personaPreviewFromSheet() {
+    const sampleLang = editingSide === 'mine' ? state.dstLang : state.srcLang;
+    speak(PREVIEW[sampleLang] || PREVIEW.en, sampleLang, state.persona[editingSide]);
+  }
+
+  /* ---------- modals ---------- */
+  function openModal(id) { const el = document.getElementById(id); if (!el) return; el.classList.add('open'); el.setAttribute('aria-hidden', 'false'); }
+  function closeModal(el) { if (!el) return; el.classList.remove('open'); el.setAttribute('aria-hidden', 'true'); }
+
+  /* ---------- translation: free provider chain ---------- */
+  async function fetchWithTimeout(url, opts, ms) {
+    const ctl = new AbortController();
+    const timer = setTimeout(() => ctl.abort(), ms || 8000);
+    try { return await fetch(url, Object.assign({}, opts || {}, { signal: ctl.signal })); }
+    finally { clearTimeout(timer); }
+  }
+  function flattenGTrans(v) {
+    const arr = [];
+    (function walk(x) {
+      if (typeof x === 'string') { arr.push(x); return; }
+      if (Array.isArray(x)) {
+        if (x.length === 2 && typeof x[0] === 'string' && typeof x[1] === 'string' && /^[a-z]{2}(-[A-Za-z]{2,4})?$/.test(x[1])) { arr.push(x[0]); return; }
+        x.forEach(walk);
+      }
+    })(v);
+    return arr.join(' ').replace(/\s+/g, ' ').trim();
+  }
+  async function gvClients5(text, src, dst) {
+    const u = 'https://clients5.google.com/translate_a/t?client=dict-chrome-ex&sl=' + encodeURIComponent(src) + '&tl=' + encodeURIComponent(dst) + '&q=' + encodeURIComponent(text);
+    const r = await fetchWithTimeout(u, {}, 8000);
+    if (!r.ok) throw new Error('clients5 ' + r.status);
+    const j = await r.json();
+    const out = flattenGTrans(j);
+    if (!out) throw new Error('clients5 empty');
+    return out;
+  }
+  async function gvGtx(text, src, dst) {
+    const u = 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=' + encodeURIComponent(src) + '&tl=' + encodeURIComponent(dst) + '&dt=t&q=' + encodeURIComponent(text);
+    const r = await fetchWithTimeout(u, {}, 8000);
+    if (!r.ok) throw new Error('gtx ' + r.status);
+    const j = await r.json();
+    let out = '';
+    if (Array.isArray(j) && Array.isArray(j[0])) out = j[0].map((x) => (Array.isArray(x) ? String(x[0] || '') : '')).join('');
+    if (!out.trim()) throw new Error('gtx empty');
+    return out.trim();
+  }
+  function chunkText(text, maxLen) {
+    const t = String(text || '');
+    if (t.length <= maxLen) return [t];
+    const segs = t.match(/[^.!?。！？\n]+[.!?。！？\n]*/g) || [t];
+    const out = []; let cur = '';
+    for (const s of segs) {
+      if ((cur + s).length > maxLen && cur) { out.push(cur.trim()); cur = ''; }
+      if (s.length > maxLen) { for (let i = 0; i < s.length; i += maxLen) out.push(s.slice(i, i + maxLen).trim()); }
+      else cur += s;
+    }
+    if (cur.trim()) out.push(cur.trim());
+    return out.filter(Boolean);
+  }
+  async function myMemory(text, src, dst) {
+    const chunks = chunkText(text, 450);
+    const outs = [];
+    for (const ch of chunks) {
+      const u = 'https://api.mymemory.translated.net/get?q=' + encodeURIComponent(ch) + '&langpair=' + encodeURIComponent(src + '|' + dst);
+      const r = await fetchWithTimeout(u, {}, 9000);
+      if (!r.ok) throw new Error('mymemory ' + r.status);
+      const j = await r.json();
+      const d = j && j.responseData;
+      if (!d || !d.translatedText || String(j.responseStatus) !== '200' || j.quotaFinished === true) throw new Error('mymemory bad');
+      const t = String(d.translatedText).trim();
+      if (!t || /MYMEMORY WARNING|QUERY LENGTH LIMIT|IS AN INVALID/i.test(t)) throw new Error('mymemory limit');
+      outs.push(t);
+    }
+    return outs.join(' ').replace(/\s+/g, ' ').trim();
+  }
+  async function lingvaTranslate(text, src, dst) {
+    const bases = ['https://lingva.ml', 'https://lingva.garudalinux.org'];
+    for (const base of bases) {
+      try {
+        const u = base + '/api/v1/' + encodeURIComponent(src) + '/' + encodeURIComponent(dst) + '/' + encodeURIComponent(text);
+        const r = await fetchWithTimeout(u, {}, 4500);
+        if (!r.ok) continue;
+        const j = await r.json();
+        if (j && j.translation && String(j.translation).trim()) return String(j.translation).trim();
+      } catch (e) { /* try next */ }
+    }
+    throw new Error('lingva fail');
+  }
+  const PROVIDERS = [
+    { id: 'Google', fn: gvClients5 },
+    { id: 'Google-gtx', fn: gvGtx },
+    { id: 'MyMemory', fn: myMemory },
+    { id: 'Lingva', fn: lingvaTranslate }
+  ];
+  async function freeTranslateOne(text, src, dst) {
+    const errs = [];
+    for (const p of PROVIDERS) {
+      try {
+        const out = await p.fn(text, src, dst);
+        if (out && out.trim()) return { text: out.trim(), provider: p.id };
+      } catch (e) { errs.push(p.id + ':' + (e && e.message ? String(e.message).slice(0, 50) : 'fail')); }
+    }
+    throw new Error('번역 실패 (' + errs.join(', ') + ')');
+  }
+  async function freeTranslate(text, src, dst) {
+    const t = String(text || '').trim();
+    if (!t) return { text: '', provider: 'none' };
+    if (src === dst) return { text: t, provider: 'none' };
+    const ck = src + '>' + dst + '|' + t;
+    const hit = cacheGet(ck); if (hit) return { text: hit, provider: 'cache' };
+    const chunks = chunkText(t, 800);
+    let out;
+    if (chunks.length > 1) {
+      const outs = [];
+      for (const ch of chunks) { const r = await freeTranslateOne(ch, src, dst); outs.push(r.text); }
+      out = outs.join(' ').replace(/\s+/g, ' ').trim();
+    } else {
+      out = (await freeTranslateOne(t, src, dst)).text;
+    }
+    cacheSet(ck, out);
+    return { text: out, provider: 'free' };
+  }
+
+  /* ---------- translation: BYOK OpenAI ---------- */
+  async function aiTranslate(text, srcCode, dstCode, persona) {
+    const key = getKey(); if (!key) throw new Error('no-key');
+    const s = LANG_MAP[srcCode], d = LANG_MAP[dstCode], tone = TONE_MAP[persona.tone];
+    const g = GENDERS[persona.gender];
+    const sys = 'You are a professional simultaneous interpreter. Translate the user\'s text from ' + s.en + ' to ' + d.en + '. '
+      + 'The translation will be spoken aloud by a ' + persona.age + '-year-old ' + g.en + ' with a ' + tone.en + ' tone of voice. '
+      + 'Rephrase naturally so the ' + d.en + ' sounds like spoken words from that speaker, keeping every fact, name, number and nuance exact. '
+      + 'Output ONLY the translation text, with no quotes, notes or explanations.';
+    const r = await fetchWithTimeout('https://api.openai.com/v1/chat/completions', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key },
+      body: JSON.stringify({ model: AI_TEXT_MODEL, temperature: 0.3, messages: [{ role: 'system', content: sys }, { role: 'user', content: text }] })
+    }, 20000);
+    if (!r.ok) throw new Error('AI ' + r.status);
+    const j = await r.json();
+    const out = j && j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content;
+    if (!out || !out.trim()) throw new Error('AI empty');
+    return out.trim().replace(/^["“]|["”]$/g, '');
+  }
+  const AI_VOICES = {
+    male:   { default: 'ash', announcer: 'onyx', friendly: 'ash', business: 'onyx', polite: 'verse', bright: 'echo', calm: 'echo', passionate: 'verse', whisper: 'echo' },
+    female: { default: 'nova', announcer: 'sage', friendly: 'coral', business: 'sage', polite: 'coral', bright: 'nova', calm: 'sage', passionate: 'nova', whisper: 'shimmer' }
+  };
+  function pickOpenAIVoice(persona) {
+    let v = (AI_VOICES[persona.gender] || AI_VOICES.male)[persona.tone] || 'ash';
+    if (persona.age >= 60) {
+      if (persona.gender === 'female' && persona.tone !== 'whisper') v = 'sage';
+      if (persona.gender === 'male' && persona.tone !== 'whisper') v = 'onyx';
+    }
+    return v;
+  }
+  async function openaiTTS(text, langCode, persona, key) {
+    const l = LANG_MAP[langCode], tone = TONE_MAP[persona.tone], g = GENDERS[persona.gender];
+    const voice = pickOpenAIVoice(persona);
+    const instructions = 'You are voicing an interpreter for a ' + persona.age + '-year-old ' + g.en + ' speaking ' + l.en + '. '
+      + 'Speak the text below in ' + l.en + ' only. Delivery: ' + tone.en + '. '
+      + 'Match the speaker\'s age and gender naturally; keep pronunciation clear and conversational at a natural pace. '
+      + 'Do not add, omit, translate or explain anything.';
+    const r = await fetchWithTimeout('https://api.openai.com/v1/audio/speech', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key },
+      body: JSON.stringify({ model: AI_TTS_MODEL, voice: voice, input: text, instructions: instructions, response_format: 'mp3' })
+    }, 30000);
+    if (!r.ok) { let t = ''; try { t = (await r.text()).slice(0, 160); } catch (e) { } throw new Error('TTS ' + r.status + ' ' + t); }
+    return await r.blob();
+  }
+  function aiErrorToast(err) {
+    const msg = String(err && err.message || err);
+    if (/401|403|invalid_api_key|Incorrect API key/i.test(msg)) warnOnce('ai401', 'AI 모드: API 키가 올바르지 않아요. 설정에서 키를 확인해 주세요. (무료 음성으로 대신 재생했어요)');
+    else if (/429|quota|billing|insufficient/i.test(msg)) warnOnce('ai429', 'AI 모드: 사용 한도·결제 상태를 확인해 주세요. (무료 음성으로 대신 재생했어요)');
+    else warnOnce('aierr', 'AI 음성 연결에 실패해 기본 무료 음성으로 대신 들려줘요.');
+  }
+
+  /* ---------- speech synthesis (free · device voices) ---------- */
+  const synth = ('speechSynthesis' in window) ? window.speechSynthesis : null;
+  let voices = [];
+  function refreshVoices() {
+    try { voices = synth ? (synth.getVoices() || []) : []; } catch (e) { voices = []; }
+    return voices;
+  }
+  if (synth) {
+    refreshVoices();
+    try { if (synth.addEventListener) synth.addEventListener('voiceschanged', refreshVoices); else synth.onvoiceschanged = refreshVoices; } catch (e) { }
+    setTimeout(refreshVoices, 350); setTimeout(refreshVoices, 1500);
+  }
+  const MALE_RX = /\b(male|man|david|mark|george|james|daniel|alex|fred|rishi|thomas|oliver|guy|ryan|aaron|arthur|junior|ralph|albert|bruce|diego|jorge|juan|carlos|enrique|pablo|ravi|maged|tariq|hamed|kenta|keita|otoya|ichiro|hattori|tao|yunxi|yunyang|yunjian|kangkang|injun|inho|gookmin|hyunsu|bongjin|yuri|pavel|dmitri|maxim|aleksandr)\b/i;
+  const FEMALE_RX = /\b(female|woman|zira|hazel|susan|samantha|karen|moira|tessa|victoria|fiona|aria|jenny|michelle|ana|emma|sara|sora|yuna|kyuri|sunhi|xiaoxiao|xiaoyi|tingting|meijia|nanami|haruka|ayumi|kyoko|linda|heera|amelie|joanna|kendra|kimberly|ivy|marlene|vicki|allison|ava|serena|kathy|flo|sandy|shelley|nicky|monica|paulina|milena|alice|anna|zuzana|tilia|carmit|ellen|lekha|damayanti|gadis|katja|sabina|luciana|francisca|camila|martha|libby|sonia|maisie|neerja)\b/i;
+  function genderOfVoice(v) {
+    const n = String(v && v.name || '');
+    if (MALE_RX.test(n)) return 'male';
+    if (FEMALE_RX.test(n)) return 'female';
+    return 'unknown';
+  }
+  function voiceMatchesLang(v, l) {
+    const vl = String(v.lang || '').toLowerCase().replace('_', '-');
+    if (l.code === 'zh-CN') return vl.indexOf('zh') === 0 && !/(tw|hk|mo|hant)/.test(vl) && !/繁體|國語|Taiwan|Hong Kong/i.test(v.name || '');
+    if (l.code === 'zh-TW') return /^zh-(tw|hk|mo)/.test(vl) || /hant/i.test(vl) || /繁體|國語|Taiwan|Hong Kong/i.test(v.name || '');
+    return vl.split('-')[0] === l.trans.toLowerCase();
+  }
+  function pickVoiceFor(langCode, gender) {
+    refreshVoices();
+    const l = LANG_MAP[langCode]; if (!l) return null;
+    let cands = voices.filter((v) => voiceMatchesLang(v, l));
+    if (!cands.length && langCode === 'zh-TW') cands = voices.filter((v) => String(v.lang || '').toLowerCase().indexOf('zh') === 0);
+    if (!cands.length) return null;
+    let best = null, bestScore = -99;
+    for (const v of cands) {
+      const g = genderOfVoice(v);
+      let s = 0;
+      if (g === gender) s += 5; else if (g === 'unknown') s += 0; else s -= 1;
+      if (String(v.lang || '').toLowerCase().replace('_', '-') === l.tts.toLowerCase()) s += 2;
+      if (v.default) s += 1;
+      if (v.localService) s += 1;
+      if (s > bestScore) { bestScore = s; best = v; }
+    }
+    return best;
+  }
+  function ttsParams(persona, langCode) {
+    const tone = TONE_MAP[persona.tone] || TONES[0];
+    const v = pickVoiceFor(langCode, persona.gender);
+    const g = v ? genderOfVoice(v) : 'unknown';
+    let adj = 1;
+    if (g === 'unknown') adj = persona.gender === 'male' ? 0.86 : 1.12;
+    else if (g !== persona.gender) adj = persona.gender === 'male' ? 0.60 : 1.48;
+    const ageP = AGE_PITCH[persona.age] || 1.0;
+    const pitch = clamp(Math.round(ageP * tone.pitch * adj * 100) / 100, 0.2, 2.0);
+    const rate = clamp((state.settings.rate || 1) * tone.rate, 0.5, 1.8);
+    return { voice: v, pitch: pitch, rate: rate, volume: tone.vol, pause: tone.pause, genderMatch: g === persona.gender };
+  }
+  function splitSegs(text) {
+    const t = String(text || '').trim(); if (!t) return [];
+    const parts = t.match(/[^.!?。！？\n]+[.!?。！？\n]*/g);
+    return parts ? parts.map((s) => s.trim()).filter(Boolean) : [t];
+  }
+  let speakSeq = 0;
+  let currentAudio = null;
+  function stopSpeaking() {
+    speakSeq++;
+    try { if (synth && (synth.speaking || synth.pending)) synth.cancel(); } catch (e) { }
+    if (currentAudio) { try { currentAudio.pause(); } catch (e) { } currentAudio = null; }
+    if (ui.speaking) { ui.speaking = false; refreshStatus(); }
+  }
+  function speakOneFree(seg, p, langCode, seq) {
+    return new Promise((resolve) => {
+      if (!synth || seq !== speakSeq) { resolve(); return; }
+      try {
+        const u = new SpeechSynthesisUtterance(seg);
+        if (p.voice) u.voice = p.voice;
+        u.lang = (LANG_MAP[langCode] || LANG_MAP.en).tts;
+        u.pitch = p.pitch; u.rate = p.rate; u.volume = p.volume;
+        let done = false;
+        const fin = () => { if (done) return; done = true; resolve(); };
+        u.onend = fin; u.onerror = fin;
+        const est = Math.max(4000, (seg.length * 260) / Math.max(0.5, p.rate) + 2500);
+        setTimeout(fin, est);
+        synth.speak(u);
+      } catch (e) { resolve(); }
+    });
+  }
+  async function speakFree(text, langCode, persona, seq) {
+    if (!synth) { warnOnce('nosynth', '이 브라우저는 음성합성을 지원하지 않아 자막으로만 보여드려요. Chrome·Safari를 사용해 보세요.'); return; }
+    const segs = splitSegs(text);
+    const p = ttsParams(persona, langCode);
+    for (let i = 0; i < segs.length; i++) {
+      if (seq !== speakSeq) return;
+      await speakOneFree(segs[i], p, langCode, seq);
+      if (seq !== speakSeq) return;
+      if (i < segs.length - 1 && p.pause) await sleep(p.pause);
+    }
+  }
+  function playBlob(blob, seq) {
+    return new Promise((resolve) => {
+      let url = URL.createObjectURL(blob);
+      const a = new Audio(url);
+      currentAudio = a;
+      const done = () => { try { URL.revokeObjectURL(url); } catch (e) { } if (currentAudio === a) currentAudio = null; resolve(); };
+      a.onended = done; a.onerror = done;
+      try {
+        const pr = a.play();
+        if (pr && pr.catch) pr.catch(() => { warnOnce('autoplay', '브라우저가 자동 재생을 막았어요. 말풍선의 🔊 다시 듣기를 눌러 주세요.'); done(); });
+      } catch (e) { done(); }
+    });
+  }
+  async function speak(text, langCode, persona) {
+    text = String(text || '').trim(); if (!text) return;
+    stopSpeaking();
+    const seq = speakSeq;
+    ui.speaking = true; refreshStatus();
+    try {
+      if (state.settings.engine === 'ai' && hasKey()) {
+        try {
+          const blob = await openaiTTS(text, langCode, persona, getKey());
+          if (seq !== speakSeq) return;
+          await playBlob(blob, seq);
+          if (seq === speakSeq) { ui.speaking = false; refreshStatus(); }
+          return;
+        } catch (err) {
+          console.warn('AI TTS failed', err);
+          aiErrorToast(err);
+          if (seq !== speakSeq) return;
+        }
+      }
+      await speakFree(text, langCode, persona, seq);
+    } finally {
+      if (seq === speakSeq) { ui.speaking = false; refreshStatus(); }
+    }
+  }
+
+  /* ---------- interpret pipeline ---------- */
+  async function interpret(text, dir, opts) {
+    text = String(text || '').trim(); if (!text) return;
+    if (state.srcLang === state.dstLang) { toast('내 언어와 상대 언어가 같아요. ⇄ 로 바꾸거나 다른 언어를 골라 주세요.'); return; }
+    const o = opts || {};
+    const srcLang = o.srcLang || (dir === 'mine' ? state.srcLang : state.dstLang);
+    const dstLang = o.dstLang || (dir === 'mine' ? state.dstLang : state.srcLang);
+    const persona = personaSnap(state.persona[dir]);
+    const m = { id: uid('m'), ts: Date.now(), dir: dir === 'theirs' ? 'theirs' : 'mine', srcLang, dstLang, src: text, dst: '', persona, engine: 'free', pending: true, error: false };
+    messages.push(m);
+    if (messages.length > 200) messages = messages.slice(-200);
+    renderChat(true);
+    updateSplitFromLast();
+    await translateMessage(m);
+  }
+  async function translateMessage(m) {
+    m.pending = true; m.error = false; m.dst = '';
+    ui.translating++; refreshStatus();
+    renderChat(false); updateSplitFromLast();
+    let engine = 'free', out = '';
+    try {
+      if (state.settings.engine === 'ai' && hasKey()) {
+        try { out = await aiTranslate(m.src, m.srcLang, m.dstLang, m.persona); engine = 'ai'; }
+        catch (err) { console.warn('AI translate failed', err); aiErrorToast(err); }
+      }
+      if (!out) {
+        if (m.srcLang === 'en' && m.dstLang === 'en') out = m.src;
+        else { const r = await freeTranslate(m.src, m.srcLang, m.dstLang); out = r.text; engine = 'free'; }
+      }
+      m.dst = out; m.engine = engine; m.pending = false; m.error = false;
+    } catch (err) {
+      console.warn('translate failed', err);
+      m.pending = false; m.error = true; m.dst = '';
+    }
+    ui.translating = Math.max(0, ui.translating - 1);
+    saveHistory();
+    renderChat(true); updateSplitFromLast(); refreshStatus();
+    if (!m.error && m.dst) {
+      if (state.settings.autoPlay) speak(m.dst, m.dstLang, m.persona);
+    } else if (m.error) {
+      toast('번역에 실패했어요. 잠시 후 “다시 시도”를 눌러 주세요.');
+    }
+  }
+  function retryMessage(m) { if (m.pending) return; translateMessage(m); }
+  function handleFinalText(txt, s) {
+    showInterim('');
+    interpret(txt, s.dir);
+  }
+
+  /* ---------- speech recognition (free · Web Speech API) ---------- */
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+  let session = null;
+  let recSeq = 0;
+  function showInterim(txt) {
+    const el = $('#liveStrip'); if (!el) return;
+    if (txt) { el.hidden = false; el.textContent = txt; } else { el.hidden = true; el.textContent = ''; }
+  }
+  function startSession(dir) {
+    if (!SR) { openModal('micHelpModal'); return; }
+    if (session) {
+      const same = session.dir === dir;
+      stopSession();
+      if (same) return;
+    }
+    const srcLang = dir === 'mine' ? state.srcLang : state.dstLang;
+    const dstLang = dir === 'mine' ? state.dstLang : state.srcLang;
+    if (srcLang === dstLang) { toast('내 언어와 상대 언어가 같아요. ⇄ 로 바꾸거나 다른 언어를 골라 주세요.'); return; }
+    stopSpeaking();
+    const s = { dir: dir === 'theirs' ? 'theirs' : 'mine', srcLang: srcLang, dstLang: dstLang, stopping: false, error: '', rec: null };
+    session = s;
+    updateMicUI(); refreshStatus();
+    ensureAnalyser();
+    beginRec(s);
+  }
+  function beginRec(s) {
+    let rec;
+    try { rec = new SR(); } catch (e) { openModal('micHelpModal'); endSession(s); return; }
+    const mySeq = ++recSeq;
+    rec.lang = LANG_MAP[s.srcLang].tts;
+    rec.interimResults = true;
+    rec.maxAlternatives = 1;
+    rec.continuous = !!state.settings.continuous;
+    s.rec = rec;
+    rec.onstart = () => {
+      if (session !== s) return;
+      updateMicUI(); refreshStatus();
+    };
+    rec.onresult = (ev) => {
+      if (session !== s) return;
+      let interim = '';
+      for (let i = ev.resultIndex; i < ev.results.length; i++) {
+        const res = ev.results[i];
+        const txt = (res[0] && res[0].transcript ? res[0].transcript : '').trim();
+        if (res.isFinal) { if (txt) handleFinalText(txt, s); }
+        else interim += txt + ' ';
+      }
+      if (interim.trim()) showInterim(interim.trim());
+    };
+    rec.onerror = (ev) => {
+      if (session !== s) return;
+      const err = (ev && ev.error) || 'unknown';
+      if (err === 'aborted') return;
+      if (err === 'no-speech') {
+        toast('말소리가 들리지 않았어요. 다시 눌러 말해 보세요.');
+        if (state.settings.continuous) { s.error = ''; return; }
+        s.error = err; return;
+      }
+      s.error = err;
+      if (err === 'not-allowed' || err === 'service-not-allowed') openModal('micHelpModal');
+      else if (err === 'audio-capture') toast('마이크 장치를 찾을 수 없어요. 마이크 연결과 권한을 확인해 주세요.');
+      else if (err === 'network') toast('음성인식 서버에 연결하지 못했어요. 잠시 후 다시 시도하거나 텍스트로 입력해 주세요.');
+      else if (err === 'language-not-supported') toast('이 브라우저는 선택한 언어의 음성인식을 지원하지 않아요. 다른 언어를 고르거나 텍스트로 입력해 주세요.');
+      else toast('음성인식을 계속할 수 없어요 (' + err + '). 텍스트로 입력해 주세요.');
+    };
+    rec.onend = () => {
+      if (session !== s || mySeq !== recSeq) return;
+      if (!s.stopping && !s.error && state.settings.continuous) {
+        setTimeout(() => {
+          if (session === s && !s.stopping && !s.error) { try { beginRec(s); } catch (e) { endSession(s); } }
+        }, 260);
+      } else {
+        endSession(s);
+      }
+    };
+    try { rec.start(); }
+    catch (e) { toast('마이크를 시작하지 못했어요. 잠시 후 다시 눌러 주세요.'); endSession(s); }
+  }
+  function endSession(s) {
+    if (session === s) session = null;
+    showInterim('');
+    updateMicUI(); refreshStatus();
+    releaseAnalyserSoon();
+  }
+  function stopSession() {
+    const s = session; if (!s) return;
+    s.stopping = true;
+    try { s.rec && s.rec.stop(); } catch (e) { try { s.rec && s.rec.abort(); } catch (e2) { } }
+    setTimeout(() => { if (session === s) { try { s.rec && s.rec.abort(); } catch (e3) { } endSession(s); } }, 900);
+  }
+  function updateMicUI() {
+    if (!$('#btnMicMine')) return;
+    const active = session ? session.dir : null;
+    const s = LANG_MAP[state.srcLang], d = LANG_MAP[state.dstLang];
+    const mine = $('#btnMicMine'), theirs = $('#btnMicTheirs');
+    mine.classList.toggle('listening', active === 'mine');
+    theirs.classList.toggle('listening', active === 'theirs');
+    mine.querySelector('.mic-txt b').textContent = active === 'mine' ? '듣는 중…' : '내 말하기';
+    mine.querySelector('.mic-txt small').textContent = active === 'mine' ? '다시 누르면 끝' : s.native + ' → ' + d.native;
+    theirs.querySelector('.mic-txt b').textContent = active === 'theirs' ? '듣는 중…' : '상대 말 받아쓰기';
+    theirs.querySelector('.mic-txt small').textContent = active === 'theirs' ? '다시 누르면 끝' : d.native + ' → ' + s.native;
+    $('#splitMicTop').classList.toggle('listening', active === 'theirs');
+    $('#splitMicBottom').classList.toggle('listening', active === 'mine');
+    $('#splitMicTopLabel').textContent = active === 'theirs' ? d.l10n.listen : d.l10n.speak;
+    $('#splitMicBottomLabel').textContent = active === 'mine' ? s.l10n.listen : s.l10n.speak;
+    $('#splitTopHint').textContent = d.l10n.hint;
+    $('#splitBottomHint').textContent = s.l10n.hint;
+  }
+
+  /* ---------- mic analyser (Web Audio API) + canvas visualizer ---------- */
+  let micStream = null, audioCtx = null, analyser = null, freqData = null, releaseTimer = null;
+  async function ensureAnalyser() {
+    clearTimeout(releaseTimer);
+    if (analyser) return;
+    try {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return;
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
+      if (!session) { try { stream.getTracks().forEach((t) => t.stop()); } catch (e) { } return; }
+      micStream = stream;
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      audioCtx = new AC();
+      const src = audioCtx.createMediaStreamSource(stream);
+      analyser = audioCtx.createAnalyser();
+      analyser.fftSize = 128;
+      analyser.smoothingTimeConstant = 0.72;
+      freqData = new Uint8Array(analyser.frequencyBinCount);
+      src.connect(analyser);
+    } catch (e) { analyser = null; }
+  }
+  function releaseAnalyserSoon() {
+    clearTimeout(releaseTimer);
+    releaseTimer = setTimeout(() => {
+      if (session || ui.speaking) return;
+      try { if (micStream) micStream.getTracks().forEach((t) => t.stop()); } catch (e) { }
+      try { if (audioCtx && audioCtx.close) audioCtx.close(); } catch (e) { }
+      micStream = null; audioCtx = null; analyser = null; freqData = null;
+    }, 6000);
+  }
+  let vizCv = null, vizCtx = null, vizBars = null, vizPhase = 0;
+  function startViz() {
+    vizCv = $('#viz'); if (!vizCv) return;
+    vizCtx = vizCv.getContext('2d');
+    vizBars = new Float32Array(34);
+    const frame = (ts) => {
+      requestAnimationFrame(frame);
+      vizPhase = ts / 1000;
+      const w = vizCv.clientWidth, h = vizCv.clientHeight; if (!w || !h) return;
+      const dpr = Math.min(2, window.devicePixelRatio || 1);
+      if (vizCv.width !== Math.round(w * dpr) || vizCv.height !== Math.round(h * dpr)) {
+        vizCv.width = Math.round(w * dpr); vizCv.height = Math.round(h * dpr);
+      }
+      vizCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      vizCtx.clearRect(0, 0, w, h);
+      const listeningNow = !!(session);
+      const speakingNow = ui.speaking;
+      let energy = 0.10;
+      if (listeningNow) {
+        uiCalcEnergyFromFreq();
+        energy = ui.listeningEnergy;
+        if (energy < 0.06) energy = 0.28 + 0.12 * Math.sin(vizPhase * 6);
+      } else if (speakingNow) {
+        energy = 0.46 + 0.24 * Math.abs(Math.sin(vizPhase * 5.2)) + 0.10 * Math.sin(vizPhase * 13);
+      }
+      const N = vizBars.length;
+      const bw = w / N;
+      for (let i = 0; i < N; i++) {
+        let target;
+        if (listeningNow && analyser && freqData) {
+          const di = Math.min(freqData.length - 1, Math.floor((i / N) * 40));
+          target = Math.pow((freqData[di] || 0) / 255, 1.25) * 1.15;
+        } else {
+          const centerBias = Math.sin(Math.PI * (i / (N - 1)));
+          const wobble = (Math.sin(vizPhase * 5 + i * 0.55) * 0.5 + 0.5);
+          target = energy * centerBias * (0.45 + 0.55 * wobble) + (speakingNow ? 0.05 : 0.02);
+        }
+        target = Math.max(0.06, Math.min(1, target));
+        vizBars[i] += (target - vizBars[i]) * (listeningNow ? 0.34 : 0.2);
+        const bh = Math.max(3, vizBars[i] * (h - 8));
+        const x = i * bw + bw * 0.2, bwid = bw * 0.6, y = (h - bh) / 2;
+        const grad = vizCtx.createLinearGradient(0, y, 0, y + bh);
+        if (listeningNow) { grad.addColorStop(0, '#FFD27A'); grad.addColorStop(1, '#FF8A6B'); }
+        else if (speakingNow) { grad.addColorStop(0, '#62F2E4'); grad.addColorStop(1, '#3FA8FF'); }
+        else { grad.addColorStop(0, '#37E3D0'); grad.addColorStop(1, '#2ED8A2'); }
+        vizCtx.fillStyle = grad;
+        vizCtx.globalAlpha = (listeningNow || speakingNow) ? 0.95 : 0.5;
+        vizCtx.beginPath();
+        if (vizCtx.roundRect) vizCtx.roundRect(x, y, bwid, bh, bwid / 2); else vizCtx.rect(x, y, bwid, bh);
+        vizCtx.fill();
+      }
+      vizCtx.globalAlpha = 1;
+    };
+    requestAnimationFrame(frame);
+  }
+  // (energize helper attached to ui to keep a tiny per-frame state)
+  ui.listeningEnergy = 0;
+  function uiCalcEnergyFromFreq() {
+    if (!analyser || !freqData) { ui.listeningEnergy = 0; return; }
+    try {
+      analyser.getByteFrequencyData(freqData);
+      let sum = 0; for (let i = 0; i < 24 && i < freqData.length; i++) sum += freqData[i];
+      ui.listeningEnergy = Math.min(1, (sum / 24) / 110);
+    } catch (e) { ui.listeningEnergy = 0; }
+  }
+
+  /* ---------- phrasebook ---------- */
+  function renderPhrasebook() {
+    $('#catChips').innerHTML = PHRASEBOOK.map((c) =>
+      '<button type="button" class="cat-chip ' + (c.id === pbCat ? 'on' : '') + '" data-cat="' + c.id + '">' + c.emoji + ' ' + esc(c.name) + '</button>'
+    ).join('');
+    const cat = PHRASEBOOK.find((c) => c.id === pbCat) || PHRASEBOOK[0];
+    $('#pbList').innerHTML = cat.items.map((it, i) =>
+      '<div class="pb-item"><div class="pb-txt"><b lang="ko">' + esc(it.ko) + '</b><span lang="en">' + esc(it.en) + '</span></div>'
+      + '<button type="button" class="btn-sm primary js-pb-speak" data-cat="' + cat.id + '" data-i="' + i + '">🔊 말하기</button></div>'
+    ).join('');
+  }
+  async function speakPhrase(item) {
+    closeModal($('#phraseModal'));
+    if (state.srcLang === state.dstLang) { toast('두 언어가 같아요. ⇄ 로 방향을 바꾸거나 다른 언어를 골라 주세요.'); return; }
+    let text;
+    if (state.srcLang === 'ko') text = item.ko;
+    else if (state.srcLang === 'en') text = item.en;
+    else {
+      try { const r = await freeTranslate(item.en, 'en', state.srcLang); text = r.text || item.en; }
+      catch (e) { text = item.en; }
+    }
+    interpret(text, 'mine');
+  }
+
+  /* ---------- history & export ---------- */
+  function renderHistoryList() {
+    const list = $('#histList');
+    const done = messages.filter((m) => !m.pending);
+    if (!done.length) { list.innerHTML = '<div class="hist-empty">아직 대화 기록이 없어요. 마이크나 텍스트로 말을 걸어 보세요.</div>'; return; }
+    list.innerHTML = done.slice().reverse().map((m) => {
+      const sl = LANG_MAP[m.srcLang] || { native: m.srcLang }, dl = LANG_MAP[m.dstLang] || { native: m.dstLang };
+      return '<div class="hist-item"><div class="hm">' + fmtTime(m.ts) + ' · ' + (m.dir === 'mine' ? '나' : '상대') + ' · ' + esc(sl.native) + ' → ' + esc(dl.native) + (m.error ? ' · ⚠️ 실패' : '') + '</div>'
+        + '<div class="hs">' + esc(m.src) + '</div><div class="hd">' + (m.error ? '(번역 실패)' : esc(m.dst || '')) + '</div></div>';
+    }).join('');
+  }
+  function historyToText() {
+    const out = [];
+    out.push(BRAND.name + ' — 실시간 동시통역 대화 기록');
+    out.push('일시: ' + new Date().toLocaleString('ko-KR'));
+    out.push('언어: ' + LANG_MAP[state.srcLang].native + ' ⇄ ' + LANG_MAP[state.dstLang].native);
+    out.push('');
+    messages.filter((m) => !m.pending).forEach((m) => {
+      const sl = LANG_MAP[m.srcLang] || { native: m.srcLang }, dl = LANG_MAP[m.dstLang] || { native: m.dstLang };
+      const p = m.persona || state.persona[m.dir];
+      const pc = personaChips(p);
+      out.push('[' + fmtTime(m.ts) + '] ' + (m.dir === 'mine' ? '나' : '상대') + ' · ' + sl.native + ' → ' + dl.native + ' · ' + pc.g + ' ' + p.age + '대 ' + pc.tone);
+      out.push('원문: ' + m.src);
+      out.push('번역: ' + (m.error ? '(번역 실패)' : m.dst));
+      out.push('');
+    });
+    return out.join('\n');
+  }
+  function historyToMd() {
+    const out = [];
+    out.push('# ' + BRAND.name + ' — 실시간 동시통역 대화 기록');
+    out.push('');
+    out.push('- 일시: ' + new Date().toLocaleString('ko-KR'));
+    out.push('- 언어: ' + LANG_MAP[state.srcLang].native + ' ⇄ ' + LANG_MAP[state.dstLang].native);
+    out.push('');
+    messages.filter((m) => !m.pending).forEach((m) => {
+      const sl = LANG_MAP[m.srcLang] || { native: m.srcLang }, dl = LANG_MAP[m.dstLang] || { native: m.dstLang };
+      const p = m.persona || state.persona[m.dir];
+      const pc = personaChips(p);
+      out.push('### ' + fmtTime(m.ts) + ' · ' + (m.dir === 'mine' ? '나' : '상대') + ' (' + sl.native + ' → ' + dl.native + ') · ' + pc.g + ' ' + p.age + '대 ' + pc.tone);
+      out.push('');
+      out.push('- **원문:** ' + m.src);
+      out.push('- **번역:** ' + (m.error ? '(번역 실패)' : m.dst));
+      out.push('');
+    });
+    return out.join('\n');
+  }
+  function stamp() { return new Date().toISOString().slice(0, 16).replace(/[:T]/g, '-'); }
+  function downloadText(filename, content) {
+    try {
+      const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = filename;
+      document.body.appendChild(a); a.click();
+      setTimeout(() => { try { URL.revokeObjectURL(a.href); } catch (e) { } a.remove(); }, 500);
+      toast(filename + ' 저장을 시작했어요');
+    } catch (e) { toast('저장하지 못했어요.'); }
+  }
+
+  /* ---------- clipboard ---------- */
+  function fallbackCopy(t) {
+    try {
+      const ta = document.createElement('textarea'); ta.value = t; ta.style.position = 'fixed'; ta.style.left = '-999px'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.focus(); ta.select();
+      let ok = false; try { ok = document.execCommand('copy'); } catch (e) { }
+      ta.remove(); return ok;
+    } catch (e) { return false; }
+  }
+  async function copyText(t, okMsg) {
+    try {
+      if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(t); toast(okMsg || '복사했어요 📋'); return; }
+    } catch (e) { }
+    if (fallbackCopy(t)) toast(okMsg || '복사했어요 📋'); else toast('복사하지 못했어요. 길게 눌러 직접 복사해 주세요.');
+  }
+
+  /* ---------- share + QR ---------- */
+  let qrDone = false;
+  function drawQR(text) {
+    const cv = $('#qrCanvas'); if (!cv || typeof qrcode !== 'function') return;
+    const qr = qrcode(0, 'M'); qr.addData(text); qr.make();
+    const n = qr.getModuleCount(), margin = 3, total = n + margin * 2, size = cv.width, cell = size / total;
+    const ctx = cv.getContext('2d');
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, size, size);
+    ctx.fillStyle = '#06101F';
+    for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (qr.isDark(r, c)) ctx.fillRect(Math.floor((c + margin) * cell), Math.floor((r + margin) * cell), Math.ceil(cell), Math.ceil(cell));
+    // center brand dot (keeps error-correction M scannable)
+    const cx = size / 2, cy = size / 2, rr = cell * 2.6;
+    ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(cx, cy, rr * 1.35, 0, Math.PI * 2); ctx.fill();
+    const grd = ctx.createLinearGradient(cx - rr, cy - rr, cx + rr, cy + rr);
+    grd.addColorStop(0, '#37E3D0'); grd.addColorStop(2, '#2ED8A2');
+    grd.addColorStop(1, '#2ED8A2');
+    ctx.fillStyle = grd; ctx.beginPath(); ctx.arc(cx, cy, rr, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#04202A'; ctx.font = 'bold ' + Math.round(rr * 1.25) + 'px -apple-system, "Segoe UI", sans-serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(BRAND.iconLetter || 'S', cx, cy + rr * 0.06);
+  }
+  function openShare() {
+    openModal('shareModal');
+    if (!qrDone) { try { drawQR(BRAND.url); qrDone = true; } catch (e) { console.warn('QR draw failed', e); } }
+  }
+  async function doWebShare() {
+    const data = { title: BRAND.name + ' — ' + BRAND.taglineKo, text: BRAND.name + ': 성별·연령대·톤까지 조절하는 실시간 동시통역 앱', url: BRAND.url };
+    if (navigator.share) {
+      try { await navigator.share(data); }
+      catch (e) { if (!e || e.name !== 'AbortError') copyText(BRAND.url, '링크를 복사했어요 🔗'); }
+    } else {
+      copyText(BRAND.url, '링크를 복사했어요 🔗 — 어디에나 붙여 넣어 공유하세요');
+    }
+  }
+
+  /* ---------- install prompt ---------- */
+  let deferredPrompt = null;
+  function isStandalone() {
+    try { return (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true; } catch (e) { return false; }
+  }
+  function markInstallReady() {
+    const b = $('#btnInstall'); if (b) b.classList.toggle('ready', !!deferredPrompt);
+    const now = $('#btnInstallNow'); if (now) now.hidden = !deferredPrompt;
+    const lead = $('#installLead');
+    if (lead) lead.innerHTML = deferredPrompt
+      ? '이 브라우저에서는 <b>“지금 설치하기”</b> 버튼 한 번이면 앱처럼 홈 화면·바탕화면에 설치돼요.'
+      : '홈 화면에 설치하면 주소창 없는 <b>전체 화면 앱</b>처럼 열려요. 벨소리·설정과 똑같이 아이콘만 누르면 바로 통역을 시작합니다.';
+  }
+  async function doInstall() {
+    if (isStandalone()) { toast('이미 앱처럼 실행 중이에요 📲'); return; }
+    if (!deferredPrompt) { markInstallReady(); openModal('installModal'); return; }
+    try {
+      const p = deferredPrompt; p.prompt();
+      let res = null; try { res = await p.userChoice; } catch (e) { }
+      if (res && res.outcome === 'accepted') toast('앱 설치를 시작했어요 📲');
+      else toast('언제든 📲 설치하기 버튼으로 다시 설치할 수 있어요.');
+    } catch (e) { openModal('installModal'); }
+    deferredPrompt = null; markInstallReady();
+  }
+
+  /* ---------- toggles ---------- */
+  function toggleContinuous() {
+    state.settings.continuous = !state.settings.continuous;
+    if (!state.settings.continuous && session) stopSession();
+    saveState(); renderQuick();
+    toast(state.settings.continuous ? '🔁 연속 동시통역 ON — 마이크를 누르면 말이 끝나도 계속 들어요' : '연속 동시통역을 껐어요 (한 번 말하고 자동 종료)');
+  }
+  function toggleAutoPlay() {
+    state.settings.autoPlay = !state.settings.autoPlay;
+    saveState(); renderQuick();
+    toast(state.settings.autoPlay ? '🔊 자동 재생 ON — 번역이 나오면 바로 들려줘요' : '자동 재생 OFF — 말풍선의 🔊 다시 듣기로 들을 수 있어요');
+  }
+
+  /* ---------- events ---------- */
+  function bindEvents() {
+    // header
+    $('#btnShare').addEventListener('click', openShare);
+    $('#btnSettings').addEventListener('click', () => { renderQuick(); renderKeyUI(); openModal('settingsModal'); });
+    $('#engineBadge').addEventListener('click', () => { renderQuick(); renderKeyUI(); openModal('settingsModal'); });
+    $('#btnCapCycle').addEventListener('click', () => {
+      const i = CAPS.indexOf(+state.settings.capSize);
+      const next = CAPS[(i + 1) % CAPS.length];
+      state.settings.capSize = next; saveState(); applyCap(); renderQuick();
+      toast('자막 글자 크기: ' + capName(next));
+    });
+    document.addEventListener('click', (ev) => {
+      const c = ev.target.closest('[data-close]');
+      if (c) { const m = c.closest('.modal'); if (m) closeModal(m); return; }
+      const inst = ev.target.closest('.js-install');
+      if (inst) { doInstall(); return; }
+    });
+    document.addEventListener('keydown', (ev) => {
+      if (ev.key === 'Escape') {
+        const open = $$('.modal.open');
+        if (open.length) { open.forEach(closeModal); return; }
+        if (document.body.classList.contains('split')) exitSplit();
+      }
+    });
+
+    // languages
+    $('#srcLangBtn').addEventListener('click', () => openLangPicker('src'));
+    $('#dstLangBtn').addEventListener('click', () => openLangPicker('dst'));
+    $('#swapBtn').addEventListener('click', swapLanguages);
+    $('#langList').addEventListener('click', (ev) => {
+      const b = ev.target.closest('.lang-opt'); if (b) pickLanguage(b.dataset.code);
+    });
+
+    // persona cards + preview
+    const onCard = (side) => (ev) => {
+      const pv = ev.target.closest('[data-preview]');
+      if (pv) { ev.stopPropagation(); previewSide(side); return; }
+      openPersona(side);
+    };
+    $('#pcardMine').addEventListener('click', onCard('mine'));
+    $('#pcardTheirs').addEventListener('click', onCard('theirs'));
+    $('#pcardMine').addEventListener('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); openPersona('mine'); } });
+    $('#pcardTheirs').addEventListener('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); openPersona('theirs'); } });
+
+    // persona sheet
+    $$('#personaModal .side-tabs button').forEach((b) => b.addEventListener('click', () => { editingSide = b.dataset.side; renderPersonaSheet(); }));
+    $('#psGender').addEventListener('click', (ev) => { const b = ev.target.closest('[data-gender]'); if (b) setPersonaField('gender', b.dataset.gender); });
+    $('#psAge').addEventListener('click', (ev) => { const b = ev.target.closest('[data-age]'); if (b) setPersonaField('age', +b.dataset.age); });
+    $('#psTone').addEventListener('click', (ev) => { const b = ev.target.closest('[data-tone]'); if (b) setPersonaField('tone', b.dataset.tone); });
+    $('#psPreview').addEventListener('click', personaPreviewFromSheet);
+    $('#psDone').addEventListener('click', () => closeModal($('#personaModal')));
+
+    // chat actions / samples
+    $('#chat').addEventListener('click', (ev) => {
+      const btn = ev.target.closest('button'); if (!btn) return;
+      if (btn.classList.contains('js-sample')) { const t = btn.dataset.text; if (t) interpret(t, 'mine'); return; }
+      const art = btn.closest('.msg'); if (!art) return;
+      const m = messages.find((x) => x.id === art.dataset.id); if (!m) return;
+      if (btn.classList.contains('js-replay')) {
+        const alt = btn.dataset.act === 'alt';
+        const persona = alt ? (m.dir === 'mine' ? state.persona.theirs : state.persona.mine) : (m.persona || state.persona[m.dir]);
+        if (!m.dst) return;
+        speak(m.dst, m.dstLang, persona);
+        if (alt) toast('🔄 반대쪽 목소리 페르소나로 다시 들려줘요');
+      } else if (btn.classList.contains('js-copy')) {
+        copyText(m.dst || m.src, '번역문을 복사했어요 📋');
+      } else if (btn.classList.contains('js-retry')) {
+        retryMessage(m);
+      }
+    });
+
+    // quick row
+    $('#btnPhrasebook').addEventListener('click', () => { renderPhrasebook(); openModal('phraseModal'); });
+    $('#btnHistory').addEventListener('click', () => { renderHistoryList(); openModal('historyModal'); });
+    $('#btnContinuous').addEventListener('click', toggleContinuous);
+    $('#btnAutoPlay').addEventListener('click', toggleAutoPlay);
+    $('#btnSplit').addEventListener('click', enterSplit);
+
+    // composer
+    const sendTyped = () => {
+      const inp = $('#textInput'); const t = (inp.value || '').trim();
+      if (!t) { try { inp.focus(); } catch (e) { } return; }
+      inp.value = ''; interpret(t, state.textDir);
+    };
+    $('#btnSend').addEventListener('click', sendTyped);
+    $('#textInput').addEventListener('keydown', (ev) => {
+      if (ev.key === 'Enter' && !ev.shiftKey && !ev.isComposing && ev.keyCode !== 229) { ev.preventDefault(); sendTyped(); }
+    });
+    $('#btnTextDir').addEventListener('click', () => {
+      state.textDir = state.textDir === 'mine' ? 'theirs' : 'mine';
+      saveState(); renderLangs();
+      toast(state.textDir === 'mine' ? '입력 방향: 내 언어로 입력' : '입력 방향: 상대 언어로 입력');
+    });
+    $('#btnMicMine').addEventListener('click', () => startSession('mine'));
+    $('#btnMicTheirs').addEventListener('click', () => startSession('theirs'));
+
+    // split view
+    $$('.js-exit-split').forEach((b) => b.addEventListener('click', exitSplit));
+    $('#splitSwap').addEventListener('click', swapLanguages);
+    $('#splitMicTop').addEventListener('click', () => startSession('theirs'));
+    $('#splitMicBottom').addEventListener('click', () => startSession('mine'));
+    $$('#splitView [data-open-persona]').forEach((b) => b.addEventListener('click', () => openPersona(b.dataset.openPersona)));
+
+    // settings
+    $$('input[name=engine]').forEach((r) => r.addEventListener('change', () => {
+      if (!r.checked) return;
+      state.settings.engine = r.value;
+      saveState(); renderQuick();
+      if (state.settings.engine === 'ai' && !hasKey()) {
+        toast('OpenAI API 키를 넣으면 AI 신경망 음성이 켜져요. 키가 없으면 무료 번역·기기 음성으로 동작해요.');
+        setTimeout(() => { try { $('#apiKeyInput').focus(); } catch (e) { } }, 150);
+      }
+    }));
+    $('#btnSaveKey').addEventListener('click', () => {
+      const k = ($('#apiKeyInput').value || '').trim();
+      if (!k) { toast('OpenAI API 키를 입력해 주세요.'); return; }
+      if (k.indexOf('sk-') !== 0 || k.length < 20) { toast('OpenAI API 키는 보통 “sk-”로 시작해요. 키를 확인 후 다시 저장해 주세요.'); return; }
+      try { localStorage.setItem(LS.key, k); } catch (e) { toast('브라우저 저장 공간에 저장하지 못했어요.'); return; }
+      state.settings.engine = 'ai'; saveState();
+      $('#apiKeyInput').value = '';
+      renderKeyUI(); renderQuick();
+      toast('🔑 키를 이 브라우저에만 저장했어요 · AI 신경망 음성 모드로 전환');
+    });
+    $('#btnDelKey').addEventListener('click', () => {
+      try { localStorage.removeItem(LS.key); } catch (e) { }
+      if (state.settings.engine === 'ai') state.settings.engine = 'free';
+      saveState(); renderKeyUI(); renderQuick();
+      toast('키를 삭제하고 무료 모드로 돌아왔어요.');
+    });
+    $('#rateRange').addEventListener('input', () => {
+      state.settings.rate = clamp(parseFloat($('#rateRange').value) || 1, 0.7, 1.4);
+      $('#rateOut').textContent = (+state.settings.rate).toFixed(2) + '×';
+      saveState();
+    });
+    $('#capSeg').addEventListener('click', (ev) => {
+      const b = ev.target.closest('button'); if (!b) return;
+      state.settings.capSize = +b.dataset.cap; saveState(); applyCap(); renderQuick();
+      toast('자막 글자 크기: ' + capName(+b.dataset.cap));
+    });
+    $('#swAutoPlay').addEventListener('click', toggleAutoPlay);
+    $('#swContinuous').addEventListener('click', toggleContinuous);
+    $('#btnShare2').addEventListener('click', () => { closeModal($('#settingsModal')); openShare(); });
+    $('#btnHistory2').addEventListener('click', () => { closeModal($('#settingsModal')); renderHistoryList(); openModal('historyModal'); });
+
+    // phrasebook
+    $('#catChips').addEventListener('click', (ev) => { const b = ev.target.closest('.cat-chip'); if (b) { pbCat = b.dataset.cat; renderPhrasebook(); } });
+    $('#pbList').addEventListener('click', (ev) => {
+      const b = ev.target.closest('.js-pb-speak'); if (!b) return;
+      const cat = PHRASEBOOK.find((c) => c.id === b.dataset.cat); const item = cat && cat.items[+b.dataset.i];
+      if (item) speakPhrase(item);
+    });
+
+    // history
+    $('#btnHistCopy').addEventListener('click', () => copyText(historyToText(), '전체 대화 기록을 복사했어요 📋'));
+    $('#btnHistTxt').addEventListener('click', () => downloadText('sona-chat-' + stamp() + '.txt', historyToText()));
+    $('#btnHistMd').addEventListener('click', () => downloadText('sona-chat-' + stamp() + '.md', historyToMd()));
+    $('#btnHistClear').addEventListener('click', () => {
+      if (!messages.length) { toast('지울 기록이 없어요.'); return; }
+      if (!window.confirm('대화 기록을 모두 지울까요? 되돌릴 수 없어요.')) return;
+      messages = []; saveHistory(); renderChat(false); updateSplitFromLast(); renderHistoryList();
+      toast('대화 기록을 모두 지웠어요.');
+    });
+
+    // mic help
+    $('#btnMicHelpType').addEventListener('click', () => { closeModal($('#micHelpModal')); try { $('#textInput').focus(); } catch (e) { } });
+
+    // share
+    $('#btnCopyLink').addEventListener('click', () => copyText(BRAND.url, '링크를 복사했어요 🔗'));
+    $('#btnWebShare').addEventListener('click', doWebShare);
+    $('#btnInstallFromShare').addEventListener('click', () => { closeModal($('#shareModal')); markInstallReady(); openModal('installModal'); });
+    $('#btnInstallNow').addEventListener('click', doInstall);
+
+    // install prompt
+    window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredPrompt = e; markInstallReady(); });
+    window.addEventListener('appinstalled', () => { deferredPrompt = null; markInstallReady(); toast('✅ ' + BRAND.name + '가 홈 화면에 설치됐어요!'); });
+  }
+
+  /* ---------- init ---------- */
+  function init() {
+    loadState(); loadHistory(); loadCache();
+    applyCap();
+    renderLangs(); renderPersonaCards(); renderQuick(); renderKeyUI(); renderChat(false); renderSplit();
+    bindEvents();
+    if (!navigator.share) { const w = $('#btnWebShare'); if (w) w.textContent = '📋 링크 복사'; }
+    markInstallReady();
+    startViz();
+    refreshStatus();
+    if ('serviceWorker' in navigator) { try { navigator.serviceWorker.register('./sw.js').catch(() => { }); } catch (e) { } }
+    try {
+      if (location.hash === '#split') enterSplit();
+      else if (location.hash === '#settings') { renderQuick(); renderKeyUI(); openModal('settingsModal'); }
+    } catch (e) { }
+    // 테스트·디버그용 최소 핸들(앱 동작에는 영향 없음)
+    window.__SONA__ = {
+      get state() { return state; },
+      get messages() { return messages; },
+      interpret: interpret,
+      freeTranslate: freeTranslate,
+      speak: speak,
+      brand: BRAND
+    };
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+
+</script>
+<script src="/shared/db-tracker.js" defer data-site="sona"></script>
+</body>
+</html>
