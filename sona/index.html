@@ -659,6 +659,16 @@ body.split .toast.show{transform:translate(-50%,50%)}
   *{animation-duration:.001s !important;transition-duration:.001s !important}
 }
 
+/* v2.0.2: 페르소나 시트 — 실제 사용 음성 표시 + 기기 음성 직접 선택 */
+.ps-section>label small{font-weight:600;font-size:.62rem;color:var(--muted2);margin-left:4px;letter-spacing:0}
+.ps-voice-now{margin-bottom:6px;font-size:.78rem;font-weight:700;color:#CFE6FF;line-height:1.45;word-break:break-word}
+.ps-voice-now b{color:#C9FBF4}
+.ps-voice-select{width:100%;min-height:44px;padding:8px 36px 8px 12px;border-radius:12px;border:1px solid var(--line2);background:rgba(255,255,255,.06);color:#EAF2FF;font-family:inherit;font-weight:700;font-size:.84rem;line-height:1.3;appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+.ps-voice-select:focus{outline:2px solid rgba(55,227,208,.55);outline-offset:1px}
+.ps-voice-select option{background:#0E1B30;color:#EAF2FF}
+.ps-voice-note{margin-top:6px;padding:8px 10px;border-radius:10px;background:rgba(245,196,81,.10);border:1px solid rgba(245,196,81,.35);font-size:.72rem;font-weight:600;color:#FBE3A6;line-height:1.45}
+.ps-voice-note[hidden]{display:none}
+
 </style>
 </head>
 <body>
@@ -880,6 +890,13 @@ body.split .toast.show{transform:translate(-50%,50%)}
       </div>
     </div>
 
+    <div class="ps-section ps-voice">
+      <label for="psVoiceSelect">기기 음성 직접 선택 <small>지금 실제로 쓸 OS 음성을 확인하고, 원하면 목록에서 직접 골라 고정하세요</small></label>
+      <div class="ps-voice-now" id="psVoiceNow" aria-live="polite"></div>
+      <select class="ps-voice-select" id="psVoiceSelect" aria-label="기기 음성 직접 선택"></select>
+      <div class="ps-voice-note" id="psVoiceNote" hidden></div>
+    </div>
+
     <div class="ps-preview">
       <div class="ps-sample" id="psSample"></div>
       <div class="ps-actions">
@@ -1022,7 +1039,7 @@ body.split .toast.show{transform:translate(-50%,50%)}
         <button id="btnClearHistory" class="btn-sm danger" type="button">🧹 기록 비우기</button>
       </div>
       <p class="privacy-note">대화 기록과 설정은 이 기기에만 저장됩니다. 무료 모드의 번역은 입력한 텍스트를 공개 번역 서비스(Google · MyMemory)로 보내 처리하고, AI 모드를 켜면 내 OpenAI 키로 OpenAI에 바로 전송합니다. Sona는 별도 서버를 운영하지 않습니다.</p>
-      <div class="brand-foot">Sona 소나 · v2.0.1 정식 · Voice Persona Live Translator</div>
+      <div class="brand-foot">Sona 소나 · v2.0.2 정식 · Voice Persona Live Translator</div>
     </section>
   </div>
 </div>
@@ -1083,7 +1100,7 @@ body.split .toast.show{transform:translate(-50%,50%)}
    Sona — data.js : 브랜드 · 언어 · 목소리 페르소나 · 회화북 상수
    (앱 이름/슬러그 등 브랜드 값은 brand.config.json → build.py 가 주입)
    ========================================================= */
-const BRAND = {"name": "Sona", "nameKo": "소나", "slug": "sona", "url": "https://sangjun-park-psj.github.io/sona/", "title": "Sona · 실시간 동시통역 — Voice Persona Live Translator", "titleShort": "Sona · 실시간 동시통역", "taglineKo": "실시간 동시통역", "taglineEn": "Voice Persona Live Translator", "manifestName": "Sona · 실시간 동시통역", "manifestShort": "Sona", "description": "Sona(소나)는 실시간 동시통역 PWA입니다. 내 말은 상대에게, 상대 말은 나에게 — 성별·연령대(10~80대)·목소리 톤(아나운서·친근·비즈니스·정중 등 8종)을 양방향으로 따로 조절해 원하는 목소리 페르소나로 들려줍니다. 원탭 목소리 프리셋 4종, 말이 끝나면 즉시 번역·발화하는 초고속 응답 모드, 14개 언어, 대면 분할 모드, 회화북, QR 공유, 앱 설치 지원. 기본 무료 모드로 바로 사용하고, 원하면 내 OpenAI API 키로 AI 신경망 음성을 연결할 수 있습니다.", "theme": "#050B16", "bg": "#050B16", "accent": "#37E3D0", "accent2": "#2ED8A2", "gold": "#F5C451", "version": "2.0.1", "releaseLabel": "v2.0 정식", "swCacheVersion": "sona-v2.0.1", "trackerSite": "sona", "iconLetter": "S"};
+const BRAND = {"name": "Sona", "nameKo": "소나", "slug": "sona", "url": "https://sangjun-park-psj.github.io/sona/", "title": "Sona · 실시간 동시통역 — Voice Persona Live Translator", "titleShort": "Sona · 실시간 동시통역", "taglineKo": "실시간 동시통역", "taglineEn": "Voice Persona Live Translator", "manifestName": "Sona · 실시간 동시통역", "manifestShort": "Sona", "description": "Sona(소나)는 실시간 동시통역 PWA입니다. 내 말은 상대에게, 상대 말은 나에게 — 성별·연령대(10~80대)·목소리 톤(아나운서·친근·비즈니스·정중 등 8종)을 양방향으로 따로 조절해 원하는 목소리 페르소나로 들려줍니다. 원탭 목소리 프리셋 4종, 말이 끝나면 즉시 번역·발화하는 초고속 응답 모드, 14개 언어, 대면 분할 모드, 회화북, QR 공유, 앱 설치 지원. 기본 무료 모드로 바로 사용하고, 원하면 내 OpenAI API 키로 AI 신경망 음성을 연결할 수 있습니다.", "theme": "#050B16", "bg": "#050B16", "accent": "#37E3D0", "accent2": "#2ED8A2", "gold": "#F5C451", "version": "2.0.2", "releaseLabel": "v2.0 정식", "swCacheVersion": "sona-v2.0.2", "trackerSite": "sona", "iconLetter": "S"};
 
 /* 14개 언어 + 중국어 간체/번체 = 15개 항목 */
 const LANGS = [
@@ -1245,8 +1262,8 @@ const DEFAULT_STATE = {
   srcLang: 'ko',
   dstLang: 'en',
   persona: {
-    mine:   { gender:'male',   age:30, tone:'friendly' },
-    theirs: { gender:'female', age:20, tone:'announcer' }
+    mine:   { gender:'male',   age:30, tone:'friendly', voiceName:null },
+    theirs: { gender:'female', age:20, tone:'announcer', voiceName:null }
   },
   settings: { engine:'free', rate:1.05, capSize:1, autoPlay:true, continuous:false, fastMode:true },
   textDir: 'mine',
@@ -3631,7 +3648,9 @@ var qrcode = function() {
         state.persona[side] = {
           gender: p.gender === 'female' ? 'female' : 'male',
           age: AGES.indexOf(+p.age) >= 0 ? +p.age : DEFAULT_STATE.persona[side].age,
-          tone: TONE_MAP[p.tone] ? p.tone : DEFAULT_STATE.persona[side].tone
+          tone: TONE_MAP[p.tone] ? p.tone : DEFAULT_STATE.persona[side].tone,
+          // v2.0.2: '기기 음성 직접 선택'으로 고정한 OS 음성(voiceURI 또는 이름) — 새로고침 후에도 유지
+          voiceName: (typeof p.voiceName === 'string' && p.voiceName.trim()) ? p.voiceName.trim() : null
         };
       });
       const st = s.settings || {};
@@ -3756,7 +3775,7 @@ var qrcode = function() {
   }
 
   /* ---------- render: chat ---------- */
-  function personaSnap(p) { return { gender: p.gender, age: p.age, tone: p.tone }; }
+  function personaSnap(p) { return { gender: p.gender, age: p.age, tone: p.tone, voiceName: p.voiceName || null }; }
   function textForLang(m, code) {
     if (m.dstLang === code) return m.dst || (m.pending ? '…' : '');
     return m.src || '';
@@ -3921,12 +3940,72 @@ var qrcode = function() {
     sample.setAttribute('dir', sl.rtl ? 'rtl' : 'ltr');
     renderPresets();
     renderEngineUI();
+    renderVoicePicker();
   }
   function setPersonaField(field, value) {
     const p = state.persona[editingSide];
     p[field] = value;
+    if (field === 'gender') p.voiceName = null; // v2.0.2: 성별을 바꾸면 고정해 둔 음성은 해제하고 새 성별에 맞는 음성을 자동 매칭
     state.preset = null;
     saveState(); renderPersonaSheet(); renderPersonaCards();
+  }
+
+  /* ---------- v2.0.2: 실제 사용 음성 표시 + 기기 음성 직접 선택 ---------- */
+  function voiceGenderKo(g) { return g === 'male' ? '남성' : (g === 'female' ? '여성' : '성별 미표시'); }
+  function renderVoicePicker() {
+    const sel = $('#psVoiceSelect'), now = $('#psVoiceNow'), note = $('#psVoiceNote');
+    if (!sel || !now || !note) return;
+    const p = state.persona[editingSide];
+    const sampleLang = editingSide === 'mine' ? state.dstLang : state.srcLang;
+    const l = LANG_MAP[sampleLang]; if (!l) return;
+    const list = voiceListFor(sampleLang);
+    const v = pickVoiceFor(sampleLang, p.gender, p.voiceName);
+    const g = v ? genderOfVoice(v) : 'unknown';
+    const pinned = !!(v && p.voiceName && voiceMatchesPinned(v, p.voiceName));
+    // 1) 현재 선택(또는 자동 매칭)된 실제 OS 음성 이름 + 판별 결과
+    if (v) {
+      const nm = '<b>' + esc(v.name || v.voiceURI || '기기 음성') + '</b>';
+      const q = voiceQualityScore(v);
+      const qTag = q >= 8 ? ' · ⭐고음질' : '';
+      if (pinned) now.innerHTML = '🎯 직접 선택: ' + nm + ' · ' + voiceGenderKo(g) + qTag;
+      else if (g === 'unknown') now.innerHTML = '자동 선택: ' + nm + ' (성별 미표시·' + (p.gender === 'male' ? '저음' : '고음') + ' 보정)' + qTag;
+      else now.innerHTML = '자동 선택: ' + nm + ' · ' + voiceGenderKo(g) + qTag;
+    } else {
+      now.innerHTML = '자동 선택: 기기 기본 음성 (등록된 ' + esc(l.native) + ' 음성 없음·' + (p.gender === 'male' ? '저음' : '고음') + ' 보정)';
+    }
+    // 2) '기기 음성 직접 선택' 드롭다운: 자동(성별 기준) + 해당 언어의 getVoices() 목록 전부
+    const opts = ['<option value="">자동(성별 기준)</option>'];
+    list.forEach((x) => {
+      const gx = genderOfVoice(x);
+      const qx = voiceQualityScore(x);
+      const extra = [voiceGenderKo(gx), qx >= 8 ? '⭐고음질' : '', x.localService ? '기기 내장' : '네트워크', x.default ? '기본' : ''].filter(Boolean).join(' · ');
+      const nm = esc(x.name || x.voiceURI || '음성') + (x.voiceURI && x.name && x.voiceURI !== x.name ? ' (' + esc(x.voiceURI) + ')' : '');
+      opts.push('<option value="' + esc(voiceOptionValue(x)) + '">' + nm + ' — ' + esc(extra) + '</option>');
+    });
+    sel.innerHTML = opts.join('');
+    sel.value = pinned ? voiceOptionValue(v) : '';
+    if (sel.value !== (pinned ? voiceOptionValue(v) : '') && pinned) sel.selectedIndex = 0;
+    // 3) 해당 언어에 원하는 성별 음성이 없으면 솔직하게 안내
+    const hasWanted = list.some((x) => genderOfVoice(x) === p.gender);
+    if (!hasWanted) {
+      note.hidden = false;
+      note.textContent = '이 기기에는 해당 언어의 ' + GENDERS[p.gender].label + ' 음성이 없어 ' + (p.gender === 'male' ? '저음' : '고음') + '으로 보정 중이에요. AI 신경망 음성(설정)을 켜면 실제 10~80대 남·여 목소리로 나와요.';
+    } else {
+      note.hidden = true; note.textContent = '';
+    }
+  }
+  function setPersonaVoice(value) {
+    const p = state.persona[editingSide];
+    p.voiceName = value ? value : null;
+    state.preset = null;
+    saveState(); renderVoicePicker(); renderPersonaCards();
+    if (p.voiceName) {
+      const sampleLang = editingSide === 'mine' ? state.dstLang : state.srcLang;
+      const v = pickVoiceFor(sampleLang, p.gender, p.voiceName);
+      toast('🎙 ' + ((v && (v.name || v.voiceURI)) || p.voiceName) + ' 음성으로 고정했어요');
+    } else {
+      toast('자동(성별 기준) 음성으로 되돌렸어요');
+    }
   }
 
   /* ---------- v2.0 원탭 목소리 프리셋 4종 ---------- */
@@ -3944,7 +4023,7 @@ var qrcode = function() {
     const ps = PRESET_MAP[id]; if (!ps) return null;
     ['mine', 'theirs'].forEach((side) => {
       const sp = ps[side];
-      state.persona[side] = { gender: sp.gender, age: sp.age, tone: sp.tone };
+      state.persona[side] = { gender: sp.gender, age: sp.age, tone: sp.tone, voiceName: null };
     });
     if (typeof ps.rate === 'number') state.settings.rate = clamp(ps.rate, 0.7, 1.6);
     if (ps.capSize) state.settings.capSize = ps.capSize;
@@ -4156,8 +4235,14 @@ var qrcode = function() {
   /* ---------- speech synthesis (free · device voices) ---------- */
   const synth = ('speechSynthesis' in window) ? window.speechSynthesis : null;
   let voices = [];
+  function voiceSig(arr) { return (arr || []).map((x) => (x.voiceURI || '') + '|' + (x.name || '') + '|' + (x.lang || '')).join('~'); }
   function refreshVoices() {
-    try { voices = synth ? (synth.getVoices() || []) : []; } catch (e) { voices = []; }
+    let next = [];
+    try { next = synth ? (synth.getVoices() || []) : []; } catch (e) { next = []; }
+    const changed = voiceSig(next) !== voiceSig(voices);
+    voices = next;
+    // v2.0.2: 기기 음성 목록이 늦게 로드(voiceschanged)되면 열려 있는 페르소나 시트의 음성 표시·드롭다운을 갱신
+    if (changed) { try { const m = document.getElementById('personaModal'); if (m && m.classList.contains('open')) renderVoicePicker(); } catch (e) { } }
     return voices;
   }
   if (synth) {
@@ -4165,12 +4250,36 @@ var qrcode = function() {
     try { if (synth.addEventListener) synth.addEventListener('voiceschanged', refreshVoices); else synth.onvoiceschanged = refreshVoices; } catch (e) { }
     setTimeout(refreshVoices, 350); setTimeout(refreshVoices, 1500);
   }
-  const MALE_RX = /\b(male|man|david|mark|george|james|daniel|alex|fred|rishi|thomas|oliver|guy|ryan|aaron|arthur|junior|ralph|albert|bruce|diego|jorge|juan|carlos|enrique|pablo|ravi|maged|tariq|hamed|kenta|keita|otoya|ichiro|hattori|tao|yunxi|yunyang|yunjian|kangkang|injun|inho|gookmin|hyunsu|bongjin|yuri|pavel|dmitri|maxim|aleksandr)\b/i;
-  const FEMALE_RX = /\b(female|woman|zira|hazel|susan|samantha|karen|moira|tessa|victoria|fiona|aria|jenny|michelle|ana|emma|sara|sora|yuna|kyuri|sunhi|xiaoxiao|xiaoyi|tingting|meijia|nanami|haruka|ayumi|kyoko|linda|heera|amelie|joanna|kendra|kimberly|ivy|marlene|vicki|allison|ava|serena|kathy|flo|sandy|shelley|nicky|monica|paulina|milena|alice|anna|zuzana|tilia|carmit|ellen|lekha|damayanti|gadis|katja|sabina|luciana|francisca|camila|martha|libby|sonia|maisie|neerja)\b/i;
+  /* ---------- v2.0.2: 남·여 음성 판별 대폭 보강 ----------
+     - Android Google TTS 코드명(en-us-x-sfg-local 등)을 name + voiceURI 양쪽에서 인식
+     - 한글 키워드(남성/남자/남, 여성/여자/여, M1/F1)와 Google·Microsoft·Apple 이름 보강
+     - 검증되지 않은 코드(koc/kod, jab/jac/jad 등)는 억지로 단정하지 않고 unknown 유지 → 드롭다운 직접 선택으로 보완 */
+  const MALE_CODE_RX = /(?:^|[^a-z])x-(?:tpd|iom|rjs|gbd|gbb|afh)(?:-|$)/i;
+  const FEMALE_CODE_RX = /(?:^|[^a-z])x-(?:sfg|tpf|iob|iol|iog|fis|gbc|gba)(?:-|$)/i;
+  const MALE_RX = /\b(male|man|david|mark|george|james|daniel|alex|fred|rishi|thomas|oliver|guy|ryan|aaron|arthur|junior|ralph|albert|bruce|diego|jorge|juan|carlos|enrique|pablo|ravi|maged|tariq|hamed|kenta|keita|otoya|ichiro|hattori|daichi|naoki|shinji|takumi|tao|yunxi|yunyang|yunjian|yunze|kangkang|injun|inho|gookmin|hyunsu|bongjin|seon|minho|pavel|dmitri|maxim|aleksandr)\b/i;
+  const FEMALE_RX = /\b(female|woman|zira|hazel|susan|samantha|karen|moira|tessa|victoria|fiona|aria|jenny|michelle|ana|emma|sara|sora|yuna|kyuri|sunhi|xiaoxiao|xiaoyi|tingting|meijia|nanami|haruka|ayumi|kyoko|o-ren|saya|jiyeon|heami|linda|heera|amelie|joanna|kendra|kimberly|ivy|marlene|vicki|allison|ava|serena|kathy|flo|sandy|shelley|nicky|monica|paulina|milena|alice|anna|zuzana|tilia|carmit|ellen|lekha|damayanti|gadis|katja|sabina|luciana|francisca|camila|martha|libby|sonia|maisie|neerja)\b/i;
+  // Microsoft InJoon·SunHi처럼 붙여 쓴 이름도 잡도록 부분 일치(오탐 적은 고유 이름만)
+  const MALE_KO_NAME_RX = /injoon|injun|gookmin|hyunsu|bongjin|minho/i;
+  const FEMALE_KO_NAME_RX = /sunhi|yuna|kyuri|jiyeon|heami/i;
+  // 한글 키워드 + 성별 코드(단어 경계로 오탐 방지: '남구'·'여행' 같은 단어 안의 글자는 제외)
+  const MALE_KO_RX = /남성|남자|(?<![가-힣])남(?![가-힣])|(?:^|[\s(\[·_\/-])M\d(?:$|[\s)\]·_\/-])/;
+  const FEMALE_KO_RX = /여성|여자|(?<![가-힣])여(?![가-힣])|(?:^|[\s(\[·_\/-])F\d(?:$|[\s)\]·_\/-])/;
+  // Google US English·Google UK English처럼 성별 표기가 없는 Google 기본 영어 음성은 여성('Male'이 붙은 이름은 MALE_RX가 먼저 잡는다)
+  const GOOGLE_DEFAULT_FEMALE_RX = /^\s*(?:google|chrome)\b[^,]*\benglish\b/i;
+  function voiceHaystack(v) { return String((v && v.name) || '') + ' ' + String((v && v.voiceURI) || ''); }
+  /* v2.0.2(추가): 무료로 쓸 수 있는 최고 음질 음성 우선 가중치 — 유료 없이 기기/브라우저에 이미 있는 음성 중 최고 품질을 자동 선택
+     Microsoft Natural/Neural/Online(Edge·Windows 무료), Apple Premium/Enhanced(+8) / Google 정식 명명 음성(+4) */
+  function voiceQualityScore(v) {
+    const n = voiceHaystack(v);
+    if (/\b(natural|neural|online)\b/i.test(n) || /\b(premium|enhanced)\b/i.test(n)) return 8;
+    if (/\bgoogle\b/i.test(n)) return 4;
+    return 0;
+  }
   function genderOfVoice(v) {
-    const n = String(v && v.name || '');
-    if (MALE_RX.test(n)) return 'male';
-    if (FEMALE_RX.test(n)) return 'female';
+    const n = voiceHaystack(v);
+    if (MALE_CODE_RX.test(n) || MALE_KO_RX.test(n) || MALE_KO_NAME_RX.test(n) || MALE_RX.test(n)) return 'male';
+    if (FEMALE_CODE_RX.test(n) || FEMALE_KO_RX.test(n) || FEMALE_KO_NAME_RX.test(n) || FEMALE_RX.test(n)) return 'female';
+    if (GOOGLE_DEFAULT_FEMALE_RX.test(n)) return 'female';
     return 'unknown';
   }
   function voiceMatchesLang(v, l) {
@@ -4179,35 +4288,56 @@ var qrcode = function() {
     if (l.code === 'zh-TW') return /^zh-(tw|hk|mo)/.test(vl) || /hant/i.test(vl) || /繁體|國語|Taiwan|Hong Kong/i.test(v.name || '');
     return vl.split('-')[0] === l.trans.toLowerCase();
   }
-  function pickVoiceFor(langCode, gender) {
+  function voiceListFor(langCode) {
+    const l = LANG_MAP[langCode]; if (!l) return [];
     refreshVoices();
-    const l = LANG_MAP[langCode]; if (!l) return null;
     let cands = voices.filter((v) => voiceMatchesLang(v, l));
     if (!cands.length && langCode === 'zh-TW') cands = voices.filter((v) => String(v.lang || '').toLowerCase().indexOf('zh') === 0);
+    return cands;
+  }
+  function voiceOptionValue(v) { return String((v && (v.voiceURI || v.name)) || ''); }
+  function voiceMatchesPinned(v, voiceName) {
+    if (!v || !voiceName) return false;
+    return v.name === voiceName || v.voiceURI === voiceName;
+  }
+  function pickVoiceFor(langCode, gender, voiceName) {
+    const l = LANG_MAP[langCode]; if (!l) return null;
+    const cands = voiceListFor(langCode);
     if (!cands.length) return null;
+    // v2.0.2: 사용자가 '기기 음성 직접 선택'에서 고정한 음성은 최우선(같은 언어의 음성일 때만)
+    if (voiceName) { const forced = cands.find((v) => voiceMatchesPinned(v, voiceName)); if (forced) return forced; }
     let best = null, bestScore = -99;
     for (const v of cands) {
       const g = genderOfVoice(v);
       let s = 0;
-      if (g === gender) s += 5; else if (g === 'unknown') s += 0; else s -= 1;
+      // v2.0.2: 성별 일치가 무조건 최우선(+20) — 실제 남성 음성이 네트워크 음성이어도 기본 여성 내장 음성보다 앞선다
+      if (g === gender) s += 20; else if (g === 'unknown') s += 0; else s -= 20;
+      // v2.0.2(추가): 무료 고음질 음성 우선(Natural/Neural/Online·Premium/Enhanced +8, Google 정식 명명 +4) — 성별 일치(+20) 다음 순위
+      s += voiceQualityScore(v);
       if (String(v.lang || '').toLowerCase().replace('_', '-') === l.tts.toLowerCase()) s += 2;
       if (v.default) s += 1;
-      if (v.localService) s += 4; // v2.0.1: 동일 언어 내에서는 기기 내장 음성(localService)에 우선 가중치 — Android Chrome 네트워크 음성의 간헐 무음·실패 회피
+      if (v.localService) s += 3; // 동일 성별·동일 품질 티어 안에서만 보조적으로 기기 내장 음성 우선(Android Chrome 네트워크 음성 실패 회피)
       if (s > bestScore) { bestScore = s; best = v; }
     }
     return best;
   }
   function ttsParams(persona, langCode) {
     const tone = TONE_MAP[persona.tone] || TONES[0];
-    const v = pickVoiceFor(langCode, persona.gender);
+    const v = pickVoiceFor(langCode, persona.gender, persona.voiceName);
     const g = v ? genderOfVoice(v) : 'unknown';
     let adj = 1;
-    if (g === 'unknown') adj = persona.gender === 'male' ? 0.86 : 1.12;
-    else if (g !== persona.gender) adj = persona.gender === 'male' ? 0.60 : 1.48;
+    // v2.0.2: 성별 미표시·반대 성별일 때 피치 보정 강화(여성 음성이 남성처럼 들리지 않도록)
+    if (g === 'unknown') adj = persona.gender === 'male' ? 0.72 : 1.18;
+    else if (g !== persona.gender) adj = persona.gender === 'male' ? 0.58 : 1.48;
     const ageP = AGE_PITCH[persona.age] || 1.0;
     const pitch = clamp(Math.round(ageP * tone.pitch * adj * 100) / 100, 0.2, 2.0);
     const rate = clamp((state.settings.rate || 1) * tone.rate, 0.5, 1.8);
-    return { voice: v, pitch: pitch, rate: rate, volume: tone.vol, pause: tone.pause, genderMatch: g === persona.gender };
+    // v2.0.2: 발화 실패 시 voice를 빼기(null) 전에 먼저 시도할 '같은 성별' 대체 음성 후보(점수 순, 최대 3개)
+    const ltts = (LANG_MAP[langCode] || {}).tts || '';
+    const altVoices = voiceListFor(langCode).filter((x) => x !== v && genderOfVoice(x) === persona.gender)
+      .map((x) => ({ x, s: voiceQualityScore(x) + (x.localService ? 3 : 0) + (String(x.lang || '').toLowerCase().replace('_', '-') === ltts.toLowerCase() ? 2 : 0) + (x.default ? 1 : 0) }))
+      .sort((a, b) => b.s - a.s).slice(0, 3).map((o) => o.x);
+    return { voice: v, altVoices: altVoices, pitch: pitch, rate: rate, volume: tone.vol, pause: tone.pause, genderMatch: g === persona.gender, voiceGender: g };
   }
   /* 긴 문장 TTS 끊김 방지: 문장 단위 → TTS_CHUNK_MAX 이하로 큐 분할 (Chrome speechSynthesis 약 15초 멈춤 회피) */
   function splitSegs(text) {
@@ -4248,24 +4378,28 @@ var qrcode = function() {
       if (!synth || seq !== speakSeq) { resolve(); return; }
       const lang = (LANG_MAP[langCode] || LANG_MAP.en).tts;
       const finish = () => resolve();
-      const attempt = (withVoice) => {
+      const alts = (p.altVoices || []).slice(); // v2.0.2: 같은 성별 대체 음성 후보(1회씩 순차 시도)
+      let triedNull = false;
+      const attempt = (voice) => {
         if (seq !== speakSeq) { finish(); return; }
         let settled = false, watch = null;
-        // v2.0.1: 선택한 음성(p.voice)으로 onerror가 나거나 음성이 멈추면(네트워크 전용 음성 실패 등) u.voice를 빼고 lang만 지정해 1회 자동 재시도
+        // v2.0.1: 선택한 음성으로 onerror가 나거나 음성이 멈추면(네트워크 전용 음성 실패 등) 1회 자동 재시도
+        // v2.0.2: u.voice=null로 떨어지기 전에 같은 성별의 다른 후보 음성이 있으면 그것을 먼저 1회 시도하고, 없을 때만 u.voice=null로 폴백
         const endAttempt = (retryWithoutVoice) => {
           if (settled) return; settled = true; if (watch) clearTimeout(watch);
-          if (retryWithoutVoice && withVoice && p.voice) {
+          if (retryWithoutVoice && voice) {
             try { synth.cancel(); } catch (e) { }
             lastTtsInterruptAt = performance.now();
-            setTimeout(() => { attempt(false); }, TTS_CANCEL_GAP_MS);
-            return;
+            const next = alts.length ? alts.shift() : null;
+            if (next) { setTimeout(() => { attempt(next); }, TTS_CANCEL_GAP_MS); return; }
+            if (!triedNull) { triedNull = true; setTimeout(() => { attempt(null); }, TTS_CANCEL_GAP_MS); return; }
           }
           finish();
         };
         try {
           if (synth.paused) { try { synth.resume(); } catch (e) { } }
           const u = new SpeechSynthesisUtterance(seg);
-          if (withVoice && p.voice) u.voice = p.voice;
+          if (voice) u.voice = voice;
           u.lang = lang;
           u.pitch = p.pitch; u.rate = p.rate; u.volume = p.volume;
           u.onend = () => endAttempt(false);
@@ -4274,7 +4408,7 @@ var qrcode = function() {
             if (er === 'canceled' || er === 'interrupted') { endAttempt(false); return; } // 의도적 중지 — 재시도하지 않음
             endAttempt(true);
           };
-          // 예상 재생시간 안에 onend가 없으면(=Chrome 멈춤) 안전하게 cancel 후 다음 문장으로(음성 지정이면 voice 없이 1회 재시도)
+          // 예상 재생시간 안에 onend가 없으면(=Chrome 멈춤) 안전하게 cancel 후 다음 문장으로(음성 지정이면 대체 후보·voice 없이 순서대로 1회 재시도)
           const est = Math.min(15000, Math.max(4500, (seg.length * 180) / Math.max(0.5, p.rate) + 2500));
           watch = setTimeout(() => {
             if (settled) return;
@@ -4285,7 +4419,7 @@ var qrcode = function() {
           synth.speak(u);
         } catch (e) { endAttempt(false); }
       };
-      attempt(true);
+      attempt(p.voice || null);
     });
   }
   async function speakFree(text, langCode, persona, seq, onFirst) {
@@ -5045,6 +5179,8 @@ var qrcode = function() {
     $('#psGender').addEventListener('click', (ev) => { const b = ev.target.closest('[data-gender]'); if (b) setPersonaField('gender', b.dataset.gender); });
     $('#psAge').addEventListener('click', (ev) => { const b = ev.target.closest('[data-age]'); if (b) setPersonaField('age', +b.dataset.age); });
     $('#psTone').addEventListener('click', (ev) => { const b = ev.target.closest('[data-tone]'); if (b) setPersonaField('tone', b.dataset.tone); });
+    const vsel = $('#psVoiceSelect');
+    if (vsel) vsel.addEventListener('change', () => setPersonaVoice(vsel.value || null));
     $('#psPreview').addEventListener('click', personaPreviewFromSheet);
     $('#psDone').addEventListener('click', () => closeModal($('#personaModal')));
 
@@ -5215,6 +5351,10 @@ var qrcode = function() {
       applyPreset: applyPreset,
       splitTTS: splitSegs,
       pickVoiceFor: pickVoiceFor,
+      genderOfVoice: genderOfVoice,
+      voiceQualityScore: voiceQualityScore,
+      ttsParams: ttsParams,
+      voicesFor: voiceListFor,
       releaseAnalyserNow: releaseAnalyserNow,
       brand: BRAND
     };
