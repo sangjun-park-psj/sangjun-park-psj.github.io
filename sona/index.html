@@ -663,6 +663,7 @@ body.split .toast.show{transform:translate(-50%,50%)}
 .ps-section>label small{font-weight:600;font-size:.62rem;color:var(--muted2);margin-left:4px;letter-spacing:0}
 .ps-voice-now{margin-bottom:6px;font-size:.78rem;font-weight:700;color:#CFE6FF;line-height:1.45;word-break:break-word}
 .ps-voice-now b{color:#C9FBF4}
+.ps-voice-count{margin:-2px 0 8px;font-size:.7rem;font-weight:600;color:#8FB3D9;line-height:1.4;letter-spacing:-.01em;word-break:break-word}
 .ps-voice-select{width:100%;min-height:44px;padding:8px 36px 8px 12px;border-radius:12px;border:1px solid var(--line2);background:rgba(255,255,255,.06);color:#EAF2FF;font-family:inherit;font-weight:700;font-size:.84rem;line-height:1.3;appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
 .ps-voice-select:focus{outline:2px solid rgba(55,227,208,.55);outline-offset:1px}
 .ps-voice-select option{background:#0E1B30;color:#EAF2FF}
@@ -893,6 +894,7 @@ body.split .toast.show{transform:translate(-50%,50%)}
     <div class="ps-section ps-voice">
       <label for="psVoiceSelect">기기 음성 직접 선택 <small>지금 실제로 쓸 OS 음성을 확인하고, 원하면 목록에서 직접 골라 고정하세요</small></label>
       <div class="ps-voice-now" id="psVoiceNow" aria-live="polite"></div>
+      <div class="ps-voice-count" id="psVoiceCount" aria-live="polite"></div>
       <select class="ps-voice-select" id="psVoiceSelect" aria-label="기기 음성 직접 선택"></select>
       <div class="ps-voice-note" id="psVoiceNote" hidden></div>
     </div>
@@ -1039,7 +1041,7 @@ body.split .toast.show{transform:translate(-50%,50%)}
         <button id="btnClearHistory" class="btn-sm danger" type="button">🧹 기록 비우기</button>
       </div>
       <p class="privacy-note">대화 기록과 설정은 이 기기에만 저장됩니다. 무료 모드의 번역은 입력한 텍스트를 공개 번역 서비스(Google · MyMemory)로 보내 처리하고, AI 모드를 켜면 내 OpenAI 키로 OpenAI에 바로 전송합니다. Sona는 별도 서버를 운영하지 않습니다.</p>
-      <div class="brand-foot">Sona 소나 · v2.0.2 정식 · Voice Persona Live Translator</div>
+      <div class="brand-foot">Sona 소나 · v2.0.3 정식 · Voice Persona Live Translator</div>
     </section>
   </div>
 </div>
@@ -1100,7 +1102,7 @@ body.split .toast.show{transform:translate(-50%,50%)}
    Sona — data.js : 브랜드 · 언어 · 목소리 페르소나 · 회화북 상수
    (앱 이름/슬러그 등 브랜드 값은 brand.config.json → build.py 가 주입)
    ========================================================= */
-const BRAND = {"name": "Sona", "nameKo": "소나", "slug": "sona", "url": "https://sangjun-park-psj.github.io/sona/", "title": "Sona · 실시간 동시통역 — Voice Persona Live Translator", "titleShort": "Sona · 실시간 동시통역", "taglineKo": "실시간 동시통역", "taglineEn": "Voice Persona Live Translator", "manifestName": "Sona · 실시간 동시통역", "manifestShort": "Sona", "description": "Sona(소나)는 실시간 동시통역 PWA입니다. 내 말은 상대에게, 상대 말은 나에게 — 성별·연령대(10~80대)·목소리 톤(아나운서·친근·비즈니스·정중 등 8종)을 양방향으로 따로 조절해 원하는 목소리 페르소나로 들려줍니다. 원탭 목소리 프리셋 4종, 말이 끝나면 즉시 번역·발화하는 초고속 응답 모드, 14개 언어, 대면 분할 모드, 회화북, QR 공유, 앱 설치 지원. 기본 무료 모드로 바로 사용하고, 원하면 내 OpenAI API 키로 AI 신경망 음성을 연결할 수 있습니다.", "theme": "#050B16", "bg": "#050B16", "accent": "#37E3D0", "accent2": "#2ED8A2", "gold": "#F5C451", "version": "2.0.2", "releaseLabel": "v2.0 정식", "swCacheVersion": "sona-v2.0.2", "trackerSite": "sona", "iconLetter": "S"};
+const BRAND = {"name": "Sona", "nameKo": "소나", "slug": "sona", "url": "https://sangjun-park-psj.github.io/sona/", "title": "Sona · 실시간 동시통역 — Voice Persona Live Translator", "titleShort": "Sona · 실시간 동시통역", "taglineKo": "실시간 동시통역", "taglineEn": "Voice Persona Live Translator", "manifestName": "Sona · 실시간 동시통역", "manifestShort": "Sona", "description": "Sona(소나)는 실시간 동시통역 PWA입니다. 내 말은 상대에게, 상대 말은 나에게 — 성별·연령대(10~80대)·목소리 톤(아나운서·친근·비즈니스·정중 등 8종)을 양방향으로 따로 조절해 원하는 목소리 페르소나로 들려줍니다. 원탭 목소리 프리셋 4종, 말이 끝나면 즉시 번역·발화하는 초고속 응답 모드, 14개 언어, 대면 분할 모드, 회화북, QR 공유, 앱 설치 지원. 기본 무료 모드로 바로 사용하고, 원하면 내 OpenAI API 키로 AI 신경망 음성을 연결할 수 있습니다.", "theme": "#050B16", "bg": "#050B16", "accent": "#37E3D0", "accent2": "#2ED8A2", "gold": "#F5C451", "version": "2.0.3", "releaseLabel": "v2.0 정식", "swCacheVersion": "sona-v2.0.3", "trackerSite": "sona", "iconLetter": "S"};
 
 /* 14개 언어 + 중국어 간체/번체 = 15개 항목 */
 const LANGS = [
@@ -3973,6 +3975,16 @@ var qrcode = function() {
     } else {
       now.innerHTML = '자동 선택: 기기 기본 음성 (등록된 ' + esc(l.native) + ' 음성 없음·' + (p.gender === 'male' ? '저음' : '고음') + ' 보정)';
     }
+    // v2.0.3: 기기 진단용 한 줄 — 이 기기에 등록된 해당 언어 음성 개수와 성별 분포(스크린샷만으로 기기 상황 파악)
+    const cnt = $('#psVoiceCount');
+    if (cnt) {
+      const mN = list.filter((x) => genderOfVoice(x) === 'male').length;
+      const fN = list.filter((x) => genderOfVoice(x) === 'female').length;
+      const uN = list.length - mN - fN;
+      cnt.textContent = list.length
+        ? '📱 기기 등록 ' + l.en + ' 음성 ' + list.length + '개 · 남성 ' + mN + ' · 여성 ' + fN + ' · 성별 미표시 ' + uN
+        : '📱 기기 등록 ' + l.en + ' 음성 0개 — 아직 음성 목록이 로드되지 않았거나 이 브라우저에 ' + l.en + ' 음성이 없어요';
+    }
     // 2) '기기 음성 직접 선택' 드롭다운: 자동(성별 기준) + 해당 언어의 getVoices() 목록 전부
     const opts = ['<option value="">자동(성별 기준)</option>'];
     list.forEach((x) => {
@@ -4321,16 +4333,39 @@ var qrcode = function() {
     }
     return best;
   }
+  /* v2.0.3: 성별이 어긋난 기기 음성(미분류·여성 음성으로 남성 목소리 / 남성 음성으로 여성 목소리)을 쓸 때의 연령대별 강제 피치.
+     남성 0.48~0.65 · 여성 1.28~1.65 — '밝게'(×1.12)·'친근하게'(×1.06) 같은 톤을 골라도 상한을 넘어 여자 목소리로 튀는 일이 없도록 강제 클램프한다. */
+  const MALE_FORCE_PITCH = { 10:0.65, 20:0.62, 30:0.60, 40:0.58, 50:0.56, 60:0.54, 70:0.51, 80:0.48 };
+  const FEMALE_FORCE_PITCH = { 10:1.65, 20:1.60, 30:1.55, 40:1.50, 50:1.45, 60:1.40, 70:1.35, 80:1.28 };
+  const MALE_PITCH_RANGE = [0.48, 0.65];
+  const FEMALE_PITCH_RANGE = [1.28, 1.65];
+  function forcedPitchFor(persona, tone) {
+    const age = +persona.age || 30;
+    const tp = (tone && tone.pitch) || 1;
+    if (persona.gender === 'male') {
+      const cap = MALE_FORCE_PITCH[age] || 0.60;
+      // 톤 보정은 상한(cap) 안에서만 소폭 반영 — 밝게를 골라도 절대 cap을 넘지 못한다
+      const raw = cap * (1 + (tp - 1) * 0.35);
+      return clamp(Math.round(Math.min(cap, raw) * 100) / 100, MALE_PITCH_RANGE[0], MALE_PITCH_RANGE[1]);
+    }
+    const base = FEMALE_FORCE_PITCH[age] || 1.50;
+    // 톤 보정은 하한(base) 위에서만 소폭 반영 — 속삭임을 골라도 base 밑으로 내려가지 않는다
+    const raw = base * (1 + (tp - 1) * 0.35);
+    return clamp(Math.round(Math.max(base, raw) * 100) / 100, FEMALE_PITCH_RANGE[0], FEMALE_PITCH_RANGE[1]);
+  }
   function ttsParams(persona, langCode) {
     const tone = TONE_MAP[persona.tone] || TONES[0];
     const v = pickVoiceFor(langCode, persona.gender, persona.voiceName);
     const g = v ? genderOfVoice(v) : 'unknown';
-    let adj = 1;
-    // v2.0.2: 성별 미표시·반대 성별일 때 피치 보정 강화(여성 음성이 남성처럼 들리지 않도록)
-    if (g === 'unknown') adj = persona.gender === 'male' ? 0.72 : 1.18;
-    else if (g !== persona.gender) adj = persona.gender === 'male' ? 0.58 : 1.48;
     const ageP = AGE_PITCH[persona.age] || 1.0;
-    const pitch = clamp(Math.round(ageP * tone.pitch * adj * 100) / 100, 0.2, 2.0);
+    let pitch;
+    if (g === persona.gender) {
+      // v2.0.3: 실제 음성 성별이 일치할 때만 기존 AGE_PITCH × tone.pitch 자연 튜닝
+      pitch = clamp(Math.round(ageP * tone.pitch * 100) / 100, 0.2, 2.0);
+    } else {
+      // v2.0.3: 여성/미분류 음성으로 남성 목소리 → 0.48~0.65 강제 · 남성 음성으로 여성 목소리 → 1.28~1.65 강제
+      pitch = forcedPitchFor(persona, tone);
+    }
     const rate = clamp((state.settings.rate || 1) * tone.rate, 0.5, 1.8);
     // v2.0.2: 발화 실패 시 voice를 빼기(null) 전에 먼저 시도할 '같은 성별' 대체 음성 후보(점수 순, 최대 3개)
     const ltts = (LANG_MAP[langCode] || {}).tts || '';
