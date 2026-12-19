@@ -1,0 +1,43 @@
+{
+  "id": "/barosukbak/",
+  "name": "바로숙박 0% · 수수료 없는 직거래 숙박",
+  "short_name": "바로숙박 0%",
+  "description": "바로숙박 0%는 중개 수수료 없는 직거래 숙박 PWA입니다. 3개월 예약 달력, 평일·주말·성수기 요금 자동 합산, 중복예약 마감일 차단, 예약금·환불 규정, 직통 문자·전화 문의, 무료 숙소 등록을 제공합니다. (예시 데이터 시연)",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "/barosukbak/",
+  "scope": "/barosukbak/",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui",
+    "browser"
+  ],
+  "orientation": "portrait",
+  "theme_color": "#141517",
+  "background_color": "#FAF8F5",
+  "categories": [
+    "travel",
+    "lifestyle"
+  ],
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
