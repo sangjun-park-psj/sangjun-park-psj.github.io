@@ -3233,6 +3233,7 @@ const AMENITY_OPTIONS = ["무료주차", "와이파이", "개별바비큐", "수
 const DOW_KO = ["일", "월", "화", "수", "목", "금", "토"];
 const DAY_TYPE = {
   weekday: { label: "평일", range: "일~목" },
+  friday: { label: "금요일", range: "금" },
   weekend: { label: "주말", range: "금·토" },
   peak: { label: "성수기", range: "지정 기간" }
 };
@@ -3291,7 +3292,20 @@ const SAMPLE_STAYS = [
     signature: true,
     cat: "가족펜션",
     price: 99000,
-    rates: { weekday: 99000, weekend: 169000, peak: 119000 },
+    /* 2026-12-20 실시간 예약창(bookingplay.co.kr/booking/1/1911) 실측:
+       평일(일~목) 원룸 99,000 / 복층 119,000 · 금요일 119,000 / 149,000 · 토요일·공휴일 169,000 / 179,000
+       성수기 요금은 예약창에 아직 입력 전(0원) → peak: null(별도 문의). 공휴일·연휴는 specialDates로 보정 */
+    rates: { weekday: 99000, friday: 119000, weekend: 169000, peak: null },
+    specialDates: {
+      "2026-12-24": "friday",  /* 목요일이지만 예약창 119,000원(연휴 전날 요율) */
+      "2026-12-25": "weekend",
+      "2026-12-31": "friday",
+      "2027-01-01": "weekend",
+      "2027-01-02": "weekend",
+      "2027-02-06": "weekend", /* 설날 연휴 */
+      "2027-02-07": "weekend",
+      "2027-02-08": "weekend"
+    },
     maxGuests: 6,
     rating: 4.9,
     reviewCount: 128,
@@ -3303,11 +3317,13 @@ const SAMPLE_STAYS = [
     contact: { sms: true, call: true, kakao: false },
     kakao: "",
     trust: { businessReg: true, licenseType: "숙박업·민박업", licenseVerified: true, siteVerified: true, sample: true },
-    desc: "경북 경주시 천북면 천북남로 516-595, 보문호 인근의 복층·원룸형 최대 6인 가족·단체형 펜션. 사계절 실내 대형 난로 숯불 바베큐장(4인 기준 30,000원·17~23시), 무료 불멍(18~22시), 공중분무식 새싹인삼 재배동 관람이 있고, 야외 공용 수영장(8m×30m)은 하절기(5/30~10/31)에 운영합니다. 입실 15:00·퇴실 11:00. 포항 마초마린 카페 5만 원 이상 현금 결제 영수증 지참 시 현금 결제 30% 할인권(~2027.06.30)도 드립니다. 요금은 2026년 12월 실시간 예약창 기준 참고가(평일 원룸형 99,000원~·토요일 169,000원~·12/24 119,000원~)로 날짜·객실에 따라 변동될 수 있으며, 공식 홈페이지는 storyingps.kr입니다(예시 데이터).",
+    desc: "경북 경주시 천북면 천북남로 516-595, 보문호 인근의 복층·원룸형 최대 6인 가족·단체형 펜션. 사계절 실내 대형 난로 숯불 바베큐장(4인 기준 30,000원·17~23시), 무료 불멍(18~22시), 공중분무식 새싹인삼 재배동 관람이 있고, 야외 공용 수영장(8m×30m)은 하절기(5/30~10/31)에 운영합니다. 입실 15:00·퇴실 11:00. 포항 마초마린 카페 5만 원 이상 현금 결제 영수증 지참 시 현금 결제 30% 할인권(~2027.06.30)도 드립니다. 요금은 2026년 12월 실시간 예약창 기준 참고가(원룸형 평일 99,000원~·금요일 119,000원~·토요일·공휴일 169,000원~, 복층형 평일 119,000원~)이며, 성수기 요금은 예약창에 미입력 상태라 별도 문의입니다. 날짜·객실에 따라 변동될 수 있으며, 공식 홈페이지는 storyingps.kr입니다(예시 데이터).",
     amenities: ["무료주차", "와이파이", "실내 숯불 바베큐장", "무료 불멍", "야외 공용 수영장(하절기 5/30~10/31)", "새싹인삼 재배동 관람"],
     rooms: [
-      { name: "원룸형", spec: "원룸형 객실 · 평일 99,000원~ · 입실 15:00 · 퇴실 11:00", price: 99000 },
-      { name: "복층형", spec: "복층 객실 · 최대 6인 가족·단체 · 입실 15:00 · 퇴실 11:00", price: 99000 }
+      { name: "원룸형", spec: "원룸형(24평) · 침대룸+주방1+화장실1 · 최대 6인 · 입실 15:00 · 퇴실 11:00", price: 99000,
+        rates: { weekday: 99000, friday: 119000, weekend: 169000 } },
+      { name: "복층형", spec: "복층형 · 거실1+침대룸2(킹·퀸)+주방1+화장실1 · 최대 6인 · 입실 15:00 · 퇴실 11:00", price: 119000,
+        rates: { weekday: 119000, friday: 149000, weekend: 179000 } }
     ],
     reviews: [
       { author: "김*연", date: "예시 후기", score: "5.0", text: "복층 객실이 넓어서 가족 6명이 함께 쓰기 좋았어요. 사장님과 바로 소통하니 안내가 깔끔했고요." },
@@ -3513,10 +3529,21 @@ function isPeakDate(dateStr) {
   const md = (d.getMonth() + 1) * 100 + d.getDate();
   return (md >= 715 && md <= 820) || md >= 1224 || md <= 103;
 }
-function dayType(dateStr) {
-  if (isPeakDate(dateStr)) return "peak";
+function stayHasPeak(stay) {
+  /* rates.peak === null 이면 성수기 요금 미확정(별도 문의) 숙소 — 성수기 날짜를 따로 계산하지 않는다 */
+  return !(stay && stay.rates && stay.rates.peak === null);
+}
+function isPeakDateFor(dateStr, stay) {
+  return stayHasPeak(stay) && isPeakDate(dateStr);
+}
+/* 요금 유형: specialDates(공휴일·연휴 보정) → 성수기 → 금요일(별도 요율이 있는 숙소) → 주말(토) → 평일 */
+function dayType(dateStr, stay) {
+  if (stay && stay.specialDates && stay.specialDates[dateStr]) return stay.specialDates[dateStr];
+  if (isPeakDateFor(dateStr, stay)) return "peak";
   const dow = parseDate(dateStr).getDay(); // 0=일 ... 5=금, 6=토
-  return (dow === 5 || dow === 6) ? "weekend" : "weekday";
+  if (dow === 6) return "weekend";
+  if (dow === 5) return (stay && stay.rates && stay.rates.friday != null) ? "friday" : "weekend";
+  return "weekday";
 }
 
 /* 중복예약 방지 시뮬레이션용 예약 마감일 생성 (오늘 기준 상대 날짜, 숙소별로 다르게) */
@@ -3613,16 +3640,35 @@ function getNights() {
    -------------------------------------------------------------------------- */
 function stayRates(stay) {
   const wd = (stay.rates && stay.rates.weekday) || stay.price || 0;
+  const fr = (stay.rates && stay.rates.friday != null) ? stay.rates.friday : null;
   const we = (stay.rates && stay.rates.weekend) || Math.round(wd * 1.2 / 1000) * 1000;
-  const pk = (stay.rates && stay.rates.peak) || Math.round(wd * 1.4 / 1000) * 1000;
-  return { weekday: wd, weekend: we, peak: pk };
+  /* peak: null 이면 미확정(별도 문의) — 없는 성수기 요금을 지어내지 않는다 */
+  const pk = (stay.rates && stay.rates.peak === null) ? null : ((stay.rates && stay.rates.peak) || Math.round(wd * 1.4 / 1000) * 1000);
+  return { weekday: wd, friday: fr, weekend: we, peak: pk };
 }
 function roomRate(stay, room, type) {
   const r = stayRates(stay);
+  if (type === "peak" && r.peak == null) return null;
+  if (room && room.rates && room.rates[type] != null) return room.rates[type];
   const base = room && room.price ? room.price : r.weekday;
   const ratio = r.weekday ? base / r.weekday : 1;
-  const raw = (r[type] || r.weekday) * ratio;
+  const raw = (r[type] != null ? r[type] : r.weekday) * ratio;
   return Math.max(0, Math.round(raw / 1000) * 1000);
+}
+/* 카드·배너용 한 줄 요금 안내 (금요일 요율이 있으면 금요일·토요일을 분리 표기) */
+function rateNote(r) {
+  const parts = [`평일 ${won(r.weekday)}`];
+  if (r.friday != null) parts.push(`금요일 ${won(r.friday)}`);
+  parts.push(`${r.friday != null ? "토요일" : "주말"} ${won(r.weekend)}`);
+  parts.push(`성수기 ${r.peak == null ? "별도 문의" : won(r.peak)}`);
+  return parts.join(" · ");
+}
+function roomRateLine(stay, room) {
+  const r = stayRates(stay);
+  let s = `평일 ${won(roomRate(stay, room, "weekday"))}`;
+  if (r.friday != null) s += ` · 금요일 ${won(roomRate(stay, room, "friday"))}`;
+  s += ` · ${r.friday != null ? "토요일" : "주말"} ${won(roomRate(stay, room, "weekend"))}`;
+  return s;
 }
 function quoteRange(stay, room, ci, co) {
   let nights = diffDays(ci, co);
@@ -3634,8 +3680,8 @@ function quoteRange(stay, room, ci, co) {
   let total = 0;
   for (let i = 0; i < nights; i++) {
     const d = addDays(ci, i);
-    const type = dayType(d);
-    const amount = roomRate(stay, room, type);
+    const type = dayType(d, stay);
+    const amount = roomRate(stay, room, type) || 0;
     total += amount;
     lines.push({ date: d, type, amount });
     if (booked.indexOf(d) !== -1) conflict.push(d);
@@ -3862,7 +3908,7 @@ function stayCardHTML(s, favs, nights) {
           <div>
             <div class="ota-strike">기존 예상 ${won(q.otaTotal)}</div>
             <div class="direct-price">${q.total.toLocaleString("ko-KR")}<span class="direct-unit">원 / ${q.nights}박</span></div>
-            <div class="muted-note" style="font-size:10px; margin-top:2px;">평일 ${won(r.weekday)} · 주말 ${won(r.weekend)} · 성수기 ${won(r.peak)}</div>
+            <div class="muted-note" style="font-size:10px; margin-top:2px;">${rateNote(r)}</div>
           </div>
           <span class="save-badge">약 ${won(q.saved)} 절약</span>
         </div>
@@ -3945,7 +3991,7 @@ function renderSignature() {
       <div>
         <div class="ota-strike">기존 예상 ${won(q.otaTotal)}</div>
         <div class="direct-price">${q.total.toLocaleString("ko-KR")}<span class="direct-unit">원 / ${q.nights}박</span></div>
-        <div class="muted-note" style="font-size:10px; margin-top:2px;">평일 ${won(r.weekday)} · 주말 ${won(r.weekend)} · 성수기 ${won(r.peak)} · 약 ${won(q.saved)} 절약</div>
+        <div class="muted-note" style="font-size:10px; margin-top:2px;">${rateNote(r)} · 약 ${won(q.saved)} 절약</div>
       </div>
       <span class="save-badge">수수료 0원</span>
     `;
@@ -4224,7 +4270,7 @@ function renderModalRooms(stay, rooms) {
   document.getElementById("modalRooms").innerHTML = rooms.map((r, i) => `
     <button type="button" class="room-chip ${i === state.modalRoomIdx ? "selected" : ""}" data-room-idx="${i}">
       <span class="rc-name">${esc(r.name)}</span>
-      <span class="rc-price">평일 ${won(roomRate(stay, r, "weekday"))} · 주말 ${won(roomRate(stay, r, "weekend"))}</span>
+      <span class="rc-price">${roomRateLine(stay, r)}</span>
     </button>`).join("");
 }
 
@@ -4232,10 +4278,12 @@ function renderRateTable(stay, room) {
   const wd = roomRate(stay, room, "weekday");
   const we = roomRate(stay, room, "weekend");
   const pk = roomRate(stay, room, "peak");
+  const fr = (stayRates(stay).friday != null) ? roomRate(stay, room, "friday") : null;
   document.getElementById("modalRateTable").innerHTML = `
     <div class="rate-cell"><span>평일 (일~목)</span><strong>${won(wd)}</strong></div>
-    <div class="rate-cell"><span>주말 (금·토)</span><strong>${won(we)}</strong></div>
-    <div class="rate-cell peak"><span>성수기</span><strong>${won(pk)}</strong></div>`;
+    ${fr != null ? `<div class="rate-cell"><span>금요일</span><strong>${won(fr)}</strong></div>` : ""}
+    <div class="rate-cell"><span>${fr != null ? "토요일" : "주말 (금·토)"}</span><strong>${won(we)}</strong></div>
+    <div class="rate-cell peak"><span>성수기</span><strong>${pk == null ? "별도 문의" : won(pk)}</strong></div>`;
 }
 
 function calTabIndexFor(ds) {
@@ -4273,7 +4321,7 @@ function renderModalCalendar(stay, room) {
       const isPast = ds < TODAY_STR;
       const isBooked = booked.has(ds);
       const isToday = ds === TODAY_STR;
-      const isPeak = isPeakDate(ds);
+      const isPeak = isPeakDateFor(ds, stay);
       const isPending = state.calPending === ds;
       const isStart = ds === state.checkIn;
       const isEnd = ds === state.checkOut;
@@ -4341,11 +4389,12 @@ function shiftCalMonth(dir) {
   }
 }
 
-function aggregateLinesHTML(lines) {
-  const agg = { weekday: { count: 0, amount: 0, rate: 0 }, weekend: { count: 0, amount: 0, rate: 0 }, peak: { count: 0, amount: 0, rate: 0 } };
+function aggregateLinesHTML(lines, stay) {
+  const agg = { weekday: { count: 0, amount: 0, rate: 0 }, friday: { count: 0, amount: 0, rate: 0 }, weekend: { count: 0, amount: 0, rate: 0 }, peak: { count: 0, amount: 0, rate: 0 } };
   lines.forEach(l => { agg[l.type].count++; agg[l.type].amount += l.amount; agg[l.type].rate = l.amount; });
-  return ["weekday", "weekend", "peak"].filter(k => agg[k].count > 0).map(k =>
-    `<div class="pb-row"><span>${DAY_TYPE[k].label}(${DAY_TYPE[k].range}) ${agg[k].count}박 × ${won(agg[k].rate)}</span><span>${won(agg[k].amount)}</span></div>`
+  const hasFri = !!(stay && stay.rates && stay.rates.friday != null);
+  return ["weekday", "friday", "weekend", "peak"].filter(k => agg[k].count > 0).map(k =>
+    `<div class="pb-row"><span>${DAY_TYPE[k].label}(${k === "weekend" && hasFri ? "토" : DAY_TYPE[k].range}) ${agg[k].count}박 × ${won(agg[k].rate)}</span><span>${won(agg[k].amount)}</span></div>`
   ).join("");
 }
 
@@ -4411,7 +4460,7 @@ function renderModalDetails(stay) {
 
   document.getElementById("modalBreakdown").innerHTML = `
     ${q.conflict.length ? `<div class="pb-warn">선택하신 기간에 예약 마감일(${q.conflict.map(shortDate).join(", ")})이 포함되어 있어요.</div>` : ""}
-    ${aggregateLinesHTML(q.lines)}
+    ${aggregateLinesHTML(q.lines, stay)}
     <div class="pb-row pb-total"><span>직거래 합계 (${q.nights}박)</span><span>${won(q.total)}</span></div>
     <div class="pb-row"><span>바로숙박 중개 수수료</span><span class="pb-save">0원</span></div>
     <div class="pb-row"><span>예약금 ${depRate}% (계좌이체) / 잔금</span><span>${won(dep)} / ${won(q.total - dep)}</span></div>
