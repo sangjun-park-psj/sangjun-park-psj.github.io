@@ -2635,6 +2635,14 @@ html[data-theme="dark"] .geo-bar i { background: linear-gradient(90deg, #7DB8F5,
       product: ['#가성비추천', '#캠핑용품', '#생활용품추천', '#쇼핑추천', '#스마트스토어']
     }[meta.domain] || ['#추천', '#정보', '#가이드', '#후기', '#꿀팁'];
     for (var gi = 0; gi < generic.length && tags20.length < 20; gi++) { if (tags20.indexOf(generic[gi]) === -1) tags20.push(generic[gi]); }
+    // 선택 키워드만으로 20개가 안 되면 전체 세공 키워드에서 중복 없이 채워 항상 20개를 맞춘다
+    if (tags20.length < 20) {
+      (state.keywords || []).forEach(function (e) {
+        if (tags20.length >= 20) return;
+        var t = '#' + e.kw.replace(/\s+/g, '').replace(/[^\w가-힣]/g, '');
+        if (t.length > 1 && tags20.indexOf(t) === -1) tags20.push(t);
+      });
+    }
     tags20 = tags20.slice(0, 20);
     var capLines = [];
     capLines.push('📍 ' + (place ? place + ' ' + core : meta.seed));
