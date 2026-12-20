@@ -1445,6 +1445,8 @@ html[data-theme="dark"] .geo-bar i { background: linear-gradient(90deg, #7DB8F5,
      ============================================================ */
   var BRAND = { name: '키워드세공', suffix: 'PRO' };
   var APP_VERSION = '1.0.0';
+  /* 패키지 등급: PREMIUM(전 기능) · DELUXE(채널 완성 팩 제외) · STANDARD(기본 세공기 + 태그 조합기) */
+  var TIER = 'PREMIUM';
 
   /* ============================================================
      1. 유틸
@@ -3136,6 +3138,9 @@ html[data-theme="dark"] .geo-bar i { background: linear-gradient(90deg, #7DB8F5,
   }
 
   function setTab(id) {
+    var tier = String(TIER || 'PREMIUM').toUpperCase();
+    if (tier !== 'PREMIUM' && id === 'pack') id = 'board';
+    if (tier === 'STANDARD' && ['faq', 'geo', 'cluster', 'ab'].indexOf(id) !== -1) id = 'board';
     state.activeTab = id;
     $$('.tab-btn').forEach(function (b) {
       var on = b.getAttribute('data-tab') === id;
@@ -3470,6 +3475,24 @@ html[data-theme="dark"] .geo-bar i { background: linear-gradient(90deg, #7DB8F5,
     onSelectionChanged();
   }
 
+  function applyTier() {
+    var tier = String(TIER || 'PREMIUM').toUpperCase();
+    if (tier === 'PREMIUM') return;
+    var allow = tier === 'DELUXE' ? ['board', 'faq', 'geo', 'cluster', 'tags'] : ['board', 'tags'];
+    $$('.tab-btn').forEach(function (b) {
+      if (allow.indexOf(b.getAttribute('data-tab')) === -1) b.style.display = 'none';
+    });
+    if (tier === 'STANDARD') {
+      var ic = $('#intentChips');
+      if (ic && ic.parentElement) ic.parentElement.style.display = 'none';
+      var bo = $('#boCard');
+      if (bo) bo.style.display = 'none';
+      var bg = document.querySelector('.board-grid');
+      if (bg) bg.style.gridTemplateColumns = '1fr';
+    }
+    if (allow.indexOf(state.activeTab) === -1) setTab('board');
+  }
+
   function applyBrand() {
     $$('[data-brand-name]').forEach(function (el) { el.textContent = BRAND.name; });
     document.title = BRAND.name + ' ' + BRAND.suffix + ' — 검색 의도·질문 FAQ·AI 인용·채널 완성 키워드 스튜디오';
@@ -3479,6 +3502,7 @@ html[data-theme="dark"] .geo-bar i { background: linear-gradient(90deg, #7DB8F5,
      13. 초기화
      ============================================================ */
   applyBrand();
+  applyTier();
   initTheme();
   bindEvents();
   renderLibrary();
