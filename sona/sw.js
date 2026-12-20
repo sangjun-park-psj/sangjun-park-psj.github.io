@@ -3,7 +3,7 @@
    - 정적 자산(아이콘·매니페스트·OG): 캐시 우선 + 백그라운드 갱신
    - 외부 도메인(번역 API·OpenAI·폰트 CDN)은 절대 가로채지 않는다
 */
-const VERSION = 'sona-v2.0.3';
+const VERSION = 'sona-v2.0.4';
 const SHELL_CACHE = VERSION + '-shell';
 const ASSET_CACHE = VERSION + '-assets';
 const SCOPE_PATH = '/sona/';
