@@ -1,0 +1,137 @@
+# 앱부티크 (App Boutique) — 통합 웹앱 부티크 v13
+
+> 웹으로 열고, 손안에 설치하는 프리미엄 웹앱(PWA) 부티크 통합판입니다. 실제 라이브 웹앱 82종과 예시 입점작 5종, 총 87종을 큐레이션합니다. 모든 앱은 공식 라이브 주소로 연결됩니다.
+
+주소: https://sangjun-park-psj.github.io/app-boutique/
+
+## 실제 라이브 웹앱 (82)
+
+### 교육·콘텐츠
+- [브리핑타임즈 v2.2 (Briefing Times)](https://a01047442488-oss.github.io/korea-free-hub/briefing-times/) [상단 고정]: 1인 디지털 신문사 · 듣는 3분 뉴스 브리핑 방송국 PWA (무료)
+- [초대톡](https://a01047442488-oss.github.io/korea-free-hub/invitecard/index.html): 무료 모바일 초대장·청첩장·안내장 (무료)
+- [오늘의 운세·타로·심리테스트](https://a01047442488-oss.github.io/korea-free-hub/dailyfun/index.html): 카페 테이블 QR로 즐기는 운세·타로·성향 테스트 (무료)
+- [소리한글 (SoriHangul)](https://a01047442488-oss.github.io/korea-free-hub/sorihangul/): 노래로 배우는 한국어 · 저작권 0% 오리지널 10곡 (무료)
+- [K-Name Studio](https://a01047442488-oss.github.io/korea-free-hub/kname-studio/): 한국어 이름 추천·1080×1350 네임카드 PNG·12지신 띠 테스트 (무료)
+- [커리어자람 AI (CareerJaram Pro)](https://a01047442488-oss.github.io/korea-free-hub/career-counselor-ai/): 직업상담사 실무 · 경력 전환 · 이력·면접 상담 워크북 (무료)
+
+### 마케팅·도구
+- [키워드세공 (무료 기본판)](https://a01047442488-oss.github.io/korea-free-hub/keyword-segong/index.html) [상단 고정]: 가성비 키워드·해시태그·롱테일 제목 발굴 (무료)
+- [키워드세공 PRO](https://sangjun-park-psj.github.io/keywordsegong/) [상단 고정]: 검색의도 4분류·질문 FAQ·AI 인용 키워드 스튜디오 (정액 29,000원)
+- [아이템나침반](https://a01047442488-oss.github.io/korea-free-hub/item-compass/index.html): 검색 기반 아이템·키워드 기회점수 발굴 (월 3,900원 예정)
+- [AI 팀룸 (AI TeamRoom)](https://a01047442488-oss.github.io/korea-free-hub/ai-teamroom/): 7개 업종 × AI 직원 11명(77역할) · 50개 반복 업무 템플릿 (무료)
+- [완성본 스튜디오 (FinishPack Studio)](https://a01047442488-oss.github.io/korea-free-hub/finishpack-studio/): 1회 입력으로 브랜드 소개서·랜딩 .html·홍보 글 3종·포스터 PNG 3테마·GEO FAQ (무료)
+- [AI 운영관제 스튜디오 (AI Ops Guard)](https://a01047442488-oss.github.io/korea-free-hub/ai-ops-guard/): 6개 업종 × 36칸 권한 매트릭스 · 예산 차단 시뮬레이터 · 정책서 (무료)
+- [AI 커머스 입점 킷 (Agentic Commerce Kit)](https://a01047442488-oss.github.io/korea-free-hub/agentic-commerce-kit/): AI 쇼핑 입점 준비도 20항목 진단 · JSON-LD·llms.txt·상품 피드 (무료)
+- [단골메모리 AI](https://a01047442488-oss.github.io/korea-free-hub/customer-memory-ai/): 단골 고객 기억 카드 · 상담 메모 정리 · 개인화 안내 생성(로컬 저장) (무료)
+- [콜아틀리에 설계기 (Call Atelier Studio)](https://a01047442488-oss.github.io/korea-free-hub/agent-phone-desk/): 5업종 9단계 AI 전화 응대 · 예약 플로우 설계기 · 가상 통화 시뮬레이터 (무료)
+
+### 부동산·중개
+- [필지가설계3D v5.0 (Pilji Sketch 3D)](https://a01047442488-oss.github.io/korea-free-hub/pilji-studio-3d/) [상단 고정]: 3단계 간편 입력·조례 자동 인식·토지이음 파서 · 360° 3D 가설계 · 10단계 공사비 견적기·견적서 감별기 (무료)
+- [청약·전세안심 레이더](https://a01047442488-oss.github.io/korea-free-hub/safehome/index.html): 전세 안전 체크리스트·전세가율 계산기 (무료)
+- [AI 행정데스크 (AI BizDesk)](https://a01047442488-oss.github.io/korea-free-hub/ai-bizdesk/): 카톡식 행정 비서 10주제 · 문서 생성기 4종 · 세무·행정 D-Day 15건 (무료)
+- [휴먼사인 안심확인 (HumanSign Desk)](https://a01047442488-oss.github.io/korea-free-hub/human-verify-desk/): 고액 거래 전 위험도 점수 · 확인 질문 9문항 · 서명 기록서 (무료)
+- [임대차 프로 자문 (LeaseMaru AI)](https://a01047442488-oss.github.io/korea-free-hub/lease-advisor-ai/): 상가·오피스 임대차 포트폴리오 · 만기·리스크 자문(정보 정리) 시뮬레이터 (무료)
+- [임대안심 시뮬레이터 (AnsimRent Sim)](https://a01047442488-oss.github.io/korea-free-hub/rent-shield-ai/): 월세 보증·임대인 보호 조건 비교 · 리스크 조율 시뮬레이터 (무료)
+
+### 무료 생활 플랫폼
+- [이웃마루 — 포항·경주 무료 직거래·동네생활](https://sangjun-park-psj.github.io/iutmaru/) [상단 고정]: v2.2 · 포항·경주 51개 읍·면·동 중고·무료나눔·동네생활 PWA (무료)
+- [대한민국 무료 플랫폼 허브](https://sangjun-park-psj.github.io/korea-free-hub/): 수수료 0원 생활 무료 앱 한곳에 — 슈퍼앱 포털 PWA (무료)
+- [지원금레이더 — 정부·소상공인 지원사업 매칭](https://sangjun-park-psj.github.io/grants-radar/): v2.0 · 조건 맞춤 지원사업 즉시 매칭 · D-day 정렬 PWA (무료)
+- [안심메디 24 — 야간·휴일 병원·약국 안내](https://sangjun-park-psj.github.io/ansim-medi/): v2.0 · 야간·휴일 병원·약국 찾기 PWA (무료)
+
+### 숙박·여행
+- [바로숙박 0% — 수수료 없는 직거래 숙박](https://sangjun-park-psj.github.io/barosukbak/) [상단 고정]: 수수료 0% 직거래 숙박 PWA — 경주 보문채펜션 대표 추천 (무료 서비스)
+- [미식한바퀴 — 전국 맛집·핫플·명소 & 여행 코스](https://sangjun-park-psj.github.io/misik-hanbakwi/) [상단 고정]: v3.0 · 전국 7개 권역 32곳 맛집·핫플·명소 + 추천 여행 코스 7선 PWA (무료 서비스)
+- [K-Stay Travel](https://a01047442488-oss.github.io/korea-free-hub/kstay-travel/): 전국 7개 권역 명소 65곳·추천 코스 14개·교통 가이드(보문채펜션 최상단 고정) (무료)
+
+### 창작·AI
+- [Sona (소나) — 실시간 동시통역](https://sangjun-park-psj.github.io/sona/) [상단 고정]: v2.0 정식 · 양방향 목소리 페르소나 실시간 동시통역 PWA (무료 통역)
+- [AI HUB — 멀티 AI 통합 스튜디오](https://sangjun-park-psj.github.io/ai-hub/) [상단 고정]: ChatGPT·Claude·Gemini·Perplexity 한 화면 비교 (BYOK) (무료 체험)
+- [스토리키 STORYKEY](https://sangjun-park-psj.github.io/storykey/): 웹소설 · 웹툰 · 숏폼 드라마 (1기 무료 구독)
+- [이미온 IMION (한국어)](https://sangjun-park-psj.github.io/imion/): 선진국→한국→후발국 사업 아이템 100선 · 타임머신 사업 플랫폼 (1기 사전신청)
+- [이미온 IMION (English)](https://sangjun-park-psj.github.io/imion/en/): Korea-proven business models for next markets (1기 사전신청)
+- [이미온 병원비·실손 청구 도우미 (준비 중)](https://sangjun-park-psj.github.io/imion/med/): 병원비 영수증 실손 청구 도우미 (준비 중 · 1기 사전신청)
+- [마초마린 선장 냥이 스티커팩 24종](https://sangjun-park-psj.github.io/macho-sticker/): 마초마린카페 무료 스티커팩 (무료)
+
+### 주력·신사업
+- [더현장 경매임장센터](https://sangjun-park-psj.github.io/thehyunjang-auction/): 경매 임장대행 · 법원 경매 입찰대리 (포항·경주·대구경북) (현장 임장 15만 원~)
+- [(주)대동기업 공공입찰연구소](https://sangjun-park-psj.github.io/daedong-g2b/): 나라장터 입찰 첫 세팅 0원 · 낙찰 시 성공보수 200만 원 (낙찰 시 성공보수 200만 원)
+- [옥션키 AUCTIONKEY](https://sangjun-park-psj.github.io/auctionkey/): 법원경매 대리입찰·임장 원스톱 (공인중개사 파트너) (121,000~449,000원)
+- [내편중개 (BuySide Korea)](https://sangjun-park-psj.github.io/naepyeon/): 매수인 편 정액 중개 — 49만·149만 원 (정액 49만·149만 원)
+- [내편중개 거래 진행 트래커 (고객용 예시)](https://sangjun-park-psj.github.io/naepyeon/tracker.html): 매수 진행 단계를 고객이 확인하는 트래커 예시 (무료)
+- [만능중개사](https://sangjun-park-psj.github.io/mannung-broker/): 공인중개사 유료회원 플랫폼 — 계약 특약·임장진단·매물홍보 (1기 무료 베타)
+- [마케팅 30단계 전자책·30강](https://sangjun-park-psj.github.io/marketing-30/): 『광고비 0원으로 내 사업 살리는 실전 마케팅 30단계』 (정액 29,000원~)
+
+### 경매·입찰
+- [더현장 옥션](https://sangjun-park-psj.github.io/thehyunjang-auction/auction.html): 전국 17개 시·도 법원경매 물건 무료 열람 (무료)
+- [숨은 정부지원금 찾기 (더현장)](https://sangjun-park-psj.github.io/thehyunjang-auction/grants.html): 정부지원금·보조금 검색 (인증 필요) (무료 (인증 필요))
+- [숨은혜택 찾기 (더현장)](https://sangjun-park-psj.github.io/thehyunjang-auction/benefits.html): 숨은 혜택·감면 검색 (인증 필요) (무료 (인증 필요))
+- [공공입찰 추천 투찰금액](https://sangjun-park-psj.github.io/daedong-g2b/g2b-bid.html): 전국 공고 추천 투찰금액 (인증 필요) (무료 (인증 필요))
+- [아파트 입찰 추천 투찰금액](https://sangjun-park-psj.github.io/daedong-g2b/apt-bid.html): 아파트 입찰 추천 투찰금액 (인증 필요) (무료 (인증 필요))
+- [구매 입찰 추천 투찰금액](https://sangjun-park-psj.github.io/daedong-g2b/purchase-bid.html): 대구·경북 물품 공고 추천 투찰금액 (인증 필요) (무료 (인증 필요))
+- [숨은 정부지원금 찾기 (대동기업)](https://sangjun-park-psj.github.io/daedong-g2b/grants.html): 정부지원금·보조금 검색 (인증 필요) (무료 (인증 필요))
+- [숨은혜택 찾기 (대동기업)](https://sangjun-park-psj.github.io/daedong-g2b/benefits.html): 숨은 혜택·감면 검색 (인증 필요) (무료 (인증 필요))
+
+### 디지털 1~8탄
+- [1탄 · 디지털 세팅 대행](https://sangjun-park-psj.github.io/ai-studio/): 홈페이지·쇼츠·검색노출 48시간 세팅 (오픈 베타 무료)
+- [2탄 · 매장 단골 자동화 8단계](https://sangjun-park-psj.github.io/store-auto/): 테이블 QR·쿠폰·빈 시간 발송·재방문 자동화 (정액 29,000원~)
+- [2탄 · 테이블 QR 체험 데모](https://sangjun-park-psj.github.io/store-auto/demo-qr.html): 14일 쿠폰 받기 — 매장 QR 고객 화면 데모 (무료 체험)
+- [3탄 · 트립세이브 (TripSave)](https://sangjun-park-psj.github.io/trip-save/): 여행 준비물 최저가 조합기 · 맞춤 일정 PDF (무료 비교)
+- [4탄 · 오라클 아키텍트 (한국어)](https://sangjun-park-psj.github.io/oracle/): 8대 문헌 교차 운명 설계 (오픈 베타 무료)
+- [4탄 · Oracle Architect (English)](https://sangjun-park-psj.github.io/oracle/en/): 8-Tradition Destiny Design (Open beta free)
+- [5탄 · 체험단픽](https://sangjun-park-psj.github.io/creator-match/): 소상공인 체험단 적정 인원·도달 계산기와 매칭 (오픈 베타 무료)
+- [6탄 · 새는돈연구소](https://sangjun-park-psj.github.io/money-back/): 30초 고정비·환급금 절감 진단 (오픈 베타 무료)
+- [7탄 · 라스트픽](https://sangjun-park-psj.github.io/closing-deal/): 마감 임박 식품·못난이 농산물·당일 빈방 특가 (오픈 베타 무료)
+- [8탄 · 스카이링크 화상과외](https://sangjun-park-psj.github.io/skylink/): 지방 학생 1:4 소그룹 화상 관리 (월 99,000원)
+
+### 운영·안내
+- [더현장 경매임장센터 (도메인 루트)](https://sangjun-park-psj.github.io/): sangjun-park-psj.github.io 루트 — 더현장 경매임장센터로 연결 (무료)
+- [개인정보 처리 안내 (더현장)](https://sangjun-park-psj.github.io/thehyunjang-auction/privacy.html): 더현장 경매임장센터 개인정보 처리방침 (무료)
+
+### 알뜰·절약
+- [알뜰체크](https://a01047442488-oss.github.io/korea-free-hub/pricewatch/index.html): 최저가 비교·가격 추이·단위가격 계산 (무료)
+- [자산아틀리에 (Asset Atelier)](https://a01047442488-oss.github.io/korea-free-hub/asset-atelier/): 6대 재무영역 100점 자가진단 · 3층 연금 · 인생 목표 · 7대 자격증 (무료)
+- [보장돋보기 (CoverLoupe)](https://a01047442488-oss.github.io/korea-free-hub/insurance-check-pro/): 보험 보장 중복·누락 셀프 점검 · 상담 질문 체크리스트 (무료)
+- [투자결 랩 (InvestGyeol Lab)](https://a01047442488-oss.github.io/korea-free-hub/invest-edu-lab/): 복리·분산투자·변동성 학습 시뮬레이터 · 투자 원칙 노트 (무료)
+
+### 동네·생활
+- [주차콕](https://a01047442488-oss.github.io/korea-free-hub/freepark/index.html): 전국 무료·공영주차장·개방 화장실 안내 (무료)
+
+### 생활·건강
+- [다시일터](https://a01047442488-oss.github.io/korea-free-hub/seniorjob/index.html): 시니어·중장년 맞춤 일자리·부업 (무료)
+- [정리콕](https://a01047442488-oss.github.io/korea-free-hub/jeongrikok/index.html): 1분 탈퇴·구독 해지 대시보드 (무료)
+- [출석·포인트 레이더](https://a01047442488-oss.github.io/korea-free-hub/pointradar/index.html): 매일 출석 루틴·소멸 포인트·구매확정 체크 (무료)
+- [보험·실손 청구 체크](https://a01047442488-oss.github.io/korea-free-hub/silsoncheck/index.html): 실손 청구 서류 체크와 숨은 보험금 조회 (무료)
+- [생활편의 도구](https://a01047442488-oss.github.io/korea-free-hub/lifetools/index.html): 인스타→카카오맵 변환 · 음력 생신 양력 변환 (무료)
+- [K-Glow Med & Shop](https://a01047442488-oss.github.io/korea-free-hub/kbeauty-med/): K-뷰티 루틴·성분 사전 30종·K-의료관광 안전 체크·K-쇼핑 가이드 (무료)
+- [AI 안전검수 랩 (AI Safety Lab)](https://a01047442488-oss.github.io/korea-free-hub/ai-safety-lab/): 출시 전 안전·신뢰 30항목 자가진단(100점·등급·TOP 5) · 고위험 시나리오 8종 (무료)
+- [손끝웰니스 (HandWell Care)](https://a01047442488-oss.github.io/korea-free-hub/hand-wellness-guide/): 16포인트 SVG 손 지도 · 일반 손 케어 · 비의료 웰니스 루틴 (무료)
+- [진료첫단추 (GwaGuide KR)](https://a01047442488-oss.github.io/korea-free-hub/health-info-guide/): 10부위·60증상 진료과 길잡이 · 16개 응급 레드플래그 · 1분 문진표 (무료)
+
+### 매장·카페
+- [산지직통 0%](https://a01047442488-oss.github.io/korea-free-hub/sanjidirect/index.html): 수수료 0% 로컬 농수산물·반찬 직거래 (무료)
+- [포항·경주 로컬 무료 체험단](https://a01047442488-oss.github.io/korea-free-hub/localtrial/index.html): 포항·경주 로컬 체험단 0% 모집과 신청 관리 (무료)
+- [K-Bite Guide](https://a01047442488-oss.github.io/korea-free-hub/kcafe-recipes/): K-카페 주문 빌더(마초마린 최상단 고정)·편의점 꿀조합 8선·K-간식 레시피 (무료)
+- [AI 점원 스튜디오 (AI Clerk Studio)](https://a01047442488-oss.github.io/korea-free-hub/ai-clerk/): 6개 업종 × 대화 시나리오 20종 · 라이브 시뮬레이터 · ROI·구독 견적 (무료)
+- [보이스샵 빌더 (VoiceShop Builder)](https://a01047442488-oss.github.io/korea-free-hub/voice-shop-builder/): 말·글 한 줄 → 모바일 매장 웹앱 즉시 완성 · 독립 HTML (무료)
+- [로컬배송 AI 데스크 (LocalFlow Desk)](https://a01047442488-oss.github.io/korea-free-hub/local-logistics-ai/): 4개 업종 배송 예외 보드 · 응대 문구 자동 생성 · 기록부 CSV (무료)
+
+## 예시 입점작 (5)
+- 단골QR 카페매니저 (매장·카페): 테이블 QR로 단골 적립·쿠폰·재방문 관리 (정액 29,000원 예시) — 정식 입점 전 진열 예시
+- 공인중개사 특약마법사 (부동산·중개): 임대차·매매 특약사항 초안 정리 도구 (정액 39,000원 예시) — 정식 입점 전 진열 예시
+- 소상공인 견적·영수증 톡 (매장·카페): 견적서·영수증을 모바일에서 간단히 발송 (월 9,900원 예시) — 정식 입점 전 진열 예시
+- 예약·노쇼 방지 달력 (숙박·여행): 예약 현황과 노쇼 방지 알림을 한 화면에 (정액 49,000원 예시) — 정식 입점 전 진열 예시
+- 학원 출결·알림 미니웹 (교육·콘텐츠): 학원생 출결 체크와 학부모 알림 문구 (월 19,000원 예시) — 정식 입점 전 진열 예시
+
+## 주요 섹션
+- 웹앱 둘러보기: https://sangjun-park-psj.github.io/app-boutique/#catalog
+- 입점·웹앱 등록 센터: https://sangjun-park-psj.github.io/app-boutique/#register
+- 수수료·마진 시뮬레이터: https://sangjun-park-psj.github.io/app-boutique/#simulator
+- 오픈 로드맵: https://sangjun-park-psj.github.io/app-boutique/#roadmap
+- 입점 안내 FAQ: https://sangjun-park-psj.github.io/app-boutique/#faq
+- 다국어: https://sangjun-park-psj.github.io/app-boutique/?lang=en (12개 언어 지원)
+
+## 참고
+- 앱부티크는 1단계 오픈으로 결제 기능이 없으며, 입점 시안 접수와 수수료 비교를 제공합니다.
+- 가격·수수료·라이선스 표시는 참고용이며 실제 조건은 각 앱의 공식 안내를 확인하세요.
+- 모든 입력은 이용자의 브라우저에만 저장됩니다.
