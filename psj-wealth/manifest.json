@@ -1,0 +1,39 @@
+{
+  "name": "PSJ자산관리 (PSJ Wealth Management)",
+  "short_name": "PSJ자산관리",
+  "description": "6대 재무 자가진단, 3층 연금·부동산(주택연금·농지연금) 시뮬레이터, 투자성향, 복리·보수·리밸런싱, 재무 계산기, 인생 목표 저널, 7대 자격증 로드맵 — 무료 오프라인 교육·자가진단 PWA",
+  "lang": "ko",
+  "dir": "ltr",
+  "id": "./",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0B1220",
+  "theme_color": "#0B1220",
+  "categories": [
+    "finance",
+    "education",
+    "productivity"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
