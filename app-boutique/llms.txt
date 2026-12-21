@@ -1,10 +1,10 @@
-# 앱부티크 (App Boutique) — 통합 웹앱 부티크 v13
+# 앱부티크 (App Boutique) — 통합 웹앱 부티크 v13.3
 
-> 웹으로 열고, 손안에 설치하는 프리미엄 웹앱(PWA) 부티크 통합판입니다. 실제 라이브 웹앱 83종과 예시 입점작 5종, 총 88종을 큐레이션합니다. 모든 앱은 공식 라이브 주소로 연결됩니다.
+> 웹으로 열고, 손안에 설치하는 프리미엄 웹앱(PWA) 부티크 통합판입니다. 실제 라이브 웹앱 88종과 예시 입점작 5종, 총 93종을 큐레이션합니다. 모든 앱은 공식 라이브 주소로 연결됩니다.
 
 주소: https://sangjun-park-psj.github.io/app-boutique/
 
-## 실제 라이브 웹앱 (83)
+## 실제 라이브 웹앱 (88)
 
 ### 교육·콘텐츠
 - [브리핑타임즈 v2.2 (Briefing Times)](https://a01047442488-oss.github.io/korea-free-hub/briefing-times/) [상단 고정]: 1인 디지털 신문사 · 듣는 3분 뉴스 브리핑 방송국 PWA (무료)
@@ -24,6 +24,8 @@
 - [AI 커머스 입점 킷 (Agentic Commerce Kit)](https://a01047442488-oss.github.io/korea-free-hub/agentic-commerce-kit/): AI 쇼핑 입점 준비도 20항목 진단 · JSON-LD·llms.txt·상품 피드 (무료)
 - [단골메모리 AI](https://a01047442488-oss.github.io/korea-free-hub/customer-memory-ai/): 단골 고객 기억 카드 · 상담 메모 정리 · 개인화 안내 생성(로컬 저장) (무료)
 - [콜아틀리에 설계기 (Call Atelier Studio)](https://a01047442488-oss.github.io/korea-free-hub/agent-phone-desk/): 5업종 9단계 AI 전화 응대 · 예약 플로우 설계기 · 가상 통화 시뮬레이터 (무료)
+- [콜패스포트 (Call Passport)](https://a01047442488-oss.github.io/korea-free-hub/ai-call-ready/): AI 수신 준비 100점 진단 · 응대 표준표·JSON-LD·llms.txt · 8종 봇 통화 시뮬레이터 (무료)
+- [히트매치 (HitMatch) v1.0](https://a01047442488-oss.github.io/korea-free-hub/kbrand-export-ai/): K-브랜드 해외 인플루언서·공동구매 수출 매칭 AI 워크벤치 (무료)
 
 ### 부동산·중개
 - [필지가설계3D v5.0 (Pilji Sketch 3D)](https://a01047442488-oss.github.io/korea-free-hub/pilji-studio-3d/) [상단 고정]: 3단계 간편 입력·조례 자동 인식·토지이음 파서 · 360° 3D 가설계 · 10단계 공사비 견적기·견적서 감별기 (무료)
@@ -32,6 +34,7 @@
 - [휴먼사인 안심확인 (HumanSign Desk)](https://a01047442488-oss.github.io/korea-free-hub/human-verify-desk/): 고액 거래 전 위험도 점수 · 확인 질문 9문항 · 서명 기록서 (무료)
 - [임대차 프로 자문 (LeaseMaru AI)](https://a01047442488-oss.github.io/korea-free-hub/lease-advisor-ai/): 상가·오피스 임대차 포트폴리오 · 만기·리스크 자문(정보 정리) 시뮬레이터 (무료)
 - [임대안심 시뮬레이터 (AnsimRent Sim)](https://a01047442488-oss.github.io/korea-free-hub/rent-shield-ai/): 월세 보증·임대인 보호 조건 비교 · 리스크 조율 시뮬레이터 (무료)
+- [임장데스크 (ImjangDesk) v1.0](https://a01047442488-oss.github.io/korea-free-hub/agent-lead-reply/): 1인 공인중개사 원탭 승인 리드 응답·임장 예약 비서 · 법정 중개보수 참고 계산기 (무료)
 
 ### 무료 생활 플랫폼
 - [이웃마루 — 포항·경주 무료 직거래·동네생활](https://sangjun-park-psj.github.io/iutmaru/) [상단 고정]: v2.2 · 포항·경주 51개 읍·면·동 중고·무료나눔·동네생활 PWA (무료)
@@ -43,6 +46,7 @@
 - [바로숙박 0% — 수수료 없는 직거래 숙박](https://sangjun-park-psj.github.io/barosukbak/) [상단 고정]: 수수료 0% 직거래 숙박 PWA — 경주 보문채펜션 대표 추천 (무료 서비스)
 - [미식한바퀴 — 전국 맛집·핫플·명소 & 여행 코스](https://sangjun-park-psj.github.io/misik-hanbakwi/) [상단 고정]: v3.0 · 전국 7개 권역 32곳 맛집·핫플·명소 + 추천 여행 코스 7선 PWA (무료 서비스)
 - [K-Stay Travel](https://a01047442488-oss.github.io/korea-free-hub/kstay-travel/): 전국 7개 권역 명소 65곳·추천 코스 14개·교통 가이드(보문채펜션 최상단 고정) (무료)
+- [숙소톡방 (Sookso Talkbang) v1.0](https://a01047442488-oss.github.io/korea-free-hub/text-stay-book/): 문자 대화 숙소 예약 준비·무료취소 골든타임·가격 하락 추적 (무료)
 
 ### 창작·AI
 - [Sona (소나) — 실시간 동시통역](https://sangjun-park-psj.github.io/sona/) [상단 고정]: v2.0 정식 · 양방향 목소리 페르소나 실시간 동시통역 PWA (무료 통역)
@@ -116,6 +120,7 @@
 - [AI 점원 스튜디오 (AI Clerk Studio)](https://a01047442488-oss.github.io/korea-free-hub/ai-clerk/): 6개 업종 × 대화 시나리오 20종 · 라이브 시뮬레이터 · ROI·구독 견적 (무료)
 - [보이스샵 빌더 (VoiceShop Builder)](https://a01047442488-oss.github.io/korea-free-hub/voice-shop-builder/): 말·글 한 줄 → 모바일 매장 웹앱 즉시 완성 · 독립 HTML (무료)
 - [로컬배송 AI 데스크 (LocalFlow Desk)](https://a01047442488-oss.github.io/korea-free-hub/local-logistics-ai/): 4개 업종 배송 예외 보드 · 응대 문구 자동 생성 · 기록부 CSV (무료)
+- [한줄점장 (OneLine Store Manager) v1.0](https://a01047442488-oss.github.io/korea-free-hub/shop-one-chat/): 한 채팅방 통합 매장 운영 비서 · 서류 만료 레이더·5채널 공지·리뷰 3톤 답글 (무료)
 
 ## 예시 입점작 (5)
 - 단골QR 카페매니저 (매장·카페): 테이블 QR로 단골 적립·쿠폰·재방문 관리 (정액 29,000원 예시) — 정식 입점 전 진열 예시
