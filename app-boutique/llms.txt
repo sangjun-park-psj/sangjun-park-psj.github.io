@@ -1,10 +1,10 @@
-# 앱부티크 (App Boutique) — 통합 웹앱 부티크 v13.7
+# 앱부티크 (App Boutique) — 통합 웹앱 부티크 v13.8
 
-> 웹으로 열고, 손안에 설치하는 프리미엄 웹앱(PWA) 부티크 통합판입니다. 실제 라이브 웹앱 92종과 예시 입점작 5종, 총 97종을 큐레이션합니다. 모든 앱은 공식 라이브 주소로 연결됩니다.
+> 웹으로 열고, 손안에 설치하는 프리미엄 웹앱(PWA) 부티크 통합판입니다. 실제 라이브 웹앱 95종과 예시 입점작 5종, 총 100종을 큐레이션합니다. 모든 앱은 공식 라이브 주소로 연결됩니다.
 
 주소: https://sangjun-park-psj.github.io/app-boutique/
 
-## 실제 라이브 웹앱 (92)
+## 실제 라이브 웹앱 (95)
 
 ### 교육·콘텐츠
 - [브리핑타임즈 v2.2 (Briefing Times)](https://a01047442488-oss.github.io/korea-free-hub/briefing-times/) [상단 고정]: 1인 디지털 신문사 · 듣는 3분 뉴스 브리핑 방송국 PWA (무료)
@@ -28,6 +28,8 @@
 - [히트매치 (HitMatch) v1.0](https://a01047442488-oss.github.io/korea-free-hub/kbrand-export-ai/): K-브랜드 해외 인플루언서·공동구매 수출 매칭 AI 워크벤치 (무료)
 - [팀지도 (TeamJido)](https://a01047442488-oss.github.io/korea-free-hub/ai-team-builder/): 1인 사업자 AI 직원 조직도·승인 규칙 빌더 — 업종 프리셋 6종·4단계 승인 게이트·체크인 시뮬레이터·규정 팩 (무료)
 - [추천나침반 (Rec Compass) v1.0](https://a01047442488-oss.github.io/korea-free-hub/geo-rec-compass/): AI 검색(GEO) 추천 진단·수정 비서 — 10대 AI 엔진 매트릭스·질문 팩 20개·답변 정밀 분석·즉시 수정 팩 6종·HTML/글 0~100점 자가 진단 (무료)
+- [제안아틀리에 (Proposal Atelier) v1.0](https://a01047442488-oss.github.io/korea-free-hub/proposal-atelier/): AI 특화·공모 기획 워크벤치 — 과제 매칭 6×6·자격 점검 15항목·PSST 5단 빌더·예산·간트·.ics·모의 심사 Q&A 15선·과장 표현 스캐너 (무료)
+- [카트브릿지 (CartBridge) v1.0](https://a01047442488-oss.github.io/korea-free-hub/cart-bridge/): UCP·ACP·PAP 대화형 커머스 설계기 — 규격 파일 자동 생성·2단계 사람 승인 주문 시뮬레이터·수수료 절감 시뮬레이션 (무료)
 
 ### 부동산·중개
 - [필지가설계3D v5.0 (Pilji Sketch 3D)](https://a01047442488-oss.github.io/korea-free-hub/pilji-studio-3d/) [상단 고정]: 3단계 간편 입력·조례 자동 인식·토지이음 파서 · 360° 3D 가설계 · 10단계 공사비 견적기·견적서 감별기 (무료)
@@ -116,6 +118,7 @@
 - [손끝웰니스 (HandWell Care)](https://a01047442488-oss.github.io/korea-free-hub/hand-wellness-guide/): 16포인트 SVG 손 지도 · 일반 손 케어 · 비의료 웰니스 루틴 (무료)
 - [진료첫단추 (GwaGuide KR)](https://a01047442488-oss.github.io/korea-free-hub/health-info-guide/): 10부위·60증상 진료과 길잡이 · 16개 응급 레드플래그 · 1분 문진표 (무료)
 - [혼피티 (HonPT) v1.0](https://a01047442488-oss.github.io/korea-free-hub/hon-pt/): 1인 PT 운동 코칭·루틴·기록 웹앱 — AI 맞춤 루틴·운동 도감 37종·음성 코칭·휴식 타이머·1RM·근육 회복 히트맵·TDEE·탄단지 계산기 (무료)
+- [행운서랍 (Lucky Drawer) v1.0](https://a01047442488-oss.github.io/korea-free-hub/lucky-drawer/): 합법 경품·이벤트 관리 & 사기 감별 — 가성비 이벤트 보드·댓글 초안 3안·응모 장부 D-Day·제세공과금 22% 계산기·스미싱 감별 (무료)
 
 ### 매장·카페
 - [산지직통 0%](https://a01047442488-oss.github.io/korea-free-hub/sanjidirect/index.html): 수수료 0% 로컬 농수산물·반찬 직거래 (무료)
