@@ -1,10 +1,29 @@
-# 앱부티크 (App Boutique) — 통합 웹앱 부티크 v13.12
+# 앱부티크 (App Boutique) — 통합 웹앱 부티크 v13.13
 
 > 웹으로 열고, 손안에 설치하는 프리미엄 웹앱(PWA) 부티크 통합판입니다. 실제 라이브 웹앱 104종과 예시 입점작 5종, 총 109종을 큐레이션합니다. 모든 앱은 공식 라이브 주소로 연결됩니다.
 
 주소: https://sangjun-park-psj.github.io/app-boutique/
 
 ## 실제 라이브 웹앱 (104)
+
+### 경매꾼
+- [경매노다지 (Auction Nodaji)](https://sangjun-park-psj.github.io/auction-nodaji/) [상단 고정]: 경매 물건 종합 기회 점수 레이더·공장 지붕 태양광·국토·개발 10·20년 시나리오·산지·농지·주택연금·권리 안전마진·메가프로젝트 레버리지·내장 3D 매스 (무료)
+- [월천메이커 (Rent10M Maker)](https://sangjun-park-psj.github.io/rent10m-maker/) [상단 고정]: 경매 낙찰 × 월세 레버리지 · ROE 30%+ 판별 · 무피/풀피 · 3대 명의 비교 · 월 순수익 1,000만 원 로드맵 (무료)
+- [필지가설계3D v5.0 (Pilji Sketch 3D)](https://a01047442488-oss.github.io/korea-free-hub/pilji-studio-3d/) [상단 고정]: 3단계 간편 입력·조례 자동 인식·토지이음 파서 · 360° 3D 가설계 · 10단계 공사비 견적기·견적서 감별기 (무료)
+- [상권해독 (TradeDecode) v2.0 · 전국판](https://a01047442488-oss.github.io/korea-free-hub/trade-decode/): 전국 256개 시·군·구 상권 입지 해독 — 산식 공개 종합 입지 지수·업종 적합도·손익분기 시뮬레이터·10항목 생활 선호도·3곳 비교·A4 리포트 (무료)
+- [시드머니 점프 (SeedMoney Jump) v1.0](https://a01047442488-oss.github.io/korea-free-hub/seedmoney-jump/): 1,000만 → 2,000만 → 4,000만 종잣돈 성장 로드맵 · 복리 회전율×순마진 역산기 · 1/3 분할 집행 안전 플래너 · 2026~2027 지원금 매칭 · 손실 한도 방어 · 사기 미끼 9종 체크 · 매주 월·목 08:00 자동 갱신 (무료)
+- [경매 환골탈태 (Auction Rebirth) v1.0](https://a01047442488-oss.github.io/korea-free-hub/auction-rebirth/): 저가 낙찰 → 용도변경·리모델링 → 재조달 → 매각 시뮬레이터 · 원스톱 자금·공사·수익 계산기 · 자금조달 5구조 비교 · 용도변경·공사비 가이드 · CSV 분석기 · 스트레스 테스트 · A4 브리프 · 매주 월·목 08:00 자동 갱신 (무료)
+- [더현장 옥션](https://sangjun-park-psj.github.io/thehyunjang-auction/auction.html): 전국 17개 시·도 법원경매 물건 무료 열람 (무료)
+- [더현장 경매임장센터](https://sangjun-park-psj.github.io/thehyunjang-auction/): 경매 임장대행 · 법원 경매 입찰대리 (포항·경주·대구경북) (현장 임장 15만 원~)
+- [옥션키 AUCTIONKEY](https://sangjun-park-psj.github.io/auctionkey/): 법원경매 대리입찰·임장 원스톱 (공인중개사 파트너) (121,000~449,000원)
+- [공실 상가 재생 프로젝트 (Vacancy Regen Studio) v1.0](https://a01047442488-oss.github.io/korea-free-hub/gongsil-regen/): 공실 상가를 알짜 프로젝트로 · 일반 중개·경매 매물 통합 입력 · 업종 8종 수지 비교 · 월 20% 수익률 역산기 · 8가지 자금·딜 구조 · 공실 방치 손실(NPV) · 공모 제안서 100점 자가점검 (무료)
+- [PM 연금술사 (PM Alchemist) v1.0](https://a01047442488-oss.github.io/korea-free-hub/pm-alchemist/): 부동산 개발 PM·PF 타당성 워크벤치 · 2026 PF 자기자본 규제 판정기 · 브릿지론→본PF 월별 현금흐름 & S-커브 · 연 30%+ 5레버 역산기 · 분양 vs 장기임대 비교 · 4×5 스트레스 히트맵 · PM 수수료·워터폴 · 대주 심사 IM 요약서 (무료)
+- [부동산 시세 예보 (SiseForecast) v1.0](https://a01047442488-oss.github.io/korea-free-hub/estate-outlook/): 10대 변수 3시나리오 부동산 시세 전망 — 전국 17개 시·도 252개 시·군·구·변수 가중치·경매 낙찰가 1·3·5·10년 장기 시뮬레이터·A4 고객 브리핑 리포트 (무료)
+
+### 공공입찰
+- [공공입찰 추천 투찰금액](https://sangjun-park-psj.github.io/daedong-g2b/g2b-bid.html): 전국 공고 추천 투찰금액 (인증 필요) (무료 (인증 필요))
+- [아파트 입찰 추천 투찰금액](https://sangjun-park-psj.github.io/daedong-g2b/apt-bid.html): 아파트 입찰 추천 투찰금액 (인증 필요) (무료 (인증 필요))
+- [구매 입찰 추천 투찰금액](https://sangjun-park-psj.github.io/daedong-g2b/purchase-bid.html): 대구·경북 물품 공고 추천 투찰금액 (인증 필요) (무료 (인증 필요))
 
 ### 교육·콘텐츠
 - [브리핑타임즈 v2.2 (Briefing Times)](https://a01047442488-oss.github.io/korea-free-hub/briefing-times/) [상단 고정]: 1인 디지털 신문사 · 듣는 3분 뉴스 브리핑 방송국 PWA (무료)
@@ -32,17 +51,12 @@
 - [카트브릿지 (CartBridge) v1.0](https://a01047442488-oss.github.io/korea-free-hub/cart-bridge/): UCP·ACP·PAP 대화형 커머스 설계기 — 규격 파일 자동 생성·2단계 사람 승인 주문 시뮬레이터·수수료 절감 시뮬레이션 (무료)
 
 ### 부동산·중개
-- [공실 상가 재생 프로젝트 (Vacancy Regen Studio) v1.0](https://a01047442488-oss.github.io/korea-free-hub/gongsil-regen/): 공실 상가를 알짜 프로젝트로 · 일반 중개·경매 매물 통합 입력 · 업종 8종 수지 비교 · 월 20% 수익률 역산기 · 8가지 자금·딜 구조 · 공실 방치 손실(NPV) · 공모 제안서 100점 자가점검 (무료)
-- [PM 연금술사 (PM Alchemist) v1.0](https://a01047442488-oss.github.io/korea-free-hub/pm-alchemist/): 부동산 개발 PM·PF 타당성 워크벤치 · 2026 PF 자기자본 규제 판정기 · 브릿지론→본PF 월별 현금흐름 & S-커브 · 연 30%+ 5레버 역산기 · 분양 vs 장기임대 비교 · 4×5 스트레스 히트맵 · PM 수수료·워터폴 · 대주 심사 IM 요약서 (무료)
-- [필지가설계3D v5.0 (Pilji Sketch 3D)](https://a01047442488-oss.github.io/korea-free-hub/pilji-studio-3d/) [상단 고정]: 3단계 간편 입력·조례 자동 인식·토지이음 파서 · 360° 3D 가설계 · 10단계 공사비 견적기·견적서 감별기 (무료)
 - [청약·전세안심 레이더](https://a01047442488-oss.github.io/korea-free-hub/safehome/index.html): 전세 안전 체크리스트·전세가율 계산기 (무료)
 - [AI 행정데스크 (AI BizDesk)](https://a01047442488-oss.github.io/korea-free-hub/ai-bizdesk/): 카톡식 행정 비서 10주제 · 문서 생성기 4종 · 세무·행정 D-Day 15건 (무료)
 - [휴먼사인 안심확인 (HumanSign Desk)](https://a01047442488-oss.github.io/korea-free-hub/human-verify-desk/): 고액 거래 전 위험도 점수 · 확인 질문 9문항 · 서명 기록서 (무료)
 - [임대차 프로 자문 (LeaseMaru AI)](https://a01047442488-oss.github.io/korea-free-hub/lease-advisor-ai/): 상가·오피스 임대차 포트폴리오 · 만기·리스크 자문(정보 정리) 시뮬레이터 (무료)
 - [임대안심 시뮬레이터 (AnsimRent Sim)](https://a01047442488-oss.github.io/korea-free-hub/rent-shield-ai/): 월세 보증·임대인 보호 조건 비교 · 리스크 조율 시뮬레이터 (무료)
 - [실무중개일번지 (Silmu Broker 1) v2.0](https://a01047442488-oss.github.io/korea-free-hub/agent-lead-reply/): 공인중개사 실무 12개 모듈 올인원 — 매물장 8종·고객 CRM·자동 매칭·원탭 승인 응대·임장 브리핑·공적장부 5종·전세사기 위험 계산기·계약 룸·계산기·별지 제20호 가이드·전자명함·콜 로그 (무료)
-- [부동산 시세 예보 (SiseForecast) v1.0](https://a01047442488-oss.github.io/korea-free-hub/estate-outlook/): 10대 변수 3시나리오 부동산 시세 전망 — 전국 17개 시·도 252개 시·군·구·변수 가중치·경매 낙찰가 1·3·5·10년 장기 시뮬레이터·A4 고객 브리핑 리포트 (무료)
-- [상권해독 (TradeDecode) v2.0 · 전국판](https://a01047442488-oss.github.io/korea-free-hub/trade-decode/): 전국 256개 시·군·구 상권 입지 해독 — 산식 공개 종합 입지 지수·업종 적합도·손익분기 시뮬레이터·10항목 생활 선호도·3곳 비교·A4 리포트 (무료)
 
 ### 업무·사업
 - [소기업총무실 (SMB Office Hub) v1.0](https://a01047442488-oss.github.io/korea-free-hub/smb-office-hub/): 소기업 인사·급여·세무·경비업 행정 올인원 — 4대보험/급여/퇴직금 계산기·경찰서 배치신고 D-7·법인카드 CSV 분류·A4 문서 양식 10종 (무료)
@@ -52,6 +66,10 @@
 - [대한민국 무료 플랫폼 허브](https://sangjun-park-psj.github.io/korea-free-hub/): 수수료 0원 생활 무료 앱 한곳에 — 슈퍼앱 포털 PWA (무료)
 - [지원금레이더 — 정부·소상공인 지원사업 매칭](https://sangjun-park-psj.github.io/grants-radar/): v2.0 · 조건 맞춤 지원사업 즉시 매칭 · D-day 정렬 PWA (무료)
 - [안심메디 24 — 야간·휴일 병원·약국 안내](https://sangjun-park-psj.github.io/ansim-medi/): v2.0 · 야간·휴일 병원·약국 찾기 PWA (무료)
+- [숨은 정부지원금 찾기 (더현장)](https://sangjun-park-psj.github.io/thehyunjang-auction/grants.html): 정부지원금·보조금 검색 (인증 필요) (무료 (인증 필요))
+- [숨은혜택 찾기 (더현장)](https://sangjun-park-psj.github.io/thehyunjang-auction/benefits.html): 숨은 혜택·감면 검색 (인증 필요) (무료 (인증 필요))
+- [숨은 정부지원금 찾기 (대동기업)](https://sangjun-park-psj.github.io/daedong-g2b/grants.html): 정부지원금·보조금 검색 (인증 필요) (무료 (인증 필요))
+- [숨은혜택 찾기 (대동기업)](https://sangjun-park-psj.github.io/daedong-g2b/benefits.html): 숨은 혜택·감면 검색 (인증 필요) (무료 (인증 필요))
 
 ### 숙박·여행
 - [바로숙박 0% — 수수료 없는 직거래 숙박](https://sangjun-park-psj.github.io/barosukbak/) [상단 고정]: 수수료 0% 직거래 숙박 PWA — 경주 보문채펜션 대표 추천 (무료 서비스)
@@ -69,26 +87,11 @@
 - [마초마린 선장 냥이 스티커팩 24종](https://sangjun-park-psj.github.io/macho-sticker/): 마초마린카페 무료 스티커팩 (무료)
 
 ### 주력·신사업
-- [더현장 경매임장센터](https://sangjun-park-psj.github.io/thehyunjang-auction/): 경매 임장대행 · 법원 경매 입찰대리 (포항·경주·대구경북) (현장 임장 15만 원~)
 - [(주)대동기업 공공입찰연구소](https://sangjun-park-psj.github.io/daedong-g2b/): 나라장터 입찰 첫 세팅 0원 · 낙찰 시 성공보수 200만 원 (낙찰 시 성공보수 200만 원)
-- [옥션키 AUCTIONKEY](https://sangjun-park-psj.github.io/auctionkey/): 법원경매 대리입찰·임장 원스톱 (공인중개사 파트너) (121,000~449,000원)
 - [내편중개 (BuySide Korea)](https://sangjun-park-psj.github.io/naepyeon/): 매수인 편 정액 중개 — 49만·149만 원 (정액 49만·149만 원)
 - [내편중개 거래 진행 트래커 (고객용 예시)](https://sangjun-park-psj.github.io/naepyeon/tracker.html): 매수 진행 단계를 고객이 확인하는 트래커 예시 (무료)
 - [만능중개사](https://sangjun-park-psj.github.io/mannung-broker/): 공인중개사 유료회원 플랫폼 — 계약 특약·임장진단·매물홍보 (1기 무료 베타)
 - [마케팅 30단계 전자책·30강](https://sangjun-park-psj.github.io/marketing-30/): 『광고비 0원으로 내 사업 살리는 실전 마케팅 30단계』 (정액 29,000원~)
-
-### 경매·입찰
-- [경매 환골탈태 (Auction Rebirth) v1.0](https://a01047442488-oss.github.io/korea-free-hub/auction-rebirth/): 저가 낙찰 → 용도변경·리모델링 → 재조달 → 매각 시뮬레이터 · 원스톱 자금·공사·수익 계산기 · 자금조달 5구조 비교 · 용도변경·공사비 가이드 · CSV 분석기 · 스트레스 테스트 · A4 브리프 · 매주 월·목 08:00 자동 갱신 (무료)
-- [월천메이커 (Rent10M Maker)](https://sangjun-park-psj.github.io/rent10m-maker/) [상단 고정]: 경매 낙찰 × 월세 레버리지 · ROE 30%+ 판별 · 무피/풀피 · 3대 명의 비교 · 월 순수익 1,000만 원 로드맵 (무료)
-- [경매노다지 (Auction Nodaji)](https://sangjun-park-psj.github.io/auction-nodaji/) [상단 고정]: 경매 물건 종합 기회 점수 레이더·공장 지붕 태양광·국토·개발 10·20년 시나리오·산지·농지·주택연금·권리 안전마진·메가프로젝트 레버리지·내장 3D 매스 (무료)
-- [더현장 옥션](https://sangjun-park-psj.github.io/thehyunjang-auction/auction.html): 전국 17개 시·도 법원경매 물건 무료 열람 (무료)
-- [숨은 정부지원금 찾기 (더현장)](https://sangjun-park-psj.github.io/thehyunjang-auction/grants.html): 정부지원금·보조금 검색 (인증 필요) (무료 (인증 필요))
-- [숨은혜택 찾기 (더현장)](https://sangjun-park-psj.github.io/thehyunjang-auction/benefits.html): 숨은 혜택·감면 검색 (인증 필요) (무료 (인증 필요))
-- [공공입찰 추천 투찰금액](https://sangjun-park-psj.github.io/daedong-g2b/g2b-bid.html): 전국 공고 추천 투찰금액 (인증 필요) (무료 (인증 필요))
-- [아파트 입찰 추천 투찰금액](https://sangjun-park-psj.github.io/daedong-g2b/apt-bid.html): 아파트 입찰 추천 투찰금액 (인증 필요) (무료 (인증 필요))
-- [구매 입찰 추천 투찰금액](https://sangjun-park-psj.github.io/daedong-g2b/purchase-bid.html): 대구·경북 물품 공고 추천 투찰금액 (인증 필요) (무료 (인증 필요))
-- [숨은 정부지원금 찾기 (대동기업)](https://sangjun-park-psj.github.io/daedong-g2b/grants.html): 정부지원금·보조금 검색 (인증 필요) (무료 (인증 필요))
-- [숨은혜택 찾기 (대동기업)](https://sangjun-park-psj.github.io/daedong-g2b/benefits.html): 숨은 혜택·감면 검색 (인증 필요) (무료 (인증 필요))
 
 ### 디지털 1~8탄
 - [1탄 · 디지털 세팅 대행](https://sangjun-park-psj.github.io/ai-studio/): 홈페이지·쇼츠·검색노출 48시간 세팅 (오픈 베타 무료)
@@ -107,7 +110,6 @@
 - [개인정보 처리 안내 (더현장)](https://sangjun-park-psj.github.io/thehyunjang-auction/privacy.html): 더현장 경매임장센터 개인정보 처리방침 (무료)
 
 ### 알뜰·절약
-- [시드머니 점프 (SeedMoney Jump) v1.0](https://a01047442488-oss.github.io/korea-free-hub/seedmoney-jump/): 1,000만 → 2,000만 → 4,000만 종잣돈 성장 로드맵 · 복리 회전율×순마진 역산기 · 1/3 분할 집행 안전 플래너 · 2026~2027 지원금 매칭 · 손실 한도 방어 · 사기 미끼 9종 체크 · 매주 월·목 08:00 자동 갱신 (무료)
 - [PSJ자산관리 (PSJ Wealth Management)](https://sangjun-park-psj.github.io/psj-wealth/) [상단 고정]: 6대 재무 자가진단·3층 연금·부동산(주택연금·농지연금) 시뮬레이터·투자성향·복리·보수·리밸런싱·인생 목표 저널·7대 자격증 로드맵 PWA (무료)
 - [알뜰체크](https://a01047442488-oss.github.io/korea-free-hub/pricewatch/index.html): 최저가 비교·가격 추이·단위가격 계산 (무료)
 - [자산아틀리에 (Asset Atelier)](https://a01047442488-oss.github.io/korea-free-hub/asset-atelier/): 6대 재무영역 100점 자가진단 · 3층 연금 · 인생 목표 · 7대 자격증 (무료)
