@@ -1,10 +1,10 @@
 # 앱부티크 (App Boutique) — 통합 웹앱 부티크 v13
 
-> 웹으로 열고, 손안에 설치하는 프리미엄 웹앱(PWA) 부티크 통합판입니다. 실제 라이브 웹앱 82종과 예시 입점작 5종, 총 87종을 큐레이션합니다. 모든 앱은 공식 라이브 주소로 연결됩니다.
+> 웹으로 열고, 손안에 설치하는 프리미엄 웹앱(PWA) 부티크 통합판입니다. 실제 라이브 웹앱 83종과 예시 입점작 5종, 총 88종을 큐레이션합니다. 모든 앱은 공식 라이브 주소로 연결됩니다.
 
 주소: https://sangjun-park-psj.github.io/app-boutique/
 
-## 실제 라이브 웹앱 (82)
+## 실제 라이브 웹앱 (83)
 
 ### 교육·콘텐츠
 - [브리핑타임즈 v2.2 (Briefing Times)](https://a01047442488-oss.github.io/korea-free-hub/briefing-times/) [상단 고정]: 1인 디지털 신문사 · 듣는 3분 뉴스 브리핑 방송국 PWA (무료)
@@ -89,6 +89,7 @@
 - [개인정보 처리 안내 (더현장)](https://sangjun-park-psj.github.io/thehyunjang-auction/privacy.html): 더현장 경매임장센터 개인정보 처리방침 (무료)
 
 ### 알뜰·절약
+- [PSJ자산관리 (PSJ Wealth Management)](https://sangjun-park-psj.github.io/psj-wealth/) [상단 고정]: 6대 재무 자가진단·3층 연금·부동산(주택연금·농지연금) 시뮬레이터·투자성향·복리·보수·리밸런싱·인생 목표 저널·7대 자격증 로드맵 PWA (무료)
 - [알뜰체크](https://a01047442488-oss.github.io/korea-free-hub/pricewatch/index.html): 최저가 비교·가격 추이·단위가격 계산 (무료)
 - [자산아틀리에 (Asset Atelier)](https://a01047442488-oss.github.io/korea-free-hub/asset-atelier/): 6대 재무영역 100점 자가진단 · 3층 연금 · 인생 목표 · 7대 자격증 (무료)
 - [보장돋보기 (CoverLoupe)](https://a01047442488-oss.github.io/korea-free-hub/insurance-check-pro/): 보험 보장 중복·누락 셀프 점검 · 상담 질문 체크리스트 (무료)
