@@ -1,10 +1,10 @@
-# 앱부티크 (App Boutique) — 통합 웹앱 부티크 v13.8
+# 앱부티크 (App Boutique) — 통합 웹앱 부티크 v13.9
 
-> 웹으로 열고, 손안에 설치하는 프리미엄 웹앱(PWA) 부티크 통합판입니다. 실제 라이브 웹앱 95종과 예시 입점작 5종, 총 100종을 큐레이션합니다. 모든 앱은 공식 라이브 주소로 연결됩니다.
+> 웹으로 열고, 손안에 설치하는 프리미엄 웹앱(PWA) 부티크 통합판입니다. 실제 라이브 웹앱 98종과 예시 입점작 5종, 총 103종을 큐레이션합니다. 모든 앱은 공식 라이브 주소로 연결됩니다.
 
 주소: https://sangjun-park-psj.github.io/app-boutique/
 
-## 실제 라이브 웹앱 (95)
+## 실제 라이브 웹앱 (98)
 
 ### 교육·콘텐츠
 - [브리핑타임즈 v2.2 (Briefing Times)](https://a01047442488-oss.github.io/korea-free-hub/briefing-times/) [상단 고정]: 1인 디지털 신문사 · 듣는 3분 뉴스 브리핑 방송국 PWA (무료)
@@ -39,6 +39,11 @@
 - [임대차 프로 자문 (LeaseMaru AI)](https://a01047442488-oss.github.io/korea-free-hub/lease-advisor-ai/): 상가·오피스 임대차 포트폴리오 · 만기·리스크 자문(정보 정리) 시뮬레이터 (무료)
 - [임대안심 시뮬레이터 (AnsimRent Sim)](https://a01047442488-oss.github.io/korea-free-hub/rent-shield-ai/): 월세 보증·임대인 보호 조건 비교 · 리스크 조율 시뮬레이터 (무료)
 - [실무중개일번지 (Silmu Broker 1) v2.0](https://a01047442488-oss.github.io/korea-free-hub/agent-lead-reply/): 공인중개사 실무 12개 모듈 올인원 — 매물장 8종·고객 CRM·자동 매칭·원탭 승인 응대·임장 브리핑·공적장부 5종·전세사기 위험 계산기·계약 룸·계산기·별지 제20호 가이드·전자명함·콜 로그 (무료)
+- [부동산 시세 예보 (SiseForecast) v1.0](https://a01047442488-oss.github.io/korea-free-hub/estate-outlook/): 10대 변수 3시나리오 부동산 시세 전망 — 전국 17개 시·도 252개 시·군·구·변수 가중치·경매 낙찰가 1·3·5·10년 장기 시뮬레이터·A4 고객 브리핑 리포트 (무료)
+- [상권해독 (TradeDecode) v2.0 · 전국판](https://a01047442488-oss.github.io/korea-free-hub/trade-decode/): 전국 256개 시·군·구 상권 입지 해독 — 산식 공개 종합 입지 지수·업종 적합도·손익분기 시뮬레이터·10항목 생활 선호도·3곳 비교·A4 리포트 (무료)
+
+### 업무·사업
+- [소기업총무실 (SMB Office Hub) v1.0](https://a01047442488-oss.github.io/korea-free-hub/smb-office-hub/): 소기업 인사·급여·세무·경비업 행정 올인원 — 4대보험/급여/퇴직금 계산기·경찰서 배치신고 D-7·법인카드 CSV 분류·A4 문서 양식 10종 (무료)
 
 ### 무료 생활 플랫폼
 - [이웃마루 — 포항·경주 무료 직거래·동네생활](https://sangjun-park-psj.github.io/iutmaru/) [상단 고정]: v2.2 · 포항·경주 51개 읍·면·동 중고·무료나눔·동네생활 PWA (무료)
