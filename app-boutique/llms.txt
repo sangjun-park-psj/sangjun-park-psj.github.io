@@ -1,10 +1,10 @@
-# 앱부티크 (App Boutique) — 통합 웹앱 부티크 v13.4
+# 앱부티크 (App Boutique) — 통합 웹앱 부티크 v13.5
 
-> 웹으로 열고, 손안에 설치하는 프리미엄 웹앱(PWA) 부티크 통합판입니다. 실제 라이브 웹앱 88종과 예시 입점작 5종, 총 93종을 큐레이션합니다. 모든 앱은 공식 라이브 주소로 연결됩니다.
+> 웹으로 열고, 손안에 설치하는 프리미엄 웹앱(PWA) 부티크 통합판입니다. 실제 라이브 웹앱 90종과 예시 입점작 5종, 총 95종을 큐레이션합니다. 모든 앱은 공식 라이브 주소로 연결됩니다.
 
 주소: https://sangjun-park-psj.github.io/app-boutique/
 
-## 실제 라이브 웹앱 (88)
+## 실제 라이브 웹앱 (90)
 
 ### 교육·콘텐츠
 - [브리핑타임즈 v2.2 (Briefing Times)](https://a01047442488-oss.github.io/korea-free-hub/briefing-times/) [상단 고정]: 1인 디지털 신문사 · 듣는 3분 뉴스 브리핑 방송국 PWA (무료)
@@ -26,6 +26,7 @@
 - [콜아틀리에 설계기 (Call Atelier Studio)](https://a01047442488-oss.github.io/korea-free-hub/agent-phone-desk/): 5업종 9단계 AI 전화 응대 · 예약 플로우 설계기 · 가상 통화 시뮬레이터 (무료)
 - [콜패스포트 (Call Passport)](https://a01047442488-oss.github.io/korea-free-hub/ai-call-ready/): AI 수신 준비 100점 진단 · 응대 표준표·JSON-LD·llms.txt · 8종 봇 통화 시뮬레이터 (무료)
 - [히트매치 (HitMatch) v1.0](https://a01047442488-oss.github.io/korea-free-hub/kbrand-export-ai/): K-브랜드 해외 인플루언서·공동구매 수출 매칭 AI 워크벤치 (무료)
+- [팀지도 (TeamJido)](https://a01047442488-oss.github.io/korea-free-hub/ai-team-builder/): 1인 사업자 AI 직원 조직도·승인 규칙 빌더 — 업종 프리셋 6종·4단계 승인 게이트·체크인 시뮬레이터·규정 팩 (무료)
 
 ### 부동산·중개
 - [필지가설계3D v5.0 (Pilji Sketch 3D)](https://a01047442488-oss.github.io/korea-free-hub/pilji-studio-3d/) [상단 고정]: 3단계 간편 입력·조례 자동 인식·토지이음 파서 · 360° 3D 가설계 · 10단계 공사비 견적기·견적서 감별기 (무료)
@@ -34,7 +35,7 @@
 - [휴먼사인 안심확인 (HumanSign Desk)](https://a01047442488-oss.github.io/korea-free-hub/human-verify-desk/): 고액 거래 전 위험도 점수 · 확인 질문 9문항 · 서명 기록서 (무료)
 - [임대차 프로 자문 (LeaseMaru AI)](https://a01047442488-oss.github.io/korea-free-hub/lease-advisor-ai/): 상가·오피스 임대차 포트폴리오 · 만기·리스크 자문(정보 정리) 시뮬레이터 (무료)
 - [임대안심 시뮬레이터 (AnsimRent Sim)](https://a01047442488-oss.github.io/korea-free-hub/rent-shield-ai/): 월세 보증·임대인 보호 조건 비교 · 리스크 조율 시뮬레이터 (무료)
-- [임장데스크 (ImjangDesk) v1.0](https://a01047442488-oss.github.io/korea-free-hub/agent-lead-reply/): 1인 공인중개사 원탭 승인 리드 응답·임장 예약 비서 · 법정 중개보수 참고 계산기 (무료)
+- [실무중개일번지 (Silmu Broker 1) v2.0](https://a01047442488-oss.github.io/korea-free-hub/agent-lead-reply/): 공인중개사 실무 12개 모듈 올인원 — 매물장 8종·고객 CRM·자동 매칭·원탭 승인 응대·임장 브리핑·공적장부 5종·전세사기 위험 계산기·계약 룸·계산기·별지 제20호 가이드·전자명함·콜 로그 (무료)
 
 ### 무료 생활 플랫폼
 - [이웃마루 — 포항·경주 무료 직거래·동네생활](https://sangjun-park-psj.github.io/iutmaru/) [상단 고정]: v2.2 · 포항·경주 51개 읍·면·동 중고·무료나눔·동네생활 PWA (무료)
@@ -98,6 +99,7 @@
 - [자산아틀리에 (Asset Atelier)](https://a01047442488-oss.github.io/korea-free-hub/asset-atelier/): 6대 재무영역 100점 자가진단 · 3층 연금 · 인생 목표 · 7대 자격증 (무료)
 - [보장돋보기 (CoverLoupe)](https://a01047442488-oss.github.io/korea-free-hub/insurance-check-pro/): 보험 보장 중복·누락 셀프 점검 · 상담 질문 체크리스트 (무료)
 - [투자결 랩 (InvestGyeol Lab)](https://a01047442488-oss.github.io/korea-free-hub/invest-edu-lab/): 복리·분산투자·변동성 학습 시뮬레이터 · 투자 원칙 노트 (무료)
+- [빌튠 (BillTune) · 고정비 정비소](https://a01047442488-oss.github.io/korea-free-hub/telecom-save-ai/): 휴대폰·인터넷TV·렌탈·구독 4대 고정비 점검 — 절감 시뮬레이션·약정 만료 D-Day 레이더·상담 스크립트 (무료)
 
 ### 동네·생활
 - [주차콕](https://a01047442488-oss.github.io/korea-free-hub/freepark/index.html): 전국 무료·공영주차장·개방 화장실 안내 (무료)
