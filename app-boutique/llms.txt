@@ -1,10 +1,10 @@
-# 앱부티크 (App Boutique) — 통합 웹앱 부티크 v13.11
+# 앱부티크 (App Boutique) — 통합 웹앱 부티크 v13.12
 
-> 웹으로 열고, 손안에 설치하는 프리미엄 웹앱(PWA) 부티크 통합판입니다. 실제 라이브 웹앱 100종과 예시 입점작 5종, 총 105종을 큐레이션합니다. 모든 앱은 공식 라이브 주소로 연결됩니다.
+> 웹으로 열고, 손안에 설치하는 프리미엄 웹앱(PWA) 부티크 통합판입니다. 실제 라이브 웹앱 104종과 예시 입점작 5종, 총 109종을 큐레이션합니다. 모든 앱은 공식 라이브 주소로 연결됩니다.
 
 주소: https://sangjun-park-psj.github.io/app-boutique/
 
-## 실제 라이브 웹앱 (100)
+## 실제 라이브 웹앱 (104)
 
 ### 교육·콘텐츠
 - [브리핑타임즈 v2.2 (Briefing Times)](https://a01047442488-oss.github.io/korea-free-hub/briefing-times/) [상단 고정]: 1인 디지털 신문사 · 듣는 3분 뉴스 브리핑 방송국 PWA (무료)
@@ -32,6 +32,8 @@
 - [카트브릿지 (CartBridge) v1.0](https://a01047442488-oss.github.io/korea-free-hub/cart-bridge/): UCP·ACP·PAP 대화형 커머스 설계기 — 규격 파일 자동 생성·2단계 사람 승인 주문 시뮬레이터·수수료 절감 시뮬레이션 (무료)
 
 ### 부동산·중개
+- [공실 상가 재생 프로젝트 (Vacancy Regen Studio) v1.0](https://a01047442488-oss.github.io/korea-free-hub/gongsil-regen/): 공실 상가를 알짜 프로젝트로 · 일반 중개·경매 매물 통합 입력 · 업종 8종 수지 비교 · 월 20% 수익률 역산기 · 8가지 자금·딜 구조 · 공실 방치 손실(NPV) · 공모 제안서 100점 자가점검 (무료)
+- [PM 연금술사 (PM Alchemist) v1.0](https://a01047442488-oss.github.io/korea-free-hub/pm-alchemist/): 부동산 개발 PM·PF 타당성 워크벤치 · 2026 PF 자기자본 규제 판정기 · 브릿지론→본PF 월별 현금흐름 & S-커브 · 연 30%+ 5레버 역산기 · 분양 vs 장기임대 비교 · 4×5 스트레스 히트맵 · PM 수수료·워터폴 · 대주 심사 IM 요약서 (무료)
 - [필지가설계3D v5.0 (Pilji Sketch 3D)](https://a01047442488-oss.github.io/korea-free-hub/pilji-studio-3d/) [상단 고정]: 3단계 간편 입력·조례 자동 인식·토지이음 파서 · 360° 3D 가설계 · 10단계 공사비 견적기·견적서 감별기 (무료)
 - [청약·전세안심 레이더](https://a01047442488-oss.github.io/korea-free-hub/safehome/index.html): 전세 안전 체크리스트·전세가율 계산기 (무료)
 - [AI 행정데스크 (AI BizDesk)](https://a01047442488-oss.github.io/korea-free-hub/ai-bizdesk/): 카톡식 행정 비서 10주제 · 문서 생성기 4종 · 세무·행정 D-Day 15건 (무료)
@@ -76,6 +78,7 @@
 - [마케팅 30단계 전자책·30강](https://sangjun-park-psj.github.io/marketing-30/): 『광고비 0원으로 내 사업 살리는 실전 마케팅 30단계』 (정액 29,000원~)
 
 ### 경매·입찰
+- [경매 환골탈태 (Auction Rebirth) v1.0](https://a01047442488-oss.github.io/korea-free-hub/auction-rebirth/): 저가 낙찰 → 용도변경·리모델링 → 재조달 → 매각 시뮬레이터 · 원스톱 자금·공사·수익 계산기 · 자금조달 5구조 비교 · 용도변경·공사비 가이드 · CSV 분석기 · 스트레스 테스트 · A4 브리프 · 매주 월·목 08:00 자동 갱신 (무료)
 - [월천메이커 (Rent10M Maker)](https://sangjun-park-psj.github.io/rent10m-maker/) [상단 고정]: 경매 낙찰 × 월세 레버리지 · ROE 30%+ 판별 · 무피/풀피 · 3대 명의 비교 · 월 순수익 1,000만 원 로드맵 (무료)
 - [경매노다지 (Auction Nodaji)](https://sangjun-park-psj.github.io/auction-nodaji/) [상단 고정]: 경매 물건 종합 기회 점수 레이더·공장 지붕 태양광·국토·개발 10·20년 시나리오·산지·농지·주택연금·권리 안전마진·메가프로젝트 레버리지·내장 3D 매스 (무료)
 - [더현장 옥션](https://sangjun-park-psj.github.io/thehyunjang-auction/auction.html): 전국 17개 시·도 법원경매 물건 무료 열람 (무료)
@@ -104,6 +107,7 @@
 - [개인정보 처리 안내 (더현장)](https://sangjun-park-psj.github.io/thehyunjang-auction/privacy.html): 더현장 경매임장센터 개인정보 처리방침 (무료)
 
 ### 알뜰·절약
+- [시드머니 점프 (SeedMoney Jump) v1.0](https://a01047442488-oss.github.io/korea-free-hub/seedmoney-jump/): 1,000만 → 2,000만 → 4,000만 종잣돈 성장 로드맵 · 복리 회전율×순마진 역산기 · 1/3 분할 집행 안전 플래너 · 2026~2027 지원금 매칭 · 손실 한도 방어 · 사기 미끼 9종 체크 · 매주 월·목 08:00 자동 갱신 (무료)
 - [PSJ자산관리 (PSJ Wealth Management)](https://sangjun-park-psj.github.io/psj-wealth/) [상단 고정]: 6대 재무 자가진단·3층 연금·부동산(주택연금·농지연금) 시뮬레이터·투자성향·복리·보수·리밸런싱·인생 목표 저널·7대 자격증 로드맵 PWA (무료)
 - [알뜰체크](https://a01047442488-oss.github.io/korea-free-hub/pricewatch/index.html): 최저가 비교·가격 추이·단위가격 계산 (무료)
 - [자산아틀리에 (Asset Atelier)](https://a01047442488-oss.github.io/korea-free-hub/asset-atelier/): 6대 재무영역 100점 자가진단 · 3층 연금 · 인생 목표 · 7대 자격증 (무료)
