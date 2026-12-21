@@ -1,0 +1,27 @@
+{
+  "id": "./",
+  "name": "월천메이커 (Rent10M Maker) — 경매 월세 레버리지 · ROE 30%+ · 월 순수익 1,000만 원 설계",
+  "short_name": "월천메이커",
+  "description": "월천메이커 (Rent10M Maker) — 아파트·빌라 경매 저가 낙찰 × 경락잔금대출 레버리지 × 월세 운영으로 연 ROE 30%+ 물건을 찾고, 무피/풀피 판정·3대 명의 비교·월 순수익 1,000만 원 로드맵을 설계하는 오프라인 PWA.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui", "browser"],
+  "orientation": "any",
+  "theme_color": "#063326",
+  "background_color": "#031c16",
+  "categories": ["finance", "business", "productivity"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "월천 대시보드", "short_name": "대시보드", "url": "./index.html#dash", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "알짜 레이더", "short_name": "레이더", "url": "./index.html#radar", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "ROE 계산기", "short_name": "계산기", "url": "./index.html#calc", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "3대 명의 비교", "short_name": "명의비교", "url": "./index.html#entity", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
