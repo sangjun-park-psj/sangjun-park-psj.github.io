@@ -1,0 +1,27 @@
+{
+  "id": "./",
+  "name": "경매노다지 (Auction Nodaji) — 경매·태양광·개발·연금·레버리지·3D 매스 리서치",
+  "short_name": "경매노다지",
+  "description": "경매노다지 — 탱크옥션 경매 물건 종합 기회 점수, 공장 지붕 태양광, 국토·도시개발 10·20년 시나리오, 임야 산지연금, 농지연금, 주택연금, 권리 안전마진, 메가프로젝트 레버리지, 내장 3D 신축 매스·일조 시뮬레이터. 모든 계산은 브라우저에서만 실행되는 오프라인 PWA.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui", "browser"],
+  "orientation": "any",
+  "theme_color": "#06263c",
+  "background_color": "#041826",
+  "categories": ["finance", "business", "productivity"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "종합 대박 레이더", "short_name": "레이더", "url": "./index.html#radar", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "공장 태양광 계산기", "short_name": "태양광", "url": "./index.html#solar", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "메가프로젝트 레버리지", "short_name": "레버리지", "url": "./index.html#mega", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "3D 신축 매스", "short_name": "3D 매스", "url": "./index.html#massing", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
