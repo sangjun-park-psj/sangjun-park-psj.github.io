@@ -10,6 +10,9 @@
 <meta name="robots" content="index,follow">
 <link rel="alternate" hreflang="ko" href="https://sangjun-park-psj.github.io/imion/">
 <link rel="alternate" hreflang="en" href="https://sangjun-park-psj.github.io/imion/en/">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="icon" href="../favicon-32.png" sizes="32x32">
 <style>
   :root{
     --ink:#070B14; --ink2:#0C1424; --panel:#111C30; --panel2:#16243C;
@@ -1144,5 +1147,6 @@ render();
 
 <!-- 마크리 공통 트래커 (Firebase Firestore) -->
 <script src="/shared/db-tracker.js" defer data-site="imion-en"></script>
+<script src="/shared/pwa-install.js" defer data-app="IMION (English)" data-lang="en" data-sw="../sw.js"></script>
 </body>
 </html>

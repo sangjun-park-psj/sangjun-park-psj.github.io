@@ -893,19 +893,12 @@
     // hash route
     syncViewFromHash();
 
-    // pwa install
-    var deferred = null;
+    // pwa install — 공용 설치 안내 모달(/shared/pwa-install.js)에 연결
     var installBtn = $('#installBtn');
-    window.addEventListener('beforeinstallprompt', function (e) {
-      e.preventDefault();
-      deferred = e;
-      if (installBtn) installBtn.hidden = false;
-    });
     if (installBtn) {
+      installBtn.hidden = false;
       installBtn.addEventListener('click', function () {
-        if (!deferred) { toast('브라우저 메뉴에서 “홈 화면에 추가”를 선택해 주세요.'); return; }
-        deferred.prompt();
-        deferred.userChoice.then(function () { installBtn.hidden = true; deferred = null; });
+        if (window.PWAInstall && window.PWAInstall.open) window.PWAInstall.open();
       });
     }
 

@@ -9,6 +9,10 @@
 <meta property="og:title" content="병원비 영수증, 그냥 버리셨죠? — 이미온">
 <meta property="og:description" content="최근 3년 미청구 실손보험금 7,410억 원(추정). 청구권은 3년이면 사라집니다. 놓친 병원비 확인 서비스 준비 중 — 1기 100명 무료.">
 <meta property="og:type" content="website">
+<meta name="theme-color" content="#0f6e6e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="icon" href="../favicon-32.png" sizes="32x32">
 <style>
   :root{
     --ink:#12202e; --ink2:#3c4a58; --dim:#6b7a88; --line:#e3e8ee;
@@ -388,5 +392,6 @@
 
 <!-- 마크리 공통 트래커 (Firebase Firestore) -->
 <script src="/shared/db-tracker.js" defer data-site="imion-med"></script>
+<script src="/shared/pwa-install.js" defer data-app="이미온 병원비·실손 청구 도우미" data-sw="../sw.js"></script>
 </body>
 </html>

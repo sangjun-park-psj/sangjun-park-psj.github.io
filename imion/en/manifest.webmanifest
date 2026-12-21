@@ -1,0 +1,21 @@
+{
+  "id": "/imion/en/",
+  "name": "IMION — Korea-proven business models for markets that are next",
+  "short_name": "IMION",
+  "description": "50 business models proven in Korea, packaged for founders and investors in Southeast Asia, the Middle East, Latin America and beyond. Case data, regulation gaps, 90-day playbook and unit economics.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "/imion/en/",
+  "scope": "/imion/en/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui", "browser"],
+  "orientation": "any",
+  "theme_color": "#070B14",
+  "background_color": "#070B14",
+  "categories": ["business", "productivity", "education"],
+  "icons": [
+    { "src": "../icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "../icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "../icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "id": "/naepyeon/",
+  "name": "내편중개 (BuySide Korea) — 매수인 편 정액 중개",
+  "short_name": "내편중개",
+  "description": "집값의 %가 아니라, 내 편의 값. 매수인 전속 정액 중개 — 권리·계약 안전패스 49만 원, 전속 매수 대리 149만 원, 경매·밸류업 풀케어. 법정 중개보수 상한 자동 계산과 거래 진행 트래커.",
+  "lang": "ko-KR",
+  "dir": "ltr",
+  "start_url": "/naepyeon/",
+  "scope": "/naepyeon/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui", "browser"],
+  "orientation": "any",
+  "theme_color": "#0F1B24",
+  "background_color": "#0F1B24",
+  "categories": ["business", "finance", "productivity"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    {
+      "name": "수수료 계산기",
+      "short_name": "수수료 계산",
+      "url": "/naepyeon/#calculator",
+      "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "진행 트래커",
+      "short_name": "진행 트래커",
+      "url": "/naepyeon/tracker.html",
+      "icons": [{ "src": "icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}

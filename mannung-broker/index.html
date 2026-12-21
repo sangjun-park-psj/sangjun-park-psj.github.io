@@ -43,7 +43,7 @@
         <p>장롱면허 · 초보 개업 · 소속 중개사를 위한 실무 도구</p>
       </div>
     </div>
-    <button class="install-btn" id="installBtn" type="button" hidden>앱으로 설치</button>
+    <button class="install-btn" id="installBtn" type="button" aria-label="앱 설치 안내">📲 앱 설치</button>
   </div>
 </header>
 
@@ -420,5 +420,6 @@
 
 <!-- 마크리 공통 트래커 (Firebase Firestore) -->
 <script src="/shared/db-tracker.js" defer data-site="mannung-broker"></script>
+<script src="/shared/pwa-install.js" defer data-app="만능중개사" data-no-fab="1"></script>
 </body>
 </html>

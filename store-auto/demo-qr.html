@@ -7,6 +7,9 @@
 <meta name="description" content="테이블 QR을 찍었을 때 고객이 보는 14일 쿠폰 발급 화면입니다. 실제 매장에서는 매장 이름·혜택·유효기간으로 세팅됩니다.">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#123c2d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="favicon-32.png" sizes="32x32">
 <style>
   :root{
     --bg:#ece3d4;
@@ -804,5 +807,6 @@
 
 <!-- 마크리 공통 트래커 (Firebase Firestore) -->
 <script src="/shared/db-tracker.js" defer data-site="store-auto"></script>
+<script src="/shared/pwa-install.js" defer data-app="매장 단골 자동화 8단계 · 테이블 QR 체험" data-sw="sw.js"></script>
 </body>
 </html>

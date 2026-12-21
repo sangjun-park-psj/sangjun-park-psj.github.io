@@ -7,6 +7,8 @@
 <meta name="description" content="내편중개 거래 진행 트래커 — 계약 전 권리분석부터 잔금·등기이전까지 12단계를 고객이 직접 확인합니다. 아래는 링크 형식을 보여 드리는 예시 화면입니다.">
 <meta name="robots" content="noindex,follow">
 <meta name="theme-color" content="#0F1B24">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230F1B24'/%3E%3Cpath d='M8 16.5l5 5L24 9' fill='none' stroke='%23E4C892' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/style.css">
 </head>
@@ -81,5 +83,6 @@
 
 <!-- 마크리 공통 트래커 (Firebase Firestore) -->
 <script src="/shared/db-tracker.js" defer data-site="naepyeon"></script>
+<script src="/shared/pwa-install.js" defer data-app="내편중개 거래 진행 트래커" data-sw="sw.js"></script>
 </body>
 </html>

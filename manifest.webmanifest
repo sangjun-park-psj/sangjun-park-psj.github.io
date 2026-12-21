@@ -1,0 +1,27 @@
+{
+  "id": "/",
+  "name": "더현장 경매임장센터 — 경매 임장대행·법원 경매 입찰대리",
+  "short_name": "더현장 경매",
+  "description": "현업 공인중개사이자 대구지방법원 매수신청대리인(제12-24-9호)이 직접 수행하는 경매 임장대행·권리분석·매수신청대리. 운영: 스마트팜공인중개사사무소.",
+  "lang": "ko-KR",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui", "browser"],
+  "orientation": "any",
+  "theme_color": "#0F2537",
+  "background_color": "#0F2537",
+  "categories": ["business", "finance", "productivity"],
+  "icons": [
+    { "src": "/thehyunjang-auction/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/thehyunjang-auction/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/thehyunjang-auction/icon-192-maskable.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "/thehyunjang-auction/icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "더현장 경매임장센터", "short_name": "임장센터", "url": "/thehyunjang-auction/" },
+    { "name": "더현장 옥션", "short_name": "더현장 옥션", "url": "/thehyunjang-auction/auction.html" },
+    { "name": "숨은 정부지원금 찾기", "short_name": "정부지원금", "url": "/thehyunjang-auction/grants.html" }
+  ]
+}
