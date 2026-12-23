@@ -1,5 +1,6 @@
-/* PSJ자산관리 (PSJ Wealth Management) — Service Worker (offline-first PWA) */
-const CACHE_NAME = 'psj-wealth-v1';
+/* PSJ자산관리 (PSJ Wealth Management) — Service Worker (offline-first PWA)
+   · v2: 공용 모바일 「← 이전」 버튼(/shared/mobile-back.js) 연결에 맞춰 캐시 갱신 */
+const CACHE_NAME = 'psj-wealth-v2';
 const ASSETS = [
   './',
   './index.html',
