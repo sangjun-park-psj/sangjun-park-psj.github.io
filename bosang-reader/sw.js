@@ -1,9 +1,9 @@
-/* 토지보상 판독기 — 오프라인 캐시 서비스워커 (v1)
+/* 토지보상 판독기 — 오프라인 캐시 서비스워커 (v2 · 2026-12-23 PWA 설치 버튼 상시 노출 보완)
    - 문서(HTML): 네트워크 우선, 실패 시 캐시 셸 → offline.html
    - 정적 자산(아이콘·매니페스트·오프라인·데이터·설치 스크립트): 캐시 우선 + 뒤에서 갱신
    - 외부 도메인·비GET 요청은 가로채지 않는다 (앱 자체는 외부 요청 없음)
 */
-const CACHE = 'landcomp-v1';
+const CACHE = 'landcomp-v2';
 const SHELL = './index.html';
 const ASSETS = [
   './',
@@ -32,7 +32,8 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+      // 자기 prefix(landcomp-*) 캐시만 정리한다 — 같은 origin의 다른 앱(app-boutique-*, control 등) 캐시는 건드리지 않는다.
+      .then((keys) => Promise.all(keys.filter((k) => k.indexOf('landcomp-') === 0 && k !== CACHE).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
