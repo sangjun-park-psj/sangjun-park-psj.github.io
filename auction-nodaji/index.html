@@ -464,7 +464,7 @@ table.tbl td.good{color:var(--mint)} table.tbl td.bad{color:var(--bad)} table.tb
         <h2>종합 대박 레이더</h2>
         <p class="mod-desc">탱크옥션에서 점검한 경매 물건을 한곳에서 비교합니다. 유형 필터와 0~100점 종합 기회 점수(산식 공개)로 우선순위를 잡고, 상세 분석에서 5개 축을 확인하세요.</p>
       </div>
-      <span class="basis">기준일 2026-12-21</span>
+      <span class="basis">기준일 2026-12-24</span>
     </div>
     <div class="kpi-row" id="radarKpis"></div>
     <div class="card radar-toolbar">
@@ -489,7 +489,7 @@ table.tbl td.good{color:var(--mint)} table.tbl td.bad{color:var(--bad)} table.tb
           <div class="fbox"><b>권리 안전성 <span class="fw">10%</span></b><span>대항력 임차인·법정지상권·제시외 건물·유치권·공부불일치 감점</span></div>
         </div>
         <div>· 등급: <code>80+ 대박 후보</code> · <code>70~79 유망</code> · <code>60~69 관찰</code> · <code>60 미만 주의</code></div>
-        <div>· 모든 점수는 <b>참고 시뮬레이션</b>이며 수익·낙찰·개발 확정을 보장하지 않습니다. 검증 물건 10건은 2026-12-18~20 탱크옥션·법원경매정보 조사 기록 기준이고, <b>예시 시뮬레이션</b>은 제도·시세 가정으로 만든 가상 사례입니다.</div>
+        <div>· 모든 점수는 <b>참고 시뮬레이션</b>이며 수익·낙찰·개발 확정을 보장하지 않습니다. 검증 물건 12건은 2026-12-21~24 탱크옥션·법원경매정보 조사 기록 기준이고, <b>예시 시뮬레이션</b>은 제도·시세 가정으로 만든 가상 사례입니다.</div>
       </div>
     </details>
     <div class="radar-list" id="radarList"></div>
@@ -557,7 +557,7 @@ table.tbl td.good{color:var(--mint)} table.tbl td.bad{color:var(--bad)} table.tb
         <h2>🏭 공장 지붕 태양광·전력 여유용량 계산기</h2>
         <p class="mod-desc">지붕 면적으로 설치 가능 용량을 계산하고, SMP+REC 발전수익과 지붕 임대 수익을 낙찰가와 비교합니다. 계통 여유용량은 한전ON에서 조회한 값을 넣어 판정합니다.</p>
       </div>
-      <span class="basis">시세 기준 2026-12-21</span>
+      <span class="basis">시세 기준 2026-12-24</span>
     </div>
     <div class="calc-grid">
       <div class="card">
@@ -1019,7 +1019,7 @@ table.tbl td.good{color:var(--mint)} table.tbl td.bad{color:var(--bad)} table.tb
 
 <footer class="site-footer">
   <div class="foot-card">
-    <b>경매노다지 (Auction Nodaji)</b> — 경매 물건 리서치 시뮬레이터 · 기준일 2026-12-21
+    <b>경매노다지 (Auction Nodaji)</b> — 경매 물건 리서치 시뮬레이터 · 기준일 2026-12-24
     <div class="foot-links">
       <a href="https://www.tankauction.com" target="_blank" rel="noopener">탱크옥션</a>
       <a href="https://www.courtauction.go.kr" target="_blank" rel="noopener">법원경매정보</a>
@@ -1180,23 +1180,14 @@ const ITEMS = [
     sub:{income:78, dev:74, special:82, rights:80},
     notes:{income:'감정가 기준 낙차 6.33억 · 보수 시 1.5~3.0억', dev:'제2종일반주거 · 외동읍', special:'LH 신축 매입약정 매칭 후보', rights:'임차인 없음 · 임금채권자 특수조건'} },
 
-  { id:'v10848', kind:'verified', type:'land', name:'경주 외동읍 모화리 401 외 3필지', caseNo:'2025타경10848', court:'대구지법 경주지원',
-    due:'2026-12-22', dueTime:'10:00', area:'196.6평 · 대지(3필지)', zone:'제2종일반주거지역', appraisal:52609, minBid:6189, failCount:6,
-    tags:['LH 신축 대지 후보','유찰 6회','법정지상권 불분명','12-22 기일'],
-    summary:'196.6평 3필지. 제2종일반주거 · 3m 도로 접합. 유찰 6회로 최저가 6,189만 원(감정가의 11.8%). 임차인 없음, 제시외 창고 9.9㎡.',
-    highlights:['최저가 6,189만 4,000원 — 감정가의 11.8%, 낙차 4.64억','임차인 없음','LH 신축 대지 후보 · 2026-12-22 10:00 기일'],
-    risks:['제시외 창고 9.9㎡ 매각 제외 — 철거·매수 협의 필요','법정지상권 성립 불분명 — 등기·점유 관계 확인','3m 도로 접합 — 건축선 후퇴'],
-    sub:{income:75, dev:72, special:78, rights:52},
-    notes:{income:'낙차 4.64억(감정가 5.26억)', dev:'제2종일반주거 · 3m 도로 접합', special:'LH 신축 대지 후보', rights:'제시외 창고 9.9㎡ · 법정지상권 불분명 감점'} },
-
   { id:'v31721', kind:'verified', type:'farm', name:'진안 주천면 운봉리 537-5', caseNo:'2025타경31721(2)', court:'탱크옥션 조사 기준',
-    due:'2026-12-21', dueTime:'10:00', area:'4,841㎡(1,464평) · 전', zone:'보전관리지역(공장설립승인·배출시설제한)', appraisal:24690, minBid:2905, failCount:6,
-    tags:['농어촌공사 공공매입','농취증 필수','2년 보유·13개월 대기','12-21 기일'],
-    summary:'4,841㎡ 단일 필지 농지. 감정가 2.469억 대비 최저가 2,905만 원(11.8%). 농어촌공사 공공매입 상한 28,000~42,000원/㎡ 기준 추정 마진 1.06~1.74억.',
-    highlights:['유찰 6회 — 최저가 감정가의 11.8%','농어촌공사 상한단가 28,000원/㎡ 1억 650만 / 42,000원/㎡ 1억 7,428만(4.7~7.0배)','2026-12-21 10:00 기일(후속 2027-02-01 2,033만)'],
+    due:'2027-02-01', dueTime:'10:00', area:'4,841㎡(1,464평) · 전', zone:'보전관리지역(공장설립승인·배출시설제한)', appraisal:24690, minBid:2033, failCount:7,
+    tags:['농어촌공사 공공매입','농취증 필수','2년 보유·13개월 대기','02-01 기일'],
+    summary:'4,841㎡ 단일 필지 농지. 감정가 2.469억 대비 최저가 2,033만 원(8.2%)으로 하락. 농어촌공사 공공매입 상한 28,000~42,000원/㎡ 기준 추정 마진 1.15~1.83억.',
+    highlights:['유찰 7회 — 최저가 감정가의 8.2%','농어촌공사 상한단가 28,000원/㎡ 1억 1,521만 / 42,000원/㎡ 1억 8,299만(6.7~10.0배)','2027-02-01 10:00 8회차(12-21 7차 유찰 후 최저가 2,033만)'],
     risks:['농지취득자격증명(농취증) 필수 — 미제출 시 보증금 몰수','낙찰 후 2년 이상 보유(+비농업인 5년 위탁·무상사용) 후 매도 신청','보전관리·공장설립승인지역 — 지사 사전 문의'],
-    sub:{income:80, dev:40, special:76, rights:70},
-    notes:{income:'상한단가 기준 추정 마진 1.06~1.74억(4.7~7.0배)', dev:'보전관리지역 · 공장설립승인지역', special:'농어촌공사 공공매입 매칭 · 농지연금 후보', rights:'농취증 필수 · 2년 보유 · 5년 실적'} },
+    sub:{income:82, dev:40, special:76, rights:70},
+    notes:{income:'상한단가 기준 추정 마진 1.15~1.83억(6.7~10.0배)', dev:'보전관리지역 · 공장설립승인지역', special:'농어촌공사 공공매입 매칭 · 농지연금 후보', rights:'농취증 필수 · 2년 보유 · 5년 실적'} },
 
   { id:'v5388', kind:'verified', type:'farm', name:'제천 덕산면 도기리 480-2', caseNo:'2025타경5388', court:'탱크옥션 조사 기준',
     due:'2027-01-18', dueTime:'10:00', area:'2,565㎡(776평) · 답(현황 전)', zone:'농림지역 · 농업진흥구역', appraisal:6669, minBid:1171, failCount:6,
@@ -1246,14 +1237,41 @@ const ITEMS = [
     sub:{income:60, dev:62, special:60, rights:88},
     notes:{income:'리모델링 후 임대·매각(감정가 1.68억)', dev:'포항 북구 도심 · 노후주택', special:'주택연금 검토 가능(단독·공시가 확인 필요)', rights:'임차인 인수 부담 0원 — 매각물건명세서 확인'} },
 
-  { id:'v4247', kind:'verified', type:'land', name:'포항 남구 해도동 86-14 외 1', caseNo:'2025타경4247', court:'대구지법 포항지원 경매1계',
-    due:'2027-01-04', dueTime:'10:00', area:'대지 117.9㎡+10㎡(38.7평) · 판넬조 67.31㎡', zone:'대지 + 판넬조 노후주택', appraisal:12410, minBid:2110, failCount:1,
-    tags:['인수보증금 0원','판넬 철거 후 대지 활용','평당 78만 원'],
-    summary:'포항 해도동 노후 판넬주택. 대지 38.7평. 2026-12-07 1회차 최저 3,014만(24%) 유찰 시 2027-01-04 2회차 2,110만 원(17%). 임차인 대항력 없음.',
-    highlights:['대지를 평당 78만 원 수준에 확보(총원가 기준)','임차인 대항력 없음 — 매각물건명세서 확인','2027-01-04 2회차 예정(1회차 유찰 전제)'],
-    risks:['판넬조 철거비·석면 확인','소형 대지 — 건축 한도·진입 여건 확인'],
-    sub:{income:58, dev:60, special:58, rights:86},
-    notes:{income:'철거 후 소형 신축·대지 활용(평당 78만 원)', dev:'포항 남구 도심 대지', special:'대지 개발 후보', rights:'대항력 없음 — 매각물건명세서 확인'} },
+  { id:'v76592', kind:'verified', type:'factory', name:'영광 대마면 송죽리 1029-11 외 1', caseNo:'2024타경76592', court:'광주지법 5계',
+    due:'2027-02-03', dueTime:'09:55', area:'토지 6,610.9㎡(2,000평) · 건물 1,586.9㎡(480평)', zone:'일반공업지역 · 대마전기자동차산업단지', appraisal:25628, minBid:9185, failCount:4, gongsi:65514,
+    tags:['공장 지붕 태양광','6차 기일(미납 재매각)','임차인 없음','공시가 6.55억'],
+    summary:'전남 영광군 대마면 송죽리 1029-11 외 1필지. 대마전기자동차산업단지 공장. 토지 6,610.9㎡(2,000평)·건물 1,586.9㎡(480평, 판넬지붕). 최저가 9억 1,851만 원(감정가 25.6억의 35.8%), 2027-02-03 09:55 6회차(5차 매각 후 미납). 임차내역 없음, 권리분석 안전.',
+    highlights:['감정 25.63억 → 최저 9.185억(35.8%) — 공시지가 합계 6.55억(99,100원/㎡)','공장 1,362.4㎡+2층 224.5㎡(난연판넬지붕) — 옥상 태양광 여지','임차내역 없음 · 권리분석 안전 · 동측 왕복 6차선 접','5차 매각 12억(46.8%) 미납 → 6차 재매각'],
+    risks:['감정시점 2024-10-07 — 약 800일 경과','미납 재매각 물건 — 현장 점유·납부 이력 재확인','기계기구 6.29억 포함(가동 여부 미확인) · 제시외 건물 포함','대마전기자동차산업단지 — 입주 업종·요건 확인'],
+    sub:{income:85, dev:62, special:90, rights:86},
+    notes:{income:'공장 1,362㎡ 판넬지붕 — 지붕 태양광·임대 병행 후보', dev:'일반공업지역 · 대마전기자동차산업단지', special:'지붕 태양광 후보 · 공시지가 6.55억', rights:'임차내역 없음 · 권리분석 안전 · 미납 재매각'} },
+
+  { id:'v31505', kind:'verified', type:'factory', name:'고령 개진면 부리 171-3 외 3', caseNo:'2025타경31505(1)', court:'대구지법 대구서부지원 4계',
+    due:'2027-01-07', dueTime:'10:00', area:'토지 1,674㎡(506평) · 건물 663.3㎡+제시외 72.4㎡', zone:'계획관리지역 · 성장관리계획구역', appraisal:11749, minBid:4030, failCount:3, gongsi:32933,
+    tags:['공장 지붕 태양광','4회차 65.7%↓','임차인 대항력 없음','NPL(아이엠뱅크)'],
+    summary:'경북 고령군 개진면 부리 171-3 외 3필지. 계획관리지역 공장용지. 토지 1,674㎡(506평)·건물 663.3㎡(공장 496.5·창고 102.3·사무실 64.5). 감정 11.75억 대비 최저 4.03억(34.3%), 2027-01-07 4회차. 임차인 1명 있으나 대항력 없음, 권리분석 안전.',
+    highlights:['감정 11.75억 → 최저 4.03억(34.3%) · 3회 유찰 후 4회차','공장 496.5㎡+창고·사무실(판넬지붕) · 2020년 보존등기','임차인 1명 대항력 없음 · 권리분석 안전 · NPL(아이엠뱅크)','공시지가 196,700원/㎡ — 공시 합계 3.29억(최저가의 82%)'],
+    risks:['도로 3필(148/193/101㎡)은 1/3 공유지분 매각','임금채권자 특수조건 — 배당 순위 확인','임차인 보증금 1.3억(대항력 없음·배당 0) — 명도 확인','감정시점 2025-07-17 — 약 525일 경과'],
+    sub:{income:78, dev:58, special:82, rights:70},
+    notes:{income:'공장 496.5㎡ 판넬지붕 — 지붕 태양광·임대 병행 후보', dev:'계획관리지역 · 성장관리계획구역', special:'지붕 태양광 후보 · 공시지가 3.29억', rights:'임차인 대항력 없음 · 권리 안전 · 임금채권자'} },
+
+  { id:'v1551', kind:'verified', type:'forest', name:'제주 조천읍 교래리 409-5 외 2', caseNo:'2025타경1551', court:'제주지법 1계',
+    due:'2027-01-12', dueTime:'10:00', area:'임야 10,995㎡(3,326평)', zone:'생산관리지역 · 건축계획심의대상구역', appraisal:11875, minBid:4073, failCount:3, gongsi:15025,
+    tags:['산지연금 후보','3,326평 임야','임차내역 없음','공시가 1.50억'],
+    summary:'제주시 조천읍 교래리 409-5 외 2필지. 임야 10,995㎡(3,326평). 감정 11.88억 대비 최저 4.073억(34.3%), 2027-01-12 4회차. 임차내역 없음, 권리분석 안전. 비교적 평탄한 지형에 도로 접근.',
+    highlights:['감정 11.88억 → 최저 4.073억(34.3%) · 3회 유찰 후 4회차','등고·평탄한 임야 10,995㎡ — 서측 2~3m 콘크리트 포장도로 접','임차내역 없음 · 권리분석 안전(근저당·지상권 30년 소멸)','공시지가 합계 1.50억(최저가의 37%)'],
+    risks:['감정시점 2025-08-18 — 약 490일 경과','목록1 일부 시멘트 포장 도로 점유 · 입목·노루망 포함 평가','생산관리지역 · 건축계획심의대상 — 개발행위 제한','산지연금 요건(경영임지·공익임지 등)은 관할 산림청 확인'],
+    sub:{income:66, dev:58, special:80, rights:80},
+    notes:{income:'산지연금·개발 후보 — 감정 11.88억, 최저 4.073억', dev:'생산관리지역 · 교래리 야산지대', special:'산지연금 후보 · 완경사 · 도로 접', rights:'임차내역 없음 · 권리분석 안전'} },
+
+  { id:'v11545', kind:'verified', type:'farm', name:'울주 두동면 은편리 555 외 1', caseNo:'2025타경11545', court:'울산지법 2계',
+    due:'2027-01-11', dueTime:'10:00', area:'답 6,025㎡(1,823평) · 현황 잡종지', zone:'도시지역 · 공장설립승인지역(자연녹지)', appraisal:19735, minBid:3317, failCount:5, gongsi:60491,
+    tags:['농지연금 후보','6회차 83.2%↓','임차내역 없음','농취증 필수'],
+    summary:'울산 울주군 두동면 은편리 555 외 1필지. 답 6,025㎡(1,823평)·현황 잡종지(토지1 건축허가). 감정 19.73억 대비 최저 3.317억(16.8%), 2027-01-11 6회차. 임차내역 없음, 권리분석 안전, 농지연금·공공매입 후보.',
+    highlights:['감정 19.73억 → 최저 3.317억(16.8%) · 5회 유찰 후 6회차','농지연금 평가인정가(감정 90%=17.76억) 기준 최저가의 5.35배','공시지가 100,400원/㎡ — 공시 합계 6.05억(최저가의 1.8배)','임차내역 없음 · 권리분석 안전 · 남측 소로 접 · 평탄'],
+    risks:['농지취득자격증명 필수 — 미제출 시 보증금 몰수','감정시점 2025-04-02 — 약 630일 경과','공부 지목 답 → 현황 잡종지, 토지1 건축허가 상태 확인','공장설립승인지역·역사문화환경보존지역 — 인허가 확인'],
+    sub:{income:78, dev:52, special:80, rights:82},
+    notes:{income:'농지연금·공공매입 후보 — 평가인정가 5.35배', dev:'도시지역 · 공장설립승인지역', special:'농지연금 후보 · 현황 잡종지(건축허가)', rights:'임차내역 없음 · 권리분석 안전 · 농취증 필수'} },
 
   /* ===== 예시 시뮬레이션 (5건) ===== */
   { id:'ex_factory', kind:'example', type:'factory', name:'경북 포항 흥해 물류창고형 공장 (예시)', caseNo:'예시-공장-01', court:'예시 시뮬레이션',
@@ -1518,7 +1536,7 @@ function renderRadar(){
     '<div class="kpi hero"><span class="k-label">분석 물건</span><div class="k-val">' + items.length + '건</div><div class="k-sub">검증 ' + verified + ' · 예시 ' + examples + (csvN ? ' · CSV ' + csvN : '') + '</div></div>'
     + '<div class="kpi gold"><span class="k-label">최고 기회 점수</span><div class="k-val">' + (top ? top.sc.total.toFixed(1) : '—') + '<span style="font-size:12px;color:var(--muted)"> /100</span></div><div class="k-sub">' + (top ? esc(top.it.name) : '') + '</div></div>'
     + '<div class="kpi mint"><span class="k-label">평균 할인율</span><div class="k-val">' + avgDisc.toFixed(1) + '%</div><div class="k-sub">감정가 대비 최저가</div></div>'
-    + '<div class="kpi sky"><span class="k-label">임박 기일 (D-7 이내)</span><div class="k-val">' + soon + '건</div><div class="k-sub">' + (state.useScenario ? '시나리오 모멘텀 반영 중' : '기준일 2026-12-21') + '</div></div>';
+    + '<div class="kpi sky"><span class="k-label">임박 기일 (D-7 이내)</span><div class="k-val">' + soon + '건</div><div class="k-sub">' + (state.useScenario ? '시나리오 모멘텀 반영 중' : '기준일 2026-12-24') + '</div></div>';
 
   const countOf = k => k === 'all' ? items.length : k === 'hpension' ? items.filter(x => x.it.housePension).length : items.filter(x => x.it.type === k).length;
   $('filterChips').innerHTML = FILTERS.map(f =>
@@ -2686,7 +2704,7 @@ function renderReport(){
   const kv = (label, val, sub) => '<div><span>' + esc(label) + '</span><b>' + val + '</b></div>';
   let h = '';
   h += '<h2>경매노다지 (Auction Nodaji) — 종합 분석 리포트</h2>';
-  h += '<p class="rep-sub">기준일 2026-12-21 · 생성 ' + esc(nowStr) + ' · 참고용 시뮬레이션(투자 권유·수익 보장 아님) · 이 브라우저에서만 생성</p>';
+  h += '<p class="rep-sub">기준일 2026-12-24 · 생성 ' + esc(nowStr) + ' · 참고용 시뮬레이션(투자 권유·수익 보장 아님) · 이 브라우저에서만 생성</p>';
 
   if(sel){
     const sc = computeScore(sel), g = gradeOf(sc.total), disc = discountOf(sel);
@@ -2726,7 +2744,7 @@ function renderReport(){
 
   h += '<h3><span class="rn">!</span> 유의사항 및 고지</h3>';
   h += '<div class="rep-note">· 실시간 탱크옥션·한전 전력 계통·국토부 토지이음 API는 정적 웹앱에서 자동 연동되지 않습니다. 공식 포털 직링크·CSV 입력으로 확인하세요.<br>· 수익률·기회 점수·레버리지 매력도는 참고 시뮬레이션이며 수익·낙찰·개발 확정을 보장하지 않습니다.<br>· 농지연금·산지연금·주택연금의 실제 가입 가능 여부와 월 지급액은 한국농어촌공사·산림청·한국주택금융공사(HF) 공식 심사·조회 기준으로 확정됩니다.<br>· 투자·세무·법률 판단은 전문가 상담과 공식 기관 확인을 거치세요.</div>';
-  h += '<div class="rep-foot">경매노다지 (Auction Nodaji) · 기준일 2026-12-21 · 검증 물건 10건(탱크옥션·법원경매정보 조사 기록) + 예시 시뮬레이션 5건 · 모든 계산은 브라우저 로컬에서 실행</div>';
+  h += '<div class="rep-foot">경매노다지 (Auction Nodaji) · 기준일 2026-12-24 · 검증 물건 12건(탱크옥션·법원경매정보 조사 기록) + 예시 시뮬레이션 5건 · 모든 계산은 브라우저 로컬에서 실행</div>';
   sheet.innerHTML = h;
 }
 function exportJSON(){
