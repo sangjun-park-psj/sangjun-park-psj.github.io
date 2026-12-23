@@ -1,0 +1,880 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>마초마린카페 디지털 명함 · 9.77톤 진짜 배 위 카페</title>
+<meta name="description" content="9.77톤 진짜 배 위 카페 · 산토리니 in 포항 — 마초마린카페 모바일 명함. 연락처 저장, 전화, 길찾기, 명함 보내기, QR 코드.">
+<meta name="theme-color" content="#0F5FAF">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="마초마린 명함">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<style>
+/* ---------- Fonts (subset, local) ---------- */
+@font-face{font-family:'Cinzel';src:url('./fonts/Cinzel-sub.woff2') format('woff2');font-weight:400 900;font-display:swap;}
+@font-face{font-family:'Marcellus';src:url('./fonts/Marcellus-sub.woff2') format('woff2');font-weight:400;font-display:swap;}
+@font-face{font-family:'Montserrat';src:url('./fonts/Montserrat-sub-400.woff2') format('woff2');font-weight:400;font-display:swap;}
+@font-face{font-family:'Montserrat';src:url('./fonts/Montserrat-sub-500.woff2') format('woff2');font-weight:500;font-display:swap;}
+@font-face{font-family:'Montserrat';src:url('./fonts/Montserrat-sub-600.woff2') format('woff2');font-weight:600;font-display:swap;}
+@font-face{font-family:'Montserrat';src:url('./fonts/Montserrat-sub-700.woff2') format('woff2');font-weight:700;font-display:swap;}
+@font-face{font-family:'Noto Sans KR';src:url('./fonts/NotoSansKR-sub-400.woff2') format('woff2');font-weight:400;font-display:swap;}
+@font-face{font-family:'Noto Sans KR';src:url('./fonts/NotoSansKR-sub-500.woff2') format('woff2');font-weight:500;font-display:swap;}
+@font-face{font-family:'Noto Sans KR';src:url('./fonts/NotoSansKR-sub-700.woff2') format('woff2');font-weight:700;font-display:swap;}
+@font-face{font-family:'Nanum Myeongjo';src:url('./fonts/NanumMyeongjo-sub-400.woff2') format('woff2');font-weight:400;font-display:swap;}
+@font-face{font-family:'Nanum Myeongjo';src:url('./fonts/NanumMyeongjo-sub-700.woff2') format('woff2');font-weight:700;font-display:swap;}
+@font-face{font-family:'Nanum Myeongjo';src:url('./fonts/NanumMyeongjo-sub-800.woff2') format('woff2');font-weight:800;font-display:swap;}
+
+/* ---------- Base ---------- */
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+html{-webkit-text-size-adjust:100%;}
+body{
+  min-height:100dvh;
+  --on-accent:#0b1d37;
+  --qr-fill:#0b1d37;
+  font-family:'Noto Sans KR',system-ui,-apple-system,sans-serif;
+  background:var(--page-bg);
+  color:var(--fg);
+  transition:background .45s ease,color .45s ease;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;}
+a{color:inherit;text-decoration:none;}
+img,svg{display:block;}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px;}
+
+/* ---------- Theme tokens ---------- */
+body[data-theme="A"]{
+  --page-bg:radial-gradient(120% 72% at 78% -8%, #2a8ddd 0%, #1468bd 34%, #0f5aa7 62%, #0a4788 100%);
+  --fg:#ffffff; --muted:#d6e7f9; --accent:#E8C97E; --accent-soft:rgba(232,201,126,.16);
+  --surface:rgba(255,255,255,.09); --surface-brd:rgba(232,201,126,.38); --surface-fg:#ffffff; --surface-sub:#cfe2f5;
+  --chip-bg:rgba(255,255,255,.08); --chip-brd:rgba(232,201,126,.32); --chip-fg:#f0dfba; --chip-on-bg:#E8C97E; --chip-on-fg:#0B4A8E;
+  --icon-bg:rgba(232,201,126,.18); --icon-fg:#ffe7b0;
+  --toast-bg:#ffffff; --toast-fg:#0B4A8E;
+  --card-shadow:0 28px 60px rgba(2,22,52,.55), 0 0 0 1px rgba(232,201,126,.20), 0 0 70px rgba(120,185,250,.16);
+  --modal-panel:#0c4f95; --modal-brd:rgba(232,201,126,.34); --modal-fg:#ffffff;
+  --on-accent:#0B4A8E; --qr-fill:#0F5FAF;
+  --bk-bg:#F8FBFF; --bk-fg:#0D3766; --bk-muted:#4d7db6; --bk-accent:#0F5FAF; --bk-brand:#0F5FAF; --bk-ko:#0B3F7C;
+  --bk-ic-bg:rgba(15,95,175,.10); --bk-ic-fg:#0F5FAF; --bk-tag:#20456F;
+  --bk-brand-ff:'Cinzel',serif; --bk-brand-fw:600; --bk-brand-ls:.17em;
+  --bk-rule:linear-gradient(90deg,rgba(15,95,175,.9),rgba(15,95,175,.3) 70%,rgba(15,95,175,0));
+}
+body[data-theme="B"]{
+  --page-bg:radial-gradient(120% 70% at 88% -8%, #ffffff 0%, #e6f2fe 36%, #d0e5fb 70%, #bdd8f5 100%);
+  --fg:#0E2A52; --muted:#4c678c; --accent:#1553A6; --accent-soft:rgba(21,83,166,.10);
+  --surface:#ffffff; --surface-brd:#d3e2f5; --surface-fg:#17304f; --surface-sub:#6a83a5;
+  --chip-bg:#ffffff; --chip-brd:#c9dcf3; --chip-fg:#2e5b93; --chip-on-bg:#1553A6; --chip-on-fg:#ffffff;
+  --icon-bg:#EAF2FC; --icon-fg:#1553A6;
+  --toast-bg:#0E2A52; --toast-fg:#ffffff;
+  --card-shadow:0 24px 46px rgba(24,74,140,.24), 0 2px 6px rgba(24,74,140,.12);
+  --modal-panel:#ffffff; --modal-brd:#d3e2f5; --modal-fg:#0E2A52;
+  --bk-bg:#ffffff; --bk-fg:#17304f; --bk-muted:#6e86a6; --bk-accent:#1553A6; --bk-brand:#0E2A52; --bk-ko:#1553A6;
+  --bk-ic-bg:#EAF2FC; --bk-ic-fg:#1553A6; --bk-tag:#2c476a;
+  --bk-brand-ff:'Marcellus',serif; --bk-brand-fw:400; --bk-brand-ls:.12em;
+  --bk-rule:linear-gradient(90deg,#1553A6 0%,#7FB0E8 45%,rgba(127,176,232,0) 100%);
+}
+body[data-theme="C"]{
+  --page-bg:radial-gradient(120% 70% at 14% -8%, #f7efdd 0%, #eadfc7 38%, #dbc9a8 74%, #ceb992 100%);
+  --fg:#14263F; --muted:#5f5c4f; --accent:#96703a; --accent-soft:rgba(150,112,58,.13);
+  --surface:#F8F3E8; --surface-brd:#d3c1a0; --surface-fg:#14263F; --surface-sub:#6c6759;
+  --chip-bg:#F8F3E8; --chip-brd:#c9b794; --chip-fg:#4d4636; --chip-on-bg:#14263F; --chip-on-fg:#F3EDE0;
+  --icon-bg:rgba(150,112,58,.15); --icon-fg:#8a642c;
+  --toast-bg:#14263F; --toast-fg:#F3EDE0;
+  --card-shadow:0 24px 44px rgba(60,42,14,.34), 0 2px 5px rgba(60,42,14,.22);
+  --modal-panel:#F6F0E2; --modal-brd:#cdbb9a; --modal-fg:#14263F;
+  --bk-bg:#F3EDE0; --bk-fg:#14263F; --bk-muted:#6a6658; --bk-accent:#96703a; --bk-brand:#14263F; --bk-ko:#A77B3D;
+  --bk-ic-bg:rgba(150,112,58,.14); --bk-ic-fg:#96703a; --bk-tag:#2f4058;
+  --bk-brand-ff:'Montserrat',sans-serif; --bk-brand-fw:700; --bk-brand-ls:.17em;
+  --bk-rule:#14263F;
+}
+
+.app{max-width:480px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) 16px calc(34px + env(safe-area-inset-bottom));}
+
+/* ---------- Header ---------- */
+.top{padding:6px 4px 0;}
+.top-row{display:flex;align-items:center;justify-content:space-between;gap:10px;}
+.top-brand{display:flex;align-items:center;gap:9px;font-family:'Cinzel',serif;font-weight:600;font-size:12.5px;letter-spacing:.24em;color:var(--accent);line-height:1;}
+.top-brand i{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px var(--accent-soft);flex:0 0 auto;}
+.install{display:inline-flex;align-items:center;gap:6px;padding:7px 12px 7px 10px;border-radius:999px;border:1px solid var(--surface-brd);background:var(--surface);color:var(--fg);font-size:12px;font-weight:500;letter-spacing:.01em;line-height:1;transition:transform .15s ease,background .3s ease;}
+.install svg{width:15px;height:15px;}
+.install:active{transform:scale(.96);}
+.top h1{margin-top:22px;font-family:'Nanum Myeongjo',serif;font-weight:800;font-size:33px;letter-spacing:.02em;line-height:1.1;color:var(--fg);}
+.top .tagline{margin-top:10px;font-size:14px;letter-spacing:.02em;color:var(--muted);line-height:1.45;}
+.top .tagline b{color:var(--accent);font-weight:500;margin:0 2px;}
+
+/* Theme chips */
+.chips{display:flex;gap:8px;margin-top:18px;}
+.chip{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;min-height:40px;padding:8px 6px;border-radius:999px;border:1px solid var(--chip-brd);background:var(--chip-bg);color:var(--chip-fg);font-size:12.5px;font-weight:500;letter-spacing:-.01em;line-height:1;transition:all .22s ease;white-space:nowrap;}
+.chip b{font-family:'Montserrat',sans-serif;font-weight:700;font-size:11.5px;letter-spacing:.04em;}
+.chip .sw{width:11px;height:11px;border-radius:50%;flex:0 0 auto;border:1px solid rgba(0,0,0,.08);}
+.chip .sw-a{background:linear-gradient(135deg,#1474cb 55%,#E8C97E 56%);}
+.chip .sw-b{background:linear-gradient(135deg,#ffffff 55%,#1553A6 56%);}
+.chip .sw-c{background:linear-gradient(135deg,#f3ede0 55%,#14263f 56%);}
+.chip.on{background:var(--chip-on-bg);border-color:var(--chip-on-bg);color:var(--chip-on-fg);box-shadow:0 8px 20px rgba(0,0,0,.16);}
+.chip:active{transform:scale(.97);}
+
+/* ---------- Card stage ---------- */
+.stage{margin-top:20px;perspective:1500px;max-width:420px;margin-left:auto;margin-right:auto;}
+.card3d{position:relative;width:100%;aspect-ratio:92/52;transform-style:preserve-3d;transition:transform .68s cubic-bezier(.2,.72,.22,1);border-radius:16px;box-shadow:var(--card-shadow);cursor:pointer;user-select:none;-webkit-user-select:none;outline:none;}
+.card3d[data-face="back"]{transform:rotateY(180deg);}
+.card3d:focus-visible{box-shadow:var(--card-shadow),0 0 0 3px var(--accent);}
+.face{position:absolute;inset:0;border-radius:16px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--bk-bg);}
+.face.back{transform:rotateY(180deg);}
+
+/* Each face is a size container: 1cqw = 1% of card width */
+.fit{position:relative;width:100%;height:100%;container-type:inline-size;overflow:hidden;}
+
+/* ===== FRONT : shared ===== */
+.fv{position:absolute;inset:0;display:none;overflow:hidden;}
+body[data-theme="A"] .fv-a,
+body[data-theme="B"] .fv-b,
+body[data-theme="C"] .fv-c{display:block;}
+
+/* ----- A front ----- */
+.fv-a{background:radial-gradient(125% 155% at 24% -12%, #1f82d6 0%, #1268bb 30%, #0f5aa7 56%, #0b4b91 80%, #083b78 100%);color:#ffffff;}
+.a-glow{position:absolute;left:-14cqw;top:-24cqw;width:70cqw;height:70cqw;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.20) 0%,rgba(255,255,255,0) 70%);}
+.a-glow2{position:absolute;right:-16cqw;bottom:-22cqw;width:66cqw;height:66cqw;border-radius:50%;background:radial-gradient(circle,rgba(126,194,255,.22) 0%,rgba(126,194,255,0) 70%);}
+.a-frame{position:absolute;inset:4.5cqw;border:.28cqw solid rgba(232,201,126,.80);}
+.a-frame::after{content:"";position:absolute;inset:1.15cqw;border:.13cqw solid rgba(232,201,126,.42);}
+.a-in{position:absolute;inset:4.5cqw;padding-top:2.3cqw;display:flex;flex-direction:column;align-items:center;}
+.a-crest{width:7.1cqw;height:7.1cqw;color:#E8C97E;}
+.a-word{margin-top:1.1cqw;font-family:'Cinzel',serif;font-weight:600;font-size:4.6cqw;letter-spacing:.155em;padding-left:.155em;line-height:1;white-space:nowrap;color:#E8C97E;}
+.a-ko{margin-top:1.05cqw;font-family:'Nanum Myeongjo',serif;font-weight:800;font-size:2.9cqw;letter-spacing:.36em;padding-left:.36em;color:#ffffff;line-height:1;}
+.a-rule{display:flex;align-items:center;gap:1.5cqw;margin-top:1.45cqw;width:44cqw;color:#E8C97E;}
+.a-rule i{flex:1;height:.16cqw;background:linear-gradient(90deg,rgba(232,201,126,0),rgba(232,201,126,.9));}
+.a-rule i:last-child{background:linear-gradient(90deg,rgba(232,201,126,.9),rgba(232,201,126,0));}
+.a-rule b{font-size:1.45cqw;font-weight:400;line-height:1;}
+.a-slogan{margin-top:1.0cqw;font-family:'Nanum Myeongjo',serif;font-weight:400;font-size:2.14cqw;letter-spacing:.05em;color:#F4FAFF;white-space:nowrap;}
+.a-slogan em{font-style:normal;color:#E8C97E;}
+.a-boat{position:absolute;left:50%;bottom:3.6cqw;transform:translateX(-50%);width:47cqw;height:auto;filter:drop-shadow(0 .8cqw 1.5cqw rgba(3,24,56,.32));}
+
+/* ----- B front ----- */
+.fv-b{background:#ffffff;color:#0E2A52;}
+.fv-b .b-art{position:absolute;inset:0;width:100%;height:100%;}
+.b-in{position:absolute;left:7.4cqw;top:0;bottom:0;width:55cqw;display:flex;flex-direction:column;justify-content:center;padding-top:.4cqw;}
+.b-eyebrow{font-family:'Montserrat',sans-serif;font-weight:600;font-size:1.95cqw;letter-spacing:.32em;color:#5f86b5;line-height:1;}
+.b-word{margin-top:2.0cqw;font-family:'Marcellus',serif;font-size:6.15cqw;letter-spacing:.045em;color:#0E2A52;line-height:1;white-space:nowrap;}
+.b-sub{display:flex;align-items:baseline;gap:2.4cqw;margin-top:1.55cqw;}
+.b-cafe{font-family:'Marcellus',serif;font-size:4.8cqw;letter-spacing:.16em;color:#1553A6;line-height:1;}
+.b-ko{font-family:'Noto Sans KR',sans-serif;font-weight:500;font-size:3.05cqw;letter-spacing:.26em;color:#173766;line-height:1;white-space:nowrap;}
+.b-line{margin-top:2.1cqw;display:flex;align-items:center;gap:1.6cqw;}
+.b-line i{display:block;width:6.4cqw;height:.32cqw;background:#1553A6;flex:0 0 auto;}
+.b-line span{flex:1;height:.12cqw;background:#cfdff3;}
+.b-slogan{margin-top:1.7cqw;font-family:'Noto Sans KR',sans-serif;font-weight:400;font-size:2.28cqw;letter-spacing:.01em;color:#3d5a80;white-space:nowrap;}
+.b-station{position:absolute;left:7.4cqw;bottom:2.9cqw;display:flex;align-items:center;gap:1.3cqw;z-index:2;}
+.b-station .pill{font-family:'Montserrat',sans-serif;font-weight:700;font-size:1.65cqw;letter-spacing:.14em;color:#fff;background:#1553A6;border-radius:1.8cqw;padding:.72cqw 2.0cqw .68cqw;line-height:1;}
+.b-station .txt{font-size:2.05cqw;color:#44618a;letter-spacing:.01em;line-height:1;white-space:nowrap;}
+
+/* ----- C front ----- */
+.fv-c{background:#F3EDE0;background-image:radial-gradient(rgba(20,38,63,.05) .06cqw,transparent .07cqw),radial-gradient(rgba(120,90,50,.045) .05cqw,transparent .06cqw);background-size:2.7cqw 2.7cqw,3.9cqw 3.9cqw;background-position:0 0,1.3cqw 1cqw;color:#14263F;}
+.c-stub-bg{position:absolute;right:0;top:0;width:27.5cqw;height:100%;background:#14263F;}
+.c-stub-bg::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 120% at 100% 0%,rgba(72,110,163,.42) 0%,rgba(20,38,63,0) 60%);}
+.c-main{position:absolute;left:0;top:0;width:72.5cqw;height:100%;padding:4.9cqw 1.5cqw 4.0cqw 5.8cqw;display:flex;flex-direction:column;}
+.c-top{display:flex;justify-content:space-between;align-items:baseline;padding-right:2.4cqw;}
+.c-bp{font-family:'Montserrat',sans-serif;font-weight:700;font-size:2.02cqw;letter-spacing:.28em;color:#14263F;line-height:1;}
+.c-no{font-family:'Montserrat',sans-serif;font-weight:600;font-size:1.8cqw;letter-spacing:.12em;color:#96703a;line-height:1;}
+.c-route{margin-top:2.35cqw;display:flex;align-items:center;gap:1.5cqw;white-space:nowrap;}
+.c-city{font-family:'Montserrat',sans-serif;font-weight:700;font-size:4.45cqw;letter-spacing:.02em;color:#14263F;line-height:1;}
+.c-arrow{width:6.6cqw;height:2.5cqw;color:#A77B3D;flex:0 0 auto;}
+.c-ton{margin-top:1.45cqw;font-family:'Montserrat',sans-serif;font-weight:600;font-size:1.78cqw;letter-spacing:.21em;color:#96703a;line-height:1;white-space:nowrap;}
+.c-mid{margin-top:2.5cqw;display:flex;align-items:center;gap:2.3cqw;}
+.c-anko{width:6.6cqw;height:6.6cqw;color:#A77B3D;flex:0 0 auto;}
+.c-ko{font-family:'Nanum Myeongjo',serif;font-weight:800;font-size:4.05cqw;letter-spacing:.13em;color:#14263F;line-height:1;white-space:nowrap;}
+.c-en{margin-top:.95cqw;font-family:'Marcellus',serif;font-size:2.5cqw;letter-spacing:.19em;color:#3a4c66;line-height:1;}
+.c-slogan{margin-top:1.5cqw;font-size:2.05cqw;color:#5d6a7d;letter-spacing:.01em;white-space:nowrap;}
+.c-stamp{position:absolute;right:.9cqw;bottom:11.4cqw;width:17.6cqw;height:17.6cqw;color:#A77B3D;opacity:.78;transform:rotate(-9deg);}
+.c-fields{margin-top:auto;display:flex;padding-right:2.6cqw;border-top:.22cqw dashed rgba(20,38,63,.42);padding-top:1.7cqw;}
+.c-fld{flex:1;min-width:0;padding-left:1.7cqw;border-left:.12cqw solid rgba(20,38,63,.24);}
+.c-fld:first-child{padding-left:0;border-left:0;}
+.c-fld span{display:block;font-family:'Montserrat',sans-serif;font-weight:600;font-size:1.42cqw;letter-spacing:.16em;color:#8a7a5f;line-height:1;}
+.c-fld b{display:block;margin-top:.7cqw;font-family:'Montserrat',sans-serif;font-weight:600;font-size:2.42cqw;letter-spacing:.03em;color:#14263F;line-height:1;white-space:nowrap;}
+.c-fld b small{font-size:1.45cqw;letter-spacing:.07em;color:#5d6a7d;font-weight:500;}
+.c-perf{position:absolute;right:27.5cqw;top:0;height:100%;border-left:.24cqw dashed rgba(20,38,63,.55);z-index:3;}
+.c-perf i{position:absolute;left:-2.55cqw;width:5.1cqw;height:5.1cqw;border-radius:50%;background:#F3EDE0;border:.24cqw solid rgba(20,38,63,.55);}
+.c-perf i.t{top:-2.55cqw;}
+.c-perf i.b{bottom:-2.55cqw;}
+.c-stub{position:absolute;right:0;top:0;width:27.5cqw;height:100%;padding:4.9cqw 3.4cqw 4.0cqw;display:flex;flex-direction:column;align-items:center;color:#F3EDE0;z-index:4;}
+.c-s-anc{width:9.2cqw;height:9.2cqw;color:#D7BE8E;}
+.c-s-brand{margin-top:1.6cqw;font-family:'Montserrat',sans-serif;font-weight:600;font-size:2.05cqw;letter-spacing:.24em;color:#E7D4AC;line-height:1;text-align:center;white-space:nowrap;}
+.c-s-brand span{display:block;margin-top:1.05cqw;}
+.c-s-ko{margin-top:2.05cqw;font-family:'Nanum Myeongjo',serif;font-weight:700;font-size:3.0cqw;letter-spacing:.03em;color:#F3EDE0;line-height:1;white-space:nowrap;}
+.c-s-route{margin-top:1.5cqw;font-family:'Montserrat',sans-serif;font-weight:600;font-size:1.42cqw;letter-spacing:.15em;color:rgba(231,212,172,.85);line-height:1;white-space:nowrap;}
+.c-s-meta{margin-top:auto;text-align:center;font-family:'Montserrat',sans-serif;font-weight:500;font-size:1.45cqw;letter-spacing:.13em;color:rgba(231,212,172,.78);line-height:1.6;}
+.c-s-admit{margin-top:1.2cqw;border-top:.14cqw solid rgba(231,212,172,.5);padding-top:1.35cqw;width:100%;text-align:center;font-family:'Montserrat',sans-serif;font-weight:600;font-size:1.62cqw;letter-spacing:.22em;color:#E7D4AC;line-height:1;}
+
+/* ===== BACK : shared themed ===== */
+.bk{position:absolute;inset:0;background:var(--bk-bg);color:var(--bk-fg);overflow:hidden;}
+.bk.bk-paper{background-image:radial-gradient(rgba(20,38,63,.05) .06cqw,transparent .07cqw),radial-gradient(rgba(120,90,50,.045) .05cqw,transparent .06cqw);background-size:2.7cqw 2.7cqw,3.9cqw 3.9cqw;background-position:0 0,1.3cqw 1cqw;}
+.bk-frame,.bk-topbar,.bk-perf,.bk-anchor,.bk-pill{display:none;}
+body[data-theme="A"] .bk-frame{display:block;position:absolute;inset:4.4cqw;border:.26cqw solid rgba(217,180,90,.62);pointer-events:none;}
+body[data-theme="A"] .bk-frame::after{content:"";position:absolute;inset:1.1cqw;border:.11cqw solid rgba(217,180,90,.34);}
+body[data-theme="A"] .bk-anchor{display:block;width:6.6cqw;height:6.6cqw;color:var(--bk-accent);flex:0 0 auto;}
+body[data-theme="A"] .bk-inner{padding:6.9cqw 6.5cqw 6.4cqw 6.9cqw;}
+body[data-theme="C"] .bk-rule{margin-right:20.4cqw;}
+body[data-theme="B"] .bk-topbar{display:block;position:absolute;left:0;top:0;width:100%;height:1.65cqw;background:linear-gradient(90deg,#0F458F 0%,#1E63C8 60%,#4E93E6 100%);}
+body[data-theme="B"] .bk-pill{display:flex;align-items:center;gap:1.1cqw;background:#EAF2FC;border:.16cqw solid #B9D3F3;border-radius:2.4cqw;padding:1.0cqw 2.1cqw 1.0cqw 1.6cqw;flex:0 0 auto;}
+body[data-theme="B"] .bk-pill svg{width:3.5cqw;height:3.5cqw;color:#1553A6;}
+body[data-theme="B"] .bk-pill b{font-size:2.05cqw;font-weight:700;color:#0E2A52;line-height:1;white-space:nowrap;}
+body[data-theme="B"] .bk-pill b em{font-style:normal;color:#1553A6;}
+body[data-theme="C"] .bk-perf{display:block;position:absolute;right:24.4cqw;top:0;height:100%;border-left:.24cqw dashed rgba(20,38,63,.55);}
+body[data-theme="C"] .bk-perf i{position:absolute;left:-2.55cqw;width:5.1cqw;height:5.1cqw;border-radius:50%;background:#F3EDE0;border:.22cqw dashed rgba(20,38,63,.5);}
+body[data-theme="C"] .bk-perf i.t{top:-2.55cqw;}
+body[data-theme="C"] .bk-perf i.b{bottom:-2.55cqw;}
+
+.bk-inner{position:absolute;inset:0;padding:4.5cqw 4.6cqw 4.0cqw 4.9cqw;display:flex;flex-direction:column;}
+.bk-head{display:flex;justify-content:space-between;align-items:flex-start;gap:2cqw;}
+.bk-brand{font-family:var(--bk-brand-ff);font-weight:var(--bk-brand-fw);font-size:2.85cqw;letter-spacing:var(--bk-brand-ls);color:var(--bk-brand);line-height:1;white-space:nowrap;}
+.bk-ko{margin-top:1.15cqw;font-family:'Nanum Myeongjo',serif;font-weight:800;font-size:2.75cqw;letter-spacing:.26em;color:var(--bk-ko);line-height:1;white-space:nowrap;}
+.bk-rule{margin-top:1.8cqw;height:.24cqw;background:var(--bk-rule);}
+.bk-body{flex:1;display:flex;gap:2.5cqw;margin-top:1.7cqw;min-height:0;}
+.bk-info{flex:1;min-width:0;display:flex;flex-direction:column;}
+.bk-row{display:flex;align-items:flex-start;gap:1.4cqw;padding:.52cqw 0;}
+.bk-ic{flex:0 0 5.5cqw;height:5.5cqw;border-radius:50%;background:var(--bk-ic-bg);color:var(--bk-ic-fg);display:flex;align-items:center;justify-content:center;}
+.bk-ic svg{width:3.2cqw;height:3.2cqw;}
+.bk-v{padding-top:.2cqw;font-size:3.02cqw;line-height:1.28;color:var(--bk-fg);letter-spacing:-.01em;}
+.bk-v strong{font-weight:700;}
+.bk-small{display:block;margin-top:.28cqw;font-size:2.4cqw;color:var(--bk-muted);line-height:1.3;letter-spacing:0;}
+.bk-slogan{display:none;}
+body[data-theme="B"] .bk-slogan{display:flex;align-items:center;gap:1.2cqw;margin-top:auto;font-size:2.2cqw;letter-spacing:.01em;color:#4b6a92;line-height:1;white-space:nowrap;}
+body[data-theme="B"] .bk-slogan::before{content:"";width:5.6cqw;height:.24cqw;background:#1553A6;flex:0 0 auto;}
+.bk-tags{margin-top:auto;padding-top:1.25cqw;display:grid;grid-template-columns:1fr 1fr;gap:.5cqw 1.6cqw;}
+body[data-theme="B"] .bk-tags{margin-top:1.15cqw;padding-top:1.05cqw;}
+.bk-tag{display:flex;align-items:center;gap:.85cqw;font-size:2.42cqw;line-height:1.3;color:var(--bk-tag);white-space:nowrap;letter-spacing:-.02em;}
+.bk-tag::before{content:"";width:1.0cqw;height:1.0cqw;background:var(--bk-accent);transform:rotate(45deg);flex:0 0 auto;}
+.bk-qr{flex:0 0 19cqw;display:flex;flex-direction:column;align-items:center;padding-top:.2cqw;}
+body[data-theme="C"] .bk-qr{flex-basis:17.4cqw;padding-top:1.6cqw;}
+.bk-qr .q{display:none;width:16.5cqw;height:16.5cqw;padding:.7cqw;background:#fff;}
+body[data-theme="A"] .bk-qr .q-a,
+body[data-theme="B"] .bk-qr .q-b,
+body[data-theme="C"] .bk-qr .q-c{display:block;}
+body[data-theme="A"] .bk-qr .q-a{border:.18cqw solid rgba(15,95,175,.32);background:#FFFFFF;}
+body[data-theme="B"] .bk-qr .q-b{border:.18cqw solid #cfe0f5;border-radius:1.5cqw;background:#fff;}
+body[data-theme="C"] .bk-qr .q-c{border:.18cqw solid rgba(20,38,63,.45);background:#F3EDE0;}
+.bk-qr-cap{margin-top:1.0cqw;font-family:'Montserrat',sans-serif;font-weight:700;font-size:1.72cqw;letter-spacing:.16em;color:var(--bk-accent);line-height:1;}
+
+/* Flip controls */
+.flipbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;padding:0 4px;}
+.seg{display:inline-flex;padding:3px;border-radius:999px;background:var(--chip-bg);border:1px solid var(--chip-brd);}
+.seg button{padding:8px 20px;border-radius:999px;font-size:13px;font-weight:500;letter-spacing:.02em;color:var(--muted);line-height:1;transition:all .2s ease;}
+.seg button.on{background:var(--chip-on-bg);color:var(--chip-on-fg);font-weight:700;}
+.hint{font-size:11.5px;color:var(--muted);letter-spacing:.01em;}
+
+/* ---------- Action buttons ---------- */
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px;}
+.act{display:flex;align-items:center;gap:11px;text-align:left;padding:13px 12px;border-radius:18px;background:var(--surface);border:1px solid var(--surface-brd);color:var(--surface-fg);min-height:72px;transition:transform .15s ease,box-shadow .2s ease;box-shadow:0 6px 16px rgba(0,0,0,.06);}
+.act:active{transform:scale(.975);}
+.act .ic{flex:0 0 38px;width:38px;height:38px;border-radius:12px;background:var(--icon-bg);color:var(--icon-fg);display:flex;align-items:center;justify-content:center;}
+.act .ic svg{width:20px;height:20px;}
+.act .tx{min-width:0;display:flex;flex-direction:column;gap:4px;}
+.act .tx b{font-size:14.5px;font-weight:700;letter-spacing:-.01em;line-height:1.15;color:var(--surface-fg);}
+.act .tx small{font-size:11px;font-weight:400;color:var(--surface-sub);line-height:1.3;letter-spacing:-.01em;word-break:keep-all;}
+.act.primary{grid-column:1 / -1;min-height:78px;}
+.act.primary .ic{flex-basis:44px;width:44px;height:44px;border-radius:14px;}
+.act.primary .ic svg{width:23px;height:23px;}
+.act.primary .tx b{font-size:16px;}
+.act.primary .tx small{font-size:11.5px;}
+
+/* ---------- Footer ---------- */
+.foot{margin-top:26px;padding:0 4px;text-align:center;font-size:11.5px;color:var(--muted);line-height:1.7;letter-spacing:0;word-break:keep-all;}
+.foot .nowrap{white-space:nowrap;}
+.foot b{display:block;font-family:'Cinzel',serif;font-weight:600;font-size:10.5px;letter-spacing:.24em;color:var(--accent);margin-bottom:4px;}
+.foot .sep{display:inline-block;margin:0 5px;opacity:.5;}
+
+/* ---------- Toast ---------- */
+.toast{position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));transform:translate(-50%,20px);max-width:calc(100vw - 44px);padding:12px 18px;border-radius:999px;background:var(--toast-bg);color:var(--toast-fg);font-size:13px;font-weight:500;letter-spacing:-.01em;line-height:1.35;text-align:center;box-shadow:0 14px 34px rgba(0,0,0,.28);opacity:0;pointer-events:none;transition:opacity .25s ease,transform .25s ease;z-index:80;}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+
+/* ---------- Modals ---------- */
+.modal{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:22px;}
+.modal[hidden]{display:none;}
+.modal-backdrop{position:absolute;inset:0;background:rgba(4,10,20,.62);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);}
+.modal-panel{position:relative;width:100%;max-width:340px;background:var(--modal-panel);color:var(--modal-fg);border:1px solid var(--modal-brd);border-radius:24px;padding:26px 22px 24px;box-shadow:0 30px 70px rgba(0,0,0,.45);text-align:center;animation:pop .28s cubic-bezier(.2,.8,.25,1);}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.96);}to{opacity:1;transform:none;}}
+.modal-x{position:absolute;right:14px;top:14px;width:34px;height:34px;border-radius:50%;background:var(--accent-soft);color:var(--modal-fg);font-size:19px;line-height:1;display:flex;align-items:center;justify-content:center;}
+.modal-kicker{font-family:'Montserrat',sans-serif;font-weight:700;font-size:10px;letter-spacing:.24em;color:var(--accent);}
+.modal-title{margin-top:8px;font-family:'Nanum Myeongjo',serif;font-weight:800;font-size:21px;letter-spacing:.01em;line-height:1.3;}
+.modal-desc{margin-top:7px;font-size:12.5px;color:var(--muted);line-height:1.5;word-break:keep-all;}
+.qr-box{margin:18px auto 0;width:236px;max-width:100%;aspect-ratio:1;background:#fff;border-radius:16px;padding:12px;box-shadow:0 10px 28px rgba(0,0,0,.18);}
+.qr-box svg,.qr-box img{width:100%;height:100%;}
+.qr-box svg path{fill:var(--qr-fill);}
+.qr-cap{margin-top:14px;font-size:12px;font-weight:500;color:var(--modal-fg);letter-spacing:.01em;}
+.qr-cap b{color:var(--accent);}
+/* install modal steps */
+.steps{margin-top:18px;text-align:left;display:flex;flex-direction:column;gap:10px;}
+.step{display:flex;gap:11px;align-items:flex-start;padding:11px 13px;border-radius:14px;background:var(--accent-soft);}
+.step .n{flex:0 0 22px;height:22px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-family:'Montserrat',sans-serif;font-weight:700;font-size:11px;display:flex;align-items:center;justify-content:center;margin-top:1px;}
+.step p{font-size:12.5px;line-height:1.45;color:var(--modal-fg);word-break:keep-all;}
+.step p b{font-weight:700;}
+.modal-note{margin-top:14px;font-size:11.5px;color:var(--muted);line-height:1.5;word-break:keep-all;}
+.modal-ok{margin-top:18px;width:100%;padding:13px;border-radius:14px;background:var(--accent);color:var(--on-accent);font-weight:700;font-size:14px;letter-spacing:.01em;}
+
+@media (min-width:520px){
+  .top h1{font-size:36px;}
+  .actions{gap:12px;}
+}
+@media (max-width:380px){
+  .actions{grid-template-columns:1fr;}
+  .act{min-height:64px;padding:11px 13px;}
+  .act.primary{min-height:72px;}
+  .act .tx b{font-size:15px;}
+  .act .tx small{font-size:11.5px;}
+}
+@media (max-width:345px){
+  .install span{display:none;}
+  .install{padding:9px;gap:0;}
+  .top-brand{font-size:11px;letter-spacing:.16em;}
+  .chip{font-size:11.5px;padding:8px 4px;gap:5px;}
+}
+@media (display-mode:standalone){
+  .install{display:none;}
+}
+@media (prefers-reduced-motion:reduce){
+  .card3d{transition:none;}
+  .modal-panel{animation:none;}
+}
+</style>
+</head>
+<body data-theme="A">
+
+<div class="app">
+  <header class="top">
+    <div class="top-row">
+      <div class="top-brand"><i></i>MACHO MARINE CAFE</div>
+      <button class="install" id="installBtn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.6"/><path d="M12 7v7M9 11.2l3 3 3-3"/><path d="M10.5 18.6h3"/></svg>
+        <span>앱 설치</span>
+      </button>
+    </div>
+    <h1>마초마린카페</h1>
+    <p class="tagline">9.77톤 진짜 배 위 카페 <b>·</b> 산토리니 in 포항</p>
+    <div class="chips" role="tablist" aria-label="명함 테마 선택">
+      <button class="chip on" type="button" data-theme-btn="A" role="tab" aria-selected="true"><i class="sw sw-a"></i><b>A</b> 클래식</button>
+      <button class="chip" type="button" data-theme-btn="B" role="tab" aria-selected="false"><i class="sw sw-b"></i><b>B</b> 에게해</button>
+      <button class="chip" type="button" data-theme-btn="C" role="tab" aria-selected="false"><i class="sw sw-c"></i><b>C</b> 보딩패스</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="stage" aria-label="명함 앞면과 뒷면">
+      <div class="card3d" id="card3d" data-face="front" role="button" tabindex="0" aria-label="명함을 탭하면 앞면과 뒷면이 뒤집힙니다">
+        <!-- FRONT -->
+        <div class="face front">
+          <div class="fit">
+
+            <!-- A front -->
+            <div class="fv fv-a">
+              <div class="a-glow"></div>
+              <div class="a-glow2"></div>
+              <div class="a-frame"></div>
+              <div class="a-in">
+                <svg class="a-crest" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="50" cy="50" r="46" stroke-width="1.6"/><circle cx="50" cy="50" r="41.4" stroke-width=".6"/>
+                  <circle cx="50" cy="23.5" r="5.4" stroke-width="2.5"/><path d="M50 29 V78" stroke-width="2.6"/><path d="M36 42.5 H64" stroke-width="2.6"/>
+                  <path d="M27 55 C28 70 38 79 50 79 C62 79 72 70 73 55" stroke-width="2.6"/><path d="M27 55 l-5.5 4.2 6.6 2.6 M73 55 l5.5 4.2 -6.6 2.6" stroke-width="1.9"/>
+                </svg>
+                <div class="a-word">MACHO MARINE CAFE</div>
+                <div class="a-ko">마초마린카페</div>
+                <div class="a-rule"><i></i><b>◆</b><i></i></div>
+                <div class="a-slogan">9.77톤 진짜 배 위 카페 <em>·</em> 산토리니 in 포항</div>
+              </div>
+              <img class="a-boat" src="./img/boat_a.webp" alt="" aria-hidden="true">
+            </div>
+
+            <!-- B front -->
+            <div class="fv fv-b">
+              <svg class="b-art" viewBox="0 0 92 52" preserveAspectRatio="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="bblue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E74D0"/><stop offset="1" stop-color="#114A9A"/></linearGradient>
+                  <linearGradient id="blight" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#DCEAFB"/><stop offset="1" stop-color="#EDF4FD"/></linearGradient>
+                </defs>
+                <path d="M0 0 H92 V10 C70 16 50 5 30 9 C18 11 8 15 0 13 Z" fill="#F2F7FD"/>
+                <path d="M63.5 52 V22.5 A16.25 16.25 0 0 1 96 22.5 V52 Z" fill="url(#bblue)"/>
+                <path d="M69.6 52 V23.2 A10.15 10.15 0 0 1 89.9 23.2 V52" fill="none" stroke="#FFFFFF" stroke-opacity=".92" stroke-width=".5"/>
+                <circle cx="79.75" cy="22.6" r="2.5" fill="none" stroke="#FFFFFF" stroke-opacity=".9" stroke-width=".45"/>
+                <path d="M77.25 22.6 H82.25 M79.75 20.1 V25.1" stroke="#FFFFFF" stroke-opacity=".9" stroke-width=".4"/>
+                <path d="M63.5 44.5 C69 41.5 73.5 46.5 79 44 C83.5 42 87.5 44 92 42.5 V52 H63.5 Z" fill="#0E4190"/>
+                <path d="M0 46.5 C10 42.5 18 48 29 44.5 C38 41.5 45 46.5 54 44.5 C58 43.6 61 44 63.5 45 L63.5 52 H0 Z" fill="url(#blight)"/>
+                <path d="M0 46.9 C10 43 18 48.4 29 45 C38 42 45 47 54 45 C58 44.1 61 44.5 63.5 45.4" fill="none" stroke="#8FB8EA" stroke-width=".26"/>
+                <path d="M30 49.3 C37 47.4 42 50.2 50 48.6 C55 47.6 59 48.4 63.5 49.2" fill="none" stroke="#A9C9F0" stroke-width=".22"/>
+              </svg>
+              <div class="b-in">
+                <div class="b-eyebrow">SANTORINI IN POHANG</div>
+                <div class="b-word">MACHO MARINE</div>
+                <div class="b-sub"><span class="b-cafe">CAFE</span><span class="b-ko">마초마린카페</span></div>
+                <div class="b-line"><i></i><span></span></div>
+                <div class="b-slogan">9.77톤 진짜 배 위 카페 · 산토리니 in 포항</div>
+              </div>
+              <div class="b-station"><span class="pill">KTX POHANG</span><span class="txt">포항역에서 3분 · 이인로20번길 6-7</span></div>
+            </div>
+
+            <!-- C front -->
+            <div class="fv fv-c">
+              <div class="c-stub-bg"></div>
+              <div class="c-main">
+                <div class="c-top"><span class="c-bp">BOARDING PASS</span><span class="c-no">No. 0977</span></div>
+                <div class="c-route">
+                  <span class="c-city">POHANG</span>
+                  <svg class="c-arrow" viewBox="0 0 60 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12 H52"/><path d="M43 4 L53 12 L43 20"/><circle cx="10" cy="12" r="2.4" fill="currentColor" stroke="none"/></svg>
+                  <span class="c-city">SANTORINI</span>
+                </div>
+                <div class="c-ton">9.77 TON · REAL CRUISER CAFE</div>
+                <div class="c-mid">
+                  <svg class="c-anko" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="50" cy="23.5" r="5.6" stroke-width="2.6"/><path d="M50 29 V78" stroke-width="2.8"/><path d="M35 42.5 H65" stroke-width="2.8"/>
+                    <path d="M26 55 C27 70 37 79 50 79 C63 79 73 70 74 55" stroke-width="2.8"/><path d="M26 55 l-6 4.3 7 2.7 M74 55 l6 4.3 -7 2.7" stroke-width="2"/>
+                  </svg>
+                  <div>
+                    <div class="c-ko">마초마린카페</div>
+                    <div class="c-en">MACHO MARINE CAFE</div>
+                  </div>
+                </div>
+                <div class="c-slogan">9.77톤 진짜 배 위 카페 · 산토리니 in 포항</div>
+                <svg class="c-stamp" viewBox="0 0 120 120" fill="none" stroke="currentColor" aria-hidden="true">
+                  <defs><path id="stampCircle" d="M60,60 m-43,0 a43,43 0 1,1 86,0 a43,43 0 1,1 -86,0"/></defs>
+                  <circle cx="60" cy="60" r="57" stroke-width="2"/><circle cx="60" cy="60" r="52.5" stroke-width="0.8"/><circle cx="60" cy="60" r="30" stroke-width="0.8" stroke-dasharray="1.6 2.2"/>
+                  <text font-family="Montserrat" font-weight="600" font-size="6.7" letter-spacing="1.05" fill="currentColor" stroke="none"><textPath href="#stampCircle" startOffset="0">MACHO MARINE CAFE · POHANG · SANTORINI ·</textPath></text>
+                  <g stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="60" cy="47" r="3.4" stroke-width="1.8"/><path d="M60 50.5 V74" stroke-width="2"/><path d="M51.5 58.5 H68.5" stroke-width="2"/>
+                    <path d="M46 66 C46.5 73.5 52 78 60 78 C68 78 73.5 73.5 74 66" stroke-width="2"/><path d="M46 66 l-3.2 2.6 4 1.6 M74 66 l3.2 2.6 -4 1.6" stroke-width="1.4"/>
+                  </g>
+                </svg>
+                <div class="c-fields">
+                  <div class="c-fld"><span>GATE</span><b>054</b></div>
+                  <div class="c-fld"><span>SEAT</span><b>9.77 <small>TON</small></b></div>
+                  <div class="c-fld"><span>CLASS</span><b>OCEAN <small>VIEW</small></b></div>
+                  <div class="c-fld"><span>BOARDING</span><b>09:00</b></div>
+                </div>
+              </div>
+              <div class="c-perf"><i class="t"></i><i class="b"></i></div>
+              <div class="c-stub">
+                <svg class="c-s-anc" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="50" cy="50" r="46" stroke-width="1.6"/><circle cx="50" cy="50" r="41.4" stroke-width=".6"/>
+                  <circle cx="50" cy="23.5" r="5.4" stroke-width="2.5"/><path d="M50 29 V78" stroke-width="2.6"/><path d="M36 42.5 H64" stroke-width="2.6"/>
+                  <path d="M27 55 C28 70 38 79 50 79 C62 79 72 70 73 55" stroke-width="2.6"/><path d="M27 55 l-5.5 4.2 6.6 2.6 M73 55 l5.5 4.2 -6.6 2.6" stroke-width="1.9"/>
+                </svg>
+                <div class="c-s-brand">MACHO MARINE<span>CAFE</span></div>
+                <div class="c-s-ko">마초마린카페</div>
+                <div class="c-s-route">POHANG → SANTORINI</div>
+                <div class="c-s-meta">GATE 054 · BOARDING 09:00<br>BRUNCH 11:00</div>
+                <div class="c-s-admit">ADMIT ONE</div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- BACK -->
+        <div class="face back">
+          <div class="fit bk bk-paper">
+            <div class="bk-frame"></div>
+            <div class="bk-topbar"></div>
+            <div class="bk-perf"><i class="t"></i><i class="b"></i></div>
+            <div class="bk-inner">
+              <div class="bk-head">
+                <div>
+                  <div class="bk-brand">MACHO MARINE CAFE</div>
+                  <div class="bk-ko">마초마린카페</div>
+                </div>
+                <svg class="bk-anchor" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="50" cy="50" r="46" stroke-width="1.6"/><circle cx="50" cy="50" r="41.4" stroke-width=".6"/>
+                  <circle cx="50" cy="23.5" r="5.4" stroke-width="2.5"/><path d="M50 29 V78" stroke-width="2.6"/><path d="M36 42.5 H64" stroke-width="2.6"/>
+                  <path d="M27 55 C28 70 38 79 50 79 C62 79 72 70 73 55" stroke-width="2.6"/><path d="M27 55 l-5.5 4.2 6.6 2.6 M73 55 l5.5 4.2 -6.6 2.6" stroke-width="1.9"/>
+                </svg>
+                <div class="bk-pill">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14h16l-2.2 4.5H6.2z"/><path d="M7 14V8.5h10V14"/><path d="M10 8.5V5h4v3.5"/><circle cx="9.2" cy="11.4" r="1"/><circle cx="14.8" cy="11.4" r="1"/></svg>
+                  <b>KTX 포항역 <em>3분</em></b>
+                </div>
+              </div>
+              <div class="bk-rule"></div>
+              <div class="bk-body">
+                <div class="bk-info">
+                  <div class="bk-row">
+                    <span class="bk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg></span>
+                    <div class="bk-v">경북 포항시 북구 흥해읍 이인로20번길 6-7<span class="bk-small">KTX 포항역 3분 · 9.77톤 크루저 위의 카페</span></div>
+                  </div>
+                  <div class="bk-row">
+                    <span class="bk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5h3.2l1.5 4-2 1.4a11.5 11.5 0 0 0 5.9 5.9l1.4-2 4 1.5V18a1.8 1.8 0 0 1-1.9 1.8C10 19.5 4.5 14 4.2 6.4A1.8 1.8 0 0 1 5 4.5z"/></svg></span>
+                    <div class="bk-v"><strong>054-262-2488</strong></div>
+                  </div>
+                  <div class="bk-row">
+                    <span class="bk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.2V12l3.2 2"/></svg></span>
+                    <div class="bk-v">09:00 – 22:00 · 브런치 11:00~<span class="bk-small">매주 화요일 휴무</span></div>
+                  </div>
+                  <div class="bk-slogan">9.77톤 진짜 배 위 카페 · 산토리니 in 포항</div>
+                  <div class="bk-tags">
+                    <div class="bk-tag">9.77톤 크루저 전시</div>
+                    <div class="bk-tag">산토리니 블루&amp;화이트</div>
+                    <div class="bk-tag">직접 구운 빵·브런치</div>
+                    <div class="bk-tag">별관 20명 단체석</div>
+                  </div>
+                </div>
+                <div class="bk-qr">
+                  <img class="q q-a" src="./qr-a.png" alt="마초마린카페 디지털 명함 QR 코드" loading="lazy">
+                  <img class="q q-b" src="./qr-b.png" alt="마초마린카페 디지털 명함 QR 코드" loading="lazy">
+                  <img class="q q-c" src="./qr-c.png" alt="마초마린카페 디지털 명함 QR 코드" loading="lazy">
+                  <span class="bk-qr-cap">DIGITAL CARD</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flipbar">
+        <div class="seg" role="tablist" aria-label="명함 앞뒷면 보기">
+          <button type="button" class="on" data-face-btn="front" role="tab" aria-selected="true">앞면</button>
+          <button type="button" data-face-btn="back" role="tab" aria-selected="false">뒷면</button>
+        </div>
+        <span class="hint">카드를 탭해도 뒤집혀요</span>
+      </div>
+    </section>
+
+    <section class="actions" aria-label="명함 전달과 저장">
+      <button class="act primary" id="btnSave" type="button">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.6"/><circle cx="9" cy="11" r="2"/><path d="M6 16.2c.6-1.6 1.7-2.4 3-2.4s2.4.8 3 2.4"/><path d="M14.2 10h4M14.2 13.4h4"/></svg></span>
+        <span class="tx"><b>연락처 바로 저장</b><small>내 폰 주소록에 .vcf 파일로 저장됩니다</small></span>
+      </button>
+
+      <a class="act" id="btnCall" href="tel:054-262-2488">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5h3.2l1.5 4-2 1.4a11.5 11.5 0 0 0 5.9 5.9l1.4-2 4 1.5V18a1.8 1.8 0 0 1-1.9 1.8C10 19.5 4.5 14 4.2 6.4A1.8 1.8 0 0 1 5 4.5z"/></svg></span>
+        <span class="tx"><b>매장 전화</b><small>054-262-2488</small></span>
+      </a>
+
+      <a class="act" id="btnMap" href="https://map.naver.com/p/entry/place/1079792898" target="_blank" rel="noopener">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg></span>
+        <span class="tx"><b>길찾기</b><small>네이버 지도로 열기</small></span>
+      </a>
+
+      <button class="act" id="btnCopyAddr" type="button">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2.2"/><path d="M15.5 8.5V6.2A2.2 2.2 0 0 0 13.3 4H6.2A2.2 2.2 0 0 0 4 6.2v7.1a2.2 2.2 0 0 0 2.2 2.2h2.3"/></svg></span>
+        <span class="tx"><b>주소 복사</b><small>이인로20번길 6-7</small></span>
+      </button>
+
+      <button class="act" id="btnShare" type="button">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5.2" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.8" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg></span>
+        <span class="tx"><b>명함 보내기</b><small>카톡·문자로 전달</small></span>
+      </button>
+
+      <button class="act" id="btnQR" type="button">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.2" y="3.2" width="7" height="7" rx="1.4"/><rect x="13.8" y="3.2" width="7" height="7" rx="1.4"/><rect x="3.2" y="13.8" width="7" height="7" rx="1.4"/><path d="M14.2 14.2h2.8v2.8h-2.8zM19.6 14.2h1.2M14.2 19.4v1.2M19.8 19.6h1M6.6 6.6h1.2M17.2 6.6h1.2M6.6 17.2h1.2"/></svg></span>
+        <span class="tx"><b>QR 코드</b><small>상대 폰 카메라로 스캔</small></span>
+      </button>
+
+      <button class="act" id="btnInstall2" type="button">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.6"/><path d="M12 7v7M9 11.2l3 3 3-3"/><path d="M10.5 18.6h3"/></svg></span>
+        <span class="tx"><b>홈 화면에 추가</b><small>앱처럼 설치</small></span>
+      </button>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <b>MACHO MARINE CAFE</b>
+    경북 포항시 북구 흥해읍 이인로20번길 6-7<span class="sep">·</span><span class="nowrap">054-262-2488</span><br>
+    <span class="nowrap">09:00 – 22:00 (브런치 11:00~ / 화요일 휴무)</span><span class="sep">·</span><span class="nowrap">KTX 포항역 3분</span>
+  </footer>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- QR modal -->
+<div class="modal" id="qrModal" hidden aria-hidden="true">
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="qrTitle">
+    <button class="modal-x" type="button" data-close aria-label="닫기">×</button>
+    <div class="modal-kicker">SCAN ME</div>
+    <div class="modal-title" id="qrTitle">스캔하면 바로 열려요</div>
+    <div class="qr-box" id="qrBox"></div>
+    <div class="qr-cap" id="qrCap">마초마린카페 <b>디지털 명함</b></div>
+    <p class="modal-desc" id="qrDesc">상대방 폰 카메라로 이 QR을 비춰 주세요.</p>
+  </div>
+</div>
+
+<!-- Install modal -->
+<div class="modal" id="installModal" hidden aria-hidden="true">
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="installTitle">
+    <button class="modal-x" type="button" data-close aria-label="닫기">×</button>
+    <div class="modal-kicker">HOME SCREEN APP</div>
+    <div class="modal-title" id="installTitle">홈 화면에 앱처럼 추가</div>
+    <p class="modal-desc">한 번 추가하면 인터넷이 없어도 명함과 QR이 바로 열립니다.</p>
+    <div class="steps">
+      <div class="step"><span class="n">1</span><p><b>아이폰(사파리)</b> — 아래 <b>공유</b> 버튼을 누르고 <b>‘홈 화면에 추가’</b>를 선택하세요.</p></div>
+      <div class="step"><span class="n">2</span><p><b>안드로이드(크롬)</b> — 오른쪽 위 <b>점 3개 메뉴</b>에서 <b>‘앱 설치’</b> 또는 <b>‘홈 화면에 추가’</b>를 선택하세요.</p></div>
+    </div>
+    <p class="modal-note">추가된 아이콘은 다른 앱처럼 전체 화면으로 열리고, 오프라인에서도 사용할 수 있어요.</p>
+    <button class="modal-ok" type="button" data-close>확인</button>
+  </div>
+</div>
+
+<script src="./qrcode.min.js"></script>
+<script>
+(function(){
+  'use strict';
+
+  /* =========================================================
+     설정 — 배포 주소가 정해지면 deployedUrl 한 곳만 바꾸면 됩니다.
+     · deployedUrl 이 비어 있으면 QR·공유 링크는 '네이버 플레이스(확인됨)'로 연결됩니다.
+     · GitHub Pages 배포 후 예: "https://아이디.github.io/저장소/digital_card/"
+     ========================================================= */
+  var CONFIG = {
+    name: '마초마린카페',
+    enName: 'MACHO MARINE CAFE',
+    slogan: '9.77톤 진짜 배 위 카페 · 산토리니 in 포항',
+    tel: '054-262-2488',
+    address: '경북 포항시 북구 흥해읍 이인로20번길 6-7',
+    hours: '09:00 – 22:00 (브런치 11:00~ · 화요일 휴무)',
+    naverPlaceUrl: 'https://map.naver.com/p/entry/place/1079792898',
+    deployedUrl: 'https://sangjun-park-psj.github.io/macho-card/',
+    defaultTheme: 'A',
+    vcfFile: './macho_marine_cafe.vcf'
+  };
+  var THEME_CLASS = { A:'a', B:'b', C:'c' };
+
+  var $ = function(sel, root){ return (root||document).querySelector(sel); };
+  var $$ = function(sel, root){ return Array.prototype.slice.call((root||document).querySelectorAll(sel)); };
+
+  /* ---------- Toast ---------- */
+  var toastEl = $('#toast'), toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2600);
+  }
+
+  /* ---------- Theme switch ---------- */
+  var savedTheme = null;
+  try { savedTheme = localStorage.getItem('mm_theme'); } catch(e){}
+  function setTheme(t, persist){
+    if (!THEME_CLASS[t]) t = CONFIG.defaultTheme;
+    document.body.setAttribute('data-theme', t);
+    $$('.chip').forEach(function(b){
+      var on = b.getAttribute('data-theme-btn') === t;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', t === 'A' ? '#0F5FAF' : (t === 'B' ? '#e6f2fe' : '#e8dcc4'));
+    if (persist) { try { localStorage.setItem('mm_theme', t); } catch(e){} }
+  }
+  setTheme(savedTheme || CONFIG.defaultTheme, false);
+  $$('.chip').forEach(function(b){
+    b.addEventListener('click', function(){ setTheme(b.getAttribute('data-theme-btn'), true); });
+  });
+
+  /* ---------- Flip (front/back) ---------- */
+  var card3d = $('#card3d');
+  function setFace(face){
+    if (face !== 'front' && face !== 'back') face = 'front';
+    card3d.setAttribute('data-face', face);
+    $$('[data-face-btn]').forEach(function(b){
+      var on = b.getAttribute('data-face-btn') === face;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+  }
+  function toggleFace(){
+    setFace(card3d.getAttribute('data-face') === 'front' ? 'back' : 'front');
+  }
+  card3d.addEventListener('click', toggleFace);
+  card3d.addEventListener('keydown', function(e){
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleFace(); }
+  });
+  $$('[data-face-btn]').forEach(function(b){
+    b.addEventListener('click', function(){ setFace(b.getAttribute('data-face-btn')); });
+  });
+
+  /* ---------- Clipboard helper ---------- */
+  function copyText(text){
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text).then(function(){ return true; }).catch(function(){ return legacyCopy(text); });
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
+  function legacyCopy(text){
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.left = '-9999px'; ta.style.top = '0';
+      document.body.appendChild(ta);
+      ta.select(); ta.setSelectionRange(0, text.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch(e){ return false; }
+  }
+
+  /* ---------- vCard (.vcf) ---------- */
+  function vcardText(){
+    var lines = [
+      'BEGIN:VCARD',
+      'VERSION:3.0',
+      'N:마초마린카페;;;;',
+      'FN:마초마린카페',
+      'ORG:MACHO MARINE CAFE',
+      'TEL;TYPE=WORK,VOICE:054-262-2488',
+      'ADR;TYPE=WORK:;;경북 포항시 북구 흥해읍 이인로20번길 6-7;포항시;경상북도;;대한민국',
+      'URL:' + targetUrl(),
+      'NOTE:9.77톤 진짜 배 위 카페 · 산토리니 in 포항\\n영업시간 09:00-22:00 (브런치 11:00~ / 화요일 휴무)\\nKTX 포항역 3분 · 9.77톤 크루저 전시 · 산토리니 블루&화이트 · 직접 구운 빵·브런치 · 별관 20명 단체석',
+      'END:VCARD'
+    ];
+    return lines.join('\r\n') + '\r\n';
+  }
+  function saveContact(){
+    try {
+      var blob = new Blob([vcardText()], { type: 'text/vcard;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = '마초마린카페.vcf';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+      toast('연락처 파일(.vcf)을 내려받아 저장했어요');
+    } catch(e) {
+      window.location.href = CONFIG.vcfFile;
+    }
+  }
+  $('#btnSave').addEventListener('click', saveContact);
+
+  /* ---------- Copy address ---------- */
+  $('#btnCopyAddr').addEventListener('click', function(){
+    copyText(CONFIG.address).then(function(ok){
+      toast(ok ? '주소를 복사했어요: ' + CONFIG.address : '복사가 안 되면 길게 눌러 주소를 선택해 주세요');
+    });
+  });
+
+  /* ---------- Share ---------- */
+  function targetUrl(){
+    return CONFIG.deployedUrl || CONFIG.naverPlaceUrl;
+  }
+  function shareMessage(){
+    return [
+      CONFIG.name + ' · ' + CONFIG.slogan,
+      CONFIG.address + ' (KTX 포항역 3분)',
+      '영업 ' + CONFIG.hours,
+      '전화 ' + CONFIG.tel,
+      targetUrl()
+    ].join('\n');
+  }
+  function shareCard(){
+    var data = { title: CONFIG.name + ' · 디지털 명함', text: shareMessage(), url: targetUrl() };
+    if (navigator.share) {
+      navigator.share(data).then(function(){
+        /* shared */
+      }).catch(function(err){
+        if (err && err.name === 'AbortError') return;
+        copyText(shareMessage()).then(function(ok){
+          toast(ok ? '전달용 문구를 복사했어요. 카톡·문자에 붙여넣어 보내세요' : '명함을 전달하지 못했어요');
+        });
+      });
+      return;
+    }
+    copyText(shareMessage()).then(function(ok){
+      toast(ok ? '전달용 문구를 복사했어요. 카톡·문자에 붙여넣어 보내세요' : '명함을 전달하지 못했어요');
+    });
+  }
+  $('#btnShare').addEventListener('click', shareCard);
+
+  /* ---------- Modal helpers ---------- */
+  var openModal = null;
+  function showModal(el){
+    if (openModal) hideModal(openModal);
+    el.hidden = false;
+    el.setAttribute('aria-hidden', 'false');
+    openModal = el;
+    document.body.style.overflow = 'hidden';
+    var x = $('.modal-x', el); if (x) x.focus();
+  }
+  function hideModal(el){
+    el.hidden = true;
+    el.setAttribute('aria-hidden', 'true');
+    if (openModal === el) openModal = null;
+    document.body.style.overflow = '';
+  }
+  $$('.modal').forEach(function(m){
+    m.addEventListener('click', function(e){
+      if (e.target === m || e.target.hasAttribute('data-close')) hideModal(m);
+    });
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && openModal) hideModal(openModal);
+  });
+
+  /* ---------- QR modal ---------- */
+  var qrBox = $('#qrBox'), qrCap = $('#qrCap'), qrDesc = $('#qrDesc');
+  function drawQR(url){
+    qrBox.innerHTML = '';
+    try {
+      var qr = qrcode(0, 'M');
+      qr.addData(url);
+      qr.make();
+      qrBox.innerHTML = qr.createSvgTag({ cellSize: 8, margin: 0, scalable: true, alt: { text: '마초마린카페 QR 코드' } });
+      var svg = qrBox.querySelector('svg');
+      if (svg) {
+        svg.removeAttribute('width'); svg.removeAttribute('height');
+        svg.setAttribute('style', 'width:100%;height:100%;display:block;');
+      }
+    } catch(e) {
+      var img = document.createElement('img');
+      img.src = './qr-naver.png'; img.alt = '마초마린카페 디지털 명함 QR 코드';
+      qrBox.appendChild(img);
+    }
+  }
+  $('#btnQR').addEventListener('click', function(){
+    var isDeployed = !!CONFIG.deployedUrl;
+    drawQR(targetUrl());
+    qrCap.innerHTML = isDeployed
+      ? '마초마린카페 <b>디지털 명함</b>'
+      : '네이버 플레이스 <b>마초마린카페</b>';
+    qrDesc.textContent = isDeployed
+      ? '상대방 폰 카메라로 비추면 이 디지털 명함이 바로 열려요.'
+      : '상대방 폰 카메라로 비추면 마초마린카페 네이버 플레이스가 열려요.';
+    showModal($('#qrModal'));
+  });
+
+  /* ---------- PWA install ---------- */
+  var installBtn = $('#installBtn'), installModal = $('#installModal');
+  var deferredPrompt = null;
+  window.addEventListener('beforeinstallprompt', function(e){
+    e.preventDefault();
+    deferredPrompt = e;
+  });
+  window.addEventListener('appinstalled', function(){
+    deferredPrompt = null;
+    toast('홈 화면에 마초마린카페 명함을 추가했어요');
+  });
+  function promptInstall(){
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      deferredPrompt.userChoice.then(function(choice){
+        if (choice && choice.outcome === 'accepted') toast('홈 화면에 추가하는 중이에요');
+        deferredPrompt = null;
+      }).catch(function(){ deferredPrompt = null; });
+    } else {
+      showModal(installModal);
+    }
+  }
+  installBtn.addEventListener('click', promptInstall);
+  var installBtn2 = $('#btnInstall2');
+  if (installBtn2) installBtn2.addEventListener('click', promptInstall);
+
+  /* ---------- Service worker (offline) ---------- */
+  if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+    window.addEventListener('load', function(){
+      navigator.serviceWorker.register('./sw.js').catch(function(){ /* offline support unavailable */ });
+    });
+  }
+})();
+</script>
+<script src="/shared/db-tracker.js" defer data-site="macho-card"></script>
+<script src="/shared/mobile-back.js" defer></script>
+</body>
+</html>

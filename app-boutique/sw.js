@@ -1,13 +1,13 @@
-/* 앱부티크(App Boutique) 통합 v13.16 — 즉시 업데이트 서비스워커
- *  - CACHE_NAME: app-boutique-v13.16-unified (이전 버전 캐시는 활성화 시 전부 삭제)
+/* 앱부티크(App Boutique) 통합 v13.17 — 즉시 업데이트 서비스워커
+ *  - CACHE_NAME: app-boutique-v13.17-unified (활성화 시 앱부티크의 이전 버전 캐시만 삭제)
  *  - install: 새 셸을 받은 뒤 self.skipWaiting()으로 대기 없이 바로 활성화
- *  - activate: caches.keys()에서 현재 캐시 외 전부 삭제 + self.clients.claim()
+ *  - activate: caches.keys()에서 app-boutique-* 이전 캐시만 삭제 + self.clients.claim()
  *  - fetch: HTML 내비게이션·JS/CSS·데이터 모두 network-first(cache: 'no-store') → 오프라인일 때만 캐시 폴백
  *    → 기존에 설치했던 사용자가 앱을 다시 열거나 새로 버튼으로 들어오면 항상 최신 통합판을 받는다.
  */
 'use strict';
 
-var CACHE_NAME = 'app-boutique-v13.16-unified';
+var CACHE_NAME = 'app-boutique-v13.17-unified';
 var SHELL_FILES = [
   './',
   './index.html',
@@ -35,7 +35,8 @@ self.addEventListener('activate', function (event) {
   event.waitUntil(
     caches.keys()
       .then(function (keys) {
-        return Promise.all(keys.filter(function (k) { return k !== CACHE_NAME; }).map(function (k) { return caches.delete(k); }));
+        /* 같은 도메인(origin)의 다른 앱 캐시는 건드리지 않고, 이 앱의 이전 버전 캐시(app-boutique-*)만 삭제 */
+        return Promise.all(keys.filter(function (k) { return k.indexOf('app-boutique-') === 0 && k !== CACHE_NAME; }).map(function (k) { return caches.delete(k); }));
       })
       .then(function () { return self.clients.claim(); })
   );

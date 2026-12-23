@@ -1,10 +1,10 @@
-# 앱부티크 (App Boutique) — 통합 웹앱 부티크 v13.16
+# 앱부티크 (App Boutique) — 통합 웹앱 부티크 v13.17
 
-> 웹으로 열고, 손안에 설치하는 프리미엄 웹앱(PWA) 부티크 통합판입니다. 실제 라이브 웹앱 110종과 예시 입점작 5종, 총 115종을 큐레이션합니다. 모든 앱은 공식 라이브 주소로 연결됩니다.
+> 웹으로 열고, 손안에 설치하는 프리미엄 웹앱(PWA) 부티크 통합판입니다. 실제 라이브 웹앱 111종과 예시 입점작 5종, 총 116종을 큐레이션합니다. 모든 앱은 공식 라이브 주소로 연결됩니다.
 
 주소: https://sangjun-park-psj.github.io/app-boutique/
 
-## 실제 라이브 웹앱 (110)
+## 실제 라이브 웹앱 (111)
 
 ### 경매꾼
 - [경매노다지 (Auction Nodaji)](https://sangjun-park-psj.github.io/auction-nodaji/) [상단 고정]: 경매 물건 종합 기회 점수 레이더·공장 지붕 태양광·국토·개발 10·20년 시나리오·산지·농지·주택연금·권리 안전마진·메가프로젝트 레버리지·내장 3D 매스 (무료)
@@ -147,6 +147,7 @@
 - [보이스샵 빌더 (VoiceShop Builder)](https://a01047442488-oss.github.io/korea-free-hub/voice-shop-builder/): 말·글 한 줄 → 모바일 매장 웹앱 즉시 완성 · 독립 HTML (무료)
 - [로컬배송 AI 데스크 (LocalFlow Desk)](https://a01047442488-oss.github.io/korea-free-hub/local-logistics-ai/): 4개 업종 배송 예외 보드 · 응대 문구 자동 생성 · 기록부 CSV (무료)
 - [한줄점장 (OneLine Store Manager) v1.0](https://a01047442488-oss.github.io/korea-free-hub/shop-one-chat/): 한 채팅방 통합 매장 운영 비서 · 서류 만료 레이더·5채널 공지·리뷰 3톤 답글 (무료)
+- [마초마린카페 디지털 명함 (Macho Marine Digital Card)](https://sangjun-park-psj.github.io/macho-card/): 산토리니 에게해 블루 & 3D 크루저 요트 감성의 마초마린카페 모바일 명함 · 연락처(.vcf) 원탭 저장 · 매장 전화·길찾기 · 카톡/문자 공유 · 스캔 QR · 앞/뒷면 3D 플립 · 3가지 테마 (무료)
 
 ## 예시 입점작 (5)
 - 단골QR 카페매니저 (매장·카페): 테이블 QR로 단골 적립·쿠폰·재방문 관리 (정액 29,000원 예시) — 정식 입점 전 진열 예시
