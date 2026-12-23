@@ -1,0 +1,27 @@
+{
+  "id": "./",
+  "name": "토지보상 판독기 — 실전 경·공매 토지보상 절차·물건·수익 분석기",
+  "short_name": "토지보상 판독기",
+  "description": "토지보상 판독기 — 전국 경·공매 토지 물건 중 도로·철도·공원·하천·도시계획시설 편입·저촉 등 토지보상 가능 물건을 발굴하고, 보상 절차 8단계·적합도 점수·예상 현금화 시기·보상금/양도세 감면 ROE를 판독하는 오프라인 PWA.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui", "browser"],
+  "orientation": "any",
+  "theme_color": "#063326",
+  "background_color": "#031c16",
+  "categories": ["finance", "business", "productivity"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "전국 추천 TOP 10", "short_name": "TOP 10", "url": "./index.html#top10", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "보상 레이더", "short_name": "레이더", "url": "./index.html#radar", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "보상 절차 8단계", "short_name": "절차", "url": "./index.html#road", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "수익 시뮬레이터", "short_name": "계산기", "url": "./index.html#calc", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
