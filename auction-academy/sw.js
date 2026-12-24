@@ -1,6 +1,6 @@
 /* 10분 경매스쿨 — 서비스워커 (캐시 prefix: auction-academy-) */
 const CACHE_PREFIX = "auction-academy-";
-const CACHE = "auction-academy-v2";
+const CACHE = "auction-academy-v3";
 const SHELL = "./index.html";
 const ASSETS = [
   "./",
@@ -57,6 +57,10 @@ self.addEventListener("fetch", (event) => {
 
   const scopePath = new URL(self.registration.scope).pathname;
   if (url.pathname.indexOf(scopePath) !== 0) return;
+
+  // 녹음 강의 파일(media/)은 서비스워커가 가로채지 않고 브라우저 기본 처리(Range 요청·HTTP 캐시)에 맡깁니다.
+  // · 프리캐시 제외로 설치 용량 부담을 줄이고, 206 Partial Content 를 캐시에 넣는 오류를 피합니다.
+  if (url.pathname.indexOf(scopePath + "media/") === 0) return;
 
   if (request.mode === "navigate") {
     event.respondWith(

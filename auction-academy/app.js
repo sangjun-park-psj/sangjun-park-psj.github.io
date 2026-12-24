@@ -21,6 +21,17 @@
   function pads(n) { return (n < 10 ? "0" : "") + n; }
   function fmt(sec) { sec = Math.max(0, Math.floor(sec)); return pads(Math.floor(sec / 60)) + ":" + pads(sec % 60); }
 
+  // 강의별 총 길이: 녹음 파일(audioUrl/videoUrl)이 있으면 실제 파일 길이(초), 없으면 기본 600초
+  function lessonTotal(l) {
+    if (l) {
+      var m = l.videoUrl ? $("lpVideo") : (l.audioUrl ? $("lpAudio") : null);
+      if (m && isFinite(m.duration) && m.duration > 0.5) return m.duration;
+      if (l.audioDuration) return +l.audioDuration;
+      if (l.videoDuration) return +l.videoDuration;
+    }
+    return TOTAL_SEC;
+  }
+
   var TOOL_BY_ID = {};
   TOOLS.forEach(function (t) { TOOL_BY_ID[t.id] = t; });
   var LESSON_BY_ID = {};
@@ -252,7 +263,7 @@
         '<span class="lc-title">' + esc(l.title) + '</span>' +
         '<span class="lc-sub">' + esc(l.sub) + '</span>' +
         '<span class="lc-meta">' +
-          '<span class="meta-tag">⏱ 10분</span>' +
+          '<span class="meta-tag">' + (l.audioUrl && l.audioDuration ? '🎧 ' + fmt(l.audioDuration) + ' 음성' : '⏱ 10분') + '</span>' +
           '<span class="meta-tag quiz">📝 퀴즈 ' + l.quiz.length + '</span>' +
           (t ? '<span class="meta-tag tool">' + t.emoji + " " + esc(t.name) + '</span>' : "") +
           (isDone ? '<span class="meta-tag done">✓ 완료</span>' : "") +
@@ -272,24 +283,39 @@
      ========================================================= */
   var lp = { lesson: null, elapsed: 0, playing: false, timer: 0, speed: 1, answered: {}, score: 0, lineKey: "", doneShown: false, finishedToastShown: false };
 
+  // 대사별 시작 시각(line.at)이 있으면 그 값을, 없으면 챕터 길이를 균등 분배합니다.
+  function lineTimes(chap) {
+    var ls = chap && chap.lines; if (!ls || !ls.length) return null;
+    for (var i = 0; i < ls.length; i++) { if (typeof ls[i].at !== "number") return null; }
+    return ls.map(function (x) { return x.at; });
+  }
   function chapterAt(lesson, t) {
     var chs = lesson.chapters, ci = 0;
     for (var i = 0; i < chs.length; i++) { if (t >= chs[i].t) ci = i; }
-    var start = chs[ci].t;
-    var end = ci + 1 < chs.length ? chs[ci + 1].t : TOTAL_SEC;
-    var n = chs[ci].lines.length;
-    var span = end - start;
-    var li = Math.min(n - 1, Math.max(0, Math.floor((t - start) / (span / n))));
-    return { ci: ci, li: li, start: start, end: end, span: span, chap: chs[ci], line: chs[ci].lines[li] };
+    var total = lessonTotal(lesson);
+    var start = chs[ci].t > 0 ? chs[ci].t : 0;
+    var end = ci + 1 < chs.length ? chs[ci + 1].t : total;
+    var lines = chs[ci].lines, n = lines.length;
+    var li = 0, ls = start, le = end, times = lineTimes(chs[ci]);
+    if (times) {
+      for (var j = 0; j < n; j++) { if (t >= times[j]) li = j; }
+      ls = times[li]; le = li + 1 < n ? times[li + 1] : end;
+    } else {
+      var span0 = end - start, per0 = span0 / n;
+      li = Math.min(n - 1, Math.max(0, Math.floor((t - start) / per0)));
+      ls = start + li * per0; le = start + (li + 1) * per0;
+    }
+    return { ci: ci, li: li, start: start, end: end, span: end - start, lineStart: ls, lineEnd: le, chap: chs[ci], line: lines[li] };
   }
   function lineWindow(info) {
     var per = info.span / info.chap.lines.length;
-    return { per: per, start: info.start + info.li * per, end: info.start + (info.li + 1) * per };
+    return { per: per, start: info.lineStart, end: info.lineEnd };
   }
   function nextLineTime(info) {
-    return info.li >= info.chap.lines.length - 1 ? info.end : lineWindow(info).end;
+    if (info.li >= info.chap.lines.length - 1) return info.end;
+    return lineWindow(info).end;
   }
-  function currentInfo() { return chapterAt(lp.lesson, Math.min(TOTAL_SEC - 0.01, lp.elapsed)); }
+  function currentInfo() { return chapterAt(lp.lesson, Math.min(lessonTotal(lp.lesson) - 0.01, lp.elapsed)); }
 
   /* =========================================================
      VOICE · 박쌤 음성 낭독 (Web Speech API · 무료 · 서버 전송 0)
@@ -422,7 +448,8 @@
     var l = lp.lesson; if (!l || !voiceActive()) return;
     var info = currentInfo();
     var nxt = nextLineTime(info);
-    if (nxt >= TOTAL_SEC - 0.001) { lp.elapsed = TOTAL_SEC; endPlayback(); updatePlayer(false); return; }
+    var total = lessonTotal(l);
+    if (nxt >= total - 0.001) { lp.elapsed = total; endPlayback(); updatePlayer(false); return; }
     lp.elapsed = nxt + 0.001;
     updatePlayer(false);
     if (voiceActive()) speakCurrentLine(true);
@@ -430,12 +457,23 @@
 
   function updateVoiceBtns() {
     var b = $("lpVoice"); if (!b) return;
+    if (lp.lesson && hasMedia(lp.lesson)) {
+      var m = activeMedia(), muted = !!(m && m.muted);
+      b.textContent = muted ? "🔇 음소거" : "🔊 소리 ON";
+      b.classList.toggle("off", muted);
+      b.setAttribute("aria-pressed", muted ? "false" : "true");
+      b.setAttribute("aria-label", "녹음 강의 소리 켜기·끄기");
+      return;
+    }
     b.textContent = voice.on ? "🔊 음성 ON" : "🔇 음소거";
     b.classList.toggle("off", !voice.on);
     b.setAttribute("aria-pressed", voice.on ? "true" : "false");
+    b.setAttribute("aria-label", "음성 읽기 켜기·끄기");
   }
   function updateVoiceNotice() {
     var el = $("lpVoiceNotice"); if (!el) return;
+    // 녹음 파일(audioUrl/videoUrl) 강의는 기기 TTS를 쓰지 않으므로 안내 문구를 숨깁니다.
+    if (lp.lesson && hasMedia(lp.lesson)) { el.classList.remove("show"); return; }
     var show = !voice.supported || voice.failed || (voice.voicesReady && !voice.ko) || (isInAppBrowser() && !voice.ko);
     el.classList.toggle("show", !!show);
   }
@@ -452,24 +490,34 @@
   }
   function setupMedia(l) {
     var v = $("lpVideo"), a = $("lpAudio"), pose = $("lpPose");
-    if (v) { try { v.pause(); } catch (e) {} v.hidden = true; v.removeAttribute("src"); try { v.load(); } catch (e) {} }
-    if (a) { try { a.pause(); } catch (e) {} a.removeAttribute("src"); try { a.load(); } catch (e) {} }
+    if (v) { try { v.pause(); } catch (e) {} v.onended = null; v.ontimeupdate = null; v.hidden = true; v.removeAttribute("src"); try { v.load(); } catch (e) {} }
+    if (a) { try { a.pause(); } catch (e) {} a.onended = null; a.ontimeupdate = null; a.muted = false; a.removeAttribute("src"); try { a.load(); } catch (e) {} }
     var useVideo = !!(l && l.videoUrl);
-    if (useVideo && v) { v.hidden = false; v.src = l.videoUrl; }
+    if (useVideo && v) { v.hidden = false; v.muted = false; v.src = l.videoUrl; }
     else if (l && l.audioUrl && a) { a.src = l.audioUrl; }
     if (pose) pose.style.display = useVideo ? "none" : "";
+    // 메타데이터가 도착하면 실제 파일 길이로 타임라인을 다시 맞춥니다.
+    var mm = useVideo ? v : (l && l.audioUrl ? a : null);
+    if (mm) {
+      mm.addEventListener("loadedmetadata", function () {
+        if (lp.lesson !== l) return;
+        $("lpRange").max = Math.round(lessonTotal(l));
+        updatePlayer(false);
+      }, { once: true });
+    }
   }
   function startMedia() {
     var m = activeMedia(); if (!m || !m.src) return;
-    try { m.currentTime = Math.min(lp.elapsed, TOTAL_SEC); } catch (e) {}
+    var total = lessonTotal(lp.lesson);
+    try { m.currentTime = Math.min(lp.elapsed, total); } catch (e) {}
     try { m.playbackRate = mediaRate(); } catch (e) {}
-    m.onended = function () { lp.elapsed = TOTAL_SEC; endPlayback(); updatePlayer(false); };
-    m.ontimeupdate = function () { if (lp.playing) lp.elapsed = Math.min(TOTAL_SEC, m.currentTime || 0); };
+    m.onended = function () { lp.elapsed = lessonTotal(lp.lesson); endPlayback(); updatePlayer(false); };
+    m.ontimeupdate = function () { if (lp.playing) lp.elapsed = Math.min(lessonTotal(lp.lesson), m.currentTime || 0); };
     var pr = null; try { pr = m.play(); } catch (e) {}
     if (pr && pr.catch) pr.catch(function () { toast("녹음 파일을 재생하지 못했어요. ▶ 를 한 번 더 눌러 주세요."); });
   }
   function pauseMedia() { var m = activeMedia(); if (m) { try { m.pause(); } catch (e) {} } }
-  function seekMedia(t) { var m = activeMedia(); if (m && m.src) { try { m.currentTime = Math.max(0, Math.min(TOTAL_SEC, t)); } catch (e) {} } }
+  function seekMedia(t) { var m = activeMedia(); if (m && m.src) { try { m.currentTime = Math.max(0, Math.min(lessonTotal(lp.lesson), t)); } catch (e) {} } }
   function stopMedia() { var m = activeMedia(); if (m) { try { m.pause(); m.currentTime = 0; } catch (e) {} } }
 
   function endPlayback() {
@@ -478,7 +526,7 @@
     cancelSpeech();
     if (l && hasMedia(l)) pauseMedia();
     updatePlayBtn();
-    if (l && lp.elapsed >= TOTAL_SEC - 0.001 && !lp.finishedToastShown) {
+    if (l && lp.elapsed >= lessonTotal(l) - 0.001 && !lp.finishedToastShown) {
       lp.finishedToastShown = true;
       toast("🎬 " + l.no + "강 강의 듣기 완료! 아래 3문항 퀴즈를 풀어 보세요");
     }
@@ -494,7 +542,7 @@
 
     var L = LEVELS[l.level];
     var badge = $("lpLevel");
-    badge.textContent = L.emoji + " " + L.name + " " + l.no + "강 · 10분";
+    badge.textContent = L.emoji + " " + L.name + " " + l.no + "강 · " + (l.audioUrl ? fmt(lessonTotal(l)) + " 음성" : "10분");
     badge.style.setProperty("--lv", L.color);
     badge.style.setProperty("--lv-soft", L.soft);
     $("lpTitle").textContent = l.title;
@@ -538,7 +586,7 @@
     var nl = nextAfter(l.id);
     $("lpNextLesson").textContent = nl ? "다음 강의: " + nl.title + " →" : "🎓 수료증 보러 가기";
 
-    $("lpRange").max = TOTAL_SEC;
+    $("lpRange").max = Math.round(lessonTotal(l));
     $("lpRange").value = 0;
     updatePlayer(true);
     updateVoiceBtns(); updateVoiceNotice();
@@ -566,11 +614,13 @@
     if (!lp.playing || !lp.lesson) return;
     if (hasMedia(lp.lesson)) {
       var m = activeMedia();
-      if (m && m.src) lp.elapsed = Math.min(TOTAL_SEC, m.currentTime || 0);
-      if (lp.elapsed >= TOTAL_SEC) { lp.elapsed = TOTAL_SEC; endPlayback(); updatePlayer(false); return; }
+      var mt = lessonTotal(lp.lesson);
+      if (m && m.src) lp.elapsed = Math.min(mt, m.currentTime || 0);
+      if (lp.elapsed >= mt) { lp.elapsed = mt; endPlayback(); updatePlayer(false); return; }
       updatePlayer(false);
       return;
     }
+    var total = lessonTotal(lp.lesson);
     if (voiceActive()) {
       // 음성 낭독 모드: 발화가 끝날 때까지 다음 문장으로 넘어가지 않고 대기
       var info0 = currentInfo();
@@ -579,7 +629,7 @@
     } else {
       lp.elapsed += 0.25 * lp.speed;
     }
-    if (lp.elapsed >= TOTAL_SEC) { lp.elapsed = TOTAL_SEC; endPlayback(); updatePlayer(false); return; }
+    if (lp.elapsed >= total) { lp.elapsed = total; endPlayback(); updatePlayer(false); return; }
     updatePlayer(false);
   }
 
@@ -590,7 +640,8 @@
   }
   function startPlayback() {
     var l = lp.lesson; if (!l) return;
-    if (lp.elapsed >= TOTAL_SEC) { lp.elapsed = 0; lp.finishedToastShown = false; updatePlayer(false); }
+    var total = lessonTotal(l);
+    if (lp.elapsed >= total) { lp.elapsed = 0; lp.finishedToastShown = false; updatePlayer(false); }
     voice.failed = false; updateVoiceNotice();
     lp.playing = true; updatePlayBtn();
     if (hasMedia(l)) startMedia();
@@ -606,6 +657,14 @@
   function updatePlayBtn() { $("lpPlay").textContent = lp.playing ? "⏸" : "▶"; $("lpPlay").setAttribute("aria-label", lp.playing ? "일시정지" : "재생"); }
 
   function toggleVoice() {
+    // 녹음 파일(audioUrl/videoUrl) 강의: 기기 TTS 대신 오디오 소리만 켜고 끕니다.
+    if (lp.lesson && hasMedia(lp.lesson)) {
+      var m = activeMedia(); if (!m) return;
+      m.muted = !m.muted;
+      updateVoiceBtns();
+      toast(m.muted ? "🔇 소리를 꼈어요" : "🔊 소리를 켰어요");
+      return;
+    }
     if (!voice.supported) { updateVoiceNotice(); toast("이 브라우저는 음성 읽기를 지원하지 않아요. Chrome/삼성 인터넷에서 열어 주세요."); return; }
     voice.on = !voice.on; voice.failed = false;
     try { localStorage.setItem(VOICE_KEY, voice.on ? "1" : "0"); } catch (e) {}
@@ -639,8 +698,9 @@
       $("lpBullets").innerHTML = info.chap.bullets.map(function (b) { return "<li>" + esc(b) + "</li>"; }).join("");
     }
 
+    $("lpRange").max = Math.round(lessonTotal(lp.lesson));
     $("lpRange").value = Math.round(lp.elapsed);
-    $("lpTime").textContent = fmt(lp.elapsed) + " / " + fmt(TOTAL_SEC);
+    $("lpTime").textContent = fmt(lp.elapsed) + " / " + fmt(lessonTotal(l));
     updatePlayBtn();
     var pills = $("lpChapStrip").querySelectorAll(".lp-chap-pill");
     pills.forEach(function (p, i) { p.classList.toggle("active", i === info.ci); });
@@ -663,7 +723,8 @@
     var l = lp.lesson; if (!l) return;
     var info = currentInfo();
     var nxt = nextLineTime(info);
-    if (nxt >= TOTAL_SEC - 0.001) { lp.elapsed = TOTAL_SEC; endPlayback(); updatePlayer(false); return; }
+    var total = lessonTotal(l);
+    if (nxt >= total - 0.001) { lp.elapsed = total; endPlayback(); updatePlayer(false); return; }
     lp.elapsed = nxt + 0.001;
     updatePlayer(false);
     if (hasMedia(l)) { seekMedia(lp.elapsed); }
