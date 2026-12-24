@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>스테이쇼츠 (StayShorts) — 숙소·맛집 숏폼 트래블 허브</title>
+<meta name="description" content="스테이쇼츠(StayShorts) — 실제 직거래 숙소(경주 보문채펜션·포항 마초마린카페)와 제휴 슬롯을 잇는 숏폼 트래블 허브. 수요 레이더, 키워드 엔진, 5채널 숏폼 스튜디오, 링크 허브, 수익 시뮬레이터.">
+<meta name="theme-color" content="#0284c7">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32">
+<link rel="icon" href="icons/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="topbar" id="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#home" aria-label="스테이쇼츠 홈">
+      <img class="brand-logo" src="icons/icon-192.png" alt="">
+      <span class="brand-text">
+        <strong>스테이쇼츠</strong>
+        <small>STAYSHORTS · TRAVEL &amp; SHORTS HUB</small>
+      </span>
+    </a>
+    <div class="topbar-actions">
+      <span class="proto-chip">v1.0 · 오픈 베타</span>
+      <button type="button" class="pwa-btn" id="pwaBtn" data-pwa-install>📲 앱 설치</button>
+    </div>
+  </div>
+  <nav class="tabs" id="tabbar" role="tablist" aria-label="주요 기능">
+    <button type="button" class="tab-btn active" id="tab-home" data-tab="home" role="tab" aria-selected="true" aria-controls="panel-home">🏠 <span>홈 · 숙소·맛집 허브</span></button>
+    <button type="button" class="tab-btn" id="tab-radar" data-tab="radar" role="tab" aria-selected="false" aria-controls="panel-radar">🔍 <span>수요 레이더</span></button>
+    <button type="button" class="tab-btn" id="tab-keywords" data-tab="keywords" role="tab" aria-selected="false" aria-controls="panel-keywords">🔑 <span>키워드 엔진</span></button>
+    <button type="button" class="tab-btn" id="tab-studio" data-tab="studio" role="tab" aria-selected="false" aria-controls="panel-studio">🎬 <span>숏폼 스튜디오</span></button>
+    <button type="button" class="tab-btn" id="tab-linkhub" data-tab="linkhub" role="tab" aria-selected="false" aria-controls="panel-linkhub">🔗 <span>링크 허브</span></button>
+    <button type="button" class="tab-btn" id="tab-revenue" data-tab="revenue" role="tab" aria-selected="false" aria-controls="panel-revenue">💰 <span>수익 시뮬레이터</span></button>
+  </nav>
+</header>
+
+<main id="main">
+
+  <!-- ===================== 1. HOME ===================== -->
+  <section class="panel active" id="panel-home" data-panel="home" role="tabpanel" aria-labelledby="tab-home">
+    <div class="hero">
+      <div class="hero-eyebrow">STAYSHORTS · ALL-IN-ONE TRAVEL &amp; STAY SHORTS HUB</div>
+      <h1>숙소·맛집을 <em>숏폼</em>으로 잇는<br>단 하나의 트래블 허브</h1>
+      <p class="lead">실제 직거래 숙소(경주 보문채펜션·포항 마초마린카페)와 제휴 슬롯을 한 화면에. 검색 수요를 잡고 → 키워드·5채널 콘텐츠를 만들고 → 링크 허브로 수익까지 한 번에 이어집니다.</p>
+      <div class="hero-stats">
+        <div class="stat-chip gold"><strong>수수료 0%</strong><small>보문채펜션 직거래</small></div>
+        <div class="stat-chip"><strong>최대 7%</strong><small>제휴 슬롯 (여기어때·마이리얼트립 등)</small></div>
+        <div class="stat-chip"><strong>1 → 5채널</strong><small>쇼츠·댓글·블로그·캐러셀·다국어</small></div>
+        <div class="stat-chip"><strong>100점</strong><small>후킹·SEO·리스크 자동 판독</small></div>
+      </div>
+      <form class="hero-search" id="homeSearchForm" autocomplete="off">
+        <input id="homeSearchInput" type="search" placeholder="지역·숙소·테마 검색 (예: 경주 불멍 / 포항 마초마린)" aria-label="숙소·지역 검색">
+        <button type="submit">🔍 검색하고 수요 캡처</button>
+      </form>
+      <div class="hero-quick" id="heroQuick"></div>
+    </div>
+
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">PINNED · 실제 직거래 · 실제 업체</span>
+        <h2>보문채펜션 &amp; 마초마린카페</h2>
+      </div>
+      <p class="section-sub"><strong>실제 직거래</strong>와 <strong>예시 데이터(제휴 슬롯)</strong>는 배지로 구분됩니다. 상단 고정 카드는 직접 운영하는 실제 숙소·매장만 담았습니다.</p>
+    </div>
+    <div class="pinned-grid" id="pinnedGrid"></div>
+
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">CURATED · 제휴 슬롯</span>
+        <h2>지역·테마별 숙소 큐레이션</h2>
+      </div>
+      <p class="section-sub">지역·테마를 고르면 수요 레이더에 실측 기록으로 쌓입니다. 카드의 <strong>⚡ 캠페인 만들기</strong>로 스튜디오까지 한 번에 이동하세요.</p>
+    </div>
+    <div class="filter-bar">
+      <div class="filter-row" id="regionFilter" role="group" aria-label="지역 필터"></div>
+      <div class="filter-row" id="themeFilter" role="group" aria-label="테마 필터"></div>
+    </div>
+    <p class="result-meta" id="homeResultMeta"></p>
+    <div class="stay-grid" id="stayGrid"></div>
+    <div class="empty-state" id="stayEmpty" hidden>조건에 맞는 숙소가 없습니다. 지역·테마를 '전체'로 바꾸거나 검색어를 지워 보세요.</div>
+    <p class="demo-note">※ '예시 데이터 · 제휴 슬롯' 배지가 붙은 카드는 오픈 베타 시연용 예시이며 실제 숙소·예약 정보가 아닙니다. 실제 제휴 링크는 각 제휴사 콘솔에서 발급받아 연결합니다.</p>
+  </section>
+
+  <!-- ===================== 2. RADAR ===================== -->
+  <section class="panel" id="panel-radar" data-panel="radar" role="tabpanel" aria-labelledby="tab-radar">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">DEMAND RADAR · 실시간 검색어 수요 캡칭</span>
+        <h2>🔍 수요 캡칭 레이더</h2>
+      </div>
+      <p class="section-sub">숙소 검색·필터 클릭·키워드 생성·링크 클릭이 모두 여기로 모입니다. 인기 검색어를 누르면 <strong>원클릭 캠페인 빌더</strong>로 3초 만에 숏폼 캠페인이 열립니다.</p>
+    </div>
+
+    <form class="radar-search" id="radarSearchForm" autocomplete="off">
+      <input id="radarSearchInput" type="search" placeholder="검색어·지역·테마를 입력해 수요 캡처 (예: 경주 불멍 펜션)" aria-label="수요 캡처 검색어">
+      <button type="submit">수요 캡처</button>
+    </form>
+
+    <div class="radar-stats" id="radarStats"></div>
+
+    <div class="radar-toolbar">
+      <label class="switch"><input type="checkbox" id="radarIncludeSeed" checked><span>예시 기준 포함</span></label>
+      <button type="button" class="btn-ghost" id="radarResetBtn">실측 기록 초기화</button>
+      <span class="adapter-note">📦 오픈 베타에서는 이 브라우저 localStorage에 실측 기록 · Firestore <code>stayshorts_queries</code> / <code>stayshorts_clicks</code> 어댑터로 그대로 연결</span>
+    </div>
+
+    <div class="radar-grid">
+      <article class="card radar-top">
+        <div class="card-head-row">
+          <h3>인기 검색어 TOP 10</h3>
+          <div class="legend">
+            <span class="mini-badge actual">실측 기록</span>
+            <span class="mini-badge seed">예시 기준</span>
+          </div>
+        </div>
+        <ol class="top-list" id="radarTop10"></ol>
+      </article>
+
+      <article class="card radar-rising">
+        <div class="card-head-row"><h3>급상승 숙소·여행 테마</h3></div>
+        <div id="radarRising"></div>
+      </article>
+
+      <article class="card radar-region">
+        <div class="card-head-row">
+          <h3>지역별 수요</h3>
+          <div class="legend">
+            <span class="mini-badge actual">실측 기록</span>
+            <span class="mini-badge seed">예시 기준</span>
+          </div>
+        </div>
+        <div class="hbar-list" id="radarRegionBars"></div>
+      </article>
+
+      <article class="card radar-heat">
+        <div class="card-head-row">
+          <h3>지역 × 테마 히트맵</h3>
+          <div class="legend"><span class="mini-badge seed">칸을 누르면 캠페인 빌더</span></div>
+        </div>
+        <div class="heatmap" id="radarHeatmap"></div>
+        <div class="hm-legend"><span>낮음</span><i style="background:#e0f2fe"></i><i style="background:#7dd3fc"></i><i style="background:#38bdf8"></i><i style="background:#0284c7"></i><span>높음 · 실측은 진한 파랑으로 가산</span></div>
+      </article>
+
+      <article class="card radar-events">
+        <div class="card-head-row"><h3>최근 캡처 이벤트 (실측 기록)</h3></div>
+        <ul class="event-list" id="radarEvents"></ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===================== 3. KEYWORD ENGINE ===================== -->
+  <section class="panel" id="panel-keywords" data-panel="keywords" role="tabpanel" aria-labelledby="tab-keywords">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">KEYWORD ENGINE · 키워드세공 PRO 표준셋 결합</span>
+        <h2>🔑 키워드 엔진</h2>
+      </div>
+      <p class="section-sub">지역·테마·계절·타깃을 고르면 숏폼 후킹 제목 5선, 검색 키워드&amp;해시태그 세트, 블로그 SEO 제목 3선이 한 번에 나옵니다. 금지 표현(과장·비사실)은 자동으로 배제합니다.</p>
+    </div>
+
+    <div class="card kw-form">
+      <div class="field">
+        <label for="kwRegion">지역</label>
+        <select id="kwRegion"></select>
+      </div>
+      <div class="field">
+        <label for="kwTheme">테마</label>
+        <select id="kwTheme"></select>
+      </div>
+      <div class="field">
+        <label for="kwSeason">계절</label>
+        <select id="kwSeason"></select>
+      </div>
+      <div class="field">
+        <label for="kwAudience">타깃</label>
+        <select id="kwAudience"></select>
+      </div>
+      <button type="button" class="btn-primary" id="kwGenerate">🔑 키워드 세공 시작</button>
+    </div>
+    <p class="kw-meta" id="kwMeta"></p>
+
+    <div class="kw-grid">
+      <article class="card kw-card">
+        <header>
+          <h3>숏폼 후킹 제목 5선</h3>
+          <button type="button" class="btn-mini" data-copy-kw="titles">📋 복사</button>
+        </header>
+        <div class="kw-output" id="kwTitles"></div>
+      </article>
+      <article class="card kw-card">
+        <header>
+          <h3>검색 키워드 &amp; 해시태그 세트</h3>
+          <button type="button" class="btn-mini" data-copy-kw="tags">📋 복사</button>
+        </header>
+        <div class="kw-output" id="kwTags"></div>
+      </article>
+      <article class="card kw-card">
+        <header>
+          <h3>블로그 SEO 제목 3선</h3>
+          <button type="button" class="btn-mini" data-copy-kw="blog">📋 복사</button>
+        </header>
+        <div class="kw-output" id="kwBlog"></div>
+      </article>
+    </div>
+    <p class="demo-note">※ 키워드세공 PRO 표준셋 규칙: 채널별 해시태그는 최대 15개, 개인 휴대폰 번호·경쟁 브랜드 실명·확인되지 않은 사실 표현은 생성하지 않습니다. 실제 게시 전 사실 정보(가격·운영시간)는 공식 안내 기준으로 최종 확인하세요.</p>
+  </section>
+
+  <!-- ===================== 4. STUDIO ===================== -->
+  <section class="panel" id="panel-studio" data-panel="studio" role="tabpanel" aria-labelledby="tab-studio">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">AI SHORTS STUDIO · 1 INPUT → 5 CHANNELS</span>
+        <h2>🎬 AI 숏폼 스튜디오</h2>
+      </div>
+      <p class="section-sub">숙소·코스 정보를 한 번만 입력하면 15~30초 세로형 대본·4컷 AI 영상 지시서·고정댓글·자동 DM·블로그 초안·인스타 캐러셀·다국어 팩까지 동시에 생성됩니다.</p>
+    </div>
+
+    <div class="campaign-bar" id="campaignBar" hidden>
+      <div class="pipe-steps" id="pipeSteps"></div>
+      <div class="pipe-actions">
+        <button type="button" class="btn-register" id="campaignRegisterBtn">🔗 링크 허브에 #-- 자동 등록</button>
+        <button type="button" class="btn-soft" id="campaignGoLinkhub">링크 허브 보기</button>
+      </div>
+    </div>
+
+    <div class="studio-layout">
+      <form class="card studio-form" id="studioForm" autocomplete="off">
+        <h3>🎬 숏폼 캠페인 입력</h3>
+        <div class="field">
+          <label for="stName">숙소/코스명</label>
+          <input id="stName" type="text" value="경주 보문채펜션" placeholder="예: 경주 보문채펜션">
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="stRegion">지역</label>
+            <select id="stRegion"></select>
+          </div>
+          <div class="field">
+            <label for="stProvider">제휴사</label>
+            <select id="stProvider"></select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="stPoints">핵심 포인트 <span class="hint">· 로 구분</span></label>
+          <textarea id="stPoints" rows="2">사계절 실내 숯불 바베큐(4인 30,000원) · 무료 불멍 18~22시 · 복층형 최대 6인</textarea>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label for="stPrice">가격 (선택)</label>
+            <input id="stPrice" type="text" value="평일 원룸형 99,000원~" placeholder="예: 평일 99,000원~">
+          </div>
+          <div class="field">
+            <label for="stLang">언어 <span class="hint">Sona 다국어</span></label>
+            <select id="stLang">
+              <option value="ko">한국어</option>
+              <option value="en">English</option>
+              <option value="ja">日本語</option>
+              <option value="zh">中文</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="stLink">링크</label>
+          <input id="stLink" type="url" value="https://www.bookingplay.co.kr/booking/1/1911" placeholder="https://...">
+        </div>
+        <div class="field">
+          <label for="stTitle">숏폼 후킹 제목 <span class="hint">판독기 실시간 분석</span></label>
+          <input id="stTitle" type="text" value="경주 불멍 펜션 평일 99,000원~ 실화?">
+        </div>
+        <label class="check-line"><input type="checkbox" id="stAiCheck" checked> 유튜브 AI 생성 콘텐츠 표시 = 예</label>
+        <div class="form-actions">
+          <button type="submit" class="btn-primary" id="stGenerate">⚡ 5채널 팩 생성</button>
+          <button type="button" class="btn-ghost" id="stReset">초기화</button>
+        </div>
+      </form>
+
+      <div class="studio-result">
+        <div class="score-grid" id="scorePanel">
+          <article class="card score-card" data-score="hook">
+            <span class="score-label">첫 3초 후킹 점수</span>
+            <div class="score-num"><b id="hookScore">0</b><small>/100</small></div>
+            <div class="score-bar"><i id="hookBar"></i></div>
+            <p class="score-tip" id="hookTip"></p>
+          </article>
+          <article class="card score-card" data-score="seo">
+            <span class="score-label">검색(SEO) 노출 적합도</span>
+            <div class="score-num"><b id="seoScore">0</b><small>/100</small></div>
+            <div class="score-bar gold"><i id="seoBar"></i></div>
+            <p class="score-tip" id="seoTip"></p>
+          </article>
+          <article class="card score-card risk" data-score="risk" id="riskCard">
+            <span class="score-label">리스크 자동 진단</span>
+            <div class="risk-head"><b id="riskLevel">안전</b><small id="riskCount">0건</small></div>
+            <div id="riskList" class="risk-list"></div>
+            <button type="button" class="btn-mini" id="safeRewriteBtn" hidden>🛡 안전 문구로 자동 수정</button>
+          </article>
+        </div>
+
+        <div class="card output-card">
+          <div class="output-head">
+            <div class="output-tabs" role="tablist" aria-label="5채널 결과">
+              <button type="button" class="otab active" data-ch="1" role="tab" aria-selected="true">① 쇼츠·릴스 대본</button>
+              <button type="button" class="otab" data-ch="2" role="tab" aria-selected="false">② 고정댓글·DM</button>
+              <button type="button" class="otab" data-ch="3" role="tab" aria-selected="false">③ 블로그 SEO</button>
+              <button type="button" class="otab" data-ch="4" role="tab" aria-selected="false">④ 인스타 캐러셀</button>
+              <button type="button" class="otab" data-ch="5" role="tab" aria-selected="false">⑤ 글로벌 다국어</button>
+            </div>
+            <div class="output-actions">
+              <button type="button" class="btn-mini" id="copyChannel">📋 이 채널 복사</button>
+              <button type="button" class="btn-mini" id="dlChannelMd">⬇ .md</button>
+              <button type="button" class="btn-mini" id="dlChannelTxt">⬇ .txt</button>
+              <button type="button" class="btn-mini" id="copyAll">전체 복사</button>
+              <button type="button" class="btn-mini" id="dlAllMd">5채널 .md</button>
+            </div>
+          </div>
+
+          <div class="channel-pane active" id="ch1" data-ch-pane="1">
+            <div class="out-sub">15~30초 세로형 숏폼 대본 <span id="ch1LangLabel"></span></div>
+            <textarea class="script-edit" id="stScript" aria-label="숏폼 대본 (직접 수정 가능)"></textarea>
+            <p class="out-note">대본을 직접 고쳐 보세요 — 위 판독기가 제목·대본을 실시간으로 다시 채점합니다.</p>
+            <div class="out-sub">4컷 AI 영상·편집 지시서</div>
+            <div class="out-text mono" id="ch1Storyboard"></div>
+            <div class="comp-grid" id="ch1Compliance"></div>
+          </div>
+          <div class="channel-pane" id="ch2" data-ch-pane="2">
+            <div class="out-text" id="ch2Text"></div>
+          </div>
+          <div class="channel-pane" id="ch3" data-ch-pane="3">
+            <div class="out-text" id="ch3Text"></div>
+          </div>
+          <div class="channel-pane" id="ch4" data-ch-pane="4">
+            <div class="out-text" id="ch4Text"></div>
+          </div>
+          <div class="channel-pane" id="ch5" data-ch-pane="5">
+            <div class="out-text" id="ch5Text"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 5. LINK HUB ===================== -->
+  <section class="panel" id="panel-linkhub" data-panel="linkhub" role="tabpanel" aria-labelledby="tab-linkhub">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">LINK IN BIO · 프로필 1곳 통합</span>
+        <h2>🔗 무료 링크 허브</h2>
+      </div>
+      <p class="section-sub">숏폼·릴스·틱톡 프로필에 넣는 링크 1곳. 상단 고정(보문채펜션 직거래 예약·마초마린카페 디지털 명함) 아래에 영상별 숙소 링크를 #01, #02… 번호로 쌓습니다.</p>
+    </div>
+
+    <div class="linkhub-layout">
+      <div class="phone-preview" id="linkPreview">
+        <div class="phone-frame">
+          <div class="phone-top">STAYSHORTS · LINK IN BIO</div>
+          <div class="phone-avatar"><img src="icons/icon-192.png" alt="스테이쇼츠"></div>
+          <h3 class="phone-name">@stayshorts</h3>
+          <p class="phone-bio">숙소·맛집을 숏폼으로. 경주 보문채펜션 · 포항 마초마린카페 · 제휴 여행 링크 모음</p>
+          <div class="pinned-links" id="linkPinned"></div>
+          <div class="link-list" id="linkList"></div>
+          <div class="phone-foot">스테이쇼츠 · STAYSHORTS</div>
+        </div>
+      </div>
+
+      <div class="linkhub-editor" id="linkhubEditor">
+        <div class="editor-bar">
+          <button type="button" class="btn-primary" id="addLinkBtn">＋ 새 링크 추가</button>
+          <label class="switch"><input type="checkbox" id="visitorModeToggle"><span>방문자 화면 보기</span></label>
+        </div>
+        <div class="visitor-banner">👀 방문자 화면 미리보기 중 — 편집 버튼이 숨겨진 실제 프로필 화면입니다. 끄려면 '방문자 화면 보기'를 해제하세요.</div>
+        <div class="editor-list" id="linkEditorList"></div>
+        <p class="editor-hint">모든 링크는 이 브라우저(localStorage · <code>stayshorts_links_v1</code>)에 저장됩니다. 번호(#01…)는 삭제해도 유지되며, 캠페인 빌더에서 만든 링크는 다음 번호로 자동 등록됩니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 6. REVENUE SIMULATOR ===================== -->
+  <section class="panel" id="panel-revenue" data-panel="revenue" role="tabpanel" aria-labelledby="tab-revenue">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">REVENUE SIMULATOR · 제휴 비교</span>
+        <h2>💰 수익 시뮬레이터 · 제휴 비교</h2>
+      </div>
+      <p class="section-sub">월 조회수·클릭률·전환율·단가를 움직이면 <strong>보문채 직거래(수수료 0%)</strong>와 제휴 수수료가 실시간으로 비교됩니다. 모든 금액은 입력값에 따른 예상치입니다.</p>
+    </div>
+
+    <div class="card sim-inputs">
+      <div class="sim-field">
+        <div class="sf-head"><label for="simViews">월 조회수</label><output id="simViewsOut" for="simViews">100,000</output></div>
+        <input type="range" id="simViews" min="1000" max="1000000" step="1000" value="100000">
+        <input type="number" id="simViewsNum" min="0" max="10000000" step="1000" value="100000" aria-label="월 조회수 직접 입력">
+      </div>
+      <div class="sim-field">
+        <div class="sf-head"><label for="simCtr">링크 클릭률 (%)</label><output id="simCtrOut" for="simCtr">2.5%</output></div>
+        <input type="range" id="simCtr" min="0.1" max="10" step="0.1" value="2.5">
+        <input type="number" id="simCtrNum" min="0" max="100" step="0.1" value="2.5" aria-label="링크 클릭률 직접 입력">
+      </div>
+      <div class="sim-field">
+        <div class="sf-head"><label for="simCvr">예약 전환율 (%)</label><output id="simCvrOut" for="simCvr">3.0%</output></div>
+        <input type="range" id="simCvr" min="0.1" max="20" step="0.1" value="3">
+        <input type="number" id="simCvrNum" min="0" max="100" step="0.1" value="3" aria-label="예약 전환율 직접 입력">
+      </div>
+      <div class="sim-field">
+        <div class="sf-head"><label for="simPrice">평균 숙박·예약 단가</label><output id="simPriceOut" for="simPrice">150,000원</output></div>
+        <input type="range" id="simPrice" min="50000" max="800000" step="10000" value="150000">
+        <input type="number" id="simPriceNum" min="0" max="10000000" step="10000" value="150000" aria-label="평균 단가 직접 입력">
+      </div>
+    </div>
+
+    <div class="sim-summary" id="simSummary"></div>
+    <div class="sim-chart" id="simChart"></div>
+    <div class="sim-insight" id="simInsight"></div>
+    <p class="sim-note">※ 직거래 금액은 숙박 매출 전액(수수료 0%)이며 운영 원가·세금·결제 수수료는 별도입니다. 제휴 금액은 예상 수수료 수입이며 취소·환불·제외 상품에 따라 달라집니다. 여기어때 인센티브는 월 정산 50만 원 이상 구간별 5~15%(월 최대 300만 원)를 반영했습니다. 모든 금액은 입력값에 따른 예상치로 실제 수익을 보장하지 않습니다.</p>
+
+    <div class="card table-card">
+      <div class="card-head-row">
+        <h3>공식 제휴 프로그램 비교표</h3>
+        <span class="mini-badge seed">2026-12 공식 안내 확인 기준</span>
+      </div>
+      <div class="table-scroll">
+        <table class="aff-table" id="affTable">
+          <thead>
+            <tr>
+              <th>제휴사</th>
+              <th>수수료</th>
+              <th>가입 난이도</th>
+              <th>쿠키 기간</th>
+              <th>최소 지급액</th>
+              <th>주의사항</th>
+            </tr>
+          </thead>
+          <tbody id="affTableBody"></tbody>
+        </table>
+      </div>
+      <p class="table-note">수수료율·정산 조건·쿠키 기간은 각 제휴사의 공식 약관에 따라 수시로 변경될 수 있습니다. 가입·게시 전 각 사 공식 페이지의 최신 조건을 확인하세요. 아고다 쿠키 기간은 공식 FAQ에 표기되어 있지 않아 제휴 센터 약관 확인이 필요합니다.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer" id="siteFooter">
+  <div class="foot-brand">스테이쇼츠 (StayShorts) — v1.0 · 오픈 베타</div>
+  <p><strong>운영·법적 안내</strong> — 스테이쇼츠는 숙박·여행 정보와 제휴 링크를 정리하는 정보·콘텐츠 도구이며 여행사·결제 당사자가 아닙니다. 숙박 예약·결제·환불은 각 숙소 또는 제휴 예약 사업자의 약관에 따라 처리됩니다.</p>
+  <p>제휴 마케팅 콘텐츠에는 공정거래위원회 「추천·보증 등에 관한 표시·광고 심사지침」에 따라 경제적 이해관계를 표기하며, 스튜디오가 자동 매칭한 문구를 콘텐츠 하단에 넣도록 안내합니다. 제휴 수수료율·정산 조건·쿠키 기간은 각 제휴사의 공식 약관에 따라 달라질 수 있습니다.</p>
+  <p>수익 시뮬레이터의 금액은 입력값에 기반한 예상치로 실제 수익을 보장하지 않습니다. '예시 데이터 · 제휴 슬롯'으로 표시된 카드와 '예시 기준' 수요 데이터는 오픈 베타 시연용 예시이며 실제 숙소·예약·통계 정보가 아닙니다. '실측 기록'은 이 브라우저에만 저장됩니다.</p>
+  <p>가격·운영시간·이용 조건은 게시 전 공식 안내 기준으로 최종 확인하세요. © 2026 StayShorts · v1.0 오픈 베타</p>
+</footer>
+
+<nav class="bottom-nav" id="bottomNav" aria-label="하단 메뉴">
+  <button type="button" class="bn-btn active" data-tab="home"><span class="bn-ico">🏠</span><span>홈</span></button>
+  <button type="button" class="bn-btn" data-tab="radar"><span class="bn-ico">🔍</span><span>레이더</span></button>
+  <button type="button" class="bn-btn" data-tab="keywords"><span class="bn-ico">🔑</span><span>키워드</span></button>
+  <button type="button" class="bn-btn" data-tab="studio"><span class="bn-ico">🎬</span><span>스튜디오</span></button>
+  <button type="button" class="bn-btn" data-tab="linkhub"><span class="bn-ico">🔗</span><span>링크</span></button>
+  <button type="button" class="bn-btn" data-tab="revenue"><span class="bn-ico">💰</span><span>수익</span></button>
+</nav>
+
+<div class="ss-modal" id="ssModal" data-ss-modal role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="ss-modal-card">
+    <div class="modal-head">
+      <h3 id="modalTitle">제목</h3>
+      <button type="button" class="modal-close" id="modalClose" aria-label="닫기">✕</button>
+    </div>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="data.js"></script>
+<script src="analytics.js"></script>
+<script src="pwa-install.js"></script>
+<script src="app.js"></script>
+<script src="/shared/mobile-back.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+{
+  "name": "스테이쇼츠 — StayShorts",
+  "short_name": "스테이쇼츠",
+  "description": "숙소·맛집을 숏폼으로 잇는 올인원 트래블 허브 — 수요 레이더, 키워드 엔진, 5채널 숏폼 스튜디오, 링크 허브, 수익 시뮬레이터",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#ffffff",
+  "theme_color": "#0284c7",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "수요 레이더", "url": "./index.html#radar", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "숏폼 스튜디오", "url": "./index.html#studio", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "링크 허브", "url": "./index.html#linkhub", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
