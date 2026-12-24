@@ -6,7 +6,7 @@
      · Google Forms 사전신청 전송(POST, docs.google.com)은 절대 가로채지 않는다
      · 외부 도메인·비GET 요청도 손대지 않는다
 */
-const VERSION = 'imion-v1.4.0';
+const VERSION = 'imion-v1.4.1';
 const SHELL_CACHE = VERSION + '-shell';
 const ASSET_CACHE = VERSION + '-assets';
 const SHELL = [
@@ -37,7 +37,7 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil((async () => {
     const keys = await caches.keys();
-    await Promise.all(keys.filter(k => !k.startsWith(VERSION)).map(k => caches.delete(k)));
+    await Promise.all(keys.filter(k => k.indexOf('imion-') === 0 && !k.startsWith(VERSION)).map(k => caches.delete(k)));
     await self.clients.claim();
   })());
 });

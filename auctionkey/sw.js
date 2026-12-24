@@ -4,7 +4,7 @@
    · 전략: HTML은 네트워크 우선 → 실패 시 캐시, 그 밖의 파일은 캐시 우선
    · 내용을 바꿔 배포할 때는 CACHE_NAME 뒤 숫자를 올려 주세요.
    ============================================================ */
-const CACHE_NAME = 'auctionkey-v3';
+const CACHE_NAME = 'auctionkey-v4';
 const PRECACHE = [
   './',
   './index.html',
@@ -27,7 +27,7 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k.indexOf('auctionkey-') === 0 && k !== CACHE_NAME).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });

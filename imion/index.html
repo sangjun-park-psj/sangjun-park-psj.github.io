@@ -1236,6 +1236,7 @@ render();
     if (!banner) return;
     banner.classList.remove('show');
     document.body.classList.remove('has-install-banner');
+    try { window.dispatchEvent(new Event('resize')); } catch (_) {}
   }
 
   function showBanner(text) {
@@ -1247,6 +1248,7 @@ render();
     if (text && ibText) ibText.textContent = text;
     banner.classList.add('show');
     document.body.classList.add('has-install-banner');
+    try { window.dispatchEvent(new Event('resize')); setTimeout(function () { window.dispatchEvent(new Event('resize')); }, 400); } catch (_) {}
   }
 
   function openModal() {
@@ -1361,6 +1363,7 @@ render();
 
 <!-- 마크리 공통 트래커 (Firebase Firestore) -->
 <script src="/shared/db-tracker.js" defer data-site="imion"></script>
+<script src="/shared/pwa-install.js" defer data-app="이미온 IMION"></script>
   <script src="/shared/mobile-back.js" defer></script>
 </body>
 </html>

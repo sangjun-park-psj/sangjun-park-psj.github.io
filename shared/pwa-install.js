@@ -76,8 +76,8 @@
   }
   function isInApp() {
     var ua = navigator.userAgent || '';
-    // 카카오톡·네이버 인앱·인스타그램·페이스북·라인·다음·안드로이드 WebView(Custom Tab 아님)
-    return /KAKAOTALK|NAVER\(in-app\)|Instagram|FBAN|FBAV|Line\/\d|DaumApps|; wv\)/i.test(ua);
+    // 카카오톡·네이버 인앱·인스타그램·페이스북·라인·다음·안드로이드 WebView(Custom Tab 아님)·피클 앱 인앱 브라우저
+    return /KAKAOTALK|NAVER\(in-app\)|NAVER_INAPP|Instagram|FBAN|FBAV|Line\/\d|DaumApps|;\s*wv\)|Pickle|EveryTimeApp|BAND\//i.test(ua);
   }
 
   var deferredPrompt = null;

@@ -1,0 +1,21 @@
+{
+  "id": "/lumira-fankit/",
+  "name": "LUMIRA — Free Fan Gift Pack",
+  "short_name": "LUMIRA Fan Kit",
+  "description": "Free LUMIRA Fan Gift Pack: 6 HD phone wallpapers of LUMI, RIA, SORA, KIRA and the group, plus a free 2026 K-Pop Fortune & Bias Compatibility Reading.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "/lumira-fankit/",
+  "scope": "/lumira-fankit/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui", "browser"],
+  "orientation": "any",
+  "theme_color": "#0a0518",
+  "background_color": "#08040f",
+  "categories": ["entertainment", "lifestyle"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png", "purpose": "any" }
+  ]
+}
