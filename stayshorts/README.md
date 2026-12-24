@@ -40,7 +40,7 @@
 | `manifest.json` / `sw.js` / `offline.html` | PWA 설치·오프라인 |
 | `icons/` | `icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `apple-touch-icon.png`, `favicon-32.png`, `favicon.ico` (`make_icons.py`로 생성) |
 | `verify.py` | Playwright 검증 + 스크린샷 (데스크톱 1440 / 모바일 390 / 인앱 카카오톡 UA) |
-| `verify_report.json` | 검증 결과 전체(체크 160개, 오류 0, 금지 문구 0) |
+| `verify_report.json` | 검증 결과 전체(체크 161개, 오류 0, 금지 문구 0) |
 | `preview_*.png` | 리뷰용 고해상도 스크린샷 |
 
 ---
@@ -55,7 +55,7 @@ python3 -m http.server 8080 --directory work_stayshorts
 
 ```bash
 # 검증 + 스크린샷 재생성
-cd work_stayshorts && python3 verify.py     # 160 / 160 checks · 0 console/page errors
+cd work_stayshorts && python3 verify.py     # 161 / 161 checks · 0 console/page errors
 ```
 
 ## 4. 스크린샷
@@ -122,7 +122,7 @@ await setDoc(doc(db, 'stayshorts_queries', 'queries_' + slug), {
 
 ## 7. 검증 결과 (`verify_report.json`)
 
-- **160 / 160 checks PASS**, 콘솔 오류 0 · 페이지 오류 0 · 가로 오버플로 0px(1440 / 390 / 인앱 UA)
+- **161 / 161 checks PASS**, 콘솔 오류 0 · 페이지 오류 0 · 가로 오버플로 0px(1440 / 390 / 인앱 UA)
 - 데스크톱(1440): 6탭, 고정 2카드·제휴 카드 14종, 필터·검색 수요 캡처, 키워드 5/14/15/3, 스튜디오 한국어·English 대본 + 제공자별 공정위 표기 자동 매칭, 판독기(후킹/SEO/리스크 6종·안전 문구 수정), 5채널 탭·복사·다운로드(.md/.txt/5채널 .md), 캠페인 빌더 → 링크 허브 #03 자동 등록, 링크 추가/편집/삭제/방문자 모드/새로고침 영속, 시뮬레이터 실시간 계산·인센티브·비교표, 레이더 실측 캡처·TOP10 배지 분리·`예시 기준 포함` 토글·검색어 클릭 캠페인·히트맵 클릭, PWA 안내 모달
 - 모바일(390, Android UA): 하단 6탭, 0px 오버플로, `← 이전`으로 PWA 모달 → 앱 모달 → 이전 탭 순서 동작, 설치 안내 모달, 캠페인 빌더
 - 인앱(카카오톡 UA): 인앱 감지·`⋮ → Chrome으로 열기` 강조 안내 모달
