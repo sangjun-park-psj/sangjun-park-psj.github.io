@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>10분 경매스쿨 — 하루 10분, 한 달이면 경매 졸업! | 무료 부동산 경매 아카데미</title>
+<meta name="description" content="10분 경매스쿨(10Min Auction School): 100% 무료 온라인 부동산 경매 아카데미. 안경 낀 3D 박쌤의 유머 강의 30강(기초·중급·심화 각 10강 × 10분), 경매꾼 무료 도구 14종, 모의 권리분석 3, 용어사전 30, 수료증까지.">
+<meta name="theme-color" content="#0F1B35">
+<meta name="application-name" content="10분 경매스쿨">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="10분 경매스쿨">
+<meta name="mobile-web-app-capable" content="yes">
+<meta property="og:title" content="10분 경매스쿨 — 하루 10분, 한 달이면 경매 졸업!">
+<meta property="og:description" content="100% 무료 부동산 경매 아카데미 · 30강 × 10분 · 경매꾼 무료 도구 14종 · 모의 권리분석 · 수료증 발급">
+<meta property="og:type" content="website">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#home" aria-label="10분 경매스쿨 홈">
+      <img class="brand-logo" src="./icons/icon-192.png" alt="10분 경매스쿨 로고" width="40" height="40">
+      <span class="brand-text">
+        <span class="brand-name">10분 경매스쿨</span>
+        <span class="brand-sub">10MIN AUCTION SCHOOL</span>
+      </span>
+    </a>
+    <nav class="top-tabs" aria-label="주요 메뉴">
+      <a class="top-tab" href="#home" data-nav="home">🏠 홈</a>
+      <a class="top-tab" href="#classroom" data-nav="classroom">🎬 강의실</a>
+      <a class="top-tab" href="#tools" data-nav="tools">🧰 도구함</a>
+      <a class="top-tab" href="#quiz" data-nav="quiz">📝 퀴즈·용어</a>
+      <a class="top-tab" href="#my" data-nav="my">🏆 수료증</a>
+    </nav>
+    <button class="top-install" id="topInstall" type="button" aria-label="앱 설치 안내 열기">📲 앱 설치</button>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+  <!-- ================= HOME ================= -->
+  <section class="view active" id="view-home" aria-label="홈">
+    <div class="hero">
+      <div class="hero-copy">
+        <span class="hero-eyebrow">100% 무료 · 로그인 없음 · 30강 × 10분 = 5시간</span>
+        <h1>하루 10분,<br>한 달이면 <span class="gold">경매 졸업!</span></h1>
+        <p class="hero-lead">안경 낀 박쌤과 웃으며 듣는 <b>10분 경매스쿨</b>.<br>왕초보 기초반부터 프로 심화반까지 30강, 그리고 실전 도구 14종까지 전부 무료.</p>
+        <div class="hero-bubble">
+          <span class="who">박쌤 한마디</span>
+          “오늘도 권리분석 하나 못해서 보증금 날리지 말고, 10분만 나랑 웃으며 갑시다! 😄”
+        </div>
+        <div class="hero-cta">
+          <button class="btn btn-gold" id="heroStart" type="button">▶ 기초 1강 바로 듣기</button>
+          <a class="btn btn-ghost-light" href="#tools">🧰 경매꾼 도구함 열기</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-photo">
+          <img src="./assets/instructor_main.jpg" alt="안경을 낀 3D 경매 강사 박쌤" width="720" height="960">
+        </div>
+        <span class="float-chip fc1">🎬 30강 × 10분</span>
+        <span class="float-chip fc2">🧰 경매꾼 14종 무료</span>
+        <span class="float-chip fc3">🏆 수료증 발급</span>
+      </div>
+    </div>
+
+    <div class="lobby-grid">
+      <div class="card" id="progCard">
+        <div class="prog-wrap">
+          <div class="ring" aria-hidden="true">
+            <svg viewBox="0 0 100 100">
+              <circle cx="50" cy="50" r="42" fill="none" stroke="#eee7d7" stroke-width="9"></circle>
+              <circle id="homeRingFill" cx="50" cy="50" r="42" fill="none" stroke="#D4A84B" stroke-width="9" stroke-linecap="round" stroke-dasharray="263.89" stroke-dashoffset="263.89" style="transition:stroke-dashoffset .6s ease"></circle>
+            </svg>
+            <div class="ring-num"><span id="homeRingPct">0%</span><small id="homeRingCnt">0 / 30강</small></div>
+          </div>
+          <div class="prog-meta">
+            <h3 id="homeProgTitle">아직 첫 강의 전이에요!</h3>
+            <p class="prog-desc" id="homeProgDesc">기초 1강부터 10분만 들어 보세요. 도장이 쾅 찍힙니다.</p>
+            <div class="prog-stats">
+              <div class="stat">🔥 연속 학습<b id="homeStreak">0일</b></div>
+              <div class="stat">✅ 완료 강의<b id="homeDone">0강</b></div>
+              <div class="stat">🏅 배지<b id="homeBadges">0 / 6</b></div>
+            </div>
+          </div>
+        </div>
+        <div class="prog-actions">
+          <button class="btn btn-navy btn-sm" id="homeContinue" type="button">▶ 이어서 학습하기</button>
+          <a class="btn btn-line btn-sm" href="#my">🏆 수료증·내 기록</a>
+        </div>
+      </div>
+
+      <div class="card" id="homeTodayCard">
+        <h3>🧠 오늘의 1문제 <small style="font-size:11px;color:var(--muted);font-weight:700;">— 30초면 끝</small></h3>
+        <p class="tq" id="todayQ"></p>
+        <div id="todayOpts"></div>
+        <div class="tq-fb" id="todayFb"></div>
+      </div>
+    </div>
+
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">🎯 어디서 시작할까요?</h2>
+        <p class="section-sub">기초 → 중급 → 심화, 순서대로 10강씩. 총 30강 · 300분.</p>
+      </div>
+      <a class="link-more" href="#classroom">전체 30강 보기 →</a>
+    </div>
+    <div class="level-grid" id="homeLevels"></div>
+
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">🧰 수강생 전용 무료 도구함 <span style="font-size:13px;color:var(--gold-dark);font-weight:900;">경매꾼 14종</span></h2>
+        <p class="section-sub">강의 들은 직후, 실전 도구로 바로 계산해 보세요. 전부 1탭으로 열립니다.</p>
+      </div>
+      <a class="link-more" href="#tools">도구함 전체 →</a>
+    </div>
+    <div class="tool-strip" id="homeTools"></div>
+
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">왜 10분 경매스쿨일까?</h2>
+        <p class="section-sub">유료 학원 입문 과정이 30~50만 원인 시대, 우리는 0원입니다.</p>
+      </div>
+    </div>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-ic">💸</div>
+        <h4>100% 무료, 로그인도 없음</h4>
+        <p>기초반·중급반·심화반 30강 전부 무료. 회원가입 없이 바로 듣고, 수료증까지 받습니다.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-ic">😄</div>
+        <h4>웃으며 10분, 하루 한 강</h4>
+        <p>안경 낀 3D 박쌤이 유머로 풀어 주는 10분 강의. 하루 10분 × 30일이면 경매 한 사이클이 손에 잡힙니다.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-ic">🧰</div>
+        <h4>강의실 안에 실전 도구 14종</h4>
+        <p>경매노다지·월천메이커·토지보상 판독기·필지가설계3D·상권해독… 경매꾼 14종을 수강생에게 전부 무료로 엽니다.</p>
+      </div>
+    </div>
+
+    <div class="disclaimer">⚠️ <b>투자 유의 안내</b> — 10분 경매스쿨의 모든 강의·퀴즈·도구는 <b>교육·참고용 정보</b>이며, 특정 물건의 매수·입찰·투자를 권유하지 않습니다. 법령·세율·대출 기준·연금 요건은 해마다 바뀔 수 있으므로 실제 입찰·계약 전에는 법무사·세무사·금융기관 등 전문가의 최신 확인을 받으시기 바랍니다. 투자 판단과 책임은 본인에게 있습니다.</div>
+  </section>
+
+  <!-- ================= CLASSROOM ================= -->
+  <section class="view" id="view-classroom" aria-label="강의실">
+    <div class="page-head">
+      <span class="hero-eyebrow" style="color:var(--gold-dark);border-color:#d9c79a;background:var(--gold-soft);">🎬 강의실 · 30강 × 10분 = 5시간</span>
+      <h2 class="page-title">강의실</h2>
+      <p class="page-sub">하루 10분, 한 달이면 경매 졸업! 기초반 10강 → 중급반 10강 → 심화반 10강.</p>
+    </div>
+    <div class="filter-chips" id="clsFilter" role="tablist" aria-label="반 필터">
+      <button class="chip active" data-level="all" type="button">전체 30강</button>
+      <button class="chip" data-level="basic" type="button">🌱 기초반 10강</button>
+      <button class="chip" data-level="inter" type="button">📈 중급반 10강</button>
+      <button class="chip" data-level="adv" type="button">👑 심화반 10강</button>
+    </div>
+    <div id="classroomSections"></div>
+  </section>
+
+  <!-- ================= TOOLS ================= -->
+  <section class="view" id="view-tools" aria-label="무료 도구함">
+    <div class="page-head">
+      <span class="hero-eyebrow" style="color:var(--gold-dark);border-color:#d9c79a;background:var(--gold-soft);">🧰 앱부티크 · 경매꾼 카테고리 14종</span>
+      <h2 class="page-title">무료 도구함</h2>
+      <p class="page-sub">수강생 전용 실전 도구 14종. 강의 직후 1탭으로 열어 바로 계산해 보세요.</p>
+    </div>
+    <div class="filter-chips" id="toolFilter" role="tablist" aria-label="난이도 필터">
+      <button class="chip active" data-tlv="all" type="button">전체 14종</button>
+      <button class="chip" data-tlv="기초" type="button">🌱 기초 추천</button>
+      <button class="chip" data-tlv="중급" type="button">📈 중급 추천</button>
+      <button class="chip" data-tlv="심화" type="button">👑 심화 추천</button>
+    </div>
+    <div class="tools-grid" id="toolsGrid"></div>
+    <div class="disclaimer">🔗 도구함의 모든 앱은 <b>앱부티크 ‘경매꾼’ 카테고리</b>의 라이브 앱입니다. 버튼을 누르면 새 창에서 열립니다. ‘유료 서비스’ 표시가 있는 2종(현장 임장·대리입찰)은 선택 서비스이며, 나머지 12종은 전부 무료입니다.</div>
+  </section>
+
+  <!-- ================= QUIZ & GLOSSARY ================= -->
+  <section class="view" id="view-quiz" aria-label="모의 권리분석과 용어사전">
+    <div class="page-head">
+      <span class="hero-eyebrow" style="color:var(--gold-dark);border-color:#d9c79a;background:var(--gold-soft);">📝 실전 감각 훈련</span>
+      <h2 class="page-title">모의 권리분석 &amp; 용어사전</h2>
+      <p class="page-sub">실제 같은 3가지 시나리오로 권리분석을 연습하고, 용어 30개를 검색하며 복습하세요.</p>
+    </div>
+    <div class="subtabs" id="quizTabs" role="tablist" aria-label="퀴즈·용어 구분">
+      <button class="subtab active" data-sub="sim" type="button">📝 모의 권리분석 3</button>
+      <button class="subtab" data-sub="gloss" type="button">📖 용어사전 30</button>
+    </div>
+    <div id="subSim">
+      <div class="sim-grid" id="simGrid"></div>
+    </div>
+    <div id="subGloss" style="display:none;">
+      <input class="gloss-search" id="glossSearch" type="search" placeholder="🔍 용어 검색 (예: 말소기준권리, 대항력, 농취증…)" autocomplete="off" aria-label="용어 검색">
+      <div class="gloss-grid" id="glossGrid"></div>
+    </div>
+  </section>
+
+  <!-- ================= MY ================= -->
+  <section class="view" id="view-my" aria-label="수료증과 내 학습 기록">
+    <div class="page-head">
+      <span class="hero-eyebrow" style="color:var(--gold-dark);border-color:#d9c79a;background:var(--gold-soft);">🏆 수료증 &amp; 내 학습 기록</span>
+      <h2 class="page-title">수료증</h2>
+      <p class="page-sub">학습 기록은 이 기기의 브라우저에만 저장됩니다(서버 전송 없음).</p>
+    </div>
+    <div class="my-summary" id="myLevels"></div>
+    <div class="card" style="margin-bottom:14px;">
+      <h3 style="margin:0 0 10px;font-size:16px;letter-spacing:-.02em;">🏅 내 배지</h3>
+      <div class="badges" id="myBadges"></div>
+    </div>
+    <div class="cert-wrap">
+      <div class="cert-toolbar">
+        <label style="font-size:12.5px;font-weight:800;color:var(--muted);" for="certName">수료자 성함</label>
+        <input class="cert-name-input" id="certName" type="text" maxlength="16" placeholder="성함을 입력하세요" autocomplete="off">
+        <button class="btn btn-gold btn-sm" id="certDownload" type="button">🎓 수료증 PNG 저장</button>
+        <button class="btn btn-navy btn-sm" id="certPrint" type="button">🖨 수료증 인쇄</button>
+        <button class="btn btn-line btn-sm" id="resetProgress" type="button">↺ 학습 기록 초기화</button>
+      </div>
+      <div class="cert-canvas-holder">
+        <canvas id="certCanvas" width="1000" height="700" aria-label="10분 경매스쿨 수료증"></canvas>
+      </div>
+      <p class="cert-hint" id="certHint"></p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot wrap">
+  <div class="foot-brand">10분 경매스쿨 <span style="font-weight:700;font-size:11px;letter-spacing:.08em;color:var(--gold-dark);">10MIN AUCTION SCHOOL</span></div>
+  <div class="sns">
+    <span>유튜브 · 블로그 · 인스타 · 페북 = 10분 경매스쿨</span>
+    <span>@10min_auction</span>
+  </div>
+  <div>하루 10분, 한 달이면 경매 졸업! — 기초반 10강 · 중급반 10강 · 심화반 10강 · 경매꾼 도구함 14종</div>
+  <div>교육·참고용 정보이며 투자 권유가 아닙니다. 법령·세금·대출 기준은 전문가에게 확인하세요.</div>
+</footer>
+
+<nav class="bottom-nav" aria-label="모바일 메뉴">
+  <a class="bottom-item" href="#home" data-nav="home"><span class="bi-ic">🏠</span>홈</a>
+  <a class="bottom-item" href="#classroom" data-nav="classroom"><span class="bi-ic">🎬</span>강의실</a>
+  <a class="bottom-item" href="#tools" data-nav="tools"><span class="bi-ic">🧰</span>도구함</a>
+  <a class="bottom-item" href="#quiz" data-nav="quiz"><span class="bi-ic">📝</span>퀴즈·용어</a>
+  <a class="bottom-item" href="#my" data-nav="my"><span class="bi-ic">🏆</span>수료증</a>
+</nav>
+
+<!-- ================= LESSON PLAYER MODAL ================= -->
+<div class="modal" id="lessonModal" role="dialog" aria-modal="true" aria-labelledby="lpTitle" aria-hidden="true">
+  <div class="modal-bg" data-close="lesson"></div>
+  <div class="modal-card">
+    <div class="modal-head">
+      <div style="min-width:0;">
+        <span class="lv-badge" id="lpLevel">기초 1강</span>
+        <h2 id="lpTitle">강의</h2>
+        <p id="lpSub"></p>
+      </div>
+      <button class="modal-close" id="lpClose" type="button" aria-label="닫기" data-close="lesson">✕</button>
+    </div>
+    <div class="lp-body">
+      <div class="lp-stage">
+        <div class="lp-screen">
+          <div class="lp-pose"><img id="lpPose" src="./assets/instructor_main.jpg" alt="경매 강사 박쌤"></div>
+          <div style="min-width:0;">
+            <div class="lp-bubble" id="lpLine">…</div>
+            <div class="lp-slide">
+              <h3 id="lpChapTitle"></h3>
+              <ul id="lpBullets"></ul>
+            </div>
+          </div>
+        </div>
+        <div class="lp-controls">
+          <button class="lp-play" id="lpPlay" type="button" aria-label="재생">▶</button>
+          <input class="lp-range" id="lpRange" type="range" min="0" max="600" value="0" step="1" aria-label="강의 진행">
+          <span class="lp-time" id="lpTime">00:00 / 10:00</span>
+          <button class="lp-next" id="lpNext" type="button">다음 문장 ⏭</button>
+          <button class="lp-speed" id="lpSpeed" type="button" aria-label="재생 속도">1×</button>
+        </div>
+        <div class="lp-chapter-strip" id="lpChapStrip"></div>
+      </div>
+      <aside class="lp-side">
+        <div class="lp-panel" id="lpToolPanel"></div>
+        <div class="lp-panel">
+          <h4>📝 3문항 미니 퀴즈 <small>— 모두 풀면 오늘 도장!</small></h4>
+          <div id="lpQuiz"></div>
+          <div class="lp-done-banner" id="lpDoneBanner">
+            <span class="stamp">🎉</span>
+            <span id="lpDoneText">오늘의 도장이 쾅!</span>
+            <small id="lpDoneSub"></small>
+            <div class="lp-done-actions">
+              <button class="btn btn-gold btn-sm" id="lpNextLesson" type="button">다음 강의 →</button>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</div>
+
+<!-- ================= SCENARIO MODAL ================= -->
+<div class="modal" id="scModal" role="dialog" aria-modal="true" aria-labelledby="scTitle" aria-hidden="true">
+  <div class="modal-bg" data-close="scenario"></div>
+  <div class="modal-card" style="width:min(760px,100%);">
+    <div class="modal-head">
+      <div style="min-width:0;">
+        <span class="sc-case" id="scCase">2026타경</span>
+        <h2 id="scTitle"></h2>
+      </div>
+      <button class="modal-close" id="scClose" type="button" aria-label="닫기" data-close="scenario">✕</button>
+    </div>
+    <div class="sc-stepbar" id="scStepbar"></div>
+    <div id="scBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="./data.js"></script>
+<script src="./app.js"></script>
+<script src="./shared/pwa-install.js" defer data-app="10분 경매스쿨"></script>
+<script src="./shared/mobile-back.js" defer></script>
+<script defer src="https://sangjun-park-psj.github.io/shared/db-tracker.js" data-site="auction-academy"></script>
+
+</body>
+</html>

@@ -1,0 +1,27 @@
+{
+  "id": "./",
+  "name": "10분 경매스쿨 — 10Min Auction School",
+  "short_name": "10분 경매스쿨",
+  "description": "하루 10분, 한 달이면 경매 졸업! 안경 낀 3D 박쌤의 무료 부동산 경매 아카데미 — 기초·중급·심화 30강 × 10분, 경매꾼 무료 도구 14종, 모의 권리분석, 용어사전, 수료증.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui", "browser"],
+  "orientation": "any",
+  "theme_color": "#0F1B35",
+  "background_color": "#FBF9F5",
+  "categories": ["education", "finance", "productivity"],
+  "icons": [
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "강의실 30강", "short_name": "강의실", "url": "./index.html#classroom", "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "경매꾼 무료 도구함", "short_name": "도구함", "url": "./index.html#tools", "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "모의 권리분석", "short_name": "퀴즈", "url": "./index.html#quiz", "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "수료증", "short_name": "수료증", "url": "./index.html#my", "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
