@@ -1,6 +1,6 @@
 /* 10분 경매스쿨 — 서비스워커 (캐시 prefix: auction-academy-) */
 const CACHE_PREFIX = "auction-academy-";
-const CACHE = "auction-academy-v1";
+const CACHE = "auction-academy-v2";
 const SHELL = "./index.html";
 const ASSETS = [
   "./",

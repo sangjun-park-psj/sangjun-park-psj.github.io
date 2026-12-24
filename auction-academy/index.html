@@ -264,7 +264,7 @@
     <div class="lp-body">
       <div class="lp-stage">
         <div class="lp-screen">
-          <div class="lp-pose"><img id="lpPose" src="./assets/instructor_main.jpg" alt="경매 강사 박쌤"></div>
+          <div class="lp-pose"><img id="lpPose" src="./assets/instructor_main.jpg" alt="경매 강사 박쌤"><video id="lpVideo" class="lp-video" playsinline controls preload="metadata" hidden></video></div>
           <div style="min-width:0;">
             <div class="lp-bubble" id="lpLine">…</div>
             <div class="lp-slide">
@@ -279,7 +279,10 @@
           <span class="lp-time" id="lpTime">00:00 / 10:00</span>
           <button class="lp-next" id="lpNext" type="button">다음 문장 ⏭</button>
           <button class="lp-speed" id="lpSpeed" type="button" aria-label="재생 속도">1×</button>
+          <button class="lp-voice" id="lpVoice" type="button" aria-label="음성 읽기 켜기·끄기" aria-pressed="true">🔊 음성 ON</button>
         </div>
+        <p class="lp-voice-notice" id="lpVoiceNotice" role="note">💡 소리가 안 들리면 Chrome/삼성 인터넷에서 열거나 🔊 버튼을 확인해 주세요.</p>
+        <audio id="lpAudio" preload="metadata"></audio>
         <div class="lp-chapter-strip" id="lpChapStrip"></div>
       </div>
       <aside class="lp-side">

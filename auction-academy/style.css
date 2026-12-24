@@ -342,8 +342,15 @@ button{font-family:inherit}
 .lp-play:active{transform:scale(.95)}
 .lp-range{flex:1; min-width:110px; accent-color:var(--gold); height:22px;}
 .lp-time{font-size:12px; font-weight:800; color:var(--gold-2); font-variant-numeric:tabular-nums; white-space:nowrap;}
-.lp-next, .lp-speed{border:1px solid rgba(255,255,255,.3); background:rgba(255,255,255,.08); color:#fff; border-radius:999px; padding:7px 11px; font-size:11.5px; font-weight:800; cursor:pointer; white-space:nowrap;}
-.lp-next:hover, .lp-speed:hover{background:rgba(255,255,255,.18)}
+.lp-next, .lp-speed, .lp-voice{border:1px solid rgba(255,255,255,.3); background:rgba(255,255,255,.08); color:#fff; border-radius:999px; padding:7px 11px; font-size:11.5px; font-weight:800; cursor:pointer; white-space:nowrap; font-family:inherit;}
+.lp-next:hover, .lp-speed:hover, .lp-voice:hover{background:rgba(255,255,255,.18)}
+.lp-voice{border-color:rgba(235,203,122,.65); background:rgba(235,203,122,.16); color:#ffe9b8;}
+.lp-voice.off{border-color:rgba(255,255,255,.22); background:rgba(255,255,255,.05); color:#9fb0c9;}
+.lp-voice:active{transform:scale(.96)}
+.lp-voice-notice{display:none; margin:8px 0 0; position:relative; z-index:1; font-size:11px; line-height:1.5; font-weight:700; color:#ffe2a8; background:rgba(235,203,122,.12); border:1px dashed rgba(235,203,122,.4); border-radius:10px; padding:6px 10px; word-break:keep-all;}
+.lp-voice-notice.show{display:block;}
+.lp-video{width:100%; height:100%; object-fit:cover; display:block; background:#000; border-radius:16px;}
+.lp-video[hidden]{display:none;}
 .lp-chapter-strip{display:flex; gap:6px; margin-top:10px; overflow-x:auto; padding-bottom:2px; position:relative; z-index:1; scrollbar-width:none;}
 .lp-chapter-strip::-webkit-scrollbar{display:none}
 .lp-chap-pill{flex:0 0 auto; font-size:11px; font-weight:800; padding:5px 10px; border-radius:99px; border:1px solid rgba(255,255,255,.18); background:rgba(255,255,255,.06); color:#cdd7e8; cursor:pointer; font-family:inherit; white-space:nowrap;}
@@ -384,6 +391,7 @@ button{font-family:inherit}
   .lp-next{font-size:0; padding:7px 10px;}
   .lp-next::after{content:"⏭"; font-size:13px;}
   .lp-speed{padding:7px 9px; font-size:11px;}
+  .lp-voice{padding:7px 9px; font-size:11px;}
 }
 @media (max-width:900px){ .lp-side{order:2} }
 
