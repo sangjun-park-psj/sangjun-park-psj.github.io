@@ -15,6 +15,13 @@
 <meta property="og:description" content="100% 무료 부동산 경매 아카데미 · 30강 × 10분 · 경매꾼 무료 도구 14종 · 모의 권리분석 · 수료증 발급">
 <meta property="og:type" content="website">
 <link rel="manifest" href="./manifest.webmanifest">
+<script>
+  /* 새 서비스워커(v2 등)가 기존 페이지를 넘겨받으면 한 번만 자동 새로고침 → 새 app.js(음성) 즉시 반영 */
+  if ("serviceWorker" in navigator) {
+    var __hadSW = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener("controllerchange", function () { if (__hadSW) location.reload(); });
+  }
+</script>
 <link rel="icon" type="image/png" href="./icons/icon-192.png">
 <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
 <link rel="stylesheet" href="./style.css">
