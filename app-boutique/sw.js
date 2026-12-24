@@ -1,5 +1,5 @@
-/* 앱부티크(App Boutique) 통합 v13.18 — 즉시 업데이트 서비스워커
- *  - CACHE_NAME: app-boutique-v13.18-unified (활성화 시 앱부티크의 이전 버전 캐시만 삭제)
+/* 앱부티크(App Boutique) 통합 v13.19 — 즉시 업데이트 서비스워커
+ *  - CACHE_NAME: app-boutique-v13.19-unified (활성화 시 앱부티크의 이전 버전 캐시만 삭제)
  *  - install: 새 셸을 받은 뒤 self.skipWaiting()으로 대기 없이 바로 활성화
  *  - activate: caches.keys()에서 app-boutique-* 이전 캐시만 삭제 + self.clients.claim()
  *  - fetch: HTML 내비게이션·JS/CSS·데이터 모두 network-first(cache: 'no-store') → 오프라인일 때만 캐시 폴백
@@ -7,7 +7,7 @@
  */
 'use strict';
 
-var CACHE_NAME = 'app-boutique-v13.18-unified';
+var CACHE_NAME = 'app-boutique-v13.19-unified';
 var SHELL_FILES = [
   './',
   './index.html',

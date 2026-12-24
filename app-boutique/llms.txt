@@ -1,4 +1,4 @@
-# 앱부티크 (App Boutique) — 통합 웹앱 부티크 v13.18
+# 앱부티크 (App Boutique) — 통합 웹앱 부티크 v13.19
 
 > 웹으로 열고, 손안에 설치하는 프리미엄 웹앱(PWA) 부티크 통합판입니다. 실제 라이브 웹앱 112종과 예시 입점작 5종, 총 117종을 큐레이션합니다. 모든 앱은 공식 라이브 주소로 연결됩니다.
 
@@ -7,7 +7,7 @@
 ## 실제 라이브 웹앱 (112)
 
 ### 경매꾼
-- [경매노다지 (Auction Nodaji)](https://sangjun-park-psj.github.io/auction-nodaji/) [상단 고정]: 경매 물건 종합 기회 점수 레이더·공장 지붕 태양광·국토·개발 10·20년 시나리오·산지·농지·주택연금·권리 안전마진·메가프로젝트 레버리지·내장 3D 매스 (무료)
+- [경매노다지 (Auction Nodaji)](https://sangjun-park-psj.github.io/auction-nodaji/) [상단 고정]: 경매 물건 종합 기회 점수 레이더·공장 지붕 태양광·국토·개발 10·20년 시나리오·산지·농지·주택연금·권리 안전마진·메가프로젝트 레버리지·내장 3D 매스 · 검증 12건(2026-12-24 주간 갱신) (무료)
 - [월천메이커 (Rent10M Maker)](https://sangjun-park-psj.github.io/rent10m-maker/) [상단 고정]: 경매 낙찰 × 월세 레버리지 · ROE 30%+ 판별 · 무피/풀피 · 3대 명의 비교 · 월 순수익 1,000만 원 로드맵 (무료)
 - [토지보상 판독기 (Bosang Reader) v1.0](https://sangjun-park-psj.github.io/bosang-reader/) [상단 고정]: 전국 경·공매 토지 보상 후보 레이더 38건 · 보상 적합도 100점 판독(현재 단계·현금화 시기·보상 근거 3종 세트) · 보상 절차 8단계 로드맵 · 보상금·ROE·양도세 감면 시뮬레이터 · 리스크 12항목 판독기 · 공매×경매 하이브리드 가이드 (무료)
 - [필지가설계3D v5.0 (Pilji Sketch 3D)](https://a01047442488-oss.github.io/korea-free-hub/pilji-studio-3d/) [상단 고정]: 3단계 간편 입력·조례 자동 인식·토지이음 파서 · 360° 3D 가설계 · 10단계 공사비 견적기·견적서 감별기 (무료)
@@ -20,13 +20,13 @@
 - [공실 상가 재생 프로젝트 (Vacancy Regen Studio) v1.0](https://a01047442488-oss.github.io/korea-free-hub/gongsil-regen/): 공실 상가를 알짜 프로젝트로 · 일반 중개·경매 매물 통합 입력 · 업종 8종 수지 비교 · 월 20% 수익률 역산기 · 8가지 자금·딜 구조 · 공실 방치 손실(NPV) · 공모 제안서 100점 자가점검 (무료)
 - [PM 연금술사 (PM Alchemist) v1.0](https://a01047442488-oss.github.io/korea-free-hub/pm-alchemist/): 부동산 개발 PM·PF 타당성 워크벤치 · 2026 PF 자기자본 규제 판정기 · 브릿지론→본PF 월별 현금흐름 & S-커브 · 연 30%+ 5레버 역산기 · 분양 vs 장기임대 비교 · 4×5 스트레스 히트맵 · PM 수수료·워터폴 · 대주 심사 IM 요약서 (무료)
 - [부동산 시세 예보 (SiseForecast) v1.0](https://a01047442488-oss.github.io/korea-free-hub/estate-outlook/): 10대 변수 3시나리오 부동산 시세 전망 — 전국 17개 시·도 252개 시·군·구·변수 가중치·경매 낙찰가 1·3·5·10년 장기 시뮬레이터·A4 고객 브리핑 리포트 (무료)
-- [태양광 노후든든 (Solar Pension) v1.0](https://a01047442488-oss.github.io/korea-free-hub/solar-pension/): 전국 태양광 경·공매 물건 레이더 25건(공장·창고·전·잡종지) · 3대 수익 대안 비교(직접 설치·지붕 임대·복합 이중 수익) · 국비·지방비·정책융자 차감 후 자부담 · 20년 대출 상환·현금흐름·손익분기(BEP) · 보수/기준/낙관 시나리오 · 구조안전·지상권 리스크 12항목 · 7단계 실행 로드맵 (무료)
+- [태양광 노후든든 (Solar Pension) v1.0.3](https://a01047442488-oss.github.io/korea-free-hub/solar-pension/): 전국 태양광 경·공매 물건 레이더 32건(공장·창고·전·잡종지 · 2026-12-24 기준) · 3대 수익 대안 비교(직접 설치·지붕 임대·복합 이중 수익) · 국비·지방비·정책융자 차감 후 자부담 · 20년 대출 상환·현금흐름·손익분기(BEP) · 보수/기준/낙관 시나리오 · 구조안전·지상권 리스크 12항목 · 영농형 태양광법 2026-12-17 시행·최신 시장 단가 반영 · 7단계 실행 로드맵 (무료)
 
 ### 공공입찰
 - [공공입찰 추천 투찰금액](https://sangjun-park-psj.github.io/daedong-g2b/g2b-bid.html): 전국 공고 추천 투찰금액 (인증 필요) (무료 (인증 필요))
 - [아파트 입찰 추천 투찰금액](https://sangjun-park-psj.github.io/daedong-g2b/apt-bid.html): 아파트 입찰 추천 투찰금액 (인증 필요) (무료 (인증 필요))
 - [구매 입찰 추천 투찰금액](https://sangjun-park-psj.github.io/daedong-g2b/purchase-bid.html): 대구·경북 물품 공고 추천 투찰금액 (인증 필요) (무료 (인증 필요))
-- [공공수요 1번지 (Public Demand 1st) v1.0](https://a01047442488-oss.github.io/korea-free-hub/public-demand-1st/): 공고 의도 분석기(7대 수요·기관·예산·자격·4경로) · 예시 공고 21건(17개 시·도) · 9대 공식 조달 원천 · 공급처 매칭 풀 CRM · 수익 4트랙 시뮬레이터 · 제안·중개 문서함 · 법적 안전선 체크리스트 10 · API 미연동 한계 안내 · 매일 09:00 갱신 (무료)
+- [공공수요 1번지 (Public Demand 1st) v1.1](https://a01047442488-oss.github.io/korea-free-hub/public-demand-1st/): 공고 의도 분석기(7대 수요·기관·예산·자격·4경로) · 예시 공고 21건(17개 시·도) · 9대 공식 조달 원천 · LH 매입약정·농지은행 추천 보드(2026-12-23 확인) · 준비 체크리스트 9 · 배지 4종 · 공급처 매칭 풀 CRM · 수익 4트랙 시뮬레이터 · 제안·중개 문서함 · 법적 안전선 체크리스트 10 · API 미연동 한계 안내 · 매일 09:00 갱신 (무료)
 
 ### 교육·콘텐츠
 - [브리핑타임즈 v2.2 (Briefing Times)](https://a01047442488-oss.github.io/korea-free-hub/briefing-times/) [상단 고정]: 1인 디지털 신문사 · 듣는 3분 뉴스 브리핑 방송국 PWA (무료)
