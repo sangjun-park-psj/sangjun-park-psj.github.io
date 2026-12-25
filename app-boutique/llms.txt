@@ -1,10 +1,10 @@
-# 앱부티크 (App Boutique) — 통합 웹앱 부티크 v13.22
+# 앱부티크 (App Boutique) — 통합 웹앱 부티크 v13.23
 
-> 웹으로 열고, 손안에 설치하는 프리미엄 웹앱(PWA) 부티크 통합판입니다. 실제 라이브 웹앱 118종과 예시 입점작 5종, 총 123종을 큐레이션합니다. 모든 앱은 공식 라이브 주소로 연결됩니다.
+> 웹으로 열고, 손안에 설치하는 프리미엄 웹앱(PWA) 부티크 통합판입니다. 실제 라이브 웹앱 119종과 예시 입점작 5종, 총 124종을 큐레이션합니다. 모든 앱은 공식 라이브 주소로 연결됩니다.
 
 주소: https://sangjun-park-psj.github.io/app-boutique/
 
-## 실제 라이브 웹앱 (118)
+## 실제 라이브 웹앱 (119)
 
 ### 경매꾼
 - [경매노다지 (Auction Nodaji)](https://sangjun-park-psj.github.io/auction-nodaji/) [상단 고정]: 경매 물건 종합 기회 점수 레이더·공장 지붕 태양광·국토·개발 10·20년 시나리오·산지·농지·주택연금·권리 안전마진·메가프로젝트 레버리지·내장 3D 매스 · 검증 12건(2026-12-24 주간 갱신) (무료)
@@ -56,6 +56,7 @@
 - [추천나침반 (Rec Compass) v1.0](https://a01047442488-oss.github.io/korea-free-hub/geo-rec-compass/): AI 검색(GEO) 추천 진단·수정 비서 — 10대 AI 엔진 매트릭스·질문 팩 20개·답변 정밀 분석·즉시 수정 팩 6종·HTML/글 0~100점 자가 진단 (무료)
 - [제안아틀리에 (Proposal Atelier) v1.0](https://a01047442488-oss.github.io/korea-free-hub/proposal-atelier/): AI 특화·공모 기획 워크벤치 — 과제 매칭 6×6·자격 점검 15항목·PSST 5단 빌더·예산·간트·.ics·모의 심사 Q&A 15선·과장 표현 스캐너 (무료)
 - [카트브릿지 (CartBridge) v1.0](https://a01047442488-oss.github.io/korea-free-hub/cart-bridge/): UCP·ACP·PAP 대화형 커머스 설계기 — 규격 파일 자동 생성·2단계 사람 승인 주문 시뮬레이터·수수료 절감 시뮬레이션 (무료)
+- [AI추천대장 (AI Recommendation General) v0.1](https://sangjun-park-psj.github.io/ai-chucheon-daejang/): 고객이 AI에게 「○○ 추천해줘」라고 물을 때 먼저 추천되게 — 무료 AI 추천 진단 · 콘텐츠 공장 · 30일 작전판 · 호스팅 대시보드 · 무료 체험판 PWA (무료)
 
 ### 부동산·중개
 - [청약·전세안심 레이더](https://a01047442488-oss.github.io/korea-free-hub/safehome/index.html): 전세 안전 체크리스트·전세가율 계산기 (무료)

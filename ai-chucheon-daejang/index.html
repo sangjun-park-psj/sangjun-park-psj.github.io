@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI추천대장 — 고객이 AI에게 물을 때, 먼저 추천되게 | 무료 체험판</title>
+<meta name="description" content="AI추천대장: 고객이 AI에게 「○○ 추천해줘」라고 물을 때 우리 가게·회사가 먼저 추천되게 만드는 AI 운영 시스템. 무료 AI 추천 진단(질문 30개 발굴·답변 판독), 콘텐츠 공장(FAQ·비교·JSON-LD·llms.txt), 30일 작전판, 호스팅 대시보드. 무료 체험판.">
+<meta name="theme-color" content="#0E1B33">
+<meta name="application-name" content="AI추천대장">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="AI추천대장">
+<meta name="mobile-web-app-capable" content="yes">
+<meta property="og:title" content="AI추천대장 — 고객이 AI에게 물을 때, 먼저 추천되게">
+<meta property="og:description" content="질문 발굴 → AI 추천 판독 → 콘텐츠 공장 → 30일 작전판 → 호스팅 대시보드. 무료 체험판.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sangjun-park-psj.github.io/ai-chucheon-daejang/">
+<link rel="canonical" href="https://sangjun-park-psj.github.io/ai-chucheon-daejang/">
+<link rel="manifest" href="./manifest.webmanifest">
+<script>
+  /* 새 서비스워커가 기존 페이지를 넘겨받으면 한 번만 새로고침 → 새 버전 즉시 반영 */
+  if ("serviceWorker" in navigator) {
+    var __hadSW = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener("controllerchange", function () { if (__hadSW) location.reload(); });
+  }
+</script>
+<link rel="icon" type="image/png" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#home" aria-label="AI추천대장 홈">
+      <img class="brand-logo" src="./icons/icon-192.png" alt="AI추천대장 로고" width="40" height="40">
+      <span class="brand-text">
+        <span class="brand-name">AI추천대장</span>
+        <span class="brand-sub">AI RECOMMENDATION GENERAL</span>
+      </span>
+    </a>
+    <nav class="top-tabs" aria-label="주요 메뉴">
+      <a class="top-tab" href="#home" data-nav="home">🏠 홈</a>
+      <a class="top-tab" href="#diagnose" data-nav="diagnose">🎯 무료 진단</a>
+      <a class="top-tab" href="#factory" data-nav="factory">🏭 콘텐츠 공장</a>
+      <a class="top-tab" href="#plan" data-nav="plan">🗓️ 30일 작전판</a>
+      <a class="top-tab" href="#dashboard" data-nav="dashboard">📊 대시보드</a>
+    </nav>
+    <button class="top-install" id="topInstall" type="button" aria-label="앱 설치 안내 열기">📲 앱 설치</button>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+
+  <!-- ================= HOME ================= -->
+  <section class="view active" id="view-home" aria-label="홈">
+    <div class="hero">
+      <div class="hero-copy">
+        <span class="hero-eyebrow">🎖️ 무료 체험판 · 무료 진단 시연 가능 · 설치는 앱처럼</span>
+        <h1>고객이 AI에게 물을 때,<br>우리 가게가 <span class="gold-mark">먼저 추천되게</span></h1>
+        <p class="hero-lead">
+          「<b>○○ 추천해줘</b>」라고 AI에게 묻는 시대입니다.<br>
+          <b>AI추천대장</b>은 질문 발굴 → AI 추천 판독 → 콘텐츠 공장 → 30일 작전판 → 대시보드까지
+          한 몸으로 돌리는 <b>AI 운영 시스템</b>입니다.
+        </p>
+        <div class="hero-bubble">
+          <span class="who">대장 한마디</span>
+          “손님은 AI에게 ‘어디가 좋아?’라고 묻습니다. 그때 우리 이름이 먼저 나오도록, 오늘부터 작전을 짭시다! 🫡”
+        </div>
+        <div class="hero-cta">
+          <a class="btn btn-gold" href="#diagnose">🎯 무료 AI 추천 진단 시작</a>
+          <a class="btn btn-line" href="#dashboard">📊 호스팅 대시보드 미리보기</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-photo">
+          <img src="./assets/daejang_smile.jpg" alt="웃으며 손을 흔드는 3D 대장 캐릭터" width="720" height="960">
+        </div>
+        <span class="float-chip fc1">🎯 질문 30개 발굴</span>
+        <span class="float-chip fc2">🤖 AI 6곳 판독</span>
+        <span class="float-chip fc3">🗓️ 30일 작전판</span>
+      </div>
+    </div>
+
+    <div class="band" aria-label="한눈에 보는 AI추천대장">
+      <div class="band-item"><b>01</b><span>AI 추천 진단 · 핵심</span></div>
+      <div class="band-item"><b>02</b><span>콘텐츠 공장</span></div>
+      <div class="band-item"><b>03</b><span>AI 운영팀 · 30일 작전판</span></div>
+      <div class="band-item"><b>04</b><span>호스팅 대시보드</span></div>
+    </div>
+
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">🎖️ 네 가지 기능을 한 몸으로</h2>
+        <p class="section-sub">진단 → 콘텐츠 → 작전 → 대시보드가 같은 데이터로 이어집니다.</p>
+      </div>
+    </div>
+    <div class="feat-grid">
+      <a class="feat-card" href="#diagnose">
+        <div class="feat-ic">🎯</div>
+        <span class="feat-num">핵심</span>
+        <h3>무료 AI 추천 진단</h3>
+        <p>업종·상호·지역·강점을 넣으면 고객이 AI에게 물을 <b>질문 20~30개</b>를 자동으로 만듭니다. AI 답변을 붙여넣으면 언급 여부·순위·인용 출처·경쟁사 대신 추천을 판독해 <b>AI 추천 지수(0~100)</b>를 냅니다.</p>
+        <span class="feat-go">진단 시작 →</span>
+      </a>
+      <a class="feat-card" href="#factory">
+        <div class="feat-ic">🏭</div>
+        <span class="feat-num">콘텐츠</span>
+        <h3>콘텐츠 공장</h3>
+        <p>부족한 질문을 고르면 그 질문에 답하는 <b>FAQ형·비교형·답변 페이지</b> 초안을 템플릿으로 만듭니다. <b>JSON-LD(LocalBusiness·FAQPage)</b>, <b>llms.txt</b>, 메타 제목·설명까지 한 번에 복사.</p>
+        <span class="feat-go">공장 열기 →</span>
+      </a>
+      <a class="feat-card" href="#plan">
+        <div class="feat-ic">🗓️</div>
+        <span class="feat-num">운영</span>
+        <h3>AI 운영팀 · 30일 작전판</h3>
+        <p>진단 결과로 1~4주 차 <b>체크리스트 20개</b>를 자동으로 짭니다. 진행률은 이 기기에 저장되고, 매일 아침 받을 <b>「대장 보고서」</b> 샘플도 들어 있습니다.</p>
+        <span class="feat-go">작전판 보기 →</span>
+      </a>
+      <a class="feat-card" href="#dashboard">
+        <div class="feat-ic">📊</div>
+        <span class="feat-num">대시보드</span>
+        <h3>호스팅 대시보드</h3>
+        <p>고객이 매달 보게 될 화면: <b>AI 추천 지수 추이</b>, 질문별 추천 여부, 이번 달 발행 콘텐츠 수, 다음 액션. 요금제(가안)까지 한 화면에.</p>
+        <span class="feat-go">대시보드 보기 →</span>
+      </a>
+    </div>
+
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">🧭 이 체험판에서 되는 것 · 아직 안 되는 것</h2>
+        <p class="section-sub">과장 없이 그대로 적어 둡니다. 실제 자동 측정은 아직 없고, 붙여넣은 답변을 규칙 기반으로 판독합니다.</p>
+      </div>
+    </div>
+    <div class="two-col">
+      <div class="card ok-card">
+        <h3>✅ 지금 여기서 되는 것</h3>
+        <ul class="tick-list">
+          <li>업종별 <b>질문 20~30개 자동 생성</b> (카페·펜션·식당·학원·병원·공인중개사·B2B + 일반)</li>
+          <li>ChatGPT·제미나이·퍼플렉시티·클로드·네이버·구글 AI <b>바로 묻기 링크</b></li>
+          <li>붙여넣은 답변을 <b>규칙 기반으로 판독</b>(언급·순위·출처·경쟁사) → AI 추천 지수</li>
+          <li>FAQ·비교·답변 페이지 초안 + JSON-LD + llms.txt 자동 생성·복사</li>
+          <li>30일 작전판 체크 저장(localStorage), 대시보드 데모, 오프라인 재열기(PWA)</li>
+        </ul>
+      </div>
+      <div class="card wait-card">
+        <h3>🕓 아직 안 되는 것 (다음 단계)</h3>
+        <ul class="wait-list">
+          <li><b>실제 AI 자동 측정</b> — 지금은 사람이 답변을 붙여넣는 방식입니다. (외부 API 호출 없음)</li>
+          <li><b>자동 발행</b> — 글은 초안까지. 블로그·홈페이지 게시는 복사해서 올립니다.</li>
+          <li><b>신청 폼·결제</b> — 버튼은 자리만 있고 아직 연결되지 않았습니다.</li>
+          <li><b>정식 유료 서비스</b> — 지금은 무료 체험판이고, 계정·서버 저장·유료 결제는 아직 없습니다.</li>
+          <li><b>실제 요금 확정</b> — 요금표는 모두 가안·미확정입니다.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">👥 이런 사업장에 먼저 씁니다</h2>
+        <p class="section-sub">고객이 AI에게 「추천해줘」라고 묻는 업종이면 어디든 같은 방식으로 작전을 짭니다.</p>
+      </div>
+    </div>
+    <div class="who-grid">
+      <span class="who-chip">☕ 카페</span>
+      <span class="who-chip">🏡 펜션·숙소</span>
+      <span class="who-chip">🍽️ 식당</span>
+      <span class="who-chip">📚 학원</span>
+      <span class="who-chip">🏥 병원·의원</span>
+      <span class="who-chip">🏠 공인중개사</span>
+      <span class="who-chip">🏢 B2B 기업</span>
+      <span class="who-chip">✨ 기타 소상공인</span>
+    </div>
+
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">⚙️ 이렇게 작동합니다</h2>
+        <p class="section-sub">3단계면 첫 진단이 끝납니다. 10분이면 충분합니다.</p>
+      </div>
+    </div>
+    <div class="step-grid">
+      <div class="step-card">
+        <span class="step-num">01</span>
+        <h4>질문 30개 발굴</h4>
+        <p>업종·지역·강점·경쟁사를 넣으면 고객이 실제로 물을 질문을 자동으로 만듭니다.</p>
+      </div>
+      <div class="step-card">
+        <span class="step-num">02</span>
+        <h4>AI에게 묻고 답변 판독</h4>
+        <p>바로 묻기 버튼으로 6개 AI에 질문을 던지고, 받은 답변을 붙여넣으면 대장이 판독합니다.</p>
+      </div>
+      <div class="step-card">
+        <span class="step-num">03</span>
+        <h4>콘텐츠·작전·대시보드</h4>
+        <p>부족한 질문에 답하는 글을 만들고, 30일 작전판과 대시보드로 이어 갑니다.</p>
+      </div>
+    </div>
+
+    <div class="section-head">
+      <div>
+        <h2 class="section-title">🧰 무료로 쓸 수 있는 도구</h2>
+        <p class="section-sub">AI추천대장과 함께 쓰면 좋은 기존 무료 도구입니다.</p>
+      </div>
+    </div>
+    <div class="tool-grid" id="homeTools"></div>
+
+    <div class="next-cta">
+      <img src="./assets/daejang_command.jpg" alt="앞을 가리키는 3D 대장 캐릭터" width="140" height="187">
+      <div class="next-cta-copy">
+        <h3>다음 단계 — 진단부터 시작해 보세요</h3>
+        <p>무료 진단은 지금 이 체험판에서 바로 시연할 수 있습니다. 상담 신청·유료 전환은 아직 폼이 연결되지 않았습니다.</p>
+        <div class="next-cta-btns">
+          <a class="btn btn-gold" href="#diagnose">🎯 무료 진단 시작</a>
+          <button class="btn btn-line" type="button" data-soon="신청 폼 연결 예정">📝 상담 신청 (폼 연결 예정)</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="disclaimer">
+      ⚠️ <b>안내</b> — AI추천대장은 무료 체험판(v0.1)입니다. 실제 자동 측정은 아직 없고, 붙여넣은 답변을 규칙 기반으로 판독합니다. 화면에 보이는 점수·추이·발행 수는 <b>시연용 데모 데이터</b>이며 실제 측정값이 아닙니다. 특정 AI 플랫폼과 제휴 관계가 없고, AI 추천 노출을 보장하지 않습니다.
+    </div>
+  </section>
+
+  <!-- ================= DIAGNOSE ================= -->
+  <section class="view" id="view-diagnose" aria-label="무료 AI 추천 진단">
+    <div class="page-head">
+      <span class="eyebrow-chip">🎯 핵심 · 무료 진단</span>
+      <h2 class="page-title">무료 AI 추천 진단</h2>
+      <p class="page-sub">사업장 정보를 넣고 → 질문 30개에 AI 답변을 붙여넣으면 → AI 추천 지수와 개선 우선순위가 나옵니다.</p>
+    </div>
+
+    <div class="stepbar" id="diagStepBar" aria-label="진행 단계">
+      <button type="button" class="step-item active" data-step="1"><i>1</i><span>정보 입력</span></button>
+      <span class="step-line"></span>
+      <button type="button" class="step-item" data-step="2"><i>2</i><span>질문·답변</span></button>
+      <span class="step-line"></span>
+      <button type="button" class="step-item" data-step="3"><i>3</i><span>진단 리포트</span></button>
+    </div>
+
+    <!-- STEP 1 -->
+    <div id="diagStep1">
+      <form class="card form-card" id="bizForm" novalidate>
+        <div class="field">
+          <span class="field-label">업종 <em>*</em> <small>— 고르면 그 업종 질문 템플릿을 씁니다</small></span>
+          <div class="ind-chips" id="indChips" role="radiogroup" aria-label="업종 선택"></div>
+          <input type="hidden" id="fIndustry" value="cafe">
+        </div>
+        <div class="field-row">
+          <label class="field">
+            <span class="field-label">상호 <em>*</em></span>
+            <input id="fName" type="text" maxlength="30" placeholder="예: 마초마린카페" autocomplete="off">
+          </label>
+          <label class="field">
+            <span class="field-label">지역 <em>*</em></span>
+            <input id="fRegion" type="text" maxlength="24" placeholder="예: 포항 흥해" autocomplete="off">
+          </label>
+        </div>
+        <label class="field">
+          <span class="field-label">세부 업종 키워드 <small>(선택)</small></span>
+          <input id="fDetail" type="text" maxlength="24" placeholder="예: 브런치카페, 독채펜션, 경매" autocomplete="off">
+        </label>
+        <label class="field">
+          <span class="field-label">홈페이지 <small>(선택 — 입력하면 인용 출처에 우리 주소가 잡혔는지도 판독합니다)</small></span>
+          <input id="fSite" type="url" inputmode="url" placeholder="https://..." autocomplete="off">
+        </label>
+        <div class="field">
+          <span class="field-label">강점 1~3 <small>(최대 3개 — AI가 우리를 설명할 재료)</small></span>
+          <div class="strength-row">
+            <input id="fS1" type="text" maxlength="30" placeholder="강점 1 — 예: 바다 전망" autocomplete="off">
+            <input id="fS2" type="text" maxlength="30" placeholder="강점 2 — 예: 선박 전시 매장" autocomplete="off">
+            <input id="fS3" type="text" maxlength="30" placeholder="강점 3 — 예: 브런치" autocomplete="off">
+          </div>
+        </div>
+        <label class="field">
+          <span class="field-label">경쟁사 <small>(선택 — 쉼표로 구분, 최대 3곳)</small></span>
+          <input id="fComp" type="text" maxlength="90" placeholder="예: 포항 대형 베이커리카페, 해안로 카페" autocomplete="off">
+        </label>
+        <div class="form-actions">
+          <button class="btn btn-gold" type="submit">🎯 질문 30개 만들기</button>
+          <button class="btn btn-line" type="button" id="demoFillCafe">예시 채우기 (카페)</button>
+          <button class="btn btn-line" type="button" id="demoFillPension">예시 채우기 (펜션)</button>
+        </div>
+        <p class="form-hint">🔒 입력한 내용은 이 브라우저(localStorage)에만 저장되고 외부로 전송되지 않습니다.</p>
+      </form>
+    </div>
+
+    <!-- STEP 2 -->
+    <div id="diagStep2" hidden>
+      <div class="profile-bar" id="diagProfileBar"></div>
+
+      <div class="notice notice-info">
+        <b>이 체험판은 AI에 자동으로 질문하지 않습니다.</b>
+        질문마다 <b>바로 묻기</b> 버튼으로 각 AI에 직접 물어본 뒤, 받은 답변을 아래 입력칸에 붙여넣어 주세요.
+        붙여넣은 답변은 이 브라우저 안에서 규칙 기반으로 판독합니다. 답변이 없으면 <b>예시 답변으로 시연하기</b>를 눌러 보세요.
+      </div>
+
+      <div class="diag-actions">
+        <button class="btn btn-line btn-sm" id="btnDemoAnswers" type="button">✨ 예시 답변으로 시연하기</button>
+        <button class="btn btn-line btn-sm" id="btnClearAnswers" type="button">모두 지우기</button>
+        <button class="btn btn-gold btn-sm" id="btnMakeReport" type="button">📊 진단 리포트 받기</button>
+      </div>
+
+      <div class="answer-progress">
+        <div class="answer-progress-top">
+          <span id="ansProgressText">답변 0 / 0</span>
+          <span class="muted">답변이 있는 질문만 점수에 반영됩니다</span>
+        </div>
+        <div class="bar"><i id="ansProgressBar" style="width:0%"></i></div>
+      </div>
+
+      <div class="chip-row" id="qFilter" role="tablist" aria-label="질문 필터">
+        <button type="button" class="chip active" data-filter="all">전체</button>
+        <button type="button" class="chip" data-filter="todo">아직 안 물음</button>
+        <button type="button" class="chip" data-filter="done">답변 있음</button>
+      </div>
+
+      <div id="qList" class="q-list"></div>
+
+      <div class="bottom-actions">
+        <button class="btn btn-navy" id="btnMakeReport2" type="button">📊 진단 리포트 받기</button>
+        <button class="btn btn-line" id="btnEditProfile" type="button">✏️ 사업장 정보 수정</button>
+      </div>
+    </div>
+
+    <!-- STEP 3 -->
+    <div id="diagStep3" hidden></div>
+  </section>
+
+  <!-- ================= FACTORY ================= -->
+  <section class="view" id="view-factory" aria-label="콘텐츠 공장">
+    <div class="page-head">
+      <span class="eyebrow-chip">🏭 템플릿 기반 콘텐츠 공장</span>
+      <h2 class="page-title">콘텐츠 공장</h2>
+      <p class="page-sub">부족한 질문을 고르면 그 질문에 답하는 글 초안과 구조화 데이터·llms.txt를 템플릿으로 만듭니다.</p>
+    </div>
+
+    <div class="notice notice-demo">
+      📝 <b>템플릿 기반 초안입니다.</b> 사실관계(주소·영업시간·가격·메뉴)는 발행 전에 꼭 확인해 주세요. 〔 〕 칸은 사장님이 채워 넣는 자리입니다. 발행은 아직 자동이 아니며, 복사해서 블로그·홈페이지에 붙여넣는 방식입니다.
+    </div>
+
+    <div class="card gate" id="factoryGate" hidden>
+      <h3>먼저 사업장 정보가 필요합니다</h3>
+      <p>무료 진단에서 업종·상호·지역을 입력하면 그 정보로 초안을 만듭니다.</p>
+      <a class="btn btn-gold" href="#diagnose">🎯 무료 진단으로 이동</a>
+    </div>
+
+    <div id="factoryBody" hidden>
+      <div class="card">
+        <h3 class="card-title">1. 어떤 질문에 답할까요?</h3>
+        <p class="card-sub" id="factoryWeakHint">진단 리포트의 부족한 질문 TOP 5가 자동으로 채워집니다.</p>
+        <div class="chip-wrap" id="factoryWeakChips"></div>
+        <label class="field" style="margin-top:12px;">
+          <span class="field-label">질문 직접 입력 <small>(선택 — 위 칩을 누르면 자동으로 채워집니다)</small></span>
+          <input id="factoryQ" type="text" maxlength="80" placeholder="예: 포항 카페 아이와 가기 좋은 곳" autocomplete="off">
+        </label>
+        <span class="field-label" style="margin-top:14px;display:block;">2. 어떤 형식으로 만들까요?</span>
+        <div class="seg" id="factoryType" role="tablist" aria-label="콘텐츠 형식">
+          <button type="button" class="active" data-type="faq">FAQ형</button>
+          <button type="button" data-type="compare">비교형</button>
+          <button type="button" data-type="answer">답변 페이지형</button>
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-gold" id="btnGenerate" type="button">✍️ 초안 생성</button>
+        </div>
+      </div>
+      <div id="factoryOut"></div>
+    </div>
+  </section>
+
+  <!-- ================= PLAN ================= -->
+  <section class="view" id="view-plan" aria-label="30일 작전판">
+    <div class="page-head">
+      <span class="eyebrow-chip">🗓️ AI 운영팀 · 30일 작전판</span>
+      <h2 class="page-title">30일 작전판</h2>
+      <p class="page-sub">진단 결과로 1~4주 차 체크리스트를 자동으로 짭니다. 체크 상태는 이 기기에 저장됩니다.</p>
+    </div>
+
+    <div class="card gate" id="planGate" hidden>
+      <h3>먼저 사업장 정보가 필요합니다</h3>
+      <p>무료 진단에서 사업장 정보를 입력하면 그 내용으로 30일 작전판을 자동으로 만듭니다.</p>
+      <a class="btn btn-gold" href="#diagnose">🎯 무료 진단으로 이동</a>
+    </div>
+
+    <div id="planBody" hidden>
+      <div class="card plan-top">
+        <div class="ring" aria-hidden="true">
+          <svg viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="42" fill="none" stroke="#ECE5D6" stroke-width="9"></circle>
+            <circle id="planRingFill" cx="50" cy="50" r="42" fill="none" stroke="#C99B3F" stroke-width="9" stroke-linecap="round" stroke-dasharray="263.89" stroke-dashoffset="263.89" style="transition:stroke-dashoffset .5s ease"></circle>
+          </svg>
+          <div class="ring-num"><span id="planPct">0%</span><small id="planCnt">0 / 20</small></div>
+        </div>
+        <div class="plan-meta">
+          <h3 id="planTitle">30일 작전판</h3>
+          <p class="plan-sub" id="planSub">4주 동안 무엇을 하는지 한눈에 보세요.</p>
+          <div class="prog-stats">
+            <div class="stat">🔥 이번 주<b id="planWeekNow">1주차</b></div>
+            <div class="stat">✅ 완료<b id="planDone">0개</b></div>
+            <div class="stat">📅 남은 일<b id="planLeft">20개</b></div>
+          </div>
+        </div>
+        <div class="plan-actions">
+          <button class="btn btn-line btn-sm" id="btnResetPlan" type="button">↺ 진행률 초기화</button>
+          <a class="btn btn-navy btn-sm" href="#factory">🏭 콘텐츠 공장 →</a>
+        </div>
+      </div>
+
+      <div class="card morning-card" id="morningReport"></div>
+
+      <div id="planWeeks"></div>
+    </div>
+  </section>
+
+  <!-- ================= DASHBOARD ================= -->
+  <section class="view" id="view-dashboard" aria-label="호스팅 대시보드">
+    <div class="page-head">
+      <span class="eyebrow-chip">📊 호스팅 대시보드</span>
+      <h2 class="page-title">호스팅 대시보드</h2>
+      <p class="page-sub">고객이 매달 보게 될 화면 예시입니다. 아래 수치는 전부 시연용 데모 데이터입니다.</p>
+    </div>
+
+    <div class="notice notice-demo">
+      📊 <b>데모 데이터</b> — 실제 측정·발행 수치가 아닙니다. 이 화면은 체험판 시연용이며, 실제 서비스에서는 매주 측정한 값으로 갱신됩니다.
+    </div>
+
+    <div id="dashBody"></div>
+  </section>
+</main>
+
+<footer class="foot wrap">
+  <div class="foot-brand">AI추천대장 <span style="font-weight:700;font-size:11px;letter-spacing:.08em;color:var(--gold-dark);">AI RECOMMENDATION GENERAL</span> <span class="foot-ver">v0.1 · 무료 체험판</span></div>
+  <div>질문 발굴 → AI 추천 판독 → 콘텐츠 공장 → 30일 작전판 → 호스팅 대시보드</div>
+  <div>무료 체험판입니다. 실제 자동 측정은 아직 없고, 붙여넣은 답변을 규칙 기반으로 판독합니다. 특정 AI 플랫폼과 제휴 관계가 없고, AI 추천 노출을 보장하지 않습니다.</div>
+  <div>화면의 점수·추이·발행 수는 시연용 데모 데이터입니다. 입력 내용은 이 브라우저에만 저장됩니다.</div>
+</footer>
+
+<nav class="bottom-nav" aria-label="모바일 메뉴">
+  <a class="bottom-item" href="#home" data-nav="home"><span class="bi-ic">🏠</span>홈</a>
+  <a class="bottom-item" href="#diagnose" data-nav="diagnose"><span class="bi-ic">🎯</span>무료 진단</a>
+  <a class="bottom-item" href="#factory" data-nav="factory"><span class="bi-ic">🏭</span>콘텐츠 공장</a>
+  <a class="bottom-item" href="#plan" data-nav="plan"><span class="bi-ic">🗓️</span>작전판</a>
+  <a class="bottom-item" href="#dashboard" data-nav="dashboard"><span class="bi-ic">📊</span>대시보드</a>
+</nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="./data.js"></script>
+<script src="./app.js"></script>
+<script src="./shared/pwa-install.js" defer data-app="AI추천대장" data-no-fab="1" data-sw="./sw.js"></script>
+<script src="./shared/mobile-back.js" defer></script>
+<script defer src="https://sangjun-park-psj.github.io/shared/db-tracker.js" data-site="ai-chucheon-daejang"></script>
+
+</body>
+</html>

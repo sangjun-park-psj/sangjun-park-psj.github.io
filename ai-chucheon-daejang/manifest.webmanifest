@@ -1,0 +1,27 @@
+{
+  "id": "./",
+  "name": "AI추천대장 — AI Recommendation General",
+  "short_name": "AI추천대장",
+  "description": "고객이 AI에게 「○○ 추천해줘」라고 물을 때 우리 가게·회사가 먼저 추천되게 만드는 AI 운영 시스템 — 무료 AI 추천 진단, 콘텐츠 공장(FAQ·비교·JSON-LD·llms.txt), 30일 작전판, 호스팅 대시보드. 무료 체험판.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui", "browser"],
+  "orientation": "any",
+  "theme_color": "#0E1B33",
+  "background_color": "#F7F4EC",
+  "categories": ["business", "productivity", "utilities"],
+  "icons": [
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "무료 AI 추천 진단", "short_name": "무료 진단", "url": "./index.html#diagnose", "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "콘텐츠 공장", "short_name": "콘텐츠 공장", "url": "./index.html#factory", "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "30일 작전판", "short_name": "작전판", "url": "./index.html#plan", "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "호스팅 대시보드", "short_name": "대시보드", "url": "./index.html#dashboard", "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
