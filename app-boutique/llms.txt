@@ -1,10 +1,10 @@
-# 앱부티크 (App Boutique) — 통합 웹앱 부티크 v13.23
+# 앱부티크 (App Boutique) — 통합 웹앱 부티크 v13.24
 
-> 웹으로 열고, 손안에 설치하는 프리미엄 웹앱(PWA) 부티크 통합판입니다. 실제 라이브 웹앱 119종과 예시 입점작 5종, 총 124종을 큐레이션합니다. 모든 앱은 공식 라이브 주소로 연결됩니다.
+> 웹으로 열고, 손안에 설치하는 프리미엄 웹앱(PWA) 부티크 통합판입니다. 실제 라이브 웹앱 124종과 예시 입점작 5종, 총 129종을 큐레이션합니다. 모든 앱은 공식 라이브 주소로 연결됩니다.
 
 주소: https://sangjun-park-psj.github.io/app-boutique/
 
-## 실제 라이브 웹앱 (119)
+## 실제 라이브 웹앱 (124)
 
 ### 경매꾼
 - [경매노다지 (Auction Nodaji)](https://sangjun-park-psj.github.io/auction-nodaji/) [상단 고정]: 경매 물건 종합 기회 점수 레이더·공장 지붕 태양광·국토·개발 10·20년 시나리오·산지·농지·주택연금·권리 안전마진·메가프로젝트 레버리지·내장 3D 매스 · 검증 12건(2026-12-24 주간 갱신) (무료)
@@ -65,6 +65,13 @@
 - [임대차 프로 자문 (LeaseMaru AI)](https://a01047442488-oss.github.io/korea-free-hub/lease-advisor-ai/): 상가·오피스 임대차 포트폴리오 · 만기·리스크 자문(정보 정리) 시뮬레이터 (무료)
 - [임대안심 시뮬레이터 (AnsimRent Sim)](https://a01047442488-oss.github.io/korea-free-hub/rent-shield-ai/): 월세 보증·임대인 보호 조건 비교 · 리스크 조율 시뮬레이터 (무료)
 - [실무중개일번지 (Silmu Broker 1) v2.0](https://a01047442488-oss.github.io/korea-free-hub/agent-lead-reply/): 공인중개사 실무 12개 모듈 올인원 — 매물장 8종·고객 CRM·자동 매칭·원탭 승인 응대·임장 브리핑·공적장부 5종·전세사기 위험 계산기·계약 룸·계산기·별지 제20호 가이드·전자명함·콜 로그 (무료)
+
+### 중개 5종
+- [돌봄안심 1번지 (CareTrust 1st) v1.0](https://a01047442488-oss.github.io/korea-free-hub/care-bridge-1st/): 간병·돌봄 매칭 설계 도구 · 간병비 정찰제 계산기 · 8가지 검증 배지 체크리스트 · 안전 계약 특약·일일 돌봄 리포트 · 노인장기요양등급·간병비 지원 자가점검 · 예시 매칭 카드 (무료)
+- [에이전트 중개소 1번지 (Agent Brokerage 1st) v1.0](https://a01047442488-oss.github.io/korea-free-hub/agent-market-1st/): AI 에이전트가 앱을 고르는 스펙 도구 · 앱부티크 카탈로그 검색기 · 에이전트 호출 미리보기 · agent.json·llms.txt·JSON-LD·MCP 매니페스트 빌더 · 신뢰·권한·결제 안전 등급 · 수익 시뮬레이터 (무료)
+- [점포승계 1번지 (BizTransfer 1st) v1.0](https://a01047442488-oss.github.io/korea-free-hub/biz-transfer-1st/): 사업체·점포 M&A 가치평가 · 익명 티저 생성기 · 실사 30항목·리스크 점수판 · NDA 초안 · 인수인계 24항목 · 수수료 비교기 (무료)
+- [메디투어 1번지 (MediTour 1st) v1.0](https://a01047442488-oss.github.io/korea-free-hub/medi-tour-1st/): 외국인 환자·의료관광 유치 견적·타임라인·준법 설계도 · 패키지 견적 계산기 · 사전·사후 케어 타임라인 빌더 · 유치사업자 등록·준법 체크리스트 · 4개 언어(한/EN/日/中) UI · 예약 브리프 생성기 (무료)
+- [농수산무역 설계 1번지 (AgriTrade Lab 1st) v1.0](https://a01047442488-oss.github.io/korea-free-hub/agri-trade-1st/): 농수산물 B2B 무역 데이터·수수료형 설계 도구 · 수수료형 vs 직접 매입형 손익·6개월 현금흐름 · FOB·CIF·DDP 착지 원가·FTA·환율 계산기 · 14품목 시즌 캘린더·검역 체크리스트 · 무역 서류 브리프 (무료)
 
 ### 업무·사업
 - [사업자 지원 1번지 (Biz Support 1st) v1.0](https://a01047442488-oss.github.io/korea-free-hub/biz-1st/): 사업자등록번호 체크섬 검증 + 6항목 원스톱 진단(국세청 진위확인 미연동 명시) · 전국 17개 시·도 41건 지원사업(무상/바우처/융자 분리) · AI 인터뷰형 한글 신청서 작업실 · 3인 모의 심사위원회(규칙 기반) · 5단계 파이프라인 + e나라도움 소진율 시뮬레이터 + D-Day 체크리스트 · 매장 상시 운영 도구함 (무료)
