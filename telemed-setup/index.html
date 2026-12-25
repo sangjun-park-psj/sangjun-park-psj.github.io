@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0B2447">
-<meta name="description" content="원격진료세팅 — 2026년 12월 24일 시행 개정 의료법에 맞춰 의원이 직접 운영하는 비대면진료를 준비하는 의원용 B2B 세팅 패키지. 3분 무료 준비도 진단(0원), 세팅 라이트 29만 원·스탠다드 59만 원, 월 관리 9.9만 원. 기존 무료·저가 비대면 진료 솔루션 가입·기존 EMR 연동까지 원스톱 세팅. 진단·처방은 의사가 합니다. 무료 체험판.">
-<title>원격진료세팅 | 의원 비대면진료 세팅 패키지 (무료 체험판)</title>
+<meta name="description" content="원격진료세팅 — 2026년 12월 24일 시행 개정 의료법에 맞춰 의원이 직접 운영하는 비대면진료를 100% 자동으로 세팅하는 셀프형 웹앱. 앱 설치 → 3분 자동 진단(0원) → 자동 해결 도우미에 질문하면 즉시 답변·문안 자동 생성 → 세팅 라이트 29만 원·스탠다드 59만 원, 월 관리 9.9만 원. 진단·처방은 의사가 합니다. 무료 체험판.">
+<title>원격진료세팅 | 의원 비대면진료 100% 자동 셀프 세팅 (무료 체험판)</title>
 <meta name="application-name" content="원격진료세팅">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="원격진료세팅">
 <meta name="mobile-web-app-capable" content="yes">
-<meta property="og:title" content="원격진료세팅 — 의원 비대면진료 세팅 패키지">
-<meta property="og:description" content="3분 무료 준비도 진단(0원) → 세팅 라이트 29만 원·스탠다드 59만 원 → 월 관리 9.9만 원(약정 없음). 기존 무료·저가 비대면 진료 솔루션·기존 EMR 연동·가입 세팅까지 원스톱. 진단·처방은 의사가 합니다. 무료 체험판.">
+<meta property="og:title" content="원격진료세팅 — 의원 비대면진료 100% 자동 셀프 세팅">
+<meta property="og:description" content="앱 설치 → 3분 자동 진단(0원) → 질문하면 시스템이 즉시 답하고 동의서·요금표·체크리스트를 자동 생성 → 세팅 라이트 29만 원·스탠다드 59만 원·월 관리 9.9만 원(약정 없음). 진단·처방은 의사가 합니다. 무료 체험판.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://sangjun-park-psj.github.io/telemed-setup/">
 <meta property="og:locale" content="ko_KR">
@@ -304,6 +304,108 @@ table.cmp{width:100%;border-collapse:collapse;font-size:13.5px}
 .done dd{margin:0;color:#1E334C;font-weight:600;word-break:break-all}
 .demo-box{font-size:12.5px;color:#6B4F13;background:var(--gold-soft);border-radius:12px;padding:11px 13px;line-height:1.6;margin-top:14px;text-align:left}
 
+/* ===== 자동 해결 도우미 · 자동 구축 스튜디오 (v3) ===== */
+.gtabs{display:flex;gap:6px;flex-wrap:wrap;margin:22px 0 4px}
+.gtabs button{border:1px solid var(--line);background:#fff;color:#33475F;font-weight:800;font-size:13px;padding:9px 13px;border-radius:999px;cursor:pointer;line-height:1.2;-webkit-tap-highlight-color:transparent}
+.gtabs button[aria-selected="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.gpanel{display:none}
+.gpanel.active{display:block}
+.guide-shell{max-width:920px;margin:0 auto;padding-top:18px}
+.g-ask{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 18px 16px;box-shadow:var(--shadow)}
+.g-ask label,.g-lab{display:block;font-size:12.5px;font-weight:800;color:var(--teal-2);letter-spacing:.02em;margin:0 0 8px}
+.g-row{display:flex;gap:8px}
+.g-row input[type=search]{flex:1 1 auto;min-width:0;font:inherit;font-size:16px;background:#F8FAFD;border:1.5px solid #DCE5EF;border-radius:12px;padding:13px 14px;outline:none;-webkit-appearance:none;appearance:none}
+.g-row input[type=search]:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(14,159,142,.14);background:#fff}
+.g-row .btn{flex:0 0 auto}
+.g-clinic{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:12.5px;color:var(--muted);flex-wrap:wrap}
+.g-clinic input{font:inherit;font-size:13.5px;border:1px solid #DCE5EF;border-radius:10px;padding:8px 10px;background:#fff;min-width:0;width:200px;max-width:100%}
+.g-status{font-size:12.5px;color:var(--muted);margin:10px 2px 0;line-height:1.6}
+.g-status b{color:var(--teal-ink)}
+.g-sec{margin-top:22px}
+.g-sec h3{font-size:15px;margin:0 0 10px;color:var(--navy);letter-spacing:-.02em;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.g-sec h3 small{font-weight:600;font-size:12px;color:var(--muted)}
+.chipwrap{display:flex;flex-wrap:wrap;gap:7px}
+.qchip{border:1px solid #D6E0EC;background:#fff;color:#1E3A5A;font-weight:700;font-size:13px;padding:9px 12px;border-radius:999px;cursor:pointer;line-height:1.3;text-align:left;-webkit-tap-highlight-color:transparent}
+.qchip:hover{border-color:var(--teal);background:var(--teal-soft);color:#075E55}
+.qchip.hot{background:#F2F8FF;border-color:#BFD6EE}
+.qchip.gen{background:var(--navy);border-color:var(--navy);color:#fff}
+.qchip.gen:hover{background:var(--navy-2);color:#fff}
+.catwrap{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.catbtn{border:1px solid var(--line);background:#fff;font-weight:700;font-size:12.5px;color:#3A4D63;padding:6px 11px;border-radius:999px;cursor:pointer}
+.catbtn[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.ga{margin-top:22px;scroll-margin-top:80px}
+.ga-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 20px 16px;box-shadow:var(--shadow)}
+.ga-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.ga-cat{font-size:11.5px;font-weight:800;color:var(--teal-ink);background:var(--teal-soft);border-radius:999px;padding:3px 10px}
+.ga-auto{font-size:11.5px;font-weight:800;color:var(--gold-ink);background:var(--gold-soft);border-radius:999px;padding:3px 10px}
+.ga-q{font-size:20px;line-height:1.4;letter-spacing:-.025em;margin:10px 0 10px;color:var(--navy)}
+.ga-body{font-size:14.5px;color:#2B3F55;line-height:1.75}
+.ga-body p{margin:0 0 8px}
+.ga-law{font-size:12px;color:#7889A0;border-top:1px dashed var(--line);padding-top:10px;margin-top:6px}
+.ga-act{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ga-tmpl{margin-top:14px;background:#F6F9FC;border:1px solid #DFE8F2;border-radius:14px;overflow:hidden}
+.gt-h{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;background:#EAF1F9;flex-wrap:wrap}
+.gt-h b{font-size:12.5px;color:var(--navy)}
+.gt-h .btn{padding:7px 12px;font-size:12.5px;border-radius:9px}
+.gt-h .btns{display:flex;gap:6px;flex-wrap:wrap}
+.ga-tmpl pre{margin:0;padding:13px 14px;font:13px/1.65 "Pretendard",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#22364C;white-space:pre-wrap;word-break:break-word;max-height:420px;overflow:auto}
+.ga-calc{margin-top:14px;background:var(--teal-soft);border:1px solid #BFE5DE;border-radius:14px;padding:14px}
+.ga-calc h4{margin:0 0 10px;font-size:14px;color:var(--teal-ink)}
+.crow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ga-calc label,.tfield label{display:grid;gap:5px;font-size:12.5px;font-weight:700;color:#1D4A44}
+.ga-calc input,.tfield input,.tfield select,.tfield textarea{width:100%;font:inherit;font-size:15px;border:1.5px solid #9FD3C9;border-radius:10px;padding:9px 11px;background:#fff;min-width:0}
+.cout{margin-top:10px;font-size:14px;font-weight:800;color:var(--navy)}
+.cout small{display:block;font-weight:500;font-size:12px;color:#4A6470;margin-top:3px}
+.ga-rel{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:14px;font-size:12px;color:var(--muted)}
+.ga-rel .qchip{font-size:12px;padding:6px 10px;font-weight:600}
+.ga-empty{background:var(--card);border:1px dashed #C9D7E6;border-radius:18px;padding:20px;font-size:14px;color:var(--muted);line-height:1.7}
+.ck-set,.tcard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 16px 14px;box-shadow:var(--shadow-sm)}
+.tcard + .tcard{margin-top:14px}
+.tcard h4{margin:0 0 4px;font-size:16px;color:var(--navy);letter-spacing:-.02em}
+.tcard .tdesc{margin:0 0 12px;font-size:13px;color:var(--muted);line-height:1.6}
+.ck-bar{height:8px;background:#E3EBF4;border-radius:99px;overflow:hidden;margin:4px 0 12px}
+.ck-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#0E9F8E,#2FB6A6);border-radius:99px;transition:width .25s ease}
+.ck-list{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.ck-list li label{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;border-radius:11px;background:#F8FAFD;border:1px solid #E3EAF3;font-size:13.5px;color:#233A53;cursor:pointer;line-height:1.45}
+.ck-list li label:hover{background:#F1F6FC}
+.ck-list input{flex:0 0 auto;width:18px;height:18px;margin-top:1px;accent-color:var(--teal)}
+.ck-list input:checked + span{color:#7C8CA0;text-decoration:line-through}
+.ck-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;font-size:12px;color:var(--muted);flex-wrap:wrap}
+.ck-foot button{border:1px solid var(--line);background:#fff;font-size:12px;font-weight:700;padding:6px 10px;border-radius:999px;cursor:pointer;color:#3A4D63}
+.tfield{display:grid;gap:5px;margin-bottom:10px}
+.tfield label{color:#263C55}
+.tfield input,.tfield select,.tfield textarea{border:1.5px solid #DCE5EF;background:#F8FAFD;color:var(--ink);border-radius:11px}
+.tfield textarea{min-height:70px;resize:vertical;line-height:1.5}
+.tfield input:focus,.tfield select:focus,.tfield textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(14,159,142,.14);background:#fff}
+.trow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tbtns{display:flex;flex-wrap:wrap;gap:7px;margin-top:4px}
+.tbtns .btn{padding:10px 14px;font-size:13.5px;border-radius:11px}
+.tout{margin-top:12px;background:#F6F9FC;border:1px solid #DFE8F2;border-radius:14px;overflow:hidden}
+.tout .tt{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 12px;background:#EAF1F9;font-size:12.5px;font-weight:800;color:var(--navy);flex-wrap:wrap}
+.tout pre{margin:0;padding:13px 14px;font:12.5px/1.65 "Pretendard",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#22364C;white-space:pre-wrap;word-break:break-word;max-height:380px;overflow:auto}
+.tout iframe{display:block;width:100%;height:420px;border:0;background:#fff}
+.gauge{height:22px;border-radius:99px;background:#E5EDF5;overflow:hidden;position:relative;margin:6px 0 4px}
+.gauge i{display:block;height:100%;width:0;background:linear-gradient(90deg,#0E9F8E,#2FB6A6);border-radius:99px;transition:width .3s ease}
+.gauge.over i{background:linear-gradient(90deg,#D9A33C,#D4665E)}
+.gauge-mark{position:relative;height:16px;font-size:11px;color:var(--muted)}
+.gauge-mark span{position:absolute;left:30%;transform:translateX(-50%);font-weight:800;color:#A33D2F}
+.scan-hit{background:#FBEAE7;border:1px solid #F0C4BC;border-radius:12px;padding:10px 12px;margin-top:8px;font-size:13.5px;line-height:1.6}
+.scan-hit b{color:#A33D2F}
+.scan-hit .rep{color:var(--teal-ink);font-weight:700}
+.scan-ok{background:var(--teal-soft);border:1px solid #BFE5DE;border-radius:12px;padding:10px 12px;margin-top:8px;font-size:13.5px;font-weight:700;color:var(--teal-ink)}
+.mini-note{font-size:12px;color:var(--muted);line-height:1.6;margin:8px 2px 0}
+@media (max-width:760px){
+  .ga-card{padding:16px 14px 14px;border-radius:16px}
+  .ga-q{font-size:18px}
+  .g-row{flex-direction:column}
+  .g-row .btn{width:100%}
+  .crow,.trow{grid-template-columns:1fr}
+  .ga-tmpl pre{font-size:12px;max-height:300px}
+  .ga-act .btn{flex:1 1 100%}
+  .gtabs button{font-size:12.5px;padding:8px 11px}
+  .tout iframe{height:360px}
+}
+
 /* footer */
 footer.site{background:#081C38;color:#9CB2CC;padding:28px 0 calc(28px + env(safe-area-inset-bottom,0));margin-top:56px}
 footer.site .fw{max-width:var(--maxw);margin:0 auto;padding:0 20px}
@@ -388,20 +490,21 @@ footer.site a{color:#C7D8EC;text-decoration:underline;text-underline-offset:2px}
 </head>
 <body>
 
-<div class="demo-strip"><span class="dot"></span><b>무료 체험판 · DEMO</b> — 모든 의원명·수치·진단 결과는 <b>예시 데이터</b>이며, 실제 상담·전송·결제가 일어나지 않습니다.</div>
+<div class="demo-strip"><span class="dot"></span><b>무료 체험판 · DEMO</b> — 모든 의원명·수치·진단 결과는 <b>예시 데이터</b>이며, 실제 전송·결제가 일어나지 않습니다. 100% 자동 셀프형 · 사람 개입 0건</div>
 
 <header class="topbar">
   <div class="topbar-in">
     <a class="brand" href="#home" data-view="home" aria-label="원격진료세팅 홈">
       <svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#0B2447"/><path d="M14 7.5h6V14h6.5v6H20v6.5h-6V20H7.5v-6H14z" fill="#fff"/><circle cx="25" cy="9.5" r="3.6" fill="#0E9F8E"/></svg>
-      <span><span class="bn">원격진료세팅</span><br><span class="bt">의원 비대면진료 세팅 파트너</span></span>
+      <span><span class="bn">원격진료세팅</span><br><span class="bt">의원 비대면진료 100% 자동 셀프 세팅</span></span>
     </a>
     <nav class="dnav" aria-label="주요 메뉴">
       <a href="#home" data-view="home">서비스 소개</a>
       <a href="#diagnose" data-view="diagnose">무료 진단</a>
+      <a href="#guide" data-view="guide">자동 해결 도우미</a>
       <a href="#packages" data-view="packages">패키지</a>
       <a href="#faq">FAQ</a>
-      <a href="#apply" data-view="apply" class="cta">상담 신청</a>
+      <a href="#apply" data-view="apply" class="cta">자동 구축 시작</a>
     </nav>
     <a class="btn btn-navy btn-sm mobile-cta mobile-only" href="#diagnose" data-view="diagnose">무료 진단</a>
     <button class="top-install" id="topInstall" type="button" aria-label="앱 설치 안내 열기">📲<span class="ti-txt"> 앱 설치</span></button>
@@ -417,18 +520,19 @@ footer.site a{color:#C7D8EC;text-decoration:underline;text-underline-offset:2px}
     <div class="wrap hero-in">
       <div>
         <span class="eyebrow"><i></i>2026.12.24 시행 · 개정 의료법 제34조의2~9</span>
-        <h1>비대면진료 제도화,<br>우리 의원은 <em>준비</em>되셨습니까?</h1>
-        <p class="lead"><b>원격진료세팅</b> — 2026년 12월 24일부터 비대면진료가 법 안에서 운영됩니다. 접수·문진·동의·예약·화상 안내·홈페이지까지, 의원이 직접 운영하는 비대면진료를 규제에 맞게 한 번에 세팅해 드립니다.</p>
+        <h1>앱 설치 3분,<br>비대면진료 <em>100% 자동</em> 세팅</h1>
+        <p class="lead"><b>원격진료세팅</b> — 2026년 12월 24일부터 비대면진료가 법 안에서 운영됩니다. 이 앱을 설치해 3분 자동 진단으로 우리 의원의 빈틈을 확인하고, 잘 모르는 것은 <b>자동 해결 도우미</b>에 질문하세요. 답변·근거 법령·동의서·안내 문안·체크리스트·예약 페이지까지 시스템이 그 자리에서 자동 생성합니다. 사람이 응대하거나 직접 나서는 절차는 없습니다.</p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="#diagnose" data-view="diagnose">3분 무료 준비도 진단 <span aria-hidden="true">→</span></a>
-          <a class="btn btn-ghost" href="#packages" data-view="packages">패키지·가격 보기</a>
+          <button type="button" class="btn btn-primary" id="heroInstall">📲 앱 설치해서 바로 쓰기</button>
+          <a class="btn btn-ghost" href="#guide" data-view="guide">자동 해결 도우미에 질문 →</a>
+          <a class="btn btn-ghost" href="#diagnose" data-view="diagnose">3분 무료 진단</a>
         </div>
         <div class="hero-trust">
           <span><svg viewBox="0 0 20 20" fill="none" stroke="#3ED3BE" stroke-width="1.8"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg>무료 진단 0원 · 세팅 29만 원부터 · 월 9.9만 원</span>
-          <span><svg viewBox="0 0 20 20" fill="none" stroke="#3ED3BE" stroke-width="1.8"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg>기존 무료·저가 솔루션·기존 EMR 연동까지 원스톱 세팅</span>
-          <span><svg viewBox="0 0 20 20" fill="none" stroke="#3ED3BE" stroke-width="1.8"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg>의료광고 규제 체크리스트 반영</span>
+          <span><svg viewBox="0 0 20 20" fill="none" stroke="#3ED3BE" stroke-width="1.8"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg>100% 자동 셀프 — 사람 개입 0건 · 문안 즉시 생성</span>
+          <span><svg viewBox="0 0 20 20" fill="none" stroke="#3ED3BE" stroke-width="1.8"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg>반기 30% 게이지 · 의료광고 금지표현 자동 스캐너</span>
+          <span><svg viewBox="0 0 20 20" fill="none" stroke="#3ED3BE" stroke-width="1.8"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg>JSON-LD · llms.txt · 다국어 · 숏폼 키트 내장</span>
           <span><svg viewBox="0 0 20 20" fill="none" stroke="#3ED3BE" stroke-width="1.8"><path d="M10 3l6 3v4c0 4-2.6 6.3-6 7-3.4-.7-6-3-6-7V6z" stroke-linejoin="round"/></svg>진단·처방은 의사가 합니다</span>
-          <span><svg viewBox="0 0 20 20" fill="none" stroke="#3ED3BE" stroke-width="1.8"><path d="M3 10h14M10 3v14" stroke-linecap="round"/></svg>포항·경주 방문 세팅 (예시)</span>
         </div>
       </div>
 
@@ -508,62 +612,63 @@ footer.site a{color:#C7D8EC;text-decoration:underline;text-underline-offset:2px}
     </div>
   </div>
 
-  <!-- 원스톱 차별화 -->
+  <!-- 원스톱 자동 안내 -->
   <div class="wrap section" id="onestop">
     <div class="sec-head">
-      <div class="kicker">ONE-STOP SETUP</div>
-      <h2>기존 무료·저가 솔루션, 기존 EMR까지 — 원스톱으로 대신 세팅합니다</h2>
-      <p>기능만 파는 저가 도구는 의원이 직접 가입·설정·연동해야 합니다. 원격진료세팅은 <b>기존 무료·저가 비대면 진료 솔루션·EMR 연동 및 가입 세팅까지 원스톱으로 대신 해 드립니다.</b></p>
+      <div class="kicker">ONE-STOP AUTO SETUP</div>
+      <h2>기존 무료·저가 솔루션, 기존 EMR까지 — 질문 한 번으로 원스톱 자동 안내</h2>
+      <p>기능만 파는 저가 도구는 의원이 직접 가입·설정·연동해야 합니다. 원격진료세팅은 <b>기존 무료·저가 비대면 진료 솔루션의 가입 순서와 기존 EMR 연동 확인 항목을 자동 해결 도우미가 단계별로 안내</b>하고, 안내·예약 페이지·문진·동의서·요금표 문안을 시스템이 자동 생성합니다.</p>
     </div>
     <div class="grid g3">
       <div class="card fact">
-        <span class="no">01 가입 세팅</span>
-        <h3>기존 무료·저가 비대면 진료 솔루션 가입 세팅</h3>
-        <p>무료·저가 솔루션의 가입, 계정 설정, 화상 링크, 재진 예약·안내 문구까지 의원 대신 세팅합니다.</p>
-        <span class="src">계정 소유·관리는 의원, 저희는 세팅 대행</span>
+        <span class="no">01 가입 순서 자동 안내</span>
+        <h3>무료·저가 비대면 진료 솔루션 가입 순서 8단계</h3>
+        <p>질문하면 가입 순서 체크리스트를 즉시 생성·복사합니다. 계정 개설부터 시운전까지 빠뜨리지 않게 안내합니다.</p>
+        <span class="src">계정 소유·관리는 의원 — 시스템은 순서와 문안만 제공</span>
       </div>
       <div class="card fact">
-        <span class="no">02 EMR 연동</span>
-        <h3>기존 EMR 연동 확인·연계 조율</h3>
-        <p>사용 중인 기존 EMR 업체에 전자처방전·처방 제한 차단·건수 집계 기능 지원 여부를 확인하고, 미지원 항목은 대체 절차로 정리합니다.</p>
+        <span class="no">02 EMR 연동 질문지 자동 생성</span>
+        <h3>기존 EMR 연동 확인 질문지·대체 절차</h3>
+        <p>사용 중인 기존 EMR 업체에 확인할 질문 목록(전자처방전·처방 제한 차단·건수 집계 등)과 미지원 항목 대체 절차를 자동 생성합니다.</p>
         <span class="src">EMR 교체 없이 기존 EMR 그대로</span>
       </div>
       <div class="card fact">
-        <span class="no">03 한 번에</span>
+        <span class="no">03 자동 생성팩</span>
         <h3>홈페이지·동의서·광고 점검·AI 검색까지</h3>
-        <p>안내·예약 페이지, 모바일 문진·동의서 양식, 요금표·본인부담 안내, 의료광고 문구 점검, 지도·AI 검색(GEO) 기본 세팅까지 한 번에 마무리합니다.</p>
+        <p>안내·예약 페이지 HTML, 모바일 문진·동의서 양식, 요금·비급여표, 의료광고 문구 자동 점검기, JSON-LD·llms.txt·다국어·숏폼 키트까지 한 번에 생성합니다.</p>
         <span class="src">세팅 스탠다드 59만 원에 포함</span>
       </div>
     </div>
   </div>
 
-  <!-- 3단계 -->
+  <!-- 3단계 자동 구축 흐름 -->
   <div class="wrap section" id="how">
     <div class="sec-head">
-      <div class="kicker">3-STEP SERVICE</div>
-      <h2>진단 3분 → 세팅 2~4주 → 운영은 월 단위로</h2>
-      <p>의원의 상황에 맞는 단계부터 시작합니다. 무료 진단 0원, 세팅 라이트 29만 원·스탠다드 59만 원, 월 관리는 월 9만 9천 원 — 부가세 별도·약정 없음·건당 중개 수수료 0원입니다.</p>
+      <div class="kicker">3-STEP AUTO BUILD</div>
+      <h2>① 앱 설치 &amp; 3분 자동 진단 → ② 질문하며 직접 세팅 생성 → ③ 자동 점검·운영 관리</h2>
+      <p>사람을 기다릴 필요가 없습니다. 앱을 설치해 진단하고, 질문하면 시스템이 답과 문안을 만들고, 이후 변경은 월 관리가 자동으로 반영합니다. 무료 0원 · 라이트 29만 원 · 스탠다드 59만 원 · 월 9만 9천 원(부가세 별도 · 약정 없음 · 건당 중개 수수료 0원).</p>
     </div>
     <div class="steps">
       <div class="step">
         <span class="sn">01</span>
-        <h3>무료 진단</h3>
+        <h3>앱 설치 &amp; 3분 자동 진단</h3>
         <div class="price">0원 <span style="color:var(--muted);font-weight:600">(무료)</span></div>
-        <p>3분 준비도 진단(10문항) → 점수·등급·부족 항목 → 맞춤 패키지 제안. 규제 체크리스트와 90일 실행 로드맵, 1:1 상담 30분을 드립니다.</p>
-        <a class="go" href="#diagnose" data-view="diagnose">지금 무료 진단 →</a>
+        <p>앱 설치 버튼 한 번 → 10문항 자동 진단 → 점수·등급·부족 항목 TOP 3 → 맞춤 패키지. 응답은 브라우저 안에서만 계산되고 자동 체크리스트가 함께 저장됩니다.</p>
+        <button type="button" class="btn btn-line btn-sm" id="howInstall" style="margin-top:12px">📲 앱 설치해서 바로 쓰기</button>
+        <a class="go" href="#diagnose" data-view="diagnose">3분 무료 진단 시작 →</a>
       </div>
       <div class="step">
         <span class="sn">02</span>
-        <h3>세팅 패키지 · 1회</h3>
-        <div class="price">라이트 29만 원 · 스탠다드 59만 원</div>
-        <p>안내·예약 페이지, 모바일 문진·동의서 양식, 요금표·본인부담 안내. 스탠다드는 화상 대기 링크·의료광고 문구 점검·지도·AI 검색(GEO) 기본 세팅·안내 숏폼/이미지 1세트까지.</p>
-        <a class="go" href="#packages" data-view="packages">구성 보기 →</a>
+        <h3>질문하며 시스템에서 직접 세팅 생성</h3>
+        <div class="price">자동 해결 도우미 · 질문 42개 시나리오</div>
+        <p>“초진 같은 시·도 7일?”, “반기 30% 계산?” 등 궁금한 것을 입력하거나 칩을 누르면 즉시 답변·근거 법령·바로 실행 버튼. 동의서·요금표·진료기록부 체크리스트·광고 점검표·예약 페이지 HTML·JSON-LD를 그 자리에서 자동 생성·복사합니다.</p>
+        <a class="go" href="#guide" data-view="guide">자동 해결 도우미 열기 →</a>
       </div>
       <div class="step">
         <span class="sn">03</span>
-        <h3>월 관리 <span style="font-size:13px;color:var(--muted);font-weight:700">· 선택</span></h3>
+        <h3>자동 점검·운영 관리</h3>
         <div class="price">월 9만 9천 원 <span style="color:var(--muted);font-weight:600">(약정 없음 · 부가세 별도)</span></div>
-        <p>법령·동의서 변경 반영, 링크 월 1회 점검, 안내 글·숏폼 월 2편. 콘텐츠 월 4편 + AI 검색 관리 옵션은 월 19만 원입니다.</p>
+        <p>법령·동의서 변경 자동 반영, 링크 월간 점검 리포트, 안내 글·숏폼 템플릿 월 2편 자동 제공. 옵션 월 19만 원은 월 4편 + AI 검색 자동 관리.</p>
         <a class="go" href="#packages" data-view="packages">패키지 비교 →</a>
       </div>
     </div>
@@ -622,27 +727,31 @@ footer.site a{color:#C7D8EC;text-decoration:underline;text-underline-offset:2px}
       </details>
       <details>
         <summary><span class="q">Q4</span> 사용 중인 전자의무기록(EMR)과 연결되나요?<svg class="chev" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6l5 5 5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-        <div class="a"><p>시행규칙은 EMR에 처방 가능 의약품·처방일수 위반 시 경고·차단, 전자처방전 작성·등록, 진료 건수·비율 집계 등 기능을 반영하도록 정하고 있습니다. 공공 전자처방전전달시스템은 2028년 1월 개통이 예상되어, 그 전까지는 기존 수단을 활용합니다.</p><p>원격진료세팅이 먼저 EMR 업체와 연계 가능 범위를 확인하고, 미지원 항목은 대체 절차와 체크리스트로 메웁니다.</p><p class="law">근거: 시행규칙 제31조의6, 제31조의12</p></div>
+        <div class="a"><p>시행규칙은 EMR에 처방 가능 의약품·처방일수 위반 시 경고·차단, 전자처방전 작성·등록, 진료 건수·비율 집계 등 기능을 반영하도록 정하고 있습니다. 공공 전자처방전전달시스템은 2028년 1월 개통이 예상되어, 그 전까지는 기존 수단을 활용합니다.</p><p>자동 해결 도우미가 EMR 업체에 확인할 질문지와 미지원 항목 대체 절차 체크리스트를 자동 생성합니다.</p><p class="law">근거: 시행규칙 제31조의6, 제31조의12</p></div>
       </details>
       <details>
         <summary><span class="q">Q5</span> 우리 의원도 비대면진료를 할 수 있나요?<svg class="chev" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6l5 5 5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-        <div class="a"><p>비대면진료는 원칙적으로 의원급 의료기관에서 실시합니다. 병원급은 희귀질환자, 제1형 당뇨병 환자, 수술·시술 후 6개월 이내 경과 관찰이 필요한 환자 등 예외적인 경우에만 가능합니다.</p><p>진단에서 의원 종별·진료과·최근 6개월 재진 비율을 확인해, 비대면진료 적합도와 화상진료 필요 여부를 안내해 드립니다.</p><p class="law">근거: 의료법 제34조의2④, 시행규칙 제31조의4</p></div>
+        <div class="a"><p>비대면진료는 원칙적으로 의원급 의료기관에서 실시합니다. 병원급은 희귀질환자, 제1형 당뇨병 환자, 수술·시술 후 6개월 이내 경과 관찰이 필요한 환자 등 예외적인 경우에만 가능합니다.</p><p>무료 진단에서 의원 종별·진료과·최근 6개월 재진 비율을 확인해, 비대면진료 적합도와 화상진료 필요 여부를 바로 보여 드립니다.</p><p class="law">근거: 의료법 제34조의2④, 시행규칙 제31조의4</p></div>
       </details>
       <details>
         <summary><span class="q">Q6</span> 비용은 얼마이고, 어떻게 진행되나요?<svg class="chev" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6l5 5 5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-        <div class="a"><p>준비도 진단과 1차 상담은 <b>0원(무료)</b>입니다. 세팅은 <b>라이트 29만 원</b>, <b>스탠다드 59만 원(추천)</b>이고, 월 관리는 <b>월 9만 9천 원</b>(콘텐츠 월 4편 + AI 검색 관리 옵션 포함 시 월 19만 원)입니다. 모두 <b>부가세 별도·약정 없음</b>이며, 건당 환자 소개·알선 중개 수수료는 0원입니다. 기존 대행사 시장가(세팅 100만~180만 원, 월 관리 20~50만 원) 대비 약 70% 낮춘 최소 기준 가격표입니다.</p><p>또한 기존 무료·저가 비대면 진료 솔루션의 가입·설정과 기존 EMR 연동 확인까지 원스톱으로 대신 해 드립니다.</p><p>진단 → 상담·범위 확정 → 세팅(2~4주) → 시운전·직원 교육 → 월 관리 또는 자체 운영 순서입니다.</p></div>
+        <div class="a"><p>준비도 진단과 자동 해결 도우미 기본 체험은 <b>0원(무료)</b>입니다. 세팅은 <b>라이트 29만 원</b>, <b>스탠다드 59만 원(추천)</b>이고, 월 관리는 <b>월 9만 9천 원</b>(월 4편 + AI 검색 자동 관리 옵션 포함 시 월 19만 원)입니다. 모두 <b>부가세 별도·약정 없음</b>이며, 건당 환자 소개·알선 중개 수수료는 0원입니다. 기존 대행사 시장가(세팅 100만~180만 원, 월 관리 20~50만 원) 대비 약 70% 낮춘 최소 기준 가격표입니다.</p><p>또한 기존 무료·저가 비대면 진료 솔루션의 가입 순서와 기존 EMR 연동 확인 항목을 자동 해결 도우미가 단계별로 안내하고, 문진·동의서·요금표 문안을 자동 생성합니다.</p><p>진단(3분·0원) → 자동 해결 도우미로 질문·문안 생성 → 세팅 자동 생성팩 적용(2~4주) → 자동 점검·월 관리 또는 자체 운영 순서입니다.</p></div>
       </details>
       <details>
         <summary><span class="q">Q7</span> 화상 장비가 없어도 되나요?<svg class="chev" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6l5 5 5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-        <div class="a"><p>화상진료는 실시간 양방향 영상 송수신이 가능하고, 환자 상태나 병변을 식별할 수 있는 해상도·조도·화각이 확보돼야 합니다. PC 또는 태블릿과 카메라·마이크, 안정된 유선망이 기본입니다.</p><p>장비 견적과 설치는 별도 옵션으로 대행해 드립니다.</p><p class="law">근거: 시행규칙 제31조의11②</p></div>
+        <div class="a"><p>화상진료는 실시간 양방향 영상 송수신이 가능하고, 환자 상태나 병변을 식별할 수 있는 해상도·조도·화각이 확보돼야 합니다. PC 또는 태블릿과 카메라·마이크, 안정된 유선망이 기본입니다.</p><p>장비 자가 점검 체크리스트는 자동 해결 도우미에서 즉시 생성·복사할 수 있고, 장비 견적·설치가 필요하면 별도 옵션(10~40만 원, 예시)으로 안내합니다.</p><p class="law">근거: 시행규칙 제31조의11②</p></div>
       </details>
       <details>
         <summary><span class="q">Q8</span> 계약 기간과 해지는 어떻게 되나요?<svg class="chev" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6l5 5 5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-        <div class="a"><p>월 관리는 <b>약정 없는 월 단위 계약</b>으로, 필요 없으면 언제든 해지할 수 있습니다. 세팅 완료 시에는 의원 직원이 직접 운영할 수 있도록 매뉴얼·교육과 30일 무상 오류 수정을 포함합니다.</p><p>의료광고 심의·약국 연계·EMR 계약 등 의원이 직접 진행해야 하는 부분은 안내와 체크리스트로 지원합니다.</p></div>
+        <div class="a"><p>월 관리는 <b>약정 없는 월 단위 계약</b>으로, 필요 없으면 언제든 해지할 수 있습니다. 세팅 완료 시에는 의원 직원이 직접 운영할 수 있도록 <b>자동 구축 매뉴얼·직원 자가학습 가이드</b>와 30일 무상 오류 수정을 포함합니다.</p><p>의료광고 심의·약국 연계·EMR 계약 등 의원이 직접 진행해야 하는 부분은 자동 해결 도우미의 체크리스트와 문안으로 지원합니다.</p></div>
       </details>
       <details>
         <summary><span class="q">Q9</span> 무료·저가 비대면 진료 솔루션만 써도 되지 않나요?<svg class="chev" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6l5 5 5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-        <div class="a"><p>기능만 파는 무료·저가 솔루션은 가입·설정·EMR 연동·홈페이지·동의서·요금표 안내를 의원이 직접 해야 합니다. 저희는 <b>기존 무료·저가 비대면 진료 솔루션의 가입 세팅과 기존 EMR 연동 확인까지 원스톱으로 대신 해 드리고</b>, 안내·예약 페이지·모바일 문진·동의서 양식·요금표·의료광고 문구 점검·지도·AI 검색(GEO) 기본 세팅까지 한 번에 마무리합니다.</p><p>솔루션 계정의 소유와 운영은 의원에 남고, 저희는 세팅과 문서·안내 정리만 대행합니다. 진단·처방은 의사가 합니다.</p></div>
+        <div class="a"><p>기능만 파는 무료·저가 솔루션은 가입·설정·EMR 연동·홈페이지·동의서·요금표 안내를 의원이 직접 해야 합니다. 원격진료세팅은 <b>기존 무료·저가 비대면 진료 솔루션의 가입 순서와 기존 EMR 연동 확인 항목을 자동 해결 도우미가 단계별로 안내</b>하고, 안내·예약 페이지·모바일 문진·동의서 양식·요금표·의료광고 문구 자동 점검·지도·AI 검색(GEO) 세팅 문안을 시스템이 자동 생성합니다.</p><p>솔루션 계정의 소유와 운영은 의원에게 남습니다. 진단·처방은 의사가 합니다.</p></div>
+      </details>
+      <details>
+        <summary><span class="q">Q10</span> 사람이 직접 설명해 주지 않나요?<svg class="chev" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6l5 5 5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <div class="a"><p>아니요. 원격진료세팅은 <b>100% 자동 셀프형</b>입니다. 별도의 직접 응대 절차를 두지 않으며, 모든 안내는 앱 안의 <b>자동 해결 도우미</b>가 즉시 답합니다. 질문을 입력하거나 자주 묻는 질문 칩을 누르면 답변·근거 법령·바로 실행 버튼과 함께 동의서·요금표·체크리스트 문안이 그 자리에서 자동 생성·복사됩니다.</p><p>세팅은 앱 설치 → 3분 자동 진단 → 자동 해결 도우미로 질문·문안 생성 → 세팅 자동 생성팩 적용 순서로 의원이 직접 진행합니다.</p></div>
       </details>
     </div>
   </div>
@@ -722,12 +831,199 @@ footer.site a{color:#C7D8EC;text-decoration:underline;text-underline-offset:2px}
       </div>
 
       <div class="res-actions">
-        <button type="button" class="btn btn-primary" id="resApply">이 결과로 상담 신청 →</button>
+        <button type="button" class="btn btn-primary" id="resApply">이 결과로 자동 구축 시작 →</button>
         <button type="button" class="btn btn-line" id="resCopy">결과 요약 복사</button>
         <button type="button" class="btn btn-line" id="resAgain">다시 진단</button>
       </div>
       <p class="mini" id="resExtra"></p>
-      <p class="mini">※ 점수·등급·패키지 추천은 예시 규칙에 따른 참고 결과입니다. 가격은 최소 기준 가격표(부가세 별도) 기준이며, 최종 범위와 일정은 1:1 상담에서 확정합니다.</p>
+      <p class="mini">※ 점수·등급·패키지 추천은 예시 규칙에 따른 참고 결과입니다. 가격은 최소 기준 가격표(부가세 별도) 기준이며, 최종 범위와 일정은 세팅 자동 생성팩 적용 시 확정합니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== VIEW: GUIDE (자동 해결 도우미 · 자동 구축 스튜디오) ===================== -->
+<section class="view" id="view-guide" aria-label="자동 해결 도우미">
+  <div class="phead">
+    <div class="wrap">
+      <div class="kicker">AUTO SOLVER · 100% 자동</div>
+      <h1>자동 해결 도우미</h1>
+      <p>잘 모르는 것을 그대로 입력하거나 자주 묻는 질문 칩을 누르세요. 시스템이 즉시 답변·근거 법령·바로 실행 버튼을 보여 주고, 동의서·요금표·체크리스트·예약 페이지·JSON-LD·다국어 문안을 그 자리에서 자동 생성·복사·인쇄합니다. 사람이 응대하는 절차 없이 이 화면 안에서 모두 해결됩니다.</p>
+      <div class="pillrow"><span>자동 답변 즉시</span><span>질문 시나리오 42개</span><span>문안·페이지 자동 생성</span><span>반기 30% 게이지</span><span>금지표현 자동 스캐너</span></div>
+    </div>
+  </div>
+
+  <div class="wrap guide-shell">
+    <div class="gtabs" role="tablist" aria-label="자동 구축 스튜디오 모듈">
+      <button type="button" role="tab" data-tab="qa" aria-selected="true" id="tab-qa">① 자동 해결 도우미</button>
+      <button type="button" role="tab" data-tab="law" aria-selected="false" id="tab-law">② 준법 방어 엔진</button>
+      <button type="button" role="tab" data-tab="docs" aria-selected="false" id="tab-docs">③ 문서·페이지 생성팩</button>
+      <button type="button" role="tab" data-tab="geo" aria-selected="false" id="tab-geo">④ GEO·다국어·숏폼</button>
+      <button type="button" role="tab" data-tab="ops" aria-selected="false" id="tab-ops">⑤ 운영·리텐션</button>
+    </div>
+
+    <!-- ① 자동 해결 도우미 -->
+    <div class="gpanel active" id="panel-qa" role="tabpanel" aria-labelledby="tab-qa">
+      <div class="g-sec" style="margin-top:14px">
+        <div class="g-ask">
+          <label for="gInput">질문 입력 — 예: 초진 같은 시·도 7일? · 반기 30% 계산 · EMR 연동 · 동의서 문구</label>
+          <form class="g-row" id="gForm" role="search">
+            <input id="gInput" type="search" autocomplete="off" placeholder="궁금한 것을 입력하세요 (예: 화상진료 필수 대상)" aria-label="질문 입력">
+            <button type="submit" class="btn btn-primary" id="gAsk">자동 해결 →</button>
+          </form>
+          <div class="g-clinic">
+            <span>문안에 반영할 의원명(선택):</span>
+            <input id="gClinic" type="text" placeholder="예시내과" autocomplete="organization" aria-label="의원명">
+            <span>입력한 의원명은 이 기기에만 저장됩니다.</span>
+          </div>
+          <p class="g-status" id="gStatus">질문을 기다리고 있습니다. 아래 칩을 눌러도 바로 답을 보여 드립니다.</p>
+        </div>
+      </div>
+
+      <div class="g-sec">
+        <h3>자주 묻는 질문 <small>칩을 누르면 즉시 답변</small></h3>
+        <div class="chipwrap" id="gHot"></div>
+      </div>
+
+      <div class="g-sec">
+        <h3>원클릭 세팅 해결기 <small>문안·체크리스트·계산기를 바로 생성</small></h3>
+        <div class="chipwrap" id="gGen"></div>
+      </div>
+
+      <div class="ga" id="gAnswer" aria-live="polite">
+        <div class="ga-empty">위에서 질문을 입력하거나 칩을 누르면 이 자리에 <b>답변 · 근거 법령 · 바로 실행 버튼 · 자동 생성 문안</b>이 나타납니다.</div>
+      </div>
+
+      <div class="g-sec">
+        <h3>전체 질문 목록 <small id="gCount"></small></h3>
+        <div class="catwrap" id="gCats"></div>
+        <div class="chipwrap" id="gList"></div>
+      </div>
+
+      <div class="g-sec" id="gChecklist">
+        <h3>우리 의원 자동 구축 체크리스트 <small>체크하면 이 기기에 저장됩니다</small></h3>
+        <div class="ck-set">
+          <div class="ck-bar" aria-hidden="true"><i id="ckBar"></i></div>
+          <ul class="ck-list" id="ckList"></ul>
+          <div class="ck-foot"><span id="ckState">0 / 10 완료</span><button type="button" id="ckReset">체크 초기화</button></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ② 준법 자동 방어 엔진 -->
+    <div class="gpanel" id="panel-law" role="tabpanel" aria-labelledby="tab-law">
+      <div class="tcard" style="margin-top:14px">
+        <h4>반기 30% 실시간 게이지 계산기</h4>
+        <p class="tdesc">해당 반기 전체 진료 건수를 입력하면 비대면진료 한도(30%)와 잔여 건수를 실시간 게이지로 보여 드립니다. 평일 20시~오전 7시, 토요일 18시 이후, 공휴일의 비대면진료는 산정에서 제외합니다. (의료법 제34조의3① · 시행규칙 제31조의7)</p>
+        <div class="crow">
+          <div class="tfield"><label for="lgAll">반기 전체 진료 건수 (산정 대상 기준)</label><input id="lgAll" type="number" min="0" inputmode="numeric" placeholder="예: 3000"></div>
+          <div class="tfield"><label for="lgNon">현재 반기 비대면진료 건수 (산정 대상)</label><input id="lgNon" type="number" min="0" inputmode="numeric" placeholder="예: 600"></div>
+        </div>
+        <div class="gauge" id="lgGaugeWrap" aria-hidden="true"><i id="lgGauge"></i></div>
+        <div class="gauge-mark"><span>한도 30%</span></div>
+        <p class="cout" id="lgOut">전체 진료 건수를 입력하면 한도가 바로 계산됩니다.</p>
+        <div class="tbtns"><button type="button" class="btn btn-line btn-sm" id="lgCopy">계산 결과 복사</button></div>
+      </div>
+
+      <div class="tcard">
+        <h4>의료광고 금지표현 자동 스캐너</h4>
+        <p class="tdesc">홈페이지·블로그·숏폼에 쓰려는 문구를 붙여 넣으면 금지 표현을 표시하고 대체 표현을 제안합니다. (의료법 제56조·제57조, 시행령 제23조)</p>
+        <div class="tfield"><label for="adText">점검할 광고 문구</label><textarea id="adText" placeholder="홈페이지·블로그·숏폼에 쓰려는 문구를 붙여 넣으세요."></textarea></div>
+        <div class="tbtns"><button type="button" class="btn btn-primary btn-sm" id="adScan">금지 표현 자동 점검</button><button type="button" class="btn btn-line btn-sm" id="adSample">예시 문구 넣기</button><button type="button" class="btn btn-line btn-sm" id="adClear">지우기</button></div>
+        <div id="adOut" aria-live="polite"></div>
+        <p class="mini-note">※ 이 점검은 참고용입니다. 인터넷 매체·중개매체 게시 문안은 의료광고 사전심의 대상 여부를 확인한 뒤 의원 명의로 게시하세요.</p>
+      </div>
+    </div>
+
+    <!-- ③ 문서·페이지 자동 생성팩 -->
+    <div class="gpanel" id="panel-docs" role="tabpanel" aria-labelledby="tab-docs">
+      <div class="tcard" style="margin-top:14px">
+        <h4>문서·페이지 자동 생성팩 — 5가지만 입력하세요</h4>
+        <p class="tdesc">의원명·진료과·운영시간·비급여 항목만 넣으면 안내·예약 페이지 HTML, 모바일 문진·설명·동의서, 본인부담·비급여표, 원내 QR 안내문(A4)을 즉시 생성합니다. 생성된 문안은 복사하거나 A4로 인쇄할 수 있습니다.</p>
+        <div class="trow">
+          <div class="tfield"><label for="dcName">의원명</label><input id="dcName" type="text" placeholder="예시내과"></div>
+          <div class="tfield"><label for="dcDept">진료과</label><input id="dcDept" type="text" placeholder="내과 · 가정의학과"></div>
+        </div>
+        <div class="trow">
+          <div class="tfield"><label for="dcHours">진료시간</label><input id="dcHours" type="text" placeholder="평일 09:00~18:00 · 토 09:00~13:00 · 일·공휴일 휴진"></div>
+          <div class="tfield"><label for="dcAddr">주소</label><input id="dcAddr" type="text" placeholder="○○시 ○○로 00"></div>
+        </div>
+        <div class="trow">
+          <div class="tfield"><label for="dcTel">원내 번호</label><input id="dcTel" type="text" placeholder="000-000-0000"></div>
+          <div class="tfield"><label for="dcUrl">예약·안내 페이지 주소 (QR용)</label><input id="dcUrl" type="text" placeholder="https://..."></div>
+        </div>
+        <div class="tfield"><label for="dcExtra">비급여 항목 (줄바꿈으로 구분 · 선택)</label><textarea id="dcExtra" placeholder="초음파 검사 100,000원&#10;예방접종 50,000원&#10;증명서 발급 10,000원"></textarea></div>
+        <div class="tbtns">
+          <button type="button" class="btn btn-primary btn-sm" data-doc="page">안내·예약 페이지 HTML</button>
+          <button type="button" class="btn btn-primary btn-sm" data-doc="form">모바일 문진·설명·동의서</button>
+          <button type="button" class="btn btn-primary btn-sm" data-doc="fee">본인부담·비급여표</button>
+          <button type="button" class="btn btn-primary btn-sm" data-doc="qr">원내 QR 안내문 (A4)</button>
+        </div>
+        <div class="tout" id="docOut" hidden>
+          <div class="tt"><span id="docTitle">출력</span><span class="btns" style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" class="btn btn-line btn-sm" data-doc-copy="text">문안 복사</button><button type="button" class="btn btn-line btn-sm" data-doc-copy="html">HTML 복사</button><button type="button" class="btn btn-navy btn-sm" data-doc-print="1">A4 인쇄</button></span></div>
+          <pre id="docPre" hidden></pre>
+          <iframe id="docFrame" hidden title="생성 결과 미리보기"></iframe>
+        </div>
+        <p class="mini-note">※ 모든 문안은 초안입니다. 의료광고 사전심의 대상 여부와 개인정보 책임자 확인 후 게시하세요. 진단·처방은 의사가 합니다.</p>
+      </div>
+    </div>
+
+    <!-- ④ GEO·다국어·숏폼 키트 -->
+    <div class="gpanel" id="panel-geo" role="tabpanel" aria-labelledby="tab-geo">
+      <div class="tcard" style="margin-top:14px">
+        <h4>AI 검색(GEO) 키트 — JSON-LD · llms.txt 자동 생성</h4>
+        <p class="tdesc">③ 문서·페이지 생성팩에 입력한 의원 정보를 그대로 사용해 MedicalClinic + FAQPage 구조화 데이터(JSON-LD), llms.txt 초안, GEO 세팅 문안, 다국어(한·EN·日·中) 안내문, 30초 숏폼 대본을 만듭니다. 홈페이지 &lt;head&gt;와 루트에 그대로 붙여 넣으세요.</p>
+        <div class="tbtns">
+          <button type="button" class="btn btn-primary btn-sm" data-geo="jsonld">JSON-LD (MedicalClinic+FAQPage)</button>
+          <button type="button" class="btn btn-primary btn-sm" data-geo="llms">llms.txt 초안</button>
+          <button type="button" class="btn btn-primary btn-sm" data-geo="geo">GEO 세팅 문안</button>
+          <button type="button" class="btn btn-primary btn-sm" data-geo="multi">다국어 안내문 (한·EN·日·中)</button>
+          <button type="button" class="btn btn-primary btn-sm" data-geo="shorts">숏폼 대본 30초</button>
+        </div>
+        <div class="tout" id="geoOut" hidden>
+          <div class="tt"><span id="geoTitle">출력</span><span class="btns"><button type="button" class="btn btn-line btn-sm" data-geo-copy="text">문안 복사</button></span></div>
+          <pre id="geoPre"></pre>
+        </div>
+        <p class="mini-note">※ 의원 정보는 ③ 문서·페이지 생성팩 입력값을 사용합니다. 입력값이 없으면 예시 값으로 생성됩니다.</p>
+      </div>
+    </div>
+
+    <!-- ⑤ 운영·리텐션 -->
+    <div class="gpanel" id="panel-ops" role="tabpanel" aria-labelledby="tab-ops">
+      <div class="tcard" style="margin-top:14px">
+        <h4>3단계 자동 구축 진행률</h4>
+        <p class="tdesc">① 앱 설치 &amp; 3분 자동 진단 → ② 질문·문안 생성 → ③ 자동 점검·운영. 체크 상태는 이 기기에 저장됩니다.</p>
+        <ul class="ck-list" id="opSteps"></ul>
+        <div class="ck-bar" aria-hidden="true"><i id="opBar"></i></div>
+        <div class="ck-foot"><span id="opState">0 / 3 완료</span><button type="button" id="opReset">초기화</button></div>
+      </div>
+
+      <div class="tcard">
+        <h4>월간 법령·링크 자가점검 체크리스트</h4>
+        <p class="tdesc">매월 1회 10분, 아래 항목을 점검하세요. 체크 상태는 이 기기에 저장됩니다.</p>
+        <ul class="ck-list" id="monList"></ul>
+        <div class="ck-bar" aria-hidden="true"><i id="monBar"></i></div>
+        <div class="ck-foot"><span id="monState">0 / 8 완료</span><span style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" id="monCopy">체크리스트 문안 복사</button><button type="button" id="monReset">초기화</button></span></div>
+      </div>
+
+      <div class="tcard">
+        <h4>노쇼 방지·재진 안내 문자 자동 생성</h4>
+        <p class="tdesc">환자명·일시·화상 링크를 넣으면 예약 확정·리마인드·노쇼 방지·재진 리콜 문구 4종을 자동 생성합니다.</p>
+        <div class="trow">
+          <div class="tfield"><label for="smsName">환자명</label><input id="smsName" type="text" placeholder="홍○○"></div>
+          <div class="tfield"><label for="smsWhen">예약 일시</label><input id="smsWhen" type="text" placeholder="12월 30일 14:00"></div>
+        </div>
+        <div class="tfield"><label for="smsUrl">화상 대기 링크</label><input id="smsUrl" type="text" placeholder="https://..."></div>
+        <div class="tbtns"><button type="button" class="btn btn-primary btn-sm" id="smsGen">문자 4종 자동 생성</button></div>
+        <div class="tout" id="smsOut" hidden><div class="tt"><span>노쇼 방지·재진 안내 문자 4종</span><span class="btns"><button type="button" class="btn btn-line btn-sm" id="smsCopy">문안 복사</button></span></div><pre id="smsPre"></pre></div>
+      </div>
+
+      <div class="tcard">
+        <h4>기존 무료·저가 솔루션 · EMR 연동 체크표</h4>
+        <p class="tdesc">가입·연동 순서를 하나씩 체크하세요. 체크 상태는 이 기기에 저장됩니다.</p>
+        <ul class="ck-list" id="intList"></ul>
+        <div class="ck-bar" aria-hidden="true"><i id="intBar"></i></div>
+        <div class="ck-foot"><span id="intState">0 / 10 완료</span><button type="button" id="intReset">초기화</button></div>
+      </div>
     </div>
   </div>
 </section>
@@ -737,9 +1033,9 @@ footer.site a{color:#C7D8EC;text-decoration:underline;text-underline-offset:2px}
   <div class="phead">
     <div class="wrap">
       <div class="kicker">PACKAGES · 최소 기준 가격표</div>
-      <h1>의원 비대면진료 세팅 최소 기준 가격표</h1>
-      <p>① 무료 진단(0원) → ② 세팅(라이트 29만 원 · 스탠다드 59만 원) → ③ 월 관리(월 9만 9천 원). 필요한 단계부터 시작하고, 약정은 없습니다.</p>
-      <div class="pillrow"><span>부가세 별도 · 약정 없음</span><span>건당 중개 수수료 0원</span><span>기존 대행사 대비 약 70% 저렴</span><span>DEMO</span></div>
+      <h1>의원 비대면진료 100% 자동 세팅 가격표</h1>
+      <p>① 무료(0원) → ② 세팅 자동 생성팩(라이트 29만 원 · 스탠다드 59만 원) → ③ 월 관리(월 9만 9천 원). 사람이 해 주는 항목 없이 모두 시스템 자동 기능으로 구성했습니다. 약정은 없습니다.</p>
+      <div class="pillrow"><span>부가세 별도 · 약정 없음</span><span>건당 중개 수수료 0원</span><span>100% 자동 · 사람 개입 0건</span><span>기존 대행사 대비 약 70% 저렴</span><span>DEMO</span></div>
     </div>
   </div>
 
@@ -748,45 +1044,48 @@ footer.site a{color:#C7D8EC;text-decoration:underline;text-underline-offset:2px}
       <!-- 1 -->
       <div class="pk-card">
         <div class="pk-no">STEP 01</div>
-        <h3>무료 진단</h3>
+        <h3>무료</h3>
         <div class="pk-price">0원 <small>(무료)</small></div>
         <p class="pk-for">어디서부터 시작할지 모르는 의원</p>
         <ul>
-          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg>3분 준비도 진단 (10문항) + 점수·등급</li>
-          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg>규제 체크리스트 (동의·기록·광고·개인정보)</li>
-          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg>90일 실행 로드맵</li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg>앱 설치 (PWA · 홈 화면에 추가)</li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg>3분 자동 진단 (10문항) + 점수·등급</li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg>자동 체크리스트 (자동 구축 10항목)</li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg>자동 Q&amp;A 기본 체험 (자동 해결 도우미)</li>
           <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg>부족 항목·우선순위 TOP 3</li>
-          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg>1:1 상담 30분 (방문 또는 화상)</li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg>90일 실행 로드맵</li>
         </ul>
-        <div class="tierlist"><span><b>기간</b> 약 1주</span><span><b>산출물</b> 진단 리포트 PDF 1부</span></div>
+        <div class="tierlist"><span><b>시간</b> 약 3분</span><span><b>산출물</b> 진단 리포트 1부 · 자동 체크리스트</span></div>
         <a class="btn btn-navy" href="#diagnose" data-view="diagnose">무료 진단 시작</a>
       </div>
       <!-- 2 -->
       <div class="pk-card featured">
         <span class="badge">스탠다드 추천 · 가장 많이 선택</span>
-        <div class="pk-no">STEP 02 · 1회 세팅</div>
+        <div class="pk-no">STEP 02 · 1회 세팅 자동 생성팩</div>
         <h3>세팅 패키지</h3>
         <div class="pk-price">29만 · 59만 원 <small>(라이트 / 스탠다드 · 부가세 별도)</small></div>
         <p class="pk-for">제도 요건에 맞춰 운영의 뼈대를 갖추려는 의원</p>
         <ul>
-          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg>안내·예약 페이지 (비대면 안내 포함) — 라이트</li>
-          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg>모바일 문진·동의서 양식 — 라이트</li>
-          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg>요금표·본인부담 안내 — 라이트</li>
-          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg>화상 대기 링크 — 스탠다드</li>
-          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg>의료광고 문구 점검 — 스탠다드</li>
-          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg>지도·AI 검색(GEO) 기본 세팅 — 스탠다드</li>
-          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg>안내 숏폼·이미지 1세트 — 스탠다드</li>
-          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg>직원 교육 1회 + 운영 매뉴얼</li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg>시스템 자동 생성팩 — 안내·예약 페이지 HTML (라이트)</li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg>모바일 문진·설명·동의서 양식 (라이트)</li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg>요금·비급여표 자동 생성팩 (라이트)</li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg>원내 QR 안내문 (A4 인쇄) (라이트)</li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg>자동 구축 매뉴얼 · 직원 자가학습 가이드 (라이트)</li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg>화상 대기 안내 링크 템플릿 (스탠다드)</li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg>의료광고 문구 자동 점검기 (스탠다드)</li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg>AI 검색(GEO)·지도 세팅 자동 생성팩 (스탠다드)</li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg>안내 숏폼 대본·이미지 팩 (스탠다드)</li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg>무제한 자동 해결 도우미 (스탠다드)</li>
         </ul>
         <div class="tierlist">
-          <span><b>라이트 29만 원</b> — 안내·예약 페이지, 모바일 문진·동의서 양식, 요금표/본인부담 안내</span>
-          <span><b>스탠다드 59만 원 (추천)</b> — 라이트 + 화상 대기 링크, 의료광고 문구 점검, 지도·AI 검색(GEO) 기본 세팅, 안내 숏폼/이미지 1세트</span>
-          <span><b>원스톱</b> — 기존 무료·저가 비대면 진료 솔루션 가입·기존 EMR 연동 확인까지 대신 세팅</span>
+          <span><b>라이트 29만 원</b> — 시스템 자동 생성팩(안내·예약 페이지 / 모바일 문진·동의서 / 요금·비급여표 / 원내 안내문) + 자동 구축 매뉴얼·직원 자가학습 가이드</span>
+          <span><b>스탠다드 59만 원 (추천)</b> — 라이트 전체 + 화상 대기 안내 링크 템플릿, 의료광고 문구 자동 점검기, AI 검색(GEO)·지도 세팅 자동 생성팩, 안내 숏폼 대본·이미지 팩, 무제한 자동 해결 도우미</span>
+          <span><b>원스톱</b> — 기존 무료·저가 비대면 진료 솔루션 가입 순서·기존 EMR 연동 확인 질문지 자동 생성</span>
           <span><b>시장가 비교</b> — 기존 대행사 100만~180만 원 → 약 70% 저렴</span>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:auto">
-          <a class="btn btn-primary" href="#apply" data-view="apply" data-pkg="세팅 스탠다드 (59만 원 · 추천)" style="flex:1 1 140px">스탠다드 상담 신청</a>
-          <a class="btn btn-navy" href="#apply" data-view="apply" data-pkg="세팅 라이트 (29만 원)" style="flex:1 1 120px">라이트 상담 신청</a>
+          <a class="btn btn-primary" href="#apply" data-view="apply" data-pkg="세팅 스탠다드 (59만 원 · 추천)" style="flex:1 1 140px">스탠다드 자동 구축 시작</a>
+          <a class="btn btn-navy" href="#apply" data-view="apply" data-pkg="세팅 라이트 (29만 원)" style="flex:1 1 120px">라이트 자동 구축 시작</a>
         </div>
       </div>
       <!-- 3 -->
@@ -794,19 +1093,20 @@ footer.site a{color:#C7D8EC;text-decoration:underline;text-underline-offset:2px}
         <div class="pk-no">STEP 03 · 선택</div>
         <h3>월 관리</h3>
         <div class="pk-price">월 9만 9천 원 <small>(약정 없음 · 부가세 별도)</small></div>
-        <p class="pk-for">세팅 후 법령·링크·콘텐츠 관리를 맡기고 싶은 의원</p>
+        <p class="pk-for">세팅 후 법령·링크·콘텐츠 관리를 자동으로 받고 싶은 의원</p>
         <ul>
-          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg>법령·동의서 변경 반영</li>
-          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg>링크 월 1회 점검</li>
-          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg>안내 글·숏폼 월 2편</li>
-          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg>변경 사항 문의 응대 (영업일 기준)</li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg>법령·동의서 변경 자동 반영</li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg>링크 월간 점검 리포트</li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg>안내 글·숏폼 템플릿 월 2편 자동 제공</li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg>월간 법령·링크 자가점검 체크리스트 자동 생성</li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg>노쇼 방지·재진 안내 문자 문구 자동 생성</li>
         </ul>
         <div class="tierlist">
-          <span><b>기본 월 9만 9천 원</b> — 법령·동의서 변경 반영, 링크 월 1회 점검, 안내 글·숏폼 월 2편</span>
-          <span><b>옵션 월 19만 원</b> — 콘텐츠 월 4편 + AI 검색 관리 포함</span>
+          <span><b>기본 월 9만 9천 원</b> — 법령·동의서 변경 자동 반영, 링크 월간 점검 리포트, 안내 글·숏폼 템플릿 월 2편 자동 제공</span>
+          <span><b>옵션 월 19만 원</b> — 월 4편 + AI 검색 자동 관리</span>
           <span><b>해지</b> — 약정 없음 · 언제든 해지</span>
         </div>
-        <a class="btn btn-navy" href="#apply" data-view="apply" data-pkg="월 관리 (월 9만 9천 원)">월 관리 상담 신청</a>
+        <a class="btn btn-navy" href="#apply" data-view="apply" data-pkg="월 관리 (월 9만 9천 원)">월 관리 자동 구축 시작</a>
       </div>
     </div>
 
@@ -825,24 +1125,27 @@ footer.site a{color:#C7D8EC;text-decoration:underline;text-underline-offset:2px}
     <div class="sec-head"><div class="kicker">COMPARE</div><h2>무엇이 포함되나요?</h2></div>
     <div class="table-wrap">
       <table class="cmp">
-        <thead><tr><th scope="col">항목</th><th scope="col">① 무료 진단 (0원)</th><th scope="col">② 세팅 (라이트 29만·스탠다드 59만)</th><th scope="col">③ 월 관리 (월 9.9만)</th></tr></thead>
+        <thead><tr><th scope="col">항목</th><th scope="col">① 무료 (0원)</th><th scope="col">② 세팅 (라이트 29만·스탠다드 59만)</th><th scope="col">③ 월 관리 (월 9.9만)</th></tr></thead>
         <tbody>
-          <tr><td>3분 준비도 진단·10점 항목 점검</td><td data-label="① 무료 진단" class="yes">✓ 포함</td><td data-label="② 세팅" class="yes">✓ 포함</td><td data-label="③ 월 관리" class="no">—</td></tr>
-          <tr><td>규제 체크리스트</td><td data-label="① 무료 진단" class="yes">✓ 포함</td><td data-label="② 세팅" class="yes">✓ 포함</td><td data-label="③ 월 관리" class="part">개정 반영</td></tr>
-          <tr><td>90일 실행 로드맵</td><td data-label="① 무료 진단" class="yes">✓ 포함</td><td data-label="② 세팅" class="no">—</td><td data-label="③ 월 관리" class="no">—</td></tr>
-          <tr><td>안내·예약 페이지</td><td data-label="① 무료 진단" class="no">—</td><td data-label="② 세팅" class="yes">✓ 라이트</td><td data-label="③ 월 관리" class="part">유지·관리</td></tr>
-          <tr><td>모바일 문진·동의서 양식</td><td data-label="① 무료 진단" class="no">—</td><td data-label="② 세팅" class="yes">✓ 라이트</td><td data-label="③ 월 관리" class="part">개정 반영</td></tr>
-          <tr><td>요금표·본인부담 안내</td><td data-label="① 무료 진단" class="no">—</td><td data-label="② 세팅" class="yes">✓ 라이트</td><td data-label="③ 월 관리" class="part">갱신</td></tr>
-          <tr><td>화상 대기 링크</td><td data-label="① 무료 진단" class="no">—</td><td data-label="② 세팅" class="part">스탠다드</td><td data-label="③ 월 관리" class="part">점검</td></tr>
-          <tr><td>의료광고 문구 점검</td><td data-label="① 무료 진단" class="part">가이드</td><td data-label="② 세팅" class="part">스탠다드</td><td data-label="③ 월 관리" class="yes">✓ 포함</td></tr>
-          <tr><td>지도·AI 검색(GEO) 기본 세팅</td><td data-label="① 무료 진단" class="no">—</td><td data-label="② 세팅" class="part">스탠다드</td><td data-label="③ 월 관리" class="part">옵션 (월 19만)</td></tr>
-          <tr><td>안내 숏폼·이미지 1세트</td><td data-label="① 무료 진단" class="no">—</td><td data-label="② 세팅" class="part">스탠다드</td><td data-label="③ 월 관리" class="part">안내 글·숏폼 월 2편</td></tr>
-          <tr><td>기존 무료·저가 솔루션 가입 세팅</td><td data-label="① 무료 진단" class="no">—</td><td data-label="② 세팅" class="part">스탠다드</td><td data-label="③ 월 관리" class="no">—</td></tr>
-          <tr><td>기존 EMR 연동 확인·연계 조율</td><td data-label="① 무료 진단" class="no">—</td><td data-label="② 세팅" class="part">스탠다드</td><td data-label="③ 월 관리" class="no">—</td></tr>
-          <tr><td>법령·동의서 변경 반영</td><td data-label="① 무료 진단" class="no">—</td><td data-label="② 세팅" class="no">—</td><td data-label="③ 월 관리" class="yes">✓ 포함</td></tr>
-          <tr><td>링크 월 1회 점검</td><td data-label="① 무료 진단" class="no">—</td><td data-label="② 세팅" class="no">—</td><td data-label="③ 월 관리" class="yes">✓ 포함</td></tr>
-          <tr><td>콘텐츠 월 4편·AI 검색 관리</td><td data-label="① 무료 진단" class="no">—</td><td data-label="② 세팅" class="no">—</td><td data-label="③ 월 관리" class="part">옵션 (월 19만)</td></tr>
-          <tr><td>직원 교육·운영 매뉴얼</td><td data-label="① 무료 진단" class="no">—</td><td data-label="② 세팅" class="yes">✓ 1회</td><td data-label="③ 월 관리" class="no">—</td></tr>
+          <tr><td>3분 자동 진단·10문항 점검</td><td data-label="① 무료" class="yes">✓ 포함</td><td data-label="② 세팅" class="yes">✓ 포함</td><td data-label="③ 월 관리" class="no">—</td></tr>
+          <tr><td>자동 체크리스트 (자동 구축 10항목)</td><td data-label="① 무료" class="yes">✓ 포함</td><td data-label="② 세팅" class="yes">✓ 포함</td><td data-label="③ 월 관리" class="part">자동 구축 진행률</td></tr>
+          <tr><td>90일 실행 로드맵</td><td data-label="① 무료" class="yes">✓ 포함</td><td data-label="② 세팅" class="no">—</td><td data-label="③ 월 관리" class="no">—</td></tr>
+          <tr><td>자동 해결 도우미 (자동 Q&amp;A)</td><td data-label="① 무료" class="yes">✓ 기본 체험</td><td data-label="② 세팅" class="part">스탠다드 무제한</td><td data-label="③ 월 관리" class="part">변경 반영</td></tr>
+          <tr><td>안내·예약 페이지 자동 생성팩 (HTML)</td><td data-label="① 무료" class="no">—</td><td data-label="② 세팅" class="yes">✓ 라이트</td><td data-label="③ 월 관리" class="part">유지·관리</td></tr>
+          <tr><td>모바일 문진·설명·동의서 양식</td><td data-label="① 무료" class="no">—</td><td data-label="② 세팅" class="yes">✓ 라이트</td><td data-label="③ 월 관리" class="part">개정 반영</td></tr>
+          <tr><td>요금·비급여표 자동 생성팩</td><td data-label="① 무료" class="no">—</td><td data-label="② 세팅" class="yes">✓ 라이트</td><td data-label="③ 월 관리" class="part">갱신</td></tr>
+          <tr><td>원내 QR 안내문 (A4 인쇄)</td><td data-label="① 무료" class="no">—</td><td data-label="② 세팅" class="yes">✓ 라이트</td><td data-label="③ 월 관리" class="part">갱신</td></tr>
+          <tr><td>자동 구축 매뉴얼·직원 자가학습 가이드</td><td data-label="① 무료" class="no">—</td><td data-label="② 세팅" class="yes">✓ 라이트</td><td data-label="③ 월 관리" class="part">갱신</td></tr>
+          <tr><td>화상 대기 안내 링크 템플릿</td><td data-label="① 무료" class="no">—</td><td data-label="② 세팅" class="part">스탠다드</td><td data-label="③ 월 관리" class="part">점검</td></tr>
+          <tr><td>의료광고 문구 자동 점검기</td><td data-label="① 무료" class="part">체험</td><td data-label="② 세팅" class="part">스탠다드</td><td data-label="③ 월 관리" class="yes">✓ 포함</td></tr>
+          <tr><td>AI 검색(GEO)·지도 세팅 자동 생성팩 (JSON-LD·llms.txt)</td><td data-label="① 무료" class="no">—</td><td data-label="② 세팅" class="part">스탠다드</td><td data-label="③ 월 관리" class="part">옵션 (월 19만)</td></tr>
+          <tr><td>안내 숏폼 대본·이미지 팩</td><td data-label="① 무료" class="no">—</td><td data-label="② 세팅" class="part">스탠다드</td><td data-label="③ 월 관리" class="part">안내 글·숏폼 월 2편</td></tr>
+          <tr><td>기존 무료·저가 솔루션 가입 순서 자동 안내</td><td data-label="① 무료" class="no">—</td><td data-label="② 세팅" class="part">스탠다드</td><td data-label="③ 월 관리" class="no">—</td></tr>
+          <tr><td>기존 EMR 연동 확인 질문지 자동 생성</td><td data-label="① 무료" class="no">—</td><td data-label="② 세팅" class="part">스탠다드</td><td data-label="③ 월 관리" class="no">—</td></tr>
+          <tr><td>법령·동의서 변경 자동 반영</td><td data-label="① 무료" class="no">—</td><td data-label="② 세팅" class="no">—</td><td data-label="③ 월 관리" class="yes">✓ 포함</td></tr>
+          <tr><td>링크 월간 점검 리포트</td><td data-label="① 무료" class="no">—</td><td data-label="② 세팅" class="no">—</td><td data-label="③ 월 관리" class="yes">✓ 포함</td></tr>
+          <tr><td>안내 글·숏폼 템플릿 월 2편</td><td data-label="① 무료" class="no">—</td><td data-label="② 세팅" class="no">—</td><td data-label="③ 월 관리" class="yes">✓ 포함</td></tr>
+          <tr><td>월 4편 + AI 검색 자동 관리</td><td data-label="① 무료" class="no">—</td><td data-label="② 세팅" class="no">—</td><td data-label="③ 월 관리" class="part">옵션 (월 19만)</td></tr>
         </tbody>
       </table>
     </div>
@@ -853,40 +1156,40 @@ footer.site a{color:#C7D8EC;text-decoration:underline;text-underline-offset:2px}
     <div class="sec-head"><div class="kicker">ADD-ONS</div><h2>필요한 것만 붙이는 추가 옵션 (별도 견적)</h2></div>
     <div class="grid g4">
       <div class="card fact"><span class="no">OPTION 01</span><h3>화상 장비 견적·설치</h3><p>카메라·마이크·태블릿·유선망 구성. 시운전까지.</p><span class="src">10~40만 원 (별도 견적)</span></div>
-      <div class="card fact"><span class="no">OPTION 02</span><h3>EMR 연동 조율</h3><p>사용 중인 기존 EMR 업체와 연계 범위 확인·대체 절차 정리.</p><span class="src">30~60만 원 (별도 견적)</span></div>
-      <div class="card fact"><span class="no">OPTION 03</span><h3>다국어 안내 페이지</h3><p>영·중·일·베트남어 안내와 통역 링크(외국인 환자 안내).</p><span class="src">30만 원~ (별도 견적)</span></div>
+      <div class="card fact"><span class="no">OPTION 02</span><h3>EMR 연동 조율</h3><p>사용 중인 기존 EMR의 연계 범위 확인·대체 절차 정리(질문지 자동 생성 포함).</p><span class="src">30~60만 원 (별도 견적)</span></div>
+      <div class="card fact"><span class="no">OPTION 03</span><h3>다국어 안내 페이지</h3><p>한·영·일·중 안내 문안과 통역 링크(외국인 환자 안내).</p><span class="src">30만 원~ (별도 견적)</span></div>
       <div class="card fact"><span class="no">OPTION 04</span><h3>알림 템플릿 세팅</h3><p>예약 확정·진료 전 안내·준비물 안내 문자 템플릿.</p><span class="src">15만 원~ (별도 견적)</span></div>
     </div>
   </div>
 
   <!-- 진행 절차 -->
   <div class="wrap section" style="padding-top:30px">
-    <div class="sec-head"><div class="kicker">PROCESS</div><h2>진행 절차</h2></div>
+    <div class="sec-head"><div class="kicker">PROCESS</div><h2>진행 절차 — 사람 없이 5단계 자동</h2></div>
     <div class="proc">
-      <div class="pc"><div class="pn">01</div><h4>무료 진단</h4><p>10문항 · 3분, 온라인</p></div>
-      <div class="pc"><div class="pn">02</div><h4>1:1 상담·견적</h4><p>30분 · 범위 확정</p></div>
-      <div class="pc"><div class="pn">03</div><h4>세팅 2~4주</h4><p>홈페이지·예약·문진·동의서</p></div>
-      <div class="pc"><div class="pn">04</div><h4>시운전·교육</h4><p>직원 교육 1회 · 매뉴얼</p></div>
-      <div class="pc"><div class="pn">05</div><h4>운영·점검</h4><p>월 리포트 또는 자체 운영</p></div>
+      <div class="pc"><div class="pn">01</div><h4>앱 설치·자동 진단</h4><p>10문항 · 3분 · 0원</p></div>
+      <div class="pc"><div class="pn">02</div><h4>질문·문안 생성</h4><p>자동 해결 도우미 42개 시나리오</p></div>
+      <div class="pc"><div class="pn">03</div><h4>자동 생성팩 적용</h4><p>2~4주 · 페이지·문진·동의서·요금표</p></div>
+      <div class="pc"><div class="pn">04</div><h4>자율 시운전</h4><p>자동 구축 매뉴얼·자가학습 가이드</p></div>
+      <div class="pc"><div class="pn">05</div><h4>자동 점검·운영</h4><p>월간 리포트 또는 자체 운영</p></div>
     </div>
     <div class="band">
       <div>
         <h3>먼저 무료 진단부터 받아 보세요</h3>
-        <p>진단 결과는 상담 신청서로 그대로 이어집니다. 결과를 저장하거나 전송하지 않습니다. (데모)</p>
+        <p>진단 결과는 자동 구축 시작(알림 등록) 화면으로 그대로 이어집니다. 결과를 저장하거나 전송하지 않습니다. (데모)</p>
       </div>
       <a class="btn btn-primary" href="#diagnose" data-view="diagnose">무료 진단 시작 →</a>
     </div>
   </div>
 </section>
 
-<!-- ===================== VIEW: APPLY ===================== -->
-<section class="view" id="view-apply" aria-label="상담 신청">
+<!-- ===================== VIEW: APPLY (자동 구축·업데이트 알림 등록) ===================== -->
+<section class="view" id="view-apply" aria-label="자동 구축·업데이트 알림 등록">
   <div class="phead">
     <div class="wrap">
-      <div class="kicker">CONTACT · DEMO FORM</div>
-      <h1>상담 신청</h1>
-      <p>아래 내용은 화면에서만 처리되는 데모 폼입니다. 실제 서버로 전송·저장되지 않으며, 실제 상담 접수는 정식 오픈 후 진행됩니다.</p>
-      <div class="pillrow"><span>무료 진단 0원 · 1:1 상담</span><span>부가세 별도 · 약정 없음</span><span>개인 휴대폰 번호 미사용</span><span>데모 · 미전송</span></div>
+      <div class="kicker">AUTO BUILD · SELF-START</div>
+      <h1>자동 구축·업데이트 알림 등록</h1>
+      <p>사람이 응대하지 않습니다. 아래에 의원 정보와 가장 궁금한 점을 남기면, ① 자동 해결 도우미에서 그 질문의 답과 문안을 바로 생성하고 ② 법령·동의서·템플릿이 바뀔 때 이 화면으로 자동 업데이트 알림이 쌓입니다. (데모: 어디에도 전송되지 않습니다.)</p>
+      <div class="pillrow"><span>무료 진단 0원 · 100% 자동</span><span>부가세 별도 · 약정 없음</span><span>개인 휴대폰 번호 미사용</span><span>데모 · 미전송</span></div>
     </div>
   </div>
 
@@ -896,8 +1199,8 @@ footer.site a{color:#C7D8EC;text-decoration:underline;text-underline-offset:2px}
         <p class="form-msg" id="formMsg" role="alert"></p>
         <div class="frow">
           <div class="field" id="fClinic">
-            <label for="clinic">의원명<span class="req">*</span></label>
-            <input id="clinic" name="clinic" type="text" placeholder="예시내과" autocomplete="organization" required>
+            <label for="clinic">의원명 (문안·페이지 자동 생성에 반영)</label>
+            <input id="clinic" name="clinic" type="text" placeholder="예시내과" autocomplete="organization">
           </div>
           <div class="field" id="fDept">
             <label for="dept">진료과<span class="req">*</span></label>
@@ -921,61 +1224,56 @@ footer.site a{color:#C7D8EC;text-decoration:underline;text-underline-offset:2px}
               <option>경남</option><option>제주</option>
             </select>
           </div>
-          <div class="field" id="fName">
-            <label for="name">담당자 성함<span class="req">*</span></label>
-            <input id="name" name="name" type="text" placeholder="예시: 김원장" autocomplete="name" required>
-          </div>
-        </div>
-        <div class="frow">
-          <div class="field" id="fContact">
-            <label for="contact">연락처 (이메일 또는 전화)<span class="req">*</span></label>
-            <input id="contact" name="contact" type="text" placeholder="demo@example.com · 000-0000-0000" autocomplete="email" required>
-            <p class="hint">데모 폼입니다. 입력값은 전송되지 않습니다.</p>
-          </div>
           <div class="field" id="fPkg">
             <label for="pkg">관심 패키지</label>
             <select id="pkg" name="pkg">
-              <option>무료 진단 결과 상담</option>
-              <option>무료 진단</option>
+              <option>무료 진단·자동 체험</option>
               <option>세팅 라이트 (29만 원)</option>
               <option>세팅 스탠다드 (59만 원 · 추천)</option>
               <option>월 관리 (월 9만 9천 원)</option>
               <option>월 관리 옵션 (월 19만 원)</option>
-              <option>잘 모르겠음 — 추천받기</option>
+              <option>잘 모르겠음 — 자동 추천</option>
+            </select>
+          </div>
+        </div>
+        <div class="frow">
+          <div class="field" id="fEmail">
+            <label for="email">업데이트 알림 받을 이메일 (선택)</label>
+            <input id="email" name="email" type="email" placeholder="demo@example.com" autocomplete="email">
+            <p class="hint">데모 폼입니다. 입력값은 전송되지 않습니다.</p>
+          </div>
+          <div class="field">
+            <label for="size">의원 규모</label>
+            <select id="size" name="size">
+              <option>의사 1명 (1인 의원)</option>
+              <option>의사 2~3명</option>
+              <option>의사 4명 이상</option>
+              <option>한의원</option>
             </select>
           </div>
         </div>
         <div class="field">
-          <label for="size">의원 규모</label>
-          <select id="size" name="size">
-            <option>의사 1명 (1인 의원)</option>
-            <option>의사 2~3명</option>
-            <option>의사 4명 이상</option>
-            <option>한의원</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="note">하고 싶은 말 · 궁금한 점</label>
+          <label for="note">가장 궁금한 점 (입력하면 자동 해결 도우미로 바로 연결)</label>
           <textarea id="note" name="note" placeholder="예: 초진 환자 비중이 높은데, 어떤 준비부터 해야 할지 궁금합니다."></textarea>
         </div>
         <label class="consent" id="fConsent">
           <input type="checkbox" id="consent" required>
-          <span>상담 응대를 위해 의원명·진료과·담당자 성함·연락처를 수집·이용하는 데 동의합니다. (데모: 어디에도 전송되지 않습니다.)<span class="req" style="color:#C0473B">*</span></span>
+          <span>자동 구축 안내와 업데이트 알림을 받기 위해 의원명·진료과·지역·이메일(선택)을 수집·이용하는 데 동의합니다. (데모: 어디에도 전송되지 않습니다.)<span class="req" style="color:#C0473B">*</span></span>
         </label>
-        <button type="submit" class="btn btn-primary">데모 상담 신청 보내기</button>
-        <p class="hint" style="margin-top:10px;text-align:center">제출해도 서버로 아무 것도 전송되지 않습니다. 화면에서만 확인용 결과가 표시됩니다.</p>
+        <button type="submit" class="btn btn-primary">자동 구축·알림 등록 (데모)</button>
+        <p class="hint" style="margin-top:10px;text-align:center">제출해도 서버로 아무 것도 전송되지 않습니다. 화면에서만 확인용 결과가 표시되고, 궁금한 점은 자동 해결 도우미에서 즉시 답을 보여 드립니다.</p>
       </form>
 
       <div class="done" id="applyDone" role="status">
         <span class="ok"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        <h2>데모 신청이 접수되었습니다 (미전송)</h2>
+        <h2>자동 구축·알림 등록 완료 (미전송)</h2>
         <p>실제 서버로는 아무것도 보내지 않았습니다. 아래는 화면에서만 확인하는 요약입니다.</p>
         <dl id="doneSummary"></dl>
         <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
+          <a class="btn btn-primary btn-sm" href="#guide" data-view="guide" id="doneGuide">자동 해결 도우미에서 답 보기 →</a>
           <button type="button" class="btn btn-line btn-sm" id="doneAgain">다시 작성하기</button>
-          <a class="btn btn-navy btn-sm" href="#diagnose" data-view="diagnose">무료 진단 해 보기</a>
         </div>
-        <div class="demo-box">정식 오픈 시: 이 상담 내용은 의원 담당자가 영업일 기준 1~2일 안에 연락드리는 절차로 설계됩니다. 의료광고·진료 내용은 상담 범위가 아닙니다. (예시)</div>
+        <div class="demo-box">정식 오픈 시: 등록한 진료과·지역에 맞춰 자동 해결 도우미의 추천 질문과 월간 업데이트 알림이 이 화면에 자동으로 쌓입니다. 사람이 응대하는 절차는 없습니다. (예시)</div>
       </div>
     </div>
   </div>
@@ -985,8 +1283,8 @@ footer.site a{color:#C7D8EC;text-decoration:underline;text-underline-offset:2px}
 
 <footer class="site">
   <div class="fw">
-    <div class="fb"><svg width="24" height="24" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#123561"/><path d="M14 7.5h6V14h6.5v6H20v6.5h-6V20H7.5v-6H14z" fill="#fff"/><circle cx="25" cy="9.5" r="3.6" fill="#0E9F8E"/></svg>원격진료세팅 · 의원 비대면진료 세팅 파트너</div>
-    <p>본 페이지는 무료 체험판(데모)으로, 기재된 의원명·수치·점수는 예시 데이터이며 가격은 최소 기준 가격표(부가세 별도)입니다. 실제 상담·전송·결제 기능은 없습니다.</p>
+    <div class="fb"><svg width="24" height="24" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#123561"/><path d="M14 7.5h6V14h6.5v6H20v6.5h-6V20H7.5v-6H14z" fill="#fff"/><circle cx="25" cy="9.5" r="3.6" fill="#0E9F8E"/></svg>원격진료세팅 · 의원 비대면진료 100% 자동 셀프 세팅</div>
+    <p>본 페이지는 무료 체험판(데모)으로, 기재된 의원명·수치·점수는 예시 데이터이며 가격은 최소 기준 가격표(부가세 별도)입니다. 실제 전송·결제 기능은 없으며, 모든 안내는 이 앱 안의 <b>자동 해결 도우미</b>가 처리합니다.</p>
     <p>서비스 성격: 의원이 직접 운영하는 비대면진료 준비를 돕는 의원용 B2B 세팅·홍보 도구. 환자와 의원을 연결·알선하지 않아 의료법상 중개매체 신고 대상이 아니며, 의료행위·진료 판단은 제공하지 않습니다. 진료·진단·처방은 의사가 하며, 의료광고는 의료법 제56조·제57조에 따라 의원 명의와 사전심의 절차를 거칩니다.</p>
     <p>© 2026 원격진료세팅 DEMO · <a href="#home" data-view="home">맨 위로</a></p>
   </div>
@@ -999,11 +1297,14 @@ footer.site a{color:#C7D8EC;text-decoration:underline;text-underline-offset:2px}
   <a href="#diagnose" data-view="diagnose" aria-label="무료 진단">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 9h6M9 13h3M15 16l1.5 1.5L19 15" stroke-linecap="round" stroke-linejoin="round"/></svg><span>무료 진단</span>
   </a>
+  <a href="#guide" data-view="guide" aria-label="자동 해결 도우미">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3a7 7 0 0 0-7 7c0 2.5 1.3 4.2 2.5 5.3.6.6.9 1.3.9 2.1h7.2c0-.8.3-1.5.9-2.1C17.7 14.2 19 12.5 19 10a7 7 0 0 0-7-7z" stroke-linejoin="round"/><path d="M9.5 20.5h5" stroke-linecap="round"/></svg><span>도우미</span>
+  </a>
   <a href="#packages" data-view="packages" aria-label="패키지">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8l8-4 8 4v8l-8 4-8-4z" stroke-linejoin="round"/><path d="M4 8l8 4 8-4M12 12v8" stroke-linejoin="round"/></svg><span>패키지</span>
   </a>
-  <a href="#apply" data-view="apply" aria-label="상담 신청">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 4z" stroke-linejoin="round"/><path d="M8.5 10h7M8.5 13h4" stroke-linecap="round"/></svg><span>상담</span>
+  <a href="#apply" data-view="apply" aria-label="자동 구축 시작">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 4v11M7 10l5 5 5-5" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 19.5h14" stroke-linecap="round"/></svg><span>시작</span>
   </a>
 </nav>
 
@@ -1014,7 +1315,7 @@ footer.site a{color:#C7D8EC;text-decoration:underline;text-underline-offset:2px}
   var $$ = function(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
 
   /* ---------- router ---------- */
-  var VIEWS = ["home","diagnose","packages","apply"];
+  var VIEWS = ["home","diagnose","guide","packages","apply"];
   function setActive(view){
     $$(".view").forEach(function(v){ v.classList.toggle("active", v.id === "view-"+view); });
     $$("[data-view]").forEach(function(a){
@@ -1094,8 +1395,8 @@ footer.site a{color:#C7D8EC;text-decoration:underline;text-underline-offset:2px}
       weight:12,
       options:[
         { label:"홈페이지 + 온라인 예약·접수까지 있다", pts:1.0 },
-        { label:"홈페이지는 있으나 예약은 전화만", pts:0.55 },
-        { label:"카카오톡 채널 등 메신저 상담만 있다", pts:0.45 },
+        { label:"홈페이지는 있으나 예약은 유선으로만", pts:0.55 },
+        { label:"카카오톡 채널 등 메신저 문의만 있다", pts:0.45 },
         { label:"온라인 창구가 없다", pts:0.15 }
       ]
     },
@@ -1258,8 +1559,8 @@ footer.site a{color:#C7D8EC;text-decoration:underline;text-underline-offset:2px}
     };
     return {
       name:"무료 진단·로드맵 → 세팅 스탠다드",
-      desc:"먼저 무엇부터 해야 할지 정리하는 것이 빠릅니다. 무료 상담으로 우선순위를 정한 뒤 세팅으로 이어가세요.",
-      points:["무료 진단 0원 — 1:1 상담 30분, 90일 실행계획", "규제 체크리스트로 우선순위 정리", "세팅은 준비가 된 항목부터 단계적으로 (라이트 29만 원부터)"],
+      desc:"먼저 무엇부터 해야 할지 정리하는 것이 빠릅니다. 무료 진단과 자동 해결 도우미로 우선순위를 정한 뒤 세팅으로 이어가세요.",
+      points:["무료 진단 0원 — 자동 체크리스트, 90일 실행계획", "규제 체크리스트로 우선순위 정리", "세팅은 준비가 된 항목부터 단계적으로 (라이트 29만 원부터)"],
       price:"진단 무료(0원) · 세팅 라이트 29만 원부터 (부가세 별도)"
     };
   }
@@ -1367,15 +1668,16 @@ footer.site a{color:#C7D8EC;text-decoration:underline;text-underline-offset:2px}
     if (!resultData) return;
     var r = resultData;
     var pkgSel = $("#pkg");
-    var want = r.score >= 80 ? "세팅 라이트 (29만 원)" : (r.score >= 40 ? "세팅 스탠다드 (59만 원 · 추천)" : "무료 진단");
+    var want = r.score >= 80 ? "세팅 라이트 (29만 원)" : (r.score >= 40 ? "세팅 스탠다드 (59만 원 · 추천)" : "무료 진단·자동 체험");
     Array.prototype.forEach.call(pkgSel.options, function(o){ o.selected = (o.textContent === want); });
     var note = $("#note");
     if (!note.value.trim()) note.value = summaryText();
     location.hash = "#apply";
   });
 
-  /* ---------- apply form (demo, no network) ---------- */
+  /* ---------- apply form (demo, no network) — 자동 구축·업데이트 알림 등록 ---------- */
   var applyForm = $("#applyForm"), applyDone = $("#applyDone");
+  var pendingNote = "";
   $$(".pk-card [data-pkg]").forEach(function(a){
     a.addEventListener("click", function(){
       var want = a.getAttribute("data-pkg");
@@ -1386,13 +1688,11 @@ footer.site a{color:#C7D8EC;text-decoration:underline;text-underline-offset:2px}
   applyForm.addEventListener("submit", function(e){
     e.preventDefault();
     var clinic = $("#clinic").value.trim(), dept = $("#dept").value, region = $("#region").value,
-        name = $("#name").value.trim(), contact = $("#contact").value.trim(), consent = $("#consent").checked;
+        email = $("#email").value.trim(), consent = $("#consent").checked;
     var errs = [];
-    fieldErr("#fClinic", !clinic); if (!clinic) errs.push("의원명");
     fieldErr("#fDept", !dept); if (!dept) errs.push("진료과");
     fieldErr("#fRegion", !region); if (!region) errs.push("지역");
-    fieldErr("#fName", !name); if (!name) errs.push("담당자 성함");
-    fieldErr("#fContact", !contact); if (!contact) errs.push("연락처");
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ fieldErr("#fEmail", true); errs.push("이메일 형식"); } else fieldErr("#fEmail", false);
     $("#fConsent").style.borderColor = consent ? "" : "#D4665E";
     if (!consent) errs.push("동의 체크");
     var msg = $("#formMsg");
@@ -1405,16 +1705,24 @@ footer.site a{color:#C7D8EC;text-decoration:underline;text-underline-offset:2px}
     }
     msg.style.display = "none";
     var rows = [
-      ["의원명", clinic], ["진료과", dept], ["지역", region], ["담당자", name],
-      ["연락처", contact], ["관심 패키지", $("#pkg").value], ["의원 규모", $("#size").value],
-      ["메모", $("#note").value.trim() || "—"]
+      ["의원명", clinic || "—"], ["진료과", dept], ["지역", region],
+      ["알림 이메일", email || "—"], ["관심 패키지", $("#pkg").value], ["의원 규모", $("#size").value],
+      ["궁금한 점", $("#note").value.trim() || "—"]
     ];
     $("#doneSummary").innerHTML = rows.map(function(r){
       return "<dt>" + escapeHtml(r[0]) + "</dt><dd>" + escapeHtml(r[1]) + "</dd>";
     }).join("");
+    pendingNote = $("#note").value.trim();
+    if (clinic && window.TelemedGuide && window.TelemedGuide.setClinic) window.TelemedGuide.setClinic(clinic);
     applyForm.style.display = "none";
     applyDone.style.display = "block";
     applyDone.scrollIntoView({block:"start", behavior:"instant"});
+  });
+  var doneGuide = $("#doneGuide");
+  if (doneGuide) doneGuide.addEventListener("click", function(){
+    if (window.TelemedGuide && window.TelemedGuide.askFromText){
+      setTimeout(function(){ window.TelemedGuide.askFromText(pendingNote); }, 80);
+    }
   });
   $("#doneAgain").addEventListener("click", function(){
     applyDone.style.display = "none";
@@ -1425,10 +1733,13 @@ footer.site a{color:#C7D8EC;text-decoration:underline;text-underline-offset:2px}
   });
 
   /* ---------- 앱 설치 버튼 ---------- */
-  var topInstallBtn = $("#topInstall");
-  if (topInstallBtn) topInstallBtn.addEventListener("click", function(){
+  function openInstall(){
     if (window.PWAInstall && window.PWAInstall.open) window.PWAInstall.open();
     else alert("브라우저 메뉴의 [앱 설치] 또는 [홈 화면에 추가]를 이용해 주세요.");
+  }
+  ["#topInstall", "#heroInstall", "#howInstall"].forEach(function(sel){
+    var b = $(sel);
+    if (b) b.addEventListener("click", openInstall);
   });
 
   /* ---------- init ---------- */
@@ -1436,6 +1747,9 @@ footer.site a{color:#C7D8EC;text-decoration:underline;text-underline-offset:2px}
   route();
 })();
 </script>
+<script src="./guide.js" defer></script>
+<script src="./shared/qrcode-generator.js" defer></script>
+<script src="./studio.js" defer></script>
 <script src="./shared/pwa-install.js" defer data-app="원격진료세팅" data-no-fab="1" data-sw="./sw.js"></script>
 <script src="./shared/mobile-back.js" defer></script>
 <script defer src="https://sangjun-park-psj.github.io/shared/db-tracker.js" data-site="telemed-setup"></script>

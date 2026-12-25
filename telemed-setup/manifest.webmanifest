@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "원격진료세팅 — 의원 비대면진료 세팅 패키지",
+  "name": "원격진료세팅 — 의원 비대면진료 100% 자동 셀프 세팅",
   "short_name": "원격진료세팅",
-  "description": "2026년 12월 24일 시행 개정 의료법에 맞춰 의원이 직접 운영하는 비대면진료를 준비하는 의원용 B2B 세팅 패키지 — 3분 무료 준비도 진단(0원), 세팅 라이트 29만 원·스탠다드 59만 원, 월 관리 9.9만 원, 기존 무료·저가 솔루션 가입·기존 EMR 연동까지 원스톱 세팅. 진단·처방은 의사가 합니다. 무료 체험판.",
+  "description": "2026년 12월 24일 시행 개정 의료법에 맞춰 의원이 직접 운영하는 비대면진료를 100% 자동으로 세팅하는 셀프형 웹앱 — 앱 설치 → 3분 자동 진단(0원) → 자동 해결 도우미(질문 42개 시나리오 · 문안 자동 생성) → 반기 30% 게이지 · 의료광고 금지표현 스캐너 · 예약 페이지 HTML · JSON-LD·llms.txt·다국어·숏폼 키트. 세팅 라이트 29만 원·스탠다드 59만 원, 월 관리 9.9만 원. 진단·처방은 의사가 합니다. 무료 체험판.",
   "lang": "ko",
   "dir": "ltr",
   "start_url": "./index.html",
@@ -19,8 +19,9 @@
     { "src": "./icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
   "shortcuts": [
-    { "name": "무료 준비도 진단", "short_name": "무료 진단", "url": "./index.html#diagnose", "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }] },
-    { "name": "세팅 패키지", "short_name": "패키지", "url": "./index.html#packages", "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }] },
-    { "name": "상담 신청", "short_name": "상담", "url": "./index.html#apply", "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }] }
+    { "name": "무료 진단", "short_name": "무료 진단", "url": "./index.html#diagnose", "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "자동 해결 도우미", "short_name": "도우미", "url": "./index.html#guide", "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "패키지", "short_name": "패키지", "url": "./index.html#packages", "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "자동 구축 시작", "short_name": "시작", "url": "./index.html#apply", "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }] }
   ]
 }
