@@ -1,0 +1,1391 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0B2447">
+<meta name="description" content="원격진료세팅 — 2026년 12월 24일 시행 개정 의료법에 맞춰 의원이 직접 운영하는 비대면진료를 준비하는 의원용 B2B 세팅 패키지. 3분 무료 준비도 진단, 접수·문진·동의·예약·화상 안내·홈페이지 세팅, 월 운영대행. 진단·처방은 의사가 합니다. 무료 체험판.">
+<title>원격진료세팅 | 의원 비대면진료 세팅 패키지 (무료 체험판)</title>
+<meta name="application-name" content="원격진료세팅">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="원격진료세팅">
+<meta name="mobile-web-app-capable" content="yes">
+<meta property="og:title" content="원격진료세팅 — 의원 비대면진료 세팅 패키지">
+<meta property="og:description" content="3분 무료 준비도 진단 → 세팅 → 월 운영대행. 접수·문진·동의·예약·화상 안내·홈페이지까지. 진단·처방은 의사가 합니다. 무료 체험판.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sangjun-park-psj.github.io/telemed-setup/">
+<meta property="og:locale" content="ko_KR">
+<link rel="canonical" href="https://sangjun-park-psj.github.io/telemed-setup/">
+<link rel="manifest" href="./manifest.webmanifest">
+<script>
+  /* 새 서비스워커가 기존 페이지를 넘겨받으면 한 번만 새로고침 → 새 버전 즉시 반영 */
+  if ("serviceWorker" in navigator) {
+    var __hadSW = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener("controllerchange", function () { if (__hadSW) location.reload(); });
+  }
+</script>
+<link rel="icon" type="image/png" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<style>
+@font-face{font-family:"Pretendard";src:url("fonts/PretendardVariable.woff2") format("woff2-variations");font-weight:100 900;font-display:swap}
+:root{
+  --maxw:1120px;
+  --navy:#0B2447; --navy-2:#123561; --navy-3:#1C4A82;
+  --teal:#0E9F8E; --teal-2:#0B7F72; --teal-soft:#E7F6F3; --teal-ink:#075E55;
+  --gold:#C1913A; --gold-soft:#FAF1DE; --gold-ink:#7A5A18;
+  --bg:#F4F7FB; --card:#FFFFFF; --ink:#0F1D30; --muted:#566579; --line:#DFE7F0;
+  --r:18px; --r-sm:12px;
+  --shadow:0 1px 2px rgba(11,36,71,.05),0 10px 30px rgba(11,36,71,.07);
+  --shadow-sm:0 1px 2px rgba(11,36,71,.06),0 4px 12px rgba(11,36,71,.05);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans KR",sans-serif;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+
+/* demo ribbon */
+.demo-strip{background:linear-gradient(90deg,#0B2447,#123561 55%,#0E5E66);color:#D9E6F6;font-size:12px;letter-spacing:-.01em;text-align:center;padding:7px 14px;line-height:1.45}
+.demo-strip b{color:#fff}
+.demo-strip .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#3ED3BE;margin-right:6px;vertical-align:1px}
+
+/* header */
+.topbar{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:var(--maxw);margin:0 auto;padding:0 20px;height:64px;display:flex;align-items:center;gap:18px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand svg{flex:0 0 auto;width:34px;height:34px}
+.brand .bn{font-weight:800;font-size:19px;letter-spacing:-.02em;line-height:1.1;white-space:nowrap}
+.brand .bt{font-size:11.5px;color:var(--muted);letter-spacing:-.01em;white-space:nowrap}
+.dnav{display:flex;align-items:center;gap:4px;margin-left:auto}
+.dnav a{padding:9px 13px;border-radius:999px;font-size:14.5px;font-weight:600;color:#33475F;white-space:nowrap}
+.dnav a:hover{background:#EEF3F9}
+.dnav a.active{color:var(--navy);background:#EAF1FA}
+.dnav a.cta{background:var(--navy);color:#fff;padding:10px 16px;margin-left:6px}
+.dnav a.cta:hover{background:var(--navy-2)}
+.dnav a.cta.active{background:var(--teal-2)}
+.mobile-only{display:none !important}
+.topbar .mobile-cta{display:none}
+.topbar .top-install{flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;border:1px solid rgba(11,36,71,.22);background:#fff;color:var(--navy);font-weight:800;font-size:13px;padding:9px 13px;border-radius:999px;cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent;line-height:1.1}
+.topbar .top-install:hover{background:#EEF3F9}
+.topbar .top-install:active{transform:scale(.96)}
+.topbar .top-install:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+
+/* views */
+.view{display:none}
+.view.active{display:block}
+main{padding-bottom:40px}
+
+/* hero */
+.hero{background:radial-gradient(1000px 480px at 85% -10%,rgba(14,159,142,.18),transparent 60%),linear-gradient(160deg,#0B2447 0%,#102F58 55%,#123E6C 100%);color:#EAF2FC;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-120px;bottom:-160px;width:420px;height:420px;border-radius:50%;border:1px solid rgba(255,255,255,.08);box-shadow:0 0 0 60px rgba(255,255,255,.025),0 0 0 120px rgba(255,255,255,.018);pointer-events:none}
+.hero-in{display:grid;grid-template-columns:1.12fr .88fr;gap:36px;align-items:center;padding-top:56px;padding-bottom:60px;position:relative;z-index:1}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;letter-spacing:.01em;color:#B7F1E8;background:rgba(14,159,142,.2);border:1px solid rgba(62,211,190,.35);padding:5px 12px;border-radius:999px}
+.eyebrow i{width:6px;height:6px;border-radius:50%;background:#3ED3BE;display:inline-block}
+.hero h1{font-size:42px;line-height:1.22;letter-spacing:-.035em;margin:16px 0 14px;font-weight:800;color:#fff}
+.hero h1 em{font-style:normal;color:#6FE3D1}
+.hero .lead{font-size:16.5px;line-height:1.65;color:#C4D4E8;margin:0 0 24px;max-width:600px;letter-spacing:-.01em}
+.cta-row{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;font-weight:700;font-size:15.5px;padding:14px 22px;border-radius:14px;letter-spacing:-.01em;transition:transform .12s ease,background .15s ease;line-height:1.2;text-align:center}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--teal);color:#fff;box-shadow:0 8px 20px rgba(14,159,142,.32)}
+.btn-primary:hover{background:var(--teal-2)}
+.btn-ghost{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.28)}
+.btn-ghost:hover{background:rgba(255,255,255,.18)}
+.btn-line{background:#fff;color:var(--navy);border:1px solid var(--line)}
+.btn-line:hover{background:#F3F7FC}
+.btn-navy{background:var(--navy);color:#fff}
+.btn-navy:hover{background:var(--navy-2)}
+.btn-sm{padding:10px 16px;font-size:14px;border-radius:11px}
+.btn[disabled]{opacity:.45;cursor:not-allowed;box-shadow:none}
+.hero-trust{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:22px;font-size:13px;color:#A9BDD6}
+.hero-trust span{display:inline-flex;align-items:center;gap:6px}
+.hero-trust svg{width:15px;height:15px;flex:0 0 auto}
+
+/* hero card */
+.hcard{background:rgba(255,255,255,.97);color:var(--ink);border-radius:22px;padding:20px 20px 16px;box-shadow:0 24px 60px rgba(3,15,35,.38);border:1px solid rgba(255,255,255,.6);max-width:400px;margin-left:auto;width:100%}
+.hc-top{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--muted);font-weight:600}
+.tag-demo{font-size:11px;font-weight:800;letter-spacing:.04em;color:var(--gold-ink);background:var(--gold-soft);border-radius:999px;padding:3px 9px}
+.hc-body{display:flex;align-items:center;gap:18px;margin:14px 0 12px}
+.donut{width:118px;height:118px;border-radius:50%;position:relative;flex:0 0 auto;background:conic-gradient(var(--teal) calc(var(--p,72) * 1%), #E5EDF5 0)}
+.donut::after{content:"";position:absolute;inset:11px;background:#fff;border-radius:50%;box-shadow:inset 0 0 0 1px #EEF3F9}
+.donut .dn{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:1;line-height:1}
+.donut .dn b{font-size:31px;font-weight:800;letter-spacing:-.04em;color:var(--navy)}
+.donut .dn small{font-size:11px;color:var(--muted);margin-top:3px;font-weight:600}
+.hc-grade{font-size:15.5px;font-weight:800;color:var(--navy);letter-spacing:-.01em}
+.hc-grade span{display:inline-block;font-size:11.5px;font-weight:700;color:var(--teal-ink);background:var(--teal-soft);padding:2px 8px;border-radius:999px;margin-left:6px;vertical-align:1px}
+.hc-sub{font-size:12.5px;color:var(--muted);margin:4px 0 0}
+.hc-bars{display:grid;gap:8px;margin-top:14px}
+.hc-bar{display:grid;grid-template-columns:82px 1fr 34px;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
+.hc-bar .tr{height:7px;border-radius:99px;background:#E8EEF6;overflow:hidden}
+.hc-bar .tr i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#0E9F8E,#3BB9A8)}
+.hc-bar b{font-size:11.5px;color:#33475F;text-align:right}
+.hc-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.hc-chips span{font-size:11.5px;font-weight:600;color:#2A4768;background:#EEF4FB;border-radius:8px;padding:4px 8px;white-space:nowrap}
+
+/* sections */
+.section{padding-top:58px;padding-bottom:8px}
+.sec-head{max-width:720px;margin-bottom:26px}
+.kicker{font-size:12.5px;font-weight:800;letter-spacing:.06em;color:var(--teal-2);text-transform:uppercase}
+.sec-head h2{font-size:30px;line-height:1.3;letter-spacing:-.03em;margin:8px 0 8px;font-weight:800;color:var(--navy)}
+.sec-head p{margin:0;color:var(--muted);font-size:15.5px;line-height:1.65}
+.grid{display:grid;gap:14px}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:var(--shadow-sm)}
+.fact{display:flex;flex-direction:column;gap:8px;position:relative}
+.fact .no{font-size:12px;font-weight:800;color:var(--teal-2);letter-spacing:.04em}
+.fact h3{font-size:17px;line-height:1.4;margin:0;letter-spacing:-.02em;font-weight:800;color:var(--navy)}
+.fact p{margin:0;font-size:14px;color:var(--muted);line-height:1.6}
+.fact .src{font-size:11.5px;color:#7A8AA0;margin-top:auto;padding-top:4px}
+.fact .big{font-size:23px;font-weight:800;color:var(--navy);letter-spacing:-.03em;line-height:1.2}
+.fact .big small{font-size:12.5px;font-weight:600;color:var(--muted);margin-left:4px;letter-spacing:-.01em}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;counter-reset:s}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;position:relative;box-shadow:var(--shadow-sm)}
+.step .sn{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:10px;background:var(--navy);color:#fff;font-weight:800;font-size:14px}
+.step h3{font-size:18px;margin:12px 0 4px;letter-spacing:-.02em;color:var(--navy)}
+.step .price{font-size:13.5px;font-weight:800;color:var(--teal-2)}
+.step p{font-size:13.5px;color:var(--muted);margin:6px 0 0;line-height:1.6}
+.step .go{display:inline-block;margin-top:12px;font-size:13.5px;font-weight:700;color:var(--navy);border-bottom:1px solid var(--navy)}
+
+.checks{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}
+.check{display:flex;gap:9px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 13px;font-size:13.5px;font-weight:600;color:#243A54;line-height:1.45}
+.check svg{flex:0 0 auto;width:17px;height:17px;margin-top:1px;color:var(--teal)}
+.check small{display:block;font-weight:500;color:var(--muted);font-size:12px;margin-top:2px}
+
+/* dark band */
+.band{background:linear-gradient(135deg,#0B2447,#123561);color:#E6EEF9;border-radius:22px;padding:28px 26px;display:grid;grid-template-columns:1.2fr auto;gap:18px;align-items:center;box-shadow:var(--shadow);margin-top:22px}
+.band h3{margin:0 0 4px;font-size:21px;letter-spacing:-.025em;color:#fff}
+.band p{margin:0;font-size:14px;color:#B9CBE1;line-height:1.6}
+
+/* faq */
+.faq{display:grid;gap:10px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 18px;box-shadow:var(--shadow-sm)}
+.faq summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;padding:16px 0;font-weight:700;font-size:15.5px;letter-spacing:-.015em;color:var(--navy);min-height:52px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .q{flex:0 0 auto;font-weight:800;color:var(--teal-2);font-size:14px}
+.faq summary .chev{margin-left:auto;flex:0 0 auto;transition:transform .18s ease;color:#8496AB}
+.faq details[open] summary .chev{transform:rotate(180deg)}
+.faq .a{padding:0 0 16px 26px;font-size:14px;color:#3C4E64;line-height:1.7}
+.faq .a p{margin:0 0 6px}
+.faq .a .law{font-size:12px;color:#7889A0}
+
+/* legal links */
+.legal{background:#EDF2F8;border-top:1px solid var(--line);margin-top:56px;padding:26px 0 8px}
+.legal h4{font-size:13px;font-weight:800;color:var(--navy);margin:0 0 8px;letter-spacing:.01em}
+.legal ul{margin:0;padding-left:18px;display:grid;gap:4px;font-size:12.5px;color:var(--muted);line-height:1.6}
+.legal a{color:var(--navy-3);text-decoration:underline;text-underline-offset:2px;word-break:break-all}
+.legal .fine{margin:12px 0 0;font-size:12px;color:#6C7E93;line-height:1.65}
+
+/* page header (sub views) */
+.phead{background:linear-gradient(160deg,#0B2447,#123A66);color:#EAF2FC;padding:34px 0 30px}
+.phead .kicker{color:#6FE3D1}
+.phead h1{font-size:30px;line-height:1.3;letter-spacing:-.03em;margin:6px 0 8px;font-weight:800;color:#fff}
+.phead p{margin:0;color:#BDCDE1;font-size:14.5px;line-height:1.65;max-width:720px}
+.phead .pillrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.phead .pillrow span{font-size:12px;font-weight:600;color:#CFE0F3;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);padding:4px 10px;border-radius:999px}
+
+/* diagnose */
+.diag-shell{max-width:760px;margin:0 auto;padding-top:26px;padding-bottom:10px}
+.diag-top{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted);font-weight:600;margin-bottom:8px}
+.prog{height:8px;background:#E3EBF4;border-radius:99px;overflow:hidden;margin-bottom:18px}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#0E9F8E,#2FB6A6);border-radius:99px;transition:width .25s ease}
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px 22px;box-shadow:var(--shadow)}
+.qmeta{font-size:12.5px;font-weight:800;color:var(--teal-2);letter-spacing:.02em}
+.qcard h2{font-size:23px;line-height:1.38;letter-spacing:-.025em;margin:8px 0 6px;color:var(--navy);font-weight:800}
+.qhelp{font-size:13.5px;color:var(--muted);margin:0 0 16px;line-height:1.6}
+.opts{display:grid;gap:9px}
+.opt{display:flex;align-items:flex-start;gap:11px;width:100%;text-align:left;background:#F8FAFD;border:1.5px solid #DEE7F1;border-radius:14px;padding:14px 15px;cursor:pointer;font-size:15px;font-weight:600;color:#1D334D;line-height:1.45;transition:border-color .12s,background .12s}
+.opt:hover{border-color:#9FC5E8;background:#F2F7FD}
+.opt .dot{flex:0 0 auto;width:20px;height:20px;border-radius:50%;border:2px solid #B3C3D6;margin-top:1px;background:#fff;position:relative}
+.opt[aria-checked="true"]{border-color:var(--teal);background:var(--teal-soft);color:#083F38}
+.opt[aria-checked="true"] .dot{border-color:var(--teal)}
+.opt[aria-checked="true"] .dot::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--teal)}
+.opt .otext{min-width:0}
+.opt small{display:block;font-size:12.5px;font-weight:500;color:var(--muted);margin-top:2px}
+.qnav{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+.qnav .btn{flex:1}
+.qnav .btn-line{flex:0 0 auto;min-width:96px}
+.qnote{font-size:12px;color:#75869B;margin:12px 2px 0;line-height:1.6}
+
+/* result */
+#result{scroll-margin-top:80px}
+.result{display:grid;gap:14px}
+.res-hero{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:var(--shadow)}
+.res-hero h2{font-size:23px;margin:0 0 4px;letter-spacing:-.025em;color:var(--navy)}
+.res-hero p{margin:0;color:var(--muted);font-size:14px;line-height:1.6}
+.res-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.res-tags span{font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;background:#EEF4FB;color:#2A4768}
+.res-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow-sm)}
+.res-card h3{font-size:16.5px;margin:0 0 12px;letter-spacing:-.02em;color:var(--navy)}
+.dom{display:grid;gap:11px}
+.dom-row{display:grid;grid-template-columns:110px 1fr 44px;align-items:center;gap:10px;font-size:13px;color:#33475F}
+.dom-row .tr{height:9px;border-radius:99px;background:#E8EEF6;overflow:hidden}
+.dom-row .tr i{display:block;height:100%;border-radius:99px;background:var(--navy-3)}
+.dom-row.warn .tr i{background:#D9A33C}
+.dom-row.bad .tr i{background:#D4665E}
+.dom-row b{text-align:right;font-size:12.5px}
+.gaplist{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.gap{display:flex;gap:12px;align-items:flex-start;padding:12px 13px;border-radius:12px;background:#F8FAFD;border:1px solid #E3EAF3}
+.gap .st{flex:0 0 auto;font-size:12px;font-weight:800;border-radius:8px;padding:3px 8px;margin-top:1px}
+.gap.hi .st{background:#FBE7E4;color:#A33D2F}
+.gap.mid .st{background:#FBF1DC;color:#866014}
+.gap .gt{font-size:14px;font-weight:700;color:#1E334C;line-height:1.4}
+.gap .gf{font-size:12.5px;color:var(--muted);margin-top:2px;line-height:1.55}
+.recbox{background:linear-gradient(150deg,#0B2447,#14406E);color:#E9F1FB;border-radius:18px;padding:22px;box-shadow:var(--shadow)}
+.recbox .rk{font-size:12px;font-weight:800;letter-spacing:.05em;color:#6FE3D1}
+.recbox h3{font-size:21px;margin:6px 0 4px;color:#fff;letter-spacing:-.025em}
+.recbox .rp{font-size:14px;color:#BFD2E8;margin:0 0 12px}
+.recbox ul{margin:0;padding-left:18px;font-size:13.5px;color:#D6E3F2;line-height:1.7}
+.recbox .rprice{display:inline-block;margin-top:12px;font-size:13.5px;font-weight:700;color:#0B2447;background:#8FE9DA;border-radius:10px;padding:6px 12px}
+.res-actions{display:flex;gap:10px;flex-wrap:wrap}
+.res-actions .btn{flex:1 1 180px}
+.mini{font-size:12px;color:#75869B;line-height:1.6;margin:2px 2px 0}
+
+/* packages */
+.pk-card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow-sm);position:relative}
+.pk-card.featured{border:2px solid var(--navy);box-shadow:0 16px 40px rgba(11,36,71,.12)}
+.pk-card .badge{position:absolute;top:-11px;left:20px;font-size:11.5px;font-weight:800;padding:3px 10px;border-radius:999px;background:var(--navy);color:#fff;letter-spacing:.02em}
+.pk-no{font-size:12.5px;font-weight:800;color:var(--teal-2);letter-spacing:.03em}
+.pk-card h3{font-size:21px;margin:6px 0 2px;letter-spacing:-.025em;color:var(--navy)}
+.pk-price{font-size:24px;font-weight:800;letter-spacing:-.03em;color:var(--navy);line-height:1.25;margin:6px 0 2px}
+.pk-price small{font-size:12.5px;font-weight:600;color:var(--muted);letter-spacing:-.01em}
+.pk-for{font-size:13px;color:var(--muted);margin:2px 0 12px}
+.pk-card ul{margin:0 0 16px;padding:0;list-style:none;display:grid;gap:7px}
+.pk-card li{display:flex;gap:8px;font-size:13.5px;color:#2B4058;line-height:1.5}
+.pk-card li svg{flex:0 0 auto;width:16px;height:16px;color:var(--teal);margin-top:2px}
+.pk-card .btn{margin-top:auto}
+.tierlist{display:grid;gap:5px;font-size:12.5px;color:var(--muted);border-top:1px dashed var(--line);padding-top:10px;margin-bottom:14px}
+.tierlist b{color:#2B4058}
+
+.table-wrap{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow-sm)}
+table.cmp{width:100%;border-collapse:collapse;font-size:13.5px}
+.cmp th,.cmp td{padding:12px 14px;border-bottom:1px solid #EDF1F6;text-align:center;vertical-align:middle}
+.cmp th:first-child,.cmp td:first-child{text-align:left;font-weight:700;color:#1E334C}
+.cmp thead th{background:#F3F7FC;color:var(--navy);font-size:13px;font-weight:800}
+.cmp tbody tr:last-child td{border-bottom:0}
+.cmp .yes{color:var(--teal-2);font-weight:800}
+.cmp .no{color:#A9B6C6}
+.cmp .part{color:#8A6716;font-weight:700;font-size:12.5px}
+
+.proc{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.proc .pc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 14px;box-shadow:var(--shadow-sm)}
+.proc .pn{font-size:11.5px;font-weight:800;color:var(--teal-2)}
+.proc h4{font-size:14.5px;margin:4px 0 2px;color:var(--navy);letter-spacing:-.02em}
+.proc p{font-size:12px;color:var(--muted);margin:0;line-height:1.5}
+
+/* apply form */
+.form-wrap{max-width:780px;margin:0 auto}
+.form{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px 22px;box-shadow:var(--shadow)}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{display:grid;gap:6px;margin-bottom:14px}
+.field label{font-size:13px;font-weight:700;color:#263C55}
+.field label .req{color:#C0473B;margin-left:2px}
+.field input,.field select,.field textarea{width:100%;font:inherit;font-size:15px;color:var(--ink);background:#F8FAFD;border:1.5px solid #DCE5EF;border-radius:12px;padding:12px 13px;outline:none;transition:border-color .12s,box-shadow .12s;-webkit-appearance:none;appearance:none}
+.field select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23566579' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center;background-size:11px;padding-right:34px}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--teal);box-shadow:0 0 0 3px rgba(14,159,142,.14);background:#fff}
+.field textarea{min-height:96px;resize:vertical;line-height:1.6}
+.field .hint{font-size:12px;color:#75869B;margin:0;line-height:1.55}
+.field.err input,.field.err select{border-color:#D4665E;box-shadow:0 0 0 3px rgba(212,102,94,.12)}
+.consent{display:flex;gap:10px;align-items:flex-start;background:#F3F7FC;border:1px solid #E1E9F2;border-radius:12px;padding:13px 14px;font-size:13px;color:#34506B;line-height:1.55;margin:4px 0 16px}
+.consent input{flex:0 0 auto;width:19px;height:19px;margin-top:1px;accent-color:var(--teal)}
+.form .btn{width:100%}
+.form-msg{font-size:13px;color:#A33D2F;background:#FBEAE7;border-radius:10px;padding:10px 12px;margin:0 0 12px;display:none}
+.done{display:none;scroll-margin-top:76px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px 22px;box-shadow:var(--shadow);text-align:center}
+.done .ok{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;background:var(--teal-soft);color:var(--teal-2);margin-bottom:8px}
+.done h2{font-size:22px;margin:0 0 6px;color:var(--navy);letter-spacing:-.025em}
+.done p{margin:0 auto 14px;font-size:14px;color:var(--muted);max-width:520px;line-height:1.65}
+.done dl{text-align:left;display:grid;grid-template-columns:96px 1fr;gap:6px 10px;font-size:13.5px;background:#F7FAFD;border:1px solid #E4EBF4;border-radius:14px;padding:14px 16px;margin:0 0 16px}
+.done dt{color:var(--muted);font-weight:600}
+.done dd{margin:0;color:#1E334C;font-weight:600;word-break:break-all}
+.demo-box{font-size:12.5px;color:#6B4F13;background:var(--gold-soft);border-radius:12px;padding:11px 13px;line-height:1.6;margin-top:14px;text-align:left}
+
+/* footer */
+footer.site{background:#081C38;color:#9CB2CC;padding:28px 0 calc(28px + env(safe-area-inset-bottom,0));margin-top:56px}
+footer.site .fw{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+footer.site .fb{display:flex;gap:12px;align-items:center;color:#fff;font-weight:800;font-size:16px;margin-bottom:8px}
+footer.site p{font-size:12px;line-height:1.7;margin:0 0 6px;color:#8EA5C0}
+footer.site a{color:#C7D8EC;text-decoration:underline;text-underline-offset:2px}
+
+/* mobile tab bar */
+.tabbar{display:none}
+
+@media (max-width:960px){
+  .hero-in{grid-template-columns:1fr;gap:28px;padding-top:40px;padding-bottom:44px}
+  .hcard{margin:0 auto}
+  .g4{grid-template-columns:repeat(2,1fr)}
+  .checks{grid-template-columns:repeat(2,1fr)}
+  .proc{grid-template-columns:repeat(3,1fr)}
+  .band{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .wrap{padding:0 16px}
+  .dnav{display:none}
+  .topbar-in{height:56px;padding:0 16px}
+  .brand .bt{display:none}
+  .brand .bn{font-size:18px}
+  .topbar .mobile-cta{display:inline-flex !important;margin-left:auto}
+  .topbar .top-install{margin-left:8px;padding:8px 10px;font-size:12px}
+  .topbar .top-install .ti-txt{display:none}
+  .mobile-only{display:inline-flex !important}
+  main{padding-bottom:calc(76px + env(safe-area-inset-bottom,0))}
+  .hero h1{font-size:31px;line-height:1.26}
+  .hero .lead{font-size:15px}
+  .cta-row .btn{flex:1 1 100%}
+  .sec-head h2{font-size:24px}
+  .section{padding-top:42px;padding-bottom:4px}
+  .g3{grid-template-columns:1fr}
+  .g2{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .checks{grid-template-columns:1fr 1fr;gap:8px}
+  .check{padding:11px 11px;font-size:12.5px}
+  .proc{grid-template-columns:1fr 1fr}
+  .phead{padding:26px 0 24px}
+  .phead h1{font-size:24px}
+  .qcard{padding:20px 16px;border-radius:18px}
+  .qcard h2{font-size:20px}
+  .qnav{flex-direction:column-reverse}
+  .qnav .btn{width:100%}
+  .res-hero{grid-template-columns:1fr;justify-items:center;text-align:center;gap:14px}
+  .res-tags{justify-content:center}
+  .dom-row{grid-template-columns:92px 1fr 40px;font-size:12.5px}
+  .frow{grid-template-columns:1fr}
+  .form{padding:20px 16px}
+  .done dl{grid-template-columns:80px 1fr}
+  .band{padding:22px 18px}
+  .band .btn{width:100%}
+  .pk-price{font-size:22px}
+
+  /* compare table → cards */
+  .cmp thead{display:none}
+  .cmp,.cmp tbody,.cmp tr,.cmp td{display:block;width:100%}
+  .cmp tr{padding:13px 15px;border-bottom:1px solid #EDF1F6}
+  .cmp tbody tr:last-child{border-bottom:0}
+  .cmp td{padding:3px 0;border:0;text-align:left;display:flex;align-items:baseline;gap:6px}
+  .cmp td::before{content:attr(data-label);flex:0 0 88px;font-weight:700;color:var(--muted);font-size:12px;white-space:nowrap}
+  .cmp td:first-child{display:block;font-weight:800;font-size:15px;color:var(--navy);margin-bottom:3px}
+  .cmp td:first-child::before{display:none}
+  .cmp td.yes,.cmp td.no,.cmp td.part{display:flex}
+
+  .tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(255,255,255,.97);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0)}
+  .tabbar a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:64px;font-size:11px;font-weight:700;color:#7A8AA0;letter-spacing:-.01em}
+  .tabbar a svg{width:22px;height:22px}
+  .tabbar a.active{color:var(--navy)}
+  .tabbar a[data-view="diagnose"]{position:relative}
+  .tabbar a[data-view="diagnose"] .tbd{position:absolute;top:6px;left:50%;margin-left:10px;font-size:9px;font-weight:800;color:#fff;background:var(--teal);border-radius:99px;padding:1px 5px}
+  footer.site{margin-top:36px}
+}
+@media (max-width:380px){
+  .checks{grid-template-columns:1fr}
+  .hc-chips span{font-size:11px}
+  .hero h1{font-size:28px}
+}
+</style>
+</head>
+<body>
+
+<div class="demo-strip"><span class="dot"></span><b>무료 체험판 · DEMO</b> — 모든 의원명·수치·진단 결과는 <b>예시 데이터</b>이며, 실제 상담·전송·결제가 일어나지 않습니다.</div>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="#home" data-view="home" aria-label="원격진료세팅 홈">
+      <svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#0B2447"/><path d="M14 7.5h6V14h6.5v6H20v6.5h-6V20H7.5v-6H14z" fill="#fff"/><circle cx="25" cy="9.5" r="3.6" fill="#0E9F8E"/></svg>
+      <span><span class="bn">원격진료세팅</span><br><span class="bt">의원 비대면진료 세팅 파트너</span></span>
+    </a>
+    <nav class="dnav" aria-label="주요 메뉴">
+      <a href="#home" data-view="home">서비스 소개</a>
+      <a href="#diagnose" data-view="diagnose">무료 진단</a>
+      <a href="#packages" data-view="packages">패키지</a>
+      <a href="#faq">FAQ</a>
+      <a href="#apply" data-view="apply" class="cta">상담 신청</a>
+    </nav>
+    <a class="btn btn-navy btn-sm mobile-cta mobile-only" href="#diagnose" data-view="diagnose">무료 진단</a>
+    <button class="top-install" id="topInstall" type="button" aria-label="앱 설치 안내 열기">📲<span class="ti-txt"> 앱 설치</span></button>
+  </div>
+</header>
+
+<main>
+
+<!-- ===================== VIEW: HOME ===================== -->
+<section class="view active" id="view-home" aria-label="서비스 소개">
+
+  <div class="hero">
+    <div class="wrap hero-in">
+      <div>
+        <span class="eyebrow"><i></i>2026.12.24 시행 · 개정 의료법 제34조의2~9</span>
+        <h1>비대면진료 제도화,<br>우리 의원은 <em>준비</em>되셨습니까?</h1>
+        <p class="lead"><b>원격진료세팅</b> — 2026년 12월 24일부터 비대면진료가 법 안에서 운영됩니다. 접수·문진·동의·예약·화상 안내·홈페이지까지, 의원이 직접 운영하는 비대면진료를 규제에 맞게 한 번에 세팅해 드립니다.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#diagnose" data-view="diagnose">3분 무료 준비도 진단 <span aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="#packages" data-view="packages">패키지·가격 보기</a>
+        </div>
+        <div class="hero-trust">
+          <span><svg viewBox="0 0 20 20" fill="none" stroke="#3ED3BE" stroke-width="1.8"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg>의료광고 규제 체크리스트 반영</span>
+          <span><svg viewBox="0 0 20 20" fill="none" stroke="#3ED3BE" stroke-width="1.8"><path d="M10 3l6 3v4c0 4-2.6 6.3-6 7-3.4-.7-6-3-6-7V6z" stroke-linejoin="round"/></svg>진단·처방은 의사가 합니다</span>
+          <span><svg viewBox="0 0 20 20" fill="none" stroke="#3ED3BE" stroke-width="1.8"><path d="M3 10h14M10 3v14" stroke-linecap="round"/></svg>포항·경주 방문 세팅 (예시)</span>
+        </div>
+      </div>
+
+      <div class="hcard" aria-label="준비도 진단 결과 예시 카드">
+        <div class="hc-top"><span>비대면진료 준비도 진단 · 결과 예시</span><span class="tag-demo">DEMO</span></div>
+        <div class="hc-body">
+          <div class="donut" style="--p:72"><div class="dn"><b>72</b><small>/ 100</small></div></div>
+          <div>
+            <div class="hc-grade">B · 보완 세팅형 <span>예시</span></div>
+            <p class="hc-sub">기본기는 있지만 동의·보안·장비에서<br>세 가지 빈틈이 보입니다.</p>
+          </div>
+        </div>
+        <div class="hc-bars">
+          <div class="hc-bar"><span>적격·진료과</span><div class="tr"><i style="width:90%"></i></div><b>90</b></div>
+          <div class="hc-bar"><span>접수·예약</span><div class="tr"><i style="width:75%"></i></div><b>75</b></div>
+          <div class="hc-bar"><span>동의·개인정보</span><div class="tr"><i style="width:55%"></i></div><b>55</b></div>
+        </div>
+        <div class="hc-chips">
+          <span>6개월 내 대면 이력 → 제한 없음</span>
+          <span>초진 → 같은 시·도 · 7일</span>
+          <span>반기 30% 한도</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 왜 지금 -->
+  <div class="wrap section" id="why">
+    <div class="sec-head">
+      <div class="kicker">WHY NOW</div>
+      <h2>제도가 바뀐 만큼, 의원의 준비 항목도 바뀝니다</h2>
+      <p>2026-12-24 시행 개정 의료법과 시행규칙(보건복지부령 제1221호)의 핵심 요건을 세팅 항목으로 풀었습니다. (모두 시행 중 법령 기준, 아래 근거 링크 참조)</p>
+    </div>
+    <div class="grid g3">
+      <div class="card fact">
+        <span class="no">01 재진</span>
+        <div class="big">6개월 내 <small>같은 증상 대면 이력</small></div>
+        <h3>재진은 지역·처방일수 제한 없음</h3>
+        <p>해당 의원에서 최근 6개월 내 같은 증상으로 대면진료를 받은 환자는 주소지와 관계없이 비대면진료를 받을 수 있습니다.</p>
+        <span class="src">의료법 제34조의2②1호 · 시행규칙 제31조의2①</span>
+      </div>
+      <div class="card fact">
+        <span class="no">02 초진</span>
+        <div class="big">같은 시·도 <small>· 처방 7일 원칙</small></div>
+        <h3>초진은 지역과 처방일수가 제한됩니다</h3>
+        <p>환자 주민등록 주소지·실거주지와 같은 시·도의 의원급만. 처방은 7일 이내 원칙, 요건을 갖추면 환자별 연 1회 30일 이내 예외.</p>
+        <span class="src">의료법 제34조의2②2호 · 시행규칙 제31조의2② · 제31조의3</span>
+      </div>
+      <div class="card fact">
+        <span class="no">03 화상</span>
+        <div class="big">6개 분야 <small>화상진료 의무</small></div>
+        <h3>시각 정보가 필수인 질환은 화상으로</h3>
+        <p>13세 미만 환자 질환, 피부·안·이비인후·외상·정신질환 등은 실시간 양방향 화상통신으로 진료해야 합니다.</p>
+        <span class="src">의료법 제34조의3⑤ · 시행규칙 제31조의11</span>
+      </div>
+      <div class="card fact">
+        <span class="no">04 한도</span>
+        <div class="big">반기 30% <small>이내</small></div>
+        <h3>전체 진료의 30%를 넘을 수 없습니다</h3>
+        <p>해당 반기 전체 진료 건수 대비 비대면진료 건수로 산정합니다. 평일 20시~오전 7시, 토요일 18시 이후, 공휴일은 산정에서 제외됩니다.</p>
+        <span class="src">의료법 제34조의3① · 시행규칙 제31조의7</span>
+      </div>
+      <div class="card fact">
+        <span class="no">05 동의·기록</span>
+        <div class="big">설명 → 동의 <small>→ 진료 → 기록</small></div>
+        <h3>동의와 기록 의무가 법에 담겼습니다</h3>
+        <p>진료 전 비대면진료의 한계·환자 의무를 설명하고 동의를 받아야 하며, 시작·종료 시각, 진료 방법, 본인확인 결과 등을 진료기록부에 남겨야 합니다.</p>
+        <span class="src">의료법 제34조의3③ · 시행규칙 제31조의5⑧</span>
+      </div>
+      <div class="card fact">
+        <span class="no">06 일정</span>
+        <div class="big">6개월 <small>계도기간 · 12/24 시행</small></div>
+        <h3>제도는 이미 시작됐습니다</h3>
+        <p>시행 초기 6개월 계도기간이 운영됩니다. 중개매체 신고·인증제(의료법 제34조의8)도 시행 중이며, 시행 당시 운영 중인 중개매체는 2026-12-24부터 3개월 이내 신고해야 합니다.</p>
+        <span class="src">복지부 보도자료(2026-12-21) · 의료법 부칙 제2조</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3단계 -->
+  <div class="wrap section" id="how">
+    <div class="sec-head">
+      <div class="kicker">3-STEP SERVICE</div>
+      <h2>진단 3분 → 세팅 2~4주 → 운영은 월 단위로</h2>
+      <p>의원의 상황에 맞는 단계부터 시작합니다. 첫 진단은 무료이고, 견적은 진단 결과를 보고 드립니다. (가격은 모두 가안)</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <span class="sn">01</span>
+        <h3>진단 · 로드맵</h3>
+        <div class="price">무료 <span style="color:var(--muted);font-weight:600">(가안)</span></div>
+        <p>10문항 준비도 진단 → 점수·등급·부족 항목 → 맞춤 패키지 제안. 1:1 상담 30분과 90일 실행 로드맵, 규제 체크리스트를 드립니다.</p>
+        <a class="go" href="#diagnose" data-view="diagnose">지금 무료 진단 →</a>
+      </div>
+      <div class="step">
+        <span class="sn">02</span>
+        <h3>세팅 패키지</h3>
+        <div class="price">100~300만 원 <span style="color:var(--muted);font-weight:600">(가안)</span></div>
+        <p>홈페이지·온라인 예약·비대면 문진표·화상진료 링크·설명·동의서 양식·요금표·의료광고 문안 점검·AI 검색 노출·숏폼까지 한 번에.</p>
+        <a class="go" href="#packages" data-view="packages">구성 보기 →</a>
+      </div>
+      <div class="step">
+        <span class="sn">03</span>
+        <h3>월 운영대행</h3>
+        <div class="price">월 20~50만 원 <span style="color:var(--muted);font-weight:600">(가안)</span></div>
+        <p>문진표·동의서 개정 반영, 예약·접수 운영 점검, 콘텐츠 게시, 월간 리포트. 의원이 직접 운영할 수 있게 교육·매뉴얼도 함께 드립니다.</p>
+        <a class="go" href="#packages" data-view="packages">패키지 비교 →</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 세팅 목록 -->
+  <div class="wrap section" id="scope">
+    <div class="sec-head">
+      <div class="kicker">WHAT WE SET UP</div>
+      <h2>의원에 필요한 '비대면진료 운영의 뼈대'를 전부</h2>
+      <p>진료 행위 자체는 의사가 합니다. 저희는 그 진료가 법과 규정에 맞게 이뤄지도록 접수·안내·기록·홍보의 틀을 만듭니다.</p>
+    </div>
+    <div class="checks">
+      <div class="check"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg><span>홈페이지·랜딩<small>의원 정보·진료시간·비대면 안내</small></span></div>
+      <div class="check"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg><span>온라인 예약·접수<small>시간대·대면/비대면 구분</small></span></div>
+      <div class="check"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg><span>비대면 문진표<small>의사 확인용, 자동 진단 없음</small></span></div>
+      <div class="check"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg><span>화상진료 링크<small>실시간 양방향 영상·대기실</small></span></div>
+      <div class="check"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg><span>설명·동의서 양식<small>한계·환자 의무·법정대리인</small></span></div>
+      <div class="check"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg><span>요금·비급여 안내<small>월 2회 급여 기준 포함</small></span></div>
+      <div class="check"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg><span>의료광고 문안 점검<small>금지 표현 제거·사전심의 안내</small></span></div>
+      <div class="check"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg><span>AI 검색·지도 노출<small>네이버 플레이스·검색 기본 정보</small></span></div>
+      <div class="check"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg><span>숏폼·블로그 콘텐츠<small>의료광고 심의 전 문안 기준</small></span></div>
+      <div class="check"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg><span>다국어 안내<small>외국인 환자 안내 페이지·통역 링크</small></span></div>
+      <div class="check"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg><span>운영 점검표<small>본인확인·동의 기록 누락 점검</small></span></div>
+      <div class="check"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg><span>월간 리포트<small>건수·비율·개선 권고</small></span></div>
+    </div>
+
+    <div class="band">
+      <div>
+        <h3>우리 의원은 몇 점일까요?</h3>
+        <p>10문항, 약 3분. 응답은 브라우저 안에서만 계산되며 어디에도 전송되지 않습니다. 결과는 점수·등급·부족 항목·맞춤 패키지로 바로 보여 드립니다.</p>
+      </div>
+      <a class="btn btn-primary" href="#diagnose" data-view="diagnose">무료 진단 시작 →</a>
+    </div>
+  </div>
+
+  <!-- FAQ -->
+  <div class="wrap section" id="faq">
+    <div class="sec-head">
+      <div class="kicker">FAQ</div>
+      <h2>의원장님이 가장 먼저 묻는 것들</h2>
+      <p>아래 답변은 일반적인 안내이며, 개별 의원의 상황에 따른 법률·세무 검토가 필요할 수 있습니다.</p>
+    </div>
+    <div class="faq">
+      <details>
+        <summary><span class="q">Q1</span> 의료광고 규제에 걸리지 않나요?<svg class="chev" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6l5 5 5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <div class="a"><p>의료광고는 의료인 등만 할 수 있고, 치료 효과 보장·치료경험담·비교·과장·인증 표방 같은 표현은 금지됩니다. 신문·인터넷 매체, 비대면진료 중개매체 등은 사전심의 대상이기도 합니다.</p><p>원격진료세팅은 광고 문구를 대신 게시하는 것이 아니라, 의원이 제공한 <b>사실 정보</b>(진료시간, 진료과, 위치, 예약 방법)로 홈페이지를 정리하고 금지 표현이 없는지 점검합니다. 홍보 문안은 의료광고 사전심의를 거친 뒤 <b>의원 명의로</b> 게시합니다.</p><p class="law">근거: 의료법 제56조·제57조, 시행령 제23조</p></div>
+      </details>
+      <details>
+        <summary><span class="q">Q2</span> 진단·처방과 책임은 누구에게 있나요?<svg class="chev" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6l5 5 5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <div class="a"><p>진료·진단·처방·비대면진료 실시 여부의 판단은 모두 의원 소속 의사가 합니다. 비대면진료를 실시한 의료인은 대면진료와 같은 책임을 집니다. 원격진료세팅은 접수·안내·기록·홈페이지 등 운영의 틀만 세팅합니다.</p><p>AI는 문진 내용 정리, 일정 안내 등 행정 보조에만 쓰며, 질환을 추정하거나 처방을 제안하지 않습니다.</p><p class="law">근거: 의료법 제34조의2⑦, 제34조의3</p></div>
+      </details>
+      <details>
+        <summary><span class="q">Q3</span> 환자 개인정보는 어떻게 관리하나요?<svg class="chev" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6l5 5 5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <div class="a"><p>비대면진료 문진에는 민감한 건강정보가 들어갑니다. 개인정보보호법에 따라 최소 수집·동의·목적 외 이용 금지·파기 원칙과 접근통제·암호화·접속기록 등 안전성 확보조치가 필요합니다.</p><p>원격진료세팅은 수집 항목 최소화, 처리방침·동의서 초안, 접근 권한 분리, 보관 기간 설정, 접속기록 보관까지 세팅합니다. 최종 문안은 의원의 개인정보 책임자 확인을 받습니다.</p><p class="law">근거: 개인정보보호법 제29조·제30조, 의료법 제23조</p></div>
+      </details>
+      <details>
+        <summary><span class="q">Q4</span> 사용 중인 전자의무기록(EMR)과 연결되나요?<svg class="chev" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6l5 5 5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <div class="a"><p>시행규칙은 EMR에 처방 가능 의약품·처방일수 위반 시 경고·차단, 전자처방전 작성·등록, 진료 건수·비율 집계 등 기능을 반영하도록 정하고 있습니다. 공공 전자처방전전달시스템은 2028년 1월 개통이 예상되어, 그 전까지는 기존 수단을 활용합니다.</p><p>원격진료세팅이 먼저 EMR 업체와 연계 가능 범위를 확인하고, 미지원 항목은 대체 절차와 체크리스트로 메웁니다.</p><p class="law">근거: 시행규칙 제31조의6, 제31조의12</p></div>
+      </details>
+      <details>
+        <summary><span class="q">Q5</span> 우리 의원도 비대면진료를 할 수 있나요?<svg class="chev" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6l5 5 5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <div class="a"><p>비대면진료는 원칙적으로 의원급 의료기관에서 실시합니다. 병원급은 희귀질환자, 제1형 당뇨병 환자, 수술·시술 후 6개월 이내 경과 관찰이 필요한 환자 등 예외적인 경우에만 가능합니다.</p><p>진단에서 의원 종별·진료과·최근 6개월 재진 비율을 확인해, 비대면진료 적합도와 화상진료 필요 여부를 안내해 드립니다.</p><p class="law">근거: 의료법 제34조의2④, 시행규칙 제31조의4</p></div>
+      </details>
+      <details>
+        <summary><span class="q">Q6</span> 비용은 얼마이고, 어떻게 진행되나요?<svg class="chev" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6l5 5 5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <div class="a"><p>준비도 진단과 1차 상담은 무료입니다. 세팅 패키지는 100~300만 원, 월 운영대행은 20~50만 원 수준의 <b>가안</b>이며, 의원 규모와 범위에 따라 견적서로 확정합니다. 부가세는 별도입니다.</p><p>진단 → 상담·견적 → 세팅(2~4주) → 시운전·직원 교육 → 운영대행 또는 자체 운영 순서입니다.</p></div>
+      </details>
+      <details>
+        <summary><span class="q">Q7</span> 화상 장비가 없어도 되나요?<svg class="chev" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6l5 5 5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <div class="a"><p>화상진료는 실시간 양방향 영상 송수신이 가능하고, 환자 상태나 병변을 식별할 수 있는 해상도·조도·화각이 확보돼야 합니다. PC 또는 태블릿과 카메라·마이크, 안정된 유선망이 기본입니다.</p><p>장비 견적과 설치는 별도 옵션으로 대행해 드립니다.</p><p class="law">근거: 시행규칙 제31조의11②</p></div>
+      </details>
+      <details>
+        <summary><span class="q">Q8</span> 계약 기간과 해지는 어떻게 되나요?<svg class="chev" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6l5 5 5-5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+        <div class="a"><p>월 운영대행은 월 단위 계약을 원칙으로 합니다(3개월 약정 시 할인 가안). 세팅 완료 시에는 의원 직원이 직접 운영할 수 있도록 매뉴얼·교육과 30일 무상 오류 수정을 포함합니다.</p><p>의료광고 심의·약국 연계·EMR 계약 등 의원이 직접 진행해야 하는 부분은 안내와 체크리스트로 지원합니다.</p></div>
+      </details>
+    </div>
+  </div>
+
+  <!-- 법적 근거 -->
+  <div class="legal">
+    <div class="wrap">
+      <h4>법령·출처 (2026-12-25 확인)</h4>
+      <ul>
+        <li>의료법 [시행 2026.12.24.] [법률 제21238호] 제34조의2~9(비대면진료·중개), 제56조·제57조(의료광고), 부칙 제2조(중개매체 신고·인증 경과조치) — <a href="https://www.law.go.kr/LSW/lsRvsDocInfoR.do?chrClsCd=010202&lsiSeq=280431" target="_blank" rel="noopener">law.go.kr</a></li>
+        <li>의료법 시행규칙 [시행 2026.12.24.] [보건복지부령 제1221호] 제31조의2~22(비대면진료 요건·방법·기록, 중개매체 신고) — <a href="https://www.law.go.kr/LSW/lsRvsDocListP.do?chrClsCd=010102&lsId=007863" target="_blank" rel="noopener">law.go.kr</a></li>
+        <li>보건복지부고시 제2026-275호 「비대면진료 실시 및 관리에 관한 고시」(2026.12.24. 시행)</li>
+        <li>보건복지부 보도자료 「병원 가지 않고 집에서… 비대면진료 24일부터 본격 시행」(2026.12.21) — <a href="https://www.korea.kr/news/policyNewsView.do?newsId=148978400" target="_blank" rel="noopener">korea.kr</a></li>
+        <li>연합뉴스 「비대면 진료, 같은 의원에선 월 2회만 건보 적용」(2026.12.20) — <a href="https://www.yna.co.kr/view/AKR20261217185700530" target="_blank" rel="noopener">yna.co.kr</a></li>
+      </ul>
+      <p class="fine">원격진료세팅은 의원이 직접 운영하는 비대면진료의 준비·세팅을 돕는 의원용 B2B 세팅·홍보 도구(컨설팅·대행)로, 환자와 의원을 연결·알선하는 중개 플랫폼이 아니므로 의료법상 중개매체 신고 대상이 아닙니다. 의료행위·진료 판단은 제공하지 않으며, 진료·진단·처방·의약품 판단은 의료인이 합니다. 본 페이지는 의료광고나 특정 의료기관 추천이 아닙니다. 법령 해석과 개별 사안의 적법성은 변호사·개인정보 전문가의 최종 검토가 필요합니다. 가격·기간·점수는 모두 가안·예시입니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== VIEW: DIAGNOSE ===================== -->
+<section class="view" id="view-diagnose" aria-label="비대면진료 준비도 무료 진단">
+  <div class="phead">
+    <div class="wrap">
+      <div class="kicker">FREE CHECKUP · 약 3분</div>
+      <h1>비대면진료 준비도 무료 진단</h1>
+      <p>10문항으로 지금 우리 의원의 준비 상태를 점검합니다. 응답은 브라우저 안에서만 계산되며 어디에도 전송되지 않습니다. (데모)</p>
+      <div class="pillrow"><span>진단 100점 만점</span><span>부족 항목 TOP 3</span><span>맞춤 패키지 제안</span><span>데모 · 미전송</span></div>
+    </div>
+  </div>
+
+  <div class="wrap diag-shell">
+    <!-- quiz -->
+    <div id="quiz">
+      <div class="diag-top"><span id="qStep">1 / 10</span><span id="qDomain">적격</span></div>
+      <div class="prog" aria-hidden="true"><i id="qProg"></i></div>
+      <div class="qcard" id="qCard">
+        <div class="qmeta" id="qMeta">Q1 · 적격</div>
+        <h2 id="qTitle">질문을 불러오는 중…</h2>
+        <p class="qhelp" id="qHelp"></p>
+        <div class="opts" id="qOpts" role="radiogroup" aria-labelledby="qTitle"></div>
+        <div class="qnav">
+          <button type="button" class="btn btn-line" id="qBack">이전</button>
+          <button type="button" class="btn btn-primary" id="qNext" disabled>다음 →</button>
+        </div>
+      </div>
+      <p class="qnote">이 진단은 의원님이 스스로 점검을 돕기 위한 참고 자료이며, 법적 판단이나 의료광고 심의를 대신하지 않습니다. 예시 데이터 기반 데모입니다.</p>
+    </div>
+
+    <!-- result -->
+    <div id="result" class="result" hidden>
+      <div class="res-hero">
+        <div class="donut" id="resDonut" style="--p:0"><div class="dn"><b id="resScore">0</b><small>/ 100</small></div></div>
+        <div>
+          <h2 id="resGrade">진단 결과</h2>
+          <p id="resMsg"></p>
+          <div class="res-tags" id="resTags"></div>
+        </div>
+      </div>
+
+      <div class="res-card">
+        <h3>분야별 점수</h3>
+        <div class="dom" id="resDomains"></div>
+      </div>
+
+      <div class="res-card">
+        <h3>부족 항목 TOP 3 · 지금 할 일</h3>
+        <ul class="gaplist" id="resGaps"></ul>
+      </div>
+
+      <div class="recbox">
+        <div class="rk">RECOMMENDED PACKAGE · 예시 제안</div>
+        <h3 id="recName">맞춤 패키지</h3>
+        <p class="rp" id="recDesc"></p>
+        <ul id="recPoints"></ul>
+        <span class="rprice" id="recPrice"></span>
+      </div>
+
+      <div class="res-actions">
+        <button type="button" class="btn btn-primary" id="resApply">이 결과로 상담 신청 →</button>
+        <button type="button" class="btn btn-line" id="resCopy">결과 요약 복사</button>
+        <button type="button" class="btn btn-line" id="resAgain">다시 진단</button>
+      </div>
+      <p class="mini" id="resExtra"></p>
+      <p class="mini">※ 점수·등급·패키지 추천은 예시 규칙에 따른 참고 결과입니다. 실제 견적과 일정은 1:1 상담에서 확정합니다. (가안)</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== VIEW: PACKAGES ===================== -->
+<section class="view" id="view-packages" aria-label="패키지 3단">
+  <div class="phead">
+    <div class="wrap">
+      <div class="kicker">PACKAGES · 가격 가안</div>
+      <h1>의원 비대면진료 세팅 패키지 3단</h1>
+      <p>① 진단·로드맵 → ② 세팅 → ③ 월 운영대행. 필요한 단계부터 시작하고, 뒤 단계는 앞 단계를 마친 뒤에 결정해도 됩니다.</p>
+      <div class="pillrow"><span>모든 금액 가안 · 부가세 별도</span><span>견적서로 최종 확정</span><span>DEMO</span></div>
+    </div>
+  </div>
+
+  <div class="wrap section" style="padding-top:34px">
+    <div class="grid g3">
+      <!-- 1 -->
+      <div class="pk-card">
+        <div class="pk-no">STEP 01</div>
+        <h3>진단 · 로드맵</h3>
+        <div class="pk-price">무료 <small>(가안)</small></div>
+        <p class="pk-for">어디서부터 시작할지 모르는 의원</p>
+        <ul>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg>10문항 준비도 진단 + 점수·등급</li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg>부족 항목·우선순위 TOP 3</li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg>1:1 상담 30분 (방문 또는 화상)</li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg>규제 체크리스트 (동의·기록·광고·개인정보)</li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg>90일 실행 로드맵·견적서</li>
+        </ul>
+        <div class="tierlist"><span><b>기간</b> 약 1주</span><span><b>산출물</b> 진단 리포트 PDF 1부</span></div>
+        <a class="btn btn-navy" href="#diagnose" data-view="diagnose">무료 진단 시작</a>
+      </div>
+      <!-- 2 -->
+      <div class="pk-card featured">
+        <span class="badge">가장 많이 선택 (예시)</span>
+        <div class="pk-no">STEP 02</div>
+        <h3>세팅 패키지</h3>
+        <div class="pk-price">100~300만 원 <small>(가안)</small></div>
+        <p class="pk-for">제도 요건에 맞춰 운영의 뼈대를 갖추려는 의원</p>
+        <ul>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg>홈페이지·랜딩 (비대면 안내 포함)</li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg>온라인 예약·접수, 비대면 문진표</li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg>화상진료 링크·대기 안내, 장비 연결</li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg>설명·동의서 양식, 요금·비급여 안내</li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg>의료광고 문안 점검·AI 검색 노출</li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg>숏폼·블로그 첫 콘텐츠 세트</li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg>직원 교육 1회 + 운영 매뉴얼</li>
+        </ul>
+        <div class="tierlist">
+          <span><b>라이트</b> 100만 원~ — 홈페이지·예약·문진·동의서·요금표</span>
+          <span><b>스탠다드</b> 180만 원~ — 라이트 + 화상 링크·광고 점검·AI 노출</span>
+          <span><b>프로</b> 300만 원~ — 스탠다드 + 숏폼·다국어·EMR 연계 조율</span>
+        </div>
+        <a class="btn btn-primary" href="#apply" data-view="apply" data-pkg="세팅 패키지">세팅 상담 신청</a>
+      </div>
+      <!-- 3 -->
+      <div class="pk-card">
+        <div class="pk-no">STEP 03</div>
+        <h3>월 운영대행</h3>
+        <div class="pk-price">월 20~50만 원 <small>(가안)</small></div>
+        <p class="pk-for">세팅 후 운영·점검·콘텐츠를 맡기고 싶은 의원</p>
+        <ul>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg>문진표·동의서·요금표 최신 개정 반영</li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg>예약·접수 흐름 월 1회 점검</li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg>콘텐츠 게시 (숏폼·블로그 월 4편)</li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg>운영 점검표·월간 리포트 1부</li>
+          <li><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10.5l4 4 8-9" stroke-linecap="round" stroke-linejoin="round"/></svg>변경 사항 문의 응대 (영업일 기준)</li>
+        </ul>
+        <div class="tierlist">
+          <span><b>라이트</b> 월 20만 원~ — 점검 + 개정 반영 + 리포트</span>
+          <span><b>스탠다드</b> 월 35만 원~ — 라이트 + 콘텐츠 월 4편</span>
+          <span><b>프로</b> 월 50만 원~ — 스탠다드 + 다국어·AI 노출 관리</span>
+        </div>
+        <a class="btn btn-navy" href="#apply" data-view="apply" data-pkg="월 운영대행">운영 상담 신청</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 비교표 -->
+  <div class="wrap section" style="padding-top:30px">
+    <div class="sec-head"><div class="kicker">COMPARE</div><h2>무엇이 포함되나요?</h2></div>
+    <div class="table-wrap">
+      <table class="cmp">
+        <thead><tr><th scope="col">항목</th><th scope="col">① 진단·로드맵</th><th scope="col">② 세팅 패키지</th><th scope="col">③ 월 운영대행</th></tr></thead>
+        <tbody>
+          <tr><td>준비도 진단·10점 항목 점검</td><td data-label="① 진단·로드맵" class="yes">✓ 포함</td><td data-label="② 세팅" class="yes">✓ 포함</td><td data-label="③ 월 운영" class="part">월 1회 점검</td></tr>
+          <tr><td>규제 체크리스트</td><td data-label="① 진단·로드맵" class="yes">✓ 포함</td><td data-label="② 세팅" class="yes">✓ 포함</td><td data-label="③ 월 운영" class="part">개정 반영</td></tr>
+          <tr><td>홈페이지·랜딩</td><td data-label="① 진단·로드맵" class="no">—</td><td data-label="② 세팅" class="yes">✓ 포함</td><td data-label="③ 월 운영" class="part">유지·관리</td></tr>
+          <tr><td>온라인 예약·접수</td><td data-label="① 진단·로드맵" class="no">—</td><td data-label="② 세팅" class="yes">✓ 포함</td><td data-label="③ 월 운영" class="part">점검·개선</td></tr>
+          <tr><td>비대면 문진표</td><td data-label="① 진단·로드맵" class="no">—</td><td data-label="② 세팅" class="yes">✓ 포함</td><td data-label="③ 월 운영" class="part">개정 반영</td></tr>
+          <tr><td>화상진료 링크·대기 안내</td><td data-label="① 진단·로드맵" class="no">—</td><td data-label="② 세팅" class="yes">✓ 포함</td><td data-label="③ 월 운영" class="part">점검</td></tr>
+          <tr><td>설명·동의서 양식</td><td data-label="① 진단·로드맵" class="no">—</td><td data-label="② 세팅" class="yes">✓ 포함</td><td data-label="③ 월 운영" class="part">개정 반영</td></tr>
+          <tr><td>요금·비급여 안내</td><td data-label="① 진단·로드맵" class="no">—</td><td data-label="② 세팅" class="yes">✓ 포함</td><td data-label="③ 월 운영" class="part">갱신</td></tr>
+          <tr><td>의료광고 문안 점검</td><td data-label="① 진단·로드맵" class="part">가이드</td><td data-label="② 세팅" class="yes">✓ 포함</td><td data-label="③ 월 운영" class="yes">✓ 포함</td></tr>
+          <tr><td>AI 검색·지도 노출</td><td data-label="① 진단·로드맵" class="no">—</td><td data-label="② 세팅" class="part">기본 등록</td><td data-label="③ 월 운영" class="yes">✓ 관리</td></tr>
+          <tr><td>숏폼·블로그 콘텐츠</td><td data-label="① 진단·로드맵" class="no">—</td><td data-label="② 세팅" class="part">첫 세트</td><td data-label="③ 월 운영" class="part">월 4편</td></tr>
+          <tr><td>다국어 안내</td><td data-label="① 진단·로드맵" class="no">—</td><td data-label="② 세팅" class="part">프로</td><td data-label="③ 월 운영" class="part">프로</td></tr>
+          <tr><td>직원 교육·매뉴얼</td><td data-label="① 진단·로드맵" class="no">—</td><td data-label="② 세팅" class="yes">✓ 1회</td><td data-label="③ 월 운영" class="part">변경 시</td></tr>
+          <tr><td>월간 리포트</td><td data-label="① 진단·로드맵" class="no">—</td><td data-label="② 세팅" class="no">—</td><td data-label="③ 월 운영" class="yes">✓ 포함</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 추가 옵션 -->
+  <div class="wrap section" style="padding-top:30px">
+    <div class="sec-head"><div class="kicker">ADD-ONS</div><h2>필요한 것만 붙이는 추가 옵션 (가안)</h2></div>
+    <div class="grid g4">
+      <div class="card fact"><span class="no">OPTION 01</span><h3>화상 장비 견적·설치</h3><p>카메라·마이크·태블릿·유선망 구성. 시운전까지.</p><span class="src">10~40만 원 (가안)</span></div>
+      <div class="card fact"><span class="no">OPTION 02</span><h3>EMR 연계 조율</h3><p>사용 중인 EMR 업체와 연계 범위 확인·대체 절차 정리.</p><span class="src">30~60만 원 (가안)</span></div>
+      <div class="card fact"><span class="no">OPTION 03</span><h3>다국어 안내 페이지</h3><p>영·중·일·베트남어 안내와 통역 링크(외국인 환자 안내).</p><span class="src">30만 원~ (가안)</span></div>
+      <div class="card fact"><span class="no">OPTION 04</span><h3>알림 템플릿 세팅</h3><p>예약 확정·진료 전 안내·준비물 안내 문자 템플릿.</p><span class="src">15만 원~ (가안)</span></div>
+    </div>
+  </div>
+
+  <!-- 진행 절차 -->
+  <div class="wrap section" style="padding-top:30px">
+    <div class="sec-head"><div class="kicker">PROCESS</div><h2>진행 절차</h2></div>
+    <div class="proc">
+      <div class="pc"><div class="pn">01</div><h4>무료 진단</h4><p>10문항 · 3분, 온라인</p></div>
+      <div class="pc"><div class="pn">02</div><h4>1:1 상담·견적</h4><p>30분 · 범위 확정</p></div>
+      <div class="pc"><div class="pn">03</div><h4>세팅 2~4주</h4><p>홈페이지·예약·문진·동의서</p></div>
+      <div class="pc"><div class="pn">04</div><h4>시운전·교육</h4><p>직원 교육 1회 · 매뉴얼</p></div>
+      <div class="pc"><div class="pn">05</div><h4>운영·점검</h4><p>월 리포트 또는 자체 운영</p></div>
+    </div>
+    <div class="band">
+      <div>
+        <h3>먼저 무료 진단부터 받아 보세요</h3>
+        <p>진단 결과는 상담 신청서로 그대로 이어집니다. 결과를 저장하거나 전송하지 않습니다. (데모)</p>
+      </div>
+      <a class="btn btn-primary" href="#diagnose" data-view="diagnose">무료 진단 시작 →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== VIEW: APPLY ===================== -->
+<section class="view" id="view-apply" aria-label="상담 신청">
+  <div class="phead">
+    <div class="wrap">
+      <div class="kicker">CONTACT · DEMO FORM</div>
+      <h1>상담 신청</h1>
+      <p>아래 내용은 화면에서만 처리되는 데모 폼입니다. 실제 서버로 전송·저장되지 않으며, 실제 상담 접수는 정식 오픈 후 진행됩니다.</p>
+      <div class="pillrow"><span>무료 진단 · 1:1 상담</span><span>개인 휴대폰 번호 미사용</span><span>데모 · 미전송</span></div>
+    </div>
+  </div>
+
+  <div class="wrap section" style="padding-top:30px">
+    <div class="form-wrap">
+      <form class="form" id="applyForm" novalidate>
+        <p class="form-msg" id="formMsg" role="alert"></p>
+        <div class="frow">
+          <div class="field" id="fClinic">
+            <label for="clinic">의원명<span class="req">*</span></label>
+            <input id="clinic" name="clinic" type="text" placeholder="예시내과" autocomplete="organization" required>
+          </div>
+          <div class="field" id="fDept">
+            <label for="dept">진료과<span class="req">*</span></label>
+            <select id="dept" name="dept" required>
+              <option value="">선택해 주세요</option>
+              <option>내과</option><option>가정의학과</option><option>소아청소년과</option>
+              <option>피부과</option><option>안과</option><option>이비인후과</option>
+              <option>정형외과</option><option>산부인과</option><option>정신건강의학과</option>
+              <option>한의원</option><option>기타</option>
+            </select>
+          </div>
+        </div>
+        <div class="frow">
+          <div class="field" id="fRegion">
+            <label for="region">지역 (시·도)<span class="req">*</span></label>
+            <select id="region" name="region" required>
+              <option value="">선택해 주세요</option>
+              <option>서울</option><option>부산</option><option>대구</option><option>인천</option><option>광주</option>
+              <option>대전</option><option>울산</option><option>세종</option><option>경기</option><option>강원</option>
+              <option>충북</option><option>충남</option><option>전북</option><option>전남</option><option>경북</option>
+              <option>경남</option><option>제주</option>
+            </select>
+          </div>
+          <div class="field" id="fName">
+            <label for="name">담당자 성함<span class="req">*</span></label>
+            <input id="name" name="name" type="text" placeholder="예시: 김원장" autocomplete="name" required>
+          </div>
+        </div>
+        <div class="frow">
+          <div class="field" id="fContact">
+            <label for="contact">연락처 (이메일 또는 전화)<span class="req">*</span></label>
+            <input id="contact" name="contact" type="text" placeholder="demo@example.com · 000-0000-0000" autocomplete="email" required>
+            <p class="hint">데모 폼입니다. 입력값은 전송되지 않습니다.</p>
+          </div>
+          <div class="field" id="fPkg">
+            <label for="pkg">관심 패키지</label>
+            <select id="pkg" name="pkg">
+              <option>무료 진단 결과 상담</option>
+              <option>진단 · 로드맵</option>
+              <option>세팅 패키지</option>
+              <option>월 운영대행</option>
+              <option>잘 모르겠음 — 추천받기</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="size">의원 규모</label>
+          <select id="size" name="size">
+            <option>의사 1명 (1인 의원)</option>
+            <option>의사 2~3명</option>
+            <option>의사 4명 이상</option>
+            <option>한의원</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="note">하고 싶은 말 · 궁금한 점</label>
+          <textarea id="note" name="note" placeholder="예: 초진 환자 비중이 높은데, 어떤 준비부터 해야 할지 궁금합니다."></textarea>
+        </div>
+        <label class="consent" id="fConsent">
+          <input type="checkbox" id="consent" required>
+          <span>상담 응대를 위해 의원명·진료과·담당자 성함·연락처를 수집·이용하는 데 동의합니다. (데모: 어디에도 전송되지 않습니다.)<span class="req" style="color:#C0473B">*</span></span>
+        </label>
+        <button type="submit" class="btn btn-primary">데모 상담 신청 보내기</button>
+        <p class="hint" style="margin-top:10px;text-align:center">제출해도 서버로 아무 것도 전송되지 않습니다. 화면에서만 확인용 결과가 표시됩니다.</p>
+      </form>
+
+      <div class="done" id="applyDone" role="status">
+        <span class="ok"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12.5l4.5 4.5L19 7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <h2>데모 신청이 접수되었습니다 (미전송)</h2>
+        <p>실제 서버로는 아무것도 보내지 않았습니다. 아래는 화면에서만 확인하는 요약입니다.</p>
+        <dl id="doneSummary"></dl>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
+          <button type="button" class="btn btn-line btn-sm" id="doneAgain">다시 작성하기</button>
+          <a class="btn btn-navy btn-sm" href="#diagnose" data-view="diagnose">무료 진단 해 보기</a>
+        </div>
+        <div class="demo-box">정식 오픈 시: 이 상담 내용은 의원 담당자가 영업일 기준 1~2일 안에 연락드리는 절차로 설계됩니다. 의료광고·진료 내용은 상담 범위가 아닙니다. (예시)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site">
+  <div class="fw">
+    <div class="fb"><svg width="24" height="24" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#123561"/><path d="M14 7.5h6V14h6.5v6H20v6.5h-6V20H7.5v-6H14z" fill="#fff"/><circle cx="25" cy="9.5" r="3.6" fill="#0E9F8E"/></svg>원격진료세팅 · 의원 비대면진료 세팅 파트너</div>
+    <p>본 페이지는 무료 체험판(데모)으로, 기재된 의원명·수치·점수·가격은 모두 예시·가안입니다. 실제 상담·전송·결제 기능은 없습니다.</p>
+    <p>서비스 성격: 의원이 직접 운영하는 비대면진료 준비를 돕는 의원용 B2B 세팅·홍보 도구. 환자와 의원을 연결·알선하지 않아 의료법상 중개매체 신고 대상이 아니며, 의료행위·진료 판단은 제공하지 않습니다. 진료·진단·처방은 의사가 하며, 의료광고는 의료법 제56조·제57조에 따라 의원 명의와 사전심의 절차를 거칩니다.</p>
+    <p>© 2026 원격진료세팅 DEMO · <a href="#home" data-view="home">맨 위로</a></p>
+  </div>
+</footer>
+
+<nav class="tabbar" aria-label="모바일 메뉴">
+  <a href="#home" data-view="home" aria-label="홈">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6h-6v6H5a1 1 0 0 1-1-1z" stroke-linejoin="round"/></svg><span>홈</span>
+  </a>
+  <a href="#diagnose" data-view="diagnose" aria-label="무료 진단">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 9h6M9 13h3M15 16l1.5 1.5L19 15" stroke-linecap="round" stroke-linejoin="round"/></svg><span>무료 진단</span>
+  </a>
+  <a href="#packages" data-view="packages" aria-label="패키지">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8l8-4 8 4v8l-8 4-8-4z" stroke-linejoin="round"/><path d="M4 8l8 4 8-4M12 12v8" stroke-linejoin="round"/></svg><span>패키지</span>
+  </a>
+  <a href="#apply" data-view="apply" aria-label="상담 신청">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 4z" stroke-linejoin="round"/><path d="M8.5 10h7M8.5 13h4" stroke-linecap="round"/></svg><span>상담</span>
+  </a>
+</nav>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(s, r){ return (r||document).querySelector(s); };
+  var $$ = function(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
+
+  /* ---------- router ---------- */
+  var VIEWS = ["home","diagnose","packages","apply"];
+  function setActive(view){
+    $$(".view").forEach(function(v){ v.classList.toggle("active", v.id === "view-"+view); });
+    $$("[data-view]").forEach(function(a){
+      var on = a.getAttribute("data-view") === view;
+      a.classList.toggle("active", on);
+      if (a.closest(".dnav, .tabbar")) a.setAttribute("aria-current", on ? "page" : "false");
+    });
+  }
+  function route(){
+    var h = (location.hash || "#home").replace(/^#/, "");
+    if (h === "faq") {
+      setActive("home");
+      var el = $("#faq");
+      if (el) setTimeout(function(){ el.scrollIntoView({behavior:"smooth", block:"start"}); }, 30);
+      return;
+    }
+    if (VIEWS.indexOf(h) < 0) h = "home";
+    setActive(h);
+    window.scrollTo({top:0, behavior:"instant"});
+  }
+  window.addEventListener("hashchange", route);
+
+  /* ---------- diagnosis data ---------- */
+  var QUESTIONS = [
+    { id:"type", domain:"적격·진료과", q:"의원의 종류는 무엇인가요?",
+      help:"비대면진료는 원칙적으로 의원급 의료기관에서 실시합니다. 병원급은 희귀질환·수술 후 경과관찰 등 예외 환자만 가능합니다.",
+      weight:12,
+      options:[
+        { label:"의원급 (의원 · 치과의원 · 한의원)", pts:1.0 },
+        { label:"병원급 이상", pts:0.35, note:"예외 환자(희귀질환, 수술·시술 후 경과관찰 등)만 실시 가능" },
+        { label:"기타 (보건기관 등)", pts:0.0, note:"실시 주체·요건을 별도로 확인해야 합니다" }
+      ]
+    },
+    { id:"dept", domain:"적격·진료과", q:"주요 진료과는 어디인가요?",
+      help:"진료과에 따라 화상진료가 의무인 질환의 비중이 달라집니다. (13세 미만, 피부·안·이비인후·외상·정신질환 등)",
+      weight:8,
+      options:[
+        { label:"내과 · 가정의학과 · 한의원", pts:1.0, note:"만성질환 재진 비중이 높아 비대면 적합도가 큽니다" },
+        { label:"정형외과 · 산부인과", pts:0.85 },
+        { label:"소아청소년과 · 피부과 · 안과 · 이비인후과 · 정신건강의학과", pts:0.75, note:"화상진료 의무 질환 비중이 큽니다", video:true },
+        { label:"기타 진료과", pts:0.6 }
+      ]
+    },
+    { id:"rexam", domain:"환자·접수", q:"최근 6개월 안에 같은 증상으로 대면진료를 받은 '재진 환자'는 어느 정도인가요?",
+      help:"재진은 이 진료 이력이 확인되면 지역·처방일수 제한 없이 비대면진료를 받을 수 있습니다.",
+      weight:16,
+      options:[
+        { label:"50% 이상 (재진 중심 의원)", pts:1.0 },
+        { label:"30~50%", pts:0.8 },
+        { label:"10~30%", pts:0.5 },
+        { label:"10% 미만", pts:0.25 },
+        { label:"잘 모르겠다", pts:0.4, note:"EMR에서 최근 6개월 동일 증상 진료 이력을 뽑아 보면 알 수 있습니다" }
+      ]
+    },
+    { id:"initial", domain:"환자·접수", q:"초진 환자(대면 이력이 없는 환자)의 비대면진료 수요는 어느 정도인가요?",
+      help:"수요 파악용 문항입니다(점수 미반영). 초진은 환자 주소지와 같은 시·도의 의원만 가능하고, 처방은 7일 이내가 원칙입니다.",
+      weight:0, profile:true,
+      options:[
+        { label:"많다 — 타지역·야간·시니어 환자 문의가 있다", pts:0, key:"high" },
+        { label:"보통 — 가끔 있다", pts:0, key:"mid" },
+        { label:"적다 — 재진 위주로 운영한다", pts:0, key:"low" },
+        { label:"잘 모르겠다", pts:0, key:"unknown" }
+      ]
+    },
+    { id:"emr", domain:"시스템·장비", q:"전자의무기록(EMR)의 비대면진료 지원 상황은 어떤가요?",
+      help:"전자처방전 작성·등록, 처방 제한 경고·차단, 진료 건수·비율 집계 기능이 요구됩니다. (시행규칙 제31조의12)",
+      weight:14,
+      options:[
+        { label:"지원 기능이 있다 (업체에서 확인됨)", pts:1.0 },
+        { label:"일부 지원 — 업체 확인이 필요하다", pts:0.6 },
+        { label:"지원하지 않는다", pts:0.2 },
+        { label:"잘 모르겠다", pts:0.3 }
+      ]
+    },
+    { id:"online", domain:"환자·접수", q:"온라인 접수·예약 창구는 어떻게 운영 중인가요?",
+      help:"환자가 비대면진료를 신청하는 입구입니다. 홈페이지·예약·문진이 한 흐름으로 이어져야 합니다.",
+      weight:12,
+      options:[
+        { label:"홈페이지 + 온라인 예약·접수까지 있다", pts:1.0 },
+        { label:"홈페이지는 있으나 예약은 전화만", pts:0.55 },
+        { label:"카카오톡 채널 등 메신저 상담만 있다", pts:0.45 },
+        { label:"온라인 창구가 없다", pts:0.15 }
+      ]
+    },
+    { id:"video", domain:"시스템·장비", q:"화상진료 장비와 회선은 준비되어 있나요?",
+      help:"실시간 양방향 영상이 가능하고, 병변을 식별할 수 있는 해상도·조도·화각이 필요합니다. (시행규칙 제31조의11②)",
+      weight:12,
+      options:[
+        { label:"PC·태블릿 + 카메라·마이크 + 유선망까지 충분", pts:1.0 },
+        { label:"태블릿·스마트폰 등 일부만 갖춰져 있다", pts:0.55, note:"조도·화각·마이크를 점검해야 합니다" },
+        { label:"갖춰진 장비가 없다", pts:0.15 },
+        { label:"잘 모르겠다", pts:0.3 }
+      ]
+    },
+    { id:"consent", domain:"동의·보안·수납", q:"비대면진료 설명·동의 절차는 어떻게 하고 있나요?",
+      help:"진료 전 비대면진료의 한계, 환자 의무·협조 사항을 설명하고 동의를 받아야 하며, 미성년자 등은 법정대리인 동의가 필요합니다.",
+      weight:10,
+      options:[
+        { label:"표준 동의서와 설명 절차가 있다", pts:1.0 },
+        { label:"구두로 설명만 한다", pts:0.45 },
+        { label:"아직 없다", pts:0.1 }
+      ]
+    },
+    { id:"privacy", domain:"동의·보안·수납", q:"환자 개인정보·건강정보 보호 조치는 어느 정도인가요?",
+      help:"접근통제, 암호화, 접속기록 보관, 보관 기간·파기 절차가 필요합니다.",
+      weight:10,
+      options:[
+        { label:"접근통제·암호화·접속기록까지 정비되어 있다", pts:1.0 },
+        { label:"일부만 되어 있다", pts:0.55 },
+        { label:"되어 있지 않다", pts:0.15 },
+        { label:"잘 모르겠다", pts:0.3 }
+      ]
+    },
+    { id:"pay", domain:"동의·보안·수납", q:"비대면진료 수납과 요금 안내는 준비되어 있나요?",
+      help:"같은 의료기관에서 한 달 2회까지 건강보험이 적용되고, 초과 시 전액 본인부담입니다. 비급여 안내도 필요합니다.",
+      weight:6,
+      options:[
+        { label:"카드 등 비대면 수납과 요금 안내가 가능하다", pts:1.0 },
+        { label:"수납은 되지만 안내 자료는 없다", pts:0.55 },
+        { label:"아직 정하지 않았다", pts:0.2 }
+      ]
+    }
+  ];
+
+  var ACTION = {
+    type:"의원급 여부를 먼저 확인 — 병원급은 예외 환자(희귀질환·수술 후 경과관찰 등)만 비대면진료 가능",
+    dept:"화상 필수 질환 비중이 큰 진료과 — 화상 장비·회선·조명을 우선 점검",
+    reexam:"최근 6개월 내 '동일 증상' 대면 이력을 EMR에서 바로 확인할 수 있게 검색 기준 정리",
+    emr:"EMR 업체에 전자처방전·처방 제한 차단·건수 집계 기능(시행규칙 제31조의12) 지원 여부 확인",
+    online:"홈페이지·온라인 예약·문진 접수 창구를 하나의 흐름으로 개설",
+    video:"양방향 영상·해상도·조도·화각을 갖춘 화상 장비와 유선망 점검",
+    consent:"비대면진료 한계·환자 의무 설명과 동의서(법정대리인 포함) 양식 도입",
+    privacy:"접근통제·암호화·접속기록·보관 기간 등 개인정보 안전조치 정비",
+    pay:"급여 월 2회 기준·비급여 안내문, 카드 등 비대면 수납 경로 정리"
+  };
+  var FAIL_TEXT = {
+    type:"의원급이 아니면 실시 가능 범위가 크게 제한됩니다",
+    dept:"화상 의무 질환 비중이 큽니다",
+    reexam:"재진 기준(6개월·동일 증상) 판정이 어렵습니다",
+    emr:"전자처방전·집계 기능이 준비되지 않았습니다",
+    online:"환자가 신청할 온라인 입구가 없습니다",
+    video:"화상진료 의무 질환 대응이 어렵습니다",
+    consent:"설명·동의 의무 이행 절차가 없습니다",
+    privacy:"개인정보 안전조치가 부족합니다",
+    pay:"수납·요금 안내가 미비합니다"
+  };
+
+  var step = 0;
+  var answers = {};   /* id -> option index */
+  var resultData = null;
+
+  var quiz = $("#quiz"), result = $("#result");
+
+  function renderQuestion(){
+    var Q = QUESTIONS[step];
+    $("#qStep").textContent = (step+1) + " / " + QUESTIONS.length;
+    $("#qDomain").textContent = Q.domain;
+    $("#qProg").style.width = (step / QUESTIONS.length * 100) + "%";
+    $("#qMeta").textContent = "Q" + (step+1) + " · " + Q.domain;
+    $("#qTitle").textContent = Q.q;
+    $("#qHelp").textContent = Q.help;
+    var box = $("#qOpts");
+    box.innerHTML = "";
+    Q.options.forEach(function(o, i){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "opt";
+      b.setAttribute("role", "radio");
+      b.setAttribute("aria-checked", answers[Q.id] === i ? "true" : "false");
+      b.dataset.opt = i;
+      var d = document.createElement("span"); d.className = "dot"; d.setAttribute("aria-hidden","true");
+      var t = document.createElement("span"); t.className = "otext";
+      t.textContent = o.label;
+      if (o.note){ var s = document.createElement("small"); s.textContent = o.note; t.appendChild(s); }
+      b.appendChild(d); b.appendChild(t);
+      b.addEventListener("click", function(){ pick(Q.id, i); });
+      box.appendChild(b);
+    });
+    $("#qBack").disabled = step === 0;
+    $("#qNext").disabled = answers[Q.id] === undefined;
+    $("#qNext").textContent = step === QUESTIONS.length - 1 ? "결과 보기 →" : "다음 →";
+    $("#qCard").scrollIntoView({block:"nearest", behavior:"instant"});
+  }
+  function pick(id, i){
+    answers[id] = i;
+    $$("#qOpts .opt").forEach(function(b, idx){ b.setAttribute("aria-checked", idx === i ? "true" : "false"); });
+    $("#qNext").disabled = false;
+  }
+  $("#qNext").addEventListener("click", function(){
+    var Q = QUESTIONS[step];
+    if (answers[Q.id] === undefined) return;
+    if (step === QUESTIONS.length - 1){ compute(); showResult(); }
+    else { step++; renderQuestion(); }
+  });
+  $("#qBack").addEventListener("click", function(){
+    if (step === 0) return;
+    step--; renderQuestion();
+  });
+
+  function compute(){
+    var score = 0, domains = {}, gaps = [];
+    QUESTIONS.forEach(function(Q){
+      var ai = answers[Q.id];
+      var o = Q.options[ai];
+      var lost = Q.weight * (1 - o.pts);
+      score += Q.weight * o.pts;
+      if (!domains[Q.domain]) domains[Q.domain] = { got:0, max:0 };
+      domains[Q.domain].got += Q.weight * o.pts;
+      domains[Q.domain].max += Q.weight;
+      if (Q.weight > 0 && o.pts < 0.99) gaps.push({ id:Q.id, lost:lost, pts:o.pts, label:Q.options[0].label, chosen:o.label });
+    });
+    score = Math.round(score);
+    gaps.sort(function(a,b){ return b.lost - a.lost; });
+    return { score:score, domains:domains, gaps:gaps };
+  }
+
+  var GRADES = [
+    { min:80, key:"A", label:"운영 준비형", msg:"기본 체계는 갖춰져 있습니다. 빈틈만 보완하면 바로 운영 단계로 넘어갈 수 있어요." },
+    { min:60, key:"B", label:"보완 세팅형", msg:"기본기는 있지만 핵심 항목 몇 곳이 비어 있습니다. 세팅 패키지로 빈틈을 채우는 것이 가장 빠릅니다." },
+    { min:40, key:"C", label:"기반 구축형", msg:"접수·동의·장비 중 여러 항목이 함께 필요합니다. 단계별로 세팅하는 것을 권합니다." },
+    { min:0,  key:"D", label:"첫걸음형", msg:"아직 준비 단계입니다. 무료 진단·로드맵에서 시작해 우선순위를 정하는 것이 좋습니다." }
+  ];
+  function recFor(score){
+    if (score >= 80) return {
+      name:"세팅 라이트 + 월 운영 라이트",
+      desc:"갖춰진 체계를 살리고, 부족한 항목만 가볍게 채운 뒤 운영을 맡기는 조합입니다.",
+      points:["세팅 라이트 — 홈페이지·예약·문진·동의서·요금표", "월 운영 라이트 — 점검·개정 반영·월간 리포트", "부족 항목 TOP 3만 우선 보완"],
+      price:"세팅 100만 원~ · 월 20만 원~ (가안)"
+    };
+    if (score >= 60) return {
+      name:"세팅 스탠다드 + 월 운영 스탠다드",
+      desc:"핵심 항목이 일부 비어 있어, 화상 링크·동의서·개인정보·광고 점검까지 한 번에 세팅하는 조합입니다.",
+      points:["세팅 스탠다드 — 홈페이지·예약·문진·화상 링크·동의서·요금표·광고 문안 점검·AI 노출", "월 운영 스탠다드 — 점검 + 콘텐츠 월 4편 + 월간 리포트", "직원 교육 1회·운영 매뉴얼 포함"],
+      price:"세팅 180만 원~ · 월 35만 원~ (가안)"
+    };
+    if (score >= 40) return {
+      name:"세팅 스탠다드 (규제·동의·보안 선행 포함)",
+      desc:"접수·동의·장비가 함께 필요합니다. 규제 요건부터 세팅한 뒤 운영으로 넘어가세요.",
+      points:["세팅 스탠다드 — 요건 점검 결과 반영", "동의서·개인정보 안전조치·화상 장비 점검 선행", "세팅 후 자체 운영 교육 또는 월 운영대행 선택"],
+      price:"세팅 180만 원~ · 3~4주 (가안)"
+    };
+    return {
+      name:"무료 진단·로드맵 → 세팅 스탠다드",
+      desc:"먼저 무엇부터 해야 할지 정리하는 것이 빠릅니다. 무료 상담으로 우선순위를 정한 뒤 세팅으로 이어가세요.",
+      points:["진단·로드맵 — 1:1 상담 30분, 90일 실행계획", "규제 체크리스트로 우선순위 정리", "세팅은 준비가 된 항목부터 단계적으로"],
+      price:"진단 무료 · 세팅 180만 원~ (가안)"
+    };
+  }
+
+  function showResult(){
+    quiz.hidden = true;
+    result.hidden = false;
+    resultData = compute();
+    var r = resultData, g = GRADES.filter(function(x){ return r.score >= x.min; })[0];
+    var rec = recFor(r.score);
+    r.grade = g; r.rec = rec;
+
+    $("#resDonut").style.setProperty("--p", r.score);
+    $("#resScore").textContent = r.score;
+    $("#resGrade").textContent = r.score + "점 · " + g.key + " " + g.label;
+    $("#resMsg").textContent = g.msg;
+
+    var QbyId = {}; QUESTIONS.forEach(function(Q){ QbyId[Q.id] = Q; });
+    var deptAns = QbyId.dept.options[answers.dept];
+    var videoMand = !!deptAns.video;
+    var initKey = QbyId.initial.options[answers.initial].key;
+
+    var tags = [];
+    tags.push("예시 결과");
+    if (videoMand) tags.push("화상진료 의무 질환 비중 큼");
+    if (initKey === "high") tags.push("초진 수요 많음");
+    if (initKey === "low") tags.push("재진 중심");
+    $("#resTags").innerHTML = tags.map(function(t){ return "<span>" + t + "</span>"; }).join("");
+
+    /* domains */
+    var domEl = $("#resDomains"); domEl.innerHTML = "";
+    var order = ["적격·진료과","환자·접수","시스템·장비","동의·보안·수납"];
+    order.forEach(function(name){
+      var d = r.domains[name]; var pct = Math.round(d.got / d.max * 100);
+      var cls = pct >= 80 ? "" : (pct >= 50 ? " warn" : " bad");
+      var row = document.createElement("div");
+      row.className = "dom-row" + cls;
+      row.innerHTML = "<span>" + name + "</span><div class='tr'><i style='width:" + pct + "%'></i></div><b>" + pct + "</b>";
+      domEl.appendChild(row);
+    });
+
+    /* gaps */
+    var gapEl = $("#resGaps"); gapEl.innerHTML = "";
+    if (!r.gaps.length){
+      gapEl.innerHTML = "<li class='gap'><span class='st' style='background:var(--teal-soft);color:var(--teal-ink)'>완료</span><div><div class='gt'>부족 항목이 없습니다</div><div class='gf'>모든 항목이 준비 상태입니다. 운영 점검·콘텐츠 관리로 넘어가세요.</div></div></li>";
+    } else {
+      r.gaps.slice(0,3).forEach(function(gp, idx){
+        var hi = idx === 0 || gp.lost >= 8;
+        var li = document.createElement("li");
+        li.className = "gap " + (hi ? "hi" : "mid");
+        li.innerHTML = "<span class='st'>" + (hi ? "우선" : "보완") + "</span><div><div class='gt'>" + escapeHtml(FAIL_TEXT[gp.id] || gp.id) + "</div><div class='gf'>" + escapeHtml(ACTION[gp.id] || "") + "</div></div>";
+        gapEl.appendChild(li);
+      });
+    }
+
+    /* rec */
+    $("#recName").textContent = rec.name;
+    $("#recDesc").textContent = rec.desc;
+    $("#recPoints").innerHTML = rec.points.map(function(p){ return "<li>" + escapeHtml(p) + "</li>"; }).join("");
+    $("#recPrice").textContent = "예상 투자: " + rec.price;
+
+    /* extra */
+    var extra = [];
+    if (initKey === "high") extra.push("초진 수요가 많다면 — 초진은 환자 주소지·실거주지와 같은 시·도의 의원만 가능하고 처방은 7일 이내(연 1회 30일 예외). 주소 확인과 지역 안내 절차를 먼저 세팅해야 합니다.");
+    if (videoMand) extra.push("진료과 특성상 화상진료가 의무인 질환(13세 미만·피부·안·이비인후·외상·정신질환 등) 비중이 큽니다. 화상 장비와 회선을 우선 점검하세요.");
+    if (answers.emr === 2 || answers.emr === 3) extra.push("EMR 지원 여부가 불확실하면, 세팅 전에 EMR 업체에 기능 지원(시행규칙 제31조의12)을 먼저 확인하는 것이 순서입니다.");
+    $("#resExtra").textContent = extra.join(" ") + (extra.length ? " " : "") + "본 결과는 자가점검 참고용이며 법적 판단이 아닙니다.";
+
+    result.scrollIntoView({block:"start", behavior:"instant"});
+  }
+  function escapeHtml(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]; }); }
+
+  $("#resAgain").addEventListener("click", function(){
+    step = 0; answers = {}; resultData = null;
+    result.hidden = true; quiz.hidden = false;
+    renderQuestion();
+    window.scrollTo({top:0, behavior:"instant"});
+  });
+  function summaryText(){
+    if (!resultData) return "";
+    var r = resultData;
+    var lines = ["[비대면진료 준비도 진단 · 예시 결과]",
+      "점수: " + r.score + "/100 (" + r.grade.key + " " + r.grade.label + ")",
+      "추천 패키지: " + r.rec.name + " / " + r.rec.price];
+    r.gaps.slice(0,3).forEach(function(gp, i){
+      lines.push((i+1) + ". " + (FAIL_TEXT[gp.id] || gp.id) + " → " + (ACTION[gp.id] || ""));
+    });
+    lines.push("(데모 자가진단 · 법적 판단 아님)");
+    return lines.join("\n");
+  }
+  $("#resCopy").addEventListener("click", function(){
+    var txt = summaryText();
+    var btn = this;
+    function ok(){ btn.textContent = "복사됨 ✓"; setTimeout(function(){ btn.textContent = "결과 요약 복사"; }, 1600); }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(ok, function(){ fallbackCopy(txt); ok(); });
+    } else { fallbackCopy(txt); ok(); }
+  });
+  function fallbackCopy(txt){
+    var ta = document.createElement("textarea"); ta.value = txt; ta.setAttribute("readonly","");
+    ta.style.position = "fixed"; ta.style.left = "-9999px"; document.body.appendChild(ta);
+    ta.select(); try { document.execCommand("copy"); } catch(e){} document.body.removeChild(ta);
+  }
+  $("#resApply").addEventListener("click", function(){
+    if (!resultData) return;
+    var r = resultData;
+    var pkgSel = $("#pkg");
+    var want = r.score >= 60 ? (r.score >= 80 ? "세팅 패키지" : "세팅 패키지") : "진단 · 로드맵";
+    Array.prototype.forEach.call(pkgSel.options, function(o){ o.selected = (o.textContent === want); });
+    var note = $("#note");
+    if (!note.value.trim()) note.value = summaryText();
+    location.hash = "#apply";
+  });
+
+  /* ---------- apply form (demo, no network) ---------- */
+  var applyForm = $("#applyForm"), applyDone = $("#applyDone");
+  $$(".pk-card [data-pkg]").forEach(function(a){
+    a.addEventListener("click", function(){
+      var want = a.getAttribute("data-pkg");
+      Array.prototype.forEach.call($("#pkg").options, function(o){ o.selected = (o.textContent === want); });
+    });
+  });
+  function fieldErr(id, on){ var el = $(id); if (el) el.classList.toggle("err", !!on); }
+  applyForm.addEventListener("submit", function(e){
+    e.preventDefault();
+    var clinic = $("#clinic").value.trim(), dept = $("#dept").value, region = $("#region").value,
+        name = $("#name").value.trim(), contact = $("#contact").value.trim(), consent = $("#consent").checked;
+    var errs = [];
+    fieldErr("#fClinic", !clinic); if (!clinic) errs.push("의원명");
+    fieldErr("#fDept", !dept); if (!dept) errs.push("진료과");
+    fieldErr("#fRegion", !region); if (!region) errs.push("지역");
+    fieldErr("#fName", !name); if (!name) errs.push("담당자 성함");
+    fieldErr("#fContact", !contact); if (!contact) errs.push("연락처");
+    $("#fConsent").style.borderColor = consent ? "" : "#D4665E";
+    if (!consent) errs.push("동의 체크");
+    var msg = $("#formMsg");
+    if (errs.length){
+      msg.style.display = "block";
+      msg.textContent = "확인해 주세요: " + errs.join(", ");
+      var first = applyForm.querySelector(".err input, .err select");
+      if (first) first.focus();
+      return;
+    }
+    msg.style.display = "none";
+    var rows = [
+      ["의원명", clinic], ["진료과", dept], ["지역", region], ["담당자", name],
+      ["연락처", contact], ["관심 패키지", $("#pkg").value], ["의원 규모", $("#size").value],
+      ["메모", $("#note").value.trim() || "—"]
+    ];
+    $("#doneSummary").innerHTML = rows.map(function(r){
+      return "<dt>" + escapeHtml(r[0]) + "</dt><dd>" + escapeHtml(r[1]) + "</dd>";
+    }).join("");
+    applyForm.style.display = "none";
+    applyDone.style.display = "block";
+    applyDone.scrollIntoView({block:"start", behavior:"instant"});
+  });
+  $("#doneAgain").addEventListener("click", function(){
+    applyDone.style.display = "none";
+    applyForm.style.display = "";
+    applyForm.reset();
+    $("#formMsg").style.display = "none";
+    window.scrollTo({top:0, behavior:"instant"});
+  });
+
+  /* ---------- 앱 설치 버튼 ---------- */
+  var topInstallBtn = $("#topInstall");
+  if (topInstallBtn) topInstallBtn.addEventListener("click", function(){
+    if (window.PWAInstall && window.PWAInstall.open) window.PWAInstall.open();
+    else alert("브라우저 메뉴의 [앱 설치] 또는 [홈 화면에 추가]를 이용해 주세요.");
+  });
+
+  /* ---------- init ---------- */
+  renderQuestion();
+  route();
+})();
+</script>
+<script src="./shared/pwa-install.js" defer data-app="원격진료세팅" data-no-fab="1" data-sw="./sw.js"></script>
+<script src="./shared/mobile-back.js" defer></script>
+<script defer src="https://sangjun-park-psj.github.io/shared/db-tracker.js" data-site="telemed-setup"></script>
+</body>
+</html>

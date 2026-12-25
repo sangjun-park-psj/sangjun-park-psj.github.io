@@ -1,0 +1,26 @@
+{
+  "id": "./",
+  "name": "원격진료세팅 — 의원 비대면진료 세팅 패키지",
+  "short_name": "원격진료세팅",
+  "description": "2026년 12월 24일 시행 개정 의료법에 맞춰 의원이 직접 운영하는 비대면진료를 준비하는 의원용 B2B 세팅 패키지 — 3분 무료 준비도 진단, 접수·문진·동의·예약·화상 안내·홈페이지 세팅, 월 운영대행. 진단·처방은 의사가 합니다. 무료 체험판.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui", "browser"],
+  "orientation": "any",
+  "theme_color": "#0B2447",
+  "background_color": "#F4F7FB",
+  "categories": ["medical", "business", "productivity"],
+  "icons": [
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "무료 준비도 진단", "short_name": "무료 진단", "url": "./index.html#diagnose", "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "세팅 패키지", "short_name": "패키지", "url": "./index.html#packages", "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "상담 신청", "short_name": "상담", "url": "./index.html#apply", "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
