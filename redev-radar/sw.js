@@ -1,0 +1,86 @@
+/* 재개발·재건축 알짜 선점 레이더 — 서비스워커 (캐시 prefix: redev-radar- · 버전 v1) */
+const CACHE_PREFIX = "redev-radar-";
+const CACHE = "redev-radar-v1";
+const ASSETS = [
+  "./",
+  "./index.html",
+  "./styles.css",
+  "./data.js",
+  "./gate.js",
+  "./app.js",
+  "./manifest.webmanifest",
+  "./offline.html",
+  "./icons/icon-192.png",
+  "./icons/icon-512.png",
+  "./icons/icon-maskable-512.png",
+  "./icons/apple-touch-icon.png",
+  "./shared/pwa-install.js",
+  "./shared/mobile-back.js"
+];
+
+self.addEventListener("install", (event) => {
+  event.waitUntil(
+    caches.open(CACHE).then((cache) =>
+      Promise.all(ASSETS.map((url) =>
+        fetch(new Request(url, { cache: "reload" }))
+          .then((res) => { if (res && res.ok) return cache.put(url, res.clone()); })
+          .catch(() => {})
+      ))
+    ).then(() => self.skipWaiting())
+  );
+});
+
+self.addEventListener("activate", (event) => {
+  event.waitUntil(
+    caches.keys()
+      .then((keys) => Promise.all(
+        keys.filter((k) => k.indexOf(CACHE_PREFIX) === 0 && k !== CACHE).map((k) => caches.delete(k))
+      ))
+      .then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener("message", (event) => {
+  if (event.data && event.data.type === "SKIP_WAITING") self.skipWaiting();
+});
+
+self.addEventListener("fetch", (event) => {
+  const request = event.request;
+  if (request.method !== "GET") return;
+
+  let url;
+  try { url = new URL(request.url); } catch (_) { return; }
+  /* 외부 주소(탱크옥션 링크 등)는 가로채지 않음 */
+  if (url.origin !== self.location.origin) return;
+
+  const scopePath = new URL(self.registration.scope).pathname;
+  if (url.pathname.indexOf(scopePath) !== 0) return;
+
+  /* HTML 내비게이션: 네트워크 우선 → 실패 시 캐시 → 오프라인 페이지 */
+  if (request.mode === "navigate") {
+    event.respondWith(
+      fetch(request)
+        .then((res) => {
+          const copy = res.clone();
+          caches.open(CACHE).then((cache) => cache.put("./index.html", copy)).catch(() => {});
+          return res;
+        })
+        .catch(() => caches.match("./index.html").then((r) => r || caches.match("./offline.html")))
+    );
+    return;
+  }
+
+  /* 그 외 정적 자산: 캐시 우선 → 네트워크(성공 시 캐시 갱신) */
+  event.respondWith(
+    caches.match(request).then((cached) => {
+      if (cached) return cached;
+      return fetch(request).then((res) => {
+        if (res && res.ok) {
+          const copy = res.clone();
+          caches.open(CACHE).then((cache) => cache.put(request, copy)).catch(() => {});
+        }
+        return res;
+      }).catch(() => caches.match("./offline.html"));
+    })
+  );
+});

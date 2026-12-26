@@ -1,0 +1,25 @@
+{
+  "id": "./",
+  "name": "재개발·재건축 알짜 선점 레이더 — 경매 실매물 단계·매도 전략",
+  "short_name": "재개발 레이더",
+  "description": "전국 재개발·재건축·가로주택정비·모아타운 구역의 탱크옥션 경매 실매물 15건(2026-12-26 검증)을 1~7단계 진행 단계·예상 현금화 시점·추천 매도 전략·리스크 체크와 함께 보여주는 알짜 선점 레이더. 절차 가이드 무료 공개, 실매물 13건과 시뮬레이터 3종은 코드로 잠금 해제.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui", "browser"],
+  "orientation": "portrait-primary",
+  "theme_color": "#0B2447",
+  "background_color": "#081a33",
+  "categories": ["finance", "business", "productivity"],
+  "icons": [
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "알짜 레이더", "short_name": "레이더", "url": "./index.html", "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "절차 가이드", "short_name": "가이드", "url": "./index.html#guide", "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

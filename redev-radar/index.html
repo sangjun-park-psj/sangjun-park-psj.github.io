@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>재개발·재건축 알짜 선점 레이더 — 경매 실매물 단계·매도 전략</title>
+<meta name="description" content="전국 재개발·재건축·가로주택정비·모아타운 구역의 탱크옥션 진행 중 경매 실매물을 2026-12-26 상세페이지로 검증해 수록한 알짜 선점 레이더. 물건별 1~7단계 진행 단계, 예상 현금화(매도) 시점, 추천 매도·현금화 전략, 리스크 체크와 절차 가이드·수익 전략 시뮬레이터 3종.">
+<meta name="theme-color" content="#0B2447">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="재개발 레이더">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <span class="brand-logo" aria-hidden="true">🏗️</span>
+      <div class="brand-txt">
+        <h1>재개발·재건축 알짜 선점 레이더</h1>
+        <p class="brand-sub">탱크옥션 실매물 · 단계 판독 · 매도·현금화 전략</p>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <span class="chip chip-asof">기준일 2026-12-26</span>
+      <span id="roleChip" class="chip chip-lock">🔒 무료 맛보기</span>
+      <button id="gateBtn" class="btn btn-gold" type="button">🔑 코드 입력</button>
+      <button id="topInstall" class="btn btn-ghost" type="button">📲 앱 설치</button>
+    </div>
+  </div>
+  <nav class="tabs" id="tabs" aria-label="주요 메뉴">
+    <button class="tab is-on" data-tab="radar" type="button">📡 알짜 레이더</button>
+    <button class="tab" data-tab="guide" type="button">📚 절차 가이드</button>
+    <button class="tab" data-tab="sim" type="button">🧮 수익·전략 시뮬레이터 <span class="lock-dot" id="simLockDot">🔒</span></button>
+  </nav>
+</header>
+
+<main id="main">
+  <!-- ============ 알짜 레이더 ============ -->
+  <section id="view-radar" class="view">
+    <div class="hero">
+      <div class="hero-copy">
+        <p class="hero-kicker">전국 재개발·재건축 경매 실매물 레이더</p>
+        <h2>지금 경매에 나온 <em>정비사업 구역</em> 물건만 — 단계·현금화 시점·매도 전략까지</h2>
+        <p class="hero-desc">탱크옥션 진행 중 물건 상세페이지를 2026-12-26 직접 확인하고, 지자체 정비사업 공개 자료와 대조해 구역·단계를 판독했습니다. 실제 확인된 사실과 <span class="tag tag-est">추정</span>·<span class="tag tag-chk">확인 필요</span>를 구분해 표기합니다.</p>
+      </div>
+      <div id="statsRow" class="stats-row"></div>
+    </div>
+
+    <div class="filterbar" id="filterbar">
+      <label class="f"><span>권역</span>
+        <select id="fRegion"></select>
+      </label>
+      <label class="f"><span>사업유형</span>
+        <select id="fType"></select>
+      </label>
+      <label class="f"><span>진행단계</span>
+        <select id="fStage"></select>
+      </label>
+      <label class="f"><span>기일</span>
+        <select id="fDday">
+          <option value="all">전체</option>
+          <option value="14">D-14 이내</option>
+          <option value="30">D-30 이내</option>
+          <option value="60">D-60 이내</option>
+        </select>
+      </label>
+      <label class="f"><span>리스크 등급</span>
+        <select id="fRisk">
+          <option value="all">전체</option>
+          <option value="안전">안전</option>
+          <option value="주의">주의</option>
+          <option value="위험">위험</option>
+        </select>
+      </label>
+      <label class="f"><span>정렬</span>
+        <select id="fSort">
+          <option value="score">추천점수순</option>
+          <option value="discount">할인율순</option>
+          <option value="dday">기일임박순</option>
+          <option value="minbid">최저가 낮은순</option>
+        </select>
+      </label>
+      <button id="fReset" class="btn btn-ghost btn-sm" type="button">초기화</button>
+    </div>
+    <p id="filterNote" class="filter-note"></p>
+
+    <div id="listGrid" class="list-grid"></div>
+
+    <div id="lockPanel" class="lock-panel" hidden>
+      <div class="lock-head">
+        <span class="lock-ico" aria-hidden="true">🔒</span>
+        <div>
+          <h3>PRO 잠금 — 실매물 13건과 상세 매도 전략이 잠겨 있습니다</h3>
+          <p id="lockLead">위 무료 맛보기 2건 외 나머지 실매물은 암호문으로만 저장되어 있어, 코드를 입력하면 한 번에 열립니다.</p>
+        </div>
+      </div>
+      <ul id="lockList" class="lock-list"></ul>
+      <div class="lock-agg" id="lockAgg"></div>
+      <div class="lock-cta">
+        <button id="lockUnlockBtn" class="btn btn-gold btn-lg" type="button">🔑 코드 입력하고 PRO 잠금 해제</button>
+        <span class="lock-hint">대표·구매자 코드 1회 입력 후 이 기기에서 자동 유지 · [잠금] 버튼으로 즉시 재잠금</span>
+      </div>
+    </div>
+
+    <p class="section-foot">※ 본 화면의 모든 금액·단계·일정은 참고 정보이며 투자 권유가 아닙니다. 입찰 전 법원 공부(등기부등본·매각물건명세서·현황조사서·감정평가서)와 구청·조합·세무사 확인이 필수입니다.</p>
+  </section>
+
+  <!-- ============ 절차 가이드 ============ -->
+  <section id="view-guide" class="view" hidden>
+    <div class="guide-head">
+      <p class="hero-kicker">무료 공개 · 절차 가이드</p>
+      <h2>재개발 vs 재건축 7단계 완전 해부</h2>
+      <p class="hero-desc">경매 물건을 볼 때 가장 먼저 확인할 것은 “이 구역은 지금 몇 단계이고, 내가 취득하면 조합원이 될 수 있는가”입니다. 단계별로 무엇이 일어나고, 어디서 진입하고 어디서 매도(현금화)하는지 정리했습니다.</p>
+    </div>
+    <div id="guideRoot"></div>
+    <p class="section-foot" id="guideFoot"></p>
+  </section>
+
+  <!-- ============ 시뮬레이터 ============ -->
+  <section id="view-sim" class="view" hidden>
+    <div class="guide-head">
+      <p class="hero-kicker">PRO 전용 · 수익·전략 시뮬레이터 3종</p>
+      <h2>비례율·권리가액·분담금 → 매도 시점별 순수익 → 지위양도·현금청산 판별</h2>
+    </div>
+    <div id="simLock" class="lock-panel" hidden>
+      <div class="lock-head">
+        <span class="lock-ico" aria-hidden="true">🔒</span>
+        <div>
+          <h3>시뮬레이터 3종은 PRO 잠금 구역입니다</h3>
+          <p>① 비례율·권리가액·추정 분담금 계산기 &nbsp;② 매도 시점별 순수익 비교기 &nbsp;③ 조합원 지위 양도·현금청산 리스크 판별기</p>
+        </div>
+      </div>
+      <div class="lock-cta">
+        <button id="simUnlockBtn" class="btn btn-gold btn-lg" type="button">🔑 코드 입력하고 잠금 해제</button>
+        <span class="lock-hint">절차 가이드 탭과 무료 맛보기 물건 2건은 코드 없이 볼 수 있습니다.</span>
+      </div>
+    </div>
+    <div id="simRoot" hidden></div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <p class="foot-strong">투자 권유 아님 · 입찰 전 법원 공부·구청·조합·세무사 확인 필수</p>
+    <p id="footSrc"></p>
+    <p class="foot-copy">© 2026 재개발·재건축 알짜 선점 레이더 v1.0 · 데이터 기준일 2026-12-26</p>
+  </div>
+</footer>
+
+<!-- ============ 코드 입력 모달 ============ -->
+<div id="gateModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="gateTitle" hidden>
+  <div class="modal-bg" data-action="close"></div>
+  <div class="modal-card modal-sm">
+    <button class="modal-x" type="button" data-action="close" aria-label="닫기">✕</button>
+    <h3 id="gateTitle">🔑 PRO 코드 입력</h3>
+    <p class="modal-desc">대표·구매자 코드를 입력하면 나머지 실매물 13건 전체와 수익·전략 시뮬레이터 3종이 열립니다. 코드는 이 기기에 해제 상태로만 저장됩니다.</p>
+    <div class="gate-field">
+      <input id="gateCode" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="코드 입력 (예: XXXX-PRO-0000-0000)">
+      <button id="gateSubmit" class="btn btn-gold" type="button">잠금 해제</button>
+    </div>
+    <p id="gateMsg" class="gate-msg" role="status"></p>
+    <p class="gate-note">· 대소문자·공백은 자동 정리됩니다. · 해제 후 상단 [🔓 잠금] 버튼으로 즉시 다시 잠글 수 있습니다.</p>
+  </div>
+</div>
+
+<!-- ============ 상세 모달 ============ -->
+<div id="detailModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="detailTitle" hidden>
+  <div class="modal-bg" data-action="close"></div>
+  <div class="modal-card modal-lg">
+    <button class="modal-x" type="button" data-action="close" aria-label="닫기">✕</button>
+    <div id="detailBody" class="detail-body"></div>
+  </div>
+</div>
+
+<script src="./data.js"></script>
+<script src="./gate.js"></script>
+<script src="./app.js"></script>
+<script src="./shared/pwa-install.js" defer data-app="재개발·재건축 알짜 선점 레이더" data-no-fab="1"></script>
+<script src="./shared/mobile-back.js" defer></script>
+</body>
+</html>
