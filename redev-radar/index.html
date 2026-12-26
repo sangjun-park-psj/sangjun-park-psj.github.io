@@ -36,6 +36,7 @@
     <button class="tab is-on" data-tab="radar" type="button">📡 알짜 레이더</button>
     <button class="tab" data-tab="guide" type="button">📚 절차 가이드</button>
     <button class="tab" data-tab="sim" type="button">🧮 수익·전략 시뮬레이터 <span class="lock-dot" id="simLockDot">🔒</span></button>
+    <button class="tab" data-tab="pricing" type="button">💳 요금제</button>
   </nav>
 </header>
 
@@ -101,9 +102,16 @@
       </div>
       <ul id="lockList" class="lock-list"></ul>
       <div class="lock-agg" id="lockAgg"></div>
+      <div class="lock-plans" aria-label="월 구독 요금제 요약">
+        <div class="lp-card"><span class="lp-name">라이트</span><b class="lp-price">월 29,000원</b><span class="lp-desc">실매물 15건 전체 열람 · 단계·현금화 시점 확인</span></div>
+        <div class="lp-card is-rec"><span class="lp-name">프로 · 추천</span><b class="lp-price">월 59,000원</b><span class="lp-desc">매도·현금화 전략 3종 · 리스크 체크 · 시뮬레이터 3종</span></div>
+        <div class="lp-card"><span class="lp-name">비즈니스/기관</span><b class="lp-price">월 149,000원</b><span class="lp-desc">다지역·투자자용 리포트 활용 · 우선 갱신 알림 안내</span></div>
+      </div>
+      <p class="lp-note">🎁 30일 무료체험 · 체험 신청·정기결제(PG)는 연동 준비 중이며, 발급된 체험·구독 코드로 즉시 잠금을 해제할 수 있습니다. <button class="lp-more" type="button" data-goto="pricing">요금제 자세히 보기 →</button></p>
       <div class="lock-cta">
-        <button id="lockUnlockBtn" class="btn btn-gold btn-lg" type="button">🔑 코드 입력하고 PRO 잠금 해제</button>
-        <span class="lock-hint">대표·구매자 코드 1회 입력 후 이 기기에서 자동 유지 · [잠금] 버튼으로 즉시 재잠금</span>
+        <button id="lockUnlockBtn" class="btn btn-gold btn-lg" type="button">🔑 구독 코드 입력하기</button>
+        <button class="btn btn-ghost" type="button" data-goto="pricing">💳 요금제 비교</button>
+        <span class="lock-hint">구독 코드 1회 입력 후 이 기기에서 자동 유지 · [잠금] 버튼으로 즉시 재잠금</span>
       </div>
     </div>
 
@@ -135,12 +143,93 @@
           <p>① 비례율·권리가액·추정 분담금 계산기 &nbsp;② 매도 시점별 순수익 비교기 &nbsp;③ 조합원 지위 양도·현금청산 리스크 판별기</p>
         </div>
       </div>
+      <div class="lock-plans" aria-label="월 구독 요금제 요약">
+        <div class="lp-card"><span class="lp-name">라이트</span><b class="lp-price">월 29,000원</b><span class="lp-desc">실매물 15건 전체 열람 · 단계·현금화 시점 확인</span></div>
+        <div class="lp-card is-rec"><span class="lp-name">프로 · 추천</span><b class="lp-price">월 59,000원</b><span class="lp-desc">매도·현금화 전략 3종 · 리스크 체크 · 시뮬레이터 3종</span></div>
+        <div class="lp-card"><span class="lp-name">비즈니스/기관</span><b class="lp-price">월 149,000원</b><span class="lp-desc">다지역·투자자용 리포트 활용 · 우선 갱신 알림 안내</span></div>
+      </div>
+      <p class="lp-note">🎁 30일 무료체험 · 체험 신청·정기결제(PG)는 연동 준비 중이며, 발급된 체험·구독 코드로 즉시 잠금을 해제할 수 있습니다. <button class="lp-more" type="button" data-goto="pricing">요금제 자세히 보기 →</button></p>
       <div class="lock-cta">
-        <button id="simUnlockBtn" class="btn btn-gold btn-lg" type="button">🔑 코드 입력하고 잠금 해제</button>
+        <button id="simUnlockBtn" class="btn btn-gold btn-lg" type="button">🔑 구독 코드 입력하기</button>
+        <button class="btn btn-ghost" type="button" data-goto="pricing">💳 요금제 비교</button>
         <span class="lock-hint">절차 가이드 탭과 무료 맛보기 물건 2건은 코드 없이 볼 수 있습니다.</span>
       </div>
     </div>
     <div id="simRoot" hidden></div>
+  </section>
+
+  <!-- ============ 요금제 ============ -->
+  <section id="view-pricing" class="view" hidden>
+    <div class="guide-head">
+      <p class="hero-kicker">월 구독형 · 3단 요금제</p>
+      <h2>월 구독 3단 요금제 — 30일 무료체험으로 먼저 확인하세요</h2>
+      <p class="hero-desc">무료 맛보기 물건 2건과 절차 가이드는 코드 없이도 볼 수 있습니다. 아래 요금제는 잠긴 실매물 전체와 상세 전략·시뮬레이터를 열람하는 월 구독 플랜입니다. 발급된 체험·구독 코드를 입력하면 이 기기에서 즉시 잠금이 해제됩니다.</p>
+    </div>
+
+    <div class="trial-banner" id="trialBanner">
+      <span class="tb-ico" aria-hidden="true">🎁</span>
+      <div class="tb-txt">
+        <b>30일 무료체험 — 지금은 체험 신청·정기결제(PG) 연동 준비 중입니다</b>
+        <p>아직 온라인 결제는 받지 않습니다. 발급된 <b>체험·구독 코드</b>를 입력하면 즉시 잠금이 해제되며, 체험 신청·정기결제(PG) 연동이 열리면 이 화면에서 안내합니다.</p>
+      </div>
+      <button class="btn btn-gold" type="button" data-open-gate="1">🔑 구독 코드 입력하기</button>
+    </div>
+
+    <div class="price-grid">
+      <article class="plan">
+        <div class="plan-head"><span class="plan-name">라이트</span><span class="plan-tag">입문</span></div>
+        <div class="plan-price"><b>29,000</b><span>원 / 월</span></div>
+        <p class="plan-sub">실매물 전체와 단계·현금화 시점을 매주 확인</p>
+        <ul class="plan-list">
+          <li>무료 맛보기 2건 + 절차 가이드 포함</li>
+          <li>주간 실매물 15건 전체 열람</li>
+          <li>물건별 1~7단계 진행 단계 확인</li>
+          <li>예상 현금화(매도) 시점 확인</li>
+        </ul>
+        <button class="btn btn-ghost plan-cta" type="button" data-open-gate="1">🔑 구독 코드 입력하기</button>
+      </article>
+
+      <article class="plan is-rec">
+        <span class="plan-rec">⭐ 추천</span>
+        <div class="plan-head"><span class="plan-name">프로</span><span class="plan-tag">전략·시뮬레이터</span></div>
+        <div class="plan-price"><b>59,000</b><span>원 / 월</span></div>
+        <p class="plan-sub">매도·현금화 전략과 시뮬레이터까지 전부</p>
+        <ul class="plan-list">
+          <li class="head">라이트 전체 포함</li>
+          <li>매도·현금화 전략 3종</li>
+          <li>리스크 체크(현금청산·권리산정기준일·지위양도 제한·임차인 대항력·체납관리비)</li>
+          <li>시뮬레이터 3종 — 비례율·분담금 / 매도 순수익 / 지위양도·현금청산 판별</li>
+        </ul>
+        <button class="btn btn-gold plan-cta" type="button" data-open-gate="1">🔑 구독 코드 입력하기</button>
+      </article>
+
+      <article class="plan">
+        <div class="plan-head"><span class="plan-name">비즈니스/기관</span><span class="plan-tag">투자자·기관</span></div>
+        <div class="plan-price"><b>149,000</b><span>원 / 월</span></div>
+        <p class="plan-sub">다지역·투자자용 리포트와 우선 갱신 알림까지</p>
+        <ul class="plan-list">
+          <li class="head">프로 전체 포함</li>
+          <li>다지역·투자자용 리포트 활용</li>
+          <li>우선 갱신 알림 안내</li>
+        </ul>
+        <button class="btn btn-ghost plan-cta" type="button" data-open-gate="1">🔑 구독 코드 입력하기</button>
+      </article>
+    </div>
+
+    <p class="price-vat">※ 표시 금액은 <b>부가세 별도</b> 안내 금액입니다(결제 연동 시 최종 확정). 온라인 결제·자동 정기결제는 아직 제공하지 않으며, 정기결제(PG) 연동·체험 신청·해지·환급 조건은 연동 시 이 화면에서 안내합니다.</p>
+
+    <div class="gblock price-notes">
+      <h3>이용·결제 안내</h3>
+      <div class="gloss">
+        <div><b>30일 무료체험</b>체험 신청·정기결제(PG)는 현재 연동 준비 중입니다. 발급된 체험·구독 코드를 입력하면 즉시 잠금이 해제됩니다.</div>
+        <div><b>구독 코드로 즉시 해제</b>코드는 이 기기에 해제 상태로만 저장되며, 상단 [🔓 잠금] 버튼으로 언제든 즉시 다시 잠글 수 있습니다.</div>
+        <div><b>요금제별 적용</b>현재 발급되는 코드는 이 기기에서 실매물 전체와 시뮬레이터 3종 잠금을 해제합니다. 요금제별 코드 발급·기간 관리는 결제 연동과 함께 순차 적용됩니다.</div>
+        <div><b>표시 금액</b>부가세 별도 안내 금액 기준이며, 실결제 시 최종 금액은 결제 연동 시 확정됩니다.</div>
+      </div>
+      <p class="price-status" id="pricingStatus"></p>
+    </div>
+
+    <p class="section-foot">※ 본 화면의 모든 금액·단계·일정은 참고 정보이며 투자 권유가 아닙니다. 입찰 전 법원 공부(등기부등본·매각물건명세서·현황조사서·감정평가서)와 구청·조합·세무사 확인이 필수입니다.</p>
   </section>
 </main>
 
@@ -157,10 +246,10 @@
   <div class="modal-bg" data-action="close"></div>
   <div class="modal-card modal-sm">
     <button class="modal-x" type="button" data-action="close" aria-label="닫기">✕</button>
-    <h3 id="gateTitle">🔑 PRO 코드 입력</h3>
-    <p class="modal-desc">대표·구매자 코드를 입력하면 나머지 실매물 13건 전체와 수익·전략 시뮬레이터 3종이 열립니다. 코드는 이 기기에 해제 상태로만 저장됩니다.</p>
+    <h3 id="gateTitle">🔑 구독 코드 입력</h3>
+    <p class="modal-desc">발급된 체험·구독 코드(또는 대표·구매자 코드)를 입력하면 나머지 실매물 13건 전체와 수익·전략 시뮬레이터 3종이 열립니다. 코드는 이 기기에 해제 상태로만 저장됩니다.</p>
     <div class="gate-field">
-      <input id="gateCode" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="코드 입력 (예: XXXX-PRO-0000-0000)">
+      <input id="gateCode" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="구독 코드 입력 (예: XXXX-PRO-0000-0000)">
       <button id="gateSubmit" class="btn btn-gold" type="button">잠금 해제</button>
     </div>
     <p id="gateMsg" class="gate-msg" role="status"></p>

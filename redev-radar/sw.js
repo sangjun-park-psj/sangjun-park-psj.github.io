@@ -1,6 +1,6 @@
-/* 재개발·재건축 알짜 선점 레이더 — 서비스워커 (캐시 prefix: redev-radar- · 버전 v1) */
+/* 재개발·재건축 알짜 선점 레이더 — 서비스워커 (캐시 prefix: redev-radar- · 버전 v2: 월 구독 3단 요금제 추가) */
 const CACHE_PREFIX = "redev-radar-";
-const CACHE = "redev-radar-v1";
+const CACHE = "redev-radar-v2";
 const ASSETS = [
   "./",
   "./index.html",

@@ -69,6 +69,7 @@
 
   function renderRole() {
     var chip = $('roleChip'), btn = $('gateBtn');
+    var pstat = $('pricingStatus');
     if (state.unlocked) {
       var isOwner = state.unlocked.role === 'owner';
       chip.className = 'chip ' + (isOwner ? 'chip-owner' : 'chip-pro');
@@ -76,12 +77,20 @@
       btn.textContent = '🔓 잠금';
       btn.className = 'btn btn-danger';
       var ld = $('simLockDot'); if (ld) ld.style.display = 'none';
+      if (pstat) {
+        pstat.className = 'price-status on';
+        pstat.textContent = (isOwner ? '👑 대표 모드' : '🔓 구독 코드 인증 완료') + ' — 현재 이 기기에서 실매물 전체 ' + (FREE_ITEMS.length + state.unlocked.payload.items.length) + '건과 시뮬레이터 3종을 이용 중입니다.';
+      }
     } else {
       chip.className = 'chip chip-lock';
       chip.textContent = '🔒 무료 맛보기 · ' + FREE_ITEMS.length + '건 공개';
       btn.textContent = '🔑 코드 입력';
       btn.className = 'btn btn-gold';
       var ld2 = $('simLockDot'); if (ld2) ld2.style.display = '';
+      if (pstat) {
+        pstat.className = 'price-status';
+        pstat.textContent = '현재 무료 맛보기 상태입니다 — 발급된 체험·구독 코드를 입력하면 즉시 잠금이 해제됩니다.';
+      }
     }
   }
 
@@ -634,7 +643,7 @@
     state.tab = name;
     var tabs = document.querySelectorAll('.tab');
     for (var i = 0; i < tabs.length; i++) tabs[i].classList.toggle('is-on', tabs[i].getAttribute('data-tab') === name);
-    ['radar', 'guide', 'sim'].forEach(function (n) { $('view-' + n).hidden = (n !== name); });
+    ['radar', 'guide', 'sim', 'pricing'].forEach(function (n) { $('view-' + n).hidden = (n !== name); });
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
@@ -709,6 +718,12 @@
     });
     document.addEventListener('click', function (e) {
       var t = e.target;
+      if (t && t.closest) {
+        var go = t.closest('[data-goto]');
+        if (go) { switchTab(go.getAttribute('data-goto')); return; }
+        var og = t.closest('[data-open-gate]');
+        if (og) { openGate(); return; }
+      }
       if (t && t.getAttribute && t.getAttribute('data-action') === 'close') {
         var m = t.closest('.modal');
         if (m) { if (m.id === 'gateModal') closeGate(); else closeDetail(); }

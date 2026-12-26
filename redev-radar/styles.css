@@ -278,10 +278,56 @@ table.tbl tr:last-child td{border-bottom:none}
 .foot-in p{margin:0;font-size:11.5px;color:var(--ink-3);line-height:1.6}
 .foot-copy{color:var(--ink-4) !important}
 
+/* ---------- 요금제 ---------- */
+.trial-banner{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:15px 18px;border-radius:var(--r);background:linear-gradient(135deg,rgba(37,194,140,.17),rgba(11,36,71,.62));border:1px solid var(--emerald-line);box-shadow:var(--shadow);margin:8px 0 22px}
+.tb-ico{font-size:26px;line-height:1;flex:none}
+.tb-txt{flex:1 1 280px;min-width:0}
+.tb-txt > b{display:block;font-size:14.5px;color:#8ff2cb;letter-spacing:-.01em;line-height:1.4}
+.tb-txt p{margin:4px 0 0;font-size:12.5px;color:var(--ink-2);line-height:1.6}
+.tb-txt p b{color:#8ff2cb;font-weight:900}
+.price-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:stretch;margin-top:6px}
+.plan{position:relative;display:flex;flex-direction:column;border-radius:var(--r);background:var(--card);border:1px solid var(--card-bd);padding:22px 18px 18px;box-shadow:var(--shadow);min-width:0}
+.plan.is-rec{border-color:var(--gold-line);background:linear-gradient(180deg,rgba(232,177,60,.15),rgba(255,255,255,.02));box-shadow:0 16px 44px rgba(232,177,60,.16)}
+.plan-rec{position:absolute;top:-11px;left:18px;font-size:11px;font-weight:900;padding:3px 10px;border-radius:999px;background:linear-gradient(90deg,var(--gold),var(--gold-2));color:#1d1400;letter-spacing:.01em}
+.plan-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.plan-name{font-size:18px;font-weight:900;color:#fff;letter-spacing:-.02em}
+.plan.is-rec .plan-name{color:var(--gold-2)}
+.plan-tag{font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;border:1px solid var(--card-bd-2);background:rgba(255,255,255,.06);color:var(--ink-2);white-space:nowrap}
+.plan.is-rec .plan-tag{color:var(--gold-2);border-color:var(--gold-line);background:var(--gold-soft)}
+.plan-price{display:flex;align-items:baseline;gap:4px;margin:8px 0 2px}
+.plan-price b{font-size:31px;font-weight:900;letter-spacing:-.03em;color:#fff;line-height:1.1}
+.plan.is-rec .plan-price b{color:var(--gold-2)}
+.plan-price span{font-size:12.5px;color:var(--ink-3);font-weight:700}
+.plan-sub{margin:0 0 12px;font-size:12px;color:var(--ink-3);line-height:1.5}
+.plan-list{list-style:none;margin:0 0 16px;padding:0 0 12px;display:flex;flex-direction:column;gap:7px;font-size:12.5px;color:var(--ink-2);border-bottom:1px solid rgba(255,255,255,.08)}
+.plan-list li{display:flex;gap:7px;line-height:1.5}
+.plan-list li:before{content:"✓";color:var(--emerald);font-weight:900;flex:none}
+.plan-list li.head{color:var(--ink);font-weight:800}
+.plan-list li.head:before{content:"◈";color:var(--gold)}
+.plan-cta{margin-top:auto;width:100%}
+.price-vat{margin:16px 2px 0;font-size:12px;color:var(--ink-3);line-height:1.6}
+.price-vat b{color:var(--gold-2)}
+.price-notes{margin-bottom:0}
+.price-status{margin:12px 0 0;font-size:12.5px;font-weight:800;color:var(--gold-2);line-height:1.55}
+.price-status.on{color:#8ff2cb}
+
+/* 잠금 패널 요금 요약 */
+.lock-plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.lp-card{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:12px;background:rgba(0,0,0,.24);border:1px solid var(--card-bd-2);min-width:0}
+.lp-card.is-rec{border-color:var(--gold-line);background:rgba(232,177,60,.1)}
+.lp-name{font-size:12px;font-weight:900;color:var(--ink-2)}
+.lp-card.is-rec .lp-name{color:var(--gold-2)}
+.lp-price{font-size:16px;font-weight:900;color:#fff;letter-spacing:-.02em;line-height:1.3}
+.lp-card.is-rec .lp-price{color:var(--gold-2)}
+.lp-desc{font-size:11.5px;color:var(--ink-3);line-height:1.45}
+.lp-note{margin:0;font-size:12px;color:var(--ink-3);line-height:1.6}
+.lp-more{border:0;background:none;padding:0;color:var(--gold-2);font-weight:800;font-size:12px;text-decoration:underline;cursor:pointer;font-family:inherit}
+
 /* ---------- 반응형 ---------- */
 @media (max-width:980px){
   .hero{grid-template-columns:1fr}
   .stats-row{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .price-grid{grid-template-columns:1fr}
 }
 @media (max-width:720px){
   body{padding-bottom:84px}
@@ -304,6 +350,11 @@ table.tbl tr:last-child td{border-bottom:none}
   .lock-panel{padding:16px 14px}
   .lock-head{gap:10px}
   .lock-head h3{font-size:15.5px}
+  .lock-plans{grid-template-columns:1fr}
+  .trial-banner{padding:13px 14px}
+  .trial-banner .btn{width:100%}
+  .plan{padding:20px 15px 16px}
+  .plan-price b{font-size:28px}
   .modal{padding:8px}
   .modal-card{padding:16px 14px;max-height:94vh;border-radius:14px}
   .sim-grid{grid-template-columns:1fr}
