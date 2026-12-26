@@ -1,0 +1,27 @@
+{
+  "id": "./",
+  "name": "임야 대박나기 — 저가 임야 알짜 레이더 · 지목변경 판독기 · 산지연금 · 12대 수익 아이템 (100% 무료)",
+  "short_name": "임야 대박나기",
+  "description": "법원 경매 진행 중 저가 임야 실매물 24건 알짜 레이더 + 임야 지목변경·개발 100점 판독기(전·답·과수원 농지 전환·대체산림자원조성비 계산기) + 산지연금형 사유림매수 공고 요건 적합도 판독기 + 산림탄소상쇄까지 12대 임야 수익 아이템. 100% 무료, 가입 없음. 매주 월요일 오전 8시 30분 업데이트.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui", "browser"],
+  "orientation": "any",
+  "theme_color": "#0F2E28",
+  "background_color": "#F1F6F3",
+  "categories": ["finance", "business", "utilities"],
+  "icons": [
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "알짜 레이더", "short_name": "레이더", "url": "./index.html#radar", "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "지목변경 판독기", "short_name": "판독기", "url": "./index.html#analyzer", "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "12대 수익 아이템", "short_name": "수익 아이템", "url": "./index.html#strategies", "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "로드맵·주의사항", "short_name": "로드맵", "url": "./index.html#roadmap", "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
