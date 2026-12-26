@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0B2447">
+<title>국토선점 × 탱크옥션 경매 레이더 v2 — 오늘의 알짜 경매 추천</title>
+<meta name="description" content="국토선점 축(국토종합계획·도시기본계획·도시관리계획·2차 공공기관 지방이전)에 걸리는 탱크옥션 진행 중 경매 물건을 2026-12-26 상세페이지 기준으로 추려낸 알짜 경매 레이더. 지역·용도·할인율·선점축 필터, 기일순·할인율순 정렬, D-day 배지, 3단 근거. 무료 열람은 요약 통계와 기일 임박 2건 맛보기, 나머지 상세는 이용 코드로 잠금 해제.">
+<meta name="application-name" content="국토선점 경매 레이더">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="경매 레이더">
+<meta name="mobile-web-app-capable" content="yes">
+<meta property="og:title" content="국토선점 × 탱크옥션 경매 레이더 v2 — 오늘의 알짜 경매 추천">
+<meta property="og:description" content="전국 5대 국토선점 축의 진행 중 알짜 경매 물건 32건. 지역·용도·할인율·선점축 필터와 D-day 배지, 3단 계획 근거. 무료 맛보기 2건 · 이용 코드로 전체 잠금 해제.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sangjun-park-psj.github.io/land-auction-radar/">
+<meta property="og:locale" content="ko_KR">
+<link rel="canonical" href="https://sangjun-park-psj.github.io/land-auction-radar/">
+<link rel="manifest" href="./manifest.webmanifest">
+<script>
+  if ("serviceWorker" in navigator) {
+    var __hadSW = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener("controllerchange", function () { if (__hadSW) location.reload(); });
+  }
+</script>
+<link rel="icon" type="image/png" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="./" aria-label="국토선점 경매 레이더 홈">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <rect width="64" height="64" rx="14" fill="#0B2447"/>
+        <circle cx="32" cy="32" r="21" fill="none" stroke="#E8B13C" stroke-opacity=".55" stroke-width="2"/>
+        <circle cx="32" cy="32" r="13" fill="none" stroke="#E8B13C" stroke-opacity=".7" stroke-width="2"/>
+        <circle cx="32" cy="32" r="5" fill="none" stroke="#E8B13C" stroke-width="2"/>
+        <path d="M32 32 L52 20 A21 21 0 0 0 41 11 Z" fill="#3ED3BE" fill-opacity=".5"/>
+        <circle cx="42" cy="24" r="2.6" fill="#3ED3BE"/>
+        <circle cx="24" cy="41" r="2.2" fill="#FFFFFF"/>
+        <circle cx="32" cy="32" r="3" fill="#E8B13C"/>
+      </svg>
+      <span class="brand-txt">
+        <span class="bn">국토선점 경매 레이더</span>
+        <span class="bs">탱크옥션 알짜 추천 · v2</span>
+      </span>
+    </a>
+
+    <nav class="tabs" role="tablist" aria-label="화면 전환">
+      <button type="button" id="tabRadar" class="tab is-active" role="tab" aria-selected="true" aria-controls="viewRadar">알짜 레이더</button>
+      <button type="button" id="tabBasis" class="tab" role="tab" aria-selected="false" aria-controls="viewBasis">참고 근거</button>
+    </nav>
+
+    <div class="top-actions">
+      <span id="roleChip" class="role-chip" hidden></span>
+      <button type="button" id="gateBtn" class="chip-btn">🔑 코드 입력</button>
+      <button type="button" id="topInstall" class="chip-btn">📲 앱 설치</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ============ 알짜 레이더 (메인) ============ -->
+  <section id="viewRadar" role="tabpanel" aria-labelledby="tabRadar">
+    <div class="wrap">
+
+      <div class="hero">
+        <div class="hero-eyebrow">국토선점 3단 계획 × 2차 공공기관 지방이전 × 탱크옥션 진행 물건</div>
+        <h1>오늘의 <em>알짜 경매 추천</em><br><span class="h1-sub">선점 축에 걸리는 진행 중 물건만</span></h1>
+        <p class="hero-lead">탱크옥션 상세페이지에서 <b>2026-12-26 직접 확인</b>한 값만 담았습니다. 기일 지난 물건과 제휴 비서 보고 8건과 중복되는 사건번호는 뺐습니다. 카드를 누르면 권리 유의·3단 근거·탱크옥션 원문 링크까지 열립니다.</p>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-primary" id="heroGateBtn">🔑 이용 코드로 전체 열람</button>
+          <button type="button" class="btn btn-line" id="heroBasisBtn">📚 참고 근거 보기</button>
+        </div>
+      </div>
+
+      <div id="statsRow" class="stats" aria-label="요약 통계"></div>
+
+      <div id="lockBanner" class="banner banner-lock" hidden>
+        <div class="banner-ico">🔒</div>
+        <div class="banner-txt">
+          <b>무료 열람 중입니다.</b> 요약 통계 · <b>기일 임박 맛보기 2건</b> · 「참고 근거」 탭은 지금 바로 열려 있습니다.
+          나머지 <span id="lockedCountTxt">30</span>건의 상세(사건번호·주소·면적·감정가·최저입찰가·권리 유의·3단 근거)는 <b>이용 코드</b>로 잠금 해제됩니다.
+        </div>
+        <button type="button" class="btn btn-gold" id="bannerGateBtn">코드 입력</button>
+      </div>
+      <div id="unlockBanner" class="banner banner-ok" hidden>
+        <div class="banner-ico">🔓</div>
+        <div class="banner-txt"><b id="unlockTitle">잠금 해제 완료.</b> 전체 <span id="totalCountTxt">32</span>건의 상세를 열람 중입니다. 이 기기에만 기억되고, [잠금] 을 누르면 바로 닫힙니다.</div>
+        <button type="button" class="btn btn-line" id="relockBtn">잠금</button>
+      </div>
+
+      <div class="filters" aria-label="목록 필터">
+        <div class="f-field">
+          <label for="fGroup">지역</label>
+          <select id="fGroup"></select>
+        </div>
+        <div class="f-field">
+          <label for="fType">용도</label>
+          <select id="fType"></select>
+        </div>
+        <div class="f-field">
+          <label for="fDisc">할인율(감정가 대비)</label>
+          <select id="fDisc">
+            <option value="all">전체</option>
+            <option value="low">20% 이하 (깊은 할인)</option>
+            <option value="mid">20~30%</option>
+            <option value="high">30% 초과</option>
+          </select>
+        </div>
+        <div class="f-field">
+          <label for="fAxis">선점축</label>
+          <select id="fAxis"></select>
+        </div>
+        <div class="f-field">
+          <label for="fSort">정렬</label>
+          <select id="fSort">
+            <option value="dday">기일순 (임박 먼저)</option>
+            <option value="disc">할인율순 (낮은 % 먼저)</option>
+            <option value="score">추천순 (자체 점수)</option>
+          </select>
+        </div>
+        <label class="f-check"><input type="checkbox" id="fSoon"> 14일 내 기일만</label>
+        <button type="button" class="f-reset" id="fReset">초기화</button>
+      </div>
+
+      <div class="list-head">
+        <div id="listCount" class="list-count" aria-live="polite"></div>
+        <div class="legend">
+          <span class="lg"><i class="dot dot-free"></i>무료 공개</span>
+          <span class="lg"><i class="dot dot-lock"></i>잠금 상세</span>
+          <span class="lg"><i class="dot dot-ok"></i>직접 확인</span>
+          <span class="lg"><i class="dot dot-partner"></i>제휴 비서 보고</span>
+        </div>
+      </div>
+
+      <div id="listGrid" class="grid"></div>
+      <div id="emptyState" class="empty" hidden>조건에 맞는 물건이 없습니다. 필터를 초기화해 보세요.</div>
+
+      <div class="foot-note">
+        <b>읽는 법</b> · 할인율 = 최저입찰가 ÷ 감정가. <b>D-day</b> 는 2026-12-26 기준 매각기일까지 남은 날. <b>추천순</b>은 할인율·기일 임박·선점축 단계·권리 깔끔함을 조합한 정렬용 자체 지표(투자 판단 아님)입니다.
+        <br>본 자료는 <b>투자 권유가 아니며</b>, 권리·점유·배당은 입찰 전 법원 공부(등기부등본·매각물건명세서·현황조사서·감정평가서)로 반드시 재확인해야 합니다. 낙찰·수익을 약속하지 않습니다.
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 참고 근거 ============ -->
+  <section id="viewBasis" role="tabpanel" aria-labelledby="tabBasis" hidden>
+    <div class="wrap">
+      <div class="hero hero-sm">
+        <div class="hero-eyebrow">정책·계획 설명은 여기로 분리했습니다</div>
+        <h1>참고 근거 <span class="h1-sub">3단 계획 · 2차 공공기관 지방이전</span></h1>
+        <p class="hero-lead">알짜 레이더의 각 물건이 어느 <b>국토선점 축</b>에 걸리는지 그 근거를 모은 탭입니다. ① 국토종합계획 → ② 시·도 도시기본계획 → ③ 도시관리계획(지구단위·고시) → ④ 2차 공공기관 지방이전(2026-12-23 발표).</p>
+      </div>
+      <div id="basisContent"></div>
+      <div class="foot-note">
+        출처: 제5차 국토종합계획 · 각 시·도 도시기본계획 · 도시관리계획 고시 · 제2차 공공기관 지방이전 계획(2026-12-23) · 탱크옥션 용도지역지구 표기.
+        계획은 변경될 수 있으므로 입찰 전 원문 고시를 확인하세요.
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div>국토선점 경매 레이더 v2 · 기준일 2026-12-26 · 탱크옥션 상세페이지 확인값 + 제휴 비서 보고 8건(미검증 배지 표시)</div>
+    <div>정보 제공 목적 · 투자 권유 아님 · 낙찰·수익을 약속하지 않습니다.</div>
+  </div>
+</footer>
+
+<!-- ============ 코드 입력 모달 ============ -->
+<div id="gateModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="gateTitle" hidden>
+  <div class="modal-back" data-close="gateModal"></div>
+  <div class="modal-card modal-sm">
+    <button type="button" class="modal-x" data-close="gateModal" aria-label="닫기">✕</button>
+    <div class="m-eyebrow">PRO 잠금 해제</div>
+    <h2 id="gateTitle">이용 코드 입력</h2>
+    <p class="m-lead">코드를 넣으면 나머지 <b id="gateLockedCount">30</b>건의 상세(사건번호·주소·면적·감정가·최저입찰가·권리 유의·3단 근거·원문 링크)가 열립니다.</p>
+    <form id="gateForm" autocomplete="off">
+      <label class="sr-only" for="gateCode">이용 코드</label>
+      <input id="gateCode" type="text" inputmode="text" autocapitalize="characters" spellcheck="false" placeholder="예: XXXX-XXXX-XXXX-XXXX" maxlength="40" autocomplete="off">
+      <div id="gateErr" class="gate-err" role="alert" hidden></div>
+      <div class="gate-actions">
+        <button type="button" class="btn btn-line" data-close="gateModal">취소</button>
+        <button type="submit" class="btn btn-primary" id="gateSubmit">잠금 해제</button>
+      </div>
+    </form>
+    <p class="m-note">코드는 공개 페이지에 저장되지 않습니다. 확인은 기기 안에서만 이뤄집니다. · 코드가 없으면 <a href="#basis" id="gateBasisLink">참고 근거</a>를 먼저 보세요.</p>
+  </div>
+</div>
+
+<!-- ============ 물건 상세 모달 ============ -->
+<div id="detailModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="detailTitle" hidden>
+  <div class="modal-back" data-close="detailModal"></div>
+  <div class="modal-card">
+    <button type="button" class="modal-x" data-close="detailModal" aria-label="닫기">✕</button>
+    <div id="detailBody"></div>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="./data.js"></script>
+<script src="./gate.js" defer></script>
+<script src="./app.js" defer></script>
+<script src="./shared/pwa-install.js" defer data-app="국토선점 경매 레이더" data-no-fab="1" data-sw="./sw.js"></script>
+<script src="./shared/mobile-back.js" defer></script>
+<script defer src="https://sangjun-park-psj.github.io/shared/db-tracker.js" data-site="land-auction-radar"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "id": "./",
+  "name": "국토선점 × 탱크옥션 경매 레이더 v2 — 오늘의 알짜 경매 추천",
+  "short_name": "경매 레이더",
+  "description": "국토선점 축(국토종합계획·도시기본계획·도시관리계획·2차 공공기관 지방이전)에 걸리는 탱크옥션 진행 중 경매 물건을 2026-12-26 상세페이지 기준으로 추려낸 알짜 경매 레이더. 지역·용도·할인율·선점축 필터, 기일순·할인율순 정렬, D-day 배지, 3단 근거. 무료 맛보기 2건 · 이용 코드로 전체 잠금 해제.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui", "browser"],
+  "orientation": "any",
+  "theme_color": "#0B2447",
+  "background_color": "#F4F7FB",
+  "categories": ["finance", "business", "productivity"],
+  "icons": [
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "알짜 레이더", "short_name": "알짜 레이더", "url": "./index.html", "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "참고 근거", "short_name": "참고 근거", "url": "./index.html#basis", "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
