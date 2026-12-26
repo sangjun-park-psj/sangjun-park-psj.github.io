@@ -1,6 +1,6 @@
 /* 국토선점 × 탱크옥션 경매 레이더 v2 — 서비스워커 (캐시 prefix: land-auction-radar- · 버전 v2) */
 const CACHE_PREFIX = "land-auction-radar-";
-const CACHE = "land-auction-radar-v2";
+const CACHE = "land-auction-radar-v3";
 const SHELL = "./index.html";
 const ASSETS = [
   "./",
