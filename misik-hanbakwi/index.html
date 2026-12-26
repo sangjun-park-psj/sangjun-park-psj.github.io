@@ -1196,8 +1196,189 @@ button { cursor: pointer; }
   }
 }
 </script>
+<style id="proGateCss">
+#proGate,#proBadgeBar{--pg-bg1:#0a3352;--pg-bg2:#11507d;--pg-accent:#FFA184;--pg-accent-ink:#2c1006;--pg-ink:#f2f9ff;--pg-sub:#b6d0e4;--pg-line:rgba(255,161,132,.34);--pg-card:rgba(255,255,255,.06);--pg-glow:rgba(255,161,132,.18)}
+
+/* ===== PRO GATE — 유료 판매 웹앱 접근 코드 잠금 (SHA-256) ===== */
+html.pro-locked{overflow:hidden!important;height:100%!important}
+html.pro-locked body{overflow:hidden!important;height:100%!important;min-height:0!important}
+html.pro-locked body > *:not(#proGate):not(#mb-back){display:none!important}
+html:not(.pro-locked) #proGate{display:none!important}
+
+#proGate{position:fixed;inset:0;z-index:2147482000;display:flex;flex-direction:column;align-items:center;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  padding:clamp(16px,4vw,40px) 16px calc(40px + env(safe-area-inset-bottom,0px));
+  background:radial-gradient(1100px 520px at 50% -12%,var(--pg-glow,rgba(255,255,255,.10)),transparent 62%),linear-gradient(165deg,var(--pg-bg1,#0b1b33),var(--pg-bg2,#152c4d) 55%,var(--pg-bg1,#0b1b33));
+  color:var(--pg-ink,#f6f3ea);font-family:inherit;text-align:left;box-sizing:border-box}
+#proGate *,#proBadgeBar *{box-sizing:border-box}
+#proGate .pg-shell{width:100%;max-width:780px;margin:auto}
+#proGate .pg-topbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:16px}
+#proGate .pg-head{display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 10px;border-radius:999px;border:1px solid var(--pg-line);background:var(--pg-card)}
+#proGate .pg-jump{display:inline-flex;align-items:center;gap:4px;margin-left:auto;padding:6px 12px;border-radius:999px;border:1px dashed var(--pg-accent);background:transparent;color:var(--pg-accent);font-size:12px;font-weight:800;letter-spacing:-.01em;cursor:pointer;white-space:nowrap;font-family:inherit}
+#proGate .pg-jump b{font-weight:900;text-decoration:underline;text-underline-offset:2px}
+#proGate .pg-lock{font-size:14px;line-height:1}
+#proGate .pg-kicker{font-size:11.5px;font-weight:800;letter-spacing:.12em;color:var(--pg-accent);text-transform:uppercase}
+#proGate .pg-title{margin:0 0 12px;font-size:clamp(28px,5vw,44px);font-weight:900;letter-spacing:-.035em;line-height:1.12;color:var(--pg-ink);word-break:keep-all}
+#proGate .pg-accent-txt{color:var(--pg-accent)}
+#proGate .pg-lead{margin:0 0 20px;font-size:clamp(14px,1.5vw,16.5px);line-height:1.72;color:var(--pg-sub);word-break:keep-all;max-width:720px}
+#proGate .pg-feats{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px;margin:0 0 16px;padding:0}
+#proGate .pg-feats li{display:flex;align-items:flex-start;gap:8px;padding:10px 12px;border-radius:14px;border:1px solid var(--pg-line);background:var(--pg-card);font-size:13px;line-height:1.5;color:var(--pg-ink);word-break:keep-all}
+#proGate .pg-feats li b{flex:0 0 auto;color:var(--pg-accent);font-weight:900;font-size:13px}
+#proGate .pg-panel{margin:0 0 14px;padding:16px;border-radius:18px;border:1px solid var(--pg-line);background:var(--pg-card)}
+#proGate .pg-ph{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;font-size:12px;font-weight:700;color:var(--pg-sub)}
+#proGate .pg-tag{display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;background:var(--pg-accent);color:var(--pg-accent-ink);font-size:11.5px;font-weight:900;letter-spacing:.02em;white-space:nowrap}
+#proGate .pg-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+#proGate .pg-chip{display:inline-flex;align-items:center;padding:5px 10px;border-radius:999px;border:1px solid var(--pg-line);background:rgba(255,255,255,.06);font-size:12px;font-weight:700;color:var(--pg-ink)}
+#proGate .pg-chip.on{background:var(--pg-accent);color:var(--pg-accent-ink);border-color:transparent}
+#proGate .pg-cap{margin:10px 0 0;font-size:11.5px;line-height:1.55;color:var(--pg-sub);opacity:.92}
+#proGate .pg-mini{margin:8px 0 0;font-size:12px;line-height:1.55;color:var(--pg-sub)}
+#proGate .pg-mini b{color:var(--pg-ink)}
+#proGate .pg-buytxt{margin:10px 0 0;font-size:13px;line-height:1.65;color:var(--pg-sub);word-break:keep-all}
+#proGate .pg-buytxt b{color:var(--pg-ink)}
+#proGate .pg-link{color:var(--pg-accent);font-weight:800;text-decoration:underline;text-underline-offset:3px}
+
+/* 가격 3단 */
+#proGate .pg-buy-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#proGate .pg-price{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:14px;border:1px solid var(--pg-line);background:rgba(0,0,0,.18)}
+#proGate .pg-price.feat{border-color:var(--pg-accent);box-shadow:inset 0 0 0 1px var(--pg-accent)}
+#proGate .pg-price span{font-size:10.5px;font-weight:800;letter-spacing:.08em;color:var(--pg-accent)}
+#proGate .pg-price strong{font-size:16px;font-weight:900;color:var(--pg-ink)}
+#proGate .pg-price em{font-style:normal;font-size:11px;color:var(--pg-sub)}
+@media (max-width:520px){#proGate .pg-buy-grid{grid-template-columns:1fr}}
+
+/* 대표 맛보기 — 키워드세공 */
+#proGate .pg-kwbox{padding:12px 14px;border-radius:14px;border:1px solid var(--pg-line);background:rgba(0,0,0,.20)}
+#proGate .pg-kwtop{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:14px}
+#proGate .pg-kwc{padding:3px 8px;border-radius:8px;background:rgba(255,255,255,.10);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;font-weight:700;color:var(--pg-ink)}
+#proGate .pg-arrow{color:var(--pg-accent);font-weight:900}
+#proGate .pg-kw{font-size:17px;font-weight:900;color:var(--pg-ink);letter-spacing:-.02em;word-break:keep-all}
+
+/* 대표 맛보기 — Sona 대화 */
+#proGate .pg-dialog{display:flex;flex-direction:column;gap:8px}
+#proGate .pg-bub{max-width:92%;padding:10px 12px;border-radius:16px;border:1px solid var(--pg-line);background:rgba(0,0,0,.20)}
+#proGate .pg-bub.me{border-bottom-left-radius:6px;align-self:flex-start}
+#proGate .pg-bub.them{align-self:flex-end;border-bottom-right-radius:6px;border-color:var(--pg-accent);background:rgba(255,255,255,.07)}
+#proGate .pg-bub .pg-lang{display:block;font-size:10.5px;font-weight:800;letter-spacing:.04em;color:var(--pg-accent);margin-bottom:3px}
+#proGate .pg-bub p{margin:0;font-size:14px;line-height:1.55;color:var(--pg-ink);font-weight:600;word-break:keep-all}
+
+/* 대표 맛보기 — AI HUB 비교 */
+#proGate .pg-cmp-q{padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.08);border:1px solid var(--pg-line);font-size:13.5px;font-weight:700;color:var(--pg-ink)}
+#proGate .pg-cmp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+#proGate .pg-cmp-a{padding:10px;border-radius:12px;border:1px solid var(--pg-line);background:rgba(0,0,0,.2)}
+#proGate .pg-cmp-a b{display:block;font-size:11.5px;letter-spacing:.03em;margin-bottom:4px}
+#proGate .pg-cmp-a p{margin:0;font-size:12px;line-height:1.5;color:var(--pg-sub)}
+#proGate .pg-cmp-syn{margin-top:8px;padding:10px 12px;border-radius:12px;border:1px solid var(--pg-accent);background:rgba(255,255,255,.06)}
+#proGate .pg-cmp-syn b{font-size:11.5px;color:var(--pg-accent)}
+#proGate .pg-cmp-syn p{margin:4px 0 0;font-size:12.5px;line-height:1.5;color:var(--pg-ink)}
+@media (max-width:560px){#proGate .pg-cmp-grid{grid-template-columns:1fr}}
+
+/* 대표 맛보기 — 미리보기 카드 (바로숙박 · 미식한바퀴) */
+#proGate .pg-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px}
+#proGate .pg-card{padding:12px;border-radius:14px;border:1px solid var(--pg-line);background:rgba(0,0,0,.2);display:flex;flex-direction:column;gap:4px}
+#proGate .pg-card .pg-card-top{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:10.5px;font-weight:800;color:var(--pg-accent);letter-spacing:.03em}
+#proGate .pg-card strong{font-size:14.5px;font-weight:900;color:var(--pg-ink);letter-spacing:-.02em;word-break:keep-all}
+#proGate .pg-card .pg-card-meta{font-size:11.5px;color:var(--pg-sub)}
+#proGate .pg-card .pg-card-price{font-size:12.5px;font-weight:800;color:var(--pg-ink);margin-top:2px}
+
+/* 대표 맛보기 — store-auto 14일 쿠폰 티켓 */
+#proGate .pg-ticket{border-radius:16px;border:1px dashed var(--pg-accent);background:rgba(0,0,0,.22);padding:14px;position:relative;overflow:hidden}
+#proGate .pg-ticket-h{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px;font-weight:800;letter-spacing:.04em;color:var(--pg-sub);margin-bottom:8px}
+#proGate .pg-ticket-h span{padding:2px 8px;border-radius:999px;background:var(--pg-accent);color:var(--pg-accent-ink)}
+#proGate .pg-ticket-t{font-size:19px;font-weight:900;color:var(--pg-ink);letter-spacing:-.02em;line-height:1.3}
+#proGate .pg-ticket-t b{color:var(--pg-accent)}
+#proGate .pg-ticket-m{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-top:10px;padding-top:10px;border-top:1px dashed var(--pg-line);font-size:12px;color:var(--pg-sub);font-weight:700}
+#proGate .pg-ticket-m code{font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em;color:var(--pg-ink)}
+
+/* 접근 코드 폼 */
+#proGate .pg-form{margin:4px 0 0;padding:16px;border-radius:18px;border:1px solid var(--pg-line);background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.03))}
+#proGate .pg-label{display:block;margin-bottom:8px;font-size:12.5px;font-weight:800;letter-spacing:.04em;color:var(--pg-ink)}
+#proGate .pg-row{display:flex;gap:8px}
+#proGate .pg-input{flex:1 1 auto;min-width:0;height:50px;border-radius:12px;border:1px solid var(--pg-line);background:rgba(0,0,0,.32);color:var(--pg-ink);padding:0 14px;font-size:16px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;outline:none;font-family:inherit}
+#proGate .pg-input::placeholder{color:var(--pg-sub);opacity:.72;font-weight:600;letter-spacing:0;text-transform:none;font-size:14px}
+#proGate .pg-input:focus{border-color:var(--pg-accent);box-shadow:0 0 0 3px rgba(255,255,255,.14)}
+#proGate .pg-btn{flex:0 0 auto;height:50px;padding:0 20px;border-radius:12px;border:0;background:var(--pg-accent);color:var(--pg-accent-ink);font-size:15px;font-weight:900;letter-spacing:-.01em;cursor:pointer;white-space:nowrap;font-family:inherit}
+#proGate .pg-btn:active{transform:translateY(1px)}
+#proGate .pg-msg{min-height:20px;margin:8px 2px 0;font-size:13px;line-height:1.45;font-weight:700;color:#ffb4a8}
+#proGate .pg-msg.ok{color:#9df0c4}
+#proGate .pg-note{margin:6px 2px 0;font-size:11.5px;line-height:1.55;color:var(--pg-sub)}
+#proGate .pg-foot{margin:16px 2px 0;font-size:11px;color:var(--pg-sub);opacity:.72;text-align:center}
+@media (max-width:480px){
+  #proGate .pg-row{flex-direction:column}
+  #proGate .pg-btn{width:100%}
+}
+
+/* 상단 PRO 인증됨 배지 바 (해제 후 표시 · document.body 첫 자식으로 삽입) */
+#proBadgeBar{position:relative;z-index:2147482000;display:flex;align-items:center;justify-content:center;gap:8px;height:32px;padding:0 10px;
+  background:linear-gradient(90deg,var(--pg-bg1,#0b1b33),var(--pg-bg2,#15304f) 50%,var(--pg-bg1,#0b1b33));color:var(--pg-ink,#fff);
+  border-bottom:1px solid var(--pg-line,rgba(255,255,255,.18));font-size:12px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;box-sizing:border-box;font-family:inherit}
+#proBadgeBar .pg-bb-ic{font-size:13px;line-height:1}
+#proBadgeBar strong{font-weight:900;color:var(--pg-accent,#fff)}
+#proBadgeBar .pg-bb-sub{font-weight:600;opacity:.78;overflow:hidden;text-overflow:ellipsis}
+#proBadgeBar .pg-bb-btn{flex:0 0 auto;height:22px;padding:0 10px;border-radius:999px;border:1px solid currentColor;background:transparent;color:var(--pg-ink,#fff);font-size:11.5px;font-weight:800;cursor:pointer;font-family:inherit;line-height:1}
+#proBadgeBar .pg-bb-btn:hover{background:rgba(255,255,255,.12)}
+@media (max-width:600px){#proBadgeBar .pg-bb-sub{display:none}}
+</style>
+<script id="proGateBoot">
+window.PRO_GATE={store:'psj_pro_pass_v1',hashes:['adb50a1c78d05635a0c5da836fbce60551209ca06cb7a06f2f8f7913176c8cc0','3b79e774f1dd4a07fea4e153dba685ffeef8df69602e5669088572dadc82cda3','3a942f67683a852453cb9225052bf22bd3230ebbd0a79522435c43e03b3ee474','c4616931bccca40e4c9857deaf7a563e9cec8095ae474cdeadcf899f41c4d419'],ownerHashes:['3a942f67683a852453cb9225052bf22bd3230ebbd0a79522435c43e03b3ee474','c4616931bccca40e4c9857deaf7a563e9cec8095ae474cdeadcf899f41c4d419'],tmKey:'telemed-setup-v4-pro',tmOwnerHash:'3312f1bb11d0ec80bf0d5e58ad14c5ddc592dfd73cbf99621be4dba46fee3742'};
+(function(){var c=window.PRO_GATE;
+function rd(){var v='';try{v=localStorage.getItem(c.store)||''}catch(e){}return v;}
+function tm(){try{var s=JSON.parse(localStorage.getItem(c.tmKey)||'null');return !!(s&&s.v===4&&s.h===c.tmOwnerHash);}catch(e){return false;}}
+function ok(){return c.hashes.indexOf(rd())>-1||tm();}
+document.documentElement.classList.add(ok()?'pro-unlocked':'pro-locked');
+window.ProGate={isUnlocked:ok};})();
+</script>
 </head>
 <body>
+<!-- PRO_GATE_START — 유료 판매 웹앱 접근 코드 잠금 -->
+<div id="proGate" role="dialog" aria-modal="true" aria-labelledby="pgTitle" aria-describedby="pgLead">
+  <div class="pg-shell">
+
+    <div class="pg-topbar"><div class="pg-head"><span class="pg-lock" aria-hidden="true">&#128274;</span><span class="pg-kicker">PRO 전용 · 접근 코드 잠금</span></div><button type="button" class="pg-jump" id="pgJump">이미 코드가 있나요? <b>코드 입력 &darr;</b></button></div>
+    <h1 id="pgTitle" class="pg-title">미식한바퀴 <span class="pg-accent-txt">· 맛집·핫플·명소</span></h1>
+    <p id="pgLead" class="pg-lead">전국 맛집·핫플·명소를 지역별로 모으고, 여행 코스로 잇는 로컬 가이드입니다. 지역·카테고리로 찾고, 찜해 두고, 나만의 코스로 묶어 보세요.</p>
+
+    <ul class="pg-feats" aria-label="기능 구성">
+      <li><b>&#127843;</b><span>전국 지역별 맛집·카페·명소 추천 (지역·카테고리 필터)</span></li>
+      <li><b>&#128663;</b><span>지역별 추천 여행 코스 · 내 여행 코스</span></li>
+      <li><b>&#10084;</b><span>찜(하트) · 방문 완료 저장 — 내 기기에만 저장</span></li>
+      <li><b>&#10133;</b><span>무료 업체 등록(2분) · 바로 미리보기</span></li>
+      <li><b>&#128506;</b><span>전국 권역 한눈에 — 권역별 수록 현황</span></li>
+      <li><b>&#129309;</b><span>경주 보문채펜션 × 바로숙박 0% 연계 카드</span></li>
+    </ul>
+
+    <section class="pg-panel pg-sample" aria-label="대표 맛보기">
+      <div class="pg-ph"><span class="pg-tag">미리보기 카드</span>장소 3곳 맛보기 — 전체 목록·코스·등록은 잠금 해제 후</div>
+      <div class="pg-cards">
+        <div class="pg-card"><div class="pg-card-top"><span>포항 흥해 · 카페·핫플</span><span>&#11088; 최상위 고정</span></div><strong>마초마린 카페</strong><span class="pg-card-meta">포항 흥해 · 커피와 브런치, 동해 바다 전망</span><span class="pg-card-price">영업 09:00~22:00 (화요일 휴무)</span></div>
+        <div class="pg-card"><div class="pg-card-top"><span>포항 북구 · 명소</span><span>한국관광 100선</span></div><strong>포항 스페이스워크</strong><span class="pg-card-meta">야경·파노라마 전망</span><span class="pg-card-price">무료입장 · 환호공원</span></div>
+        <div class="pg-card"><div class="pg-card-top"><span>경주 황남동 · 명소</span><span>한국관광 100선</span></div><strong>황리단길·대릉원·첨성대</strong><span class="pg-card-meta">고분 산책 · 동궁과 월지 야경</span><span class="pg-card-price">도보코스 · 포토스팟</span></div>
+      </div>
+      <p class="pg-cap">미리보기 카드입니다. 전국 장소 목록·여행 코스·찜 저장·무료 업체 등록은 코드 입력 후 열립니다.</p>
+    </section>
+
+    <section class="pg-panel pg-buy" aria-label="가격·구매 안내">
+      <div class="pg-ph"><span class="pg-tag">가격 · 구매 안내</span>지역·매장 전용 제작·납품</div>
+      <div class="pg-buy-grid">
+        <div class="pg-price"><span>STANDARD</span><strong>29,000원</strong><em>원본 템플릿</em></div>
+        <div class="pg-price feat"><span>DELUXE</span><strong>79,000원</strong><em>상호·로고 맞춤</em></div>
+        <div class="pg-price"><span>PREMIUM</span><strong>149,000원</strong><em>배포·QR까지</em></div>
+      </div>
+      <p class="pg-buytxt">포스타입 <b>「독자 웹앱 5종 템플릿 패키지」 (29,000P)</b>를 구매하시면 <b>유료 구간에 접근 코드</b>가 있습니다. 코드 한 번으로 <b>Sona · AI HUB · 매장 단골 자동화 8단계 · 바로숙박 0% · 미식한바퀴</b> 다섯 앱의 잠금이 모두 풀립니다.</p>
+      <p class="pg-buytxt"><a class="pg-link" href="https://www.postype.com/@marketing30steps/post/23929591" target="_blank" rel="noopener">포스타입 「독자 웹앱 5종 템플릿 패키지」 &rarr;</a></p>
+    </section>
+
+    <form id="pgForm" class="pg-form" autocomplete="off" novalidate>
+      <label class="pg-label" for="pgCode">접근 코드</label>
+      <div class="pg-row">
+        <input id="pgCode" class="pg-input" type="text" inputmode="text" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="40" placeholder="구매 후 받은 접근 코드를 입력하세요">
+        <button id="pgUnlock" class="pg-btn" type="submit">잠금 해제</button>
+      </div>
+      <p id="pgMsg" class="pg-msg" role="status" aria-live="polite"></p>
+      <p class="pg-note">코드는 이 기기에만 저장되며 서버로 전송되지 않습니다. 한 번 인증하면 이 브라우저에서 새로고침해도 유지됩니다.</p>
+    </form>
+    <p class="pg-foot">미식한바퀴 · 전국 맛집·핫플·명소 &amp; 여행 코스</p>
+  </div>
+</div>
+<!-- PRO_GATE_END -->
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
@@ -1574,6 +1755,7 @@ button { cursor: pointer; }
    · 찜·방문완료·직접 등록은 이 기기의 localStorage에만 저장됩니다.
    · 기존 저장 키 호환: mj365_fav_<id> · mj365_done_<id> · mj365_custom_<id>
    ========================================================================== */
+function proOK() { return !window.ProGate || window.ProGate.isUnlocked(); }
 const MISIK_CONFIG = Object.freeze({
   appName: "미식한바퀴",
   version: "3.0.0-live",
@@ -2189,6 +2371,7 @@ function renderRegPreview() {
 }
 
 function openModal(id) {
+  if (!proOK()) return;
   if (!id || id === "__preview__") return;
   const p = allPlaces().find(x => x.id === id);
   if (!p) return;
@@ -2235,6 +2418,7 @@ function closeModal() {
 }
 
 function toggleFav(id) {
+  if (!proOK()) return;
   const k = MisikStore.prefix.fav + id;
   if (MisikStore.get(k) === "1") {
     MisikStore.remove(k);
@@ -2251,6 +2435,7 @@ function toggleFav(id) {
 }
 
 function switchView(v) {
+  if (!proOK()) return;
   state.view = v;
   document.querySelectorAll(".view").forEach(el => el.classList.remove("active"));
   document.getElementById("view-" + v).classList.add("active");
@@ -2374,6 +2559,7 @@ document.getElementById("delYesBtn").addEventListener("click", () => {
 
 document.getElementById("regForm").addEventListener("submit", e => {
   e.preventDefault();
+  if (!proOK()) return;
   const name = document.getElementById("rName").value.trim();
   const desc = document.getElementById("rDesc").value.trim();
   if (!name || !desc) {
@@ -2434,6 +2620,7 @@ document.addEventListener("keydown", e => {
   if (document.getElementById("detailOverlay").classList.contains("open")) closeModal();
 });
 
+if (proOK()) {
 renderStayBanners();
 renderRails();
 renderExplore();
@@ -2441,6 +2628,7 @@ renderSaved();
 renderAtlas();
 renderRegPreview();
 renderCourses();
+}
 </script>
 <script src="/shared/db-tracker.js" defer data-site="misik-hanbakwi"></script>
 <script>
@@ -2449,5 +2637,157 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
 }
 </script>
   <script src="/shared/mobile-back.js" defer></script>
+<script id="proGateUI">
+(function(){
+  'use strict';
+  var CFG = window.PRO_GATE || {};
+  var KEY = CFG.store || 'psj_pro_pass_v1';
+  var HASHES = CFG.hashes || [];
+  var PG = window.ProGate = window.ProGate || {};
+
+  /* ---- SHA-256 (UTF-8 문자열 → 소문자 hex) ---- */
+  function sha256hex(str) {
+    function rr(v, n) { return (v >>> n) | (v << (32 - n)); }
+    var MP = Math.pow, MAX = MP(2, 32);
+    var H = [], K = [], pc = 0, comp = {}, i;
+    for (var c = 2; pc < 64; c++) {
+      if (!comp[c]) {
+        for (i = 0; i < 313; i += c) comp[i] = c;
+        H[pc] = (MP(c, .5) * MAX) | 0;
+        K[pc++] = (MP(c, 1 / 3) * MAX) | 0;
+      }
+    }
+    H = H.slice(0, 8);
+    var s = String(str == null ? '' : str), bytes = [];
+    for (i = 0; i < s.length; i++) {
+      var ch = s.charCodeAt(i);
+      if (ch < 128) bytes.push(ch);
+      else if (ch < 2048) { bytes.push(192 | (ch >> 6), 128 | (ch & 63)); }
+      else { bytes.push(224 | (ch >> 12), 128 | ((ch >> 6) & 63), 128 | (ch & 63)); }
+    }
+    var bits = bytes.length * 8;
+    bytes.push(0x80);
+    while (bytes.length % 64 !== 56) bytes.push(0);
+    bytes.push(0, 0, 0, 0);
+    bytes.push((bits >>> 24) & 255, (bits >>> 16) & 255, (bits >>> 8) & 255, bits & 255);
+    for (var off = 0; off < bytes.length; off += 64) {
+      var w = new Array(64);
+      for (i = 0; i < 16; i++) {
+        var p = off + i * 4;
+        w[i] = ((bytes[p] << 24) | (bytes[p + 1] << 16) | (bytes[p + 2] << 8) | bytes[p + 3]) | 0;
+      }
+      for (i = 16; i < 64; i++) {
+        var x = w[i - 15], y = w[i - 2];
+        w[i] = (w[i - 16] + ((rr(x, 7) ^ rr(x, 18) ^ (x >>> 3))) + w[i - 7] + ((rr(y, 17) ^ rr(y, 19) ^ (y >>> 10)))) | 0;
+      }
+      var a = H[0], b = H[1], c2 = H[2], d = H[3], e = H[4], f = H[5], g = H[6], h = H[7];
+      for (i = 0; i < 64; i++) {
+        var S1 = rr(e, 6) ^ rr(e, 11) ^ rr(e, 25);
+        var chv = (e & f) ^ ((~e) & g);
+        var t1 = (h + S1 + chv + K[i] + w[i]) | 0;
+        var S0 = rr(a, 2) ^ rr(a, 13) ^ rr(a, 22);
+        var maj = (a & b) ^ (a & c2) ^ (b & c2);
+        var t2 = (S0 + maj) | 0;
+        h = g; g = f; f = e; e = (d + t1) | 0; d = c2; c2 = b; b = a; a = (t1 + t2) | 0;
+      }
+      H[0] = (H[0] + a) | 0; H[1] = (H[1] + b) | 0; H[2] = (H[2] + c2) | 0; H[3] = (H[3] + d) | 0;
+      H[4] = (H[4] + e) | 0; H[5] = (H[5] + f) | 0; H[6] = (H[6] + g) | 0; H[7] = (H[7] + h) | 0;
+    }
+    var out = '';
+    for (i = 0; i < 8; i++) {
+      for (var j = 3; j >= 0; j--) {
+        var bt = (H[i] >> (j * 8)) & 255;
+        out += ((bt < 16) ? '0' : '') + bt.toString(16);
+      }
+    }
+    return out;
+  }
+
+  var OWNER_HASHES = CFG.ownerHashes || [];
+  var TM_KEY = CFG.tmKey || 'telemed-setup-v4-pro';
+  var TM_OWNER = CFG.tmOwnerHash || '';
+  function normCode(s) { return String(s == null ? '' : s).trim().toUpperCase().replace(/\s+/g, ''); }
+  function checkCands(raw) {
+    var v = normCode(raw);
+    return [v, v.replace(/[^A-Z0-9]/g, '')];
+  }
+  function stored() { try { return localStorage.getItem(KEY) || ''; } catch (e) { return ''; } }
+  function tmOwnerOn() {
+    if (!TM_OWNER) return false;
+    try { var s = JSON.parse(localStorage.getItem(TM_KEY) || 'null'); return !!(s && s.v === 4 && s.h === TM_OWNER); } catch (e) { return false; }
+  }
+  function isUnlocked() { return HASHES.indexOf(stored()) > -1 || tmOwnerOn(); }
+  PG.isUnlocked = isUnlocked;
+  PG.sha256hex = sha256hex;
+  PG.lock = function () {
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    try { var s = JSON.parse(localStorage.getItem(TM_KEY) || 'null'); if (s && s.h === TM_OWNER) localStorage.removeItem(TM_KEY); } catch (e) {}
+  };
+
+  function $(id) { return document.getElementById(id); }
+  function setMsg(text, ok) { var m = $('pgMsg'); if (!m) return; m.textContent = text || ''; m.className = 'pg-msg' + (ok ? ' ok' : ''); }
+
+  function tryUnlock(raw) {
+    var cands = checkCands(raw);
+    if (!cands[0]) { setMsg('접근 코드를 입력해 주세요.'); return false; }
+    var hit = '';
+    for (var i = 0; i < cands.length && !hit; i++) {
+      if (!cands[i]) continue;
+      var h = sha256hex(cands[i]);
+      if (HASHES.indexOf(h) > -1) hit = h;
+    }
+    if (hit) {
+      try { localStorage.setItem(KEY, hit); } catch (e) {}
+      if (OWNER_HASHES.indexOf(hit) > -1 && TM_OWNER) {
+        try {
+          var cur = null; try { cur = JSON.parse(localStorage.getItem(TM_KEY) || 'null'); } catch (e2) {}
+          if (!(cur && cur.v === 4 && cur.h === TM_OWNER)) {
+            localStorage.setItem(TM_KEY, JSON.stringify({ v: 4, h: TM_OWNER, t: Date.now(), role: 'owner' }));
+          }
+        } catch (e3) {}
+      }
+      setMsg('확인되었습니다. 잠금을 해제합니다…', true);
+      setTimeout(function () { location.reload(); }, 350);
+      return true;
+    }
+    setMsg('코드가 맞지 않습니다. 구매 완료 안내의 접근 코드를 다시 확인해 주세요.');
+    return false;
+  }
+
+  function mountBadge() {
+    if ($('proBadgeBar') || !document.body) return;
+    var bar = document.createElement('div');
+    bar.id = 'proBadgeBar';
+    bar.setAttribute('role', 'status');
+    bar.innerHTML = '<span class="pg-bb-ic" aria-hidden="true">\uD83D\uDD13</span><strong>PRO 인증됨</strong><span class="pg-bb-sub">\uC774 \uAE30\uAE30\uC5D0\uC11C \uC811\uADFC \uCF54\uB4DC\uAC00 \uD655\uC778\uB418\uC5C8\uC2B5\uB2C8\uB2E4</span><button type="button" class="pg-bb-btn" id="proBadgeClear" title="\uC774 \uAE30\uAE30\uC758 \uC778\uC99D\uC744 \uD574\uC81C\uD569\uB2C8\uB2E4">\uCF54\uB4DC \uD574\uC81C</button>';
+    document.body.insertBefore(bar, document.body.firstChild);
+    var btn = $('proBadgeClear');
+    if (btn) btn.addEventListener('click', function () {
+      if (!window.confirm('\uC774 \uAE30\uAE30\uC758 \uC811\uADFC \uCF54\uB4DC\uB97C \uD574\uC81C\uD560\uAE4C\uC694?\n\uD574\uC81C\uD558\uBA74 \uB2E4\uC2DC \uCF54\uB4DC\uB97C \uC785\uB825\uD574\uC57C \uC7A0\uAE08\uC774 \uD480\uB9BD\uB2C8\uB2E4.'));
+      PG.lock();
+      location.reload();
+    });
+  }
+
+  function init() {
+    var ok = isUnlocked();
+    var root = document.documentElement;
+    root.classList.toggle('pro-locked', !ok);
+    root.classList.toggle('pro-unlocked', ok);
+    if (ok) mountBadge();
+    var form = $('pgForm'), input = $('pgCode');
+    if (form) form.addEventListener('submit', function (e) { e.preventDefault(); tryUnlock(input ? input.value : ''); });
+    if (input) input.addEventListener('input', function () { var m = $('pgMsg'); if (m && m.textContent) setMsg(''); });
+    var jump = $('pgJump');
+    if (jump) jump.addEventListener('click', function () {
+      var f = $('pgForm'); if (f && f.scrollIntoView) f.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (input) setTimeout(function () { try { input.focus({ preventScroll: true }); } catch (e) {} }, 380);
+    });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
 </body>
 </html>

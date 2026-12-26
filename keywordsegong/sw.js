@@ -1,5 +1,5 @@
 /* 키워드세공 PRO 서비스 워커 — 오프라인 셸 캐시 */
-const CACHE = 'keywordsegong-v1.0.0';
+const CACHE = 'keywordsegong-v1.1.0';
 const ASSETS = [
   './',
   './index.html',
