@@ -909,7 +909,16 @@
   function renderStrategyTable() {
     var tb = $('#strategyTableBody'); if (!tb) return;
     tb.innerHTML = STRATEGIES.map(function (s) {
-      return '<tr><td><b>' + s.num + '</b></td><td><b>' + s.emoji + ' ' + esc(s.name) + '</b></td><td><span class="badge badge-timing">' + esc(s.timing) + '</span></td><td>' + esc(s.sanji) + '</td><td>' + esc(s.cost) + '</td><td>' + esc(s.revenue) + '</td><td>' + esc(s.difficulty) + '</td><td>' + esc(s.agency) + '</td></tr>';
+      return '<tr>' +
+        '<td data-label="번호" class="cmp-num"><b>' + s.num + '</b></td>' +
+        '<td data-label="수익 아이템" class="cmp-title"><b>' + s.emoji + ' ' + esc(s.name) + '</b></td>' +
+        '<td data-label="예상 첫 수익 시점"><span class="badge badge-timing">' + esc(s.timing) + '</span></td>' +
+        '<td data-label="적합 산지구분">' + esc(s.sanji) + '</td>' +
+        '<td data-label="초기 비용">' + esc(s.cost) + '</td>' +
+        '<td data-label="수익 구조">' + esc(s.revenue) + '</td>' +
+        '<td data-label="인허가 난이도">' + esc(s.difficulty) + '</td>' +
+        '<td data-label="공식 신청처">' + esc(s.agency) + '</td>' +
+      '</tr>';
     }).join('');
   }
   function renderStrategyCards() {
@@ -1025,7 +1034,13 @@
     }).join('');
     var tb = $('#fiveStageBody');
     if (tb) tb.innerHTML = FIVE_STAGE.map(function (s) {
-      return '<tr><td><b>' + esc(s.s) + '</b><br>' + esc(s.t) + '</td><td>' + esc(s.t) + '</td><td>' + esc(s.docs) + '</td><td>' + esc(s.period) + '</td><td>' + esc(s.risk) + '</td></tr>';
+      return '<tr>' +
+        '<td data-label="단계" class="cmp-title"><b>' + esc(s.s) + ' · ' + esc(s.t) + '</b></td>' +
+        '<td data-label="핵심 내용">' + esc(s.t) + '</td>' +
+        '<td data-label="주요 서류·기관">' + esc(s.docs) + '</td>' +
+        '<td data-label="소요 기간">' + esc(s.period) + '</td>' +
+        '<td data-label="병목·주의점">' + esc(s.risk) + '</td>' +
+      '</tr>';
     }).join('');
     var f6 = $('#failTop6');
     if (f6) f6.innerHTML = FAIL_TOP6.map(function (f) {

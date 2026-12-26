@@ -1,6 +1,6 @@
-/* 임야 대박나기 — 서비스워커 (캐시 prefix: forest-jackpot- · 버전 forest-jackpot-v1) */
+/* 임야 대박나기 — 서비스워커 (캐시 prefix: forest-jackpot- · 버전 forest-jackpot-v2) */
 const CACHE_PREFIX = "forest-jackpot-";
-const CACHE = "forest-jackpot-v1";
+const CACHE = "forest-jackpot-v2";
 const SHELL = "./index.html";
 const ASSETS = [
   "./", "./index.html", "./styles.css", "./data.js", "./app.js",
