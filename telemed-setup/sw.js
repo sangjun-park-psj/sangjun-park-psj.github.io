@@ -1,6 +1,6 @@
-/* 원격진료세팅 — 서비스워커 (캐시 prefix: telemed-setup- · 버전 telemed-setup-v3) */
+/* 원격진료세팅 — 서비스워커 (캐시 prefix: telemed-setup- · 버전 telemed-setup-v4) */
 const CACHE_PREFIX = "telemed-setup-";
-const CACHE = "telemed-setup-v3";
+const CACHE = "telemed-setup-v4";
 const SHELL = "./index.html";
 const ASSETS = [
   "./",
@@ -9,6 +9,7 @@ const ASSETS = [
   "./offline.html",
   "./sitemap.xml",
   "./llms.txt",
+  "./pro-gate.js",
   "./guide.js",
   "./studio.js",
   "./fonts/PretendardVariable.woff2",

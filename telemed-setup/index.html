@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="ko">
+<html lang="ko" class="pro-locked">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0B2447">
-<meta name="description" content="원격진료세팅 — 2026년 12월 24일 시행 개정 의료법에 맞춰 의원이 직접 운영하는 비대면진료를 100% 자동으로 세팅하는 셀프형 웹앱. 앱 설치 → 3분 자동 진단(0원) → 자동 해결 도우미에 질문하면 즉시 답변·문안 자동 생성 → 세팅 라이트 29만 원·스탠다드 59만 원, 월 관리 9.9만 원. 진단·처방은 의사가 합니다. 무료 체험판.">
+<meta name="description" content="원격진료세팅 — 2026년 12월 24일 시행 개정 의료법에 맞춰 의원이 직접 운영하는 비대면진료를 100% 자동으로 세팅하는 셀프형 웹앱. 앱 설치 → 3분 자동 진단(0원) → 자동 해결 도우미에 질문하면 즉시 답변·문안 자동 생성 → 세팅 라이트 29만 원·스탠다드 59만 원, 월 관리 9.9만 원. 진단·처방은 의사가 합니다. 무료 체험 3문항 · 유료 이용 코드(PRO)로 전체 잠금 해제.">
 <title>원격진료세팅 | 의원 비대면진료 100% 자동 셀프 세팅 (무료 체험판)</title>
 <meta name="application-name" content="원격진료세팅">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-title" content="원격진료세팅">
 <meta name="mobile-web-app-capable" content="yes">
 <meta property="og:title" content="원격진료세팅 — 의원 비대면진료 100% 자동 셀프 세팅">
-<meta property="og:description" content="앱 설치 → 3분 자동 진단(0원) → 질문하면 시스템이 즉시 답하고 동의서·요금표·체크리스트를 자동 생성 → 세팅 라이트 29만 원·스탠다드 59만 원·월 관리 9.9만 원(약정 없음). 진단·처방은 의사가 합니다. 무료 체험판.">
+<meta property="og:description" content="앱 설치 → 3분 자동 진단(0원) → 질문하면 시스템이 즉시 답하고 동의서·요금표·체크리스트를 자동 생성 → 세팅 라이트 29만 원·스탠다드 59만 원·월 관리 9.9만 원(약정 없음). 진단·처방은 의사가 합니다. 무료 체험 3문항 · 유료 이용 코드(PRO)로 전체 잠금 해제.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://sangjun-park-psj.github.io/telemed-setup/">
 <meta property="og:locale" content="ko_KR">
@@ -486,11 +486,79 @@ footer.site a{color:#C7D8EC;text-decoration:underline;text-underline-offset:2px}
   .hc-chips span{font-size:11px}
   .hero h1{font-size:28px}
 }
+
+/* ===== PRO 게이트 (v4 유료 이용 코드 잠금) ===== */
+[hidden]{display:none !important}
+.pro-strip{background:#0A1B33;color:#D5E3F5;font-size:12.5px;letter-spacing:-.01em;line-height:1.5;padding:9px 16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:7px 12px;text-align:center}
+.pro-strip b{color:#fff}
+.pro-strip .pro-actions{display:inline-flex;flex-wrap:wrap;gap:7px;align-items:center;justify-content:center}
+.pro-btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.34);background:rgba(255,255,255,.08);color:#fff;font-weight:800;font-size:12.5px;padding:7px 13px;border-radius:999px;cursor:pointer;line-height:1.2;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.pro-btn:hover{background:rgba(255,255,255,.18)}
+.pro-btn:focus-visible{outline:3px solid #3ED3BE;outline-offset:2px}
+.pro-btn-buy{background:#0E9F8E;border-color:#0E9F8E}
+.pro-btn-buy:hover{background:#0B7F72}
+.pro-btn-out{background:#B94F47;border-color:#B94F47}
+.pro-btn-out:hover{background:#A03F38}
+a.pro-btn{text-decoration:none}
+.pro-badge{display:inline-flex;align-items:center;gap:4px;background:#0E9F8E;color:#fff;font-weight:800;font-size:12.5px;border-radius:999px;padding:5px 13px;letter-spacing:-.01em}
+.pro-wrap{position:relative}
+.pro-target{transition:filter .15s ease}
+html.pro-locked .pro-target{filter:blur(6px);opacity:.5;user-select:none}
+.pro-cover{display:none}
+html.pro-locked .pro-cover{display:flex;position:absolute;inset:0;z-index:2;align-items:center;justify-content:center;padding:10px;border-radius:14px;background:linear-gradient(180deg,rgba(244,247,251,.52),rgba(244,247,251,.82))}
+.pro-cover-card{background:rgba(255,255,255,.97);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:14px 16px 13px;text-align:center;max-width:430px;width:100%}
+.pro-cover-ico{font-size:22px;line-height:1}
+.pro-cover-card b{display:block;font-size:14.5px;color:var(--navy);margin:5px 0 4px;letter-spacing:-.01em}
+.pro-cover-card p{margin:0 0 8px;font-size:12.5px;line-height:1.55;color:var(--muted)}
+.pro-cover-card .pro-ex{margin:0 0 9px;padding:8px 10px;border-radius:10px;background:var(--teal-soft);border:1px solid #BFE5DE;color:var(--teal-ink);font-size:12px;font-weight:700;text-align:left;word-break:keep-all}
+.pro-cover-btns{display:flex;flex-wrap:wrap;gap:7px;justify-content:center}
+.pro-cover-btns .btn{padding:9px 12px;font-size:12.5px;border-radius:11px}
+.plist-free{display:flex;flex-wrap:wrap;gap:7px;align-items:center;padding:11px 12px;margin-bottom:10px;border:1px solid #BFE5DE;background:var(--teal-soft);border-radius:14px}
+.plist-note{width:100%;font-size:12px;font-weight:800;color:var(--teal-ink)}
+.plist-wrap{position:relative;border-radius:14px}
+.qchip.plocked{background:#EEF2F7;border:1px dashed #B9C6D6;color:#5B6B80}
+.qchip.plocked:hover{border-color:#B9C6D6;background:#EEF2F7;color:#5B6B80}
+.qchip.plocked .qlock{display:inline-block;margin-right:4px}
+.qchip.plocked .qtxt{display:inline-block;filter:blur(4px);opacity:.62;user-select:none}
+.ga-lockcard .pro-target{max-height:230px;overflow:hidden}
+.pro-modal{position:fixed;inset:0;z-index:200;background:rgba(8,20,38,.62);display:flex;align-items:center;justify-content:center;padding:16px}
+.pro-modal-card{position:relative;background:#fff;color:var(--ink);border-radius:22px;box-shadow:0 30px 80px rgba(0,0,0,.45);max-width:440px;width:100%;padding:22px 20px 18px;max-height:92vh;overflow:auto}
+.pro-modal-card h2{margin:4px 0 8px;font-size:20px;letter-spacing:-.025em;color:var(--navy)}
+.pro-modal-card p{margin:0 0 8px;font-size:13.5px;line-height:1.65;color:#3A4D63}
+.pro-modal-ico{font-size:28px;line-height:1}
+.pro-x{position:absolute;right:12px;top:12px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:15px;line-height:1;cursor:pointer;color:var(--navy)}
+.pro-x:hover{background:#F3F7FC}
+.pro-modal form{margin-top:12px;display:grid;gap:8px}
+#proCode{width:100%;font:inherit;font-size:16px;letter-spacing:.05em;border:1.5px solid #9FB3C8;border-radius:12px;padding:12px 13px;background:#fff;text-transform:uppercase}
+#proCode:focus{outline:3px solid rgba(14,159,142,.35);border-color:var(--teal)}
+.pro-err{margin:0;min-height:18px;font-size:12.5px;font-weight:700;color:#B23A2F}
+.pro-err.ok{color:var(--teal-ink)}
+.pro-modal-foot{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);font-size:12.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.pro-buy{color:var(--teal-ink);font-weight:800;text-decoration:underline;text-underline-offset:2px}
+.pro-note{margin-top:10px !important;font-size:11.5px !important;color:#7C8DA3 !important}
+@media (max-width:760px){
+  .pro-strip{font-size:12px;padding:8px 12px;gap:6px 8px}
+  .pro-cover-card{padding:12px 12px 11px}
+  .pro-cover-card b{font-size:13.5px}
+  .pro-cover-btns .btn{flex:1 1 100%}
+  .ga-lockcard .pro-target{max-height:140px}
+}
 </style>
 </head>
 <body>
 
 <div class="demo-strip"><span class="dot"></span><b>무료 체험판 · DEMO</b> — 모든 의원명·수치·진단 결과는 <b>예시 데이터</b>이며, 실제 전송·결제가 일어나지 않습니다. 100% 자동 셀프형 · 사람 개입 0건</div>
+
+<!-- PRO 게이트: 무료 체험 + 유료 이용 코드 잠금 -->
+<div class="pro-strip" id="proStrip">
+  <span id="proLockedInfo">🔒 <b>무료 체험(FREE)</b> — 자동 해결 도우미 질문 3개만 무료 열람 · 나머지 39개 · 준법 엔진 · 문서 생성팩 · GEO · 운영은 <b>유료 이용 코드</b> 전용</span>
+  <span class="pro-badge" id="proBadge" hidden>✅ PRO 인증됨 · 잠금 해제</span>
+  <span class="pro-actions">
+    <button type="button" class="pro-btn" id="proOpenBtn" data-pro-open="1">유료 코드 입력</button>
+    <a class="pro-btn pro-btn-buy" id="proBuyBtn" href="https://www.postype.com/@marketing30steps/post/24002507" target="_blank" rel="noopener">이용권 구매</a>
+    <button type="button" class="pro-btn pro-btn-out" id="proLockBtn" hidden>로그아웃/코드 해제</button>
+  </span>
+</div>
 
 <header class="topbar">
   <div class="topbar-in">
@@ -848,7 +916,7 @@ footer.site a{color:#C7D8EC;text-decoration:underline;text-underline-offset:2px}
       <div class="kicker">AUTO SOLVER · 100% 자동</div>
       <h1>자동 해결 도우미</h1>
       <p>잘 모르는 것을 그대로 입력하거나 자주 묻는 질문 칩을 누르세요. 시스템이 즉시 답변·근거 법령·바로 실행 버튼을 보여 주고, 동의서·요금표·체크리스트·예약 페이지·JSON-LD·다국어 문안을 그 자리에서 자동 생성·복사·인쇄합니다. 사람이 응대하는 절차 없이 이 화면 안에서 모두 해결됩니다.</p>
-      <div class="pillrow"><span>자동 답변 즉시</span><span>질문 시나리오 42개</span><span>문안·페이지 자동 생성</span><span>반기 30% 게이지</span><span>금지표현 자동 스캐너</span></div>
+      <div class="pillrow"><span>자동 답변 즉시</span><span>질문 시나리오 42개</span><span>무료 체험 3문항</span><span>유료 코드 PRO 잠금</span><span>문안·페이지 자동 생성</span><span>반기 30% 게이지</span><span>금지표현 자동 스캐너</span></div>
     </div>
   </div>
 
@@ -914,22 +982,54 @@ footer.site a{color:#C7D8EC;text-decoration:underline;text-underline-offset:2px}
       <div class="tcard" style="margin-top:14px">
         <h4>반기 30% 실시간 게이지 계산기</h4>
         <p class="tdesc">해당 반기 전체 진료 건수를 입력하면 비대면진료 한도(30%)와 잔여 건수를 실시간 게이지로 보여 드립니다. 평일 20시~오전 7시, 토요일 18시 이후, 공휴일의 비대면진료는 산정에서 제외합니다. (의료법 제34조의3① · 시행규칙 제31조의7)</p>
-        <div class="crow">
-          <div class="tfield"><label for="lgAll">반기 전체 진료 건수 (산정 대상 기준)</label><input id="lgAll" type="number" min="0" inputmode="numeric" placeholder="예: 3000"></div>
-          <div class="tfield"><label for="lgNon">현재 반기 비대면진료 건수 (산정 대상)</label><input id="lgNon" type="number" min="0" inputmode="numeric" placeholder="예: 600"></div>
+        <div class="pro-wrap">
+          <div class="pro-target">
+            <div class="crow">
+              <div class="tfield"><label for="lgAll">반기 전체 진료 건수 (산정 대상 기준)</label><input id="lgAll" type="number" min="0" inputmode="numeric" placeholder="예: 3000"></div>
+              <div class="tfield"><label for="lgNon">현재 반기 비대면진료 건수 (산정 대상)</label><input id="lgNon" type="number" min="0" inputmode="numeric" placeholder="예: 600"></div>
+            </div>
+            <div class="gauge" id="lgGaugeWrap" aria-hidden="true"><i id="lgGauge"></i></div>
+            <div class="gauge-mark"><span>한도 30%</span></div>
+            <p class="cout" id="lgOut">전체 진료 건수를 입력하면 한도가 바로 계산됩니다.</p>
+            <div class="tbtns"><button type="button" class="btn btn-line btn-sm" id="lgCopy">계산 결과 복사</button></div>
+          </div>
+          <div class="pro-cover">
+            <div class="pro-cover-card">
+              <div class="pro-cover-ico" aria-hidden="true">🔒</div>
+              <b>유료 이용 코드 전용 — 반기 30% 게이지 계산기</b>
+              <p>코드를 입력하면 우리 의원의 반기 전체·비대면 진료 건수를 넣어 한도와 잔여 건수를 바로 계산합니다.</p>
+              <p class="pro-ex">예시 미리보기 — 반기 전체 3,000건 · 비대면 600건 → 한도 900건(30%) · 잔여 300건</p>
+              <div class="pro-cover-btns">
+                <button type="button" class="btn btn-primary btn-sm" data-pro-open="1">유료 코드 입력해서 열기</button>
+                <a class="btn btn-line btn-sm" href="https://www.postype.com/@marketing30steps/post/24002507" target="_blank" rel="noopener">포스타입·크몽에서 이용권 구매</a>
+              </div>
+            </div>
+          </div>
         </div>
-        <div class="gauge" id="lgGaugeWrap" aria-hidden="true"><i id="lgGauge"></i></div>
-        <div class="gauge-mark"><span>한도 30%</span></div>
-        <p class="cout" id="lgOut">전체 진료 건수를 입력하면 한도가 바로 계산됩니다.</p>
-        <div class="tbtns"><button type="button" class="btn btn-line btn-sm" id="lgCopy">계산 결과 복사</button></div>
       </div>
 
       <div class="tcard">
         <h4>의료광고 금지표현 자동 스캐너</h4>
         <p class="tdesc">홈페이지·블로그·숏폼에 쓰려는 문구를 붙여 넣으면 금지 표현을 표시하고 대체 표현을 제안합니다. (의료법 제56조·제57조, 시행령 제23조)</p>
-        <div class="tfield"><label for="adText">점검할 광고 문구</label><textarea id="adText" placeholder="홈페이지·블로그·숏폼에 쓰려는 문구를 붙여 넣으세요."></textarea></div>
-        <div class="tbtns"><button type="button" class="btn btn-primary btn-sm" id="adScan">금지 표현 자동 점검</button><button type="button" class="btn btn-line btn-sm" id="adSample">예시 문구 넣기</button><button type="button" class="btn btn-line btn-sm" id="adClear">지우기</button></div>
-        <div id="adOut" aria-live="polite"></div>
+        <div class="pro-wrap">
+          <div class="pro-target">
+            <div class="tfield"><label for="adText">점검할 광고 문구</label><textarea id="adText" placeholder="홈페이지·블로그·숏폼에 쓰려는 문구를 붙여 넣으세요."></textarea></div>
+            <div class="tbtns"><button type="button" class="btn btn-primary btn-sm" id="adScan">금지 표현 자동 점검</button><button type="button" class="btn btn-line btn-sm" id="adSample">예시 문구 넣기</button><button type="button" class="btn btn-line btn-sm" id="adClear">지우기</button></div>
+            <div id="adOut" aria-live="polite"></div>
+          </div>
+          <div class="pro-cover">
+            <div class="pro-cover-card">
+              <div class="pro-cover-ico" aria-hidden="true">🔒</div>
+              <b>유료 이용 코드 전용 — 의료광고 금지표현 자동 스캐너</b>
+              <p>코드를 입력하면 광고 문구를 붙여 넣어 금지 표현과 대체 표현을 자동으로 점검합니다.</p>
+              <p class="pro-ex">예시 미리보기 — “완치”, “부작용 없는”, “1위” 문구 → 금지·주의 표현 3건 발견 · 대체 표현 제안</p>
+              <div class="pro-cover-btns">
+                <button type="button" class="btn btn-primary btn-sm" data-pro-open="1">유료 코드 입력해서 열기</button>
+                <a class="btn btn-line btn-sm" href="https://www.postype.com/@marketing30steps/post/24002507" target="_blank" rel="noopener">포스타입·크몽에서 이용권 구매</a>
+              </div>
+            </div>
+          </div>
+        </div>
         <p class="mini-note">※ 이 점검은 참고용입니다. 인터넷 매체·중개매체 게시 문안은 의료광고 사전심의 대상 여부를 확인한 뒤 의원 명의로 게시하세요.</p>
       </div>
     </div>
@@ -939,29 +1039,45 @@ footer.site a{color:#C7D8EC;text-decoration:underline;text-underline-offset:2px}
       <div class="tcard" style="margin-top:14px">
         <h4>문서·페이지 자동 생성팩 — 5가지만 입력하세요</h4>
         <p class="tdesc">의원명·진료과·운영시간·비급여 항목만 넣으면 안내·예약 페이지 HTML, 모바일 문진·설명·동의서, 본인부담·비급여표, 원내 QR 안내문(A4)을 즉시 생성합니다. 생성된 문안은 복사하거나 A4로 인쇄할 수 있습니다.</p>
-        <div class="trow">
-          <div class="tfield"><label for="dcName">의원명</label><input id="dcName" type="text" placeholder="예시내과"></div>
-          <div class="tfield"><label for="dcDept">진료과</label><input id="dcDept" type="text" placeholder="내과 · 가정의학과"></div>
-        </div>
-        <div class="trow">
-          <div class="tfield"><label for="dcHours">진료시간</label><input id="dcHours" type="text" placeholder="평일 09:00~18:00 · 토 09:00~13:00 · 일·공휴일 휴진"></div>
-          <div class="tfield"><label for="dcAddr">주소</label><input id="dcAddr" type="text" placeholder="○○시 ○○로 00"></div>
-        </div>
-        <div class="trow">
-          <div class="tfield"><label for="dcTel">원내 번호</label><input id="dcTel" type="text" placeholder="000-000-0000"></div>
-          <div class="tfield"><label for="dcUrl">예약·안내 페이지 주소 (QR용)</label><input id="dcUrl" type="text" placeholder="https://..."></div>
-        </div>
-        <div class="tfield"><label for="dcExtra">비급여 항목 (줄바꿈으로 구분 · 선택)</label><textarea id="dcExtra" placeholder="초음파 검사 100,000원&#10;예방접종 50,000원&#10;증명서 발급 10,000원"></textarea></div>
-        <div class="tbtns">
-          <button type="button" class="btn btn-primary btn-sm" data-doc="page">안내·예약 페이지 HTML</button>
-          <button type="button" class="btn btn-primary btn-sm" data-doc="form">모바일 문진·설명·동의서</button>
-          <button type="button" class="btn btn-primary btn-sm" data-doc="fee">본인부담·비급여표</button>
-          <button type="button" class="btn btn-primary btn-sm" data-doc="qr">원내 QR 안내문 (A4)</button>
-        </div>
-        <div class="tout" id="docOut" hidden>
-          <div class="tt"><span id="docTitle">출력</span><span class="btns" style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" class="btn btn-line btn-sm" data-doc-copy="text">문안 복사</button><button type="button" class="btn btn-line btn-sm" data-doc-copy="html">HTML 복사</button><button type="button" class="btn btn-navy btn-sm" data-doc-print="1">A4 인쇄</button></span></div>
-          <pre id="docPre" hidden></pre>
-          <iframe id="docFrame" hidden title="생성 결과 미리보기"></iframe>
+        <div class="pro-wrap">
+          <div class="pro-target">
+            <div class="trow">
+              <div class="tfield"><label for="dcName">의원명</label><input id="dcName" type="text" placeholder="예시내과"></div>
+              <div class="tfield"><label for="dcDept">진료과</label><input id="dcDept" type="text" placeholder="내과 · 가정의학과"></div>
+            </div>
+            <div class="trow">
+              <div class="tfield"><label for="dcHours">진료시간</label><input id="dcHours" type="text" placeholder="평일 09:00~18:00 · 토 09:00~13:00 · 일·공휴일 휴진"></div>
+              <div class="tfield"><label for="dcAddr">주소</label><input id="dcAddr" type="text" placeholder="○○시 ○○로 00"></div>
+            </div>
+            <div class="trow">
+              <div class="tfield"><label for="dcTel">원내 번호</label><input id="dcTel" type="text" placeholder="000-000-0000"></div>
+              <div class="tfield"><label for="dcUrl">예약·안내 페이지 주소 (QR용)</label><input id="dcUrl" type="text" placeholder="https://..."></div>
+            </div>
+            <div class="tfield"><label for="dcExtra">비급여 항목 (줄바꿈으로 구분 · 선택)</label><textarea id="dcExtra" placeholder="초음파 검사 100,000원&#10;예방접종 50,000원&#10;증명서 발급 10,000원"></textarea></div>
+            <div class="tbtns">
+              <button type="button" class="btn btn-primary btn-sm" data-doc="page">안내·예약 페이지 HTML</button>
+              <button type="button" class="btn btn-primary btn-sm" data-doc="form">모바일 문진·설명·동의서</button>
+              <button type="button" class="btn btn-primary btn-sm" data-doc="fee">본인부담·비급여표</button>
+              <button type="button" class="btn btn-primary btn-sm" data-doc="qr">원내 QR 안내문 (A4)</button>
+            </div>
+            <div class="tout" id="docOut" hidden>
+              <div class="tt"><span id="docTitle">출력</span><span class="btns" style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" class="btn btn-line btn-sm" data-doc-copy="text">문안 복사</button><button type="button" class="btn btn-line btn-sm" data-doc-copy="html">HTML 복사</button><button type="button" class="btn btn-navy btn-sm" data-doc-print="1">A4 인쇄</button></span></div>
+              <pre id="docPre" hidden></pre>
+              <iframe id="docFrame" hidden title="생성 결과 미리보기"></iframe>
+            </div>
+          </div>
+          <div class="pro-cover">
+            <div class="pro-cover-card">
+              <div class="pro-cover-ico" aria-hidden="true">🔒</div>
+              <b>유료 이용 코드 전용 — 문서·페이지 생성팩</b>
+              <p>코드를 입력하면 의원 정보를 넣어 아래 4종을 바로 생성·복사·A4 인쇄할 수 있습니다.</p>
+              <p class="pro-ex">미리보기 구성 — ① 안내·예약 페이지 HTML ② 모바일 문진·설명·동의서 ③ 본인부담·비급여표 ④ 원내 QR 안내문(A4)</p>
+              <div class="pro-cover-btns">
+                <button type="button" class="btn btn-primary btn-sm" data-pro-open="1">유료 코드 입력해서 열기</button>
+                <a class="btn btn-line btn-sm" href="https://www.postype.com/@marketing30steps/post/24002507" target="_blank" rel="noopener">포스타입·크몽에서 이용권 구매</a>
+              </div>
+            </div>
+          </div>
         </div>
         <p class="mini-note">※ 모든 문안은 초안입니다. 의료광고 사전심의 대상 여부와 개인정보 책임자 확인 후 게시하세요. 진단·처방은 의사가 합니다.</p>
       </div>
@@ -972,16 +1088,32 @@ footer.site a{color:#C7D8EC;text-decoration:underline;text-underline-offset:2px}
       <div class="tcard" style="margin-top:14px">
         <h4>AI 검색(GEO) 키트 — JSON-LD · llms.txt 자동 생성</h4>
         <p class="tdesc">③ 문서·페이지 생성팩에 입력한 의원 정보를 그대로 사용해 MedicalClinic + FAQPage 구조화 데이터(JSON-LD), llms.txt 초안, GEO 세팅 문안, 다국어(한·EN·日·中) 안내문, 30초 숏폼 대본을 만듭니다. 홈페이지 &lt;head&gt;와 루트에 그대로 붙여 넣으세요.</p>
-        <div class="tbtns">
-          <button type="button" class="btn btn-primary btn-sm" data-geo="jsonld">JSON-LD (MedicalClinic+FAQPage)</button>
-          <button type="button" class="btn btn-primary btn-sm" data-geo="llms">llms.txt 초안</button>
-          <button type="button" class="btn btn-primary btn-sm" data-geo="geo">GEO 세팅 문안</button>
-          <button type="button" class="btn btn-primary btn-sm" data-geo="multi">다국어 안내문 (한·EN·日·中)</button>
-          <button type="button" class="btn btn-primary btn-sm" data-geo="shorts">숏폼 대본 30초</button>
-        </div>
-        <div class="tout" id="geoOut" hidden>
-          <div class="tt"><span id="geoTitle">출력</span><span class="btns"><button type="button" class="btn btn-line btn-sm" data-geo-copy="text">문안 복사</button></span></div>
-          <pre id="geoPre"></pre>
+        <div class="pro-wrap">
+          <div class="pro-target">
+            <div class="tbtns">
+              <button type="button" class="btn btn-primary btn-sm" data-geo="jsonld">JSON-LD (MedicalClinic+FAQPage)</button>
+              <button type="button" class="btn btn-primary btn-sm" data-geo="llms">llms.txt 초안</button>
+              <button type="button" class="btn btn-primary btn-sm" data-geo="geo">GEO 세팅 문안</button>
+              <button type="button" class="btn btn-primary btn-sm" data-geo="multi">다국어 안내문 (한·EN·日·中)</button>
+              <button type="button" class="btn btn-primary btn-sm" data-geo="shorts">숏폼 대본 30초</button>
+            </div>
+            <div class="tout" id="geoOut" hidden>
+              <div class="tt"><span id="geoTitle">출력</span><span class="btns"><button type="button" class="btn btn-line btn-sm" data-geo-copy="text">문안 복사</button></span></div>
+              <pre id="geoPre"></pre>
+            </div>
+          </div>
+          <div class="pro-cover">
+            <div class="pro-cover-card">
+              <div class="pro-cover-ico" aria-hidden="true">🔒</div>
+              <b>유료 이용 코드 전용 — GEO·다국어·숏폼 키트</b>
+              <p>코드를 입력하면 AI 검색(GEO) 키트와 다국어 안내문·숏폼 대본을 바로 생성·복사할 수 있습니다.</p>
+              <p class="pro-ex">미리보기 구성 — ① JSON-LD(MedicalClinic+FAQPage) ② llms.txt ③ GEO 세팅 문안 ④ 다국어 안내문(한·EN·日·中) ⑤ 숏폼 대본 30초</p>
+              <div class="pro-cover-btns">
+                <button type="button" class="btn btn-primary btn-sm" data-pro-open="1">유료 코드 입력해서 열기</button>
+                <a class="btn btn-line btn-sm" href="https://www.postype.com/@marketing30steps/post/24002507" target="_blank" rel="noopener">포스타입·크몽에서 이용권 구매</a>
+              </div>
+            </div>
+          </div>
         </div>
         <p class="mini-note">※ 의원 정보는 ③ 문서·페이지 생성팩 입력값을 사용합니다. 입력값이 없으면 예시 값으로 생성됩니다.</p>
       </div>
@@ -992,37 +1124,101 @@ footer.site a{color:#C7D8EC;text-decoration:underline;text-underline-offset:2px}
       <div class="tcard" style="margin-top:14px">
         <h4>3단계 자동 구축 진행률</h4>
         <p class="tdesc">① 앱 설치 &amp; 3분 자동 진단 → ② 질문·문안 생성 → ③ 자동 점검·운영. 체크 상태는 이 기기에 저장됩니다.</p>
-        <ul class="ck-list" id="opSteps"></ul>
-        <div class="ck-bar" aria-hidden="true"><i id="opBar"></i></div>
-        <div class="ck-foot"><span id="opState">0 / 3 완료</span><button type="button" id="opReset">초기화</button></div>
+        <div class="pro-wrap">
+          <div class="pro-target">
+            <ul class="ck-list" id="opSteps"></ul>
+            <div class="ck-bar" aria-hidden="true"><i id="opBar"></i></div>
+            <div class="ck-foot"><span id="opState">0 / 3 완료</span><button type="button" id="opReset">초기화</button></div>
+          </div>
+          <div class="pro-cover">
+            <div class="pro-cover-card">
+              <div class="pro-cover-ico" aria-hidden="true">🔒</div>
+              <b>유료 이용 코드 전용 — 운영·리텐션</b>
+              <p>코드를 입력하면 진행률 저장·자가점검 체크리스트·안내 문자 4종·EMR 연동 체크표를 사용할 수 있습니다.</p>
+              <p class="pro-ex">미리보기 예시 — ① 앱 설치 &amp; 3분 자동 진단 → ② 질문·문안 생성 → ③ 자동 점검·운영 (3단계 진행률 자동 저장)</p>
+              <div class="pro-cover-btns">
+                <button type="button" class="btn btn-primary btn-sm" data-pro-open="1">유료 코드 입력해서 열기</button>
+                <a class="btn btn-line btn-sm" href="https://www.postype.com/@marketing30steps/post/24002507" target="_blank" rel="noopener">포스타입·크몽에서 이용권 구매</a>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
 
       <div class="tcard">
         <h4>월간 법령·링크 자가점검 체크리스트</h4>
         <p class="tdesc">매월 1회 10분, 아래 항목을 점검하세요. 체크 상태는 이 기기에 저장됩니다.</p>
-        <ul class="ck-list" id="monList"></ul>
-        <div class="ck-bar" aria-hidden="true"><i id="monBar"></i></div>
-        <div class="ck-foot"><span id="monState">0 / 8 완료</span><span style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" id="monCopy">체크리스트 문안 복사</button><button type="button" id="monReset">초기화</button></span></div>
+        <div class="pro-wrap">
+          <div class="pro-target">
+            <ul class="ck-list" id="monList"></ul>
+            <div class="ck-bar" aria-hidden="true"><i id="monBar"></i></div>
+            <div class="ck-foot"><span id="monState">0 / 8 완료</span><span style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" id="monCopy">체크리스트 문안 복사</button><button type="button" id="monReset">초기화</button></span></div>
+          </div>
+          <div class="pro-cover">
+            <div class="pro-cover-card">
+              <div class="pro-cover-ico" aria-hidden="true">🔒</div>
+              <b>유료 이용 코드 전용 — 월간 자가점검 체크리스트</b>
+              <p>코드를 입력하면 월간 자가점검 8항목과 진행률 저장·체크리스트 문안 복사를 사용할 수 있습니다.</p>
+              <p class="pro-ex">미리보기 예시 — 월간 자가점검 8항목 · 체크 진행률 자동 저장 · 체크리스트 문안 복사</p>
+              <div class="pro-cover-btns">
+                <button type="button" class="btn btn-primary btn-sm" data-pro-open="1">유료 코드 입력해서 열기</button>
+                <a class="btn btn-line btn-sm" href="https://www.postype.com/@marketing30steps/post/24002507" target="_blank" rel="noopener">포스타입·크몽에서 이용권 구매</a>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
 
       <div class="tcard">
         <h4>노쇼 방지·재진 안내 문자 자동 생성</h4>
         <p class="tdesc">환자명·일시·화상 링크를 넣으면 예약 확정·리마인드·노쇼 방지·재진 리콜 문구 4종을 자동 생성합니다.</p>
-        <div class="trow">
-          <div class="tfield"><label for="smsName">환자명</label><input id="smsName" type="text" placeholder="홍○○"></div>
-          <div class="tfield"><label for="smsWhen">예약 일시</label><input id="smsWhen" type="text" placeholder="12월 30일 14:00"></div>
+        <div class="pro-wrap">
+          <div class="pro-target">
+            <div class="trow">
+              <div class="tfield"><label for="smsName">환자명</label><input id="smsName" type="text" placeholder="홍○○"></div>
+              <div class="tfield"><label for="smsWhen">예약 일시</label><input id="smsWhen" type="text" placeholder="12월 30일 14:00"></div>
+            </div>
+            <div class="tfield"><label for="smsUrl">화상 대기 링크</label><input id="smsUrl" type="text" placeholder="https://..."></div>
+            <div class="tbtns"><button type="button" class="btn btn-primary btn-sm" id="smsGen">문자 4종 자동 생성</button></div>
+            <div class="tout" id="smsOut" hidden><div class="tt"><span>노쇼 방지·재진 안내 문자 4종</span><span class="btns"><button type="button" class="btn btn-line btn-sm" id="smsCopy">문안 복사</button></span></div><pre id="smsPre"></pre></div>
+          </div>
+          <div class="pro-cover">
+            <div class="pro-cover-card">
+              <div class="pro-cover-ico" aria-hidden="true">🔒</div>
+              <b>유료 이용 코드 전용 — 안내 문자 4종 자동 생성</b>
+              <p>코드를 입력하면 환자명·일시·화상 링크를 넣어 안내 문자 4종을 바로 생성·복사할 수 있습니다.</p>
+              <p class="pro-ex">미리보기 예시 — 예약 확정 · 전날 리마인드 · 노쇼 방지 · 재진 리콜 문자 4종 자동 생성</p>
+              <div class="pro-cover-btns">
+                <button type="button" class="btn btn-primary btn-sm" data-pro-open="1">유료 코드 입력해서 열기</button>
+                <a class="btn btn-line btn-sm" href="https://www.postype.com/@marketing30steps/post/24002507" target="_blank" rel="noopener">포스타입·크몽에서 이용권 구매</a>
+              </div>
+            </div>
+          </div>
         </div>
-        <div class="tfield"><label for="smsUrl">화상 대기 링크</label><input id="smsUrl" type="text" placeholder="https://..."></div>
-        <div class="tbtns"><button type="button" class="btn btn-primary btn-sm" id="smsGen">문자 4종 자동 생성</button></div>
-        <div class="tout" id="smsOut" hidden><div class="tt"><span>노쇼 방지·재진 안내 문자 4종</span><span class="btns"><button type="button" class="btn btn-line btn-sm" id="smsCopy">문안 복사</button></span></div><pre id="smsPre"></pre></div>
       </div>
 
       <div class="tcard">
         <h4>기존 무료·저가 솔루션 · EMR 연동 체크표</h4>
         <p class="tdesc">가입·연동 순서를 하나씩 체크하세요. 체크 상태는 이 기기에 저장됩니다.</p>
-        <ul class="ck-list" id="intList"></ul>
-        <div class="ck-bar" aria-hidden="true"><i id="intBar"></i></div>
-        <div class="ck-foot"><span id="intState">0 / 10 완료</span><button type="button" id="intReset">초기화</button></div>
+        <div class="pro-wrap">
+          <div class="pro-target">
+            <ul class="ck-list" id="intList"></ul>
+            <div class="ck-bar" aria-hidden="true"><i id="intBar"></i></div>
+            <div class="ck-foot"><span id="intState">0 / 10 완료</span><button type="button" id="intReset">초기화</button></div>
+          </div>
+          <div class="pro-cover">
+            <div class="pro-cover-card">
+              <div class="pro-cover-ico" aria-hidden="true">🔒</div>
+              <b>유료 이용 코드 전용 — 솔루션·EMR 연동 체크표</b>
+              <p>코드를 입력하면 기존 무료·저가 솔루션 가입과 EMR 연동 확인 10항목을 체크할 수 있습니다.</p>
+              <p class="pro-ex">미리보기 예시 — 가입·연동 순서 체크 10항목 (전자처방전·화상·본인확인·기록 저장·건수 집계)</p>
+              <div class="pro-cover-btns">
+                <button type="button" class="btn btn-primary btn-sm" data-pro-open="1">유료 코드 입력해서 열기</button>
+                <a class="btn btn-line btn-sm" href="https://www.postype.com/@marketing30steps/post/24002507" target="_blank" rel="noopener">포스타입·크몽에서 이용권 구매</a>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -1307,6 +1503,28 @@ footer.site a{color:#C7D8EC;text-decoration:underline;text-underline-offset:2px}
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 4v11M7 10l5 5 5-5" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 19.5h14" stroke-linecap="round"/></svg><span>시작</span>
   </a>
 </nav>
+
+<!-- PRO 이용 코드 입력 모달 -->
+<div class="pro-modal" id="proModal" hidden>
+  <div class="pro-modal-card" role="dialog" aria-modal="true" aria-labelledby="proModalTitle">
+    <button type="button" class="pro-x" id="proModalClose" aria-label="닫기">✕</button>
+    <div class="pro-modal-ico" aria-hidden="true">🔓</div>
+    <h2 id="proModalTitle">유료 이용 코드 입력</h2>
+    <p>원격진료세팅 <b>PRO 유료 이용권</b> 구매자에게 발급된 <b>이용 코드</b>를 입력하면 잠긴 기능이 모두 열립니다.</p>
+    <p>· 자동 해결 도우미 42개 전체 · 준법 방어 엔진 · 문서·페이지 생성팩 · GEO·다국어·숏폼 · 운영·리텐션</p>
+    <form id="proForm" novalidate>
+      <label class="sr-only" for="proCode">유료 이용 코드</label>
+      <input id="proCode" name="proCode" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="이용 코드 입력 (예: XXXX-XXXX-XXXX-XXXX)">
+      <p class="pro-err" id="proErr" role="alert"></p>
+      <button type="submit" class="btn btn-primary" id="proSubmit">잠금 해제</button>
+    </form>
+    <div class="pro-modal-foot">
+      <span>아직 이용권이 없으신가요?</span>
+      <a class="pro-buy" href="https://www.postype.com/@marketing30steps/post/24002507" target="_blank" rel="noopener">포스타입·크몽에서 이용권 구매 →</a>
+    </div>
+    <p class="pro-note">코드는 결제 후 열리는 유료 구간 안내에 있습니다. 해제 상태는 이 기기의 브라우저(localStorage)에만 저장되며, 상단 [로그아웃/코드 해제]로 언제든 되돌릴 수 있습니다.</p>
+  </div>
+</div>
 
 <script>
 (function(){
@@ -1747,6 +1965,7 @@ footer.site a{color:#C7D8EC;text-decoration:underline;text-underline-offset:2px}
   route();
 })();
 </script>
+<script src="./pro-gate.js" defer></script>
 <script src="./guide.js" defer></script>
 <script src="./shared/qrcode-generator.js" defer></script>
 <script src="./studio.js" defer></script>

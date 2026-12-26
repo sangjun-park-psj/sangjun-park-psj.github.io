@@ -10,6 +10,14 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
+  /* ---------- PRO 게이트 (v4 유료 이용 코드) ---------- */
+  function proLocked() { return !!(window.TelemedPRO && window.TelemedPRO.isUnlocked && !window.TelemedPRO.isUnlocked()); }
+  function proBlock() {
+    if (!proLocked()) return false;
+    if (window.TelemedPRO && window.TelemedPRO.openModal) window.TelemedPRO.openModal();
+    return true;
+  }
+
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c];
@@ -82,6 +90,7 @@
     if (!a || !b) return;
     var last = "";
     function run() {
+      if (proLocked()) return;
       var all = parseFloat(a.value), non = parseFloat(b.value);
       if (!(all > 0)) {
         if (bar) bar.style.width = "0%";
@@ -103,7 +112,7 @@
     }
     a.addEventListener("input", run);
     b.addEventListener("input", run);
-    if (cp) cp.addEventListener("click", function () { if (last) copyText(last, cp); });
+    if (cp) cp.addEventListener("click", function () { if (proBlock()) return; if (last) copyText(last, cp); });
     run();
   }
 
@@ -151,10 +160,10 @@
       html += "</ul></div>";
       out.innerHTML = html;
     }
-    btn.addEventListener("click", scan);
-    smp.addEventListener("click", function () { ta.value = AD_SAMPLE; scan(); });
-    clr.addEventListener("click", function () { ta.value = ""; out.innerHTML = ""; });
-    ta.addEventListener("input", function () { if (ta.value.trim().length >= 4) scan(); });
+    btn.addEventListener("click", function () { if (proBlock()) return; scan(); });
+    smp.addEventListener("click", function () { if (proBlock()) return; ta.value = AD_SAMPLE; scan(); });
+    clr.addEventListener("click", function () { if (proBlock()) return; ta.value = ""; out.innerHTML = ""; });
+    ta.addEventListener("input", function () { if (proLocked()) return; if (ta.value.trim().length >= 4) scan(); });
   }
 
   /* ============================================================
@@ -294,15 +303,16 @@
     document.addEventListener("click", function (e) {
       var t = e.target;
       var db = t.closest ? t.closest("[data-doc]") : null;
-      if (db) { showDoc(db.getAttribute("data-doc")); return; }
+      if (db) { if (proBlock()) return; showDoc(db.getAttribute("data-doc")); return; }
       var cb = t.closest ? t.closest("[data-doc-copy]") : null;
       if (cb) {
+        if (proBlock()) return;
         var what = cb.getAttribute("data-doc-copy");
         copyText(what === "html" ? docState.html : docState.text, cb);
         return;
       }
       var pb = t.closest ? t.closest("[data-doc-print]") : null;
-      if (pb && docState.html) { printHtml(docState.html); return; }
+      if (pb && docState.html) { if (proBlock()) return; printHtml(docState.html); return; }
     });
   }
 
@@ -398,6 +408,7 @@
       var t = e.target;
       var gb = t.closest ? t.closest("[data-geo]") : null;
       if (gb) {
+        if (proBlock()) return;
         var c = clinicInfo(), k = gb.getAttribute("data-geo");
         if (k === "jsonld") { geoState.title = "JSON-LD (MedicalClinic + FAQPage)"; geoState.text = jsonldText(c); }
         else if (k === "llms") { geoState.title = "llms.txt 초안"; geoState.text = llmsText(c); }
@@ -411,7 +422,7 @@
         return;
       }
       var gc = t.closest ? t.closest("[data-geo-copy]") : null;
-      if (gc && geoState.text) copyText(geoState.text, gc);
+      if (gc && geoState.text) { if (proBlock()) return; copyText(geoState.text, gc); }
     });
   }
 
@@ -441,7 +452,7 @@
     list.addEventListener("change", function (e) {
       if (e.target && e.target.matches && e.target.matches("input[type=checkbox]")) update();
     });
-    if (reset) reset.addEventListener("click", function () { storeSet(cfg.key, "[]"); render(); });
+    if (reset) reset.addEventListener("click", function () { if (proBlock()) return; storeSet(cfg.key, "[]"); render(); });
     render();
     return update;
   }
@@ -481,12 +492,14 @@
 
     var monCopy = $("#monCopy");
     if (monCopy) monCopy.addEventListener("click", function () {
+      if (proBlock()) return;
       var txt = "[월간 법령·링크 자가점검 체크리스트]\n" + MONTHLY.map(function (t) { return "□ " + t; }).join("\n") + "\n※ 매월 1회 점검 · 의료법 제34조의2~9, 시행규칙 제31조의2~22 기준";
       copyText(txt, monCopy);
     });
 
     var gen = $("#smsGen"), smsOut = $("#smsOut"), smsPre = $("#smsPre"), smsCopy = $("#smsCopy");
     if (gen) gen.addEventListener("click", function () {
+      if (proBlock()) return;
       var name = fv("#smsName", "홍○○");
       var when = fv("#smsWhen", "○월 ○일 ○○:○○");
       var url = fv("#smsUrl", "https://example.com/telemed");
@@ -500,7 +513,7 @@
       smsOut.hidden = false;
       smsOut.scrollIntoView({ behavior: "smooth", block: "nearest" });
     });
-    if (smsCopy) smsCopy.addEventListener("click", function () { if (smsPre) copyText(smsPre.textContent, smsCopy); });
+    if (smsCopy) smsCopy.addEventListener("click", function () { if (proBlock()) return; if (smsPre) copyText(smsPre.textContent, smsCopy); });
   }
 
   function init() {
@@ -510,6 +523,19 @@
     initDocs();
     initGeo();
     initOps();
+    /* 코드 해제(로그아웃) 시 생성 결과·계산 결과 숨김 */
+    document.addEventListener("telemedpro:change", function () {
+      if (!proLocked()) return;
+      ["#docOut", "#geoOut", "#smsOut"].forEach(function (s) { var el = $(s); if (el) el.hidden = true; });
+      var lo = $("#lgOut"); if (lo) lo.textContent = "전체 진료 건수를 입력하면 한도가 바로 계산됩니다.";
+      var lg = $("#lgGauge"); if (lg) lg.style.width = "0%";
+      var gw = $("#lgGaugeWrap"); if (gw) gw.classList.remove("over");
+      var ao = $("#adOut"); if (ao) ao.innerHTML = "";
+      var ad = $("#adText"); if (ad) ad.value = "";
+      var la = $("#lgAll"); if (la) la.value = "";
+      var ln = $("#lgNon"); if (ln) ln.value = "";
+      var sp = $("#smsPre"); if (sp) sp.textContent = "";
+    });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();

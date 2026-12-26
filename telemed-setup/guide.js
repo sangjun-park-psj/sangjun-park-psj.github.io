@@ -12,6 +12,20 @@
   var CLINIC_KEY = "telemed-setup-v3-clinic";
   var CHECK_KEY = "telemed-setup-v3-check";
 
+  /* ---------- PRO 게이트 (v4 유료 이용 코드) ---------- */
+  var FREE_SCEN = ["whatis", "revisit", "sido7"];
+  var currentScen = null;
+  function proUnlocked() { return !!(window.TelemedPRO && window.TelemedPRO.isUnlocked && window.TelemedPRO.isUnlocked()); }
+  function freeList() {
+    return (window.TelemedPRO && window.TelemedPRO.freeScenarios) ? window.TelemedPRO.freeScenarios : FREE_SCEN;
+  }
+  function canView(id) { return proUnlocked() || freeList().indexOf(id) >= 0; }
+  function openCodeModal() { if (window.TelemedPRO && window.TelemedPRO.openModal) window.TelemedPRO.openModal(); }
+  function lockCard(des) {
+    if (window.TelemedPRO && window.TelemedPRO.lockCardHtml) return window.TelemedPRO.lockCardHtml(des);
+    return "";
+  }
+
   function storeGet(k) { try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } }
   function storeSet(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* 저장 불가 환경 무시 */ } }
   function esc(s) {
@@ -852,9 +866,28 @@ STEP 5. 마감 점검 (주 1회)
     b.addEventListener("input", run);
   }
 
+  function showLockedAnswer(s, doScroll) {
+    var host = $("#gAnswer");
+    if (!host) return;
+    var html = '<div class="ga-card ga-lockcard">' +
+      '<div class="ga-head"><span class="ga-cat">' + esc(s.cat) + '</span><span class="ga-auto">PRO 전용 · 유료 이용 코드</span></div>' +
+      '<h2 class="ga-q">' + esc(s.q) + '</h2>' +
+      '<div class="pro-wrap">' +
+        '<div class="pro-target"' + (proUnlocked() ? '' : ' inert') + '><div class="ga-body" aria-hidden="true">' +
+          s.a.map(function (p) { return "<p>" + p + "</p>"; }).join("") +
+        '</div></div>' +
+        '<div class="pro-cover">' + lockCard("이 질문의 답변 본문 · 근거 법령 · 자동 생성 문안은 유료 이용 코드를 입력하면 열립니다. 무료 체험은 앞 3개 질문뿐입니다.") + '</div>' +
+      '</div>' +
+    '</div>';
+    host.innerHTML = html;
+    if (doScroll) host.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
   function showScenario(s, doScroll) {
     var host = $("#gAnswer");
     if (!host) return;
+    currentScen = s.id;
+    if (!canView(s.id)) { showLockedAnswer(s, doScroll); return; }
     var html = '<div class="ga-card">';
     html += '<div class="ga-head"><span class="ga-cat">' + esc(s.cat) + '</span><span class="ga-auto">자동 답변 · 즉시 해결</span></div>';
     html += '<h2 class="ga-q">' + esc(s.q) + '</h2>';
@@ -908,7 +941,11 @@ STEP 5. 마감 점검 (주 1회)
     if (best && best.v >= 4) {
       count++;
       showScenario(best.s, true);
-      setStatus("<b>질문 이해 → 즉시 자동 답변</b> · " + esc(best.s.q) + " · 자동 해결 " + count + "건째 (" + hhmmss() + ")");
+      if (!canView(best.s.id)) {
+        setStatus("<b>유료 이용 코드 전용 질문</b> · " + esc(best.s.q) + " — 무료 체험은 앞 3개 질문뿐입니다. 유료 코드를 입력하면 42개 전체가 열립니다.");
+      } else {
+        setStatus("<b>질문 이해 → 즉시 자동 답변</b> · " + esc(best.s.q) + " · 자동 해결 " + count + "건째 (" + hhmmss() + ")");
+      }
     } else {
       showMiss(q, ranked.slice(0, 3).map(function (x) { return x.s; }));
       setStatus("질문을 정확히 찾지 못했습니다 — 아래 추천 질문 칩을 눌러 보세요.");
@@ -916,23 +953,46 @@ STEP 5. 마감 점검 (주 1회)
   }
 
   /* ---------- 초기 렌더 ---------- */
+  function scenBtn(s, kind) {
+    var locked = !canView(s.id);
+    var cls = "qchip" + (kind ? " " + kind : "") + (locked ? " plocked" : "");
+    var extra = kind === "list" ? ' data-cat="' + esc(s.cat) + '"' : "";
+    if (!locked) return '<button type="button" class="' + cls + '" data-scen="' + s.id + '"' + extra + '>' + esc(s.q) + '</button>';
+    return '<button type="button" class="' + cls + '" data-scen="' + s.id + '" data-locked="1" aria-label="잠금 — 유료 이용 코드 필요"' + extra + '>' +
+      '<span class="qlock" aria-hidden="true">🔒</span><span class="qtxt">' + esc(s.q) + '</span></button>';
+  }
   function renderChips() {
     var hot = $("#gHot"), gen = $("#gGen"), list = $("#gList"), cats = $("#gCats");
+    var unlocked = proUnlocked();
     if (hot) {
       hot.innerHTML = HOT_IDS.map(function (id) {
         var s = byId(id); if (!s) return "";
-        return '<button type="button" class="qchip hot" data-scen="' + id + '">' + esc(s.q) + '</button>';
+        return scenBtn(s, "hot");
       }).join("");
     }
     if (gen) {
       gen.innerHTML = GEN.map(function (g) {
-        return '<button type="button" class="qchip gen" data-scen="' + g.s + '">' + esc(g.l) + '</button>';
+        var locked = !canView(g.s);
+        if (!locked) return '<button type="button" class="qchip gen" data-scen="' + g.s + '">' + esc(g.l) + '</button>';
+        return '<button type="button" class="qchip gen plocked" data-scen="' + g.s + '" data-locked="1" aria-label="잠금 — 유료 이용 코드 필요"><span class="qlock" aria-hidden="true">🔒</span><span class="qtxt">' + esc(g.l) + '</span></button>';
       }).join("");
     }
     if (list) {
-      list.innerHTML = SCEN.map(function (s) {
-        return '<button type="button" class="qchip" data-scen="' + s.id + '" data-cat="' + esc(s.cat) + '">' + esc(s.q) + '</button>';
-      }).join("");
+      if (unlocked) {
+        list.innerHTML = SCEN.map(function (s) { return scenBtn(s, "list"); }).join("");
+      } else {
+        var freeIds = freeList();
+        var freeScens = SCEN.filter(function (s) { return freeIds.indexOf(s.id) >= 0; });
+        var lockScens = SCEN.filter(function (s) { return freeIds.indexOf(s.id) < 0; });
+        list.innerHTML =
+          '<div class="plist-free"><span class="plist-note">✅ 무료 체험 질문 ' + freeScens.length + '개 — 지금 바로 열람할 수 있습니다</span>' +
+            freeScens.map(function (s) { return scenBtn(s, "list"); }).join("") + '</div>' +
+          '<div class="plist-wrap"><div class="chipwrap plist-blur">' +
+            lockScens.map(function (s) { return scenBtn(s, "list"); }).join("") + '</div>' +
+            '<div class="pro-cover">' +
+              lockCard("유료 이용 코드를 입력하면 잠긴 질문 " + lockScens.length + "개의 답변 · 근거 법령 · 자동 생성 문안을 모두 볼 수 있습니다.") +
+            '</div></div>';
+      }
     }
     if (cats) {
       var catList = ["전체"];
@@ -941,7 +1001,7 @@ STEP 5. 마감 점검 (주 1회)
         return '<button type="button" class="catbtn" data-cat="' + esc(c) + '" aria-pressed="' + (i === 0 ? "true" : "false") + '">' + esc(c) + (c === "전체" ? " " + SCEN.length : "") + '</button>';
       }).join("");
     }
-    var gc = $("#gCount"); if (gc) gc.textContent = "총 " + SCEN.length + "개 시나리오";
+    var gc = $("#gCount"); if (gc) gc.textContent = unlocked ? ("총 " + SCEN.length + "개 시나리오") : ("총 " + SCEN.length + "개 시나리오 · 무료 체험 " + freeList().length + "개 열람 · 잠금 " + (SCEN.length - freeList().length) + "개");
   }
 
   function filterCat(cat) {
@@ -994,6 +1054,7 @@ STEP 5. 마감 점검 (주 1회)
       if (scenBtn) {
         var s = byId(scenBtn.getAttribute("data-scen"));
         if (s) {
+          if (!canView(s.id)) { openCodeModal(); return; }
           showScenario(s, true);
           count++;
           setStatus("<b>질문 이해 → 즉시 자동 답변</b> · " + esc(s.q) + " · 자동 해결 " + count + "건째 (" + hhmmss() + ")");
@@ -1034,6 +1095,18 @@ STEP 5. 마감 점검 (주 1회)
     });
     var ckReset = $("#ckReset");
     if (ckReset) ckReset.addEventListener("click", function () { saveChecks([]); renderChecklist(); });
+
+    /* PRO 코드 인증/해제 → 칩 목록·현재 답변 다시 그림 */
+    document.addEventListener("telemedpro:change", function () {
+      renderChips();
+      if (currentScen) {
+        var cs = byId(currentScen);
+        if (cs) {
+          if (canView(cs.id)) showScenario(cs, false);
+          else showLockedAnswer(cs, false);
+        }
+      }
+    });
   }
 
   function setClinic(v) {
