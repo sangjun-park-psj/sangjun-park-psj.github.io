@@ -1,0 +1,26 @@
+{
+  "id": "./",
+  "name": "위장임차인 판별기 — 정부지원 빈집 찾기 · 실전 프로 경매꾼의 알짜 레이더 (100% 무료)",
+  "short_name": "위장임차인 판별기",
+  "description": "위장임차인 의심 지표를 9개 영역으로 점검하는 근거 제시형 판별 엔진(법령·대법원 판례·입증 서류 1:1 자동 매칭) + 정부지원 빈집 찾기 통합 허브 + 법원 경매 실매물 24건 알짜 레이더. 100% 무료, 잠금·가입 없음. 매주 월요일 오전 8시 업데이트.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui", "browser"],
+  "orientation": "any",
+  "theme_color": "#0F2740",
+  "background_color": "#F2F6F8",
+  "categories": ["finance", "business", "utilities"],
+  "icons": [
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "알짜 레이더", "short_name": "알짜 레이더", "url": "./index.html#radar", "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "위장임차인 판별기", "short_name": "판별기", "url": "./index.html#analyzer", "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "정부지원 빈집 찾기", "short_name": "빈집 찾기", "url": "./index.html#vacant", "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

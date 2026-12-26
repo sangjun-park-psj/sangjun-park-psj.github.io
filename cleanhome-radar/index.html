@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0F2740">
+<title>위장임차인 판별기 — 정부지원 빈집 찾기 · 실전 프로 경매꾼의 알짜 레이더 (100% 무료)</title>
+<meta name="description" content="위장임차인 판별기: 9개 영역 근거 제시형 판별 엔진(법령·대법원 판례·입증 서류 1:1 자동 매칭) + 정부지원 빈집 찾기 통합 허브(빈집애·그린대로·생활법령정보) + 법원 경매 실매물 24건 알짜 레이더(임차인 점검 12·빈집 검토 12). 100% 무료(가입 없음). 매주 월요일 오전 8시 업데이트.">
+<meta name="application-name" content="위장임차인 판별기">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="위장임차인 판별기">
+<meta name="mobile-web-app-capable" content="yes">
+<meta property="og:title" content="위장임차인 판별기 — 정부지원 빈집 찾기 · 실전 프로 경매꾼의 알짜 레이더 (100% 무료)">
+<meta property="og:description" content="위장임차인 의심 지표를 9개 영역으로 점검하고, 항목마다 법령·대법원 판례·입증 서류를 1:1로 제시합니다. 정부지원 빈집 찾기 통합 허브와 법원 경매 실매물 24건 알짜 레이더까지 한 화면에. 100% 무료.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sangjun-park-psj.github.io/cleanhome-radar/">
+<meta property="og:locale" content="ko_KR">
+<link rel="canonical" href="https://sangjun-park-psj.github.io/cleanhome-radar/">
+<link rel="manifest" href="./manifest.json">
+<script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () { navigator.serviceWorker.register("./sw.js").catch(function () {}); });
+    var __hadSW = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener("controllerchange", function () { if (__hadSW) location.reload(); });
+  }
+</script>
+<link rel="icon" type="image/png" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="#radar" aria-label="위장임차인 판별기 홈">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <rect width="64" height="64" rx="14" fill="#0F2740"/>
+        <path d="M12 32 L32 15 L52 32 V50 H12 Z" fill="none" stroke="#3ED3BE" stroke-width="3" stroke-linejoin="round"/>
+        <circle cx="32" cy="36" r="9" fill="none" stroke="#E8B13C" stroke-width="2.5"/>
+        <circle cx="32" cy="36" r="3.2" fill="#E8B13C"/>
+        <path d="M41 36 L50 30" stroke="#E8B13C" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+      <span class="brand-txt">
+        <span class="bn">위장임차인 판별기</span>
+        <span class="bs">정부지원 빈집 찾기 · 실전 프로 경매꾼의 알짜 레이더 (100% 무료)</span>
+      </span>
+    </a>
+
+    <nav class="tabs" role="tablist" aria-label="화면 전환">
+      <button type="button" id="tabRadar" class="tab is-active" role="tab" aria-selected="true" aria-controls="viewRadar">🎯 알짜 레이더</button>
+      <button type="button" id="tabAnalyzer" class="tab" role="tab" aria-selected="false" aria-controls="viewAnalyzer">🕵️ 위장임차인 판별기</button>
+      <button type="button" id="tabVacant" class="tab" role="tab" aria-selected="false" aria-controls="viewVacant">🏚️ 정부지원 빈집 찾기</button>
+      <button type="button" id="tabGuide" class="tab" role="tab" aria-selected="false" aria-controls="viewGuide">📊 통합 장점·안내</button>
+    </nav>
+
+    <div class="top-actions">
+      <a class="chip-btn" id="backApps" href="https://sangjun-park-psj.github.io/app-boutique/">← 앱목록</a>
+      <button type="button" id="topInstall" class="chip-btn">📲 앱 설치</button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ 탭 1: 알짜 레이더 (메인) ============ -->
+<section id="viewRadar" class="view is-active" role="tabpanel" aria-labelledby="tabRadar">
+  <div class="wrap">
+    <div class="hero">
+      <div class="hero-eyebrow">법원 경매 실매물 직접 확인 · 기준일 <b id="heroBaseDate">2026-12-26</b> · <b id="heroSchedule">매주 월요일 오전 8시</b> 정기 업데이트</div>
+      <h1>오늘의 <em>알짜 경매 레이더</em><br><span class="h1-sub">위장임차인 점검 12건 · 빈집 검토 12건 — 100% 무료</span></h1>
+      <p class="hero-lead">법원 경매 진행 중인 매물 상세를 <b>2026-12-26 직접 열어 확인</b>한 값만 담았습니다. 모든 물건의 상세·임차인 점검 포인트·<b>판별기 바로 연동</b>·입찰 전 서류 체크가 회원가입 없이 바로 열립니다. 의심 지표는 “점검 필요 지표”로만 정직하게 표기하며, 위장임차인 여부를 단정하지 않습니다.</p>
+      <div class="hero-actions">
+        <button type="button" class="btn btn-primary" id="heroAnalyzerBtn">🕵️ 위장임차인 판별기 열기</button>
+        <button type="button" class="btn btn-line" id="heroVacantBtn">🏚️ 정부지원 빈집 찾기</button>
+      </div>
+    </div>
+
+    <div id="statsRow" class="stats" aria-label="요약 통계"></div>
+
+    <div class="filters no-print" id="radarFilters">
+      <label class="fld"><span>유형</span>
+        <select id="fType" aria-label="유형 필터">
+          <option value="all">전체 (24건)</option>
+          <option value="A">임차인 점검 (12건)</option>
+          <option value="B">빈집 검토 (12건)</option>
+        </select>
+      </label>
+      <label class="fld"><span>권역</span>
+        <select id="fRegion" aria-label="권역 필터"><option value="all">전체 권역</option></select>
+      </label>
+      <label class="fld"><span>가격대(최저가)</span>
+        <select id="fPrice" aria-label="가격대 필터">
+          <option value="all">전체 가격대</option>
+          <option value="p1">5천만 원 이하</option>
+          <option value="p2">5천만~8천만 원</option>
+          <option value="p3">8천만~1억 원</option>
+          <option value="p4">1억 원 초과</option>
+        </select>
+      </label>
+      <label class="fld"><span>정렬</span>
+        <select id="fSort" aria-label="정렬">
+          <option value="date">기일 임박순</option>
+          <option value="discount">할인율 높은순</option>
+          <option value="price">최저가 낮은순</option>
+        </select>
+      </label>
+      <div class="filter-count" id="radarCount"></div>
+    </div>
+
+    <div id="cardGrid" class="card-grid" aria-live="polite"></div>
+
+    <div class="foot-note">
+      ※ 감정가·최저가·기일은 2026-12-26 법원 경매 상세(공고) 기준입니다. 취하·변경·기일변경이 있을 수 있으니 입찰 전 <b>법원 경매정보(courtauction.go.kr)</b>에서 사건번호로 반드시 재확인하세요.
+      할인율 = 100 − 최저가율(감정가 대비 최저가 비율). 유찰횟수는 목록 기준 값입니다.
+    </div>
+  </div>
+</section>
+
+<!-- ============ 탭 2: 위장임차인 판별기 ============ -->
+<section id="viewAnalyzer" class="view" role="tabpanel" aria-labelledby="tabAnalyzer">
+  <div class="wrap">
+    <div class="hero hero-sm no-print">
+      <div class="hero-eyebrow">9개 영역 · 가중치 합계 100점 · 항목별 1:1 근거 카드 자동 생성</div>
+      <h1>위장임차인 <em>판별기</em><br><span class="h1-sub">근거 제시형 판별 엔진 — 법령·판례·입증 서류까지</span></h1>
+      <p class="hero-lead">기본 정보와 9개 영역 체크리스트를 입력하면 <b>점수(0~100)</b>와 함께, 체크한 모든 항목마다 <b>① 판별 근거 ② 법령·대법원 판례 ③ 입증 방법·필요 서류 ④ 출처 구분</b>을 붙인 근거 카드와 <b>액션 로드맵</b>을 자동으로 만들어 줍니다. 참고용 의심 지표이며, 위장 여부의 최종 판단은 법원의 증거 심리 결과에 따릅니다.</p>
+    </div>
+
+    <div class="an-layout">
+      <div class="panel an-input no-print" id="anInputPanel">
+        <h2 class="panel-title">① 기본 정보 <span class="opt">말소기준권리 · 전입일 · 확정일자 · 보증금</span></h2>
+        <div class="in-grid">
+          <label class="fld"><span>말소기준권리 설정일</span><input type="date" id="inMalsoDate" aria-label="말소기준권리 설정일"></label>
+          <label class="fld"><span>임차인 전입일</span><input type="date" id="inMoveIn" aria-label="임차인 전입일"></label>
+          <label class="fld"><span>확정일자 (없으면 비움)</span><input type="date" id="inConfirm" aria-label="확정일자"></label>
+          <label class="fld"><span>보증금 (만 원)</span><input type="number" id="inDeposit" min="0" step="10" inputmode="numeric" placeholder="예: 12000"></label>
+          <label class="fld"><span>주변 전세 시세 (만 원, 선택)</span><input type="number" id="inMarket" min="0" step="10" inputmode="numeric" placeholder="예: 15000"></label>
+          <label class="fld"><span>지역 (소액임차인 기준)</span>
+            <select id="inRegion" aria-label="지역 선택">
+              <option value="seoul">서울특별시</option>
+              <option value="metro2">수도권 과밀억제권역(서울 제외)·세종·용인·화성·김포</option>
+              <option value="metro3">광역시(과밀 제외)·안산·광주·파주·이천·평택</option>
+              <option value="other" selected>그 밖의 지역</option>
+            </select>
+          </label>
+        </div>
+        <div id="autoCheckBox" class="auto-checks" aria-live="polite"></div>
+
+        <h2 class="panel-title">② 9개 영역 체크리스트 <span class="opt">해당하는 항목에 체크(의심/정상 모두 근거 카드 생성)</span></h2>
+        <div id="checklistWrap"></div>
+
+        <div class="an-actions">
+          <button type="button" class="btn btn-primary" id="btnAnalyze">판별 실행 → 근거 리포트</button>
+          <button type="button" class="btn btn-line" id="btnReset">초기화</button>
+          <button type="button" class="btn btn-line" id="btnSave">결과 저장</button>
+          <button type="button" class="btn btn-line" id="btnExport">JSON 내보내기</button>
+          <button type="button" class="btn btn-line" id="btnPrint">🖨 근거 포함 인쇄 / PDF 저장</button>
+        </div>
+        <div class="saved-box">
+          <div class="saved-head"><b>이 기기에 저장된 판별 기록</b> <span class="opt">(localStorage · 이 브라우저에만)</span></div>
+          <div id="savedList" class="saved-list"></div>
+        </div>
+      </div>
+
+      <div id="analysisResult" class="an-result"></div>
+    </div>
+
+    <div class="panel lib" id="libraryPanel">
+      <h2 class="panel-title">📚 판별 근거 도서관 <span class="opt">법령 · 대법원 판례 · 소액임차인 기준 · 체크표</span></h2>
+      <div id="libraryBody"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 탭 3: 정부지원 빈집 찾기 통합 허브 ============ -->
+<section id="viewVacant" class="view" role="tabpanel" aria-labelledby="tabVacant">
+  <div class="wrap">
+    <div class="hero hero-sm">
+      <div class="hero-eyebrow">전국 공식 빈집 플랫폼 장점 취합 · 바로가기</div>
+      <h1>정부지원 <em>빈집 찾기</em><br><span class="h1-sub">빈집애 · 그린대로 · 생활법령정보 — 한 화면에</span></h1>
+      <p class="hero-lead">한국부동산원 <b>빈집애(빈집정비 통합지원시스템)</b>, 농림축산식품부 <b>그린대로(농촌 빈집은행)</b>, 법제처 <b>생활법령정보</b>의 기능을 비교하고, <b>도시 vs 농어촌</b>에 따라 적용 법령과 지원 제도가 달라지는 점을 1분 판별기로 확인하세요. 아래 레이더의 “빈집 검토” 12건은 <b>지원사업 확인 대상</b>이며 지원이 확정된 물건이 아닙니다.</p>
+    </div>
+
+    <h2 class="sec-title">전국 공식 빈집 플랫폼 장점 비교 · 바로가기</h2>
+    <div id="platformCards" class="platform-grid"></div>
+
+    <h2 class="sec-title">도시 vs 농어촌 적용 법령·지원 1분 판별기</h2>
+    <div class="panel vacant-check">
+      <div class="vc-row no-print">
+        <span class="vc-label">소재지 유형</span>
+        <div class="vc-toggle" role="group" aria-label="소재지 유형 선택">
+          <button type="button" class="vc-btn is-active" data-area="eup">읍·면 (농어촌)</button>
+          <button type="button" class="vc-btn" data-area="dong">동 지역 (도시)</button>
+        </div>
+        <button type="button" class="btn btn-line" id="vacantGoRadarB">빈집 검토 12건 보기 →</button>
+      </div>
+      <div id="vacantCheckResult" class="vc-result"></div>
+    </div>
+
+    <h2 class="sec-title">빈집 매입 전 체크리스트</h2>
+    <div class="check-grid" id="vacantChecklist"></div>
+
+    <div class="foot-note">
+      ※ 정부지원(빈집철거지원사업·농촌빈집은행 등)은 지자체 예산·공고에 따라 매년 대상·규모·조건이 달라집니다. 링크는 각 기관 공식 누리집이며, 반드시 해당 지자체 공고를 확인하세요.
+    </div>
+  </div>
+</section>
+
+<!-- ============ 탭 4: 통합 장점 · 업데이트 안내 ============ -->
+<section id="viewGuide" class="view" role="tabpanel" aria-labelledby="tabGuide">
+  <div class="wrap">
+    <div class="hero hero-sm">
+      <div class="hero-eyebrow">전국 모든 플랫폼의 장점을 한 화면에</div>
+      <h1>통합 장점 · <em>업데이트 안내</em></h1>
+      <p class="hero-lead">빈집 정보(공공) + 경매 실매물(법원) + 판별 기법(근거·판례)을 하나로 모았습니다. 100% 무료이며 회원가입 없이 누구나 모든 기능을 씁니다.</p>
+    </div>
+
+    <h2 class="sec-title">기존 플랫폼 장점 취합 비교표</h2>
+    <div class="table-wrap">
+      <table class="cmp">
+        <thead><tr><th>플랫폼</th><th>핵심 장점</th><th>이 앱에서 가져온 점</th></tr></thead>
+        <tbody>
+          <tr><td><b>빈집애</b><br><span class="muted">binzibe.kr · 한국부동산원</span></td><td>AI 빈집 위험 예측 지도, 거래 희망 빈집(거래 지원 서비스), 빈집철거지원사업 온라인 신청(2026-05 도입)</td><td>빈집 위험·거래·철거지원 바로가기, 철거지원 온라인 신청 안내</td></tr>
+          <tr><td><b>그린대로</b><br><span class="muted">greendaero.go.kr · 농림축산식품부</span></td><td>농촌 빈집은행 — 소유자 거래 동의·소유관계 확인 완료 매물, 디스코·한방·네이버부동산 연계</td><td>농어촌 빈집은행 바로가기, 거래 동의 매물의 신뢰 기준 안내</td></tr>
+          <tr><td><b>생활법령정보</b><br><span class="muted">easylaw.go.kr · 법제처</span></td><td>빈집 관련 법령·절차 비교(도시/농어촌)</td><td>도시 vs 농어촌 적용 법령 1분 판별기·법령 링크</td></tr>
+          <tr><td><b>법원 경매 실매물</b><br><span class="muted">법원 경매정보 공고</span></td><td>감정가·최저가·기일·유찰·권리·임차인 현황이 공적으로 공시됨</td><td>실매물 24건(임차인 점검 12·빈집 검토 12) + 판별기 바로 연동</td></tr>
+          <tr><td><b>법원 기록 기반 판례·체크리스트</b></td><td>대법원 판례·현황조사서·매각물건명세서 등 공식 기록</td><td>9개 영역 근거 카드(법령·판례·입증서류 1:1), 액션 로드맵, 근거 도서관</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 class="sec-title">업데이트 안내 · 로그</h2>
+    <div class="panel">
+      <ul class="upd-list">
+        <li><b>정기 업데이트:</b> 매주 월요일 오전 8시 (법원 경매 진행 매물 최신화·지난 기일 제거)</li>
+        <li><b>최근 갱신:</b> 2026-12-26 18:30 KST — 최초 공개 (24건: 임차인 점검 12 · 빈집 검토 12, 전국 5개 권역)</li>
+        <li><b>기준일:</b> 2026-12-26 · 매각기일 범위 2026-12-28 ~ 2027-02-04</li>
+        <li><b>업데이트 방식:</b> 매주 월요일 08:00 자동 갱신(사건번호·감정가·최저가·기일·유찰·임차인 지표), 지난 기일 물건은 목록에서 제거</li>
+      </ul>
+    </div>
+
+    <h2 class="sec-title">사용 안내 (3단계)</h2>
+    <div class="steps">
+      <div class="step"><span class="num">1</span><b>알짜 레이더에서 물건 고르기</b><p>유형(임차인 점검 / 빈집 검토)·권역·가격대 필터와 정렬로 오늘 볼 물건을 좁힙니다. 카드의 <b>[판별기에서 바로 분석]</b>을 누르면 기본값이 자동으로 채워집니다.</p></div>
+      <div class="step"><span class="num">2</span><b>위장임차인 판별기로 근거 확인</b><p>9개 영역 체크리스트를 채우고 판별 실행 → 점수·등급과 함께 <b>항목별 근거 카드(근거·법령·판례·입증서류·출처)</b>, 액션 로드맵을 확인합니다. 인쇄/PDF로 저장해 임장·상담에 들고 가세요.</p></div>
+      <div class="step"><span class="num">3</span><b>빈집 허브에서 지원 제도 확인</b><p>읍·면(농어촌)과 동(도시)에 따라 적용 법령이 다릅니다. 빈집애·그린대로에서 실제 매물·지원 공고를 확인하고, 지자체 공고로 최종 확정하세요.</p></div>
+    </div>
+
+    <div class="foot-note">
+      <b>법률 고지:</b> 이 앱은 참고용 정보·의심 지표를 제공하는 도구이며 법률 자문이 아닙니다. 위장임차인 여부의 최종 판단은 법원의 증거 심리 결과에 따르며, 입찰 전 법원 공부(등기부등본·매각물건명세서·현황조사서·감정평가서)를 반드시 재확인하세요. 가격·권리·점유 정보는 변경될 수 있습니다.
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div>위장임차인 판별기 — 정부지원 빈집 찾기 · 실전 프로 경매꾼의 알짜 레이더 (100% 무료)</div>
+    <div>기준일 2026-12-26 · 매주 월요일 오전 8시 업데이트 · 정보 제공 목적 · 투자 권유 아님 · 낙찰·수익을 약속하지 않습니다.</div>
+  </div>
+</footer>
+
+<!-- 물건 상세 모달 -->
+<div id="detailModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="detailTitle" hidden>
+  <div class="modal-back" data-close="detailModal"></div>
+  <div class="modal-card">
+    <button type="button" class="modal-x" data-close="detailModal" aria-label="닫기">✕</button>
+    <div id="detailBody"></div>
+  </div>
+</div>
+
+<!-- 입찰 전 서류 체크 모달 -->
+<div id="serviceModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="serviceTitle" hidden>
+  <div class="modal-back" data-close="serviceModal"></div>
+  <div class="modal-card modal-sm">
+    <button type="button" class="modal-x" data-close="serviceModal" aria-label="닫기">✕</button>
+    <div id="serviceBody"></div>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="./data.js"></script>
+<script src="./analyzer.js"></script>
+<script src="./app.js" defer></script>
+<script src="https://sangjun-park-psj.github.io/shared/pwa-install.js" defer data-app="위장임차인 판별기" data-no-fab="1" data-sw="./sw.js"></script>
+<script src="https://sangjun-park-psj.github.io/shared/mobile-back.js" defer></script>
+</body>
+</html>
