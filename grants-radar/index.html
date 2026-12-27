@@ -880,7 +880,7 @@ html[data-wide] .wrap { max-width: 1260px; }
   padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
   box-shadow: 0 -8px 28px rgba(11, 31, 58, 0.06);
 }
-.nav-inner { max-width: 680px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+.nav-inner { max-width: 680px; margin: 0 auto; display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
 .nav-btn {
   min-height: 54px;
   border: none;
@@ -1108,6 +1108,86 @@ html[data-wide] .wrap { max-width: 1260px; }
 .install-steps li b { display: block; color: var(--ink); font-size: 12.5px; margin-bottom: 1px; }
 .install-steps .step-num { margin-top: 1px; }
 
+/* ==========================================================================
+   2027 정책자금 캘린더 · 자격 판독 · 우리 사업장 3곳 (c27)
+   ========================================================================== */
+.c27-sec { word-break: keep-all; overflow-wrap: break-word; }
+.c27-hero { position: relative; overflow: hidden; background: linear-gradient(135deg, #071A33 0%, var(--sel) 55%, var(--sel-2) 100%); color: #FFFFFF; border-radius: var(--radius); padding: 18px 17px 16px; margin: 16px 0 10px; box-shadow: var(--shadow); }
+.c27-hero .c27-overline { font-size: 10.5px; font-weight: 800; letter-spacing: 0.1em; color: #7FE3C4; }
+.c27-hero h2 { font-family: var(--font-display); font-size: 23px; line-height: 1.3; margin: 5px 0 7px; letter-spacing: -0.02em; color: #FFFFFF; }
+.c27-hero p { margin: 0; font-size: 12.5px; line-height: 1.65; color: rgba(255,255,255,0.84); }
+.c27-base-pill { display: inline-flex; align-items: center; gap: 5px; margin-top: 11px; font-size: 11px; font-weight: 800; color: #FFFFFF; background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.22); border-radius: 999px; padding: 5px 11px; font-variant-numeric: tabular-nums; }
+.c27-jump { display: flex; gap: 6px; overflow-x: auto; padding: 2px 0 4px; margin: 2px 0 4px; scrollbar-width: none; }
+.c27-jump::-webkit-scrollbar { display: none; }
+.c27-jump a { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 5px; min-height: 38px; padding: 0 13px; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink-2); font-size: 12.5px; font-weight: 800; text-decoration: none; white-space: nowrap; }
+.c27-jump a:hover { border-color: var(--accent); color: var(--accent-strong); }
+.c27-block { scroll-margin-top: 14px; }
+.c27-block-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin: 26px 0 10px; }
+.c27-block-head h2 { font-family: var(--font-display); font-size: 21px; font-weight: 700; letter-spacing: -0.02em; margin: 0; color: var(--ink); }
+.c27-block-head .sub { font-size: 12px; color: var(--ink-muted); }
+.c27-trio { display: grid; grid-template-columns: 1fr; gap: 8px; margin: 4px 0 12px; }
+@media (min-width: 640px) { .c27-trio { grid-template-columns: repeat(3, 1fr); } }
+.c27-trio-card { background: var(--surface); border: 1px solid var(--line); border-radius: 15px; padding: 12px 13px; box-shadow: var(--shadow-sm); min-width: 0; }
+.c27-trio-card b { display: block; font-size: 18px; font-weight: 800; letter-spacing: -0.02em; color: var(--sel-text); line-height: 1.2; font-variant-numeric: tabular-nums; }
+.c27-trio-card span { display: block; font-size: 11px; font-weight: 700; color: var(--ink-muted); margin-top: 3px; line-height: 1.45; }
+.c27-filters { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
+.c27-fchip { min-height: 36px; padding: 0 11px; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink-2); font-size: 12px; font-weight: 800; display: inline-flex; align-items: center; gap: 5px; font-variant-numeric: tabular-nums; }
+.c27-fchip .n { font-size: 10.5px; font-weight: 800; background: var(--bg-alt); color: var(--ink-muted); border-radius: 999px; padding: 1px 6px; }
+.c27-fchip[aria-pressed="true"] { background: var(--sel); border-color: var(--sel); color: #FFFFFF; }
+.c27-fchip[aria-pressed="true"] .n { background: rgba(255,255,255,0.2); color: #FFFFFF; }
+.c27-list { list-style: none; margin: 0; padding: 0; }
+.c27-card { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 15px 15px 13px; box-shadow: var(--shadow-sm); margin-bottom: 11px; word-break: keep-all; overflow-wrap: break-word; }
+.c27-card.flash { animation: c27Flash 1.8s ease; }
+@keyframes c27Flash { 0%, 100% { box-shadow: var(--shadow-sm); } 25%, 60% { box-shadow: 0 0 0 3px var(--accent-line), var(--shadow); border-color: var(--accent); } }
+.c27-top { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-bottom: 8px; }
+.c27-pill { display: inline-flex; align-items: center; gap: 4px; font-size: 10.5px; font-weight: 800; padding: 4px 9px; border-radius: 999px; white-space: nowrap; letter-spacing: -0.01em; }
+.c27-pill.open { background: var(--coral-soft); color: var(--coral-strong); }
+.c27-pill.scheduled { background: var(--gold-soft); color: var(--gold-ink); }
+.c27-pill.expected { background: var(--sel-soft); color: var(--sel-text); }
+.c27-pill.prenotice { background: var(--bg-alt); color: var(--ink-2); }
+.c27-pill.yes { background: var(--accent-soft); color: var(--accent-strong); }
+.c27-pill.check { background: var(--gold-soft); color: var(--gold-ink); }
+.c27-pill.warn { background: var(--coral-soft); color: var(--coral-strong); }
+.c27-pill.done { background: var(--bg-alt); color: var(--ink-muted); }
+.c27-pill.note { background: var(--violet-soft); color: var(--violet); }
+.c27-title { font-family: var(--font-display); font-size: 17.5px; font-weight: 700; line-height: 1.35; letter-spacing: -0.02em; margin: 0 0 3px; color: var(--ink); }
+.c27-org { font-size: 11.5px; color: var(--ink-muted); margin-bottom: 8px; }
+.c27-amount { font-size: 14.5px; font-weight: 800; color: var(--accent-strong); line-height: 1.4; margin: 0 0 6px; }
+.c27-row { font-size: 12.5px; line-height: 1.6; color: var(--ink-2); margin: 4px 0; }
+.c27-row b { color: var(--ink); font-weight: 800; margin-right: 4px; }
+.c27-dot-list { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 5px; }
+.c27-dot-list li { font-size: 12.5px; line-height: 1.55; color: var(--ink-2); background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: 7px 9px; }
+.c27-dot-list li b { color: var(--ink); font-weight: 800; }
+.c27-dot-list li span { display: block; font-size: 11.5px; color: var(--ink-muted); margin-top: 1px; }
+.c27-warn { margin-top: 8px; background: var(--gold-soft); border: 1px solid var(--gold-line); color: var(--gold-ink); border-radius: 11px; padding: 8px 10px; font-size: 12px; line-height: 1.55; }
+.c27-warn.danger { background: var(--coral-soft); border-color: var(--coral-line); color: var(--coral-strong); }
+.c27-warn b { font-weight: 800; }
+.c27-src { margin-top: 10px; padding-top: 9px; border-top: 1px dashed var(--line-strong); display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 11px; color: var(--ink-muted); line-height: 1.5; }
+.c27-src a, .c27-src button { color: var(--sel-text); font-weight: 700; text-decoration: none; border: 1px solid var(--line-strong); border-radius: 8px; padding: 4px 8px; background: var(--surface-2); font-size: 11px; line-height: 1.3; }
+.c27-src a:hover, .c27-src button:hover { border-color: var(--accent); color: var(--accent-strong); }
+.c27-src .base { font-variant-numeric: tabular-nums; }
+.c27-q { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 13px 13px 12px; box-shadow: var(--shadow-sm); margin-bottom: 9px; }
+.c27-q-title { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; font-size: 13px; font-weight: 800; color: var(--ink); margin: 0 0 8px; line-height: 1.4; }
+.c27-q-title .n { flex: 0 0 auto; width: 22px; height: 22px; border-radius: 50%; background: var(--sel); color: #FFFFFF; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; }
+.c27-q-title small { font-weight: 600; color: var(--ink-muted); font-size: 11px; }
+.c27-opts { display: flex; flex-wrap: wrap; gap: 6px; }
+.c27-opt { min-height: 36px; padding: 0 11px; border-radius: 10px; border: 1px solid var(--line-strong); background: var(--surface-2); color: var(--ink-2); font-size: 12px; font-weight: 700; line-height: 1.3; }
+.c27-opt[aria-pressed="true"] { background: var(--sel); border-color: var(--sel); color: #FFFFFF; }
+.c27-actions { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0 4px; }
+.c27-actions .btn { flex: 1 1 140px; }
+.c27-lockbar { display: flex; align-items: flex-start; gap: 8px; background: var(--coral-soft); border: 1px solid var(--coral-line); color: var(--coral-strong); border-radius: 12px; padding: 10px 12px; font-size: 12px; font-weight: 700; line-height: 1.55; margin: 10px 0 12px; }
+.c27-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 6px 0 10px; }
+.c27-tab { min-width: 0; border: 1px solid var(--line-strong); background: var(--surface); border-radius: 13px; padding: 9px 6px; text-align: center; color: var(--ink-2); font-size: 12px; font-weight: 800; line-height: 1.3; min-height: 58px; }
+.c27-tab small { display: block; font-size: 10px; font-weight: 600; color: var(--ink-muted); margin-top: 2px; }
+.c27-tab[aria-selected="true"] { background: var(--sel); border-color: var(--sel); color: #FFFFFF; }
+.c27-tab[aria-selected="true"] small { color: rgba(255,255,255,0.78); }
+.c27-wp-head { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 13px 14px; box-shadow: var(--shadow-sm); margin-bottom: 10px; }
+.c27-wp-name { font-family: var(--font-display); font-size: 19px; font-weight: 700; margin: 0 0 2px; letter-spacing: -0.02em; color: var(--ink); }
+.c27-wp-kind { font-size: 12px; color: var(--ink-2); line-height: 1.55; margin: 0; }
+.c27-wp-counts { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+.c27-group-title { display: flex; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 800; color: var(--ink); margin: 16px 0 8px; }
+.c27-group-title::before { content: ""; width: 4px; height: 15px; border-radius: 2px; background: var(--accent); }
+
 /* ===== Desktop ===== */
 @media (min-width: 980px) {
   body { padding-bottom: 0; }
@@ -1220,6 +1300,7 @@ html[data-wide] .wrap { max-width: 1260px; }
         <button type="button" class="dnav-btn active" data-view="match">매칭 찾기</button>
         <button type="button" class="dnav-btn" data-view="saved">관심 공고</button>
         <button type="button" class="dnav-btn" data-view="check">마감 체크</button>
+        <button type="button" class="dnav-btn" data-view="cal2027">2027 캘린더·판독</button>
         <button type="button" class="dnav-btn" data-view="portals">공식 포털</button>
       </nav>
       <div class="top-actions">
@@ -1355,6 +1436,69 @@ html[data-wide] .wrap { max-width: 1260px; }
       <strong>안내:</strong> 지원금레이더는 무료로 정보를 정리해 드리는 독립 웹 앱이며, 정부·공공기관의 공식 서비스가 아닙니다. 대출·지원금을 빌미로 수수료나 개인정보를 요구하는 연락은 사기일 수 있으니 공식 포털의 안내만 믿어 주세요.
     </div>
   </section>
+
+  <!-- ============ VIEW: 2027 CALENDAR · JUDGE · MY WORKPLACES ============ -->
+  <section id="view-cal2027" class="view c27-sec" aria-label="2027 정책자금 캘린더와 자격 판독">
+    <div class="c27-hero">
+      <div class="c27-overline">2027 POLICY FUNDS &amp; GRANTS</div>
+      <h2>2027 정책자금 캘린더<br>· 자격 판독 · 우리 사업장 3곳</h2>
+      <p>2027년 중소기업·소상공인·창업 정책자금과 지원사업 일정을 접수 임박 순으로 정리했어요. 5문항 자가 판독과 우리 사업장 3곳 맞춤 추천까지 한 화면에서 확인하세요.</p>
+      <span class="c27-base-pill">기준일 2026-12-27 · 공고 전 항목은 ‘예상’·‘공고 전’ 표기</span>
+    </div>
+
+    <nav class="c27-jump" aria-label="2027 섹션 바로가기">
+      <a href="#c27-cal" data-c27-jump="cal">2027 정책자금 캘린더</a>
+      <a href="#c27-judge" data-c27-jump="judge">자격 판독 5문항</a>
+      <a href="#c27-mine" data-c27-jump="mine">우리 사업장 3곳</a>
+    </nav>
+
+    <!-- 2027 CALENDAR -->
+    <div id="c27-cal" class="c27-block">
+      <div class="c27-block-head">
+        <h2>2027 정책자금 캘린더</h2>
+        <span class="sub">접수 임박 순 · 기준일 2026-12-27</span>
+      </div>
+      <div class="c27-trio" id="c27Trio" aria-label="2027 핵심 규모"></div>
+      <div class="notice-box info" style="margin-top:10px;">
+        <strong>읽는 법:</strong> 일정·금액은 2026-12-27에 확인한 공고·보도 자료 기준입니다. <strong>‘예상’·‘공고 전’</strong> 항목은 확정이 아니며, 실제 접수일·자격·금액은 공식 공고문에서 확인하세요. D-day는 오늘 날짜 기준으로 자동 계산됩니다.
+      </div>
+      <div class="c27-filters" id="c27Filters" role="group" aria-label="캘린더 상태 필터"></div>
+      <ul class="c27-list" id="c27CalList"></ul>
+    </div>
+
+    <!-- JUDGE -->
+    <div id="c27-judge" class="c27-block">
+      <div class="c27-block-head">
+        <h2>자격 판독 (5문항)</h2>
+        <span class="sub">참고용 · 실제 자격은 공고문 확인</span>
+      </div>
+      <div class="notice-box danger" style="margin-top:0;">
+        <strong>참고용 안내입니다.</strong> 아래 결과는 대략 어떤 사업이 해당될 수 있는지 안내하는 참고용이며, 확정 판정이 아닙니다. 실제 자격은 반드시 공고문 확인이 필요합니다.
+      </div>
+      <div id="c27Questions"></div>
+      <div class="c27-actions">
+        <button type="button" class="btn btn-primary" id="c27JudgeBtn">판독 결과 보기</button>
+        <button type="button" class="btn btn-soft" id="c27JudgeReset">답변 초기화</button>
+      </div>
+      <div id="c27JudgeResult" aria-live="polite"></div>
+    </div>
+
+    <!-- MY WORKPLACES -->
+    <div id="c27-mine" class="c27-block">
+      <div class="c27-block-head">
+        <h2>우리 사업장 3곳 맞춤 추천</h2>
+        <span class="sub">기준일 2026-12-27 · 공고·공식 근거 기준</span>
+      </div>
+      <div class="notice-box info" style="margin-top:0;">
+        <strong>대상 3곳:</strong> 스마트팜공인중개사사무소 · 경주 보문채펜션 · (주)대동기업. 각 사업장에 걸리는 정책자금·지원사업·감면·체크 항목을 상태·자격 요건·공식 링크와 함께 정리했어요. <strong>소상공인 경영안정 바우처 25만 원은 대표자 1인 1사업장 한도로 기수령 완료</strong>(2026년 몫)로 표시했습니다.
+      </div>
+      <div class="c27-tabs" id="c27WpTabs" role="tablist" aria-label="사업장 선택"></div>
+      <div id="c27WpPanel" role="tabpanel"></div>
+      <div class="notice-box" style="margin-top:12px;">
+        <strong>※</strong> 자격·금액은 공고문과 사업장 상황(직원 수·업종코드·보험 가입·등록 유형 등)에 따라 달라집니다. 확실하지 않은 항목은 <strong>‘확인 필요’</strong>로 표시했어요.
+      </div>
+    </div>
+  </section>
 </div>
 
 <footer class="site-footer">
@@ -1474,6 +1618,10 @@ html[data-wide] .wrap { max-width: 1260px; }
     <button type="button" class="nav-btn" data-view="check">
       <svg class="glyph"><use href="#glyph-check-square"></use></svg>
       <span>마감 체크</span>
+    </button>
+    <button type="button" class="nav-btn" data-view="cal2027">
+      <svg class="glyph"><use href="#glyph-calendar"></use></svg>
+      <span>2027 캘린더</span>
     </button>
     <button type="button" class="nav-btn" data-view="portals">
       <svg class="glyph"><use href="#glyph-globe"></use></svg>
@@ -2245,6 +2393,673 @@ function closeSummary() {
 }
 
 /* --------------------------------------------------------------------------
+   7.5) 2027 정책자금 캘린더 · 자격 판독 · 우리 사업장 3곳
+   · 기준일 2026-12-27 확인분만 사용 · 공고 전/예상은 상태 배지로 구분
+   · 날짜·금액·자격은 출처 링크와 함께 표시 · 모르는 것은 '확인 필요'
+   -------------------------------------------------------------------------- */
+const C27_BASE = "2026-12-27";
+const C27_SRC = {
+  onetopm: { name: "원탑경영컨설팅 2027 총정리", url: "https://onetopm.com/support/2027" },
+  fnnews: { name: "파이낸셜뉴스 2026-12-23", url: "https://www.fnnews.com/news/202612231345592654" },
+  pathmore: { name: "pathmore 2027 소상공인 총정리", url: "https://pathmore.tistory.com/22" },
+  kbizlab: { name: "kbizlab 2027 지원금 총정리", url: "https://kbizlab.tistory.com/38" },
+  koreaFocus: { name: "정책브리핑 2027 중기부 예산", url: "https://www.korea.kr/news/policyFocusView.do?newsId=148977261&pkgId=49500845" },
+  koreaCard: { name: "정책브리핑 2027 소상공인 지원", url: "https://www.korea.kr/multi/visualNewsView.do?newsId=148977435" },
+  rebaoNews: { name: "파이낸셜뉴스 2026-12-03", url: "https://www.fnnews.com/news/202612031634475753" },
+  moel: { name: "고용노동부 고령자 계속고용장려금", url: "https://www.moel.go.kr/news/cardinfo/view.do?bbs_seq=20261000150" },
+  gov24senior: { name: "보조금24 고령자 계속고용장려금", url: "https://www.gov.kr/portal/rcvfvrSvc/dtlEx/999000000009" },
+  nts: { name: "국세청 보도자료 2026-12-14", url: "https://www.nts.go.kr/nts/na/ntt/selectNttInfo.do?nttSn=1356737" },
+  pohang: { name: "포항시 공고 제2026-2497호", url: "https://www.pohang.go.kr/portal/saeol/gosi/view.do?mid=0202010000&notAncmtMgtNo=75688" },
+  gbsinbo: { name: "경북신용보증재단 상품안내", url: "https://gbsinbo.co.kr/page/10045/10003.tc?gdsNo=5&importUrl=%2Fguaranteegoods%2Fdetail.tc&pageDtlOrdrNo=1&pageIndex=" },
+  gbins: { name: "경북 소상공인 사회보험료 공고", url: "https://kfsa.kr/policy/detail/75379" },
+  gjeff: { name: "경주시 공고 제2026-3034호", url: "https://www.gyeongju.go.kr/open_content/ko/page.do?mnu_uid=423&parm_bod_uid=338710&step=258" },
+  gbtour: { name: "경북도 보도자료 2026-12-15", url: "https://www.gb.go.kr/page/10107/10004.do?boardMngNo=12&boardNo=1658150&importUrl=%2Fboard%2Fview.do&pageDtlOrdrNo=1&recordCountPerPage=15&searchCondition=1&searchKeyword=" },
+  gbtourNews: { name: "뉴데일리 2026-12-15", url: "https://tk.newdaily.co.kr/site/data/html/2026/12/15/2026121550397.html" },
+  bizinfo: { name: "기업마당", url: "https://www.bizinfo.go.kr" },
+  sbiz24: { name: "소상공인24", url: "https://www.sbiz24.kr" },
+  kstartup: { name: "K-Startup", url: "https://www.k-startup.go.kr" },
+  semas: { name: "소상공인정책자금 누리집", url: "https://ols.semas.or.kr/ols/man/SMAN010M/page.do" },
+  mss: { name: "중기부 사업공고 게시판", url: "https://www.mss.go.kr/site/smba/ex/bbs/List.do?cbIdx=310" },
+  work24: { name: "고용24", url: "https://www.work24.go.kr" },
+  insure4: { name: "4대사회보험 정보연계센터", url: "https://www.4insure.or.kr" },
+  gyeongju: { name: "경주시청", url: "https://www.gyeongju.go.kr" },
+  pohangCity: { name: "포항시청", url: "https://www.pohang.go.kr" },
+  ntsMain: { name: "국세청", url: "https://www.nts.go.kr" },
+  nipa: { name: "NIPA", url: "https://www.nipa.kr" }
+};
+
+const P27 = {
+  "p27-voucher": {
+    id: "p27-voucher", isCal: true,
+    name: "소상공인 경영안정 바우처 25만 원",
+    org: "중소벤처기업부 · 소상공인시장진흥공단",
+    stateCls: "open", stateLabel: "접수 중 · 마감 임박",
+    amount: "사업체당 25만 원",
+    deadline: "2026-12-31", deadlineTime: "18:00", sortKey: "2026-12-31",
+    schedule: "신청 2026-12-31 18:00 마감 · 사용 2027-02-26까지",
+    detail: "2026-12-15 수정 공고(제2026-673호)로 신청 기한이 연장됐습니다. 2027년 본예산에는 편성되지 않아 올해 마지막 접수입니다.",
+    req: "2025년 연 매출 0원 초과~1억 400만 원 미만 · 2025-12-31 이전 개업 · 영업 중 소상공인(공고 기준). 통신비 사용 불가.",
+    caution: "12월 중순 기준 예산 소진율 96.4%로 조기 마감될 수 있고, 사용 기한 이후 미사용 잔액은 국고로 회수됩니다. 신청: 소상공인24 또는 소상공인경영안정바우처.kr.",
+    src: ["pathmore"], official: [{ name: "소상공인24", url: "https://www.sbiz24.kr" }]
+  },
+  "p27-hope-return": {
+    id: "p27-hope-return", isCal: true,
+    name: "희망리턴패키지(홈플러스 입점) 재기사업화",
+    org: "중소벤처기업부 · 소상공인시장진흥공단",
+    stateCls: "open", stateLabel: "접수 중 · 마감 임박",
+    amount: "국비 최대 1,000만 원 (자부담 면제)",
+    deadline: "2027-01-08", deadlineTime: "17:00", sortKey: "2027-01-08",
+    schedule: "신청 2027-01-08 17:00 마감 · 선착순",
+    detail: "「홈플러스 입점 소상공인 재기사업화」. 2026-12-23 수정 공고로 연장(당초 12-23 마감). 사전교육·실전교육(24시간 내외)·멘토링 + 사업화 자금(평가 결과에 따라 차등).",
+    req: "홈플러스 기업회생절차 개시일(2025-03-04) 이후 기준 입점 영업 사실·영업일수 60일 이상 등. 재창업·창업도약·이전도약 유형(공고문 확인).",
+    caution: "선착순 조기 마감 가능 · 신청 후 유형 변경 불가 · 매장 모델링은 국고보조금의 50% 이내.",
+    src: ["pathmore"], official: [{ name: "소상공인24", url: "https://www.sbiz24.kr" }]
+  },
+  "p27-kosmes": {
+    id: "p27-kosmes", isCal: true,
+    name: "2027년 중소기업 정책자금 융자 (중진공)",
+    org: "중소벤처기업부 · 중소벤처기업진흥공단",
+    stateCls: "scheduled", stateLabel: "공고 완료 · 접수 예정",
+    amount: "5조 2,506억 원 (직접융자 4조 2,506억 원 + 이차보전 1조 원)",
+    deadline: "2027-01-04", sortKey: "2027-01-04",
+    schedule: "공고 2026-12-22(제2026-686호) · 접수 2027-01-04 시작 — 서울·지방 1/4~5, 경기·인천 1/6~7, 이후 매월 초",
+    detail: "2027년도 중소기업 정책자금 융자계획. 직접융자 4조 2,506억 원 + 이차보전 1조 원 규모입니다.",
+    req: "중소기업 — 일반 소상공인은 원칙 제외. 제조업 및 혁신성장·초격차·초신산업 등 예외 대상만 신청 가능(공고문 확인).",
+    caution: "일반 소상공인은 원칙 제외 — 예외 대상 여부를 반드시 공고문에서 확인하세요. 접수 일정은 지역별로 다릅니다.", cautCls: "danger",
+    src: ["onetopm", "kbizlab", "pathmore"], official: [{ name: "기업마당", url: "https://www.bizinfo.go.kr" }, { name: "중기부 사업공고", url: "https://www.mss.go.kr/site/smba/ex/bbs/List.do?cbIdx=310" }]
+  },
+  "p27-sbiz-loan": {
+    id: "p27-sbiz-loan", isCal: true,
+    name: "2027년 소상공인 정책자금 (소진공)",
+    org: "중소벤처기업부 · 소상공인시장진흥공단",
+    stateCls: "expected", stateLabel: "예상(공고 전)",
+    amount: "4조 5,500억 원 (+1조 1,880억 원)",
+    sortKey: "2026-12-29",
+    schedule: "2026-12-29~30 공고 예상 — 전년(2026년도) 12-29 공고 기준 · 확정 아님",
+    detail: "2026년 3조 3,620억 원 → 2027년 4조 5,500억 원으로 확대. 국회 심의에서 신용취약자금 등 3,000억 원 증액.",
+    req: "소상공인 — 세부 자금별 자격·한도·금리는 공고 후 확정. 공고 전이므로 확인 필요.",
+    caution: "공고 전입니다. 전년 12/29 공고 기준 ‘예상’이며 실제 공고일·조건은 소상공인24·기업마당에서 확인하세요.",
+    src: ["pathmore", "koreaFocus"], official: [{ name: "소상공인24", url: "https://www.sbiz24.kr" }, { name: "소상공인정책자금 누리집", url: "https://ols.semas.or.kr/ols/man/SMAN010M/page.do" }]
+  },
+  "p27-startup": {
+    id: "p27-startup", isCal: true,
+    name: "2027년 창업지원사업 통합공고",
+    org: "중소벤처기업부 · 창업진흥원 (K-Startup)",
+    stateCls: "scheduled", stateLabel: "통합공고 발표",
+    amount: "4조 6,943억 원 (+35.5%, 역대 최대)",
+    sortKey: "2027-01-15",
+    schedule: "통합공고 2026-12-24 시작 · 112개 기관 521개 사업 — 1월 초기창업패키지·창업도약패키지·재도전성공패키지, 2~3월 모두의 창업(4,411억·연 2회 2만 명), 3월 청년창업사관학교 공고 예정",
+    detail: "예비창업자부터 재도전·기술창업 성장까지 창업 전 주기 지원. 사업화 예산 ‘모두의 창업 프로젝트’ 4,411억 원, 창업도시 조성 1,700억 원, 초격차 스타트업 1,563억 원.",
+    req: "예비창업자·창업기업 — 사업별 자격·업력·연령 요건은 개별 공고문 확인.",
+    caution: "통합공고는 사업 목록·일정 예고이며 신청 접수가 아닙니다. 실제 신청은 사업별 개별 공고가 나온 뒤 K-Startup·각 기관에서.",
+    src: ["fnnews", "onetopm"], official: [{ name: "K-Startup", url: "https://www.k-startup.go.kr" }]
+  },
+  "p27-sbiz-new": {
+    id: "p27-sbiz-new", isCal: true,
+    name: "2027년 소상공인 신설·재보증 사업 (예산 확정 · 공고 전)",
+    org: "중소벤처기업부 · 소상공인시장진흥공단 · 지역신용보증재단",
+    stateCls: "prenotice", stateLabel: "공고 전 · 예산 확정",
+    amount: "건강돌봄비 1,330억 · 이차보전 200억 · 청년창업안심보험 300억 · 정책상담사 135억 · 산재보험료 약 42억 · 지역신보 재보증 3,429억",
+    items: [
+      { name: "소상공인 건강돌봄비", amount: "1,330억 원", note: "국가건강검진 수검 시 최대 10만 원 — 1인 소상공인 우선(정부 발표 기준), 2027년 7월 이후 전망" },
+      { name: "청년창업안심보험", amount: "300억 원", note: "창업 5년 미만 청년 소상공인 휴·폐업 보장 — 세부 보장·비율 미확정" },
+      { name: "찾아가는 자영업 정책상담사", amount: "135억 원", note: "취약·고령·1인 자영업자 직접 방문 상담" },
+      { name: "소상공인 이차보전", amount: "200억 원", note: "민간금융 대출 2조 원 이자 일부 지원 — 업체당 최대 1억 원·연 2%p 수준 검토(보도 기준)" },
+      { name: "사업주 산재보험료 지원", amount: "약 42억 원", note: "보험료 약 70% 지원 — 세부 조건 공고 전" },
+      { name: "지역신용보증재단 재보증", amount: "3,429억 원 (+1,747억 원)", note: "담보력이 부족한 지역 소상공인 보증 공급 확대" }
+    ],
+    schedule: "예산 확정(2026-12-02 국회 본회의) · 개별 공고 전 — 세부 시기·자격은 공고에서 확정",
+    detail: "2027년 전 부처 소상공인 예산 8조 5,871억 원(+27.1%). 신설·확대 사업은 모두 예산만 확정된 ‘공고 전’ 상태입니다.",
+    req: "사업별 상이 — 모두 공고 전이라 자격·신청 기간·지급 방식은 2027년 개별 공고에서 확정됩니다.",
+    caution: "예산 확정·공고 전 항목입니다. 보도·정부 발표 기준이며 세부 조건은 바뀔 수 있습니다.",
+    src: ["pathmore", "koreaFocus", "koreaCard"], official: [{ name: "소상공인24", url: "https://www.sbiz24.kr" }, { name: "기업마당", url: "https://www.bizinfo.go.kr" }]
+  },
+
+  "p27-rebao": {
+    id: "p27-rebao",
+    name: "지역신용보증재단 재보증 (2027 확대)",
+    org: "중소벤처기업부 · 지역신용보증재단",
+    stateCls: "prenotice", stateLabel: "공고 전 · 예산 확정",
+    amount: "3,429억 원 (+1,747억 원, 2배 이상 확대)",
+    schedule: "2027년 예산 확정(2026-12-02) · 개별 공고 전",
+    detail: "담보력이 부족한 지역 소상공인 대상 보증 공급 확대. 증액분은 중·저신용자·매출 감소 소상공인 특례보증 신설에 배정(보도 기준).",
+    req: "소상공인 — 세부 자격·한도·기간은 공고 확인 필요.",
+    caution: "공고 전 — 실제 접수는 지역신용보증재단·은행 공고에서 확인하세요.",
+    src: ["pathmore", "koreaFocus", "rebaoNews"], official: [{ name: "기업마당", url: "https://www.bizinfo.go.kr" }]
+  },
+  "p27-interest": {
+    id: "p27-interest",
+    name: "소상공인 이차보전 지원 (2027 신설)",
+    org: "중소벤처기업부 · 소상공인시장진흥공단",
+    stateCls: "prenotice", stateLabel: "공고 전 · 예산 확정",
+    amount: "200억 원 — 업체당 최대 1억 원·연 2%p 수준(보도 기준)",
+    schedule: "2027년 예산 확정 · 공고 전 (금리·은행·한도 공고 대기)",
+    detail: "정부가 직접 빌려주는 대신 민간은행 대출 2조 원 규모의 이자 일부를 보전. 최대 3년·성장잠재력·취약차주 우대 시 최대 3%p 검토(보도 기준).",
+    req: "소상공인 — 참여 은행·금리·신규/기존 대출 포함 여부는 공고에서 확정.",
+    caution: "확인 필요 — 은행 심사 필수이며 조건은 공고에서 최종 확정됩니다.",
+    src: ["pathmore", "kbizlab"], official: [{ name: "소상공인24", url: "https://www.sbiz24.kr" }]
+  },
+  "p27-owner-sanjae": {
+    id: "p27-owner-sanjae",
+    name: "사업주 산재보험료 지원 (2027 신설)",
+    org: "중소벤처기업부 · 근로복지공단",
+    stateCls: "prenotice", stateLabel: "공고 전 · 예산 확정",
+    amount: "약 42억 원(4,201백만 원) — 보험료 약 70% 지원",
+    schedule: "2027년 예산 확정 · 공고 전",
+    detail: "「산업재해보상보험법」상 중·소기업 사업주 산재보험에 가입한 소상공인에게 보험료의 약 70%를 지원. 기존 자영업자 고용보험료 지원과 별도 사업.",
+    req: "중·소기업 사업주 산재보험 가입 소상공인 — 세부 지원 기간·조건은 공고 전.",
+    caution: "공고 전 — 가입 여부와 지원 조건은 공고문·근로복지공단에서 확인하세요.",
+    src: ["pathmore"], official: [{ name: "4대사회보험 정보연계센터", url: "https://www.4insure.or.kr" }]
+  },
+  "p27-health": {
+    id: "p27-health",
+    name: "소상공인 건강돌봄비 (2027 신설)",
+    org: "중소벤처기업부 · 소상공인시장진흥공단",
+    stateCls: "prenotice", stateLabel: "공고 전 · 예산 확정",
+    amount: "1,330억 원 — 국가건강검진 수검 시 최대 10만 원",
+    schedule: "예산 확정 · 공고 전 — 2027년 7월 이후 시작 전망",
+    detail: "국가건강검진을 받으면 건강돌봄비 10만 원 이내 지원(정부 발표 기준). 고용원이 없는 1인 소상공인 우선. 부부가 각각 사업자등록을 따로 운영하면 각 10만 원.",
+    req: "1인 소상공인 우선(정부 발표 기준) — 최종 대상·매출 기준은 공고 확인 필요.",
+    caution: "공고 전 — 지급 시기·대상 기준은 세부 지침으로 확정 예정입니다.",
+    src: ["pathmore", "koreaCard"], official: [{ name: "소상공인24", url: "https://www.sbiz24.kr" }]
+  },
+  "p27-youth-insure": {
+    id: "p27-youth-insure",
+    name: "청년창업안심보험 (2027 신설)",
+    org: "중소벤처기업부 · 소상공인시장진흥공단",
+    stateCls: "prenotice", stateLabel: "공고 전 · 예산 확정",
+    amount: "300억 원",
+    schedule: "예산 확정 · 공고 전 (세부 보장·비율 미확정)",
+    detail: "창업 5년 미만 청년 소상공인이 휴업·폐업 등 경영위기를 겪을 때 임차료·인건비·재도전 비용 등을 보장하는 정책보험.",
+    req: "창업 5년 미만 청년 소상공인 — 청년 연령 기준·보장 범위는 확정 전.",
+    caution: "확인 필요 — 보장 비율·한도는 계획안·국회 검토보고서 기준이며 공고에서 확정됩니다.",
+    src: ["pathmore", "koreaCard"], official: [{ name: "소상공인24", url: "https://www.sbiz24.kr" }]
+  },
+  "p27-senior": {
+    id: "p27-senior",
+    name: "고령자 계속고용장려금",
+    org: "고용노동부 · 고용센터",
+    stateCls: "note", stateLabel: "상시 · 분기별 신청",
+    amount: "비수도권 월 40만 원 (수도권 월 30만 원) — 최대 3년",
+    schedule: "분기별 신청 — 해당 분기 마지막 날 다음 날부터 1년 이내",
+    detail: "정년 연장·폐지, 정년 후 재고용 등 계속고용제도를 도입한 사업주가 정년 이후 계속 고용한 노동자 1인당 지원. 우선지원대상기업·중견기업·사회적기업 대상, 60세 이상 피보험자 비율 30% 이하.",
+    req: "정년을 1년 이상 운영 + 계속고용제도(연장·폐지·재고용) 도입 · 60세 이상 피보험자 비율 30% 이하 · 정년 도달 근로자 계속 고용(공고문 확인).",
+    caution: "정년·계속고용제도 운영 여부 확인 필요. 분기별 한도는 월평균 피보험자 수의 30%와 최대 30명 중 적은 인원.",
+    src: ["moel", "gov24senior"], official: [{ name: "고용24", url: "https://www.work24.go.kr" }]
+  },
+  "p27-durunuri": {
+    id: "p27-durunuri",
+    name: "두루누리 사회보험료 지원",
+    org: "근로복지공단 · 고용노동부",
+    stateCls: "note", stateLabel: "상시 (기준 매년 변동)",
+    amount: "국민연금·고용보험료 일부 지원 (요건별 상이)",
+    schedule: "상시 신청 — 2027년 기준·지원 비율은 공고 확인 필요",
+    detail: "10명 미만 소규모 사업장의 신규 가입 근로자와 사업주의 사회보험료 부담을 덜어 주는 제도입니다.",
+    req: "10명 미만 사업장 + 월평균 보수 기준 이하 신규 가입 근로자(공단 기준 확인). 직원이 없으면 해당 없음.",
+    caution: "확인 필요 — 2027년 기준·지원 비율은 근로복지공단 공고를 확인하세요.",
+    src: ["bizinfo"], official: [{ name: "4대사회보험 정보연계센터", url: "https://www.4insure.or.kr" }]
+  },
+  "p27-gb-insurance": {
+    id: "p27-gb-insurance",
+    name: "2026 경북 소상공인 사회보험료 지원",
+    org: "경상북도 · 경상북도경제진흥원",
+    stateCls: "open", stateLabel: "접수 중 · 마감 임박",
+    amount: "2026년 1~12월 납부액의 10~40% 환급 (산재보험료 40%)",
+    deadline: "2026-12-31", sortKey: "2026-12-31",
+    schedule: "신청 2026-12-31 마감 (예산 소진 시 조기 종료 · 약 500개소)",
+    detail: "자영업자 고용보험료(1~2등급 10%, 3~4등급 30%, 5~7등급 40%)·중소기업사업주 산재보험료(40%) 지원. 소진공 ‘자영업자 고용보험료 지원’과 중복 수혜 가능. 분기 종료 후 약 2개월 뒤 환급.",
+    req: "경북 사업장 소상공인 + 근로복지공단 「자영업자 고용보험」 또는 「중소기업사업주 산재보험」 가입 사업주 본인.",
+    caution: "사업주 본인의 보험 가입이 전제 — 접수 순번은 소상공인24 온라인 신청 기준입니다.",
+    src: ["gbins"], official: [{ name: "소상공인24", url: "https://www.sbiz24.kr" }]
+  },
+  "p27-pohang-hope": {
+    id: "p27-pohang-hope",
+    name: "2026 포항시 소상공인 희망동행 특례보증",
+    org: "포항시 · 경북신용보증재단",
+    stateCls: "open", stateLabel: "접수 중 · 마감 임박",
+    amount: "일반 5천만 원·우대 1억 원 이내 — 2년간 이자 3% 내 지원",
+    deadline: "2026-12-31", deadlineTime: "18:00", sortKey: "2026-12-31",
+    schedule: "신청 2026-12-31 18:00 마감 (자금 소진 시 조기 마감)",
+    detail: "경영안정자금 저리 대출 특례보증. 우대(청년창업자·다자녀 소상공인) 1억 원. 대출기간: 2년 만기일시 또는 2년 거치 3년 원금균등 분할.",
+    req: "포항시에 사업장(법인은 본점 포함)을 둔 소상공인 — 국세·지방세 체납 등 제외 기준 있음.",
+    caution: "2027년 후속 사업은 예산 출연안 통과(12/1 원안가결)로 2월 전후 예상 — 확인 필요.",
+    src: ["pohang", "gbsinbo"], official: [{ name: "경북신용보증재단", url: "https://gbsinbo.co.kr" }]
+  },
+  "p27-gj-efficient": {
+    id: "p27-gj-efficient",
+    name: "경주시 소상공인 고효율기기 지원 (2027)",
+    org: "경주시 · 한국전력공사",
+    stateCls: "expected", stateLabel: "2027 예정 · 확인 필요",
+    amount: "한전 지원금 + 경주시 지방비 30% 추가 (2026년: 한전 40%·지방비 30%·자부담 30%)",
+    schedule: "2027년 2월 한전 고효율기기 공고 후 — 경주시 지방비 공고 확인 (2027년 일정·비율 확정 아님)",
+    detail: "에너지효율 1등급 냉난방기·냉장고·세탁기·건조기 구매 지원. 2026년은 한전 지원금을 지급받은 관내 소상공인에게 지방비를 추가 지원했습니다.",
+    req: "경주시 관내 소상공인 중 고효율기기 신규 설치 후 한전 지원금을 받은 자(2026년 기준) — 2027년 조건은 공고 확인 필요.",
+    caution: "2027년 2월 한전 공고 후 경주시 공고 — 한전 공고를 먼저 받은 뒤 경주시 추가 지원을 신청해야 합니다.",
+    src: ["gjeff"], official: [{ name: "경주시청", url: "https://www.gyeongju.go.kr" }]
+  },
+  "p27-gb-tourism": {
+    id: "p27-gb-tourism",
+    name: "2027 경북 관광서비스 시설환경개선사업",
+    org: "경상북도 · 경주시",
+    stateCls: "expected", stateLabel: "2027 예정 · 시군 공고 전",
+    amount: "시설당 총사업비 1억 원 한도 — 최대 5,000만 원 보조 (자부담 50%)",
+    schedule: "2027년 사업비 50억 원(도비 20억·시군비 20억·관광진흥기금 10억) — 시군 공고 예정",
+    detail: "노후시설 환경개선, 관광약자 편의시설, 안전·위생 서비스 3개 분야. 침구류·타월 등 리넨, 침대·매트리스 구입·교체 포함. 2027년부터 일반숙박업·생활숙박업·유스호스텔까지 확대.",
+    req: "관광진흥법상 관광숙박업(관광펜션업 등)은 관광진흥기금, 공중위생관리법상 일반숙박업·생활숙박업은 도·시군 일반회계 — 숙박업 등록 유형 확인.",
+    caution: "공공데이터상 보문채가 농어촌민박으로 등록 → 관광펜션업·일반숙박업 등록 여부와 시군 추천 가능 여부를 확인해야 합니다.",
+    src: ["gbtour", "gbtourNews"], official: [{ name: "경주시청", url: "https://www.gyeongju.go.kr" }]
+  },
+  "p27-cashreceipt": {
+    id: "p27-cashreceipt",
+    name: "2027 현금영수증 의무발행업종 추가 — 하숙업 등 기타 숙박업",
+    org: "국세청",
+    stateCls: "note", stateLabel: "2027-01-01 시행",
+    amount: "건당 10만 원 이상(부가세 포함) 현금·계좌이체 거래 시 의무 발급",
+    schedule: "2027-01-01 시행 · 신규 지정 업종 개인사업자는 2027-03-02까지 현금영수증 가맹점 가입",
+    detail: "현금영수증 의무발행업종이 144개로 확대. ‘그 외 기타 숙박업(551017)’ — 약정 기간 식사와 숙박 장소를 함께 제공하는 하숙업이나 기타 분류 안 된 숙박시설. 일반·생활 숙박시설 운영업, 고시원 운영업, 숙박공유업은 기지정.",
+    req: "숙박업 중 ‘하숙업 등 기타 숙박업’에 해당하는지 업종코드 확인 필요 — 일반·생활숙박업은 이미 기지정 업종.",
+    caution: "미발급 시 미발급 금액의 20% 가산세 — 업종코드·가맹점 가입 여부를 세무서·국세청에서 확인하세요.",
+    src: ["nts"], official: [{ name: "국세청", url: "https://www.nts.go.kr" }]
+  },
+  "p27-data-voucher": {
+    id: "p27-data-voucher",
+    name: "2027 데이터바우처 지원사업 (수요기업)",
+    org: "한국데이터산업진흥원 · 과학기술정보통신부",
+    stateCls: "expected", stateLabel: "예상(공고 전)",
+    amount: "최대 4,500만 원 (2026년 기준 — 소상공인 자부담 25% 전액 현물 가능)",
+    schedule: "2026년 2/27~3/31 접수 기준 → 2027년 2~3월 예상 (확정 아님)",
+    detail: "경매 실거래·시세·유동인구 등 외부 데이터 구매·가공 비용 지원. 2027년 규모·자부담은 공고 확인 필요.",
+    req: "수요기업(중소기업·소상공인) — 2027년 자격·자부담률은 공고 확인.",
+    caution: "2026년 일정 기준 예상 — 2027년 공고·지원 한도는 달라질 수 있습니다.",
+    src: ["bizinfo"], official: [{ name: "기업마당", url: "https://www.bizinfo.go.kr" }]
+  },
+  "p27-ai-voucher": {
+    id: "p27-ai-voucher",
+    name: "2027 AI바우처 지원사업 (수요기업)",
+    org: "정보통신산업진흥원(NIPA) · 과학기술정보통신부",
+    stateCls: "expected", stateLabel: "예상(공고 전)",
+    amount: "과제당 최대 2억 원 (2026년 기준, 중소기업 자부담 20%)",
+    schedule: "2026년 2/27 공고·3/16~3/30 접수 기준 → 2027년 2~3월 예상 (확인 필요)",
+    detail: "AI 솔루션 도입·컨설팅 비용 바우처. 공급기업 컨소시엄 매칭 필수(2026년 기준).",
+    req: "중소기업·소상공인(2026년 기준 일반분과) — 2027년 자격·자부담은 공고 확인.",
+    caution: "2026년 일정 기준 예상 — 2027년 공고를 확인하세요.",
+    src: ["bizinfo"], official: [{ name: "NIPA", url: "https://www.nipa.kr" }, { name: "기업마당", url: "https://www.bizinfo.go.kr" }]
+  },
+  "p27-doak": {
+    id: "p27-doak",
+    name: "2027 소상공인 도약 지원사업 (로컬기업 육성·강한소상공인)",
+    org: "중소벤처기업부 · 소상공인시장진흥공단",
+    stateCls: "expected", stateLabel: "예상(공고 전)",
+    amount: "성장지원 300만 원 + 사업화 최대 5,000만 원(로컬기업) / 최대 1억 원(강한소상공인) — 2026년 기준",
+    schedule: "2026년 3/27 공고·4/1~5/6 접수 기준 → 2027년 1~3월 공고 예상 (확인 필요)",
+    detail: "성장 가능성 있는 소상공인의 사업화·브랜딩·판로 확대 지원. 업력 제한 없음(2026년 기준).",
+    req: "소상공인 — 2027년 자격·규모·명칭은 공고 확인 필요.",
+    caution: "2026년 일정 기준 예상입니다.",
+    src: ["bizinfo"], official: [{ name: "소상공인24", url: "https://www.sbiz24.kr" }]
+  },
+  "p27-gb-fund": {
+    id: "p27-gb-fund",
+    name: "2027 경북 중소기업 육성자금",
+    org: "경상북도 · 경북신용보증재단",
+    stateCls: "expected", stateLabel: "예상(공고 전)",
+    amount: "자금별 한도·금리 상이 — 2027년 공고 확인 필요",
+    schedule: "2026년 12/31 공고 기준 → 2027년 연말~연초 공고 예상 (확인 필요)",
+    detail: "경북도 중소기업·소상공인 융자 지원(이차보전 등). 세부 자금·한도·금리는 공고 확인 필요.",
+    req: "경북 소재 중소기업·소상공인 — 자금별 요건 확인.",
+    caution: "2027년 공고 전입니다.",
+    src: ["gbsinbo"], official: [{ name: "경북신용보증재단", url: "https://gbsinbo.co.kr" }]
+  }
+};
+
+const C27_CAL_IDS = ["p27-voucher", "p27-hope-return", "p27-kosmes", "p27-sbiz-loan", "p27-startup", "p27-sbiz-new"];
+const C27_FILTERS = [
+  { key: "all", label: "전체" },
+  { key: "now", label: "접수 중·마감 임박" },
+  { key: "plan", label: "접수·공고 예정" },
+  { key: "pre", label: "공고 전·예상" }
+];
+const C27_Q = [
+  { id: "entity", title: "사업자 유형", opts: [
+    { v: "corp", label: "법인기업" }, { v: "sole", label: "개인사업자(소상공인)" }, { v: "pre", label: "예비창업자(사업자등록 전)" } ] },
+  { id: "age", title: "업력", opts: [
+    { v: "lt1", label: "1년 미만" }, { v: "y1_3", label: "1~3년" }, { v: "y3_7", label: "3~7년" }, { v: "gt7", label: "7년 이상" }, { v: "none", label: "아직 창업 전" } ] },
+  { id: "industry", title: "업종", opts: [
+    { v: "mfg", label: "제조업" }, { v: "tech", label: "지식·정보·기술(혁신성장 분야)" }, { v: "general", label: "도소매·음식·숙박·서비스 등" }, { v: "unknown", label: "모름·기타" } ] },
+  { id: "sales", title: "연 매출 규모", opts: [
+    { v: "lt1", label: "1억 원 미만" }, { v: "s1_5", label: "1억~5억 원" }, { v: "s5_50", label: "5억~50억 원" }, { v: "gt50", label: "50억 원 이상" }, { v: "unknown", label: "모름" } ] },
+  { id: "youth", title: "대표자 청년 여부", hint: "(청년 기준은 사업별로 다를 수 있음 — 공고문 확인)", opts: [
+    { v: "yes", label: "만 39세 이하" }, { v: "no", label: "만 40세 이상" }, { v: "unknown", label: "모름" } ] }
+];
+
+const C27_WORKPLACES = {
+  smartfarm: { short: "스마트팜", sub: "공인중개사 · 포항", name: "스마트팜공인중개사사무소", kind: "개인사업자 · 공인중개사(경북 포항, 1인 사무소)" },
+  bomunchae: { short: "보문채펜션", sub: "숙박업 · 경주", name: "경주 보문채펜션", kind: "경주 천북면 숙박업(공공데이터에는 농어촌민박으로 등록)" },
+  daedong: { short: "대동기업", sub: "법인 · 경비·위생", name: "(주)대동기업", kind: "법인 · 경비업·건물위생관리업 · 2002년 시작 · 나라장터 입찰 수행" }
+};
+
+const MINE27 = {
+  smartfarm: [
+    { title: "지금 접수 중 · 마감 임박", items: [
+      { pid: "p27-voucher", badge: "done", label: "기수령 완료", note: "2026년 몫 신청·전액 사용 완료(연 1인 1사업장 한도). 2027년 본예산에는 편성되지 않아 다시 신청할 몫이 없습니다." },
+      { pid: "p27-pohang-hope", badge: "yes", label: "검토 가능", note: "포항시에 사업장을 둔 소상공인 — 일반 5천만 원·우대 1억 원, 2년간 이자 3% 내 지원. 2026-12-31 18:00 마감." },
+      { pid: "p27-gb-insurance", badge: "check", label: "확인 필요", note: "사업주 본인이 자영업자 고용보험 또는 중소기업사업주 산재보험에 가입해야 합니다 — 1인 사무소는 가입 여부 확인." },
+      { pid: "p27-kosmes", badge: "warn", label: "원칙 제외", note: "공인중개사 개인사업자는 일반 소상공인 — 제조업·혁신성장 등 예외 대상에 해당하지 않으면 신청 어려움." }
+    ] },
+    { title: "2027 공고 예정 · 공고 전", items: [
+      { pid: "p27-sbiz-loan", badge: "yes", label: "검토 가능", note: "소상공인 정책자금 4조 5,500억 원 — 12/29~30 공고 예상(공고 전). 공고 후 자격·한도 확인." },
+      { pid: "p27-health", badge: "yes", label: "검토 가능", note: "1인 소상공인 우선(정부 발표 기준) — 국가건강검진 수검 시 최대 10만 원. 공고 전." },
+      { pid: "p27-interest", badge: "yes", label: "검토 가능", note: "민간은행 대출 이자 일부 보전(200억 원) — 업체당 최대 1억·연 2%p 수준 검토 보도. 공고 전." },
+      { pid: "p27-rebao", badge: "yes", label: "검토 가능", note: "담보력이 부족한 지역 소상공인 보증 공급 확대(3,429억 원). 공고 전." },
+      { pid: "p27-owner-sanjae", badge: "check", label: "확인 필요", note: "중소기업 사업주 산재보험 가입자 대상 — 1인 사무소는 가입 여부 확인. 보험료 약 70% 지원(공고 전)." },
+      { pid: "p27-youth-insure", badge: "check", label: "확인 필요", note: "창업 5년 미만 청년 소상공인 대상(300억 원) — 업력·연령 해당 여부 확인 필요." },
+      { pid: "p27-senior", badge: "check", label: "확인 필요", note: "정년을 운영하는 사업주 대상 — 직원 정년·계속고용제도 여부 확인. 비수도권 월 40만 원·최대 3년." },
+      { pid: "p27-durunuri", badge: "check", label: "확인 필요", note: "10명 미만 사업장 신규 가입 근로자 대상 — 직원이 없으면 해당 없음." }
+    ] },
+    { title: "2027 예상 후보 (공고 전 · 확인 필요)", items: [
+      { pid: "p27-data-voucher", badge: "check", label: "예상 후보", note: "2026년 2~3월 공고 기준 → 2027년 2~3월 예상, 최대 4,500만 원. 경매·시세·상권 데이터 활용 검토." }
+    ] }
+  ],
+  bomunchae: [
+    { title: "지금 접수 중 · 마감 임박", items: [
+      { pid: "p27-voucher", badge: "done", label: "기수령 완료", note: "대표자 1인 1사업장 한도로 기수령 완료(2026년 몫). 2027년 본예산 미편성." },
+      { pid: "p27-gb-insurance", badge: "check", label: "확인 필요", note: "경북 사업장 소상공인 — 사업주 본인의 자영업자 고용보험·중소기업사업주 산재보험 가입 여부 확인." },
+      { pid: "p27-kosmes", badge: "warn", label: "원칙 제외", note: "숙박업 소상공인은 일반 소상공인 — 제조업·혁신성장 등 예외 대상이 아니면 신청 어려움." }
+    ] },
+    { title: "2027 공고 예정 · 공고 전", items: [
+      { pid: "p27-sbiz-loan", badge: "yes", label: "검토 가능", note: "소상공인 정책자금 4조 5,500억 원 — 12/29~30 공고 예상(공고 전)." },
+      { pid: "p27-health", badge: "check", label: "확인 필요", note: "정부 발표 기준 1인 소상공인 우선 — 고용원(직원) 여부 확인. 공고 전." },
+      { pid: "p27-interest", badge: "yes", label: "검토 가능", note: "민간은행 대출 이자 일부 보전(200억 원). 공고 전." },
+      { pid: "p27-rebao", badge: "yes", label: "검토 가능", note: "담보력 부족 지역 소상공인 보증 확대(3,429억 원). 공고 전." },
+      { pid: "p27-owner-sanjae", badge: "check", label: "확인 필요", note: "사업주 산재보험 가입 여부 확인 — 보험료 약 70% 지원(공고 전)." },
+      { pid: "p27-youth-insure", badge: "check", label: "확인 필요", note: "창업 5년 미만 청년 소상공인 — 업력·연령 해당 여부 확인 필요." },
+      { pid: "p27-senior", badge: "check", label: "확인 필요", note: "직원 정년·계속고용제도 운영 여부 확인 — 비수도권 월 40만 원." },
+      { pid: "p27-durunuri", badge: "check", label: "확인 필요", note: "직원 고용 시 10명 미만 사업장·신규 가입 근로자 해당 여부 확인." }
+    ] },
+    { title: "내 사업장 특화 · 체크", items: [
+      { pid: "p27-gj-efficient", badge: "check", label: "2027 예정", note: "경주시 관내 소상공인 — 2027년 2월 한전 고효율기기 공고 후 경주시 지방비 30% 추가 신청. 한전 지원금을 먼저 받아야 합니다." },
+      { pid: "p27-gb-tourism", badge: "check", label: "확인 필요", note: "공공데이터상 농어촌민박으로 등록 — 관광펜션업·일반숙박업 등록 여부와 경주시 추천 가능 여부를 확인해야 합니다." },
+      { pid: "p27-cashreceipt", badge: "note", label: "체크 항목", note: "숙박업(하숙업 등 기타 숙박업 551017)에 해당하면 2027-01-01부터 의무발행 대상 — 일반·생활숙박업은 이미 기지정. 업종코드 확인." }
+    ] },
+    { title: "2027 예상 후보 (공고 전 · 확인 필요)", items: [
+      { pid: "p27-doak", badge: "check", label: "예상 후보", note: "2026년 3/27 공고·4/1~5/6 접수 기준 → 2027년 1~3월 예상. 사업화 최대 5,000만 원(로컬기업)·1억 원(강한소상공인) — 2026년 기준." }
+    ] }
+  ],
+  daedong: [
+    { title: "지금 접수 중 · 마감 임박", items: [
+      { pid: "p27-kosmes", badge: "check", label: "확인 필요", note: "법인 신청 가능 — 다만 일반 소상공인은 원칙 제외. 자금별 업종·매출 요건(제조업·혁신성장 등)을 공고문에서 확인." },
+      { pid: "p27-gb-insurance", badge: "check", label: "확인 필요", note: "경북 사업장 소상공인 + 사업주 본인의 자영업자 고용보험·중소기업사업주 산재보험 가입 여부 확인." }
+    ] },
+    { title: "2027 공고 예정 · 공고 전", items: [
+      { pid: "p27-sbiz-loan", badge: "check", label: "확인 필요", note: "소상공인 정책자금 4조 5,500억 원 — 법인이어도 소상공인 요건(업종별 상시근로자 수 등)을 충족하면 검토 가능." },
+      { pid: "p27-rebao", badge: "check", label: "확인 필요", note: "지역 소상공인 보증 공급 확대(3,429억 원) — 소상공인 해당 여부 확인." },
+      { pid: "p27-interest", badge: "check", label: "확인 필요", note: "소상공인 이차보전(200억 원) — 은행 심사·자격 조건을 공고에서 확인." },
+      { pid: "p27-owner-sanjae", badge: "check", label: "확인 필요", note: "사업주 산재보험 가입 여부 확인 — 보험료 약 70% 지원(공고 전)." },
+      { pid: "p27-health", badge: "check", label: "확인 필요", note: "고용원이 없는 1인 소상공인 우선(정부 발표 기준) — 직원 유무 확인. 공고 전." },
+      { pid: "p27-youth-insure", badge: "warn", label: "해당 어려움", note: "창업 5년 미만 청년 소상공인 대상 — 2002년 시작 법인이라 업력 요건 해당이 어렵습니다." },
+      { pid: "p27-senior", badge: "check", label: "확인 필요", note: "정년·계속고용제도 운영 여부 확인 — 비수도권 월 40만 원·최대 3년." },
+      { pid: "p27-durunuri", badge: "check", label: "확인 필요", note: "직원 고용 시 10명 미만 사업장·신규 가입 근로자 해당 여부 확인." }
+    ] },
+    { title: "2027 예상 후보 (공고 전 · 확인 필요)", items: [
+      { pid: "p27-ai-voucher", badge: "check", label: "예상 후보", note: "2026년 2~3월 공고 기준 → 2027년 2~3월 예상. 과제당 최대 2억 원·자부담 20%(2026년 기준) — 법인 신청 가능." },
+      { pid: "p27-gb-fund", badge: "check", label: "예상 후보", note: "2026년 12/31 공고 기준 → 2027년 연말~연초 공고 예상 — 경북 소재 기업 육성자금." }
+    ] }
+  ]
+};
+
+const c27 = { filter: "all", judge: {}, wp: "smartfarm" };
+
+function c27Dday(p) {
+  if (!p.deadline) return null;
+  const days = Math.round((parseYMD(p.deadline) - todayStart()) / DAY_MS);
+  if (days < 0) return { cls: "past", text: "마감", days: days };
+  if (days === 0) return { cls: "urgent", text: "D-DAY", days: days };
+  return { cls: days <= 7 ? "urgent" : (days <= 30 ? "soon" : "always"), text: "D-" + days, days: days };
+}
+function c27StatePill(p) {
+  return '<span class="c27-pill ' + esc(p.stateCls) + '">' + esc(p.stateLabel) + '</span>';
+}
+function c27DdayHTML(p) {
+  const dd = c27Dday(p);
+  if (!dd) return "";
+  return '<span class="dl-chip ' + dd.cls + '"><svg class="glyph" aria-hidden="true"><use href="#glyph-calendar"></use></svg>' + esc(dd.text) + '</span>';
+}
+function c27SrcLinks(p) {
+  const links = (p.src || []).map(function (k) {
+    const s = C27_SRC[k];
+    return s ? '<a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.name) + '</a>' : "";
+  }).join("");
+  const offs = (p.official || []).map(function (o) {
+    return '<a href="' + esc(o.url) + '" target="_blank" rel="noopener">' + esc(o.name) + ' ↗</a>';
+  }).join("");
+  return links + offs;
+}
+function c27CardHTML(p) {
+  const items = p.items ? '<ul class="c27-dot-list">' + p.items.map(function (it) {
+    return '<li><b>' + esc(it.name) + '</b> — ' + esc(it.amount) + (it.note ? '<span>' + esc(it.note) + '</span>' : '') + '</li>';
+  }).join("") + '</ul>' : "";
+  const warnCls = p.cautCls === "danger" ? " danger" : "";
+  return '<li class="c27-card" id="c27-item-' + esc(p.id) + '">' +
+    '<div class="c27-top">' + c27StatePill(p) + c27DdayHTML(p) + '</div>' +
+    '<h3 class="c27-title">' + esc(p.name) + '</h3>' +
+    '<div class="c27-org">' + esc(p.org) + '</div>' +
+    '<div class="c27-amount">' + esc(p.amount) + '</div>' +
+    (p.schedule ? '<p class="c27-row"><b>일정</b>' + esc(p.schedule) + '</p>' : "") +
+    (p.detail ? '<p class="c27-row"><b>내용</b>' + esc(p.detail) + '</p>' : "") +
+    items +
+    (p.req ? '<p class="c27-row"><b>자격</b>' + esc(p.req) + '</p>' : "") +
+    (p.caution ? '<div class="c27-warn' + warnCls + '"><b>주의</b> ' + esc(p.caution) + '</div>' : "") +
+    '<div class="c27-src"><span class="base">출처 · 기준일 ' + C27_BASE + '</span>' + c27SrcLinks(p) + '</div>' +
+    '</li>';
+}
+function c27FilterGroup(p) {
+  if (p.stateCls === "open") return "now";
+  if (p.stateCls === "scheduled") return "plan";
+  return "pre";
+}
+function renderC27Calendar() {
+  const trio = document.getElementById("c27Trio");
+  if (!trio) return;
+  trio.innerHTML =
+    '<div class="c27-trio-card"><b>5조 2,506억</b><span>중진공 2027 중소기업 정책자금 (공고 완료)</span></div>' +
+    '<div class="c27-trio-card"><b>4조 5,500억</b><span>소상공인 정책자금 · 공고 전 예상</span></div>' +
+    '<div class="c27-trio-card"><b>4조 6,943억</b><span>2027 창업지원사업 통합공고 (+35.5%)</span></div>';
+  const counts = { all: C27_CAL_IDS.length };
+  C27_CAL_IDS.forEach(function (id) { const g = c27FilterGroup(P27[id]); counts[g] = (counts[g] || 0) + 1; });
+  document.getElementById("c27Filters").innerHTML = C27_FILTERS.map(function (f) {
+    return '<button type="button" class="c27-fchip" data-c27-filter="' + f.key + '" aria-pressed="' + (c27.filter === f.key) + '">' + esc(f.label) + '<span class="n">' + (counts[f.key] || 0) + '</span></button>';
+  }).join("");
+  const ids = C27_CAL_IDS.filter(function (id) { return c27.filter === "all" || c27FilterGroup(P27[id]) === c27.filter; })
+    .sort(function (a, b) { return String(P27[a].sortKey || "9999-12-31").localeCompare(String(P27[b].sortKey || "9999-12-31")); });
+  document.getElementById("c27CalList").innerHTML = ids.map(function (id) { return c27CardHTML(P27[id]); }).join("");
+}
+
+function renderC27Questions() {
+  const box = document.getElementById("c27Questions");
+  if (!box) return;
+  box.innerHTML = C27_Q.map(function (q, i) {
+    return '<div class="c27-q">' +
+      '<div class="c27-q-title"><span class="n">' + (i + 1) + '</span><span>' + esc(q.title) + '</span>' + (q.hint ? '<small>' + esc(q.hint) + '</small>' : "") + '</div>' +
+      '<div class="c27-opts" role="group" aria-label="' + esc(q.title) + '">' +
+      q.opts.map(function (o) {
+        return '<button type="button" class="c27-opt" data-c27-q="' + q.id + '" data-c27-v="' + o.v + '" aria-pressed="' + (c27.judge[q.id] === o.v) + '">' + esc(o.label) + '</button>';
+      }).join("") +
+      '</div></div>';
+  }).join("");
+}
+
+function c27Judge(a) {
+  const out = [];
+  const entity = a.entity, age = a.age, ind = a.industry, sales = a.sales, youth = a.youth;
+  const isBiz = entity === "sole" || entity === "corp";
+
+  /* 1. 중진공 2027 중소기업 정책자금 */
+  if (entity === "pre") {
+    out.push({ pid: "p27-kosmes", badge: "warn", label: "해당 가능성 낮음", why: "사업자등록 전 예비창업자는 2027 중소기업 정책자금 대상이 아닙니다.", next: "창업지원사업(모두의 창업·청년창업사관학교)을 먼저 확인하세요." });
+  } else if (entity) {
+    if (ind === "mfg" || ind === "tech") {
+      out.push({ pid: "p27-kosmes", badge: "yes", label: "검토 가능", why: "제조업·지식·정보·기술 분야 — 일반 소상공인 제외의 예외 대상(제조업·혁신성장·초격차·초신산업 등)에 해당할 수 있습니다.", next: "자금별 자격·한도는 공고문(제2026-686호)에서 확인. 접수 2027-01-04 시작." });
+    } else if (entity === "corp") {
+      out.push({ pid: "p27-kosmes", badge: "check", label: "확인 필요", why: "법인기업 — 일반 소상공인은 원칙 제외. 제조업·혁신성장·초격차·초신산업 등 예외 대상인지 공고문에서 확인하세요.", next: "중소기업 정책자금 5조 2,506억 원 — 접수 2027-01-04 시작." });
+    } else {
+      out.push({ pid: "p27-kosmes", badge: "warn", label: "원칙 제외", why: "일반 소상공인(개인사업자)은 2027 중소기업 정책자금에서 원칙 제외됩니다. 제조업·혁신성장 등 예외 대상에 해당하지 않으면 신청이 어렵습니다.", next: "소상공인 정책자금(소진공)을 확인하세요." });
+    }
+  }
+
+  /* 2. 소상공인 정책자금 */
+  if (entity === "pre") {
+    out.push({ pid: "p27-sbiz-loan", badge: "warn", label: "해당 가능성 낮음", why: "사업자등록 전에는 소상공인 정책자금을 신청할 수 없습니다.", next: "창업지원사업을 먼저 확인하세요." });
+  } else if (isBiz) {
+    if (sales === "gt50") {
+      out.push({ pid: "p27-sbiz-loan", badge: "check", label: "확인 필요", why: "연 매출 50억 원 이상은 소상공인 요건에 맞지 않을 수 있습니다.", next: "소상공인 해당 여부(업종별 상시근로자 수 등)를 공고문에서 확인하세요." });
+    } else {
+      out.push({ pid: "p27-sbiz-loan", badge: "yes", label: "검토 가능", why: (entity === "corp" ? "법인도 소상공인 요건을 충족하면 검토 가능 — " : "") + "2027 소상공인 정책자금 4조 5,500억 원(+1조 1,880억 원).", next: "2026-12-29~30 공고 예상(공고 전) — 실제 공고일·자격·한도는 소상공인24에서 확인." });
+    }
+  }
+
+  /* 3. 2027 창업지원사업 통합공고 */
+  if (entity === "pre") {
+    out.push({ pid: "p27-startup", badge: "yes", label: "검토 가능", why: "예비창업자 — 2027 창업지원사업 통합공고(4조 6,943억, +35.5%)의 ‘모두의 창업 프로젝트’(4,411억·연 2회 2만 명)가 2~3월 공고 예정입니다." + (youth === "yes" ? " 청년이면 청년창업사관학교(3월 예정)도 확인하세요." : ""), next: "사업별 개별 공고가 나오면 K-Startup에서 신청." });
+  } else if (isBiz) {
+    if (age === "gt7") {
+      out.push({ pid: "p27-startup", badge: "warn", label: "해당 가능성 낮음", why: "업력 7년 이상 — 창업 초기 지원사업 중심이라 해당 가능성이 낮습니다.", next: "청년이면 청년창업사관학교(3월 예정) 등 별도 요건 확인." });
+    } else if (age === "lt1" || age === "y1_3" || age === "y3_7") {
+      out.push({ pid: "p27-startup", badge: "yes", label: "검토 가능", why: "창업 초기·성장 단계 — 1월 초기창업패키지·창업도약패키지·재도전성공패키지 공고가 예정되어 있습니다. 업력 요건은 사업별로 달라 공고문 확인이 필요합니다." + (youth === "yes" ? " 청년이면 청년창업사관학교(3월 예정)도 확인하세요." : ""), next: "K-Startup에서 1월 개별 공고 확인." });
+    } else if (!age) {
+      out.push({ pid: "p27-startup", badge: "check", label: "확인 필요", why: "업력을 선택하면 초기창업패키지·창업도약패키지 해당 여부를 더 정확히 가늠할 수 있습니다.", next: "K-Startup 통합공고에서 1월 개별 공고 확인." });
+    }
+  }
+
+  /* 4. 소상공인 신설·확대 사업 */
+  if (isBiz) {
+    const youthNote = (youth === "yes") ? " 청년이면 청년창업안심보험(300억 원)·청년창업사관학교(3월 예정)도 확인하세요." : "";
+    const oneNote = (entity === "sole" && (age !== "none")) ? " 1인 소상공인이면 건강돌봄비 우선 대상(정부 발표 기준)입니다." : "";
+    out.push({ pid: "p27-sbiz-new", badge: "yes", label: "검토 가능", why: "2027년 소상공인 신설·확대 사업 — 건강돌봄비(1,330억, 최대 10만 원)·이차보전(200억, 최대 1억·2%p)·지역신보 재보증(3,429억)·사업주 산재보험료 지원(약 70%)·청년창업안심보험(300억). 모두 공고 전입니다." + oneNote + youthNote, next: "모두 공고 전 — 소상공인24·기업마당 공고 알림을 확인하세요." });
+  }
+
+  /* 5. 경영안정 바우처 25만 원 */
+  if (entity === "sole") {
+    if (age === "lt1" || age === "none") {
+      out.push({ pid: "p27-voucher", badge: "check", label: "확인 필요", why: "경영안정 바우처는 2025-12-31 이전 개업·영업 중 요건이 있습니다. 업력 1년 미만이면 해당 여부를 공고문에서 확인하세요.", next: "2026-12-31 18:00 마감 — 조기 소진 가능." });
+    } else if (sales === "lt1") {
+      out.push({ pid: "p27-voucher", badge: "yes", label: "검토 가능", why: "2025년 연 매출 1억 400만 원 미만·2025-12-31 이전 개업 요건에 맞을 수 있습니다.", next: "2026-12-31 18:00 마감 — 소상공인24에서 신청 여부 확인." });
+    } else if (sales === "s1_5" || sales === "s5_50" || sales === "gt50") {
+      out.push({ pid: "p27-voucher", badge: "warn", label: "해당 가능성 낮음", why: "2025년 연 매출 1억 400만 원 미만 요건에 해당하지 않을 수 있습니다.", next: "그 밖의 소상공인 정책자금·이차보전을 확인하세요." });
+    } else {
+      out.push({ pid: "p27-voucher", badge: "check", label: "확인 필요", why: "2025년 연 매출 1억 400만 원 미만 여부를 확인하면 해당 여부를 가늠할 수 있습니다.", next: "2026-12-31 18:00 마감." });
+    }
+  } else if (entity === "corp") {
+    out.push({ pid: "p27-voucher", badge: "check", label: "확인 필요", why: "경영안정 바우처는 소상공인 사업체 대상 — 법인·매출 요건은 공고문에서 확인이 필요합니다.", next: "2026-12-31 18:00 마감." });
+  }
+
+  return out;
+}
+
+function renderC27Judge() {
+  const box = document.getElementById("c27JudgeResult");
+  if (!box) return;
+  const a = c27.judge;
+  const answered = Object.keys(a).length;
+  const lock = '<div class="c27-lockbar"><span aria-hidden="true">⚠</span><span>참고용 자가 판독 결과입니다. 실제 자격은 공고문 확인이 필요하며, 아래는 ‘해당될 수 있다’는 참고 안내입니다.</span></div>';
+  if (!answered) {
+    box.innerHTML = lock + '<div class="empty-state" style="padding:28px 16px;"><h3>아직 답한 문항이 없어요</h3><p>위 5문항에서 해당하는 보기를 눌러 주세요.</p></div>';
+    return;
+  }
+  const res = c27Judge(a);
+  const order = { yes: 0, check: 1, warn: 2 };
+  res.sort(function (x, y) { return order[x.badge] - order[y.badge]; });
+  const unfinished = C27_Q.filter(function (q) { return !a[q.id]; }).length;
+  const cards = res.map(function (r) {
+    const p = P27[r.pid];
+    if (!p) return "";
+    return '<li class="c27-card">' +
+      '<div class="c27-top"><span class="c27-pill ' + r.badge + '">' + esc(r.label) + '</span>' + c27StatePill(p) + c27DdayHTML(p) + '</div>' +
+      '<h3 class="c27-title">' + esc(p.name) + '</h3>' +
+      '<div class="c27-org">' + esc(p.org) + ' · ' + esc(p.amount) + '</div>' +
+      '<p class="c27-row"><b>판독</b>' + esc(r.why) + '</p>' +
+      '<p class="c27-row"><b>다음 단계</b>' + esc(r.next) + '</p>' +
+      '<div class="c27-src"><button type="button" data-jump-cal="' + esc(r.pid) + '">캘린더에서 보기</button>' + c27SrcLinks(p) + '<span class="base">기준일 ' + C27_BASE + '</span></div>' +
+      '</li>';
+  }).join("");
+  box.innerHTML = lock +
+    (unfinished ? '<div class="notice-box info" style="margin:8px 0 12px;">아직 답하지 않은 문항 ' + unfinished + '개 — 답할수록 결과가 더 정확해집니다.</div>' : "") +
+    (cards ? '<ul class="c27-list">' + cards + '</ul>' : '<div class="empty-state"><h3>해당될 수 있는 사업을 찾지 못했어요</h3><p>답변을 바꿔 다시 판독해 보세요.</p></div>') +
+    '<div class="notice-box info" style="margin-top:6px;"><strong>함께 확인하세요:</strong> 지역 사업은 소재지 시·군 공고를 따로 봐야 합니다(예: 포항시 희망동행 특례보증, 경주시 고효율기기, 경북 소상공인 사회보험료·관광서비스 시설환경개선). 직원이 있는 사업장이면 두루누리·사업주 산재보험료 지원·고령자 계속고용장려금도 <button type="button" data-c27-jump="mine" style="border:1px solid var(--line-strong);border-radius:8px;padding:2px 7px;background:var(--surface-2);font-weight:700;color:var(--sel-text);">우리 사업장 3곳 맞춤 추천</button>에서 확인하세요.</div>';
+}
+
+function c27WpCardHTML(it) {
+  const p = P27[it.pid];
+  if (!p) return "";
+  const warnCls = p.cautCls === "danger" ? " danger" : "";
+  return '<li class="c27-card" id="c27-wp-' + esc(p.id) + '">' +
+    '<div class="c27-top"><span class="c27-pill ' + esc(it.badge) + '">' + esc(it.label) + '</span>' + c27StatePill(p) + c27DdayHTML(p) + '</div>' +
+    '<h3 class="c27-title">' + esc(p.name) + '</h3>' +
+    '<div class="c27-org">' + esc(p.org) + '</div>' +
+    '<div class="c27-amount">' + esc(p.amount) + '</div>' +
+    (p.schedule ? '<p class="c27-row"><b>신청 시기</b>' + esc(p.schedule) + '</p>' : "") +
+    (p.req ? '<p class="c27-row"><b>자격 요건</b>' + esc(p.req) + '</p>' : "") +
+    '<p class="c27-row"><b>내 사업장 판단</b>' + esc(it.note) + '</p>' +
+    (p.caution ? '<div class="c27-warn' + warnCls + '"><b>주의</b> ' + esc(p.caution) + '</div>' : "") +
+    '<div class="c27-src">' + (p.isCal ? '<button type="button" data-jump-cal="' + esc(p.id) + '">캘린더에서 보기</button>' : "") + c27SrcLinks(p) + '<span class="base">기준일 ' + C27_BASE + '</span></div>' +
+    '</li>';
+}
+function renderC27Workplace() {
+  const tabs = document.getElementById("c27WpTabs");
+  const panel = document.getElementById("c27WpPanel");
+  if (!tabs || !panel) return;
+  const keys = ["smartfarm", "bomunchae", "daedong"];
+  tabs.innerHTML = keys.map(function (k) {
+    const w = C27_WORKPLACES[k];
+    return '<button type="button" class="c27-tab" role="tab" data-c27-wp="' + k + '" aria-selected="' + (c27.wp === k) + '">' + esc(w.short) + '<small>' + esc(w.sub) + '</small></button>';
+  }).join("");
+  const w = C27_WORKPLACES[c27.wp];
+  const groups = MINE27[c27.wp] || [];
+  let yes = 0, check = 0, warn = 0, done = 0;
+  groups.forEach(function (g) {
+    g.items.forEach(function (it) {
+      if (it.badge === "yes") yes++;
+      else if (it.badge === "check" || it.badge === "note") check++;
+      else if (it.badge === "warn") warn++;
+      else if (it.badge === "done") done++;
+    });
+  });
+  panel.innerHTML = '<div class="c27-wp-head"><h3 class="c27-wp-name">' + esc(w.name) + '</h3><p class="c27-wp-kind">' + esc(w.kind) + '</p>' +
+    '<div class="c27-wp-counts"><span class="c27-pill yes">검토 가능 ' + yes + '</span><span class="c27-pill check">확인 필요 ' + check + '</span><span class="c27-pill warn">주의·제외 ' + warn + '</span><span class="c27-pill done">기수령 완료 ' + done + '</span></div></div>' +
+    groups.map(function (g) {
+      return '<div class="c27-group-title">' + esc(g.title) + '</div><ul class="c27-list">' + g.items.map(c27WpCardHTML).join("") + '</ul>';
+    }).join("");
+}
+function renderC27() {
+  renderC27Calendar();
+  renderC27Questions();
+  renderC27Judge();
+  renderC27Workplace();
+}
+function c27ScrollTo(key) {
+  const map = { cal: "c27-cal", judge: "c27-judge", mine: "c27-mine" };
+  const el = document.getElementById(map[key] || key);
+  if (!el) return;
+  const top = el.getBoundingClientRect().top + window.scrollY - 12;
+  window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+}
+function c27JumpToCal(pid) {
+  if (!P27[pid] || C27_CAL_IDS.indexOf(pid) < 0) {
+    showToast("이 항목은 캘린더 카드가 아니에요");
+    return;
+  }
+  c27.filter = "all";
+  renderC27Calendar();
+  if (state.view !== "cal2027") switchView("cal2027");
+  const el = document.getElementById("c27-item-" + pid);
+  if (!el) return;
+  const top = el.getBoundingClientRect().top + window.scrollY - 12;
+  window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+  el.classList.remove("flash");
+  void el.offsetWidth;
+  el.classList.add("flash");
+  showToast("캘린더에서 해당 항목을 열었어요");
+}
+
+/* --------------------------------------------------------------------------
    8) 뷰 전환 · 이벤트
    -------------------------------------------------------------------------- */
 function switchView(v) {
@@ -2257,6 +3072,7 @@ function switchView(v) {
   if (v === "saved") renderSaved();
   if (v === "check") renderCheck();
   if (v === "portals") renderPortals();
+  if (v === "cal2027") renderC27();
   if (v === "match") {
     window.scrollTo({ top: 0, behavior: "smooth" });
   } else if (targetView) {
@@ -2273,6 +3089,17 @@ document.getElementById("regionSelect").addEventListener("change", e => {
 });
 document.getElementById("sortSelect").addEventListener("change", e => { state.sort = e.target.value; renderMatch(); });
 document.getElementById("resetMatchTop").addEventListener("click", resetMatch);
+document.getElementById("c27JudgeBtn").addEventListener("click", () => {
+  renderC27Judge();
+  const el = document.getElementById("c27JudgeResult");
+  if (el) { const top = el.getBoundingClientRect().top + window.scrollY - 12; window.scrollTo({ top: Math.max(0, top), behavior: "smooth" }); }
+});
+document.getElementById("c27JudgeReset").addEventListener("click", () => {
+  c27.judge = {};
+  renderC27Questions();
+  renderC27Judge();
+  showToast("자격 판독 답변을 초기화했어요");
+});
 
 document.body.addEventListener("click", e => {
   const sum = e.target.closest("[data-summary]");
@@ -2292,6 +3119,22 @@ document.body.addEventListener("click", e => {
   }
   const fav = e.target.closest("[data-fav]");
   if (fav) { e.stopPropagation(); toggleFav(fav.dataset.fav); return; }
+  const cjump = e.target.closest("[data-c27-jump]");
+  if (cjump) { e.preventDefault(); c27ScrollTo(cjump.dataset.c27Jump); return; }
+  const cfilter = e.target.closest("[data-c27-filter]");
+  if (cfilter) { c27.filter = cfilter.dataset.c27Filter; renderC27Calendar(); return; }
+  const copt = e.target.closest("[data-c27-q]");
+  if (copt) {
+    const qid = copt.dataset.c27Q, val = copt.dataset.c27V;
+    if (c27.judge[qid] === val) delete c27.judge[qid]; else c27.judge[qid] = val;
+    renderC27Questions();
+    renderC27Judge();
+    return;
+  }
+  const cwp = e.target.closest("[data-c27-wp]");
+  if (cwp) { c27.wp = cwp.dataset.c27Wp; renderC27Workplace(); return; }
+  const cjcal = e.target.closest("[data-jump-cal]");
+  if (cjcal) { c27JumpToCal(cjcal.dataset.jumpCal); return; }
   const op = e.target.closest("[data-open]");
   if (op) { openModal(op.dataset.open); return; }
   const nav = e.target.closest(".nav-btn, .dnav-btn, [data-view]");
@@ -2368,6 +3211,7 @@ window.addEventListener("beforeinstallprompt", e => {
   deferredInstallPrompt = e;
 });
 function openInstallGuide() {
+  if (window.PWAInstall && typeof window.PWAInstall.open === "function") { window.PWAInstall.open(); return; }
   if (deferredInstallPrompt) {
     try {
       deferredInstallPrompt.prompt();
@@ -2394,6 +3238,7 @@ renderMatch();
 renderSaved();
 renderCheck();
 renderPortals();
+renderC27();
 </script>
 <script src="/shared/db-tracker.js" defer data-site="grants-radar"></script>
 <script>
@@ -2401,6 +3246,7 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
   window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js').catch(function () {{}}); });
 }
 </script>
+  <script src="/shared/pwa-install.js" defer data-app="지원금레이더" data-no-fab="1"></script>
   <script src="/shared/mobile-back.js" defer></script>
 </body>
 </html>
