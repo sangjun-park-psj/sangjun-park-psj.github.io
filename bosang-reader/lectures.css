@@ -74,3 +74,10 @@
 .lec-root a{color:var(--l-gold)}
 @media (max-width:960px){.lec-grid,.lec-detail{grid-template-columns:1fr}.lec-hero{padding:20px 18px}.lec-root{padding-top:14px}}
 @media (max-width:560px){.lec-hero h2{font-size:20px}.lec-card{padding:11px 12px}.lec-box{padding:14px 14px}.lec-now h3{font-size:18px}}
+
+/* 🎬 박쌤 강의 10강(2~10강 이용 코드 잠금) — 배너 .lec-gate-note: 진한 남색 글씨 + 크림 배경 */
+.lec-gate-note{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:14px;background:#fff3cf;border:1px solid #d9a514;border-radius:14px;padding:9px 12px;font-size:12.5px;color:#1e293b;font-weight:700;line-height:1.45;position:relative;z-index:1}
+.lec-gate-note b{color:#0f172a}
+.lec-gate-note .lec-btn-gold,.lec-gate-note .lec-gold{border-color:#b8860b;box-shadow:0 1px 0 rgba(0,0,0,.12)}
+.lec-gate-note.is-on{background:#d5f6ef;border-color:#0f9d8a;color:#0f3b36}
+.lec-gate-note .lec-btn{margin-top:0}
