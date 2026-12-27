@@ -912,6 +912,9 @@
       '<button class="btn btn-line" type="button" id="btnRedoDiag">↺ 질문·답변으로 돌아가기</button>' +
       '</div>');
 
+    /* 무료 진단 결과 하단 — 📩 5일 무료 미니코스 카드 */
+    html.push(miniCourseHtml('diag'));
+
     el.innerHTML = html.join('');
 
     var redo = $('btnRedoDiag');
@@ -1848,6 +1851,83 @@
       '<p class="pm-credit-detail">' + esc(C.detail) + '</p>' +
       '</div>';
   }
+  /* ============================================================
+     📩 5일 AI 검색 추천(GEO) 무료 미니코스 — 명시적 사전동의 이메일 퍼널 (28회차 3번)
+     · 저장: 이 브라우저 localStorage 전용 · 외부 서버 자동 발송 미연동
+     · 동의 체크박스 기본값 해제 · 동의 없으면 신청 차단
+     ============================================================ */
+  var MINI_KEY = 'aid_minicourse_v1';
+  var MINI_EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  var MINI_DAYS = [
+    { d: 'DAY 1', t: 'AI 추천 작동 원리', s: 'AI가 「○○ 추천해줘」에 답할 때 참고하는 출처와 인용되기 쉬운 문장' },
+    { d: 'DAY 2', t: '지역 프로필 필수 5항목', s: '구글 비즈니스 프로필·네이버 플레이스 — 업종·영업시간·주소·사진·질문답변' },
+    { d: 'DAY 3', t: '질문형 블로그/FAQ 구조', s: '고객이 AI에게 묻는 문장 그대로 제목과 FAQ를 만드는 법' },
+    { d: 'DAY 4', t: 'JSON-LD & llms.txt 기초', s: 'LocalBusiness·FAQPage 구조화 데이터와 llms.txt로 우리 정보를 명확히' },
+    { d: 'DAY 5', t: '월 1회 재진단 루틴', s: '같은 질문으로 다시 물어 언급률·순위 변화를 확인하고 30일 작전판 갱신' }
+  ];
+  function miniList() {
+    try { var v = JSON.parse(localStorage.getItem(MINI_KEY) || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; }
+  }
+  function miniPromptText(it, seq) {
+    return '[AI추천대장 · 5일 AI 검색 추천(GEO) 무료 미니코스 신청]\n· 이메일: ' + it.email + '\n· 업종: ' + (it.industry || '(미입력)') + '\n· 수신 동의: 네 (철회 언제든 가능 · 제3자 제공 없음)\n· 신청일: ' + it.date + '\n· 신청 순번: ' + seq + '명\n\n5일 AI 검색 추천(GEO) 무료 미니코스를 보내 주세요.';
+  }
+  function miniResultHtml(it, seq) {
+    var text = miniPromptText(it, seq);
+    return '<div class="mnc-ok"><p class="mnc-ok-msg">✅ 신청 내용이 이 브라우저에 저장됐습니다. 아래 [대표님께 신청 보내기]를 누르면 전달됩니다.</p>' +
+      '<div class="form-actions"><a class="btn btn-gold btn-sm mnc-prompt-link" href="prompt:' + encodeURIComponent(text) + '">📨 대표님께 신청 보내기</a>' +
+      '<button class="btn btn-line btn-sm" type="button" data-mnc-copy="' + esc(text) + '">📋 신청 내용 복사</button></div>' +
+      '<pre class="mnc-pre" aria-label="신청 내용">' + esc(text) + '</pre></div>';
+  }
+  function miniCourseHtml(scope) {
+    var list = miniList();
+    var last = list.length ? list[list.length - 1] : null;
+    var days = MINI_DAYS.map(function (d) {
+      return '<li><span class="mnc-day">' + d.d + '</span><b>' + esc(d.t) + '</b><small>' + esc(d.s) + '</small></li>';
+    }).join('');
+    return '<section class="mnc-card" id="mnc-' + scope + '" aria-labelledby="mncTitle-' + scope + '">' +
+      '<span class="mnc-badge">📩 5일 무료 미니코스 · 이메일 한 통씩</span>' +
+      '<h3 class="mnc-title" id="mncTitle-' + scope + '">5일 AI 검색 추천(GEO) 무료 미니코스</h3>' +
+      '<p class="mnc-lead">하루 10분, 5일 동안 AI 검색 추천의 핵심만 짚어 주는 무료 이메일 레슨. ' +
+        '<b>고객이 AI에게 「○○ 추천해줘」라고 물을 때</b> 먼저 불릴 수 있도록 5가지만 먼저 손에 잡히게 해 드립니다.</p>' +
+      '<ol class="mnc-days">' + days + '</ol>' +
+      '<form class="mnc-form" novalidate data-mnc-form="' + scope + '">' +
+        '<div class="mnc-fields">' +
+          '<label class="mnc-field"><span class="mnc-label">이메일 <em>*</em></span>' +
+            '<input class="mnc-email" type="email" inputmode="email" maxlength="60" placeholder="name@example.com" autocomplete="email"></label>' +
+          '<label class="mnc-field"><span class="mnc-label">업종 <small>(선택)</small></span>' +
+            '<input class="mnc-industry" type="text" maxlength="24" placeholder="예: 카페, 펜션, 공인중개사" autocomplete="off"></label>' +
+        '</div>' +
+        '<label class="mnc-consent"><input class="mnc-consent-box" type="checkbox"> <span>[필수] 「5일 AI 검색 추천(GEO) 무료 미니코스」 이메일 수신(광고성 정보 포함)에 동의합니다. ' +
+          '<small>수신 철회 언제든 가능 · 제3자 제공 없음 · 외부 서버 자동 발송 미연동(신청 내용 저장 및 전달용)</small></span></label>' +
+        '<p class="mnc-err" hidden></p>' +
+        '<div class="form-actions"><button class="btn btn-gold" type="submit">📩 5일 무료 미니코스 신청하기</button>' +
+          '<span class="mnc-count">현재 신청 ' + list.length + '명</span></div>' +
+      '</form>' +
+      '<div class="mnc-result" aria-live="polite">' + (last ? miniResultHtml(last, list.length) : '') + '</div>' +
+      '<div class="mnc-ebook">📘 <b>더 깊이 보고 싶다면</b> — 「진단 상품 모드」의 <b>정밀 진단 리포트</b>와 <b>결과 건당 크레딧팩</b>으로 언급률·순위 변화를 매달 확인할 수 있습니다. (금액은 모두 가안·협의)</div>' +
+      '</section>';
+  }
+  function onMiniCourseSubmit(form) {
+    var email = (form.querySelector('.mnc-email').value || '').trim();
+    var industry = (form.querySelector('.mnc-industry').value || '').replace(/\s+/g, ' ').trim();
+    var consent = form.querySelector('.mnc-consent-box').checked;
+    var err = form.querySelector('.mnc-err');
+    function fail(msg) { if (err) { err.textContent = msg; err.hidden = false; } toast(msg); return; }
+    if (!email || !MINI_EMAIL_RE.test(email)) return fail('이메일을 올바른 형식(name@example.com)으로 입력해 주세요.');
+    if (!consent) return fail('이메일 수신 동의(필수)에 체크해 주세요. 동의 없이는 신청할 수 없습니다.');
+    if (err) { err.hidden = true; err.textContent = ''; }
+    var list = miniList();
+    var item = { email: email, industry: industry, date: todayStr(), consent: true };
+    list.push(item);
+    lsSet(MINI_KEY, JSON.stringify(list));
+    var card = form.closest ? form.closest('.mnc-card') : null;
+    if (card) {
+      var res = card.querySelector('.mnc-result'); if (res) res.innerHTML = miniResultHtml(item, list.length);
+      var cnt = card.querySelector('.mnc-count'); if (cnt) cnt.textContent = '현재 신청 ' + list.length + '명';
+    }
+    try { form.reset(); } catch (e) {}
+    toast('5일 AI 검색 추천(GEO) 미니코스 신청을 저장했어요 (' + list.length + '명).');
+  }
   function renderProduct() {
     var el = $('productBody');
     if (!el || !AID.PRODUCT_MODE) return;
@@ -1921,6 +2001,8 @@
       '<div id="pmApplyResult"></div>' +
       '<div id="pmAppListWrap">' + pmApplyListHtml() + '</div>' +
       '</div>');
+
+    html.push(miniCourseHtml('product'));
 
     html.push('<div class="disclaimer">💳 진단 상품 모드의 금액은 모두 <b>가안·협의</b>이며 확정된 가격이 아닙니다. 진단까지만 무료이고 후속 작업은 유료이며 강요하지 않습니다. 시장 수치는 BrightLocal 조사 인용입니다.</div>');
 
@@ -2160,6 +2242,19 @@
       pdv.addEventListener('submit', onProductSubmit);
     }
 
+    /* 📩 5일 무료 미니코스 신청·복사 (진단 결과·진단 상품 모드 공통 위임) */
+    document.addEventListener('submit', function (ev) {
+      var f = ev.target;
+      if (!f || !f.classList || !f.classList.contains('mnc-form')) return;
+      ev.preventDefault();
+      onMiniCourseSubmit(f);
+    });
+    document.addEventListener('click', function (ev) {
+      var cp = ev.target.closest ? ev.target.closest('[data-mnc-copy]') : null;
+      if (!cp) return;
+      copyText(String(cp.getAttribute('data-mnc-copy') || '')).then(function (ok) { toast(ok ? '신청 내용을 복사했어요.' : '복사 권한이 없어요. 길게 눌러 복사해 주세요.'); });
+    });
+
     /* '폼 연결 예정' 자리 버튼 */
     document.addEventListener('click', function (ev) {
       var b = ev.target.closest ? ev.target.closest('[data-soon]') : null;
@@ -2216,7 +2311,8 @@
     window.AIDDebug = {
       parseAnswer: function (text) { return state.profile ? parseAnswer(text, state.profile) : null; },
       analyze: function () { return state.profile ? analyze(state.profile, state.questions, state.answers) : null; },
-      state: function () { return { view: currentView(), step: state.diagStep, profile: state.profile, questionCount: state.questions.length, report: state.report ? { score: state.report.score, answered: state.report.answered, total: state.report.total } : null, lpBiz: state.lpBiz, pmReport: state.pmReport ? state.pmReport.name : null, pmApps: pmApps().length }; },
+      state: function () { return { view: currentView(), step: state.diagStep, profile: state.profile, questionCount: state.questions.length, report: state.report ? { score: state.report.score, answered: state.report.answered, total: state.report.total } : null, lpBiz: state.lpBiz, pmReport: state.pmReport ? state.pmReport.name : null, pmApps: pmApps().length, minicourse: miniList().length }; }, 
+      minicourse: function () { return miniList(); },
       localProfile: function () {
         if (!AID.LOCAL_PROFILE) return null;
         return AID.LOCAL_PROFILE.businesses.map(function (b) { var s = lpStats(b); return { id: b.id, done: s.done, total: s.total, pct: s.pct }; });

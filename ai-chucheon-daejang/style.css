@@ -663,3 +663,45 @@ textarea{resize:vertical;min-height:84px;line-height:1.55;font-size:13.5px}
   .pm-rep-head{break-inside:avoid}
   @page{margin:12mm}
 }
+
+/* ============================================================
+   📩 5일 AI 검색 추천(GEO) 무료 미니코스 — 명시적 사전동의 이메일 퍼널 (28회차 3번 · v0.5)
+   ============================================================ */
+.mnc-card{margin:14px 0; padding:18px 18px 15px; border-radius:var(--radius); border:1px solid #E2CF9E; background:linear-gradient(180deg,#fffdf7,#fdf8ea); box-shadow:var(--shadow);}
+.mnc-badge{display:inline-block; font-size:11.5px; font-weight:900; letter-spacing:.02em; color:#6d4d0c; background:var(--gold-soft); border:1px solid #E6CF9B; border-radius:999px; padding:4px 12px;}
+.mnc-title{margin:9px 0 0; font-size:clamp(18px,2.3vw,22px); line-height:1.32; letter-spacing:-.02em; color:var(--navy);}
+.mnc-lead{margin:7px 0 0; font-size:13px; line-height:1.65; color:#3c4a63;}
+.mnc-days{list-style:none; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px; margin:13px 0 0; padding:0;}
+.mnc-days li{min-width:0; background:#fff; border:1px solid var(--line); border-radius:13px; padding:9px 10px; display:flex; flex-direction:column; gap:2px;}
+.mnc-day{align-self:flex-start; font-size:10.5px; font-weight:900; letter-spacing:.06em; color:#fff; background:var(--navy); border-radius:999px; padding:2px 8px;}
+.mnc-days b{font-size:13px; color:var(--navy); letter-spacing:-.02em; line-height:1.35;}
+.mnc-days small{font-size:11px; line-height:1.5; color:var(--muted); font-weight:600;}
+.mnc-form{margin-top:13px;}
+.mnc-fields{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px;}
+.mnc-field{display:flex; flex-direction:column; gap:4px; min-width:0;}
+.mnc-label{font-size:12px; font-weight:800; color:#3c4a63;}
+.mnc-label em{color:var(--low); font-style:normal;}
+.mnc-label small{color:var(--muted); font-weight:700;}
+.mnc-field input{width:100%; min-width:0; min-height:46px; padding:10px 12px; border-radius:12px; border:1px solid #D5CDBB; background:#fff; font:inherit; font-size:14px; color:var(--ink);}
+.mnc-field input:focus{outline:2px solid var(--gold); outline-offset:1px;}
+.mnc-consent{display:flex; gap:8px; align-items:flex-start; margin:11px 0 0; font-size:12.5px; line-height:1.55; color:#33425a; cursor:pointer;}
+.mnc-consent input{flex:0 0 auto; width:18px; height:18px; margin:2px 0 0; accent-color:var(--gold-dark);}
+.mnc-consent small{display:block; font-size:11px; color:var(--muted); line-height:1.5;}
+.mnc-err{margin:8px 0 0; padding:8px 10px; border-radius:10px; background:#FBEAE7; border:1px solid #EBC2BC; color:#8a2c22; font-size:12.5px; font-weight:800;}
+.mnc-count{font-size:12px; font-weight:800; color:var(--gold-dark); align-self:center;}
+.mnc-result{margin-top:10px;}
+.mnc-ok{background:#fff; border:1px solid #E6CF9B; border-radius:14px; padding:12px;}
+.mnc-ok-msg{margin:0 0 8px; font-size:12.5px; font-weight:800; color:#1f6b4e; line-height:1.55;}
+.mnc-pre{margin:8px 0 0; padding:10px; border-radius:10px; border:1px solid var(--line); background:#FCFBF8; font-size:11.5px; line-height:1.55; color:#33425a; white-space:pre-wrap; word-break:break-word; font-family:inherit;}
+.mnc-ebook{margin-top:11px; padding:10px 12px; border-radius:12px; background:#0E1B33; color:#E4EAF4; font-size:12px; line-height:1.6;}
+.mnc-ebook b{color:#F3D48A;}
+@media (max-width:860px){
+  .mnc-days{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .mnc-days li:last-child{grid-column:1 / -1;}
+}
+@media (max-width:560px){
+  .mnc-card{padding:15px 13px 12px;}
+  .mnc-fields{grid-template-columns:minmax(0,1fr);}
+  .mnc-days{grid-template-columns:minmax(0,1fr);}
+  .mnc-days li:last-child{grid-column:auto;}
+}

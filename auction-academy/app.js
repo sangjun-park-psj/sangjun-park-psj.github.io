@@ -125,7 +125,13 @@
     if (tab === "tools") renderTools();
     if (tab === "quiz") renderQuizTab();
     if (tab === "my") renderMy();
-    try { window.scrollTo(0, 0); } catch (e) {}
+    /* #minicourse 해시는 홈 안의 「📩 5일 무료 미니코스」 섹션으로 바로 스크롤 */
+    var rawHash = (location.hash || "").replace(/^#/, "").split("?")[0];
+    if (rawHash === "minicourse" && tab === "home") {
+      var mcEl = $("minicourse");
+      if (mcEl) { try { mcEl.scrollIntoView({ behavior: "auto", block: "start" }); } catch (e) {} }
+      else { try { window.scrollTo(0, 0); } catch (e) {} }
+    } else { try { window.scrollTo(0, 0); } catch (e) {} }
   }
   window.addEventListener("hashchange", showTab);
 
@@ -1154,9 +1160,100 @@
   });
 
   /* =========================================================
+     📩 5일 무료 미니코스 — 명시적 사전동의 이메일 퍼널 (28회차 3번)
+     · 저장: 이 브라우저 localStorage 전용 (외부 서버 자동 발송 미연동)
+     · 동의 체크박스 기본값 해제 · 동의 없으면 신청 차단
+     ========================================================= */
+  var MC_KEY = "auction_academy_minicourse_v1";
+  var MC_EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  function mcList() {
+    try { var v = JSON.parse(localStorage.getItem(MC_KEY) || "[]"); return Array.isArray(v) ? v : []; } catch (e) { return []; }
+  }
+  function mcSave(list) { try { localStorage.setItem(MC_KEY, JSON.stringify(list)); } catch (e) {} }
+  function mcPromptText(item, seq) {
+    return "[10분 경매스쿨 · 5일 무료 미니코스 신청]\n· 이메일: " + item.email + "\n· 이름/닉네임: " + (item.name || "(미입력)") + "\n· 수신 동의: 네 (철회 언제든 가능 · 제3자 제공 없음)\n· 신청일: " + item.date + "\n· 신청 순번: " + seq + "명\n\n5일 경매 핵심 요약 무료 미니코스를 보내 주세요.";
+  }
+  function mcCountUpdate() {
+    var c = $("mcCount"); if (c) c.textContent = "현재 신청 " + mcList().length + "명";
+  }
+  function mcResultHtml(item, seq) {
+    var text = mcPromptText(item, seq);
+    return '<div class="mc-ok"><p class="mc-ok-msg">✅ 신청 내용이 이 브라우저에 저장됐습니다. 아래 [대표님께 신청 보내기]를 누르면 전달됩니다.</p>' +
+      '<div class="mc-actions"><a class="btn btn-gold btn-sm" id="mcPromptLink" href="prompt:' + encodeURIComponent(text) + '">📨 대표님께 신청 보내기</a>' +
+      '<button class="btn btn-line btn-sm" type="button" data-mc-copy="' + esc(text) + '">📋 신청 내용 복사</button></div>' +
+      '<pre class="mc-pre" aria-label="신청 내용">' + esc(text) + '</pre></div>';
+  }
+  function mcRenderSaved() {
+    mcCountUpdate();
+    var res = $("mcResult"); if (!res) return;
+    var list = mcList();
+    if (!list.length) { res.innerHTML = ""; return; }
+    var last = list[list.length - 1];
+    res.innerHTML = mcResultHtml(last, list.length);
+  }
+  function mcCopy(text) {
+    return new Promise(function (resolve) {
+      function legacy() {
+        try {
+          var ta = document.createElement("textarea");
+          ta.value = text; ta.setAttribute("readonly", "");
+          ta.style.position = "fixed"; ta.style.left = "-9999px"; ta.style.top = "0";
+          document.body.appendChild(ta); ta.focus(); ta.select(); ta.setSelectionRange(0, text.length);
+          var ok = document.execCommand("copy");
+          document.body.removeChild(ta);
+          resolve(ok);
+        } catch (e) { resolve(false); }
+      }
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { resolve(true); }, legacy);
+        else legacy();
+      } catch (e) { legacy(); }
+    });
+  }
+  function onMcSubmit(ev) {
+    if (!ev.target || ev.target.id !== "mcForm") return;
+    ev.preventDefault();
+    var email = ($("mcEmail").value || "").trim();
+    var name = ($("mcName").value || "").replace(/\s+/g, " ").trim();
+    var consent = $("mcConsent").checked;
+    var err = $("mcErr");
+    function fail(msg) { if (err) { err.textContent = msg; err.hidden = false; } toast(msg); return; }
+    if (!email || !MC_EMAIL_RE.test(email)) return fail("이메일을 올바른 형식(name@example.com)으로 입력해 주세요.");
+    if (!consent) return fail("이메일 수신 동의(필수)에 체크해 주세요. 동의 없이는 신청할 수 없습니다.");
+    if (err) { err.hidden = true; err.textContent = ""; }
+    var list = mcList();
+    var item = { email: email, name: name, date: todayStr(), consent: true };
+    list.push(item);
+    mcSave(list);
+    var res = $("mcResult");
+    if (res) res.innerHTML = mcResultHtml(item, list.length);
+    mcCountUpdate();
+    try { ev.target.reset(); } catch (e) {}
+    toast("5일 무료 미니코스 신청을 저장했어요 (" + list.length + "명).");
+  }
+  function mcGoto() {
+    var lm = $("lessonModal");
+    if (lm && lm.classList.contains("open")) closeLesson();
+    if (location.hash !== "#minicourse") location.hash = "#minicourse";
+    else { var el = $("minicourse"); if (el) { try { el.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) {} } }
+  }
+  var mcFormEl = $("mcForm");
+  if (mcFormEl) mcFormEl.addEventListener("submit", onMcSubmit);
+
+  /* =========================================================
      GLOBAL EVENTS · MODALS · INIT
      ========================================================= */
   document.addEventListener("click", function (ev) {
+    if (ev.target.closest && ev.target.closest("[data-goto-minicourse]")) {
+      ev.preventDefault();
+      mcGoto();
+      return;
+    }
+    var mcCopyBtn = ev.target.closest ? ev.target.closest("[data-mc-copy]") : null;
+    if (mcCopyBtn) {
+      mcCopy(String(mcCopyBtn.getAttribute("data-mc-copy") || "")).then(function (ok) { toast(ok ? "신청 내용을 복사했어요." : "복사 권한이 없어요. 길게 눌러 복사해 주세요."); });
+      return;
+    }
     var t = ev.target.closest("[data-close]");
     if (t) {
       var k = t.getAttribute("data-close");
@@ -1195,7 +1292,8 @@
     loadCertImage();
     if (document.fonts && document.fonts.ready) { try { document.fonts.ready.then(function () { drawCertificate(); }); } catch (e) {} }
     var h = (location.hash || "").replace(/^#/, "");
-    if (TABS.indexOf(h) < 0) { try { history.replaceState(null, "", "#home"); } catch (e) {} }
+    if (TABS.indexOf(h) < 0 && h !== "minicourse") { try { history.replaceState(null, "", "#home"); } catch (e) {} }
+    mcRenderSaved();
     showTab();
     if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
       window.addEventListener("load", function () {
@@ -1215,6 +1313,7 @@
     stats: function () { return { done: doneCount(), basic: levelDone("basic"), inter: levelDone("inter"), adv: levelDone("adv"), badges: computeBadges().filter(function (b) { return b.ok; }).length }; },
     voice: function () { return { supported: voice.supported, on: voice.on, ko: voice.ko ? voice.ko.name : null, speaking: voice.speaking, failed: voice.failed, rate: voiceRate() }; },
     player: function () { return { lesson: lp.lesson ? lp.lesson.id : null, elapsed: lp.elapsed, playing: lp.playing, speed: lp.speed, lineKey: lp.lineKey }; },
-    lessons: LESSONS, tools: TOOLS, glossary: GLOSSARY, scenarios: SCENARIOS
+    lessons: LESSONS, tools: TOOLS, glossary: GLOSSARY, scenarios: SCENARIOS,
+    minicourse: function () { return mcList(); }
   };
 })();
