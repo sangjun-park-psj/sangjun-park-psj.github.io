@@ -1,5 +1,5 @@
 /* ============================================================
-   AI추천대장 — 데이터 (v0.1)
+   AI추천대장 — 데이터 (v0.2 · 지역 프로필 점검 추가)
    - 브랜드 · 업종별 질문 템플릿 7종 + 일반 fallback
    - AI 플랫폼 바로가기 링크
    - 데모 프로필 · 대시보드 데모 데이터 · 요금제(가안) · 30일 작전판 템플릿
@@ -11,9 +11,9 @@ window.AID = (function () {
   var BRAND = {
     name: 'AI추천대장',
     en: 'AI Recommendation General',
-    version: 'v0.1',
+    version: 'v0.2',
     tagline: '고객이 AI에게 「○○ 추천해줘」라고 물을 때, 우리 가게·회사가 먼저 추천되게 만드는 AI 운영 시스템',
-    localNote: '무료 체험판 v0.1'
+    localNote: '무료 체험판 v0.2'
   };
 
   /* ---------- 업종별 질문 템플릿 (7종 + 일반 fallback) ---------- */
@@ -280,6 +280,170 @@ window.AID = (function () {
     { week: 4, title: '4주차 · 재측정·개선', sub: '같은 질문으로 다시 묻고 다음 달을 정하기' }
   ];
 
+  /* ---------- 지역 프로필 점검 (구글 비즈니스 프로필 · 네이버 플레이스) ----------
+     2026-12-27 「미래를 여는 방」 22회차 ① 적용 — 지도 프로필 무료 유입 체크리스트
+     초기값(init)은 2026-12-25 AI추천대장 진단에서 확인된 사실만 true로 둔다. */
+  var LOCAL_PROFILE = {
+    evidence: {
+      title: '노출은 +22% 늘었는데, 평균 게시는 3개월에 1번뿐',
+      lead: '2026년 구글 비즈니스 프로필 성과와 게시 빈도입니다. 돈은 0원 — 사진·영업시간·소식·리뷰 답글만 손봐도 검색과 AI 추천에 쓰이는 공식 신호가 쌓입니다.',
+      stats: [
+        { v: '+22%', label: '2026년 구글 비즈니스 프로필 노출' },
+        { v: '+23%', label: '길찾기 요청' },
+        { v: '212회', label: '위치당 월 평균 웹사이트 클릭' },
+        { v: '3개월 1회', label: '평균 게시 빈도 → 주 1회로' }
+      ],
+      note: 'Metricool 「2027 social media trends」 정리 수치(2026년 기준).',
+      sourceLabel: '출처: Metricool 2027 social media trends ↗',
+      sourceUrl: 'https://metricool.com/social-media-trends/'
+    },
+    businesses: [
+      {
+        id: 'machomarine',
+        name: '마초마린카페',
+        icon: '☕',
+        region: '포항 흥해 · KTX 포항역 차로 3분',
+        score: '21 / 100',
+        scoreNote: '2026-12-25 진단 추정 · 추천 밖',
+        diagnosis: [
+          '구글 비즈니스 프로필이 「인증 필요」 상태 — 폰에서 인증을 마쳐야 지도·AI 답변에 공식 정보로 올라갑니다.',
+          '자체 도메인이 없어 AI가 인용할 공식 출처가 없었습니다 → 2026-12-27 랜딩 페이지(JSON-LD · llms.txt) 배포.',
+          '네이버 플레이스 리뷰 161건 · 사장님 답글 100% (2026-11-30 기준) — 이미 잘하고 있는 항목입니다.',
+          '카카오맵 전화번호(054-262-2488) 수정 제안은 2026-12-03 접수 — 검수 결과 확인이 남았습니다.'
+        ],
+        links: [
+          { label: '구글 비즈니스 프로필 관리', url: 'https://business.google.com/locations' },
+          { label: '네이버 스마트플레이스', url: 'https://smartplace.naver.com/' },
+          { label: '마초마린 랜딩 페이지', url: 'https://sangjun-park-psj.github.io/machomarine/' }
+        ],
+        groups: [
+          {
+            id: 'gbp', title: '구글 비즈니스 프로필', icon: '🗺️',
+            items: [
+              { id: 'gbp_reg', title: '구글 비즈니스 프로필 등록', init: true, note: '진단: 등록됨(인증 필요 상태)',
+                help: '구글 지도·검색의 「장소」 카드입니다. business.google.com에서 내 업체로 등록되어 있어야 모든 항목을 손볼 수 있습니다.' },
+              { id: 'gbp_ver', title: '인증 완료 (인증 필요 → 완료)', init: false, note: '진단: 인증 필요',
+                help: '인증을 마쳐야 영업시간·사진·소식을 직접 수정하고 AI가 공식 정보로 읽습니다. 폰에서 우편엽서·전화 인증을 끝내세요.' },
+              { id: 'gbp_photo', title: '사진 5장 이상 (배 · 산토리니 화장실 · 20명 별관 · 대표 메뉴)', init: false,
+                help: '9.77톤 배 MACHO MARINE, 산토리니 화장실, 20명 별관, 대표 메뉴 사진을 5장 이상 — 달마다 새 사진을 보태세요.' },
+              { id: 'gbp_hours', title: '영업시간 · 휴무 정확히 (09:00~22:00 · 화요일 휴무)', init: false,
+                help: '영업시간과 화요일 휴무를 등록하면 「지금 영업 중」 표시가 붙어 지도 검색에서 먼저 보입니다.' },
+              { id: 'gbp_menu', title: '메뉴 · 속성 입력 (브런치 11:00~ · 무료 주차 · 단체석)', init: false,
+                help: '메뉴(새싹인삼차 · 뱅쇼 · 브런치)와 속성(무료 주차 · 단체 가능)을 채우면 질문형 검색에 걸립니다.' },
+              { id: 'gbp_post', title: '주 1회 소식(게시) — 4주 연속', init: false,
+                help: '평균 게시가 3개월에 1회뿐입니다. 이번 주 날씨 · 신메뉴 · 수험표 이벤트를 주 1회 짧게 올리세요.' },
+              { id: 'gbp_review', title: '리뷰 답글 100% 유지', init: false,
+                help: '새 리뷰에는 24시간 안에 답글을 답니다. 감사 인사 + 구체적인 한 줄이면 충분합니다.' },
+              { id: 'gbp_dir', title: '길찾기 링크 · 지도 연결 (길찾기 버튼)', init: false,
+                help: '「길찾기」 버튼이 눌릴수록 지도 노출이 늘어납니다(길찾기 요청 +23%). 랜딩 페이지와 글마다 지도 링크를 걸어 두세요.' }
+            ]
+          },
+          {
+            id: 'naver', title: '네이버 플레이스', icon: '🟢',
+            items: [
+              { id: 'nv_photo', title: '사진 충분히 (배 · 화장실 · 별관 · 메뉴)', init: false,
+                help: '네이버는 사진이 많은 곳을 위에 보여 줍니다. 배 · 화장실 · 별관 사진을 꾸준히 추가하세요.' },
+              { id: 'nv_post', title: '소식 게시 (월 1회 이상)', init: false,
+                help: '스마트플레이스 [소식]에 이번 주 이벤트 · 신메뉴를 올리면 지도 안에서 손님에게 바로 보입니다.' },
+              { id: 'nv_review', title: '리뷰 답글 100% 유지', init: true, note: '진단: 리뷰 161건 · 사장님 답글 100% (2026-11-30)',
+                help: '지금처럼 모든 방문자 리뷰에 답글을 달아 두세요. 답글률은 플레이스 노출에 좋은 신호입니다.' },
+              { id: 'nv_info', title: '영업시간 · 휴무 · 주차 · 단체 정보 최신화', init: false,
+                help: '영업시간 · 화요일 휴무 · 마당 무료 주차 · 20명 별관 단체석을 플레이스 정보와 똑같이 맞추세요.' },
+              { id: 'nv_reserve', title: '예약 · 문의 링크 연결 (전화 054-262-2488)', init: false,
+                help: '단체 예약은 전화 054-262-2488로 받습니다. 플레이스 예약·톡톡 버튼을 연결해 두면 문의가 바로 옵니다.' }
+            ]
+          },
+          {
+            id: 'other', title: '기타 채널', icon: '🔗',
+            items: [
+              { id: 'ot_ota', title: '숙박 예약 플랫폼 등록 (에어비앤비 · 야놀자 — 숙박업만)', init: true, note: '카페는 해당 없음',
+                help: '에어비앤비 · 야놀자 · 여기어때 · NOL 같은 예약 채널의 소개 · 사진 · 요금을 최신으로 맞춥니다. 카페인 마초마린은 해당 없으니 체크된 채로 두세요.' },
+              { id: 'ot_dir', title: '소개 · 검증 사이트 등재 (보임 · 프리오 · 셀팡 · 더홍보)', init: true, note: '진단: 등재 확인',
+                help: '보임 · 프리오 · 셀팡 · 더홍보 같은 소개 사이트의 사진 · 영업시간 · 전화번호를 최신으로 유지하세요.' },
+              { id: 'ot_kakao', title: '카카오맵 전화번호 · 영업시간 반영 확인', init: false,
+                help: '2026-12-03 접수한 전화번호(054-262-2488) 수정 제안이 반영됐는지 카카오맵에서 확인하세요.' },
+              { id: 'ot_domain', title: '자체 도메인 · 구조화 데이터(JSON-LD · llms.txt) 배포', init: true, note: '2026-12-27 랜딩 배포 완료',
+                help: 'AI가 인용할 공식 출처입니다. 랜딩 페이지에 LocalBusiness · FAQPage JSON-LD와 llms.txt가 들어 있습니다.' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'bomunchae',
+        name: '보문채펜션',
+        icon: '🏡',
+        region: '경주 천북면 · 보문관광단지 인근',
+        score: '11 / 100',
+        scoreNote: '2026-12-25 진단 추정 · 추천 밖',
+        diagnosis: [
+          '3자 페이지에 「한옥」 · 「새싹인삼 무료」 같은 오정보가 남아 있습니다 — AI가 잘못 읽기 전에 우리가 관리하는 글부터 정정합니다.',
+          '네이버 방문자 리뷰 219건이지만 2026-05-02(2.5점) 이후 7개월째 새 글이 없습니다.',
+          '에어비앤비 미등록 — NOL · 여기어때 · 아고다 · 클룩 · 11번가 · 바로숙박 0% · 미식한바퀴에는 등재.',
+          '기존 홈페이지(storyingps.kr)는 예약 위주라 FAQ · 구조화 데이터가 없었습니다 → 2026-12-27 랜딩 페이지(JSON-LD · llms.txt) 배포.'
+        ],
+        links: [
+          { label: '구글 비즈니스 프로필 관리', url: 'https://business.google.com/locations' },
+          { label: '네이버 스마트플레이스', url: 'https://smartplace.naver.com/' },
+          { label: '에어비앤비 호스트 시작', url: 'https://www.airbnb.co.kr/' },
+          { label: '보문채 랜딩 페이지', url: 'https://sangjun-park-psj.github.io/bomunchae/' }
+        ],
+        groups: [
+          {
+            id: 'gbp', title: '구글 비즈니스 프로필', icon: '🗺️',
+            items: [
+              { id: 'gbp_reg', title: '구글 비즈니스 프로필 등록', init: false, note: '진단: 지도 · 프로필 답변에서 빠짐',
+                help: '구글 지도 · 검색의 「장소」 카드입니다. business.google.com에서 「보문채 펜션」으로 등록되어 있는지 먼저 확인하세요.' },
+              { id: 'gbp_ver', title: '인증 완료 (인증 필요 → 완료)', init: false,
+                help: '인증을 마쳐야 영업시간 · 사진 · 소식을 직접 수정하고 AI가 공식 정보로 읽습니다. 폰에서 인증을 끝내세요.' },
+              { id: 'gbp_photo', title: '사진 5장 이상 (실내 숯불 바베큐 · 불멍 · 복층 객실 · 수영장)', init: false,
+                help: '겨울 실내 대형 난로 바베큐 · 무료 불멍 · 복층 객실 · 하절기 수영장 사진을 5장 이상 — 수영장은 「하절기 한정」으로 적으세요.' },
+              { id: 'gbp_hours', title: '입실 15:00 · 퇴실 11:00 · 입실 마감 18:00 등록', init: false,
+                help: '입실 15:00, 퇴실 11:00, 입실 마감 18:00을 정확히 적어 헛걸음과 문의를 줄입니다.' },
+              { id: 'gbp_menu', title: '객실 · 속성 입력 (객실 11실 · 실내 바베큐 4인 30,000원 · 무료 불멍 · 애견 불가)', init: false,
+                help: '객실 11실(원룸형 최대 6인 · 복층 최대 8~10인), 실내 숯불 바베큐, 무료 불멍, 하절기 수영장, 애견 동반 불가를 속성에 적으세요.' },
+              { id: 'gbp_post', title: '주 1회 소식(게시) — 4주 연속', init: false,
+                help: '평균 게시가 3개월에 1회뿐입니다. 실내 바베큐 · 불멍 · 빈 객실 소식을 주 1회 짧게 올리세요.' },
+              { id: 'gbp_review', title: '리뷰 답글 100% · 2026-05-02 2.5점 리뷰 공개 답글', init: false, note: '진단: 2026-05-02 이후 신규 리뷰 0건',
+                help: '2.5점 리뷰에는 사실관계를 차분히 밝히는 공개 답글을 남기고, 새 리뷰에는 24시간 안에 답합니다.' },
+              { id: 'gbp_dir', title: '길찾기 링크 · 지도 연결 (길찾기 버튼)', init: false,
+                help: '「길찾기」 버튼이 눌릴수록 지도 노출이 늘어납니다(길찾기 요청 +23%). 랜딩 페이지와 글마다 지도 링크를 걸어 두세요.' }
+            ]
+          },
+          {
+            id: 'naver', title: '네이버 플레이스', icon: '🟢',
+            items: [
+              { id: 'nv_photo', title: '사진 충분히 (실내 바베큐 · 불멍 · 복층 객실)', init: false,
+                help: '네이버는 사진이 많은 곳을 위에 보여 줍니다. 겨울 실내 바베큐 · 불멍 · 객실 사진을 꾸준히 추가하세요.' },
+              { id: 'nv_post', title: '소식 게시 (전달된 소식 3종 먼저 올리기)', init: false, note: '진단: 2026-12-18 소식 3종 전달 · 게시 대기',
+                help: '2026-12-18에 준비한 소식 3종(5만 원 영수증 30% 할인 · 겨울 실내 바베큐 & 무료 불멍 · 복층 평일 9.9만 원대)을 올리세요.' },
+              { id: 'nv_review', title: '리뷰 답글 100% · 최신 리뷰 1건 이상', init: false, note: '진단: 리뷰 219건 · 7개월 공백',
+                help: '체크아웃 때 후기 요청 문구 · QR을 건네 최신 리뷰 1건을 만들고, 모든 리뷰에 답글을 다세요.' },
+              { id: 'nv_info', title: '옛 공지 정리 (2026-01-16 「새싹인삼 무료 증정」 삭제)', init: false, note: '진단: 오정보 잔존',
+                help: '사실과 다른 「새싹인삼 무료 증정」 공지를 삭제하고, 마당 재배동은 「관람만 가능」으로 적으세요.' },
+              { id: 'nv_reserve', title: '예약 · 문의 링크 연결 (실시간 예약 bookingplay)', init: false,
+                help: '실시간 예약(bookingplay.co.kr/booking/1/1911)과 홈페이지(storyingps.kr)를 플레이스 예약 · 톡톡에 연결하세요.' }
+            ]
+          },
+          {
+            id: 'other', title: '기타 채널', icon: '🔗',
+            items: [
+              { id: 'ot_airbnb', title: '에어비앤비 등록', init: false, note: '진단: 미등록',
+                help: '에어비앤비에 객실 11실 · 실내 바베큐 · 무료 불멍 · 하절기 수영장을 적어 등록하세요. 경쟁 숙소가 이미 에어비앤비 평점으로 상위에 있습니다.' },
+              { id: 'ot_listed', title: 'OTA · 플랫폼 등재 (NOL · 여기어때 · 아고다 · 클룩 · 11번가 · 바로숙박 · 미식한바퀴)', init: true, note: '진단: 등재 확인',
+                help: '이미 등재된 채널의 소개 문구와 사진이 사실과 같은지 주기적으로 확인하세요.' },
+              { id: 'ot_copy', title: 'OTA · 플랫폼 문구 정리 (한옥 · 무료증정 삭제, 겨울 실내 바베큐 · 불멍 전면)', init: false,
+                help: 'NOL · 여기어때 · 아고다 · 클룩 · 11번가 문구에서 「한옥」 · 「무료 증정」을 빼고 겨울 실내 바베큐 · 불멍 사진을 앞에 놓으세요.' },
+              { id: 'ot_fact', title: '우리가 관리하는 글의 오정보 정정 (한옥 · 새싹인삼 무료)', init: false, note: '진단: 3자 페이지에 오정보 잔존',
+                help: '우리가 쓴 글(오늘공짜 · 셀팡 · 티스토리 · 블로그 등)에서 「한옥」 · 「새싹인삼 무료」를 찾아 고칩니다. 남의 사이트에는 요청하지 않습니다.' },
+              { id: 'ot_domain', title: '자체 도메인 · 구조화 데이터(JSON-LD · llms.txt) 배포', init: true, note: '2026-12-27 랜딩 배포 완료',
+                help: 'AI가 인용할 공식 출처입니다. 랜딩 페이지에 LodgingBusiness · FAQPage JSON-LD와 llms.txt가 들어 있습니다.' }
+            ]
+          }
+        ]
+      }
+    ]
+  };
+
   return {
     BRAND: BRAND,
     INDUSTRIES: INDUSTRIES,
@@ -290,6 +454,7 @@ window.AID = (function () {
     DASH_DEMO: DASH_DEMO,
     PRICING: PRICING,
     FREE_TOOLS: FREE_TOOLS,
-    PLAN_WEEKS: PLAN_WEEKS
+    PLAN_WEEKS: PLAN_WEEKS,
+    LOCAL_PROFILE: LOCAL_PROFILE
   };
 })();

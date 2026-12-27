@@ -1,5 +1,5 @@
 /* ============================================================
-   AI추천대장 — 앱 로직 (v0.1)
+   AI추천대장 — 앱 로직 (v0.2 · 지역 프로필 점검 추가)
    - 무료 AI 추천 진단: 질문 30개 발굴 → 답변 붙여넣기 → 규칙 기반 판독 → AI 추천 지수
    - 콘텐츠 공장: FAQ형 · 비교형 · 답변 페이지형 + JSON-LD + llms.txt
    - AI 운영팀: 30일 작전판(localStorage 체크) + 대장 보고서 샘플
@@ -20,6 +20,8 @@
   var K_PLAN = 'aid_plan_';
   var K_FQ = 'aid_factory_q_v1';
   var K_FT = 'aid_factory_type_v1';
+  var K_LP = 'aid_lp_';          /* 지역 프로필 점검 — 항목별 체크 상태 */
+  var K_LPBIZ = 'aid_lp_biz_v1'; /* 마지막으로 보던 사업장 탭 */
 
   var state = {
     profile: null,
@@ -32,7 +34,8 @@
     draft: null,
     qFilter: 'all',
     autoGen: false,
-    planTasks: null
+    planTasks: null,
+    lpBiz: 'machomarine'
   };
 
   /* ---------- 작은 도우미 ---------- */
@@ -494,7 +497,7 @@
   /* ============================================================
      화면 전환
      ============================================================ */
-  var VIEWS = ['home', 'diagnose', 'factory', 'plan', 'dashboard'];
+  var VIEWS = ['home', 'diagnose', 'factory', 'plan', 'profile', 'dashboard'];
   function currentView() {
     var h = (location.hash || '#home').replace('#', '');
     return VIEWS.indexOf(h) >= 0 ? h : 'home';
@@ -509,6 +512,7 @@
     if (name === 'diagnose') openDiagnoseView();
     if (name === 'factory') renderFactory();
     if (name === 'plan') renderPlan();
+    if (name === 'profile') renderProfile();
     if (name === 'dashboard') renderDashboard();
     try { window.scrollTo(0, 0); } catch (e) {}
   }
@@ -1535,6 +1539,171 @@
   }
 
   /* ============================================================
+     지역 프로필 점검 — 구글 비즈니스 프로필 · 네이버 플레이스 체크리스트
+     ============================================================ */
+  function lpKey(bizId, itemId) { return K_LP + bizId + '_' + itemId; }
+  function lpBizById(id) {
+    var list = (AID.LOCAL_PROFILE && AID.LOCAL_PROFILE.businesses) || [];
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+    return list[0] || null;
+  }
+  function lpGet(biz, item) {
+    var v = lsGet(lpKey(biz.id, item.id), null);
+    if (v === '1') return true;
+    if (v === '0') return false;
+    return !!item.init;
+  }
+  function lpStats(biz) {
+    var done = 0, total = 0;
+    biz.groups.forEach(function (g) {
+      g.items.forEach(function (it) { total++; if (lpGet(biz, it)) done++; });
+    });
+    return { done: done, total: total, pct: total ? Math.round(done / total * 100) : 0 };
+  }
+  function lpCounts(biz, g) {
+    var done = 0, total = 0;
+    g.items.forEach(function (it) { total++; if (lpGet(biz, it)) done++; });
+    return { done: done, total: total };
+  }
+  function renderProfile() {
+    var el = $('profileBody');
+    if (!el || !AID.LOCAL_PROFILE) return;
+    var LP = AID.LOCAL_PROFILE;
+    var biz = lpBizById(state.lpBiz || 'machomarine');
+    if (!biz) return;
+    state.lpBiz = biz.id;
+    var ev = LP.evidence, st = lpStats(biz);
+    var ringLen = 263.89;
+    var html = [];
+
+    /* ── 근거 카드 ── */
+    html.push(
+      '<div class="card lp-evidence">' +
+        '<span class="lp-ev-eyebrow">📈 왜 지금 지역 프로필인가</span>' +
+        '<h3 class="lp-ev-title">' + esc(ev.title) + '</h3>' +
+        '<p class="lp-ev-lead">' + esc(ev.lead) + '</p>' +
+        '<div class="lp-ev-stats">' + ev.stats.map(function (s) {
+          return '<div class="lp-ev-stat"><b>' + esc(s.v) + '</b><span>' + esc(s.label) + '</span></div>';
+        }).join('') + '</div>' +
+        '<p class="lp-ev-note">' + esc(ev.note) + ' <a href="' + esc(ev.sourceUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(ev.sourceLabel) + '</a></p>' +
+      '</div>'
+    );
+
+    /* ── 사업장 탭 ── */
+    html.push('<div class="lp-biz-tabs" role="tablist" aria-label="사업장 선택">' + LP.businesses.map(function (b) {
+      var s = lpStats(b), on = b.id === biz.id;
+      return '<button type="button" role="tab" class="lp-biz-tab' + (on ? ' active' : '') + '" aria-selected="' + (on ? 'true' : 'false') + '" data-lp-biz="' + esc(b.id) + '">' +
+        '<span class="lp-biz-ic" aria-hidden="true">' + b.icon + '</span>' +
+        '<span class="lp-biz-name">' + esc(b.name) + '</span>' +
+        '<span class="lp-biz-region">' + esc(b.region) + '</span>' +
+        '<span class="lp-biz-pct">' + s.done + ' / ' + s.total + ' · ' + s.pct + '%</span>' +
+      '</button>';
+    }).join('') + '</div>');
+
+    /* ── 진행률 + 진단 요약 ── */
+    html.push(
+      '<div class="card plan-top lp-top">' +
+        '<div class="ring" aria-hidden="true">' +
+          '<svg viewBox="0 0 100 100">' +
+            '<circle cx="50" cy="50" r="42" fill="none" stroke="#ECE5D6" stroke-width="9"></circle>' +
+            '<circle cx="50" cy="50" r="42" fill="none" stroke="#C99B3F" stroke-width="9" stroke-linecap="round" stroke-dasharray="263.89" stroke-dashoffset="' + (ringLen * (1 - st.pct / 100)).toFixed(1) + '" style="transition:stroke-dashoffset .5s ease"></circle>' +
+          '</svg>' +
+          '<div class="ring-num"><span>' + st.pct + '%</span><small>' + st.done + ' / ' + st.total + '</small></div>' +
+        '</div>' +
+        '<div class="plan-meta">' +
+          '<h3>' + biz.icon + ' ' + esc(biz.name) + ' — 지역 프로필 점검</h3>' +
+          '<p class="plan-sub">' + esc(biz.region) + ' · AI 추천 지수 ' + esc(biz.score) + ' (' + esc(biz.scoreNote) + ')</p>' +
+          '<div class="prog-stats">' +
+            '<div class="stat">✅ 완료<b>' + st.done + '개</b></div>' +
+            '<div class="stat">📋 남은 일<b>' + (st.total - st.done) + '개</b></div>' +
+            '<div class="stat">📈 진행률<b>' + st.pct + '%</b></div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="plan-actions">' +
+          '<button class="btn btn-line btn-sm" id="btnResetLp" type="button" data-lp-reset="' + esc(biz.id) + '">↺ 이 사업장 체크 초기화</button>' +
+          '<a class="btn btn-navy btn-sm" href="#diagnose">🎯 무료 AI 추천 진단 →</a>' +
+        '</div>' +
+      '</div>'
+    );
+
+    /* ── 진단에서 확인된 현재 상태 ── */
+    html.push(
+      '<div class="card lp-diag">' +
+        '<h3 class="card-title">🩺 2026-12-25 진단에서 확인된 현재 상태</h3>' +
+        '<ul class="cause-list">' + biz.diagnosis.map(function (d) { return '<li>' + esc(d) + '</li>'; }).join('') + '</ul>' +
+        (biz.links && biz.links.length ? '<div class="lp-links">' + biz.links.map(function (l) {
+          return '<a class="lp-link" href="' + esc(l.url) + '" target="_blank" rel="noopener noreferrer">' + esc(l.label) + ' ↗</a>';
+        }).join('') + '</div>' : '') +
+      '</div>'
+    );
+
+    /* ── 체크리스트 그룹 ── */
+    biz.groups.forEach(function (g) {
+      var gc = lpCounts(biz, g);
+      html.push(
+        '<div class="card lp-group">' +
+          '<div class="lp-group-head">' +
+            '<span class="lp-group-ic" aria-hidden="true">' + g.icon + '</span>' +
+            '<h3>' + esc(g.title) + '</h3>' +
+            '<span class="lp-group-prog' + (gc.done === gc.total ? ' full' : '') + '">' + gc.done + ' / ' + gc.total + '</span>' +
+          '</div>' +
+          '<div class="lp-items">' + g.items.map(function (it) {
+            var on = lpGet(biz, it);
+            return '<label class="lp-item' + (on ? ' done' : '') + '">' +
+              '<input type="checkbox" data-lp-biz="' + esc(biz.id) + '" data-lp-item="' + esc(it.id) + '"' + (on ? ' checked' : '') + '>' +
+              '<span class="lp-box" aria-hidden="true">✓</span>' +
+              '<span class="lp-item-body">' +
+                '<span class="lp-item-title">' + esc(it.title) +
+                  (it.note ? ' <span class="lp-note' + (on ? ' on' : '') + '">' + esc(it.note) + '</span>' : '') +
+                '</span>' +
+                '<span class="lp-help">' + esc(it.help) + '</span>' +
+              '</span>' +
+            '</label>';
+          }).join('') + '</div>' +
+        '</div>'
+      );
+    });
+
+    html.push('<div class="disclaimer">📍 체크 상태는 이 브라우저(localStorage)에만 저장됩니다. 여기서 체크해도 실제 프로필은 바뀌지 않습니다 — 위 링크에서 직접 손보세요. 수치는 2026-12-25 진단(포항·경주) 기준이며, 지도 프로필 노출은 보장되지 않습니다.</div>');
+
+    el.innerHTML = html.join('');
+  }
+  function onProfileChange(ev) {
+    var cb = ev.target;
+    if (!cb || !cb.getAttribute || !cb.getAttribute('data-lp-item')) return;
+    var bizId = cb.getAttribute('data-lp-biz');
+    var itemId = cb.getAttribute('data-lp-item');
+    lsSet(lpKey(bizId, itemId), cb.checked ? '1' : '0');
+    var lab = cb.closest ? cb.closest('.lp-item') : null;
+    if (lab) {
+      lab.classList.toggle('done', cb.checked);
+      var nt = lab.querySelector('.lp-note');
+      if (nt) nt.classList.toggle('on', cb.checked);
+    }
+    /* 진행률·그룹 카운트를 다시 계산해 화면에 반영 */
+    renderProfile();
+    toast(cb.checked ? '체크했어요 — 이 기기에 저장됐습니다.' : '체크를 풀었어요.');
+  }
+  function onProfileClick(ev) {
+    var bizBtn = ev.target.closest ? ev.target.closest('[data-lp-biz]') : null;
+    if (bizBtn && bizBtn.classList && bizBtn.classList.contains('lp-biz-tab')) {
+      state.lpBiz = bizBtn.getAttribute('data-lp-biz');
+      lsSet(K_LPBIZ, state.lpBiz);
+      renderProfile();
+      try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) {}
+      return;
+    }
+    var rs = ev.target.closest ? ev.target.closest('[data-lp-reset]') : null;
+    if (rs) {
+      var biz = lpBizById(rs.getAttribute('data-lp-reset'));
+      if (!biz) return;
+      biz.groups.forEach(function (g) { g.items.forEach(function (it) { lsDel(lpKey(biz.id, it.id)); }); });
+      renderProfile();
+      toast(biz.name + ' 체크를 처음 상태로 되돌렸어요.');
+    }
+  }
+
+  /* ============================================================
      이벤트 연결
      ============================================================ */
   function bindEvents() {
@@ -1668,6 +1837,13 @@
     });
     var rpb = $('btnResetPlan'); if (rpb) rpb.addEventListener('click', resetPlan);
 
+    /* 지역 프로필 점검 */
+    var pv = $('view-profile');
+    if (pv) {
+      pv.addEventListener('change', onProfileChange);
+      pv.addEventListener('click', onProfileClick);
+    }
+
     /* '폼 연결 예정' 자리 버튼 */
     document.addEventListener('click', function (ev) {
       var b = ev.target.closest ? ev.target.closest('[data-soon]') : null;
@@ -1689,6 +1865,8 @@
     state.report = lsJSON(K_REPORT, null);
     state.factoryType = lsGet(K_FT, 'faq') || 'faq';
     state.factoryQ = lsGet(K_FQ, '') || '';
+    state.lpBiz = lsGet(K_LPBIZ, 'machomarine') || 'machomarine';
+    if (!lpBizById(state.lpBiz)) state.lpBiz = 'machomarine';
     if (['faq', 'compare', 'answer'].indexOf(state.factoryType) < 0) state.factoryType = 'faq';
 
     /* 저장된 답변 불러오기 */
@@ -1722,7 +1900,11 @@
     window.AIDDebug = {
       parseAnswer: function (text) { return state.profile ? parseAnswer(text, state.profile) : null; },
       analyze: function () { return state.profile ? analyze(state.profile, state.questions, state.answers) : null; },
-      state: function () { return { view: currentView(), step: state.diagStep, profile: state.profile, questionCount: state.questions.length, report: state.report ? { score: state.report.score, answered: state.report.answered, total: state.report.total } : null }; }
+      state: function () { return { view: currentView(), step: state.diagStep, profile: state.profile, questionCount: state.questions.length, report: state.report ? { score: state.report.score, answered: state.report.answered, total: state.report.total } : null, lpBiz: state.lpBiz }; },
+      localProfile: function () {
+        if (!AID.LOCAL_PROFILE) return null;
+        return AID.LOCAL_PROFILE.businesses.map(function (b) { var s = lpStats(b); return { id: b.id, done: s.done, total: s.total, pct: s.pct }; });
+      }
     };
   }
 

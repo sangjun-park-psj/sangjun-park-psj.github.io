@@ -1,0 +1,165 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LodgingBusiness",
+      "@id": "https://sangjun-park-psj.github.io/bomunchae/#pension",
+      "name": "보문채 펜션",
+      "alternateName": [
+        "경주 보문채 펜션",
+        "보문채펜션",
+        "Bomunchae Pension"
+      ],
+      "description": "경북 경주시 천북면 천북남로 516-595(물천리 748-7)의 가족·단체형 펜션. 객실 11실(원룸형 24평 기준 2인/최대 6인, 복층 24~35평 기준 4인/최대 8~10인). 사계절 실내 숯불 바베큐장(대형 난로 2대, 4인 30,000원, 17:00~23:00), 무료 불멍(18:00~22:00), 공용 수영장(8m×30m, 하절기 5/30~10/31만 운영). 입실 15:00·퇴실 11:00·입실 마감 18:00. 애견 동반 불가.",
+      "url": "https://sangjun-park-psj.github.io/bomunchae/",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "천북남로 516-595 (물천리 748-7)",
+        "addressLocality": "경주시",
+        "addressRegion": "경상북도",
+        "addressCountry": "KR"
+      },
+      "checkinTime": "15:00",
+      "checkoutTime": "11:00",
+      "numberOfRooms": 11,
+      "petsAllowed": false,
+      "priceRange": "₩",
+      "currenciesAccepted": "KRW",
+      "amenityFeature": [
+        {
+          "@type": "LocationFeatureSpecification",
+          "name": "무료 주차",
+          "value": true
+        },
+        {
+          "@type": "LocationFeatureSpecification",
+          "name": "무료 불멍 (18:00~22:00)",
+          "value": true
+        },
+        {
+          "@type": "LocationFeatureSpecification",
+          "name": "사계절 실내 숯불 바베큐장 (유료)",
+          "value": true
+        },
+        {
+          "@type": "LocationFeatureSpecification",
+          "name": "공용 수영장 (하절기 5/30~10/31)",
+          "value": true
+        },
+        {
+          "@type": "LocationFeatureSpecification",
+          "name": "새싹인삼 재배동 관람",
+          "value": true
+        }
+      ],
+      "hasMap": "https://www.google.com/maps/search/?api=1&query=%EB%B3%B4%EB%AC%B8%EC%B1%84%20%ED%8E%9C%EC%85%98%20%EA%B2%BD%EC%A3%BC%20%EC%B2%9C%EB%B6%81%EB%A9%B4",
+      "potentialAction": {
+        "@type": "ReserveAction",
+        "name": "실시간 예약",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://bookingplay.co.kr/booking/1/1911",
+          "inLanguage": "ko",
+          "actionPlatform": [
+            "http://schema.org/DesktopWebPlatform",
+            "http://schema.org/MobileWebPlatform"
+          ]
+        }
+      },
+      "sameAs": [
+        "https://storyingps.kr",
+        "https://machomarine-pohang.blogspot.com",
+        "https://www.youtube.com/@machomarine"
+      ],
+      "keywords": [
+        "경주 펜션",
+        "경주 불멍 펜션",
+        "경주 가족 펜션",
+        "경주 보문단지 펜션",
+        "경주 단체 펜션",
+        "경주 실내 바베큐 펜션",
+        "보문채펜션",
+        "경주 겨울 펜션"
+      ],
+      "inLanguage": "ko",
+      "makesOffer": {
+        "@type": "Offer",
+        "name": "실시간 예약",
+        "url": "https://bookingplay.co.kr/booking/1/1911",
+        "priceCurrency": "KRW",
+        "description": "실시간 예약창에서 날짜·객실별 요금을 확인할 수 있습니다."
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://sangjun-park-psj.github.io/bomunchae/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "복층 객실은 몇 인까지 되나요? 기준 인원이 어떻게 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "객실은 총 11실이고, 원룸형 24평은 기준 2인·최대 6인, 복층 24~35평은 기준 4인·최대 8~10인입니다. 복층은 거실과 침대룸이 분리되어 있습니다. 최대 10인 객실은 B·C동 201호입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "비 오는 날에도 바베큐가 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "됩니다. 지붕과 벽이 있는 실내형 바베큐장이고 대형 난로 2대가 돌아갑니다. 운영 17:00~23:00, 신청은 20:00까지, 4인 기준 30,000원(1인 추가 5,000원, 현장 결제)입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "불멍은 돈을 따로 내야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니요, 투숙객은 무료입니다. 매일 18:00~22:00 바베큐장 내 화로에 불을 피워 드립니다. 날씨에 따라 운영이 조정될 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "수영장은 지금도 쓸 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "공용 수영장은 가로 8m·세로 30m·깊이 1.2m 규모로, 하절기(5월 30일~10월 31일)에만 운영합니다. 그 밖의 계절에는 문을 닫습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "입실·퇴실 시간은 몇 시인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "입실 15:00, 퇴실 11:00이고 입실 마감은 18:00입니다. 주차장은 넉넉합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "10명 넘는 가족 모임·동호회도 받나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "받습니다. 객실을 나눠 쓰고 실내 숯불 바베큐장과 무료 불멍(18:00~22:00)으로 저녁을 정리합니다. 인원과 일정을 알려 주시면 객실 배분과 바베큐장 시간을 함께 잡아 드립니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "반려동물과 함께 갈 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "애견 동반은 불가합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "경주 보문채펜션은 어떤 곳인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "경북 경주시 천북면 천북남로 516-595에 있는 객실 11실 규모의 가족·단체형 펜션입니다. 사계절 실내 숯불 바베큐장과 무료 불멍이 있고, 공용 수영장은 하절기에만 운영합니다. 한옥이 아니고, 새싹인삼 무료 증정은 하지 않습니다."
+          }
+        }
+      ],
+      "inLanguage": "ko"
+    }
+  ]
+}
