@@ -1822,6 +1822,7 @@
     $('v2CsvCol').addEventListener('change', renderCsvPreviewOnly);
     $('v2CsvApply').addEventListener('click', applyCsvOverride);
     $('v2CsvSample').addEventListener('click', downloadCsvSample);
+    renderCsvPreviewOnly();
     updateCsvOverrideList();
   }
 
