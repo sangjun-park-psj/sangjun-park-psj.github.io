@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0B2447">
 <title>국토선점 × 탱크옥션 경매 레이더 v2 — 오늘의 알짜 경매 추천</title>
-<meta name="description" content="국토선점 축(국토종합계획·도시기본계획·도시관리계획·2차 공공기관 지방이전)에 걸리는 탱크옥션 진행 중 경매 물건을 2026-12-26 상세페이지 기준으로 추려낸 알짜 경매 레이더. 지역·용도·할인율·선점축 필터, 기일순·할인율순 정렬, D-day 배지, 3단 근거. 무료 열람은 요약 통계와 기일 임박 2건 맛보기, 나머지 상세는 이용 코드로 잠금 해제.">
+<meta name="description" content="국토선점 축(국토종합계획·도시기본계획·도시관리계획·2차 공공기관 지방이전)에 걸리는 탱크옥션 진행 중 경매 물건을 2026-12-26 상세페이지 기준으로 추려낸 알짜 경매 레이더. 지역·용도·할인율·선점축 필터, 기일순·할인율순 정렬, D-day 배지, 3단 근거. 무료 열람은 요약 통계와 기일 임박 2건 맛보기, 나머지 상세는 이용 코드로 잠금 해제. ⚡ 온비드 빠른입찰 전략 탭에서 1~6회차 예상가·입찰보증금 계산기와 실전 체크리스트를 무료로 제공.">
 <meta name="application-name" content="국토선점 경매 레이더">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -51,6 +51,7 @@
 
     <nav class="tabs" role="tablist" aria-label="화면 전환">
       <button type="button" id="tabRadar" class="tab is-active" role="tab" aria-selected="true" aria-controls="viewRadar">알짜 레이더</button>
+      <button type="button" id="tabQuick" class="tab" role="tab" aria-selected="false" aria-controls="viewQuick">⚡ 온비드 빠른입찰</button>
       <button type="button" id="tabBasis" class="tab" role="tab" aria-selected="false" aria-controls="viewBasis">참고 근거</button>
     </nav>
 
@@ -147,6 +148,134 @@
     </div>
   </section>
 
+  <!-- ============ ⚡ 온비드 빠른입찰 전략 ============ -->
+  <section id="viewQuick" role="tabpanel" aria-labelledby="tabQuick" hidden>
+    <div class="wrap">
+
+      <div class="hero hero-sm">
+        <div class="hero-eyebrow">온비드 공매 · 회생법원 파산재단 · 2026-07-20 시범 도입</div>
+        <h1>⚡ 온비드 <em>빠른입찰</em> 전략 <span class="h1-sub">1~6회차 동시 입찰 계산기 · 실전 체크리스트</span></h1>
+        <p class="hero-lead">한 회차가 유찰되길 기다리지 않고 <b>원하는 여러 회차에 한 번에 입찰</b>하는 온비드 '빠른입찰'. 감정가만 넣으면 <b>1~6회차 최저입찰가·입찰보증금(10%)·목표 구간</b>을 바로 계산하고, 입찰 전 꼭 확인할 8가지를 체크리스트로 점검하세요.</p>
+      </div>
+
+      <!-- 1. 핵심 안내 카드 -->
+      <div class="qk-card" id="qkInfo">
+        <h2>📌 온비드 '빠른입찰' 핵심 안내</h2>
+        <p class="qk-lead">캠코(한국자산관리공사)가 <b>2026-07-20(월)</b>부터 온비드에 <b>'빠른입찰'</b>을 시범 도입했습니다. 기존에는 한 회차 입찰이 유찰된 것을 확인한 뒤 다음 회차를 기다려야 했지만, 빠른입찰은 <b>여러 회차를 동시에 진행</b>하고 입찰자가 원하는 회차를 복수로 선택해 한 번에 입찰합니다.</p>
+        <div class="qk-flow">
+          <span class="step">① 1~6회차 동시 공고</span><span class="arr">→</span>
+          <span class="step">② 원하는 회차 복수 선택</span><span class="arr">→</span>
+          <span class="step">③ 동시 사전입찰</span><span class="arr">→</span>
+          <span class="step">④ 높은 회차부터 순차 판정</span>
+        </div>
+        <div class="qk-facts">
+          <div class="qk-fact"><div class="k">도입 · 적용 대상</div><div class="v">2026-07-20 시범 도입. 전국 <b>회생법원 파산재단 자산 매각 물건</b>에 우선 적용하고 이후 다른 공매 물건으로 단계적 확대 예정. 빠른입찰은 <b>이용기관이 선택한 공매 물건</b>에만 적용되므로 공매 공고에서 대상 여부를 확인하세요.</div></div>
+          <div class="qk-fact"><div class="k">회차 진행 (10% 저감 예시)</div><div class="v">1회차 100% → 2회차 90% → 3회차 80% → 4회차 70% → 5회차 60% → 6회차 50%를 <b>동시에</b> 진행</div></div>
+          <div class="qk-fact"><div class="k">낙찰자 판정</div><div class="v">입찰자가 신청한 회차 중 <b>가장 높은 회차부터 순차 판정</b>해 유효한 최고가 입찰자를 최종 낙찰자로 선정</div></div>
+          <div class="qk-fact"><div class="k">기대 효과</div><div class="v">공매 자산 평균 처분기간 <b>45~60일 → 20~30일</b> (약 절반 가까이 단축)</div></div>
+          <div class="qk-fact"><div class="k">참여 경로</div><div class="v">온비드 홈페이지 메인 화면 <b>좌측 하단 '빠른입찰' 배너</b>에서 대상 물건 확인·참여</div></div>
+        </div>
+        <div class="qk-links">
+          <a class="qk-link" href="https://www.kamco.or.kr/portal/bbs/view.do?bIdx=27965&amp;mId=0701030000&amp;ptIdx=282" target="_blank" rel="noopener noreferrer">📄 캠코 보도자료 원문 (2026-07-20) ↗</a>
+          <a class="qk-link" href="https://www.onbid.co.kr/" target="_blank" rel="noopener noreferrer">🏛️ 온비드 공식 사이트 ↗</a>
+          <a class="qk-link" href="https://www.onbid.co.kr/op/btbdguid/ntcmtrs/onbidutlzntc/OnbidNtcInqController/onbidUtlzNtcDtl.do?gnrBtbdLstNo=110154" target="_blank" rel="noopener noreferrer">📢 온비드 공지 · 빠른입찰 이용 안내 (2026-07-16) ↗</a>
+        </div>
+        <div class="qk-notice">⚠️ <b>정직 고지</b> · 이 탭은 외부 실시간 크롤링 없이 캠코·온비드 공개 자료를 바탕으로 <b>계산기·체크리스트를 먼저 제공하는 참고용</b>입니다. 실제 빠른입찰 대상 여부·회차·최저입찰가·입찰보증금·마감 시각은 온비드 공매 공고를 반드시 확인하세요. 투자 권유가 아닙니다.</div>
+      </div>
+
+      <!-- 2. 계산기 -->
+      <div class="qk-card" id="qkCalc">
+        <h2>🧮 1~6회차 예상가 · 입찰보증금 자동 계산기</h2>
+        <p class="qk-lead">감정가와 저감률을 넣으면 회차별 <b>최저입찰가</b>, <b>감정가 대비 비율</b>, <b>입찰보증금</b>, 내 목표 낙찰가율 충족 여부를 계산합니다. 입력값은 이 기기에만 저장됩니다.</p>
+        <div class="qk-form">
+          <div class="qk-field">
+            <label for="qkAppraisal">감정가 (원)</label>
+            <input id="qkAppraisal" type="text" inputmode="numeric" autocomplete="off" value="300,000,000" aria-describedby="qkAppraisalHint">
+            <span class="hint" id="qkAppraisalHint">숫자만 넣어도 천 단위 쉼표가 붙습니다</span>
+          </div>
+          <div class="qk-field">
+            <label for="qkRate">회차별 저감률</label>
+            <select id="qkRate">
+              <option value="10" selected>10% (온비드 예시)</option>
+              <option value="15">15%</option>
+              <option value="20">20%</option>
+            </select>
+            <span class="hint">1회차 이후 회차마다 적용</span>
+          </div>
+          <div class="qk-field">
+            <label for="qkMode">저감 방식</label>
+            <select id="qkMode">
+              <option value="flat" selected>정액 · 최초 감정가 기준</option>
+              <option value="compound">누적 · 직전 회차 가격 기준</option>
+            </select>
+            <span class="hint">공고·재산 구분마다 다릅니다</span>
+          </div>
+          <div class="qk-field">
+            <label for="qkTarget">내 목표 낙찰가율 (%)</label>
+            <input id="qkTarget" type="number" inputmode="decimal" min="1" max="100" step="1" value="70">
+            <span class="hint">감정가 대비 이 비율 이하 = 목표 구간</span>
+          </div>
+          <div class="qk-field">
+            <label for="qkDep">입찰보증금 비율 (%)</label>
+            <input id="qkDep" type="number" inputmode="decimal" min="1" max="100" step="1" value="10">
+            <span class="hint">기본 10% (입찰금액 기준)</span>
+          </div>
+        </div>
+        <div class="qk-form-foot">
+          <span class="qk-hint">회차별 <b>최저입찰가 × 보증금 비율</b>로 계산한 참고치입니다.</span>
+          <button type="button" class="f-reset" id="qkReset">입력 초기화</button>
+        </div>
+        <div id="qkSummary" class="qk-summary" aria-live="polite"></div>
+        <div id="qkGrid" class="qk-grid" aria-live="polite"></div>
+        <div class="qk-notice">※ <b>참고용 계산입니다.</b> 압류재산(국세징수법)은 최초 공매예정가격의 10%씩 정액 저감(통상 최초가의 50% 하한)이고, 기관·재산 구분에 따라 <b>직전 회차 가격의 10~30% 저감</b> 등 방식이 다릅니다. 1회차 가격이 감정가와 다르거나 하한에 닿는 경우 실제 공고가 우선합니다. 입찰보증금은 입찰금액의 10%로 가정한 값이며, 여러 회차 동시 입찰 시 회차별 납부 여부·총 필요 자금은 공고를 확인하세요.</div>
+      </div>
+
+      <!-- 3. 체크리스트 -->
+      <div class="qk-card" id="qkCheck">
+        <h2>✅ 온비드 빠른입찰 실전 체크리스트</h2>
+        <p class="qk-lead">입찰 전에 하나씩 확인하고 체크하세요. 체크 상태와 진행률은 이 기기에 저장됩니다.</p>
+        <div class="qk-prog">
+          <div class="qk-progbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="체크리스트 진행률" id="qkProgBar"><i id="qkProgFill"></i></div>
+          <span class="qk-progtxt" id="qkProgTxt">0 / 8 완료 · 0%</span>
+        </div>
+        <div class="qk-checks" id="qkChecks">
+          <label class="qk-check"><input type="checkbox" data-qk-check="c1"><span><b>빠른입찰 대상 확인</b> — 이 물건이 빠른입찰 대상으로 공고됐는지 온비드 물건 상세·공매 공고에서 확인했다. (이용기관이 선택한 물건에만 적용)</span></label>
+          <label class="qk-check"><input type="checkbox" data-qk-check="c2"><span><b>매각기관·자산 구분 확인</b> — 회생법원 파산재단 자산인지, 어느 기관의 어떤 재산 구분(압류·국유·신탁 등)인지 확인했다.</span></label>
+          <label class="qk-check"><input type="checkbox" data-qk-check="c3"><span><b>동시 입찰 회차·마감 시각 확인</b> — 입찰할 회차를 몇 개 선택할지 정하고, 회차별 입찰 마감일시를 확인했다.</span></label>
+          <label class="qk-check"><input type="checkbox" data-qk-check="c4"><span><b>회차별 보증금 자금 준비</b> — 회차별 입찰보증금(입찰금액의 10% 등)과 동시 입찰 시 중복 납부 여부·총 필요 자금을 확인했다.</span></label>
+          <label class="qk-check"><input type="checkbox" data-qk-check="c5"><span><b>낙찰자 판정 순서 이해</b> — 신청한 회차 중 가장 높은 회차부터 순차 판정된다는 점과, 여러 회차를 동시에 입찰할 때의 유불리를 계산했다.</span></label>
+          <label class="qk-check"><input type="checkbox" data-qk-check="c6"><span><b>선순위 권리·체납·임차인 확인</b> — 등기부등본·공매 공고로 근저당·가압류 등 선순위 권리, 체납관리비, 임차인 보증금·대항력 여부를 확인했다.</span></label>
+          <label class="qk-check"><input type="checkbox" data-qk-check="c7"><span><b>현장 임장</b> — 직접 현장을 방문해 점유·명도 상태, 도로·접근성, 주변 시세를 확인했다.</span></label>
+          <label class="qk-check"><input type="checkbox" data-qk-check="c8"><span><b>인도조건·잔금·세금 확인</b> — 인도조건(현황 인도 등), 잔금 납부기한, 취득세·보유·양도 계획까지 확인했다.</span></label>
+        </div>
+        <div class="qk-form-foot">
+          <span class="qk-hint">체크 항목은 참고용 점검표이며 법률·투자 자문이 아닙니다.</span>
+          <button type="button" class="f-reset" id="qkCheckReset">체크 초기화</button>
+        </div>
+      </div>
+
+      <!-- 4. 연결 CTA -->
+      <div class="qk-card" id="qkCta">
+        <h2>🔗 이어서 보기 · 문의</h2>
+        <div class="qk-cta">
+          <div class="qk-cta-card">
+            <div class="qk-cta-ico">🔑</div>
+            <b>알짜 경매 물건 32건 전체 열람</b>
+            <p>「알짜 레이더」 탭에는 국토선점 축에 걸리는 진행 중 경매 물건 32건이 있습니다. 무료 맛보기 2건 외 30건 상세는 <b>이용 코드(PRO)</b>로 열립니다.</p>
+            <button type="button" class="btn btn-gold" id="qkGateBtn">이용 코드 입력하기</button>
+          </div>
+          <div class="qk-cta-card">
+            <div class="qk-cta-ico">🏠</div>
+            <b>더현장 경매임장센터 — 임장·입찰대리 문의</b>
+            <p>온비드 공매도 현장 임장·권리분석·입찰 준비가 필요하면 더현장 경매임장센터 홈페이지에서 안내를 확인하세요. 물건별 조건이 달라 상담 전 공매 공고문을 함께 준비하면 좋습니다.</p>
+            <a class="btn btn-primary" href="https://sangjun-park-psj.github.io/thehyunjang-auction/" target="_blank" rel="noopener noreferrer">더현장 경매임장센터 바로가기 ↗</a>
+          </div>
+        </div>
+        <div class="foot-note" style="margin-top:14px">이 탭의 계산 결과와 체크리스트는 <b>참고용</b>이며 투자 권유·법률 자문이 아닙니다. 실제 입찰 조건·최저입찰가·보증금·일정은 온비드 공매 공고와 물건 상세가 우선합니다.</div>
+      </div>
+    </div>
+  </section>
+
   <!-- ============ 참고 근거 ============ -->
   <section id="viewBasis" role="tabpanel" aria-labelledby="tabBasis" hidden>
     <div class="wrap">
@@ -207,6 +336,7 @@
 <script src="./data.js"></script>
 <script src="./gate.js" defer></script>
 <script src="./app.js" defer></script>
+<script src="./quick.js" defer></script>
 <script src="./shared/pwa-install.js" defer data-app="국토선점 경매 레이더" data-no-fab="1" data-sw="./sw.js"></script>
 <script src="./shared/mobile-back.js" defer></script>
 <script defer src="https://sangjun-park-psj.github.io/shared/db-tracker.js" data-site="land-auction-radar"></script>

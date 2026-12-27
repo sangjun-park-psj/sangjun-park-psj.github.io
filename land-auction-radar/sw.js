@@ -1,6 +1,6 @@
-/* 국토선점 × 탱크옥션 경매 레이더 v2 — 서비스워커 (캐시 prefix: land-auction-radar- · 버전 v2) */
+/* 국토선점 × 탱크옥션 경매 레이더 v2 — 서비스워커 (캐시 prefix: land-auction-radar- · 버전 v4: ⚡ 온비드 빠른입찰 탭) */
 const CACHE_PREFIX = "land-auction-radar-";
-const CACHE = "land-auction-radar-v3";
+const CACHE = "land-auction-radar-v4";
 const SHELL = "./index.html";
 const ASSETS = [
   "./",
@@ -9,6 +9,7 @@ const ASSETS = [
   "./data.js",
   "./gate.js",
   "./app.js",
+  "./quick.js",
   "./manifest.webmanifest",
   "./offline.html",
   "./sitemap.xml",

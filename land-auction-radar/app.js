@@ -439,27 +439,37 @@
   }
 
   /* ---------- 탭 ---------- */
+  var TABS = [
+    { key: 'radar', view: 'viewRadar', tab: 'tabRadar' },
+    { key: 'quick', view: 'viewQuick', tab: 'tabQuick' },
+    { key: 'basis', view: 'viewBasis', tab: 'tabBasis' }
+  ];
   function switchTab(tab) {
+    if (!TABS.some(function (t) { return t.key === tab; })) tab = 'radar';
     state.tab = tab;
-    var isRadar = tab === 'radar';
-    $('#viewRadar').hidden = !isRadar;
-    $('#viewBasis').hidden = isRadar;
-    $('#tabRadar').classList.toggle('is-active', isRadar);
-    $('#tabBasis').classList.toggle('is-active', !isRadar);
-    $('#tabRadar').setAttribute('aria-selected', isRadar ? 'true' : 'false');
-    $('#tabBasis').setAttribute('aria-selected', isRadar ? 'false' : 'true');
-    try { history.replaceState(null, '', isRadar ? location.pathname + location.search : '#basis'); } catch (e) {}
+    TABS.forEach(function (t) {
+      var on = t.key === tab;
+      var view = $('#' + t.view);
+      var btn = $('#' + t.tab);
+      if (view) view.hidden = !on;
+      if (btn) {
+        btn.classList.toggle('is-active', on);
+        btn.setAttribute('aria-selected', on ? 'true' : 'false');
+      }
+    });
+    try { history.replaceState(null, '', tab === 'radar' ? location.pathname + location.search : '#' + tab); } catch (e) {}
     window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
   }
 
   /* ---------- 이벤트 ---------- */
   function wire() {
     $('#tabRadar').addEventListener('click', function () { switchTab('radar'); });
+    $('#tabQuick').addEventListener('click', function () { switchTab('quick'); });
     $('#tabBasis').addEventListener('click', function () { switchTab('basis'); });
     $('#heroBasisBtn').addEventListener('click', function () { switchTab('basis'); });
     $('#gateBasisLink').addEventListener('click', function (e) { e.preventDefault(); closeModal('gateModal'); switchTab('basis'); });
 
-    ['#gateBtn', '#heroGateBtn', '#bannerGateBtn'].forEach(function (sel) {
+    ['#gateBtn', '#heroGateBtn', '#bannerGateBtn', '#qkGateBtn'].forEach(function (sel) {
       var b = $(sel); if (b) b.addEventListener('click', function () {
         if (state.role) { toast('이미 열려 있습니다 · 다시 잠그려면 [잠금] 을 누르세요'); return; }
         openGate();
@@ -512,6 +522,7 @@
     renderBasis();
     wire();
     if (location.hash === '#basis') switchTab('basis');
+    else if (location.hash === '#quick') switchTab('quick');
 
     // 저장된 해제 상태 복원
     if (window.LandRadarGate && window.LandRadarGate.subtleOK && window.LandRadarGate.subtleOK()) {
