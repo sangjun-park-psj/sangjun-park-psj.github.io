@@ -442,6 +442,7 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;background
 }
 @media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
 </style>
+<link rel="stylesheet" href="./lectures.css">
 </head>
 <body>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -468,12 +469,13 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;background
   <nav class="tabs" id="mainTabs" aria-label="모듈 탭">
     <button class="tab active" data-tab="dash" type="button">🎯 대시보드</button>
     <button class="tab" data-tab="radar" type="button">🔥 알짜 레이더</button>
-    <button class="tab" data-tab="calc" type="button">🧮 ROE 계산기</button>
+    <button class="tab" data-tab="calc" type="button" data-gate-tab="calc">🧮 ROE 계산기</button>
     <button class="tab" data-tab="score" type="button">🏫 학군·수요 스코어</button>
-    <button class="tab" data-tab="sim" type="button">📈 스트레스·5년</button>
-    <button class="tab" data-tab="csv" type="button">📥 CSV 분석</button>
-    <button class="tab" data-tab="entity" type="button">🏢 명의 비교</button>
+    <button class="tab" data-tab="sim" type="button" data-gate-tab="sim">📈 스트레스·5년</button>
+    <button class="tab" data-tab="csv" type="button" data-gate-tab="csv">📥 CSV 분석</button>
+    <button class="tab" data-tab="entity" type="button" data-gate-tab="entity">🏢 명의 비교</button>
     <button class="tab" data-tab="report" type="button">📄 리포트·백업</button>
+    <button class="tab" data-tab="lectures" type="button">🎬 박쌤 강의</button>
   </nav>
   <div class="hub-strip" id="hubStrip" aria-label="슈퍼 스위트 허브">
     <span class="hub-label">SUPER SUITE HUB</span>
@@ -592,7 +594,7 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;background
 </section>
 
 <!-- ===================== 03 CALC ===================== -->
-<section class="panel" id="panel-calc" data-panel="calc">
+<section class="panel" id="panel-calc" data-panel="calc" data-gate-lock="1" data-gate-title="🔒 ROE 계산기·무피/풀피 판정 (심화)" data-gate-msg="이용 코드를 입력하면 진짜 순실투자금·무피/풀피 판정·금리 스트레스 계산이 열립니다.">
   <div class="mod-head">
     <div>
       <div class="eyebrow">MODULE 03 · ROE ENGINE</div>
@@ -724,7 +726,7 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;background
 </section>
 
 <!-- ===================== 05 SIM ===================== -->
-<section class="panel" id="panel-sim" data-panel="sim">
+<section class="panel" id="panel-sim" data-panel="sim" data-gate-lock="1" data-gate-title="🔒 스트레스·5년 시뮬레이터 (심화)" data-gate-msg="이용 코드를 입력하면 금리·공실 스트레스와 5년 자산 시뮬레이션이 열립니다.">
   <div class="mod-head">
     <div>
       <div class="eyebrow">MODULE 05 · STRESS &amp; 5Y SIM</div>
@@ -792,7 +794,7 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;background
 </section>
 
 <!-- ===================== 06 CSV ===================== -->
-<section class="panel" id="panel-csv" data-panel="csv">
+<section class="panel" id="panel-csv" data-panel="csv" data-gate-lock="1" data-gate-title="🔒 CSV·JSON 분석기 (심화)" data-gate-msg="이용 코드를 입력하면 CSV·JSON 일괄 분석이 열립니다.">
   <div class="mod-head">
     <div>
       <div class="eyebrow">MODULE 06 · BULK ANALYZER</div>
@@ -827,7 +829,7 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;background
 </section>
 
 <!-- ===================== 08 ENTITY ===================== -->
-<section class="panel" id="panel-entity" data-panel="entity">
+<section class="panel" id="panel-entity" data-panel="entity" data-gate-lock="1" data-gate-title="🔒 3대 명의 비교 (심화)" data-gate-msg="이용 코드를 입력하면 개인·매매사업자·법인 3대 명의 비교가 열립니다.">
   <div class="mod-head">
     <div>
       <div class="eyebrow">MODULE 07 · OWNERSHIP COMPARE</div>
@@ -896,6 +898,39 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;background
   <div id="reportSheet" class="report-sheet"></div>
 </section>
 
+  <!-- ============ 🎬 박쌤 강의 (앱 내장 영상 3편 · 1강 무료 맛보기 / 2~3강 이용 코드 잠금) ============ -->
+  <section class="panel" id="panel-lectures" data-panel="lectures">
+    
+      <div class="lec-root" id="lectureRoot">
+        <div class="lec-hero">
+          <p class="lec-kicker">🎬 박쌤 강의 · 웹앱 내장 영상 3편</p>
+          <h2>월천메이커 <em>3분 사용법</em> — 박쌤과 함께</h2>
+          <p>10분 경매스쿨 박쌤의 목소리와 3D 캐릭터로 <b>월세 레버리지·ROE 30%+ 판별·무피/풀피·3대 명의·월천 로드맵</b>을 3편에 담았습니다. <b>1강은 무료 맛보기</b>, 2~3강은 이용 코드로 열람합니다.</p>
+          <div class="lec-hero-tags"><span>앱 내장 MP4 · 1280×720</span><span>1강 무료 맛보기 · 2~3강 이용 코드</span><span>박쌤 3D 캐릭터 3포즈</span></div>
+          <div class="lec-gatebar"><span id="lecGateState">🔒 <b>1강 무료 맛보기</b> — 2~3강은 이용 코드로 열람합니다.</span><button type="button" class="lec-btn lec-gold" id="lecGateBtn">코드 입력</button></div>
+        </div>
+        <div class="lec-grid">
+          <div class="lec-player-card">
+            <video id="lecVideo" controls playsinline preload="metadata" poster="./videos/poster_ep01.jpg" width="1280" height="720">
+              <source id="lecSource" src="./videos/ep01.mp4" type="video/mp4">
+              이 브라우저는 MP4 영상을 지원하지 않습니다. <a href="./videos/ep01.mp4">1강 영상 파일 보기</a>
+            </video>
+            <div class="lec-lock" id="lecLock" hidden>
+              <div class="big">🔒</div>
+              <b>2~3강은 이용 코드로 열람합니다</b>
+              <p>1강은 무료 맛보기입니다. 이용 코드를 입력하면 2강·3강과 앱의 잠긴 매물·심화 모듈이 한 번에 열립니다.</p>
+              <button type="button" class="lec-btn lec-gold" data-gate-open>🔑 코드 입력</button>
+            </div>
+            <div class="lec-now" id="lecNow"></div>
+          </div>
+          <aside class="lec-list" id="lecList" aria-label="강의 선택"></aside>
+        </div>
+        <div class="lec-detail" id="lecDetail"></div>
+        <p class="lec-foot">🎬 박쌤 강의는 이 앱 안에 포함된 MP4 영상으로 재생됩니다. 1강은 무료 맛보기, 2~3강은 이용 코드로 열람하며, 코드는 공개 페이지에 저장되지 않고 이 기기에만 기억됩니다.</p>
+      </div>
+    
+  </section>
+
 </main>
 
 <footer class="footer">
@@ -926,6 +961,7 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;background
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="./gate.js"></script>
 <script>
 /* 월천메이커 (Rent10M Maker) — 로직 (단일 HTML 인라인용) */
 (function () {
@@ -1166,6 +1202,12 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;background
   }
   function gradeOf(score) { return score >= 85 ? 'S' : score >= 75 ? 'A' : score >= 65 ? 'B' : score >= 55 ? 'C' : 'D'; }
 
+  /* ===== 유료 맛보기 잠금 (무료: 기회 점수 상위 2건 · 나머지 물건·심화 모듈은 이용 코드) ===== */
+  var FREE_IDS = ITEMS.slice().map(function (it) { var c = itemCalc(it); return { id: it.id, s: oppScore(it, c) }; }).sort(function (a, b) { return b.s - a.s; }).slice(0, 2).map(function (x) { return x.id; });
+  function gateOpen() { return !!(window.AppGate && window.AppGate.isOpen()); }
+  function isFreeItem(id) { return FREE_IDS.indexOf(id) >= 0; }
+  function gateNeed(msg) { if (gateOpen()) return false; if (window.AppGate) window.AppGate.prompt({ title: '🔒 이용 코드로 열람', msg: msg || '이 물건의 상세와 계산 분석은 이용 코드로 열람합니다.' }); return true; }
+
   /* =========================================================
      4. 토스트 · 모달 · 탭
      ========================================================= */
@@ -1322,6 +1364,7 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;background
     return true;
   }
   function addRadarToPortfolio(id) {
+    if (!isFreeItem(id) && gateNeed('포트폴리오 담기는 이용 코드로 열람합니다.')) return;
     var it = allItems().filter(function (x) { return x.id === id; })[0];
     if (!it) return;
     var ok = pfAdd({
@@ -1422,7 +1465,8 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;background
     var dueTxt = /^\d{4}-\d{2}-\d{2}$/.test(it.due || '') ? it.due + (it.failCount ? ' · ' + it.failCount + '회 유찰' : '') : (it.due || '-');
     var tags = (it.tags || []).map(function (t) { return '<span class="tag">' + esc(t) + '</span>'; }).join('');
     var rentEst = '보증금 ' + fmtWon(c.dep) + ' / 월 ' + fmtWon(c.rent);
-    var cls = 'item-card' + (rv.key === 'pass' ? ' is-pass' : '') + (it.kind === 'example' ? ' is-example' : '');
+    var locked = !gateOpen() && !isFreeItem(it.id);
+    var cls = 'item-card' + (rv.key === 'pass' ? ' is-pass' : '') + (it.kind === 'example' ? ' is-example' : '') + (locked ? ' gate-locked' : '');
     var riskTxt = (it.risks && it.risks.length) ? it.risks[0] : '';
     return '<article class="' + cls + '" data-id="' + esc(it.id) + '">' +
       '<div class="item-top">' + kindBadge + passBadge + freeBadge + warnBadge + '<span class="badge type">' + esc(TYPES[it.type] || '주택') + '</span><span class="item-due">⏰ ' + esc(dueTxt) + '</span></div>' +
@@ -1438,6 +1482,7 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;background
       '</div>' +
       '<div class="item-price">감정가 ' + fmtWon(c.appraisal) + ' → 최저 <b>' + fmtWon(c.bid) + '</b> (할인 <b>' + c.discount.toFixed(1) + '%</b>) · <span class="est">월세 추정 ' + rentEst + '</span></div>' +
       (riskTxt ? '<p class="item-risk">⚠️ ' + esc(riskTxt) + '</p>' : '') +
+      (locked ? '<div class="gate-strip"><span>🔒 <b>이용 코드 잠금</b> — 무료 맛보기 2건 외 상세·계산 분석</span><button class="gate-open-btn" type="button" data-gate-open>🔑 코드 입력</button></div>' : '') +
       '<div class="item-actions">' +
       '<button class="btn small ghost" type="button" data-action="detail" data-id="' + esc(it.id) + '">상세</button>' +
       '<button class="btn small" type="button" data-action="calc" data-id="' + esc(it.id) + '">🧮 계산기로 분석</button>' +
@@ -1463,7 +1508,8 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;background
       '<span class="ks">평균 연 ROE <b>' + fmtPct(avgRoe) + '</b></span>' +
       '<span class="ks">최고 기회점수 <b>' + maxScore.toFixed(0) + '점</b></span>' +
       '<span class="ks">전체 <b>' + all.length + '건</b> (상세검증 ' + ITEMS.filter(function (x) { return x.kind === 'verified'; }).length + ' + 목록검증 ' + ITEMS.filter(function (x) { return x.kind === 'listed'; }).length + ' + 예시 ' + ITEMS.filter(function (x) { return x.kind === 'example'; }).length + ' + 내 CSV ' + (state.custom || []).length + ')</span>';
-    $('radarList').innerHTML = arr.length ? arr.map(radarCard).join('') : '<div class="empty">조건에 맞는 물건이 없습니다. 필터를 풀어 보세요.</div>';
+    var gateBanner = gateOpen() ? '' : '<div class="gate-banner" style="grid-column:1/-1"><span>🔒 <b>무료 맛보기</b> — 기회 점수 상위 2건(부산 하단동·부산 금정 남산동) 외 ' + Math.max(0, ITEMS.length - FREE_IDS.length) + '건의 상세·계산 분석과 ROE 계산기·스트레스·CSV·명의 비교는 <b>이용 코드</b>로 열람합니다.</span><button type="button" class="ag-btn ag-btn-gold" data-gate-open>🔑 코드 입력</button></div>';
+    $('radarList').innerHTML = gateBanner + (arr.length ? arr.map(radarCard).join('') : '<div class="empty">조건에 맞는 물건이 없습니다. 필터를 풀어 보세요.</div>');
     if ($('excludedTbody')) {
       $('excludedTbody').innerHTML = (typeof EXCLUDED !== 'undefined' ? EXCLUDED : []).map(function (x) {
         return '<tr><td>' + esc(x.caseNo) + '</td><td>' + esc(x.name) + ' <span class="muted">(' + esc(x.area) + ')</span></td><td>' + fmtWon(x.appraisal) + ' → ' + fmtWon(x.bid) + '</td><td>' + esc(x.reason) + '</td></tr>';
@@ -1471,6 +1517,7 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;background
     }
   }
   function openDetail(id) {
+    if (!isFreeItem(id) && gateNeed('이 물건의 상세와 계산 분석은 이용 코드로 열람합니다.')) return;
     var it = allItems().filter(function (x) { return x.id === id; })[0];
     if (!it) return;
     var c = itemCalc(it), v = oppScore(it, c), rv = roeVerdict(c.roe), grade = gradeOf(v);
@@ -1512,6 +1559,7 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;background
     openModal('detailModal');
   }
   function loadItemToCalc(id) {
+    if (!isFreeItem(id) && gateNeed('계산기 분석은 이용 코드로 열람합니다.')) return;
     var it = allItems().filter(function (x) { return x.id === id; })[0];
     if (!it) return;
     var p = itemParams(it);
@@ -2443,6 +2491,7 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;background
     $('freeOnly').addEventListener('change', function () { filters.freeOnly = this.checked; renderRadar(); });
     $('verifiedOnly').addEventListener('change', function () { filters.verifiedOnly = this.checked; renderRadar(); });
     $('sortSel').addEventListener('change', function () { filters.sort = this.value; renderRadar(); });
+    document.addEventListener('appgate:change', function () { renderRadar(); });
     $('radarList').addEventListener('click', function (e) {
       var b = e.target.closest('[data-action]'); if (!b) return;
       var id = b.dataset.id, act = b.dataset.action;
@@ -2599,6 +2648,7 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;background
 })();
 
 </script>
+<script src="./lectures.js"></script>
 <script src="/shared/db-tracker.js" defer data-site="rent10m-maker"></script>
   <script src="/shared/mobile-back.js" defer></script>
 </body>
