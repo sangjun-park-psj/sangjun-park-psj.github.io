@@ -1,6 +1,6 @@
-/* 재개발·재건축 알짜 선점 레이더 — 서비스워커 (캐시 prefix: redev-radar- · 버전 v5: 🎬 박쌤 강의 2~3강 PRO 잠금 · 앱 내장 MP4) */
+/* 재개발·재건축 알짜 선점 레이더 — 서비스워커 (캐시 prefix: redev-radar- · 버전 v6: 🎬 박쌤 강의 2~10강 PRO 잠금 · 앱 내장 MP4) */
 const CACHE_PREFIX = "redev-radar-";
-const CACHE = "redev-radar-v5";
+const CACHE = "redev-radar-v6";
 const ASSETS = [
   "./",
   "./index.html",

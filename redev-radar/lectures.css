@@ -60,8 +60,10 @@
 @media (max-width:560px){.lec-hero h2{font-size:20px}.lec-card{padding:11px 12px}.lec-box{padding:14px 14px}.lec-now h3{font-size:18px}}
 
 /* 🔒 PRO 잠금 — 1강 무료 맛보기 · 2강~ 이용 코드 잠금 (gate.js 해제 상태 실시간 연동) */
-.lec-gate-note{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;background:rgba(255,200,61,.1);border:1px solid rgba(255,200,61,.4);border-radius:14px;padding:9px 12px;font-size:12.5px;color:#ffe9b0;line-height:1.45}
-.lec-gate-note.is-on{background:rgba(62,211,190,.12);border-color:rgba(62,211,190,.45);color:#c9f7ef}
+.lec-gate-note{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;background:#fff3cf;border:1px solid #d9a514;border-radius:14px;padding:9px 12px;font-size:12.5px;color:#1e293b;font-weight:700;line-height:1.45}
+.lec-gate-note b{color:#0f172a}
+.lec-gate-note .lec-btn-gold{border-color:#b8860b;box-shadow:0 1px 0 rgba(0,0,0,.12)}
+.lec-gate-note.is-on{background:#d5f6ef;border-color:#0f9d8a;color:#0f3b36}
 .lec-gate-note .lec-btn{margin-top:0}
 .lec-card.is-locked{background:linear-gradient(135deg,#0c1c36,#132848);border-style:dashed}
 .lec-card.is-locked .lec-num{background:#3b4a63;color:#c6d2e4}
