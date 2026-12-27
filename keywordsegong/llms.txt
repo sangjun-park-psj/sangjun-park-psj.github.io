@@ -5,7 +5,7 @@
 - 공식 URL: https://sangjun-park-psj.github.io/keywordsegong/
 - 성격: 무료 체험 데모 + 디지털 상품(PREMIUM 올인원 풀팩) 판매
 - 언어: 한국어
-- 설치: PWA(홈 화면에 추가) · `manifest.json`, `sw.js` 캐시 `keywordsegong-v1.0.0`
+- 설치: PWA(홈 화면에 추가) · `manifest.json`, `sw.js` 캐시 `keywordsegong-v1.1.2`
 
 ## 핵심 기능 (7가지)
 
@@ -32,6 +32,7 @@
 | DELUXE | 19,000원 | 검색의도 라벨 + 질문 트리/FAQ + AI 인용 체크 + 클러스터링 + 블루오션 점수 |
 | PREMIUM | 29,000원 | 올인원 풀팩 — 전 기능 + 채널별 1클릭 완성 팩 + 상세 설치가이드 + 상업 이용 가능 화이트라벨 원본 HTML |
 | Gumroad (해외) | $19 | PREMIUM 영문 버전 (오픈 준비 중) |
+| 크레딧팩 (가안·협의) | 100건 19,000원 / 500건 69,000원 | 대량 분석용 충전형 선택 옵션 — 단건 평생 소장과 별도 (가안·협의, 실제 결제 연동 전) |
 
 - PREMIUM 구매: https://www.postype.com/@marketing30steps/post/23931537 (포스타입 29,000P, ZIP 즉시 다운로드)
 - STANDARD·DELUXE는 크몽·스마트스토어 등 옵션 선택형 플랫폼에서 구매할 수 있습니다(등록 준비 중).

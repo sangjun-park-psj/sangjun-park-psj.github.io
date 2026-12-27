@@ -1804,7 +1804,7 @@
 
     html.push('<div class="pm-rep-sec"><h4>💳 견적 요약 <small>가안 · 협의</small></h4><div class="pm-quote-line">' +
       AID.PRODUCT_MODE.quotes.map(function (q) { return '<div class="pm-quote-mini"><span>' + esc(q.name) + '</span><b>' + esc(q.price) + '</b><small>' + esc(q.sub) + '</small></div>'; }).join('') +
-      '</div></div>');
+      '</div>' + pmCreditMiniHtml() + '</div>');
 
     html.push('<p class="pm-rep-foot">이 리포트는 AI추천대장 「진단 상품 모드」에서 만든 상담용 초안입니다. AI 추천 노출을 보장하지 않으며, 모든 금액은 가안·협의입니다. · 작성 ' + esc(todayStr()) + '</p>');
     html.push('</div>');
@@ -1821,6 +1821,32 @@
       list.map(function (a, i) {
         return '<div class="pm-app-row"><span class="pm-app-no">' + (i + 1) + '</span><span class="pm-app-body"><b>' + esc(a.name) + '</b><small>' + esc(a.industryLabel) + ' · ' + esc(a.region) + ' · ' + esc(a.email) + ' · ' + esc(a.date) + '</small></span></div>';
       }).join('') + '</div>';
+  }
+  function pmCreditMiniHtml() {
+    var C = AID.PRODUCT_MODE && AID.PRODUCT_MODE.creditPack;
+    if (!C) return '';
+    return '<p class="pm-credit-mini"><b>또는 결과 건당</b> — ' +
+      esc(C.free.name + ' ' + C.free.price + ' (' + C.free.sub + ')') + ' → ' +
+      C.packs.map(function (p) { return esc(p.name + ' ' + p.price); }).join(' · ') +
+      ' <span>(' + esc(C.badge) + ')</span></p>';
+  }
+  function pmCreditHtml() {
+    var C = AID.PRODUCT_MODE && AID.PRODUCT_MODE.creditPack;
+    if (!C) return '';
+    return '<div class="pm-credit" id="pmCreditPack">' +
+      '<div class="pm-credit-head"><h4>💳 ' + esc(C.title) + '</h4><span class="pm-badge">' + esc(C.badge) + '</span></div>' +
+      '<p class="pm-credit-lead">' + esc(C.lead) + '</p>' +
+      '<div class="pm-credit-flow">' +
+        '<div class="pm-credit-free"><span>' + esc(C.free.name) + '</span><b>' + esc(C.free.price) + '</b><small>' + esc(C.free.sub) + '</small></div>' +
+        '<span class="pm-credit-arrow" aria-hidden="true">→</span>' +
+        C.packs.map(function (p) {
+          return '<div class="pm-credit-pack"><span>' + esc(p.name) + '</span><b>' + esc(p.price) + '</b><small>' + esc(p.sub) + '</small><em class="pm-credit-badge">' + esc(p.badge) + '</em></div>';
+        }).join('') +
+      '</div>' +
+      '<p class="pm-credit-compare">' + esc(C.compare) + '</p>' +
+      '<p class="pm-credit-reason"><b>근거</b> — ' + esc(C.reason) + ' · <a href="' + esc(C.sourceUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(C.sourceLabel) + '</a></p>' +
+      '<p class="pm-credit-detail">' + esc(C.detail) + '</p>' +
+      '</div>';
   }
   function renderProduct() {
     var el = $('productBody');
@@ -1868,6 +1894,7 @@
           '</div>';
       }).join('') + '</div>' +
       '<p class="pricing-note">' + esc(D.quoteNote) + '</p>' +
+      pmCreditHtml() +
       '<div class="pm-market"><h4>' + esc(D.market.title) + '</h4>' +
         '<div class="lp-ev-stats pm-market-stats">' + D.market.stats.map(function (s) {
           return '<div class="lp-ev-stat"><b>' + esc(s.v) + '</b><span>' + esc(s.t) + '</span></div>';

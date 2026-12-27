@@ -621,6 +621,33 @@ textarea{resize:vertical;min-height:84px;line-height:1.55;font-size:13.5px}
   .pm-score{width:100%}
 }
 
+/* v0.4 결과 건당 크레딧팩 (가안 · 협의) */
+.pm-credit{margin-top:14px;padding:13px 14px;border-radius:16px;border:1px dashed var(--gold);background:#FCF8EE}
+.pm-credit-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pm-credit-head h4{margin:0;font-size:14px;font-weight:900;color:var(--navy)}
+.pm-credit-lead{margin:6px 0 0;font-size:12.5px;line-height:1.6;color:#4b5a71}
+.pm-credit-flow{display:flex;align-items:stretch;flex-wrap:wrap;gap:8px;margin-top:10px}
+.pm-credit-free,.pm-credit-pack{flex:1 1 150px;min-width:0;background:#fff;border:1px solid var(--line);border-radius:13px;padding:9px 11px;display:flex;flex-direction:column;gap:1px}
+.pm-credit-pack{border-color:#E6CF9B}
+.pm-credit-free span,.pm-credit-pack span{font-size:11px;font-weight:800;color:var(--muted);line-height:1.4}
+.pm-credit-free b,.pm-credit-pack b{font-size:18px;font-weight:900;color:var(--navy);letter-spacing:-.01em;line-height:1.25}
+.pm-credit-free small,.pm-credit-pack small{font-size:11px;font-weight:700;color:var(--muted);line-height:1.4}
+.pm-credit-badge{align-self:flex-start;margin-top:4px;font-style:normal;font-size:10.5px;font-weight:900;color:var(--gold-dark);background:var(--gold-soft);border:1px solid #E6CF9B;border-radius:999px;padding:1px 8px}
+.pm-credit-arrow{align-self:center;flex:0 0 auto;font-weight:900;color:var(--gold-dark);font-size:18px}
+.pm-credit-compare{margin:10px 0 0;font-size:12px;font-weight:800;line-height:1.55;color:var(--navy)}
+.pm-credit-reason{margin:6px 0 0;font-size:12px;line-height:1.55;color:#4b5a71}
+.pm-credit-reason b{color:var(--gold-dark)}
+.pm-credit-reason a{color:var(--gold-dark);font-weight:800}
+.pm-credit-detail{margin:4px 0 0;font-size:11.5px;line-height:1.55;color:var(--muted)}
+.pm-credit-mini{margin:8px 0 0;padding:8px 10px;border-radius:11px;border:1px dashed var(--gold);background:#FCF8EE;font-size:11.5px;line-height:1.55;color:#4b5a71}
+.pm-credit-mini b{color:var(--navy)}
+.pm-credit-mini span{color:var(--gold-dark);font-weight:800}
+@media (max-width:640px){
+  .pm-credit-arrow{display:none}
+  .pm-credit-flow{flex-direction:column}
+  .pm-credit-free,.pm-credit-pack{flex:none}
+}
+
 /* v0.3: 상단 탭 7개가 1080px에서 한 줄에 들어가도록 */
 @media (max-width:1160px){
   .top-tab{padding:8px 9px;font-size:12.5px}
