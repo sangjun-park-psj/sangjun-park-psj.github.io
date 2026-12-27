@@ -1,0 +1,35 @@
+{
+  "id": "./",
+  "name": "마초마린카페 — 포항역 차로 3분, 9.77톤 배 MACHO MARINE이 있는 카페",
+  "short_name": "마초마린카페",
+  "description": "경북 포항시 북구 흥해읍 이인로20번길 6-7, KTX 포항역에서 차로 3분(1.1km). 매장 마당에 9.77톤 실제 배 MACHO MARINE이 전시된 카페. 09:00~22:00(화요일 휴무), 브런치 11:00~, 마당 무료 주차. 외국인 손님용 웰컴팩(한국어·English·繁體中文)과 Sona 실시간 통역 바로가기.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui", "browser"],
+  "orientation": "portrait",
+  "theme_color": "#0E1B33",
+  "background_color": "#F7F4EC",
+  "categories": ["food", "travel", "lifestyle"],
+  "icons": [
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    {
+      "name": "외국인 웰컴팩 (EN · 繁體中文)",
+      "short_name": "Welcome Pack",
+      "url": "./welcome.html",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "오시는 길",
+      "short_name": "오시는 길",
+      "url": "./index.html#summary",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}

@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0F2740">
-<title>위장임차인 판별기 — 정부지원 빈집 찾기 · 실전 프로 경매꾼의 알짜 레이더 (100% 무료)</title>
-<meta name="description" content="위장임차인 판별기: 9개 영역 근거 제시형 판별 엔진(법령·대법원 판례·입증 서류 1:1 자동 매칭) + 정부지원 빈집 찾기 통합 허브(빈집애·그린대로·생활법령정보) + 법원 경매 실매물 24건 알짜 레이더(임차인 점검 12·빈집 검토 12). 100% 무료(가입 없음). 매주 월요일 오전 8시 업데이트.">
+<title>위장임차인 판별기 — 정부지원 빈집 찾기 · 실전 프로 경매꾼의 알짜 레이더 · 상가 대항력 체크 (100% 무료)</title>
+<meta name="description" content="위장임차인 판별기: 9개 영역 근거 제시형 판별 엔진(법령·대법원 판례·입증 서류 1:1 자동 매칭) + 상가 대항력 체크(최초 사업자등록신청일 vs 말소기준권리 판정·구분등기 미비 상가 전체 보증금 합산·상가건물 임대차현황서 발급 안내) + 정부지원 빈집 찾기 통합 허브(빈집애·그린대로·생활법령정보) + 법원 경매 실매물 24건 알짜 레이더. 100% 무료(가입 없음). 매주 월요일 오전 8시 업데이트.">
 <meta name="application-name" content="위장임차인 판별기">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="위장임차인 판별기">
 <meta name="mobile-web-app-capable" content="yes">
-<meta property="og:title" content="위장임차인 판별기 — 정부지원 빈집 찾기 · 실전 프로 경매꾼의 알짜 레이더 (100% 무료)">
-<meta property="og:description" content="위장임차인 의심 지표를 9개 영역으로 점검하고, 항목마다 법령·대법원 판례·입증 서류를 1:1로 제시합니다. 정부지원 빈집 찾기 통합 허브와 법원 경매 실매물 24건 알짜 레이더까지 한 화면에. 100% 무료.">
+<meta property="og:title" content="위장임차인 판별기 — 정부지원 빈집 찾기 · 실전 프로 경매꾼의 알짜 레이더 · 상가 대항력 체크 (100% 무료)">
+<meta property="og:description" content="위장임차인 의심 지표를 9개 영역으로 점검하고, 항목마다 법령·대법원 판례·입증 서류를 1:1로 제시합니다. 상가 대항력 체크(최초 사업자등록신청일·구분등기 미비 전체 보증금·현황서 안내)와 정부지원 빈집 찾기 통합 허브, 법원 경매 실매물 24건 알짜 레이더까지 한 화면에. 100% 무료.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://sangjun-park-psj.github.io/cleanhome-radar/">
 <meta property="og:locale" content="ko_KR">
@@ -50,6 +50,7 @@
     <nav class="tabs" role="tablist" aria-label="화면 전환">
       <button type="button" id="tabRadar" class="tab is-active" role="tab" aria-selected="true" aria-controls="viewRadar">🎯 알짜 레이더</button>
       <button type="button" id="tabAnalyzer" class="tab" role="tab" aria-selected="false" aria-controls="viewAnalyzer">🕵️ 위장임차인 판별기</button>
+      <button type="button" id="tabMarket" class="tab" role="tab" aria-selected="false" aria-controls="viewMarket">🏪 상가 대항력 체크</button>
       <button type="button" id="tabVacant" class="tab" role="tab" aria-selected="false" aria-controls="viewVacant">🏚️ 정부지원 빈집 찾기</button>
       <button type="button" id="tabGuide" class="tab" role="tab" aria-selected="false" aria-controls="viewGuide">📊 통합 장점·안내</button>
     </nav>
@@ -72,6 +73,7 @@
       <p class="hero-lead">법원 경매 진행 중인 매물 상세를 <b>2026-12-26 직접 열어 확인</b>한 값만 담았습니다. 모든 물건의 상세·임차인 점검 포인트·<b>판별기 바로 연동</b>·입찰 전 서류 체크가 회원가입 없이 바로 열립니다. 의심 지표는 “점검 필요 지표”로만 정직하게 표기하며, 위장임차인 여부를 단정하지 않습니다.</p>
       <div class="hero-actions">
         <button type="button" class="btn btn-primary" id="heroAnalyzerBtn">🕵️ 위장임차인 판별기 열기</button>
+        <button type="button" class="btn btn-line" id="heroMarketBtn">🏪 상가 대항력 체크</button>
         <button type="button" class="btn btn-line" id="heroVacantBtn">🏚️ 정부지원 빈집 찾기</button>
       </div>
     </div>
@@ -172,7 +174,122 @@
   </div>
 </section>
 
-<!-- ============ 탭 3: 정부지원 빈집 찾기 통합 허브 ============ -->
+<!-- ============ 탭 3: 상가 대항력 체크 ============ -->
+<section id="viewMarket" class="view" role="tabpanel" aria-labelledby="tabMarket">
+  <div class="wrap">
+    <div class="hero hero-sm no-print">
+      <div class="hero-eyebrow">상가건물 임대차보호법 제3조 · 2026-02-20 제도 개선 · 2026-06-10 개정 규칙 반영</div>
+      <h1>상가 <em>대항력 체크</em><br><span class="h1-sub">최초 사업자등록신청일 · 구분등기 미비 전체 보증금 · 상가건물 임대차현황서</span></h1>
+      <p class="hero-lead">상가 임차인의 대항력은 <b>건물 인도 + 사업자등록 신청</b>이면 <b>그 다음 날</b>부터 생깁니다(상가건물 임대차보호법 제3조). ① 최초 사업자등록신청일·정정신고일과 말소기준권리 날짜를 비교해 <b>대항력 인수 위험</b>을 판정하고, ② 구분등기 미비 상가의 <b>건물 전체 선순위 보증금</b> 합계가 예상 낙찰가에서 감당되는지 점검하며, ③ 확정일자 유무와 상가건물 임대차현황서 발급 방법을 안내합니다.</p>
+    </div>
+
+    <div class="mk-layout">
+      <div class="panel no-print" id="mkInputPanel">
+        <h2 class="panel-title">① 대항력 발생일 <span class="opt">최초 사업자등록신청일 + 1일 = 대항력 발생일</span></h2>
+        <div class="in-grid">
+          <label class="fld"><span>최초 사업자등록신청일</span><input type="date" id="mkFirstReg" aria-label="최초 사업자등록신청일"></label>
+          <label class="fld"><span>정정신고일 (선택)</span><input type="date" id="mkCorrectReg" aria-label="정정신고일"></label>
+          <label class="fld"><span>말소기준권리 설정일</span><input type="date" id="mkMalso" aria-label="말소기준권리 설정일"></label>
+          <label class="fld"><span>건물 인도</span>
+            <select id="mkDelivered" aria-label="건물 인도 여부">
+              <option value="yes">인도 완료 (점유 중)</option>
+              <option value="no">인도 전</option>
+            </select>
+          </label>
+        </div>
+
+        <h2 class="panel-title" style="margin-top:14px">② 구분등기 미비 상가 — 전체 보증금 합산</h2>
+        <div class="in-grid">
+          <label class="fld"><span>구분등기 여부</span>
+            <select id="mkSplit" aria-label="구분등기 여부">
+              <option value="no">구분등기 없음 (건물 전체 경매)</option>
+              <option value="yes">구분등기 있음 (해당 호실만 경매)</option>
+            </select>
+          </label>
+          <label class="fld"><span>본인(해당) 호실 보증금 (만 원)</span><input type="number" id="mkOwnDeposit" min="0" step="10" inputmode="numeric" placeholder="예: 3000"></label>
+          <label class="fld"><span>다른 호실 선순위 보증금 합계 (만 원)</span><input type="number" id="mkOtherDeposit" min="0" step="10" inputmode="numeric" placeholder="예: 8000"></label>
+          <label class="fld"><span>선순위 담보권 채권액 (만 원, 선택)</span><input type="number" id="mkSeniorDebt" min="0" step="10" inputmode="numeric" placeholder="예: 20000"></label>
+          <label class="fld"><span>예상 낙찰가 (만 원)</span><input type="number" id="mkBidPrice" min="0" step="10" inputmode="numeric" placeholder="예: 45000"></label>
+        </div>
+
+        <h2 class="panel-title" style="margin-top:14px">③ 확정일자</h2>
+        <div class="in-grid">
+          <label class="fld"><span>확정일자</span>
+            <select id="mkConfirm" aria-label="확정일자 유무">
+              <option value="no">없음</option>
+              <option value="yes">있음</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="an-actions">
+          <button type="button" class="btn btn-primary" id="mkRun">체크 실행 → 판정 리포트</button>
+          <button type="button" class="btn btn-line" id="mkReset">초기화</button>
+          <button type="button" class="btn btn-line" id="mkPrint">🖨 결과 인쇄 / PDF 저장</button>
+        </div>
+      </div>
+
+      <div id="mkResult" class="an-result"></div>
+    </div>
+
+    <div class="panel no-print" id="mkGuidePanel">
+      <h2 class="panel-title">📚 2026년 상가 임대차 제도 개선 · 핵심 정리 <span class="opt">법령 · 개정 규칙 · 출처</span></h2>
+      <div class="lib-grid">
+        <div class="lib-box">
+          <h3>📜 상가건물 임대차보호법 제3조 (대항력)</h3>
+          <ul class="lib-list">
+            <li>「임대차는 그 등기가 없는 경우에도 임차인이 건물의 인도와 부가가치세법 제8조·소득세법 제168조 또는 법인세법 제111조에 따른 사업자등록을 신청하면 <b>그 다음 날</b>부터 제3자에 대하여 효력이 생긴다.」 (시행 2026. 5. 12., 법률 제21083호)</li>
+            <li>대항력 요건은 <b>건물 인도 + 사업자등록 신청</b>입니다. 주택의 ‘전입신고’가 아닙니다.</li>
+            <li>경매에서 <b>대항력 취득일이 말소기준권리보다 앞서면</b> 임차권이 소멸하지 않고 매수인에게 인수될 수 있어 입찰자에게 위험합니다.</li>
+          </ul>
+        </div>
+        <div class="lib-box">
+          <h3>🆕 2026-02-20 제도 개선 (법원행정처)</h3>
+          <ul class="lib-list">
+            <li><b>확정일자를 받지 않은 상가 임차인도</b> 세무서에서 상가건물 임대차현황서를 발급받을 수 있게 되었습니다.</li>
+            <li>현황서에 <b>사업자등록신청일과 정정신고일이 분리 병기</b>되어 대항력 발생 시점을 정확히 확인할 수 있습니다.</li>
+          </ul>
+        </div>
+        <div class="lib-box">
+          <h3>🆕 2026-06-10 개정 규칙 시행 (법무부령 제1114호)</h3>
+          <ul class="lib-list">
+            <li><b>구분등기 미비 상가</b>의 일부 호실 임차인도 ‘일반’용 정보제공 요청서(별지 제4호)로 <b>상가건물 전체</b>의 임대차 정보를 받을 수 있습니다.</li>
+            <li>경매로 상가 전체가 매각되면 매각대금을 전체 임차인이 나누므로, 다른 호실 선순위 보증금까지 파악해야 합니다.</li>
+            <li>현황서(별지 제6호)에 사업자등록신청일·정정신고일이 분리 기재됩니다.</li>
+          </ul>
+        </div>
+        <div class="lib-box">
+          <h3>📄 상가건물 임대차현황서 발급</h3>
+          <ul class="lib-list">
+            <li><b>어디서</b> — 홈택스(신청/제출 → 임대차 정보제공 요청서) 또는 상가 소재지 관할 세무서</li>
+            <li><b>누가</b> — 이해관계인(임대인·임차인, 소유자, 등기된 권리자 등) · 계약을 체결하려는 자는 임대인의 동의</li>
+            <li><b>준비물</b> — 신분증, 이해관계 증빙(임대차계약서·등기사항증명서 등), 계약 예정자는 임대인 동의서</li>
+            <li><b>처리</b> — 즉시(근무시간 내 3시간) · 수수료 없음 · 문의 국세청 126</li>
+          </ul>
+        </div>
+      </div>
+      <h3 class="mk-sub">주택 vs 상가 — 대항력·우선변제권 비교</h3>
+      <div class="table-wrap">
+        <table class="tbl">
+          <thead><tr><th>구분</th><th>주택임대차</th><th>상가건물 임대차</th></tr></thead>
+          <tbody>
+            <tr><td>대항력 요건</td><td>인도 + 주민등록(전입신고)</td><td>인도 + 사업자등록 신청</td></tr>
+            <tr><td>대항력 발생</td><td>요건을 갖춘 날의 다음 날</td><td>사업자등록을 신청한 날의 다음 날</td></tr>
+            <tr><td>우선변제권</td><td>확정일자</td><td>확정일자</td></tr>
+            <tr><td>현황 확인</td><td>전입세대 열람·확정일자</td><td>상가건물 임대차현황서(세무서·홈택스)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted" style="margin:8px 0 0">출처: <a href="https://www.scourt.go.kr/portal/news/NewsViewAction.work?gubun=6&amp;seqnum=2945" target="_blank" rel="noopener">대법원 보도자료(2026-03-05)</a> · <a href="https://www.lawtimes.co.kr/news/articleView.html?idxno=219973" target="_blank" rel="noopener">법률신문(2026-04-27)</a> · <a href="https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1033113623" target="_blank" rel="noopener">국가법령정보센터 상가건물 임대차보호법</a> · <a href="https://www.law.go.kr/%EB%B2%95%EB%A0%B9/%EC%83%81%EA%B0%80%EA%B1%B4%EB%AC%BC%20%EC%9E%84%EB%8C%80%EC%B0%A8%EA%B3%84%EC%95%BD%EC%84%9C%EC%83%81%EC%9D%98%20%ED%99%95%EC%A0%95%EC%9D%BC%EC%9E%90%20%EB%B6%80%EC%97%AC%20%EB%B0%8F%20%EC%9E%84%EB%8C%80%EC%B0%A8%20%EC%A0%95%EB%B3%B4%EC%A0%9C%EA%B3%B5%EC%97%90%20%EA%B4%80%ED%95%9C%20%EA%B7%9C%EC%B9%99" target="_blank" rel="noopener">개정 규칙(시행 2026-06-10)</a> · <a href="https://www.gov.kr/mw/AA020InfoCappView.do?CappBizCD=12100000288" target="_blank" rel="noopener">정부24 민원안내</a></p>
+    </div>
+
+    <div class="foot-note">
+      <b>법률 고지:</b> 이 도구는 참고용 체크 도구이며 법률 자문이 아닙니다. 최종 권리분석·입찰 판단은 등기부등본·매각물건명세서·현황조사서·상가건물 임대차현황서 원문 확인이 필수입니다. 배당 비율 기준(70%·90%)은 이 도구가 정한 참고 기준일 뿐 법정 기준이 아니며, 최우선변제·당해세·집행비용·배당순위는 반영하지 않았습니다.
+    </div>
+  </div>
+</section>
+
+<!-- ============ 탭 4: 정부지원 빈집 찾기 통합 허브 ============ -->
 <section id="viewVacant" class="view" role="tabpanel" aria-labelledby="tabVacant">
   <div class="wrap">
     <div class="hero hero-sm">
@@ -206,7 +323,7 @@
   </div>
 </section>
 
-<!-- ============ 탭 4: 통합 장점 · 업데이트 안내 ============ -->
+<!-- ============ 탭 5: 통합 장점 · 업데이트 안내 ============ -->
 <section id="viewGuide" class="view" role="tabpanel" aria-labelledby="tabGuide">
   <div class="wrap">
     <div class="hero hero-sm">
@@ -225,6 +342,7 @@
           <tr><td><b>생활법령정보</b><br><span class="muted">easylaw.go.kr · 법제처</span></td><td>빈집 관련 법령·절차 비교(도시/농어촌)</td><td>도시 vs 농어촌 적용 법령 1분 판별기·법령 링크</td></tr>
           <tr><td><b>법원 경매 실매물</b><br><span class="muted">법원 경매정보 공고</span></td><td>감정가·최저가·기일·유찰·권리·임차인 현황이 공적으로 공시됨</td><td>실매물 24건(임차인 점검 12·빈집 검토 12) + 판별기 바로 연동</td></tr>
           <tr><td><b>법원 기록 기반 판례·체크리스트</b></td><td>대법원 판례·현황조사서·매각물건명세서 등 공식 기록</td><td>9개 영역 근거 카드(법령·판례·입증서류 1:1), 액션 로드맵, 근거 도서관</td></tr>
+          <tr><td><b>상가건물 임대차현황서</b><br><span class="muted">세무서 · 홈택스</span></td><td>확정일자 없이도 발급(2026-02-20), 사업자등록신청일·정정신고일 분리 병기, 구분등기 미비 상가는 건물 전체 임대차 정보 제공(2026-06-10 개정 규칙)</td><td>상가 대항력 체크 탭 — 대항력 발생일 판정, 전체 보증금 합산, 발급 안내</td></tr>
         </tbody>
       </table>
     </div>
@@ -233,17 +351,19 @@
     <div class="panel">
       <ul class="upd-list">
         <li><b>정기 업데이트:</b> 매주 월요일 오전 8시 (법원 경매 진행 매물 최신화·지난 기일 제거)</li>
-        <li><b>최근 갱신:</b> 2026-12-26 18:30 KST — 최초 공개 (24건: 임차인 점검 12 · 빈집 검토 12, 전국 5개 권역)</li>
+        <li><b>최근 갱신:</b> 2026-12-27 — 「🏪 상가 대항력 체크」 탭 추가 (최초 사업자등록신청일·정정신고일 vs 말소기준권리 판정 · 구분등기 미비 상가 전체 보증금 합산 · 확정일자·상가건물 임대차현황서 안내 · 2026-02-20 제도 개선·2026-06-10 개정 규칙 반영) · 서비스워커 cleanhome-radar-v2</li>
+        <li><b>이전 갱신:</b> 2026-12-26 18:30 KST — 최초 공개 (24건: 임차인 점검 12 · 빈집 검토 12, 전국 5개 권역)</li>
         <li><b>기준일:</b> 2026-12-26 · 매각기일 범위 2026-12-28 ~ 2027-02-04</li>
         <li><b>업데이트 방식:</b> 매주 월요일 08:00 자동 갱신(사건번호·감정가·최저가·기일·유찰·임차인 지표), 지난 기일 물건은 목록에서 제거</li>
       </ul>
     </div>
 
-    <h2 class="sec-title">사용 안내 (3단계)</h2>
+    <h2 class="sec-title">사용 안내 (4단계)</h2>
     <div class="steps">
       <div class="step"><span class="num">1</span><b>알짜 레이더에서 물건 고르기</b><p>유형(임차인 점검 / 빈집 검토)·권역·가격대 필터와 정렬로 오늘 볼 물건을 좁힙니다. 카드의 <b>[판별기에서 바로 분석]</b>을 누르면 기본값이 자동으로 채워집니다.</p></div>
       <div class="step"><span class="num">2</span><b>위장임차인 판별기로 근거 확인</b><p>9개 영역 체크리스트를 채우고 판별 실행 → 점수·등급과 함께 <b>항목별 근거 카드(근거·법령·판례·입증서류·출처)</b>, 액션 로드맵을 확인합니다. 인쇄/PDF로 저장해 임장·상담에 들고 가세요.</p></div>
       <div class="step"><span class="num">3</span><b>빈집 허브에서 지원 제도 확인</b><p>읍·면(농어촌)과 동(도시)에 따라 적용 법령이 다릅니다. 빈집애·그린대로에서 실제 매물·지원 공고를 확인하고, 지자체 공고로 최종 확정하세요.</p></div>
+      <div class="step"><span class="num">4</span><b>상가 대항력 체크로 상가 권리 점검</b><p>최초 사업자등록신청일·정정신고일과 말소기준권리를 비교하고, 구분등기 미비 상가의 건물 전체 보증금을 합산해 예상 낙찰가 대비 위험도를 봅니다. 확정일자 유무와 상가건물 임대차현황서 발급 방법도 안내합니다.</p></div>
     </div>
 
     <div class="foot-note">

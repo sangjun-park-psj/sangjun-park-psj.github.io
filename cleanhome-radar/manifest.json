@@ -2,7 +2,7 @@
   "id": "./",
   "name": "위장임차인 판별기 — 정부지원 빈집 찾기 · 실전 프로 경매꾼의 알짜 레이더 (100% 무료)",
   "short_name": "위장임차인 판별기",
-  "description": "위장임차인 의심 지표를 9개 영역으로 점검하는 근거 제시형 판별 엔진(법령·대법원 판례·입증 서류 1:1 자동 매칭) + 정부지원 빈집 찾기 통합 허브 + 법원 경매 실매물 24건 알짜 레이더. 100% 무료, 잠금·가입 없음. 매주 월요일 오전 8시 업데이트.",
+  "description": "위장임차인 의심 지표를 9개 영역으로 점검하는 근거 제시형 판별 엔진(법령·대법원 판례·입증 서류 1:1 자동 매칭) + 상가 대항력 체크(최초 사업자등록신청일 vs 말소기준권리 판정 · 구분등기 미비 상가 전체 보증금 합산 · 상가건물 임대차현황서 발급 안내) + 정부지원 빈집 찾기 통합 허브 + 법원 경매 실매물 24건 알짜 레이더. 100% 무료, 잠금·가입 없음. 매주 월요일 오전 8시 업데이트.",
   "lang": "ko",
   "dir": "ltr",
   "start_url": "./index.html",
@@ -21,6 +21,7 @@
   "shortcuts": [
     { "name": "알짜 레이더", "short_name": "알짜 레이더", "url": "./index.html#radar", "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }] },
     { "name": "위장임차인 판별기", "short_name": "판별기", "url": "./index.html#analyzer", "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "상가 대항력 체크", "short_name": "상가 대항력", "url": "./index.html#market", "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }] },
     { "name": "정부지원 빈집 찾기", "short_name": "빈집 찾기", "url": "./index.html#vacant", "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }] }
   ]
 }

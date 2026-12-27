@@ -36,7 +36,7 @@
   }
 
   /* ================= 탭 ================= */
-  var VIEWS = { radar: ['tabRadar', 'viewRadar'], analyzer: ['tabAnalyzer', 'viewAnalyzer'], vacant: ['tabVacant', 'viewVacant'], guide: ['tabGuide', 'viewGuide'] };
+  var VIEWS = { radar: ['tabRadar', 'viewRadar'], analyzer: ['tabAnalyzer', 'viewAnalyzer'], market: ['tabMarket', 'viewMarket'], vacant: ['tabVacant', 'viewVacant'], guide: ['tabGuide', 'viewGuide'] };
   function switchTab(key, push) {
     Object.keys(VIEWS).forEach(function (k) {
       var btn = document.getElementById(VIEWS[k][0]), view = document.getElementById(VIEWS[k][1]);
@@ -44,6 +44,7 @@
       if (btn) { btn.classList.toggle('is-active', on); btn.setAttribute('aria-selected', on ? 'true' : 'false'); }
       if (view) view.classList.toggle('is-active', on);
     });
+    document.body.setAttribute('data-tab', key);
     if (push !== false) { try { history.replaceState(null, '', '#' + key); } catch (e) {} }
     window.scrollTo({ top: 0, behavior: 'auto' });
   }
@@ -507,12 +508,207 @@
     });
   }
 
+  /* ================= 상가 대항력 체크 (2026-12-27 추가) ================= */
+  function mkPad(n) { return (n < 10 ? '0' : '') + n; }
+  function mkAddDays(dateStr, n) {
+    var p = dateStr.split('-');
+    var d = new Date(Date.UTC(Number(p[0]), Number(p[1]) - 1, Number(p[2]) + n));
+    return d.getUTCFullYear() + '-' + mkPad(d.getUTCMonth() + 1) + '-' + mkPad(d.getUTCDate());
+  }
+  function mkDiffDays(a, b) { // b - a (일)
+    var pa = a.split('-'), pb = b.split('-');
+    return Math.round((Date.UTC(Number(pb[0]), Number(pb[1]) - 1, Number(pb[2])) - Date.UTC(Number(pa[0]), Number(pa[1]) - 1, Number(pa[2]))) / 86400000);
+  }
+  function mkDateKo(s) {
+    if (!s) return '-';
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s); if (!m) return s;
+    var d = new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])));
+    var w = ['일', '월', '화', '수', '목', '금', '토'][d.getUTCDay()];
+    return m[1] + '년 ' + Number(m[2]) + '월 ' + Number(m[3]) + '일 (' + w + ')';
+  }
+  function mkNum(v) { var n = Number(v); return isFinite(n) && n > 0 ? n : 0; }
+  function mkRead() {
+    return {
+      first: ($('#mkFirstReg') || {}).value || '',
+      correct: ($('#mkCorrectReg') || {}).value || '',
+      malso: ($('#mkMalso') || {}).value || '',
+      delivered: ($('#mkDelivered') || {}).value || 'yes',
+      split: ($('#mkSplit') || {}).value || 'no',
+      own: ($('#mkOwnDeposit') || {}).value || '',
+      other: ($('#mkOtherDeposit') || {}).value || '',
+      debt: ($('#mkSeniorDebt') || {}).value || '',
+      bid: ($('#mkBidPrice') || {}).value || '',
+      confirm: ($('#mkConfirm') || {}).value || 'no'
+    };
+  }
+
+  function mkEvaluate(inp) {
+    var res = { tenancy: null, deposit: null, confirm: null, overall: 'idle' };
+
+    /* ① 대항력 발생일 — 최초 사업자등록신청일 다음 날 vs 말소기준권리 */
+    var t = { title: '① 대항력 발생일 판정', v: 'idle', label: '입력 대기', facts: [], notes: [] };
+    if (!inp.first) {
+      if (inp.correct) {
+        t.v = 'caution'; t.label = '주의 — 최초 사업자등록신청일 확인 필요';
+        t.facts.push(['정정신고일', esc(mkDateKo(inp.correct))]);
+        t.notes.push('현황서의 <b>정정신고일</b>만으로는 대항력을 판정할 수 없습니다. 대항력은 <b>최초 사업자등록신청일의 다음 날</b>에 발생합니다. 최초 사업자등록신청일을 확인해 입력하세요.');
+      } else {
+        t.notes.push('최초 사업자등록신청일을 입력하세요. (상가건물 임대차현황서의 ‘사업자등록신청일’)');
+      }
+    } else {
+      var occur = mkAddDays(inp.first, 1);
+      t.facts.push(['최초 사업자등록신청일', esc(mkDateKo(inp.first))]);
+      t.facts.push(['대항력 발생일 (신청일 다음 날)', '<b>' + esc(mkDateKo(occur)) + '</b>']);
+      if (inp.correct) {
+        t.facts.push(['정정신고일', esc(mkDateKo(inp.correct))]);
+        if (inp.correct !== inp.first) {
+          t.notes.push('정정신고일(' + esc(inp.correct) + ')이 최초 사업자등록신청일과 다릅니다. <b>대항력 발생일은 최초 사업자등록신청일 기준</b>이며 정정신고일은 대항력에 영향을 주지 않습니다. 2026-06-10 시행 개정 규칙부터 현황서에 두 날짜가 분리 병기됩니다.');
+        } else {
+          t.notes.push('정정신고일이 최초 사업자등록신청일과 같습니다.');
+        }
+      }
+      if (inp.delivered === 'no') {
+        t.v = 'caution'; t.label = '주의 — 건물 인도 전';
+        t.notes.push('상가 대항력은 <b>건물 인도</b>와 <b>사업자등록 신청</b>을 모두 갖춰야 생깁니다. 인도 전이라면 아직 대항력이 발생하지 않았습니다.');
+      } else if (!inp.malso) {
+        t.v = 'caution'; t.label = '주의 — 말소기준권리 입력 필요';
+        t.notes.push('말소기준권리 설정일을 입력하면 대항력 발생일과 비교해 인수 위험을 판정합니다.');
+      } else {
+        t.facts.push(['말소기준권리 설정일', esc(mkDateKo(inp.malso))]);
+        if (occur <= inp.malso) {
+          t.v = 'danger';
+          t.label = (occur === inp.malso) ? '위험 — 같은 날 (대항력이 앞섬)' : '위험 — 대항력이 말소기준권리보다 앞섬';
+          if (occur === inp.malso) {
+            t.notes.push('대항력 발생일과 말소기준권리 설정일이 <b>같은 날</b>입니다. 대항력은 그날 0시에, 등기는 접수 시점에 생기므로 대항력이 앞서는 것으로 보아 위험으로 판정합니다. 등기 접수 시각과 공부 원문을 확인하세요.');
+          } else {
+            t.notes.push('대항력 발생일이 말소기준권리 설정일보다 <b>' + mkDiffDays(occur, inp.malso) + '일 빠릅니다</b>. 경매로 소멸하지 않고 매수인에게 임차권이 인수될 수 있습니다.');
+          }
+        } else {
+          t.v = 'safe'; t.label = '안전 — 말소기준권리가 앞섬';
+          t.notes.push('대항력 발생일이 말소기준권리 설정일보다 <b>' + mkDiffDays(inp.malso, occur) + '일 늦습니다</b>. 말소기준권리보다 후순위 임차권은 경매로 소멸합니다(배당은 확정일자·배당요구 등 별도 요건 확인).');
+        }
+      }
+    }
+    res.tenancy = t;
+
+    /* ② 구분등기 미비 상가 — 전체 보증금 합산 */
+    var own = mkNum(inp.own), other = mkNum(inp.other), debt = mkNum(inp.debt), bid = mkNum(inp.bid);
+    var d = { title: '② 구분등기 미비 상가 — 전체 보증금 합산', v: 'idle', label: '입력 대기', facts: [], notes: [] };
+    if (inp.split === 'no') d.notes.push('구분등기 미비 상가 — 상가 전체가 경매 대상이면 다른 호실 임차인의 보증금도 함께 배당을 다툽니다. 2026-06-10 시행 개정 규칙으로 ‘일반’용 정보제공 요청서에서 건물 전체의 임대차 정보를 받을 수 있습니다.');
+    else d.notes.push('구분등기가 되어 있으면 해당 호실 단위로 경매 대상이 되어 전체 합산 위험은 달라집니다. 이 계산은 참고용입니다.');
+    if (own + other > 0 || bid > 0) {
+      var totalDep = own + other;
+      var demand = totalDep + debt;
+      d.facts.push(['본인(해당) 호실 보증금', manShort(own)]);
+      d.facts.push(['다른 호실 선순위 보증금 합계', manShort(other)]);
+      d.facts.push(['건물 전체 보증금 합계', '<b>' + manShort(totalDep) + '</b>']);
+      d.facts.push(['선순위 담보권 채권액', manShort(debt)]);
+      d.facts.push(['총 배당 수요 (보증금 + 선순위 담보권)', '<b>' + manShort(demand) + '</b>']);
+      d.facts.push(['예상 낙찰가', manShort(bid)]);
+      if (bid > 0) {
+        var ratio = Math.round(demand / bid * 1000) / 10;
+        d.facts.push(['예상 낙찰가 대비 비율', '<b>' + ratio + '%</b>']);
+        d.facts.push(['여유 금액 (낙찰가 − 총 배당 수요)', (bid - demand >= 0 ? '+' : '−') + manShort(Math.abs(bid - demand))]);
+        if (ratio <= 70) { d.v = 'safe'; d.label = '안전 — 여유 있음 (70% 이하)'; }
+        else if (ratio <= 90) { d.v = 'caution'; d.label = '주의 — 여유가 적음 (70% 초과 ~ 90%)'; }
+        else if (ratio <= 100) { d.v = 'danger'; d.label = '위험 — 여유 없음 (90% 초과)'; }
+        else { d.v = 'danger'; d.label = '위험 — 배당 부족 (100% 초과)'; }
+        if (ratio > 90) d.notes.push('총 배당 수요가 예상 낙찰가의 ' + ratio + '%입니다' + (ratio > 100 ? '. 예상 낙찰가로 배당 수요를 모두 채우지 못해 보증금 회수에 위험이 있습니다.' : '. 배당 여유가 거의 없어 다른 채권·비용에 따라 회수액이 달라질 수 있습니다.'));
+      } else {
+        d.v = 'caution'; d.label = '주의 — 예상 낙찰가 입력 필요';
+        d.notes.push('예상 낙찰가를 입력하면 비율과 여유 금액을 계산합니다.');
+      }
+    } else {
+      d.notes.push('본인 호실 보증금 · 다른 호실 선순위 보증금 · 예상 낙찰가를 입력하세요.');
+    }
+    res.deposit = d;
+
+    /* ③ 확정일자 · 현황서 */
+    var c = { title: '③ 확정일자 · 상가건물 임대차현황서', v: (inp.confirm === 'yes' ? 'safe' : 'caution'), label: (inp.confirm === 'yes' ? '확정일자 있음 — 우선변제권 요건 충족' : '확정일자 없음 — 우선변제권 없음'), facts: [], notes: [] };
+    c.facts.push(['확정일자', (inp.confirm === 'yes' ? '있음' : '없음')]);
+    c.notes.push(inp.confirm === 'yes' ? '대항력 요건(인도 + 사업자등록)과 확정일자를 갖추면 후순위 권리자보다 우선해 보증금을 배당받을 수 있습니다(상가건물 임대차보호법 제5조).' : '확정일자가 없어도 <b>대항력</b>은 건물 인도 + 사업자등록으로 생기지만, <b>우선변제권</b>은 확정일자가 있어야 합니다. 2026-02-20부터는 확정일자 없이도 상가건물 임대차현황서를 발급받을 수 있습니다.');
+    res.confirm = c;
+
+    /* 종합 판정 */
+    var core = [t.v, d.v];
+    if (core.indexOf('danger') >= 0) res.overall = 'danger';
+    else if (core.indexOf('caution') >= 0) res.overall = 'caution';
+    else if (core.indexOf('idle') >= 0) res.overall = (core[0] === 'idle' && core[1] === 'idle') ? 'idle' : 'caution';
+    else res.overall = 'safe';
+    return res;
+  }
+
+  var MK_HOWTO = '<div class="mk-howto">' +
+    '<h4>📄 상가건물 임대차현황서 발급 안내 <span class="muted">(2026-02-20 제도 개선 · 2026-06-10 개정 규칙)</span></h4>' +
+    '<ol class="mk-steps">' +
+    '<li><b>어디서</b> — 국세청 홈택스(신청/제출 → 임대차 정보제공 요청서) 또는 상가 소재지 관할 세무서</li>' +
+    '<li><b>누가</b> — 이해관계인(임대인·임차인, 건물 소유자, 등기된 권리자 등). 임대차계약을 체결하려는 자는 임대인의 동의를 받아 요청</li>' +
+    '<li><b>서식</b> — 별지 제4호 ‘임대차 정보제공 요청서’ → 별지 제6호 ‘상가건물 임대차현황서’. 구분등기 미비 상가는 ‘일반’용으로 건물 전체 임대차 정보 요청 가능</li>' +
+    '<li><b>준비물</b> — 신분증, 이해관계 증빙(임대차계약서·등기사항증명서 등). 계약 체결하려는 자는 임대인 동의서</li>' +
+    '<li><b>처리</b> — 즉시(근무시간 내 3시간) · 수수료 없음 · 문의 국세청 126</li>' +
+    '</ol>' +
+    '<p class="muted" style="margin:6px 0 0">현황서에 <b>사업자등록신청일과 정정신고일이 분리 병기</b>되며, 확정일자 유무와 관계없이 발급됩니다.</p>' +
+    '<div class="mk-links">' +
+    '<a href="https://www.scourt.go.kr/portal/news/NewsViewAction.work?gubun=6&amp;seqnum=2945" target="_blank" rel="noopener">대법원 보도자료 ↗</a>' +
+    '<a href="https://www.lawtimes.co.kr/news/articleView.html?idxno=219973" target="_blank" rel="noopener">법률신문 해설 ↗</a>' +
+    '<a href="https://www.gov.kr/mw/AA020InfoCappView.do?CappBizCD=12100000288" target="_blank" rel="noopener">정부24 민원안내 ↗</a>' +
+    '<a href="https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1033113623" target="_blank" rel="noopener">상가건물 임대차보호법 제3조 ↗</a>' +
+    '</div></div>';
+
+  function mkBadgeCls(v) { return v === 'danger' ? 'grade-high' : v === 'caution' ? 'grade-caution' : v === 'safe' ? 'grade-low' : 'grade-idle'; }
+  function mkCardHtml(c, extra) {
+    var facts = c.facts.length ? '<div class="mk-facts">' + c.facts.map(function (f) { return '<div class="mk-f"><span class="k">' + f[0] + '</span><span class="v">' + f[1] + '</span></div>'; }).join('') + '</div>' : '';
+    var notes = c.notes.length ? '<ul class="mk-notes">' + c.notes.map(function (n) { return '<li>' + n + '</li>'; }).join('') + '</ul>' : '';
+    return '<div class="mk-card mk-' + c.v + '">' +
+      '<div class="mk-card-head"><b>' + esc(c.title) + '</b><span class="grade-badge ' + mkBadgeCls(c.v) + '">' + esc(c.label) + '</span></div>' +
+      facts + notes + (extra || '') + '</div>';
+  }
+
+  function renderMarket(res) {
+    var out = $('#mkResult'); if (!out) return;
+    var ov = res.overall;
+    var lbl = ov === 'danger' ? '종합 판정: 위험 — 즉시 확인 필요' : ov === 'caution' ? '종합 판정: 주의 — 추가 확인 필요' : ov === 'safe' ? '종합 판정: 안전 — 입력 기준 통과' : '종합 판정: 입력 대기';
+    var desc = ov === 'danger' ? '입력값 기준으로 대항력 인수 또는 배당에서 위험 신호가 있습니다. 등기부등본·매각물건명세서·상가건물 임대차현황서 원문으로 확인하세요.' : ov === 'caution' ? '입력이 더 필요하거나 경계에 있습니다. 빠진 항목을 채우고 공부 원문을 확인하세요.' : ov === 'safe' ? '입력값 기준으로 말소기준권리보다 늦고 배당 여유가 있습니다. 최종 판단은 등기부·매각물건명세서로 확인하세요.' : '왼쪽에 날짜와 금액을 입력한 뒤 [체크 실행]을 누르면 이곳에 판정 리포트가 표시됩니다.';
+    out.innerHTML =
+      '<div class="res-card" id="mkReport"><div class="mk-sum">' +
+        '<span class="grade-badge ' + mkBadgeCls(ov) + '">' + lbl + '</span>' +
+        '<p class="res-desc">' + desc + '</p>' +
+      '</div></div>' +
+      mkCardHtml(res.tenancy) +
+      mkCardHtml(res.deposit) +
+      mkCardHtml(res.confirm, MK_HOWTO) +
+      '<div class="disclaimer"><b>법률 고지:</b> 이 리포트는 참고용 체크 결과이며 법률 자문이 아닙니다. 최종 권리분석·입찰 판단은 등기부등본·매각물건명세서·현황조사서·상가건물 임대차현황서 원문 확인이 필수입니다. 배당 비율 기준(70%·90%)은 이 도구의 참고 기준이며, 최우선변제·당해세·집행비용·배당순위는 반영하지 않았습니다.</div>';
+  }
+
+  function runMarket() {
+    var inp = mkRead();
+    renderMarket(mkEvaluate(inp));
+  }
+
+  function initMarket() {
+    var ids = ['mkFirstReg', 'mkCorrectReg', 'mkMalso', 'mkDelivered', 'mkSplit', 'mkOwnDeposit', 'mkOtherDeposit', 'mkSeniorDebt', 'mkBidPrice', 'mkConfirm'];
+    ids.forEach(function (id) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener('input', runMarket);
+      el.addEventListener('change', runMarket);
+    });
+    var bRun = $('#mkRun'); if (bRun) bRun.addEventListener('click', function () { runMarket(); toast('상가 대항력 체크 결과를 갱신했습니다'); });
+    var bR = $('#mkReset'); if (bR) bR.addEventListener('click', function () {
+      ids.forEach(function (id) { var el = document.getElementById(id); if (!el) return; if (el.tagName === 'SELECT') el.selectedIndex = 0; else el.value = ''; });
+      runMarket(); toast('입력을 초기화했습니다');
+    });
+    var bP = $('#mkPrint'); if (bP) bP.addEventListener('click', function () { window.print(); });
+    runMarket();
+  }
+
   /* ================= 초기화 ================= */
   document.addEventListener('DOMContentLoaded', function () {
     bindRadarFilters(); initRegionFilter(); renderStats(); renderRadar();
-    bindAnalyzer(); renderSaved(); bindVacant();
+    bindAnalyzer(); renderSaved(); bindVacant(); initMarket();
     // 히어로 버튼
     var ha = $('#heroAnalyzerBtn'); if (ha) ha.addEventListener('click', function () { switchTab('analyzer'); });
+    var hm = $('#heroMarketBtn'); if (hm) hm.addEventListener('click', function () { switchTab('market'); });
     var hv = $('#heroVacantBtn'); if (hv) hv.addEventListener('click', function () { switchTab('vacant'); });
     var ti = $('#topInstall'); if (ti) ti.addEventListener('click', function () {
       if (window.PWAInstall && typeof window.PWAInstall.open === 'function') window.PWAInstall.open();
@@ -532,6 +728,7 @@
     // 해시 라우팅
     var h = (location.hash || '').replace('#', '');
     if (h && VIEWS[h]) switchTab(h, false);
+    else document.body.setAttribute('data-tab', 'radar');
     // 탭 버튼 외부에서 switchTab 호출용
     window.__chaSwitchTab = switchTab;
   });

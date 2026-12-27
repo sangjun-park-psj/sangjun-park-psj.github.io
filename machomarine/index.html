@@ -14,6 +14,10 @@
 <meta property="og:url" content="https://sangjun-park-psj.github.io/machomarine/">
 <link rel="canonical" href="https://sangjun-park-psj.github.io/machomarine/">
 <link rel="alternate" type="text/plain" href="./llms.txt" title="llms.txt">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#0E1B33">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230E1B33'/%3E%3Ctext x='50' y='68' font-size='54' text-anchor='middle'%3E⚓%3C/text%3E%3C/svg%3E">
 <style>
@@ -58,7 +62,17 @@ th{width:34%;color:#4b5a71;font-weight:800;background:#FCFBF8}
 .cta{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 18px;border-radius:12px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:var(--navy);font-weight:900;text-decoration:none;border:1px solid #c79a3e}
 footer{padding:18px 0 34px;font-size:12.5px;color:var(--muted);line-height:1.7}
 footer .b{font-weight:900;color:var(--navy)}
-@media (max-width:560px){.facts{grid-template-columns:minmax(0,1fr)}th{width:38%}}
+.langbar{background:#17305A;color:#F3E6C8;font-size:12.5px;font-weight:700;border-bottom:1px solid rgba(235,198,115,.35)}
+.langbar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:5px 7px;padding:7px 18px}
+.langbar .lbl{white-space:nowrap}
+.langbar a{display:inline-flex;align-items:center;min-height:26px;padding:2px 10px;border-radius:999px;border:1px solid rgba(235,198,115,.5);color:#fff;text-decoration:none;font-weight:800;font-size:12px;white-space:nowrap}
+.langbar a:hover{border-color:var(--gold2);background:rgba(255,255,255,.08)}
+.langbar .sp{margin-left:auto}
+.welcome .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.welcome .btns a{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:#FCFBF8;font-size:13.5px;font-weight:800;color:var(--navy);text-decoration:none}
+.welcome .btns a:hover{border-color:var(--gold)}
+.welcome .btns a.sona{background:linear-gradient(135deg,#1F6F8B,#17305A);color:#fff;border-color:#17305A}
+@media (max-width:560px){.facts{grid-template-columns:minmax(0,1fr)}th{width:38%}.langbar .sp{margin-left:0}}
 </style>
 <script type="application/ld+json">
 {
@@ -226,6 +240,15 @@ footer .b{font-weight:900;color:var(--navy)}
 </script>
 </head>
 <body>
+<div class="langbar">
+  <div class="wrap">
+    <span class="lbl">🌐 International Welcome Pack · 외국인 웰컴팩</span>
+    <a href="./welcome.html?lang=en" lang="en">English</a>
+    <a href="./welcome.html?lang=zh" lang="zh-Hant">繁體中文</a>
+    <a href="./welcome.html?lang=ko" lang="ko">한국어</a>
+    <a class="sp" href="https://sangjun-park-psj.github.io/sona/" target="_blank" rel="noopener noreferrer">🎙️ Sona 실시간 통역 ↗</a>
+  </div>
+</div>
 <header class="hero">
   <div class="wrap">
     <span class="eyebrow">☕ 포항 흥해 · KTX 포항역 차로 3분</span>
@@ -321,6 +344,17 @@ footer .b{font-weight:900;color:var(--navy)}
     </ul>
   </section>
 
+  <section class="card welcome" id="welcome">
+    <h2>🌐 외국인 손님 웰컴팩 — English · 繁體中文</h2>
+    <p>외국인 손님을 위한 1장 웰컴카드(인쇄·QR용)입니다. 대구국제공항에서 오는 길, 영업시간·메뉴·매장 안내와 실시간 통역(Sona)을 <b>한국어 · English · 繁體中文</b>으로 담았습니다.</p>
+    <div class="btns">
+      <a href="./welcome.html?lang=ko">🇰🇷 한국어 웰컴팩</a>
+      <a href="./welcome.html?lang=en" lang="en">🇬🇧 English Welcome Pack</a>
+      <a href="./welcome.html?lang=zh" lang="zh-Hant">🇹🇼 繁體中文 迎賓卡</a>
+      <a class="sona" href="https://sangjun-park-psj.github.io/sona/" target="_blank" rel="noopener noreferrer">🎙️ Sona 실시간 통역 ↗</a>
+    </div>
+  </section>
+
   <section class="card" id="channels">
     <h2>공식 채널</h2>
     <div class="links">
@@ -336,8 +370,10 @@ footer .b{font-weight:900;color:var(--navy)}
   <footer>
     <div class="b">마초마린카페</div>
     <div>경북 포항시 북구 흥해읍 이인로20번길 6-7 · 054-262-2488 · 09:00~22:00(화요일 휴무)</div>
-    <div>이 페이지는 AI추천대장 지역 프로필 점검에서 만든 공식 정보 페이지입니다. 사실은 2026-12-25 진단 기준입니다. · <a href="./llms.txt">llms.txt</a> · <a href="./schema.jsonld">JSON-LD</a> · 최종 갱신 2026-12-27</div>
+    <div>이 페이지는 AI추천대장 지역 프로필 점검에서 만든 공식 정보 페이지입니다. 사실은 2026-12-25 진단 기준입니다. · <a href="./llms.txt">llms.txt</a> · <a href="./schema.jsonld">JSON-LD</a> · <a href="./welcome.html">🌐 Welcome Pack (EN · 繁體中文)</a> · 최종 갱신 2026-12-27</div>
   </footer>
 </main>
+<script src="https://sangjun-park-psj.github.io/shared/pwa-install.js" defer data-app="마초마린카페" data-sw="./sw.js"></script>
+<script src="https://sangjun-park-psj.github.io/shared/mobile-back.js" defer></script>
 </body>
 </html>

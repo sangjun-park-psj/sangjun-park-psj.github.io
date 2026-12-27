@@ -1,6 +1,6 @@
-/* 위장임차인 판별기 — 서비스워커 (캐시 prefix: cleanhome-radar- · 버전 cleanhome-radar-v1) */
+/* 위장임차인 판별기 — 서비스워커 (캐시 prefix: cleanhome-radar- · 버전 cleanhome-radar-v2) */
 const CACHE_PREFIX = "cleanhome-radar-";
-const CACHE = "cleanhome-radar-v1";
+const CACHE = "cleanhome-radar-v2";
 const SHELL = "./index.html";
 const ASSETS = [
   "./", "./index.html", "./styles.css", "./data.js", "./analyzer.js", "./app.js",

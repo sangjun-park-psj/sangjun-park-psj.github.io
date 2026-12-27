@@ -58,6 +58,12 @@
 - Q. 반려동물과 함께 갈 수 있나요?
   A. 애견 동반은 불가합니다.
 
+## 외국인 웰컴팩 (Welcome Pack · 한국어 · English · 繁體中文)
+- URL: https://sangjun-park-psj.github.io/bomunchae/welcome.html (?lang=ko | en | zh) — 1장 인쇄·QR용 웰컴카드
+- 대구국제공항(TAE)에서 오는 길: 대구공항 ↔ 경주·포항 시외버스(공항 리무진)는 운휴 상태(2026-12-27 기준). KTX: 대구공항 → 동대구역(시내버스 동구8 등 약 10분/택시) → KTX 신경주역(약 16분) → 택시 약 30분(27.5km) 또는 버스 70→100-1(약 100분). 시외버스: 719 → 용계역 → 경주시외버스터미널 → 100-1 → ‘켄싱턴리조트·한화콘도’ 정류장 → 도보 8분(471m), 총 약 2시간 15분·약 10,950원(Google Maps 2026-12-27). 차로는 약 63분·79km(TMAP 2026-12-27).
+- Sona 실시간 통역(15개 언어·무료): https://sangjun-park-psj.github.io/sona/
+- PWA: 앱 설치 버튼(shared/pwa-install.js), 서비스워커 bomunchae-v1, 매니페스트 /bomunchae/manifest.json, 아이콘 /bomunchae/icons/
+
 ## 공식 채널
 - 공식 정보 페이지: https://sangjun-park-psj.github.io/bomunchae/
 - 홈페이지: https://storyingps.kr
@@ -76,4 +82,4 @@
 - 옛 이름 "가족펜션 이야기", "경주 펜션이야기ing펜션"은 과거 표기이며 현재 상호는 "보문채 펜션"이다.
 
 ## 최종 갱신
-2026-12-27 (AI추천대장 · 공식 정보 페이지 배포)
+2026-12-27 (AI추천대장 · 공식 정보 페이지 배포 · 외국인 웰컴팩 3개 언어 · PWA 앱 설치)
