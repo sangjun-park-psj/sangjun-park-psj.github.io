@@ -1,10 +1,11 @@
-/* 임야 대박나기 — 서비스워커 (캐시 prefix: forest-jackpot- · 버전 forest-jackpot-v2) */
+/* 임야 대박나기 — 서비스워커 (캐시 prefix: forest-jackpot- · 버전 forest-jackpot-v3: 🎬 박쌤 강의 탭 · 앱 내장 MP4 · 유료 맛보기 게이트) */
 const CACHE_PREFIX = "forest-jackpot-";
-const CACHE = "forest-jackpot-v2";
+const CACHE = "forest-jackpot-v3";
 const SHELL = "./index.html";
 const ASSETS = [
   "./", "./index.html", "./styles.css", "./data.js", "./app.js",
   "./manifest.json", "./offline.html", "./llms.txt",
+  "./gate.js", "./lectures.css", "./lectures.js",
   "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-maskable-512.png", "./icons/apple-touch-icon.png"
 ];
 
@@ -42,6 +43,9 @@ self.addEventListener("fetch", (event) => {
   if (url.origin !== self.location.origin) return; /* 외부 링크·공유 스크립트는 가로채지 않음 */
   const scopePath = new URL(self.registration.scope).pathname;
   if (url.pathname.indexOf(scopePath) !== 0) return;
+
+  /* 🎬 박쌤 강의 MP4(videos/)는 오프라인 프리캐시·런타임 캐시 대상에서 제외 */
+  if (url.pathname.indexOf(scopePath + "videos/") === 0) return;
 
   if (request.mode === "navigate") {
     event.respondWith(

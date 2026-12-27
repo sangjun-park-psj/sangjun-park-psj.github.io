@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0F2E28">
-<title>임야 대박나기 — 저가 임야 알짜 레이더 · 지목변경·전·답·과수원 판독기 · 산지연금 적합도 · 12대 수익 아이템 (100% 무료)</title>
-<meta name="description" content="임야 대박나기: 법원 경매 진행 중 저가 임야 실매물 24건 알짜 레이더 + 임야 지목변경·개발 100점 판독기(전·답·과수원 농지 전환 포함) + 2026년 대체산림자원조성비 계산기 + 산지연금형 사유림매수 공고 요건 적합도 판독기 + 산림탄소상쇄까지 12대 임야 수익 아이템. 100% 무료, 가입 없음. 매주 월요일 오전 8시 30분 업데이트.">
+<title>임야 대박나기 — 저가 임야 알짜 레이더 · 지목변경·전·답·과수원 판독기 · 산지연금 적합도 · 12대 수익 아이템 (1강 무료 맛보기 · 이용 코드 열람)</title>
+<meta name="description" content="임야 대박나기: 법원 경매 진행 중 저가 임야 실매물 24건 알짜 레이더 + 임야 지목변경·개발 100점 판독기(전·답·과수원 농지 전환 포함) + 2026년 대체산림자원조성비 계산기 + 산지연금형 사유림매수 공고 요건 적합도 판독기 + 산림탄소상쇄까지 12대 임야 수익 아이템. 1강 무료 맛보기 · 전체 열람은 이용 코드. 매주 월요일 오전 8시 30분 업데이트.">
 <meta name="application-name" content="임야 대박나기">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="임야 대박나기">
 <meta name="mobile-web-app-capable" content="yes">
-<meta property="og:title" content="임야 대박나기 — 저가 임야 알짜 레이더 · 지목변경 판독기 · 산지연금 · 12대 수익 아이템 (100% 무료)">
+<meta property="og:title" content="임야 대박나기 — 저가 임야 알짜 레이더 · 지목변경 판독기 · 산지연금 · 12대 수익 아이템 (1강 무료 맛보기 · 이용 코드 열람)">
 <meta property="og:description" content="법원 경매 진행 중 저가 임야 24건 + 지목변경·전·답·과수원 판독기 + 대체산림자원조성비 계산기 + 산지연금형 사유림매수 적합도 + 12대 임야 수익 아이템.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://sangjun-park-psj.github.io/forest-jackpot/">
@@ -26,6 +26,7 @@
 <link rel="icon" type="image/png" href="./icons/icon-192.png">
 <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
 <link rel="stylesheet" href="./styles.css">
+<link rel="stylesheet" href="./lectures.css">
 </head>
 <body>
 
@@ -41,7 +42,7 @@
       </svg>
       <span class="brand-txt">
         <span class="bn">임야 대박나기</span>
-        <span class="bs">저가 임야 레이더 · 지목변경 판독기 · 산지연금 · 12대 수익 아이템 (100% 무료)</span>
+        <span class="bs">저가 임야 레이더 · 지목변경 판독기 · 산지연금 · 12대 수익 아이템 (1강 무료 맛보기 · 이용 코드 열람)</span>
       </span>
     </a>
 
@@ -50,6 +51,7 @@
       <button type="button" id="tabAnalyzer" class="tab" role="tab" aria-selected="false" aria-controls="viewAnalyzer">🧭 지목변경 판독기</button>
       <button type="button" id="tabStrategies" class="tab" role="tab" aria-selected="false" aria-controls="viewStrategies">💰 12대 수익 아이템</button>
       <button type="button" id="tabRoadmap" class="tab" role="tab" aria-selected="false" aria-controls="viewRoadmap">📊 로드맵·주의사항</button>
+      <button type="button" id="tabLectures" class="tab" role="tab" aria-selected="false" aria-controls="viewLectures">🎬 박쌤 강의</button>
     </nav>
 
     <div class="top-actions">
@@ -66,7 +68,7 @@
   <div class="wrap">
     <div class="hero">
       <div class="hero-eyebrow">법원 경매 상세·공부 확인 기준 · 기준일 <b id="heroBaseDate">2026-12-26</b> · <b id="heroSchedule">매주 월요일 오전 8시 30분</b> 정기 업데이트</div>
-      <h1>오늘의 <em>저가 임야 알짜 레이더</em><br><span class="h1-sub">전국 5대 권역 실매물 24건 · 평당 최저 272원~ · 100% 무료</span></h1>
+      <h1>오늘의 <em>저가 임야 알짜 레이더</em><br><span class="h1-sub">전국 5대 권역 실매물 24건 · 평당 최저 272원~ · 1강 무료 맛보기 · 이용 코드 열람</span></h1>
       <p class="hero-lead">법원 경매 <b>진행 중인 임야 24건</b>의 상세페이지를 <b>2026-12-26 직접 열어 확인</b>한 값만 담았습니다. 가격·면적·용도지역지구·현황위치·유의사항을 원문 그대로 정리하고, <b>지목변경 판독기 바로 연동</b>·<b>산지연금 검토 배지</b>·<b>입찰 전 서류 체크</b>까지 회원가입 없이 바로 열립니다. 맹지·지분·분묘·보전산지 같은 위험은 숨기지 않고 그대로 표기하며, 매수·낙찰·수익을 약속하지 않습니다.</p>
       <div class="hero-actions">
         <button type="button" class="btn btn-primary" id="heroAnalyzerBtn">🧭 지목변경 판독기 열기</button>
@@ -256,7 +258,7 @@
 
     <!-- 산지연금형 사유림매수 적합도 판독기 -->
     <div class="sec-title" id="pensionChecker">🏦 산지연금형 사유림매수 적합도 판독기 <span class="muted">— 2026년 산림청 공·사유림 매수계획 공고문 기준</span></div>
-    <div class="an-layout">
+    <div class="an-layout" data-gate-lock="1" data-gate-title="🔒 산지연금형 사유림매수 적합도 판독기 (심화)" data-gate-msg="이용 코드를 입력하면 요건 대조와 선지급 40%·10년 월 지급금 추정이 열립니다.">
       <div class="panel">
         <h2 class="panel-title">📥 산지연금 입력 <span class="opt">2026년 공고문 요건 대조</span></h2>
         <div class="in-grid">
@@ -342,7 +344,7 @@
   <div class="wrap">
     <div class="hero hero-sm">
       <div class="hero-eyebrow">대한민국 모든 임야 수익 아이템 총집대성 · 예상 수익 시점 배지 · 5단계 수익 실현 로드맵</div>
-      <h1>💰 임야로 돈 버는 <em>12대 수익 아이템</em><br><span class="h1-sub">전·답·과수원 · 산지연금 · 산림탄소상쇄 · 임업직불금 · 산촌쉼터까지 — 100% 무료</span></h1>
+      <h1>💰 임야로 돈 버는 <em>12대 수익 아이템</em><br><span class="h1-sub">전·답·과수원 · 산지연금 · 산림탄소상쇄 · 임업직불금 · 산촌쉼터까지 — 1강 무료 맛보기 · 이용 코드 열람</span></h1>
       <p class="hero-lead">산지구분·초기 비용·수익 구조·인허가 난이도·공식 신청처를 한눈에 비교하고, 아이템마다 <b>예상 수익 발생 시점(추정)</b>과 <b>5단계 수익 실현 절차</b>(매입·사전검증 → 권리·공법·인허가 → 조성·경영·이행 → 첫 현금화 → 장기 운용·출구)를 확인하세요. 모든 기간·금액은 <b>제도 기준 참고·추정치</b>입니다.</p>
       <div class="hero-actions">
         <button type="button" class="btn btn-primary" id="heroCalcBtn">🧮 수익 간이 계산기로 이동</button>
@@ -363,7 +365,7 @@
     <div id="strategyCardsWrap"></div>
 
     <div class="sec-title" id="profitCalc">🧮 임야 수익 간이 계산기 <span class="muted">— 제도 기준 참고·추정치</span></div>
-    <div class="panel">
+    <div class="panel" data-gate-lock="1" data-gate-title="🔒 임야 수익 간이 계산기 (심화)" data-gate-msg="이용 코드를 입력하면 12대 아이템별 조성비·첫 현금화 시점 계산이 열립니다.">
       <div class="in-grid" style="grid-template-columns:repeat(3,1fr)">
         <label class="fld">수익 아이템
           <select id="calcStrategy"></select>
@@ -448,9 +450,42 @@
   </div>
 </section>
 
+  <!-- ============ 🎬 박쌤 강의 (앱 내장 영상 3편 · 1강 무료 맛보기 / 2~3강 이용 코드 잠금) ============ -->
+  <section id="viewLectures" class="view" role="tabpanel" aria-labelledby="tabLectures">
+    <div class="wrap">
+      <div class="lec-root" id="lectureRoot">
+        <div class="lec-hero">
+          <p class="lec-kicker">🎬 박쌤 강의 · 웹앱 내장 영상 3편</p>
+          <h2>임야 대박나기 <em>3분 사용법</em> — 박쌤과 함께</h2>
+          <p>10분 경매스쿨 박쌤의 목소리와 3D 캐릭터로 <b>알짜 레이더 24건·지목변경 100점 판독기·12대 수익 아이템</b>을 3편에 담았습니다. <b>1강은 무료 맛보기</b>, 2~3강은 이용 코드로 열람합니다.</p>
+          <div class="lec-hero-tags"><span>앱 내장 MP4 · 1280×720</span><span>1강 무료 맛보기 · 2~3강 이용 코드</span><span>박쌤 3D 캐릭터 3포즈</span></div>
+          <div class="lec-gatebar"><span id="lecGateState">🔒 <b>1강 무료 맛보기</b> — 2~3강은 이용 코드로 열람합니다.</span><button type="button" class="lec-btn lec-gold" id="lecGateBtn">코드 입력</button></div>
+        </div>
+        <div class="lec-grid">
+          <div class="lec-player-card">
+            <video id="lecVideo" controls playsinline preload="metadata" poster="./videos/poster_ep01.jpg" width="1280" height="720">
+              <source id="lecSource" src="./videos/ep01.mp4" type="video/mp4">
+              이 브라우저는 MP4 영상을 지원하지 않습니다. <a href="./videos/ep01.mp4">1강 영상 파일 보기</a>
+            </video>
+            <div class="lec-lock" id="lecLock" hidden>
+              <div class="big">🔒</div>
+              <b>2~3강은 이용 코드로 열람합니다</b>
+              <p>1강은 무료 맛보기입니다. 이용 코드를 입력하면 2강·3강과 앱의 잠긴 매물·심화 모듈이 한 번에 열립니다.</p>
+              <button type="button" class="lec-btn lec-gold" data-gate-open>🔑 코드 입력</button>
+            </div>
+            <div class="lec-now" id="lecNow"></div>
+          </div>
+          <aside class="lec-list" id="lecList" aria-label="강의 선택"></aside>
+        </div>
+        <div class="lec-detail" id="lecDetail"></div>
+        <p class="lec-foot">🎬 박쌤 강의는 이 앱 안에 포함된 MP4 영상으로 재생됩니다. 1강은 무료 맛보기, 2~3강은 이용 코드로 열람하며, 코드는 공개 페이지에 저장되지 않고 이 기기에만 기억됩니다.</p>
+      </div>
+    </div>
+  </section>
+
 <footer class="site-foot">
   <div class="wrap">
-    <b>🌲 임야 대박나기</b> · 100% 무료 · 가입 없음 · 매주 월요일 오전 8시 30분 정기 업데이트 ·
+    <b>🌲 임야 대박나기</b> · 1강 무료 맛보기 · 이용 코드 열람 · 가입 없음 · 매주 월요일 오전 8시 30분 정기 업데이트 ·
     자료 기준일 <span id="footBaseDate">2026-12-26</span> ·
     <a href="#radar" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">맨 위로</a>
     <div class="muted" style="margin-top:4px">본 서비스는 공개된 법원 경매 정보·감정평가서 기재·정부 고시를 정리한 참고 자료이며, 투자 권유나 법률 자문이 아닙니다.</div>
@@ -478,7 +513,9 @@
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
 <script src="./data.js"></script>
+<script src="./gate.js" defer></script>
 <script src="./app.js" defer></script>
+<script src="./lectures.js" defer></script>
 <script src="https://sangjun-park-psj.github.io/shared/pwa-install.js" defer data-app="임야 대박나기" data-no-fab="1" data-sw="./sw.js"></script>
 <script src="https://sangjun-park-psj.github.io/shared/mobile-back.js" defer></script>
 </body>

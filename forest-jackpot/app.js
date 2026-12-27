@@ -42,7 +42,8 @@
     { tab: 'tabRadar', view: 'viewRadar', hash: '#radar' },
     { tab: 'tabAnalyzer', view: 'viewAnalyzer', hash: '#analyzer' },
     { tab: 'tabStrategies', view: 'viewStrategies', hash: '#strategies' },
-    { tab: 'tabRoadmap', view: 'viewRoadmap', hash: '#roadmap' }
+    { tab: 'tabRoadmap', view: 'viewRoadmap', hash: '#roadmap' },
+    { tab: 'tabLectures', view: 'viewLectures', hash: '#lectures' }
   ];
   function showTab(which) {
     TABS.forEach(function (t) {
@@ -58,6 +59,7 @@
     if (h === '#analyzer' || h === '#pensionchecker') showTab('viewAnalyzer');
     else if (h === '#strategies' || h === '#profitcalc' || h === '#platformhub') showTab('viewStrategies');
     else if (h === '#roadmap') showTab('viewRoadmap');
+    else if (h === '#lectures') showTab('viewLectures');
     else showTab('viewRadar');
     if (h === '#pensionchecker') { var el = $('#pensionChecker'); if (el) el.scrollIntoView({ behavior: 'smooth' }); }
     if (h === '#profitcalc') { var e2 = $('#profitCalc'); if (e2) e2.scrollIntoView({ behavior: 'smooth' }); }
@@ -349,6 +351,16 @@
   }
   function strategyName(id) { var s = STRATEGIES.filter(function (x) { return x.id === id; })[0]; return s ? s.emoji + ' ' + s.name : id; }
 
+  /* ===== 유료 맛보기 잠금 (무료: 평당 단가 상위 2건 · 나머지 22건은 이용 코드) ===== */
+  var FREE_IDS = ITEMS.slice().sort(function (x, y) { return x.ppp - y.ppp; }).slice(0, 2).map(function (x) { return x.id; });
+  function gateOpen() { return !!(window.AppGate && window.AppGate.isOpen()); }
+  function isFreeItem(id) { return FREE_IDS.indexOf(id) >= 0; }
+  function gateNeed(msg) {
+    if (gateOpen()) return false;
+    if (window.AppGate) window.AppGate.prompt({ title: '🔒 이용 코드로 상세 열람', msg: msg || '이 물건의 상세 판독과 선택 근거는 이용 코드로 열람합니다.' });
+    return true;
+  }
+
   function renderStats() {
     var el = $('#statsRow'); if (!el) return;
     var box = [
@@ -408,12 +420,15 @@
     var list = filteredItems();
     $('#filterCount').textContent = list.length + ' / ' + ITEMS.length + '건 표시';
     $('#radarEmpty').hidden = list.length > 0;
-    grid.innerHTML = list.map(function (it) {
+    var open = gateOpen();
+    var banner = open ? '' : '<div class="gate-banner" style="grid-column:1/-1"><span>🔒 <b>무료 맛보기</b> — 평당 단가 상위 2건 외 ' + (ITEMS.length - FREE_IDS.length) + '건의 상세 판독·선택 근거는 <b>이용 코드</b>로 열람합니다.</span><button type="button" class="ag-btn ag-btn-gold" data-gate-open>🔑 코드 입력</button></div>';
+    grid.innerHTML = banner + list.map(function (it) {
+      var locked = !open && !isFreeItem(it.id);
       var pensionBadge = it.pension.candidate ? '<span class="badge badge-pen">🏦 산지연금 검토</span>' : '';
       var typeBadges = it.types.map(function (t) { return '<span class="badge badge-type">' + esc(t) + '</span>'; }).join(' ');
       var st = STRATEGIES.filter(function (x) { return x.id === it.strategies[0]; })[0];
       return '' +
-        '<article class="card" data-id="' + it.id + '">' +
+        '<article class="card' + (locked ? ' is-locked' : '') + '" data-id="' + it.id + '">' +
         '<div class="card-top">' +
           '<span class="badge badge-region">' + esc(it.region_group) + '</span>' +
           '<span class="dday">' + ddayText(it.dday) + ' · ' + esc(it.bid_date.slice(5)) + ' ' + esc(it.bid_time) + '</span>' +
@@ -430,7 +445,7 @@
         '<div class="badge-row">' + pensionBadge + typeBadges + '</div>' +
         '<div class="timing-line">⏱ 첫 수익 시점(추정) <b>' + esc(it.income_timing) + '</b> · 추천 ' + esc(st ? st.emoji + ' ' + st.name.split('(')[0] : '') + '</div>' +
         '<div class="flag-row">' + flagsHtml(it) + '</div>' +
-        selectionBoxHtml(it, true) +
+        (locked ? '<div class="sel-box lock-box"><b>🔒 선택 근거 · 수익 전략 잠금</b><p>이용 코드를 입력하면 이 물건의 상세 판독·선택 근거·수익 전략·산지연금 검토가 열립니다.</p></div>' : selectionBoxHtml(it, true)) +
         '<div class="card-actions">' +
           '<button type="button" class="btn btn-analyze" data-act="analyze" data-id="' + it.id + '">🧭 판독기에서 바로 분석</button>' +
           '<button type="button" class="btn btn-detail" data-act="detail" data-id="' + it.id + '">상세 보기</button>' +
@@ -449,6 +464,7 @@
   }
 
   function openDetail(id) {
+    if (!isFreeItem(id) && gateNeed('이 물건의 상세 판독·선택 근거·수익 전략은 이용 코드로 열람합니다.')) return;
     var it = ITEMS.filter(function (x) { return x.id === id; })[0]; if (!it) return;
     var body = $('#detailBody');
     var strat = it.strategies.map(function (sid) {
@@ -495,6 +511,7 @@
   }
 
   function openCheck(id) {
+    if (!isFreeItem(id) && gateNeed('입찰 전 서류 체크는 이용 코드로 열람합니다.')) return;
     var it = ITEMS.filter(function (x) { return x.id === id; })[0]; if (!it) return;
     var common = ['법원 경매 공고·기일 변경·취하 여부 재확인 (기준일 이후 변동 가능)', '등기부등본·말소기준등기·권리분석 확인 (지분·가등기·법정지상권)', '토지이용계획확인서(토지이음) — 용도지역·지구·개발행위 기준', '산지정보시스템 — 산지구분(준보전/임업용/공익용)·산지전용제한지역', '지적도·현황사진 — 도로 접면(맹지 여부)·경계·분묘 위치', '현장 임장 — 경사·접근로·분묘·점유 현황', '입찰보증금(최저가의 10%) 준비 및 입찰표 작성'];
     var extra = [];
@@ -1060,6 +1077,7 @@
       if (tb) tb.addEventListener('click', function () { showTab(t.view); if (history.replaceState) history.replaceState(null, '', t.hash); });
     });
     window.addEventListener('hashchange', applyHash);
+    document.addEventListener('appgate:change', function () { renderCards(); });
 
     // 필터
     ['fRegion', 'fPrice', 'fPpp', 'fType', 'fSort'].forEach(function (id) {
@@ -1134,6 +1152,7 @@
 
   /* 레이더 물건 → 판독기 자동 입력 */
   function analyzeFromItem(id) {
+    if (!isFreeItem(id) && gateNeed('물건별 판독기 자동 분석은 이용 코드로 열람합니다.')) return;
     var it = ITEMS.filter(function (x) { return x.id === id; })[0]; if (!it) return;
     closeModal('detailModal');
     showTab('viewAnalyzer');
