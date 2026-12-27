@@ -35,7 +35,9 @@
     qFilter: 'all',
     autoGen: false,
     planTasks: null,
-    lpBiz: 'machomarine'
+    lpBiz: 'machomarine',
+    pmFields: null,
+    pmReport: null
   };
 
   /* ---------- 작은 도우미 ---------- */
@@ -497,7 +499,7 @@
   /* ============================================================
      화면 전환
      ============================================================ */
-  var VIEWS = ['home', 'diagnose', 'factory', 'plan', 'profile', 'dashboard'];
+  var VIEWS = ['home', 'diagnose', 'factory', 'plan', 'profile', 'product', 'dashboard'];
   function currentView() {
     var h = (location.hash || '#home').replace('#', '');
     return VIEWS.indexOf(h) >= 0 ? h : 'home';
@@ -513,6 +515,7 @@
     if (name === 'factory') renderFactory();
     if (name === 'plan') renderPlan();
     if (name === 'profile') renderProfile();
+    if (name === 'product') renderProduct();
     if (name === 'dashboard') renderDashboard();
     try { window.scrollTo(0, 0); } catch (e) {}
   }
@@ -1704,6 +1707,285 @@
   }
 
   /* ============================================================
+     진단 상품 모드 — 상담용 리포트 · 견적표 · 무료 시범 10곳 신청
+     ============================================================ */
+  var K_PM_APPS = 'aid_pm_apps_v1';
+  var PM_EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  function pmApps() {
+    var list = lsJSON(K_PM_APPS, []);
+    return Array.isArray(list) ? list : [];
+  }
+  function pmIndustryOptions(sel) {
+    return AID.INDUSTRIES.map(function (ind) {
+      return '<option value="' + esc(ind.key) + '"' + (ind.key === sel ? ' selected' : '') + '>' + ind.icon + ' ' + esc(ind.label) + '</option>';
+    }).join('');
+  }
+  function pmContents(profile, weak) {
+    var w0 = weak[0] ? weak[0].q : (profile.region + ' 추천');
+    var w1 = weak[1] ? weak[1].q : (profile.region + ' 비교');
+    return [
+      { type: 'FAQ형', title: '「' + w0 + '」 — 자주 묻는 질문 5개로 답하는 글' },
+      { type: '비교형', title: '「' + w1 + '」 비교표 — 무엇을 보고 고르나' },
+      { type: '답변 페이지형', title: profile.name + '는 어떤 곳인가요 — 기본 정보와 찾아오는 길' }
+    ];
+  }
+  function pmReportFromProfile(name, industryKey, region, detail) {
+    var ind = AID.industryOf(industryKey);
+    var profile = { industry: industryKey, name: name, region: region, detail: detail || '', site: '', strengths: detail ? [detail] : [], competitors: [] };
+    var qs = buildQuestions(profile);
+    var rep = analyze(profile, qs, {});
+    var weak = rep.weak.map(function (w) { return { q: w.text, why: w.why }; });
+    return {
+      badge: '입력한 업체 · 진단 전', name: name, industryLabel: ind.label, region: region, detail: detail || ind.noun,
+      date: todayStr(), score: null, grade: rep.grade.label, gradeCls: rep.grade.cls,
+      summary: '아직 AI 답변을 측정하지 않았습니다. 아래 질문 세트로 6개 AI에 묻고 답변을 붙여넣으면 AI 추천 지수(0~100)가 채워집니다.',
+      stats: [
+        { k: '질문 수', v: qs.length + '개' },
+        { k: '측정 상태', v: '진단 전' },
+        { k: '업종', v: ind.label },
+        { k: '지역', v: region }
+      ],
+      questions: qs.slice(0, 8).map(function (q) { return q.text; }),
+      weak: weak,
+      contents: pmContents(profile, weak),
+      priorities: rep.priorities.map(function (x) { return x.title + ' — ' + x.desc; })
+    };
+  }
+  function pmReportFromDiagnosis() {
+    var p = state.profile, rep = state.report;
+    if (!p || !rep) return null;
+    var ind = AID.industryOf(p.industry);
+    var mentionRate = rep.answered ? Math.round(rep.mentionCount / rep.answered * 100) : 0;
+    var weak = rep.weak.map(function (w) { return { q: w.text, why: w.why }; });
+    return {
+      badge: '무료 진단 결과', name: p.name, industryLabel: ind.label, region: p.region, detail: p.detail || ind.noun,
+      date: rep.date || todayStr(), score: rep.score, grade: rep.grade.label, gradeCls: rep.grade.cls,
+      summary: rep.grade.desc,
+      stats: [
+        { k: '측정 질문', v: rep.answered + ' / ' + rep.total },
+        { k: '언급률', v: mentionRate + '% (' + rep.mentionCount + '개)' },
+        { k: '평균 순위', v: rep.avgRank ? rep.avgRank + '위' : '—' },
+        { k: '경쟁사 대신 추천', v: rep.compOnly + '개' }
+      ],
+      questions: state.questions.slice(0, 8).map(function (q) { return q.text; }),
+      weak: weak,
+      contents: pmContents(p, weak),
+      priorities: rep.priorities.map(function (x) { return x.title + ' — ' + x.desc; })
+    };
+  }
+  function pmReportHtml(r) {
+    if (!r) return '';
+    var scoreHtml = r.score == null
+      ? '<div class="pm-score pm-score-tbd"><b>—</b><small>진단 전 (0~100)</small></div>'
+      : '<div class="pm-score"><b>' + esc(r.score) + '</b><small>/ 100 AI 추천 지수</small></div>';
+    var html = [];
+    html.push('<div class="card pm-report" id="pmReport">');
+    html.push('<div class="pm-rep-head"><div class="pm-rep-head-main">' +
+      '<span class="pm-rep-badge">' + esc(r.badge) + '</span>' +
+      '<h3 class="pm-rep-title">' + esc(r.name) + ' — AI 추천 상담용 리포트</h3>' +
+      '<p class="pm-rep-meta">' + esc(r.industryLabel) + ' · ' + esc(r.region) + ' · ' + esc(r.detail) + ' · 기준일 ' + esc(r.date) + '</p>' +
+      '</div>' + scoreHtml + '</div>');
+    html.push('<p class="pm-rep-summary"><span class="grade ' + esc(r.gradeCls) + '">' + esc(r.grade) + '</span> ' + esc(r.summary) + '</p>');
+    html.push('<div class="rep-stats pm-rep-stats">' + r.stats.map(function (s) {
+      return '<div class="rep-stat"><span>' + esc(s.k) + '</span><b>' + esc(s.v) + '</b></div>';
+    }).join('') + '</div>');
+
+    html.push('<div class="pm-rep-sec"><h4>📋 진단 질문 세트 <small>전체 중 앞 8개</small></h4><ol class="pm-q-list">' +
+      r.questions.map(function (q) { return '<li>' + esc(q) + '</li>'; }).join('') + '</ol></div>');
+
+    html.push('<div class="pm-rep-sec"><h4>🚨 부족 항목 TOP 5</h4><ul class="pm-weak-list">' +
+      r.weak.map(function (w, i) { return '<li><span class="wl-rank">' + (i + 1) + '</span><span><b>' + esc(w.q) + '</b> <small>' + esc(w.why) + '</small></span></li>'; }).join('') + '</ul></div>');
+
+    html.push('<div class="pm-rep-sec"><h4>✍️ 추천 콘텐츠</h4><ul class="pm-content-list">' +
+      r.contents.map(function (c) { return '<li><span class="pm-ctype">' + esc(c.type) + '</span> ' + esc(c.title) + '</li>'; }).join('') + '</ul></div>');
+
+    html.push('<div class="pm-rep-sec"><h4>🎯 우선순위 액션</h4><ol class="pm-prio-list">' +
+      r.priorities.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ol></div>');
+
+    html.push('<div class="pm-rep-sec"><h4>💳 견적 요약 <small>가안 · 협의</small></h4><div class="pm-quote-line">' +
+      AID.PRODUCT_MODE.quotes.map(function (q) { return '<div class="pm-quote-mini"><span>' + esc(q.name) + '</span><b>' + esc(q.price) + '</b><small>' + esc(q.sub) + '</small></div>'; }).join('') +
+      '</div></div>');
+
+    html.push('<p class="pm-rep-foot">이 리포트는 AI추천대장 「진단 상품 모드」에서 만든 상담용 초안입니다. AI 추천 노출을 보장하지 않으며, 모든 금액은 가안·협의입니다. · 작성 ' + esc(todayStr()) + '</p>');
+    html.push('</div>');
+    html.push('<div class="pm-report-actions no-print">' +
+      '<button class="btn btn-gold" id="pmPrint" type="button">🖨️ 리포트 저장 / 인쇄 (PDF)</button>' +
+      '<button class="btn btn-line" id="pmToApply" type="button">📝 무료 시범 진단 신청으로 →</button>' +
+      '</div>');
+    return html.join('');
+  }
+  function pmApplyListHtml() {
+    var list = pmApps();
+    if (!list.length) return '';
+    return '<div class="pm-app-list"><h4>신청 내역 <small>' + list.length + ' / ' + AID.PRODUCT_MODE.trial.total + '곳 · 이 브라우저에만 저장</small></h4>' +
+      list.map(function (a, i) {
+        return '<div class="pm-app-row"><span class="pm-app-no">' + (i + 1) + '</span><span class="pm-app-body"><b>' + esc(a.name) + '</b><small>' + esc(a.industryLabel) + ' · ' + esc(a.region) + ' · ' + esc(a.email) + ' · ' + esc(a.date) + '</small></span></div>';
+      }).join('') + '</div>';
+  }
+  function renderProduct() {
+    var el = $('productBody');
+    if (!el || !AID.PRODUCT_MODE) return;
+    var D = AID.PRODUCT_MODE;
+    var f = state.pmFields || { name: '', industry: 'broker', region: '', detail: '' };
+    var html = [];
+    html.push('<div class="card pm-intro">' +
+      '<h3 class="card-title">🎯 ' + esc(D.headline) + '</h3>' +
+      '<p class="card-sub">' + esc(D.lead) + '</p>' +
+      '<div class="pm-flow"><span>1️⃣ 업체 입력</span><i>→</i><span>2️⃣ 상담용 리포트</span><i>→</i><span>3️⃣ 견적표</span><i>→</i><span>4️⃣ 무료 시범 10곳</span></div>' +
+      '</div>');
+
+    html.push('<div class="card" id="pmFormCard">' +
+      '<h3 class="card-title">① 상담할 업체</h3>' +
+      '<p class="card-sub">업체명·업종·지역을 넣으면 질문 세트와 상담용 리포트가 바로 만들어집니다. (개인 전화번호는 받지 않습니다.)</p>' +
+      '<div class="pm-form-grid">' +
+        '<label class="field"><span class="field-label">업체명 <em>*</em></span><input id="pmName" type="text" maxlength="40" placeholder="예: 포항 공인중개사 A" autocomplete="off" value="' + esc(f.name) + '"></label>' +
+        '<label class="field"><span class="field-label">업종 <em>*</em></span><select id="pmIndustry">' + pmIndustryOptions(f.industry) + '</select></label>' +
+        '<label class="field"><span class="field-label">지역 <em>*</em></span><input id="pmRegion" type="text" maxlength="24" placeholder="예: 포항 북구" autocomplete="off" value="' + esc(f.region) + '"></label>' +
+        '<label class="field"><span class="field-label">상담 분야·강점 <small>(선택)</small></span><input id="pmDetail" type="text" maxlength="40" placeholder="예: 아파트 매매 · 전세 · 경매" autocomplete="off" value="' + esc(f.detail) + '"></label>' +
+      '</div>' +
+      '<div class="form-actions">' +
+        '<button class="btn btn-gold" id="pmMake" type="button">🧾 상담용 리포트 만들기</button>' +
+        '<button class="btn btn-line" id="pmSample" type="button">예시로 채우기 (포항 공인중개사 A)</button>' +
+        '<button class="btn btn-line" id="pmFromDiag" type="button">🎯 무료 진단 결과 불러오기</button>' +
+      '</div>' +
+      '<p class="form-hint">🔒 입력 내용은 이 브라우저(localStorage)에만 저장되며 외부로 전송되지 않습니다.</p>' +
+      '</div>');
+
+    html.push('<div id="pmReportWrap">' + (state.pmReport ? pmReportHtml(state.pmReport) :
+      '<div class="card pm-empty">🧾 업체를 입력하고 <b>[상담용 리포트 만들기]</b>를 누르면, 이 자리에 한 장짜리 상담용 리포트가 나타납니다. 오늘 시범은 <b>[예시로 채우기 (포항 공인중개사 A)]</b>로 바로 볼 수 있습니다.</div>') + '</div>');
+
+    html.push('<div class="card" id="pmQuote">' +
+      '<div class="pm-quote-head"><h3 class="card-title">② 견적표</h3><span class="pm-badge">가안 · 협의</span></div>' +
+      '<p class="card-sub">확정된 가격이 아니며, 상담에서 범위를 보고 조정합니다.</p>' +
+      '<div class="pricing-grid pm-quote-grid">' + D.quotes.map(function (q) {
+        return '<div class="price-card' + (q.featured ? ' featured' : '') + '">' +
+          '<div class="price-name">' + esc(q.name) + '</div>' +
+          '<span class="price-badge">' + esc(q.badge) + '</span>' +
+          '<div class="price-val">' + esc(q.price) + '</div>' +
+          '<div class="price-unit">' + esc(q.sub) + '</div>' +
+          '<p class="price-desc">' + esc(q.desc) + '</p>' +
+          '<ul class="price-list">' + q.items.map(function (i) { return '<li>' + esc(i) + '</li>'; }).join('') + '</ul>' +
+          '</div>';
+      }).join('') + '</div>' +
+      '<p class="pricing-note">' + esc(D.quoteNote) + '</p>' +
+      '<div class="pm-market"><h4>' + esc(D.market.title) + '</h4>' +
+        '<div class="lp-ev-stats pm-market-stats">' + D.market.stats.map(function (s) {
+          return '<div class="lp-ev-stat"><b>' + esc(s.v) + '</b><span>' + esc(s.t) + '</span></div>';
+        }).join('') + '</div>' +
+        '<p class="lp-ev-note"><a href="' + esc(D.market.sourceUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(D.market.sourceLabel) + '</a></p>' +
+      '</div>' +
+      '</div>');
+
+    html.push('<div class="card" id="pmTrial">' +
+      '<h3 class="card-title">③ 무료 시범 진단 10곳 신청</h3>' +
+      '<p class="card-sub">' + esc(D.trial.note) + ' — 신청 내용은 이 브라우저에 저장되고, [대표님께 신청 보내기]를 누르면 prompt 링크로 전달됩니다.</p>' +
+      '<div class="pm-trial-count" id="pmTrialCount">현재 신청 <b>' + pmApps().length + '</b> / ' + D.trial.total + '곳</div>' +
+      '<form id="pmApplyForm" novalidate>' +
+        '<div class="pm-form-grid">' +
+          '<label class="field"><span class="field-label">업체명 <em>*</em></span><input id="pmAppName" type="text" maxlength="40" placeholder="예: 포항 공인중개사 A" autocomplete="off"></label>' +
+          '<label class="field"><span class="field-label">업종 <em>*</em></span><select id="pmAppIndustry">' + pmIndustryOptions('broker') + '</select></label>' +
+          '<label class="field"><span class="field-label">지역 <em>*</em></span><input id="pmAppRegion" type="text" maxlength="24" placeholder="예: 포항 북구" autocomplete="off"></label>' +
+          '<label class="field"><span class="field-label">연락 이메일 <em>*</em></span><input id="pmAppEmail" type="email" inputmode="email" maxlength="60" placeholder="name@example.com" autocomplete="off"></label>' +
+        '</div>' +
+        '<label class="pm-consent"><input id="pmAppConsent" type="checkbox"> <span>' + esc(D.trial.consent) + '</span></label>' +
+        '<p class="pm-err" id="pmApplyErr" hidden></p>' +
+        '<div class="form-actions"><button class="btn btn-gold" id="pmApplyBtn" type="submit">📝 무료 시범 진단 신청하기</button></div>' +
+      '</form>' +
+      '<div id="pmApplyResult"></div>' +
+      '<div id="pmAppListWrap">' + pmApplyListHtml() + '</div>' +
+      '</div>');
+
+    html.push('<div class="disclaimer">💳 진단 상품 모드의 금액은 모두 <b>가안·협의</b>이며 확정된 가격이 아닙니다. 진단까지만 무료이고 후속 작업은 유료이며 강요하지 않습니다. 시장 수치는 BrightLocal 조사 인용입니다.</div>');
+
+    el.innerHTML = html.join('');
+  }
+  function onProductClick(ev) {
+    var t = ev.target;
+    function hit(id) { var b = t.closest ? t.closest('#' + id) : null; return b; }
+    if (hit('pmSample')) {
+      var s = AID.PRODUCT_MODE.sample;
+      state.pmFields = { name: s.name, industry: 'broker', region: s.region, detail: s.detail };
+      state.pmReport = {
+        badge: s.badge, name: s.name, industryLabel: s.industryLabel, region: s.region, detail: s.detail, date: s.date,
+        score: s.score, grade: s.grade, gradeCls: s.gradeCls, summary: s.summary, stats: s.stats,
+        questions: s.questions, weak: s.weak, contents: s.contents, priorities: s.priorities
+      };
+      renderProduct();
+      try { document.querySelector('#pmReport').scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+      toast('예시(포항 공인중개사 A)로 상담용 리포트를 만들었어요.');
+      return;
+    }
+    if (hit('pmMake')) {
+      var name = ($('pmName') ? $('pmName').value : '').replace(/\s+/g, ' ').trim();
+      var region = ($('pmRegion') ? $('pmRegion').value : '').replace(/\s+/g, ' ').trim();
+      var detail = ($('pmDetail') ? $('pmDetail').value : '').replace(/\s+/g, ' ').trim();
+      var ind = $('pmIndustry') ? $('pmIndustry').value : 'general';
+      if (!name || !region) { toast('업체명과 지역을 입력해 주세요.'); return; }
+      state.pmFields = { name: name, industry: ind, region: region, detail: detail };
+      state.pmReport = pmReportFromProfile(name, ind, region, detail);
+      renderProduct();
+      try { document.querySelector('#pmReport').scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+      toast('상담용 리포트를 만들었어요.');
+      return;
+    }
+    if (hit('pmFromDiag')) {
+      var dr = pmReportFromDiagnosis();
+      if (!dr) { toast('먼저 [무료 진단]에서 사업장 정보를 넣고 [진단 리포트 받기]를 눌러 주세요.'); return; }
+      state.pmFields = { name: state.profile.name, industry: state.profile.industry, region: state.profile.region, detail: state.profile.detail || '' };
+      state.pmReport = dr;
+      renderProduct();
+      try { document.querySelector('#pmReport').scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+      toast('무료 진단 결과로 상담용 리포트를 만들었어요.');
+      return;
+    }
+    if (hit('pmPrint')) { try { window.print(); } catch (e) {} return; }
+    if (hit('pmToApply')) {
+      var el = $('pmTrial'); if (el) { try { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {} }
+      var n = $('pmAppName'); if (n) { try { n.focus({ preventScroll: true }); } catch (e) {} }
+      return;
+    }
+    var cp = t.closest ? t.closest('[data-pm-copy]') : null;
+    if (cp) {
+      copyText(String(cp.getAttribute('data-pm-copy') || '')).then(function (ok) { toast(ok ? '신청 내용을 복사했어요.' : '복사 권한이 없어요. 길게 눌러 복사해 주세요.'); });
+    }
+  }
+  function onProductSubmit(ev) {
+    if (!ev.target || ev.target.id !== 'pmApplyForm') return;
+    ev.preventDefault();
+    var D = AID.PRODUCT_MODE;
+    var name = ($('pmAppName').value || '').replace(/\s+/g, ' ').trim();
+    var region = ($('pmAppRegion').value || '').replace(/\s+/g, ' ').trim();
+    var email = ($('pmAppEmail').value || '').trim();
+    var indKey = $('pmAppIndustry').value || 'general';
+    var consent = $('pmAppConsent').checked;
+    var err = $('pmApplyErr');
+    function fail(msg) { if (err) { err.textContent = msg; err.hidden = false; } toast(msg); return; }
+    if (!name) return fail('업체명을 입력해 주세요.');
+    if (!region) return fail('지역을 입력해 주세요.');
+    if (!email || !PM_EMAIL_RE.test(email)) return fail('연락 이메일을 올바른 형식(name@example.com)으로 입력해 주세요.');
+    if (!consent) return fail('안내 동의에 체크해 주세요. (진단까지만 무료 · 후속 유료 · 강요 없음)');
+    if (err) err.hidden = true;
+    var list = pmApps();
+    var ind = AID.industryOf(indKey);
+    var item = { name: name, industry: indKey, industryLabel: ind.label, region: region, email: email, date: todayStr() };
+    list.push(item);
+    lsSet(K_PM_APPS, JSON.stringify(list));
+    var promptText = '[AI추천대장 무료 시범 진단 신청]\n· 업체명: ' + name + '\n· 업종: ' + ind.label + '\n· 지역: ' + region + '\n· 연락 이메일: ' + email + '\n· 안내 확인: ' + D.trial.consent + '\n· 신청일: ' + item.date + '\n\n신청 순번: ' + list.length + ' / ' + D.trial.total + '곳';
+    var res = $('pmApplyResult');
+    if (res) {
+      res.innerHTML = '<div class="pm-app-result"><p class="pm-app-ok">✅ 신청 내용이 이 브라우저에 저장됐습니다. 아래 [대표님께 신청 보내기]를 누르면 대표님께 전달됩니다.</p>' +
+        '<div class="form-actions"><a class="btn btn-gold" id="pmPromptLink" href="prompt:' + encodeURIComponent(promptText) + '">📨 대표님께 신청 보내기</a>' +
+        '<button class="btn btn-line" type="button" data-pm-copy="' + esc(promptText) + '">📋 신청 내용 복사</button></div>' +
+        '<pre class="pm-prompt-pre" aria-label="신청 내용">' + esc(promptText) + '</pre></div>';
+    }
+    var w = $('pmAppListWrap'); if (w) w.innerHTML = pmApplyListHtml();
+    var c = $('pmTrialCount'); if (c) c.innerHTML = '현재 신청 <b>' + list.length + '</b> / ' + D.trial.total + '곳';
+    ev.target.reset();
+    if (list.length >= D.trial.total) toast('무료 시범 10곳이 모두 찼습니다. 다음 차수는 유료입니다.');
+    else toast('무료 시범 진단 신청을 저장했어요 (' + list.length + ' / ' + D.trial.total + '곳).');
+  }
+
+  /* ============================================================
      이벤트 연결
      ============================================================ */
   function bindEvents() {
@@ -1844,6 +2126,13 @@
       pv.addEventListener('click', onProfileClick);
     }
 
+    /* 진단 상품 모드 */
+    var pdv = $('view-product');
+    if (pdv) {
+      pdv.addEventListener('click', onProductClick);
+      pdv.addEventListener('submit', onProductSubmit);
+    }
+
     /* '폼 연결 예정' 자리 버튼 */
     document.addEventListener('click', function (ev) {
       var b = ev.target.closest ? ev.target.closest('[data-soon]') : null;
@@ -1900,7 +2189,7 @@
     window.AIDDebug = {
       parseAnswer: function (text) { return state.profile ? parseAnswer(text, state.profile) : null; },
       analyze: function () { return state.profile ? analyze(state.profile, state.questions, state.answers) : null; },
-      state: function () { return { view: currentView(), step: state.diagStep, profile: state.profile, questionCount: state.questions.length, report: state.report ? { score: state.report.score, answered: state.report.answered, total: state.report.total } : null, lpBiz: state.lpBiz }; },
+      state: function () { return { view: currentView(), step: state.diagStep, profile: state.profile, questionCount: state.questions.length, report: state.report ? { score: state.report.score, answered: state.report.answered, total: state.report.total } : null, lpBiz: state.lpBiz, pmReport: state.pmReport ? state.pmReport.name : null, pmApps: pmApps().length }; },
       localProfile: function () {
         if (!AID.LOCAL_PROFILE) return null;
         return AID.LOCAL_PROFILE.businesses.map(function (b) { var s = lpStats(b); return { id: b.id, done: s.done, total: s.total, pct: s.pct }; });

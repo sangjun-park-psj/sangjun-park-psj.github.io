@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AI추천대장 — 고객이 AI에게 물을 때, 먼저 추천되게 | 무료 체험판</title>
-<meta name="description" content="AI추천대장: 고객이 AI에게 「○○ 추천해줘」라고 물을 때 우리 가게·회사가 먼저 추천되게 만드는 AI 운영 시스템. 무료 AI 추천 진단(질문 30개 발굴·답변 판독), 콘텐츠 공장(FAQ·비교·JSON-LD·llms.txt), 30일 작전판, 호스팅 대시보드, 지역 프로필 점검(구글 비즈니스 프로필·네이버 플레이스 체크리스트). 무료 체험판.">
+<meta name="description" content="AI추천대장: 고객이 AI에게 「○○ 추천해줘」라고 물을 때 우리 가게·회사가 먼저 추천되게 만드는 AI 운영 시스템. 무료 AI 추천 진단(질문 30개 발굴·답변 판독), 콘텐츠 공장(FAQ·비교·JSON-LD·llms.txt), 30일 작전판, 호스팅 대시보드, 지역 프로필 점검(구글 비즈니스 프로필·네이버 플레이스 체크리스트), 진단 상품 모드(상담용 리포트·견적표·무료 시범 10곳 신청). 무료 체험판.">
 <meta name="theme-color" content="#0E1B33">
 <meta name="application-name" content="AI추천대장">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -47,6 +47,7 @@
       <a class="top-tab" href="#factory" data-nav="factory">🏭 콘텐츠 공장</a>
       <a class="top-tab" href="#plan" data-nav="plan">🗓️ 30일 작전판</a>
       <a class="top-tab" href="#profile" data-nav="profile">📍 지역 프로필 점검</a>
+      <a class="top-tab" href="#product" data-nav="product">🎯 진단 상품 모드</a>
       <a class="top-tab" href="#dashboard" data-nav="dashboard">📊 대시보드</a>
     </nav>
     <button class="top-install" id="topInstall" type="button" aria-label="앱 설치 안내 열기">📲 앱 설치</button>
@@ -424,6 +425,16 @@
     <div id="profileBody"></div>
   </section>
 
+  <!-- ================= PRODUCT (진단 상품 모드) ================= -->
+  <section class="view" id="view-product" aria-label="진단 상품 모드">
+    <div class="page-head">
+      <span class="eyebrow-chip">🎯 유료 상품 · 상담용 리포트 · 견적표</span>
+      <h2 class="page-title">진단 상품 모드</h2>
+      <p class="page-sub">AI 추천 진단을 상담용 한 장 리포트와 견적표로 바꿔 드립니다. 금액은 모두 가안·협의이며, 진단까지만 무료입니다.</p>
+    </div>
+    <div id="productBody"></div>
+  </section>
+
   <!-- ================= DASHBOARD ================= -->
   <section class="view" id="view-dashboard" aria-label="호스팅 대시보드">
     <div class="page-head">
@@ -441,7 +452,7 @@
 </main>
 
 <footer class="foot wrap">
-  <div class="foot-brand">AI추천대장 <span style="font-weight:700;font-size:11px;letter-spacing:.08em;color:var(--gold-dark);">AI RECOMMENDATION GENERAL</span> <span class="foot-ver">v0.2 · 무료 체험판</span></div>
+  <div class="foot-brand">AI추천대장 <span style="font-weight:700;font-size:11px;letter-spacing:.08em;color:var(--gold-dark);">AI RECOMMENDATION GENERAL</span> <span class="foot-ver">v0.3 · 무료 체험판</span></div>
   <div>질문 발굴 → AI 추천 판독 → 콘텐츠 공장 → 30일 작전판 → 호스팅 대시보드</div>
   <div>무료 체험판입니다. 실제 자동 측정은 아직 없고, 붙여넣은 답변을 규칙 기반으로 판독합니다. 특정 AI 플랫폼과 제휴 관계가 없고, AI 추천 노출을 보장하지 않습니다.</div>
   <div>화면의 점수·추이·발행 수는 시연용 데모 데이터입니다. 입력 내용은 이 브라우저에만 저장됩니다.</div>
@@ -453,6 +464,7 @@
   <a class="bottom-item" href="#factory" data-nav="factory"><span class="bi-ic">🏭</span>콘텐츠 공장</a>
   <a class="bottom-item" href="#plan" data-nav="plan"><span class="bi-ic">🗓️</span>작전판</a>
   <a class="bottom-item" href="#profile" data-nav="profile"><span class="bi-ic">📍</span>지역 프로필</a>
+  <a class="bottom-item" href="#product" data-nav="product"><span class="bi-ic">🎯</span>진단 상품</a>
   <a class="bottom-item" href="#dashboard" data-nav="dashboard"><span class="bi-ic">📊</span>대시보드</a>
 </nav>
 

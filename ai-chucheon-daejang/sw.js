@@ -1,6 +1,6 @@
-/* AI추천대장 — 서비스워커 (캐시 prefix: ai-chucheon-daejang- · 버전 ai-chucheon-daejang-v2) */
+/* AI추천대장 — 서비스워커 (캐시 prefix: ai-chucheon-daejang- · 버전 ai-chucheon-daejang-v3) */
 const CACHE_PREFIX = "ai-chucheon-daejang-";
-const CACHE = "ai-chucheon-daejang-v2";
+const CACHE = "ai-chucheon-daejang-v3";
 const SHELL = "./index.html";
 const ASSETS = [
   "./",
