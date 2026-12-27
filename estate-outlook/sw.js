@@ -1,7 +1,7 @@
 /* 부동산 가격 레이더 v2.0 (구 부동산 시세 예보 · 올인원 부동산 빅데이터 분석) — 오프라인 셸 캐시 서비스워커 */
 'use strict';
 
-var CACHE_NAME = 'estate-outlook-v2.0.1';
+var CACHE_NAME = 'estate-outlook-v2.0.2';
 var CACHE_PREFIX = 'estate-outlook-'; /* 자기 prefix 캐시만 삭제 — 다른 앱 캐시 보호 */
 var LEGACY_PREFIX = 'siseforecast-shell-'; /* 구 앱 캐시 정리 */
 var SHELL_FILES = [
@@ -47,6 +47,8 @@ self.addEventListener('fetch', function (event) {
   var url;
   try { url = new URL(req.url); } catch (e) { return; }
   if (url.origin !== self.location.origin) return;
+  /* 사용법 10강 영상(대용량 MP4)은 서비스워커 캐시에 넣지 않음 — 브라우저 HTTP 캐시(Range 요청)에 맡김 */
+  if (/\.(mp4|webm|mov|m4v)$/i.test(url.pathname)) return;
 
   event.respondWith(
     fetch(req)

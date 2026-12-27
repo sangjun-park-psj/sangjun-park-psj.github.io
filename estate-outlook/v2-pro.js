@@ -48,26 +48,46 @@
 
   /* 사용법 10강 — 영상이 유튜브에 올라오면 youtubeId 값만 넣으면 이 탭에서 바로 재생됩니다. */
   var GUIDE_LECTURES = [
-    { no: 1, title: '3분 만에 끝내는 부동산 가격 레이더 첫걸음', duration: '약 3분', youtubeId: null, tab: 'dashboard', tabLabel: '기본 전망(v1.1)',
-      desc: '전체 화면 구성, 최상단 지역 검색(읍·면·동 포함)·경매 사건번호 입력, 첫 화면 통합 예측 그래프와 근거 보드를 3분에 정리합니다.' },
-    { no: 2, title: '10대 핵심 변수로 12·24개월 시세 전망 읽기', duration: '약 3분', youtubeId: null, tab: 'sim', tabLabel: '10대 변수 시뮬레이터',
-      desc: '금리·대출규제·입주물량·전세가율·인구이동·심리까지 10대 변수의 압력값과 중요도를 움직여 3시나리오 밴드·확률을 읽는 방법입니다.' },
-    { no: 3, title: '스트레스 테스트(What-If)로 금리·공급 충격 보기', duration: '약 3분', youtubeId: null, tab: 'sim', tabLabel: '10대 변수 시뮬레이터',
-      desc: '금리 ±1%p, 공급 폭증, 대출규제 강화 등 5가지 충격 시나리오를 원클릭으로 적용해 기본 전망과 비교합니다.' },
-    { no: 4, title: '경매 낙찰가 1·3·5·10년 장기 수익 시뮬레이터', duration: '약 3분', youtubeId: null, tab: 'longterm', tabLabel: '장기 시세 시뮬레이터',
-      desc: '현재 시세와 내 낙찰가(매입가)·부대비용·대출 가정을 넣어 할인율·안전 마진과 1·3·5·10년 기대 차익·수익률을 확인합니다.' },
-    { no: 5, title: '시장강도·공급률·전출입 한눈에 읽기', duration: '약 3분', youtubeId: null, tab: 'market', tabLabel: '📊 시장강도·공급',
-      desc: '매매·전세 시장강도 SVG 게이지, 수요 대비 입주물량 공급률(과잉/적정/부족), 12개월 인구·세대 전출입 추이와 직접 수정 방법입니다.' },
-    { no: 6, title: '매물 증감·지수 변동·갭투자·학군 체크', duration: '약 3분', youtubeId: null, tab: 'listing', tabLabel: '📈 매물·지수·갭',
-      desc: '매물 증감률 6개월 추이와 매물 잠김/출회 판독, KB 매매·전세 지수 변동 비교, 갭투자 계산기, 계약일 거래량, 학군·역세권 체크리스트를 다룹니다.' },
-    { no: 7, title: '5분위 가격 지도·신고가 판정·단지 비교', duration: '약 3분', youtubeId: null, tab: 'heat', tabLabel: '🗺️ 5분위·단지비교',
-      desc: '전국 17개 시·도 5분위 가격 히트맵(매매가/전세가/전세가율)과 실거래 신고가/급락 판정 계산기, 단지 나란히 비교표 활용법입니다.' },
-    { no: 8, title: 'AI 투자점수·거시지표·5대 입지 점수', duration: '약 3분', youtubeId: null, tab: 'aiscore', tabLabel: '🤖 AI점수·거시',
-      desc: '5대 입지 점수(학군·직장·교통·환경·학령인구)와 거시지표 슬라이더를 조정해 AI 종합 투자점수(100점·S/A/B/C/D 등급)가 어떻게 바뀌는지 봅니다.' },
-    { no: 9, title: 'CSV 업로드 & 비아파트 땅값·상속세 계산', duration: '약 3분', youtubeId: null, tab: 'data', tabLabel: '데이터 · 도구',
-      desc: '실거래가·R-ONE·KOSIS·ECOS CSV/JSON을 브라우저 안에서 불러와 차트를 실측값으로 덮어쓰고, 비아파트 땅값·건물값 분리 추정과 상속·증여 모의 계산을 씁니다.' },
-    { no: 10, title: '고객 브리핑 A4 리포트 출력·백업·실전 활용법', duration: '약 3분', youtubeId: null, tab: 'data', tabLabel: '데이터 · 도구',
-      desc: '고객 상담 현장용 A4 브리핑 리포트 인쇄·PDF 저장, HTML/TXT/CSV/JSON 백업·복원, 상담 활용 순서를 정리합니다.' }
+    { no: 1, title: '3분 만에 끝내는 부동산 가격 레이더 첫걸음', subtitle: '지역+읍·면·동 검색 · 통합 예측 그래프 · 근거 보드', duration: '약 2분 37초', video: 'videos/ep01.mp4', poster: 'videos/poster_ep01.jpg', sizeMB: 5.2, fileNote: '1280×720 MP4 · 5.2MB · 앱 내장', yt: 'https://youtu.be/h5c4WaJmAMk', tab: 'dashboard', tabLabel: '기본 전망(v1.1)',
+      desc: '첫 화면에서 지역(읍·면·동까지)을 검색하고, 통합 예측 그래프와 근거 보드를 읽는 3분 첫걸음.',
+      points: ['전국 17개 시·도 · 252개 시·군·구 + 읍·면·동 직접 입력 검색(예: 경상북도 포항시 북구 흥해읍)', '통합 예측 그래프 — 12·24개월 3시나리오 밴드와 3·5·10년 토글', '예측 근거 종합 보드 — 상승 vs 하락 압력, 핵심 지표 요약 칩으로 세부 탭 이동'],
+      chapters: ['0:00 오프닝', '0:26 지역 + 읍·면·동 검색', '1:01 통합 예측 그래프', '1:32 예측 근거 종합 보드', '2:06 정직한 고지 · 정리'] },
+    { no: 2, title: '경매 사건번호 입력 & 물건 유형별 그래프 변형 + 특별 찬스 개발호재 보드', subtitle: '2025타경1234 입력 · 5가지 물건 유형 · 특별 찬스 근거 보드', duration: '약 2분 33초', video: 'videos/ep02.mp4', poster: 'videos/poster_ep02.jpg', sizeMB: 5.2, fileNote: '1280×720 MP4 · 5.2MB · 앱 내장', tab: 'dashboard', tabLabel: '기본 전망(v1.1)',
+      desc: '2025타경1234 형식의 사건번호를 넣고 물건 유형을 고르면 예측 그래프가 유형 전용 가중치로 바뀌고, 특별 찬스 개발호재 보드로 상방 모멘텀을 조정.',
+      points: ['사건번호(예: 2025타경1234) 자동 파싱 — 연도·사건구분·번호', '물건 유형 5종(아파트·빌라·토지·상가·공장창고) 전용 가중치로 그래프 즉시 변형', '⭐ 특별 찬스 개발호재 보드 — 국토종합계획·도시계획·재개발·산업단지·토지보상'],
+      chapters: ['0:00 오프닝', '0:16 사건번호 입력', '0:47 물건 유형별 그래프 변형', '1:22 정직한 한계 고지 (사건번호 원문 조회)', '1:53 특별 찬스 개발호재 보드 · 정리'] },
+    { no: 3, title: '10대 핵심 변수로 12·24개월 시세 전망 읽기', subtitle: '압력값·중요도 슬라이더 · 실시간 전망 요약 · 사이클·3곳 비교', duration: '약 2분 34초', video: 'videos/ep03.mp4', poster: 'videos/poster_ep03.jpg', sizeMB: 5.3, fileNote: '1280×720 MP4 · 5.3MB · 앱 내장', tab: 'sim', tabLabel: '10대 변수 시뮬레이터',
+      desc: '10대 핵심 변수의 압력값과 중요도를 움직여 12·24개월 3시나리오 전망을 읽고, 사이클·3곳 비교로 넓혀 보기.',
+      points: ['10대 변수 압력값(−100~+100)·중요도(0~10) 슬라이더', '움직이면 지수·확률·밴드가 실시간으로 다시 계산', '사이클 · 3곳 비교 탭과 산식 투명 공개'],
+      chapters: ['0:00 오프닝', '0:13 10대 변수 슬라이더', '0:47 슬라이더 조정 → 즉시 재계산', '1:29 전망 읽는 법 · 사이클 · 3곳 비교', '2:06 산식 투명 공개 · 정리'] },
+    { no: 4, title: '스트레스 테스트(What-If)로 금리·공급 충격 보기', subtitle: '5개 원클릭 시나리오 · 기본 전망 vs 충격 비교 차트', duration: '약 2분 35초', video: 'videos/ep04.mp4', poster: 'videos/poster_ep04.jpg', sizeMB: 5.3, fileNote: '1280×720 MP4 · 5.3MB · 앱 내장', tab: 'sim', tabLabel: '10대 변수 시뮬레이터',
+      desc: '금리 ±1%p, 공급 폭증 +40%, 개발 호재, 대출규제 강화 5개 시나리오를 눌러 기본 전망과 충격 결과를 비교.',
+      points: ['원클릭 5종 — 금리↓ / 금리↑ / 공급+40% / 개발 호재 / 대출규제 강화', '기본 전망 vs 충격 시나리오를 겹친 비교 차트', '우리 지역이 어떤 충격에 민감한지 시나리오별 민감도 비교'],
+      chapters: ['0:00 오프닝', '0:23 5개 원클릭 시나리오', '0:56 금리 급등 시나리오 적용', '1:25 시나리오별 민감도 비교', '1:57 고지 · 정리'] },
+    { no: 5, title: '경매 낙찰가 1·3·5·10년 장기 수익 시뮬레이터', subtitle: '낙찰가·부대비용·대출 가정 · 할인율·안전마진 · 3시나리오 장기 팬차트', duration: '약 2분 40초', video: 'videos/ep05.mp4', poster: 'videos/poster_ep05.jpg', sizeMB: 5.3, fileNote: '1280×720 MP4 · 5.3MB · 앱 내장', tab: 'longterm', tabLabel: '장기 시세 시뮬레이터',
+      desc: '현재 시세·낙찰가·부대비용·대출 가정·인구 유출입·정책 시나리오를 넣어 1·3·5·10년 기대 시세와 수익률을 확인.',
+      points: ['현재 시세 · 내 낙찰가(매입가) · 부대비용 · 대출 가정 입력', '인구 유출입 슬라이더(−2.0~+2.0%) + 정책 시나리오 4종', '할인율·안전마진 → 1·3·5·10년 3시나리오 예상 시세와 수익률 표'],
+      chapters: ['0:00 오프닝', '0:29 입력 ① 현재 시세·낙찰가·부대비용·대출', '0:59 입력 ② 인구 유출입·정책 시나리오', '1:36 결과 ① 할인율·안전마진·3시나리오 표', '2:14 고지 · 정리'] },
+    { no: 6, title: '시장강도·공급률·전출입 한눈에 읽기', subtitle: '📊 시장강도·공급 탭 — 매매·전세 강도 게이지 · 3개년 공급률 · 인구·세대 순이동', duration: '약 2분 44초', video: 'videos/ep06.mp4', poster: 'videos/poster_ep06.jpg', sizeMB: 5.2, fileNote: '1280×720 MP4 · 5.2MB · 앱 내장', tab: 'market', tabLabel: '📊 시장강도·공급',
+      desc: '매매·전세 시장강도 게이지, 3개년 적정 수요 대비 입주 예정 물량(공급률), 인구·세대 전출입 순이동을 읽고 직접 수정.',
+      points: ['매매·전세 시장강도(−100~+100) 게이지', '3개년(2026~2028) 적정 수요 대비 입주물량 공급률(%) 배지', '인구·세대 전출입 직접 수정 → 브라우저 저장 → 첫 화면 통합 그래프 즉시 연동'],
+      chapters: ['0:00 오프닝', '0:35 매매·전세 시장강도 계기판', '1:07 수요 대비 입주물량(공급률)', '1:39 인구·세대 전출입 + 직접 수정 → 첫 화면 연동', '2:17 고지 · 정리'] },
+    { no: 7, title: '매물 증감·지수 변동·갭투자·학군 체크', subtitle: '📈 매물·지수·갭 탭 — 매물 증감률 · KB 매매/전세 지수 · 갭투자 계산기 · 학군·역세권 체크리스트', duration: '약 2분 35초', video: 'videos/ep07.mp4', poster: 'videos/poster_ep07.jpg', sizeMB: 5.2, fileNote: '1280×720 MP4 · 5.2MB · 앱 내장', tab: 'listing', tabLabel: '📈 매물·지수·갭',
+      desc: '매매·전세 매물 증감률과 6개월 추이, KB 매매/전세 지수 변동 비교, 갭 금액·비율 계산기, 계약일 거래량, 학군·역세권 체크리스트.',
+      points: ['매물 증감률과 최근 6개월 추이 — 잠김/출회 판독 배지', 'KB 매매지수 vs 전세지수 변동률 비교', '갭투자 계산기 · 계약일 거래량 · 학군·역세권 체크리스트(기기 저장)'],
+      chapters: ['0:00 오프닝', '0:27 매물 증감률 + 6개월 추이', '0:58 KB 매매/전세 지수 변동 비교', '1:27 갭투자 계산기 · 계약일 거래량 · 학군·역세권 체크', '2:01 고지 · 정리'] },
+    { no: 8, title: '5분위 가격 지도·신고가 판정·단지 비교', subtitle: '🗺️ 5분위·단지비교 탭 — 17개 시·도 5분위 히트맵 · 신고가/급락 판정 · 단지 비교표', duration: '약 2분 33초', video: 'videos/ep08.mp4', poster: 'videos/poster_ep08.jpg', sizeMB: 5.2, fileNote: '1280×720 MP4 · 5.2MB · 앱 내장', tab: 'heat', tabLabel: '🗺️ 5분위·단지비교',
+      desc: '17개 시·도 5분위 가격 히트맵(매매가/전세가/전세가율), 최고가 대비 변동률 신고가·급락 판정, 관심 단지 나란히 비교표.',
+      points: ['17개 시·도 5분위 가격 히트맵 — 매매가/전세가/전세가율 전환', '실거래 신고가 / 급락 판정 카드 — 최고가 대비 변동률 즉시 판정', '단지 나란히 비교표 — 추가·수정·삭제와 A4 인쇄 대응'],
+      chapters: ['0:00 오프닝', '0:23 17개 시·도 5분위 히트맵', '1:00 실거래 신고가/급락 판정 카드', '1:35 단지 나란히 비교표', '2:05 고지 · 정리'] },
+    { no: 9, title: 'AI 투자점수·거시지표·5대 입지 점수', subtitle: '🤖 AI점수·거시 탭 — AI 종합 투자점수(100점) · 거시지표 대시보드 · 5대 입지 점수', duration: '약 2분 39초', video: 'videos/ep09.mp4', poster: 'videos/poster_ep09.jpg', sizeMB: 5.3, fileNote: '1280×720 MP4 · 5.3MB · 앱 내장', tab: 'aiscore', tabLabel: '🤖 AI점수·거시',
+      desc: '100점 만점 AI 종합 투자점수(S~D 등급), 기준금리·M2·소비자심리·매수우위 거시지표 조정, 학군·직장·교통·환경·학령인구 5대 입지 점수 직접 평가.',
+      points: ['AI 종합 투자점수 100점 만점 · S/A/B/C/D 등급', '기준금리·M2 증가율·소비자심리지수·매수우위지수 거시지표 조정', '5대 입지 점수(학군·직장·교통·환경·학령인구) 직접 평가·저장'],
+      chapters: ['0:00 오프닝', '0:27 AI 종합 투자점수 도넛 게이지', '1:05 거시지표 대시보드 조정', '1:42 5대 입지 점수 카드', '2:13 고지 · 정리'] },
+    { no: 10, title: 'CSV 업로드·비아파트 땅값/상속세 계산 & 고객 브리핑 A4 리포트 출력법', subtitle: '데이터·도구 CSV 분석기 · 비아파트 분리 추정·상속·증여 모의 계산 · A4 고객 브리핑 리포트', duration: '약 2분 46초', video: 'videos/ep10.mp4', poster: 'videos/poster_ep10.jpg', sizeMB: 5.3, fileNote: '1280×720 MP4 · 5.3MB · 앱 내장', appTab: 'nonapt', appTabLabel: '비아파트 분리 추정', tab: 'data', tabLabel: '데이터 · 도구',
+      desc: 'R-ONE·실거래가·ECOS·KOSIS CSV/JSON을 브라우저에서 불러 분석, 비아파트 땅값·건물값 분리 추정과 상속·증여 모의 계산, A4 고객 브리핑 리포트 출력·백업.',
+      points: ['CSV/JSON 로컬 분석기 — 추세·3기간 이동평균·변동률, 변수 덮어쓰기(외부 전송 0건)', '비아파트 땅값·건물값 분리 추정 + 상속·증여 모의 계산', 'A4 고객 브리핑 리포트 인쇄·PDF + HTML/TXT/CSV/JSON 백업·복원'],
+      chapters: ['0:00 오프닝', '0:28 CSV/JSON 로컬 분석기', '1:05 비아파트 땅값·건물값 분리 추정 + 상속·증여 모의 계산', '1:44 A4 고객 브리핑 리포트 · 백업/복원', '2:16 고지 · 시리즈 마무리'] }
   ];
 
   var CHANCES = [
@@ -1628,25 +1648,61 @@
      ============================================================ */
   function buildGuideModule() {
     var root = $('v2GuideRoot'); if (!root) return;
+    var withVideo = GUIDE_LECTURES.filter(function (L) { return !!L.video; }).length;
     var cards = GUIDE_LECTURES.map(function (L) {
-      var has = !!L.youtubeId;
-      var video = has
-        ? '<iframe class="v2-video-frame" src="https://www.youtube-nocookie.com/embed/' + encodeURIComponent(L.youtubeId) + '?rel=0" title="' + esc(L.title) + '" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>'
-        : '<div class="v2-video-slot" role="img" aria-label="영상 제작 중 곧 공개됩니다"><span class="v2-play">▶</span><b>영상 제작 중 · 곧 공개됩니다</b><small>실제 라이브 화면을 캡처해 3분 내외로 제작 · 유튜브 업로드 후 이 탭에서 바로 재생</small></div>';
-      return '<article class="v2-lec-card">' +
+      var has = !!L.video;
+      var player = has
+        ? '<video class="v2-video-el" controls playsinline preload="metadata" poster="' + esc(L.poster || '') + '" aria-label="' + esc(L.title) + ' 사용법 영상 (자체 호스팅 MP4)"><source src="' + esc(L.video) + '" type="video/mp4">브라우저가 동영상 재생을 지원하지 않습니다. <a href="' + esc(L.video) + '">영상 파일 열기</a></video>'
+        : '<div class="v2-video-slot" role="img" aria-label="영상 제작 중 곧 공개됩니다"><span class="v2-play">▶</span><b>영상 제작 중 · 곧 공개됩니다</b><small>실제 라이브 화면을 캡처해 3분 내외로 제작</small></div>';
+      var chap = (L.chapters || []).map(function (c) {
+        var m = String(c).match(/^(\d+):(\d+)\s*(.*)$/);
+        var sec = m ? (Number(m[1]) * 60 + Number(m[2])) : 0;
+        var label = m ? m[3] : String(c);
+        var tm = m ? (m[1] + ':' + (m[2].length < 2 ? '0' + m[2] : m[2])) : '';
+        return '<button type="button" class="v2-chap-btn" data-lec-chapter="' + sec + '" title="이 장면으로 건너뛰기"><b>' + esc(tm) + '</b><span>' + esc(label) + '</span></button>';
+      }).join('');
+      var pts = (L.points || []).map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('');
+      return '<article class="v2-lec-card" id="v2Lec' + L.no + '">' +
         '<div class="v2-lec-head"><span class="v2-lec-no">' + (L.no < 10 ? '0' : '') + L.no + '</span><div><h4 class="v2-lec-title">' + esc(L.title) + '</h4>' +
-          '<div class="v2-lec-meta"><span class="badge ind">' + esc(L.duration) + '</span>' + (has ? '<span class="badge em">영상 공개</span>' : '<span class="badge amber">영상 제작 중 · 곧 공개됩니다</span>') + '<span class="badge violet">' + esc(L.tabLabel) + '</span></div></div></div>' +
+          '<div class="v2-lec-meta"><span class="badge ind">' + esc(L.duration) + '</span>' + (has ? '<span class="badge em">▶ 앱에서 바로 재생</span>' : '<span class="badge amber">영상 제작 중 · 곧 공개됩니다</span>') + '<span class="badge violet">' + esc(L.tabLabel) + '</span>' + (L.yt ? '<a class="badge ind v2-yt-link" href="' + esc(L.yt) + '" target="_blank" rel="noopener">유튜브 1강 공개본 ↗</a>' : '') + '</div></div></div>' +
         '<p class="v2-lec-desc">' + esc(L.desc) + '</p>' +
-        video +
-        '<div class="v2-lec-foot"><button type="button" class="btn small primary" data-goto-tab="' + L.tab + '">' + esc(L.tabLabel) + ' 바로가기 →</button>' + (has ? '' : '<span class="fine">youtubeId: null — 영상 ID 입력 시 자동 재생</span>') + '</div>' +
+        player +
+        (pts ? '<div class="v2-lec-points"><b>핵심 포인트</b><ul>' + pts + '</ul></div>' : '') +
+        (chap ? '<div class="v2-lec-chap" aria-label="챕터 — 누르면 해당 장면으로 이동">' + chap + '</div>' : '') +
+        '<div class="v2-lec-foot"><button type="button" class="btn small primary" data-goto-tab="' + L.tab + '">' + esc(L.tabLabel) + ' 바로가기 →</button>' + (L.appTab ? '<button type="button" class="btn small ghost" data-goto-tab="' + L.appTab + '">' + esc(L.appTabLabel) + ' 바로가기 →</button>' : '') + (has ? '<span class="fine">' + esc(L.fileNote || ('자체 호스팅 MP4 · ' + L.duration)) + '</span>' : '<span class="fine">영상 준비 중</span>') + '</div>' +
       '</article>';
     }).join('');
     root.innerHTML = '<div class="v2-mod">' +
-      '<div class="v2-guide-hero"><h3>🎬 부동산 가격 레이더 사용법 10강 <span class="badge amber">영상 제작 중 · 곧 공개됩니다</span></h3>' +
-      '<p>실제 라이브 화면을 캡처해 만든 <b>3분 내외 사용법 영상 10편</b>을 순차 공개합니다. 지금은 커리큘럼 카드와 <b>해당 기능 바로가기</b> 버튼이 열려 있으며, 유튜브에 영상이 올라오면 이 탭에서 <b>바로 재생</b>됩니다.</p></div>' +
+      '<div class="v2-guide-hero"><h3>🎬 부동산 가격 레이더 사용법 10강 <span class="badge em">영상 ' + withVideo + '편 공개 · 앱에서 바로 재생</span></h3>' +
+      '<p>실제 라이브 화면을 캡처해 만든 <b>3분 내외 사용법 영상 10편</b>입니다. 영상은 앱에 직접 내장된 MP4로 이 탭에서 <b>바로 재생</b>되고, 재생목록 카드나 각 카드의 <b>챕터</b>를 누르면 해당 장면으로 건너뜁니다. 각 카드의 <b>바로가기</b> 버튼으로 실제 기능을 바로 써 볼 수 있습니다.</p>' +
+      '<div class="v2-playlist-card"><b>▶ 재생목록 「부동산 가격 레이더 사용법 10강」</b><div class="v2-playlist-list">' + GUIDE_LECTURES.map(function (L) { return '<button type="button" class="v2-pl-item" data-lec-jump="' + L.no + '"><em>' + (L.no < 10 ? '0' : '') + L.no + '</em><span>' + esc(L.title) + '</span><small>' + esc(L.duration) + '</small></button>'; }).join('') + '</div></div></div>' +
       '<div class="v2-lecture-grid">' + cards + '</div>' +
-      '<div class="v2-card" style="margin-top:14px"><p class="v2-fine">※ 각 강의 카드는 <code>youtubeId</code> 데이터 필드로 분리되어 있습니다(현재 모두 null). 영상 ID만 넣으면 임베드 플레이어가 자동으로 나타납니다. 영상 제작·업로드 전까지는 각 카드의 [해당 기능 바로가기] 버튼으로 실제 기능을 먼저 사용해 보세요.</p></div>' +
+      '<div class="v2-card" style="margin-top:14px"><p class="v2-fine">※ 각 강의 영상은 1280×720 H.264 MP4(편당 약 5MB)로 앱에 직접 내장되어 있으며, 오프라인 캐시(서비스워커 프리캐시)에는 큰 영상 파일을 넣지 않습니다. 내레이션은 AI 합성 음성(박쌤 톤)이며, 모든 초기 수치는 예시·추정 참고 프로파일(실측 아님)입니다.</p></div>' +
     '</div>';
+
+    var all = root.querySelectorAll('video.v2-video-el');
+    Array.prototype.forEach.call(all, function (v) {
+      v.addEventListener('play', function () {
+        Array.prototype.forEach.call(all, function (o) { if (o !== v && !o.paused) o.pause(); });
+      });
+    });
+    Array.prototype.forEach.call(root.querySelectorAll('.v2-lec-card'), function (card) {
+      var v = card.querySelector('video.v2-video-el');
+      Array.prototype.forEach.call(card.querySelectorAll('.v2-chap-btn'), function (b) {
+        b.addEventListener('click', function () {
+          var sec = Number(b.getAttribute('data-lec-chapter')) || 0;
+          if (!v) return;
+          try { v.currentTime = sec; } catch (e) {}
+          var pr = v.play(); if (pr && pr.catch) pr.catch(function () {});
+        });
+      });
+    });
+    Array.prototype.forEach.call(root.querySelectorAll('.v2-pl-item'), function (b) {
+      b.addEventListener('click', function () {
+        var card = document.getElementById('v2Lec' + b.getAttribute('data-lec-jump'));
+        if (card) card.scrollIntoView({ block: 'start', behavior: 'smooth' });
+      });
+    });
   }
 
   /* ============================================================
