@@ -530,6 +530,9 @@ footer a{color:var(--sea)}
   var btns = document.querySelectorAll('.lb');
   for (var i = 0; i < btns.length; i++) btns[i].addEventListener('click', function () { apply(this.getAttribute('data-setlang'), true); });
   apply(pick(), false);
+  document.addEventListener('DOMContentLoaded', function () {
+    setTimeout(function () { var f = document.getElementById('pwi-fab'); if (f) f.textContent = '📲 앱 설치 · Install'; }, 80);
+  });
 })();
 </script>
 
