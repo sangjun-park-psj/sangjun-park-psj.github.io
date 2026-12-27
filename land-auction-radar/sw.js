@@ -1,6 +1,6 @@
 /* 국토선점 경매레이더 v2 — 서비스워커 (캐시 prefix: land-auction-radar- · 버전 v7: 🎬 박쌤 강의 2~10강 PRO 잠금 · 앱 내장 MP4) */
 const CACHE_PREFIX = "land-auction-radar-";
-const CACHE = "land-auction-radar-v7";
+const CACHE = "land-auction-radar-v8";
 const SHELL = "./index.html";
 const ASSETS = [
   "./",

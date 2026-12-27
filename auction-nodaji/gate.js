@@ -38,11 +38,27 @@
     }).catch(function () { return null; });
   }
 
+  /* 🔑 앱부티크 대표자 마스터 1회 인증 공유 키 — 검증된 SHA-256 해시만 담긴다(평문 코드 없음).
+   *    psj_owner_master_v1={verified:true, hashes:{shared:...}} 의 shared 해시가 이 묶음의 owner 해시와 같으면 대표자로 즉시 열림. */
+  var MASTER_KEY = 'psj_owner_master_v1';
+  function masterRole() {
+    try {
+      var raw = localStorage.getItem(MASTER_KEY);
+      if (!raw) return null;
+      var o = JSON.parse(raw);
+      if (!o || o.verified !== true) return null;
+      if (o.hashes && o.hashes.shared === HASHES.owner) return 'owner';
+      if (!o.hashes && o.hash === HASHES.owner) return 'owner';
+      return null;
+    } catch (e) { return null; }
+  }
+
   function restore() {
     var raw = null;
     try { raw = localStorage.getItem(LS_KEY); } catch (e) { raw = null; }
     var role = null;
     try { if (raw) { var o = JSON.parse(raw); if (o && HASHES[o.role]) role = o.role; } } catch (e) { role = null; }
+    if (!role) role = masterRole();
     state.role = role; state.ready = true;
     return Promise.resolve(role);
   }
@@ -66,6 +82,7 @@
   function lock() {
     state.role = null;
     try { localStorage.removeItem(LS_KEY); } catch (e) {}
+    try { localStorage.removeItem(MASTER_KEY); } catch (e) {}
     emit();
   }
 

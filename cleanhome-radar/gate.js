@@ -16,6 +16,8 @@
   var enc = new TextEncoder();
   var curRole = null;
   var curHash = null;
+  /* 🔑 앱부티크 대표자 마스터 1회 인증 공유 키 — 검증된 SHA-256 해시만 담긴다(평문 코드 없음) */
+  var MASTER_KEY = 'psj_owner_master_v1';
 
   function norm(code) { return String(code || '').trim().toUpperCase().replace(/\s+/g, ''); }
   function subtleOK() { return !!(window.crypto && window.crypto.subtle && window.isSecureContext !== false); }
@@ -37,13 +39,26 @@
   (function loadStored() {
     try {
       var raw = localStorage.getItem(LS_KEY);
-      if (!raw) return;
-      var o = JSON.parse(raw);
-      if (!o || !o.h || !o.role) return;
-      var e = entryByHash(o.h);
-      if (!e || e.role !== o.role) return;
-      curRole = e.role; curHash = e.hash;
+      if (raw) {
+        var o = JSON.parse(raw);
+        if (o && o.h && o.role) {
+          var e = entryByHash(o.h);
+          if (e && e.role === o.role) { curRole = e.role; curHash = e.hash; return; }
+        }
+      }
     } catch (err) { /* 무시 */ }
+    /* 🔑 앱부티크 대표자 마스터 1회 인증 공유 키 — 이 앱의 owner 해시와 맞으면 대표자로 자동 열림 */
+    try {
+      var mraw = localStorage.getItem(MASTER_KEY);
+      if (!mraw) return;
+      var m = JSON.parse(mraw);
+      if (!m || m.verified !== true) return;
+      var oh = '';
+      for (var i = 0; i < ENTRIES.length; i++) if (ENTRIES[i].role === 'owner') oh = ENTRIES[i].hash;
+      if (!oh) return;
+      var ok = (m.hashes && m.hashes.clean === oh) || (!m.hashes && m.hash === oh);
+      if (ok) { curRole = 'owner'; curHash = oh; }
+    } catch (err2) { /* 무시 */ }
   })();
 
   /* 코드 검증 → 해제 상태 저장 */
@@ -65,6 +80,7 @@
 
   function clear() {
     try { localStorage.removeItem(LS_KEY); } catch (e) {}
+    try { localStorage.removeItem(MASTER_KEY); } catch (e) {}
     curRole = null; curHash = null;
     notify(); updateUI();
   }

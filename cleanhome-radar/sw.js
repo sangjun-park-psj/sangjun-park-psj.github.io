@@ -1,6 +1,6 @@
-/* 위장임차인 판별기 — 서비스워커 (캐시 prefix: cleanhome-radar- · 버전 cleanhome-radar-v5: 🎬 박쌤 강의 2~10강 PRO 잠금 게이트 gate.js · 🎬 박쌤 강의 탭 · 앱 내장 MP4) */
+/* 위장임차인 판별기 — 서비스워커 (캐시 prefix: cleanhome-radar- · 버전 cleanhome-radar-v6: 🎬 박쌤 강의 2~10강 PRO 잠금 게이트 gate.js · 🎬 박쌤 강의 탭 · 앱 내장 MP4) */
 const CACHE_PREFIX = "cleanhome-radar-";
-const CACHE = "cleanhome-radar-v5";
+const CACHE = "cleanhome-radar-v6";
 const SHELL = "./index.html";
 const ASSETS = [
   "./", "./index.html", "./styles.css", "./lectures.css", "./data.js", "./analyzer.js", "./gate.js", "./app.js", "./lectures.js",

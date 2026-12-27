@@ -9,6 +9,8 @@
   var enc = new TextEncoder();
   var dec = new TextDecoder();
   var curRole = null;
+  /* 🔑 앱부티크 대표자 마스터 1회 인증 공유 키 — 검증된 SHA-256 해시와 파생 AES 키(평문 코드 없음) */
+  var MASTER_KEY = 'psj_owner_master_v1';
 
   function notify() {
     try { document.dispatchEvent(new CustomEvent('psj-gate-change', { detail: { app: 'redev', role: curRole } })); } catch (e) {}
@@ -90,32 +92,61 @@
     });
   }
 
+  /* 🔑 앱부티크 대표자 마스터 1회 인증 공유 키로 복원 — 저장된 파생 AES 키로 owner 암호문을 풀어 본다 */
+  function ownerEntryOf(g) {
+    for (var i = 0; i < g.entries.length; i++) if (g.entries[i].role === 'owner') return g.entries[i];
+    return null;
+  }
+  function masterRawKey(g) {
+    try {
+      var raw = localStorage.getItem(MASTER_KEY);
+      if (!raw) return null;
+      var o = JSON.parse(raw);
+      if (!o || o.verified !== true) return null;
+      var oe = ownerEntryOf(g);
+      if (!oe) return null;
+      var ok = (o.hashes && o.hashes.redev === oe.hash) || (!o.hashes && o.hash === oe.hash);
+      if (!ok) return null;
+      return (o.keys && o.keys.redev) || null;
+    } catch (e) { return null; }
+  }
+  function restoreFromMaster(g) {
+    var k64 = masterRawKey(g);
+    if (!k64) return Promise.resolve(null);
+    var oe = ownerEntryOf(g);
+    return crypto.subtle.importKey('raw', b64ToBytes(k64), { name: 'AES-GCM', length: 256 }, false, ['decrypt'])
+      .then(function (key) { return decryptBlob(key, oe.blob); })
+      .then(function (pl) { curRole = 'owner'; notify(); return { role: 'owner', payload: pl, master: true }; })
+      .catch(function () { return null; });
+  }
+
   function restore() {
     if (!subtleOK()) return Promise.resolve(null);
     var g = gate();
     if (!g) return Promise.resolve(null);
     var raw;
     try { raw = localStorage.getItem(LS_KEY); } catch (e) { raw = null; }
-    if (!raw) return Promise.resolve(null);
+    if (!raw) return restoreFromMaster(g);
     try {
       var o = JSON.parse(raw);
       var entry = null;
       for (var i = 0; i < g.entries.length; i++) {
         if (g.entries[i].role === o.role) { entry = g.entries[i]; break; }
       }
-      if (!entry || !o.key) return Promise.resolve(null);
+      if (!entry || !o.key) return restoreFromMaster(g);
       return crypto.subtle.importKey('raw', b64ToBytes(o.key), { name: 'AES-GCM', length: 256 }, false, ['decrypt'])
         .then(function (key) { return decryptBlob(key, entry.blob); })
         .then(function (payload) { curRole = o.role; notify(); return { role: o.role, payload: payload }; })
-        .catch(function () { clear(); return null; });
+        .catch(function () { clear(); return restoreFromMaster(g); });
     } catch (e) {
       clear();
-      return Promise.resolve(null);
+      return restoreFromMaster(g);
     }
   }
 
   function clear() {
     try { localStorage.removeItem(LS_KEY); } catch (e) {}
+    try { localStorage.removeItem(MASTER_KEY); } catch (e) {}
     curRole = null; notify();
   }
 

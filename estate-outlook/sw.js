@@ -1,7 +1,7 @@
 /* 부동산 가격 레이더 v2.0 (구 부동산 시세 예보 · 올인원 부동산 빅데이터 분석) — 오프라인 셸 캐시 서비스워커 */
 'use strict';
 
-var CACHE_NAME = 'estate-outlook-v2.0.3';
+var CACHE_NAME = 'estate-outlook-v2.0.4';
 var CACHE_PREFIX = 'estate-outlook-'; /* 자기 prefix 캐시만 삭제 — 다른 앱 캐시 보호 */
 var LEGACY_PREFIX = 'siseforecast-shell-'; /* 구 앱 캐시 정리 */
 var SHELL_FILES = [

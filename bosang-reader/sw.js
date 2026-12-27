@@ -3,7 +3,7 @@
    - 정적 자산(아이콘·매니페스트·오프라인·데이터·설치 스크립트): 캐시 우선 + 뒤에서 갱신
    - 외부 도메인·비GET 요청은 가로채지 않는다 (앱 자체는 외부 요청 없음)
 */
-const CACHE = 'landcomp-v4';
+const CACHE = 'landcomp-v5';
 const SHELL = './index.html';
 const ASSETS = [
   './',

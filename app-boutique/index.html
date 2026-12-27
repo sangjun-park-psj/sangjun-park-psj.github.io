@@ -976,6 +976,36 @@ html[dir="rtl"] .detail-head-actions + #detailBody .detail-head{padding-right:0;
   .detail-head-actions + #detailBody .detail-hero{margin:0 -18px 16px;padding:20px 18px 18px;border-radius:0 0 20px 20px}
 }
 </style>
+
+<style id="abOwnerCss">
+/* ===== 🔑 대표자 마스터 1회 인증 (경매꾼 8종 자동 열람) ===== */
+.header-actions .owner-chip{display:inline-flex;align-items:center;gap:5px;height:36px;padding:0 11px;border-radius:11px;border:1px solid var(--line-2);background:#fff;color:var(--ink-2);font:inherit;font-size:12px;font-weight:800;white-space:nowrap;cursor:pointer;flex:0 0 auto;transition:border-color .15s,box-shadow .15s,transform .15s}
+.header-actions .owner-chip:hover{border-color:#C4B5FD;box-shadow:0 6px 16px rgba(99,102,241,.16);transform:translateY(-1px)}
+.header-actions .owner-chip .owner-chip-ico{font-size:14px;line-height:1}
+.header-actions .owner-chip.is-on{border-color:transparent;background:linear-gradient(135deg,#FEF3C7,#FDE68A);color:#7C4A03;box-shadow:0 6px 16px rgba(245,158,11,.28)}
+.owner-modal-card{max-width:560px}
+.owner-modal-head{display:flex;gap:12px;align-items:flex-start;margin-bottom:16px;padding-right:36px}
+.owner-modal-ico{flex:0 0 auto;width:46px;height:46px;border-radius:14px;display:inline-flex;align-items:center;justify-content:center;font-size:22px;background:linear-gradient(135deg,#FEF3C7,#FDE68A);box-shadow:0 8px 18px rgba(245,158,11,.22)}
+.owner-modal-head h3{margin:0 0 4px;font-size:19px;letter-spacing:-.02em;color:var(--ink)}
+.owner-modal-sub{margin:0;font-size:13px;color:var(--muted);line-height:1.55;word-break:keep-all}
+.owner-field label{display:block;font-size:12px;font-weight:800;color:var(--ink-2);margin-bottom:6px}
+.owner-field input{width:100%;border:1px solid var(--line-2);border-radius:12px;padding:12px 14px;font:inherit;font-size:14px;color:var(--ink);background:#FBFAFF;outline:none}
+.owner-field input:focus{border-color:var(--violet);box-shadow:0 0 0 4px rgba(124,58,237,.12)}
+.owner-err{margin:8px 0 0;font-size:12.5px;font-weight:700;color:var(--red)}
+.owner-info{margin:8px 0 0;font-size:12.5px;font-weight:700;color:var(--green)}
+.owner-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.owner-note{margin:12px 0 0;font-size:11.5px;color:var(--muted);line-height:1.6}
+.owner-open-state{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 14px;border-radius:14px;background:linear-gradient(135deg,#FFFBEB,#FEF3C7);border:1px solid #FDE68A;font-size:13px;color:#7C4A03}
+.owner-open-dot{width:8px;height:8px;border-radius:50%;background:#10B981;box-shadow:0 0 0 4px rgba(16,185,129,.18)}
+.owner-open-state small{color:#94600D;font-weight:600}
+.owner-apps{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.owner-apps a{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink-2);font-size:12.5px;font-weight:800;text-decoration:none}
+.owner-apps a:hover{border-color:#C4B5FD;background:#F5F3FF;color:var(--violet)}
+.owner-apps a span{color:var(--muted);font-weight:600;font-size:11px}
+@media (max-width:760px){.header-actions .owner-chip{padding:0 9px}.header-actions .owner-chip .owner-chip-txt{display:none}}
+@media (max-width:420px){.header-actions .owner-chip{height:30px;padding:0 7px}}
+@media (max-width:400px){.owner-apps{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#catalog" data-i18n="skip">본문 바로가기</a>
@@ -1624,6 +1654,42 @@ html[dir="rtl"] .detail-head-actions + #detailBody .detail-head{padding-right:0;
     <div class="install-actions">
       <button class="btn btn-gold" id="installPromptBtn" type="button" hidden data-i18n="install.now">지금 설치하기</button>
       <button class="btn btn-outline" id="installCloseBtn" type="button" data-i18n="install.close">닫기</button>
+    </div>
+  </div>
+</div>
+
+<!-- 🔑 대표자 마스터 1회 인증 → 경매꾼 8종 자동 열람 (검증된 SHA-256 해시만 공유 localStorage psj_owner_master_v1 에 저장) -->
+<div class="modal-backdrop" id="ownerMasterModal" hidden>
+  <div class="modal-card small owner-modal-card" role="dialog" aria-modal="true" aria-labelledby="ownerMasterTitle" tabindex="-1">
+    <button class="modal-close" id="ownerMasterClose" type="button" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="owner-modal-head">
+      <span class="owner-modal-ico" aria-hidden="true">🔑</span>
+      <div>
+        <h3 id="ownerMasterTitle">대표자 마스터 인증</h3>
+        <p class="owner-modal-sub">한 번 입력하면 이 기기에서 <b>경매꾼 8종</b>이 추가 코드 없이 바로 열립니다.</p>
+      </div>
+    </div>
+    <div id="ownerMasterForm">
+      <div class="owner-field">
+        <label for="ownerMasterInput">대표자 마스터 코드</label>
+        <input id="ownerMasterInput" type="password" autocomplete="off" spellcheck="false" placeholder="대표자 마스터 코드를 입력하세요">
+      </div>
+      <p id="ownerMasterErr" class="owner-err" hidden></p>
+      <p id="ownerMasterInfo" class="owner-info" hidden></p>
+      <div class="owner-actions">
+        <button type="button" class="btn btn-navy" id="ownerMasterSubmit">인증하고 8종 열기</button>
+        <button type="button" class="btn btn-outline" id="ownerMasterCancel">닫기</button>
+      </div>
+      <p class="owner-note">ㆍ 코드 원문은 어디에도 저장되지 않습니다. 이 기기에는 검증된 SHA-256 해시만 남고, [다시 잠그기]로 언제든 지울 수 있습니다.<br>ㆍ 앱부티크와 경매꾼 8종은 같은 도메인(sangjun-park-psj.github.io)이라 이 브라우저의 공유 저장소를 그대로 씁니다.</p>
+    </div>
+    <div id="ownerMasterOpen" hidden>
+      <div class="owner-open-state"><span class="owner-open-dot" aria-hidden="true"></span><b>경매꾼 8종 열람 중</b><small id="ownerMasterWhen"></small></div>
+      <div class="owner-apps" id="ownerMasterApps"></div>
+      <div class="owner-actions">
+        <button type="button" class="btn btn-outline" id="ownerMasterRelock">🔒 다시 잠그기 (8종 잠금)</button>
+        <button type="button" class="btn btn-tint" id="ownerMasterDone">닫기</button>
+      </div>
+      <p class="owner-note">다시 잠그면 이 기기에 저장된 대표자 인증과 경매꾼 8종 열람 상태가 모두 지워집니다. 구매자·전자책 코드는 각 앱에서 다시 입력하면 됩니다.</p>
     </div>
   </div>
 </div>
@@ -3090,6 +3156,218 @@ html[dir="rtl"] .detail-head-actions + #detailBody .detail-head{padding-right:0;
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
+})();
+</script>
+<script id="abOwnerMasterScript">
+/* 🔑 앱부티크 — 대표자 마스터 1회 인증 → 경매꾼 8종 자동 열람 공유 키(psj_owner_master_v1)
+ *  - 평문 코드는 어디에도 저장하지 않는다. 검증된 SHA-256 해시(4개 family)와
+ *    land-auction-radar·redev-radar 암호문 복호화용 파생 AES 키만 저장한다.
+ *    (해시·pepper·salt·iters 는 각 앱의 공개 gate.js / data.js 값과 동일하다.)
+ */
+(function () {
+  'use strict';
+  var MASTER_KEY = 'psj_owner_master_v1';
+  var FAMILIES = [
+    { id: 'shared', pepper: 'land-auction-radar-v2|', hash: '5594ad39131e554bc9b79de1d41ddf7afd4d1a97e0781c6b1e627f9fe00a5cab' },
+    { id: 'redev',  pepper: 'redev-radar-v1|',       hash: 'c744653b54e5daef182d2826856ffbd7d876b177866f75cfacc5761804683d2f' },
+    { id: 'clean',  pepper: 'cleanhome-radar-v1|',   hash: 'f21c46f8e15fbe4deb56149639c52ff4a3c22b452e504d1bce01ad67b69b776b' },
+    { id: 'estate', pepper: 'estate-outlook-v2|',    hash: '8760df13cf635dd8bcf05b12694a49f53ea549287b3c1abe06896c13b6b75f59' }
+  ];
+  var DERIVE = {
+    land:  { pepper: 'land-auction-radar-v2|', salt: 'Juux5amiBW2kse89SMhi3w==', iters: 200000 },
+    redev: { pepper: 'redev-radar-v1|',       salt: 'UlpmIX4a66PVMEsNkmjD+g==', iters: 200000 }
+  };
+  var GATE_KEYS = ['auctionPackGateV1', 'landRadarV2Pro', 'landRadarV2Owner', 'redevRadarProV1', 'cleanhomeRadarProV1', 'estateOutlookProV1'];
+  var APPS = [
+    { id: 'auction-nodaji', name: '경매노다지' },
+    { id: 'rent10m-maker', name: '월천메이커' },
+    { id: 'land-auction-radar', name: '국토선점 경매레이더' },
+    { id: 'bosang-reader', name: '토지보상 판독기' },
+    { id: 'redev-radar', name: '재개발·재건축 선점 레이더' },
+    { id: 'forest-jackpot', name: '임야 대박나기' },
+    { id: 'cleanhome-radar', name: '위장임차인 판별기' },
+    { id: 'estate-outlook', name: '부동산 가격 레이더' }
+  ];
+
+  function $(id) { return document.getElementById(id); }
+  function norm(v) { return String(v == null ? '' : v).trim().toUpperCase().replace(/\s+/g, ''); }
+  function toHex(buf) { var b = new Uint8Array(buf), o = ''; for (var i = 0; i < b.length; i++) o += ('0' + b[i].toString(16)).slice(-2); return o; }
+  function bytesToB64(bytes) { var s = ''; for (var i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]); return btoa(s); }
+  function b64ToBytes(b64) { var bin = atob(b64), out = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i); return out; }
+  function subtleOK() { return !!(window.crypto && window.crypto.subtle && window.isSecureContext !== false); }
+  function sha256hex(str) { return crypto.subtle.digest('SHA-256', new TextEncoder().encode(str)).then(toHex); }
+  function deriveKeyB64(plain, d) {
+    var salt = b64ToBytes(d.salt);
+    return crypto.subtle.importKey('raw', new TextEncoder().encode(plain), 'PBKDF2', false, ['deriveKey'])
+      .then(function (base) {
+        return crypto.subtle.deriveKey({ name: 'PBKDF2', salt: salt, iterations: d.iters, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, true, ['decrypt']);
+      })
+      .then(function (key) { return crypto.subtle.exportKey('raw', key); })
+      .then(function (raw) { return bytesToB64(new Uint8Array(raw)); });
+  }
+
+  /* 저장된 공유 키 읽기 — 4개 family 해시가 모두 저장된 상수와 같을 때만 인증됨으로 본다 */
+  function readRecord() {
+    try {
+      var raw = localStorage.getItem(MASTER_KEY);
+      if (!raw) return null;
+      var o = JSON.parse(raw);
+      if (!o || o.verified !== true || !o.hashes || !o.keys) return null;
+      for (var i = 0; i < FAMILIES.length; i++) { if (o.hashes[FAMILIES[i].id] !== FAMILIES[i].hash) return null; }
+      if (o.hashes.land !== FAMILIES[0].hash) return null;
+      if (!o.keys.land || !o.keys.redev) return null;
+      return o;
+    } catch (e) { return null; }
+  }
+
+  function verifyAndStore(code) {
+    var c = norm(code);
+    if (!c) return Promise.reject(new Error('empty'));
+    if (!subtleOK()) return Promise.reject(new Error('insecure'));
+    return Promise.all(FAMILIES.map(function (f) { return sha256hex(f.pepper + c); })).then(function (hs) {
+      for (var i = 0; i < FAMILIES.length; i++) { if (hs[i] !== FAMILIES[i].hash) throw new Error('invalid'); }
+      return Promise.all([deriveKeyB64(c, DERIVE.land), deriveKeyB64(c, DERIVE.redev)]).then(function (ks) {
+        var rec = {
+          v: 1, verified: true, ts: Date.now(),
+          hash: FAMILIES[0].hash,
+          hashes: { shared: hs[0], land: hs[0], redev: hs[1], clean: hs[2], estate: hs[3] },
+          keys: { land: ks[0], redev: ks[1] }
+        };
+        localStorage.setItem(MASTER_KEY, JSON.stringify(rec));
+        return rec;
+      });
+    });
+  }
+
+  function relock() {
+    try { localStorage.removeItem(MASTER_KEY); } catch (e) {}
+    for (var i = 0; i < GATE_KEYS.length; i++) { try { localStorage.removeItem(GATE_KEYS[i]); } catch (e) {} }
+  }
+
+  function fmtTs(ts) {
+    var d = new Date(Number(ts) || Date.now());
+    var p = function (n) { return n < 10 ? '0' + n : '' + n; };
+    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes()) + ' 인증';
+  }
+
+  function renderApps() {
+    var box = $('ownerMasterApps'); if (!box || box.childNodes.length) return;
+    var h = '';
+    for (var i = 0; i < APPS.length; i++) {
+      h += '<a href="../' + APPS[i].id + '/">' + APPS[i].name + ' <span>열기 →</span></a>';
+    }
+    box.innerHTML = h;
+  }
+
+  function renderUI() {
+    var rec = readRecord();
+    var chip = $('ownerChip'), txt = $('ownerChipTxt');
+    if (chip) {
+      chip.classList.toggle('is-on', !!rec);
+      chip.setAttribute('aria-pressed', rec ? 'true' : 'false');
+      chip.title = rec ? '🔓 경매꾼 8종 열람 중 — 대표자 마스터 인증됨 (눌러서 관리)' : '🔑 대표자 열람 — 대표자 마스터 코드 1회 입력으로 경매꾼 8종 열기';
+    }
+    if (txt) txt.textContent = rec ? '8종 열람 중' : '대표자 열람';
+    var fw = $('ownerMasterForm'), ow = $('ownerMasterOpen');
+    if (fw) fw.hidden = !!rec;
+    if (ow) ow.hidden = !rec;
+    if (rec) { var w = $('ownerMasterWhen'); if (w) w.textContent = '· ' + fmtTs(rec.ts); }
+    return rec;
+  }
+
+  function showMsg(id, msg) {
+    var e = $('ownerMasterErr'), i = $('ownerMasterInfo');
+    if (e) { e.hidden = true; e.textContent = ''; }
+    if (i) { i.hidden = true; i.textContent = ''; }
+    var t = $(id); if (t && msg) { t.textContent = msg; t.hidden = false; }
+  }
+
+  function openModal() {
+    var m = $('ownerMasterModal'); if (!m) return;
+    showMsg('ownerMasterErr', '');
+    var inp = $('ownerMasterInput'); if (inp) inp.value = '';
+    var btn = $('ownerMasterSubmit'); if (btn) { btn.disabled = false; btn.textContent = '인증하고 8종 열기'; }
+    renderUI();
+    m.hidden = false;
+    document.body.style.overflow = 'hidden';
+    setTimeout(function () { try { if (inp && !$('ownerMasterForm').hidden) inp.focus(); } catch (e) {} }, 50);
+  }
+  function closeModal() {
+    var m = $('ownerMasterModal'); if (m) m.hidden = true;
+    if (document.body.style.overflow === 'hidden') document.body.style.overflow = '';
+  }
+
+  function submit() {
+    var inp = $('ownerMasterInput'), btn = $('ownerMasterSubmit');
+    if (!inp || !btn) return;
+    var code = inp.value;
+    showMsg('ownerMasterErr', '');
+    if (!norm(code)) { showMsg('ownerMasterErr', '대표자 마스터 코드를 입력해 주세요.'); return; }
+    if (!subtleOK()) { showMsg('ownerMasterErr', '이 주소에서는 코드 확인을 할 수 없습니다. https 주소로 열어 주세요.'); return; }
+    btn.disabled = true; btn.textContent = '확인 중…';
+    verifyAndStore(code).then(function () {
+      btn.disabled = false; btn.textContent = '인증하고 8종 열기';
+      inp.value = '';
+      renderUI();
+      showMsg('ownerMasterInfo', '인증되었습니다. 경매꾼 8종이 추가 코드 없이 열립니다.');
+    }).catch(function (err) {
+      btn.disabled = false; btn.textContent = '인증하고 8종 열기';
+      var m = err && err.message;
+      var msg = '대표자 마스터 코드가 올바르지 않습니다. 다시 확인해 주세요.';
+      if (m === 'insecure') msg = '이 주소에서는 코드 확인을 할 수 없습니다. https 주소로 열어 주세요.';
+      else if (m === 'empty') msg = '대표자 마스터 코드를 입력해 주세요.';
+      else if (m && m !== 'invalid') msg = '확인 중 문제가 생겼습니다. 잠시 후 다시 시도해 주세요.';
+      showMsg('ownerMasterErr', msg);
+      try { inp.select(); } catch (e) {}
+    });
+  }
+
+  function doRelock() {
+    relock();
+    renderUI();
+    showMsg('ownerMasterInfo', '다시 잠갔습니다. 경매꾼 8종이 모두 잠금 상태입니다.');
+  }
+
+  function injectChip() {
+    if ($('ownerChip')) return;
+    var actions = document.querySelector('.header-actions'); if (!actions) return;
+    var b = document.createElement('button');
+    b.type = 'button'; b.id = 'ownerChip'; b.className = 'owner-chip';
+    b.setAttribute('aria-haspopup', 'dialog'); b.setAttribute('aria-pressed', 'false');
+    b.innerHTML = '<span class="owner-chip-ico" aria-hidden="true">🔑</span> <span class="owner-chip-txt" id="ownerChipTxt">대표자 열람</span>';
+    var admin = actions.querySelector('.admin-link');
+    if (admin && admin.parentNode === actions) actions.insertBefore(b, admin); else actions.insertBefore(b, actions.firstChild);
+    b.addEventListener('click', openModal);
+  }
+
+  function bind() {
+    injectChip();
+    renderApps();
+    var m = $('ownerMasterModal'); if (!m) return;
+    var cl = $('ownerMasterClose'); if (cl) cl.addEventListener('click', closeModal);
+    var cn = $('ownerMasterCancel'); if (cn) cn.addEventListener('click', closeModal);
+    var dn = $('ownerMasterDone'); if (dn) dn.addEventListener('click', closeModal);
+    m.addEventListener('click', function (e) { if (e.target === m) closeModal(); });
+    var sb = $('ownerMasterSubmit'); if (sb) sb.addEventListener('click', submit);
+    var inp = $('ownerMasterInput');
+    if (inp) inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); submit(); } });
+    var rl = $('ownerMasterRelock'); if (rl) rl.addEventListener('click', doRelock);
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape') return;
+      var mm = $('ownerMasterModal'); if (mm && !mm.hidden) closeModal();
+    });
+    window.addEventListener('storage', function (e) { if (!e.key || e.key === MASTER_KEY) renderUI(); });
+    renderUI();
+  }
+
+  window.AppBoutiqueOwnerMaster = {
+    KEY: MASTER_KEY,
+    isUnlocked: function () { return !!readRecord(); },
+    open: openModal, close: closeModal, relock: doRelock
+  };
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bind);
+  else bind();
 })();
 </script>
   <script src="/shared/db-tracker.js" defer data-site="app-boutique"></script>

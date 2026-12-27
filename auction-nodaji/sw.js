@@ -5,7 +5,7 @@
    - 예외: 통합관리 트래커(/shared/db-tracker.js)는 오프라인에서 Firebase 요청이 실패해
      콘솔 오류를 내지 않도록, 오프라인일 때 무동작 스크립트로 대체한다 (온라인이면 원본 그대로)
 */
-const CACHE = 'auctionnodaji-v3';
+const CACHE = 'auctionnodaji-v4';
 const SHELL = './index.html';
 const ASSETS = [
   './',
