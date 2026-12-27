@@ -1,0 +1,701 @@
+<!doctype html>
+<html lang="ko" data-fs="0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>부동산 가격 레이더 — 올인원 부동산 빅데이터 분석 v2.0</title>
+<meta name="description" content="부동산 가격 레이더 v2.0 (구 부동산 시세 예보) — 전국 17개 시·도 252개 시·군·구 검색 선택기와 10대 핵심 변수 3시나리오 시세 전망, 시장강도·공급률·전출입, 매물 증감·KB 지수·갭투자, 17개 시·도 5분위 가격 히트맵·단지 비교, AI 종합 투자점수·거시지표·5대 입지 점수, 사용법 10강까지 담은 무료 오프라인 PWA. 경매 낙찰가 기준 1·3·5·10년 장기 시세 시뮬레이터, 스트레스 테스트, 3곳 비교, 공공 통계 CSV/JSON 로컬 분석, A4 고객 브리핑 리포트.">
+<meta name="keywords" content="부동산 가격 레이더, 부동산 시세 전망, 아파트 시세, 전세가율, 시장강도, 공급률, 5분위 가격지도, AI 투자점수, 경매 낙찰가 시뮬레이터, 부동산 빅데이터">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="부동산 가격 레이더">
+<meta property="og:title" content="부동산 가격 레이더 — 올인원 부동산 빅데이터 분석 v2.0">
+<meta property="og:description" content="10대 변수 3시나리오 전망 + 시장강도·공급률·매물·갭·5분위 가격지도·AI 투자점수 + 사용법 10강. 무료 오프라인 PWA.">
+<meta name="theme-color" content="#4f46e5">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="부동산 가격 레이더">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="v2-pro.css">
+
+<script src="../shared/pwa-install.js" defer data-app="부동산 가격 레이더" data-sw="sw.js"></script>
+</head>
+<body>
+
+<!-- 공용 3D 글로시 아이콘 그라데이션 정의 (외부 자산 0건, 전부 인라인 SVG) -->
+<svg id="eoDefs" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
+  <defs>
+    <linearGradient id="eog-em" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5eead4"/><stop offset=".5" stop-color="#10b981"/><stop offset="1" stop-color="#047857"/></linearGradient>
+    <linearGradient id="eog-teal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#67e8f9"/><stop offset=".5" stop-color="#14b8a6"/><stop offset="1" stop-color="#0f766e"/></linearGradient>
+    <linearGradient id="eog-ind" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a5b4fc"/><stop offset=".5" stop-color="#6366f1"/><stop offset="1" stop-color="#3730a3"/></linearGradient>
+    <linearGradient id="eog-vio" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d8b4fe"/><stop offset=".5" stop-color="#8b5cf6"/><stop offset="1" stop-color="#5b21b6"/></linearGradient>
+    <linearGradient id="eog-amb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fde68a"/><stop offset=".5" stop-color="#f59e0b"/><stop offset="1" stop-color="#b45309"/></linearGradient>
+    <linearGradient id="eog-coral" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fda4af"/><stop offset=".5" stop-color="#fb7185"/><stop offset="1" stop-color="#be123c"/></linearGradient>
+    <linearGradient id="eog-pink" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f9a8d4"/><stop offset=".5" stop-color="#ec4899"/><stop offset="1" stop-color="#9d174d"/></linearGradient>
+    <linearGradient id="eog-sky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7dd3fc"/><stop offset=".5" stop-color="#0ea5e9"/><stop offset="1" stop-color="#0369a1"/></linearGradient>
+    <linearGradient id="eog-slate" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cbd5e1"/><stop offset=".5" stop-color="#64748b"/><stop offset="1" stop-color="#334155"/></linearGradient>
+    <linearGradient id="eog-lime" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bef264"/><stop offset=".5" stop-color="#84cc16"/><stop offset="1" stop-color="#3f6212"/></linearGradient>
+    <filter id="eog-soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="1.1" stdDeviation=".9" flood-color="#0f172a" flood-opacity=".38"/>
+    </filter>
+  </defs>
+</svg>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#top" aria-label="부동산 가격 레이더 홈">
+      <span class="brand-logo" id="brandLogo"></span>
+      <span class="brand-text">
+        <strong>부동산 가격 레이더</strong>
+        <small>구 부동산 시세 예보 · 올인원 부동산 빅데이터 분석 v2.0</small>
+      </span>
+    </a>
+    <div class="top-actions">
+      <div class="fs-group" role="group" aria-label="큰 글씨 설정">
+        <button type="button" class="fs-btn" data-size="0">보통</button>
+        <button type="button" class="fs-btn" data-size="1">크게</button>
+        <button type="button" class="fs-btn" data-size="2">아주 크게</button>
+      </div>
+      <button type="button" id="btnShare" class="btn share-btn" aria-label="공유하기">
+        <span class="btn-ic" id="shareIcon"></span><span class="share-label">공유</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ============ v2.0 최상단: 지역 통합 검색 + 경매 사건번호 입력바 ============ -->
+  <section class="v2-topsearch" id="v2TopSearch" aria-label="지역 통합 검색과 경매 사건번호 입력">
+    <div id="v2TopSearchInner"></div>
+  </section>
+
+
+  <section class="honest-banner" id="honestBanner" role="note">
+    <span class="honest-ic" id="honestIc"></span>
+    <div>
+      <strong>예측 한계 고지 — 먼저 읽어 주세요</strong>
+      <p>어떤 AI·통계 모델도 부동산 가격의 “무조건 상승” 또는 “무조건 하락”을 100% 보장할 수 없습니다.
+        이 앱의 모든 수치는 <b>예시·참고용 추정 데이터</b>로, 상승·보합·하락 3시나리오의 <b>범위(밴드)와 확률</b>로만 제시됩니다.
+        실제 투자·계약 판단 전에는 반드시 아래 <b>공식 공공 포털</b>의 실거래·통계 원문을 확인하고, 본인 책임 아래 판단하세요.</p>
+    </div>
+  </section>
+
+
+  <section class="controlbar" aria-label="자산 유형과 권역 선택">
+    <div class="controlbar-inner">
+      <div class="asset-switch" id="assetSwitch" role="group" aria-label="자산 유형 선택"></div>
+      <div class="control-meta">
+        <span class="current-region" id="currentRegionChip"></span>
+        <button type="button" id="btnFormula" class="btn ghost small">산식 투명 공개</button>
+      </div>
+    </div>
+  </section>
+
+  <nav id="tabbar" class="tabs" role="tablist" aria-label="주요 기능 탭"></nav>
+
+  <!-- ============ TAB 1: 대시보드 + 권역 프리셋 ============ -->
+  <section class="tab-panel active" data-panel="dashboard" role="tabpanel" aria-label="전망 대시보드">
+    <!-- v2.0 통합 예측 그래프 + 예측 근거 종합 보드 + 특별 찬스 보드 -->
+    <div id="v2IntegRoot"></div>
+
+    <div class="grid-2">
+      <div class="card" id="dashMainCard">
+        <div class="card-head">
+          <h3><span id="dashHeadIc"></span> 전망 종합 대시보드</h3>
+          <span class="badge amber">예시·추정 데이터</span>
+        </div>
+        <div class="dash-top">
+          <div class="gauge-wrap" id="gaugeBox"></div>
+          <div class="dash-facts">
+            <div class="fact"><small>종합 전망 지수 (−100 ~ +100)</small><strong id="indexVal">0</strong></div>
+            <div class="fact"><small>선택 권역</small><strong id="dashRegionName">—</strong></div>
+            <div class="fact"><small>자산 유형</small><strong id="dashAssetName">—</strong></div>
+            <div class="fact"><small>근거 배지</small><span class="badge ind">변수별 근거 + 공공 출처</span></div>
+          </div>
+        </div>
+        <p class="stage-desc" id="stageDesc"></p>
+        <div class="scenario-cards">
+          <div class="sc-card up" id="scUp"></div>
+          <div class="sc-card flat" id="scFlat"></div>
+          <div class="sc-card down" id="scDown"></div>
+        </div>
+      </div>
+      <div class="card" id="fanCard">
+        <div class="card-head">
+          <h3><span id="fanHeadIc"></span> 향후 12·24개월 3시나리오 팬차트</h3>
+          <span class="badge violet">범위 밴드 · 확률</span>
+        </div>
+        <div id="fanChart" class="chart"></div>
+        <div class="legend">
+          <span><i class="lg em"></i>상승 시나리오 범위</span>
+          <span><i class="lg amb"></i>보합(±1%)</span>
+          <span><i class="lg coral"></i>하락 시나리오 범위</span>
+          <span><i class="lg ind"></i>기대 중심선</span>
+        </div>
+        <p class="fine">* 세로축은 현재 시세 대비 기대 변동률(%). 밴드가 넓을수록 불확실성이 큽니다.</p>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card" id="topUpCard">
+        <div class="card-head"><h3><span id="topUpIc"></span> 핵심 상승 근거</h3><span class="badge em">상위 기여 변수</span></div>
+        <div id="topUpList" class="reason-list"></div>
+      </div>
+      <div class="card" id="topDownCard">
+        <div class="card-head"><h3><span id="topDownIc"></span> 핵심 하락 근거</h3><span class="badge coral">하위 기여 변수</span></div>
+        <div id="topDownList" class="reason-list"></div>
+      </div>
+    </div>
+
+    <div class="card" id="regionCard">
+      <div class="card-head">
+        <h3><span id="regionHeadIc"></span> 전국 17개 시·도 · 전체 시·군·구 선택기 <span id="regionTotalBadge" class="badge ind">252곳</span></h3>
+        <span class="badge amber">구조화 참고 프로파일 · 실측 아님</span>
+      </div>
+      <p class="muted">대한민국 <b>17개 시·도 전체 시·군·구</b>(일반구·행정시 포함)를 <b>키워드 검색·자동완성</b>하거나 시·도별로 골라 누르면, 그 지역의 참고 프로파일로 대시보드·시뮬레이터·근거 카드·장기 시뮬레이터가 한 번에 바뀝니다.
+        내장 초기값은 권역 유형별 <b>구조화 참고 프로파일</b>이며 실측 공공데이터가 아닙니다 — 슬라이더로 직접 수정하거나 CSV 업로드로 덮어쓸 수 있습니다.</p>
+      <div class="region-tools">
+        <div class="region-search-wrap">
+          <span class="rs-ic" id="regionSearchIc"></span>
+          <input type="text" id="regionSearch" autocomplete="off" placeholder="시·군·구 · 시·도 검색 (예: 포항, 강남, 분당, 해운대, 군위, 세종)" aria-label="시·군·구 실시간 검색" role="combobox" aria-expanded="false" aria-controls="regionSuggest">
+          <button type="button" id="btnRegionSearchClear" class="rs-clear" aria-label="검색어 지우기" hidden>✕</button>
+          <div id="regionSuggest" class="region-suggest" role="listbox" hidden></div>
+        </div>
+        <div class="custom-region">
+          <input type="text" id="customRegionInput" maxlength="30" autocomplete="off" placeholder="목록에 없으면 직접 입력 (예: 포항 흥해읍)" aria-label="자유 지역 직접 입력">
+          <button type="button" id="btnApplyCustom" class="btn small">직접 입력 적용</button>
+          <button type="button" id="btnClearCustom" class="btn small ghost" hidden>해제</button>
+        </div>
+      </div>
+      <div id="customRegionNote" class="sim-note" hidden></div>
+      <div id="quickRegions" class="quick-regions"></div>
+      <div id="sidoChips" class="sido-chips" role="group" aria-label="시·도별 보기"></div>
+      <div id="regionCount" class="region-count"></div>
+      <div id="regionGrid" class="region-grid region-grid-all"></div>
+      <div id="regionSummary" class="region-summary"></div>
+    </div>
+
+    <!-- v1.1 소개·온보딩 (기본 전망 탭 하단으로 이동 · 내용 그대로 보존) -->
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow"><span id="heroEyebrowIc"></span> 부동산 가격 레이더 · 부동산 가격 사이클 · 다변수 시나리오 전망 올인원</span>
+        <h2>단정 대신 <em>3시나리오 밴드</em>로,<br>내 권역·내 자산의 시세를 읽는다</h2>
+        <p>금리·대출규제·입주물량·전세가율·인구이동·심리까지 <b>10대 핵심 변수</b>를 직접 조정하면
+          <b>아파트 · 토지 · 상가</b>의 상승 / 보합 / 하락 확률과 12·24개월 기대 범위가 실시간으로 다시 계산됩니다.
+          모든 판단에 근거 문장과 공공 출처가 함께 붙습니다. <b>경매 낙찰가·매입가</b>를 넣으면 1·3·5·10년 장기 시세와 기대 수익률까지 이어서 볼 수 있습니다.
+          <b>v2.0</b>에서는 시장강도·공급률, 매물 증감·지수·갭투자, 시·도 5분위 가격지도·단지 비교, AI 종합 투자점수·거시지표·5대 입지 점수까지 <b>올인원 부동산 빅데이터 분석</b>으로 확장했습니다.</p>
+        <div class="hero-chips">
+          <span class="chip">전국 17개 시·도 · 252개 시·군·구</span>
+          <span class="chip">키워드 검색 자동완성</span>
+          <span class="chip">자유 지역 직접 입력</span>
+          <span class="chip">무료 · 회원가입 없음</span>
+          <span class="chip">외부 전송 0건</span>
+          <span class="chip">오프라인 PWA</span>
+          <span class="chip">예시·추정 배지</span>
+          <span class="chip">공공 출처 6곳 연결</span>
+          <span class="chip">시장강도 · 공급률</span>
+          <span class="chip">매물 · 지수 · 갭</span>
+          <span class="chip">5분위 가격지도</span>
+          <span class="chip">AI 투자점수</span>
+          <span class="chip">사용법 10강</span>
+        </div>
+      </div>
+      <div class="hero-visual" id="heroVisual" aria-hidden="true"></div>
+    </section>
+
+    <section id="pgGuideBox" class="guide-box" aria-label="온보딩 안내">
+      <div class="guide-head">
+        <span class="guide-ic" id="guideIc"></span>
+        <h2>처음 오셨나요? <small>이 플랫폼은? · 사용 방법 · 추천 대상</small></h2>
+      </div>
+      <div class="guide-grid">
+        <article class="guide-col">
+          <h3><span class="guide-num">1</span> 이 플랫폼은?</h3>
+          <p>부동산 가격에 영향을 주는 <b>10대 핵심 변수</b>를 슬라이더로 조정해
+            <b>상승·보합·하락 3시나리오 확률과 기대 변동 범위</b>를 확인하고,
+            변수별 근거와 공공 통계 출처를 함께 보여 주는 <b>무료 시세 전망 시뮬레이터</b>입니다.
+            아파트뿐 아니라 <b>토지·상가(수익형)</b> 전용 변수 프리셋을 제공합니다. <b>v1.1 신규:</b> 상가·숙박·창고·공장·토지의 <b>땅값·건물값 분리 추정(오차 범위 공개)</b>과 <b>상속·증여 모의 계산</b>을 더했습니다. <b>v2.0 신규:</b> 시장강도·공급률·전출입, 매물 증감·KB 지수·갭투자·학군·역세권 체크, 17개 시·도 5분위 가격지도·신고가/급락 판정·단지 비교, AI 종합 투자점수·거시지표·5대 입지 점수, <b>사용법 10강</b>을 탭으로 추가했습니다.</p>
+        </article>
+        <article class="guide-col">
+          <h3><span class="guide-num">2</span> 사용 방법 (3단계)</h3>
+          <ol>
+            <li><b>권역·자산 선택</b> — 전국 17개 시·도 시·군·구 252곳을 검색·자동완성·시·도별로 고르거나 직접 입력하고, 아파트 / 토지 / 상가를 선택합니다.</li>
+            <li><b>변수 조정</b> — 10대 변수의 압력값과 중요도(가중치)를 움직이면 지수·확률·밴드가 즉시 바뀝니다.</li>
+            <li><b>장기 시뮬레이션·근거 확인·저장</b> — 경매 낙찰가(매입가)로 1·3·5·10년 장기 시세를 점검하고, 근거 카드와 공식 포털에서 사실을 확인한 뒤 A4 리포트·백업 파일로 남깁니다.</li>
+          </ol>
+        </article>
+        <article class="guide-col">
+          <h3><span class="guide-num">3</span> 추천 대상</h3>
+          <ul>
+            <li>매수·매도·전세 갈아타기 시점을 <b>감보다 근거</b>로 점검하고 싶은 실수요자</li>
+            <li>토지·상가 등 <b>비주거 자산</b>의 변수 구조가 궁금한 투자자·예비 창업자</li>
+            <li>고객에게 시장을 <b>객관적으로 설명</b>하고 근거 자료를 남겨야 하는 공인중개사·상담사</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+  </section>
+
+  <!-- ============ TAB 2: 10대 변수 시뮬레이터 + 스트레스 테스트 ============ -->
+  <section class="tab-panel" data-panel="sim" role="tabpanel" aria-label="10대 변수 시뮬레이터">
+    <div class="grid-sim">
+      <div class="card" id="sliderCard">
+        <div class="card-head">
+          <h3><span id="simHeadIc"></span> 10대 핵심 변수 가중치 시뮬레이터</h3>
+          <span class="badge em">실시간 재계산</span>
+        </div>
+        <p class="muted"><b>압력값(−100 ~ +100)</b>은 지금 이 변수가 가격을 밀어 올리는(+)지 내리는(−)지의 방향·강도입니다.
+          <b>중요도(0 ~ 10)</b>는 이 권역·자산에서 그 변수를 얼마나 비중 있게 볼지 정하는 가중치입니다.</p>
+        <div id="varSliders" class="var-sliders"></div>
+        <div class="row">
+          <button type="button" id="btnResetVars" class="btn ghost">권역 기본값으로 되돌리기</button>
+        </div>
+      </div>
+      <div class="card sticky-sum" id="simSummaryCard">
+        <div class="card-head"><h3><span id="simSumIc"></span> 실시간 전망 요약</h3><span class="badge ind">동기화됨</span></div>
+        <div id="simSummary"></div>
+      </div>
+    </div>
+
+    <div class="card" id="stressCard">
+      <div class="card-head">
+        <h3><span id="stressHeadIc"></span> 과거·가정 시나리오 스트레스 테스트 (What-If)</h3>
+        <span class="badge violet">기본 전망 대비 비교</span>
+      </div>
+      <p class="muted">버튼 하나로 대표 충격 시나리오를 적용해 <b>기본 전망 대비 확률·밴드가 어떻게 달라지는지</b> 비교합니다. 기본 전망은 바뀌지 않습니다.</p>
+      <div id="stressButtons" class="stress-btns"></div>
+      <div id="stressResult" class="stress-result"></div>
+      <div id="stressChart" class="chart"></div>
+    </div>
+  </section>
+
+  <!-- ============ TAB 3: 경매 낙찰·매입가 기준 장기 시세 시뮬레이터 ============ -->
+  <section class="tab-panel" data-panel="longterm" role="tabpanel" aria-label="장기 시세 시뮬레이터">
+    <div class="card" id="ltCard">
+      <div class="card-head">
+        <h3><span id="ltHeadIc"></span> 경매 낙찰·매입가 기준 1·3·5·10년 장기 시세 시뮬레이터</h3>
+        <span class="badge violet">교육·참고용 시뮬레이션</span>
+      </div>
+      <p class="muted">현재 시세와 <b>내 낙찰가(또는 매입가)</b>를 넣으면 <b>시세 대비 할인율·안전 마진</b>을 즉시 계산하고,
+        인구 유출입·국가 정책 변동 가정에 따라 <b>1년·3년·5년·10년 뒤 예상 시세</b>를 상승 / 보합 / 하락 3시나리오 범위(밴드)와
+        기대 차익·수익률(시세차익 단순 기준 vs 부대비용 반영 기준)로 보여 줍니다.</p>
+      <div class="lt-grid">
+        <div class="lt-inputs">
+          <div class="lt-row">
+            <label class="lt-field">권역 선택 (전국 17개 시·도 · 252곳)
+              <select id="ltRegion" aria-label="장기 시뮬레이션 권역"></select>
+            </label>
+            <label class="lt-field">자유 지역 직접 입력 (선택)
+              <input type="text" id="ltCustomName" maxlength="24" placeholder="예: 포항 흥해읍 (목록에 없어도 직접 입력)" autocomplete="off">
+            </label>
+          </div>
+          <div class="row" style="margin-top:2px">
+            <button type="button" id="ltFillExample" class="btn small ghost">권역 예시 시세 채우기</button>
+            <span class="sim-note" id="ltUnitHint"></span>
+          </div>
+          <div class="lt-row">
+            <label class="lt-field">현재 시세 (만 원)
+              <input type="number" id="ltMarket" min="100" step="100" inputmode="numeric">
+              <small id="ltMarketEok"></small>
+            </label>
+            <label class="lt-field">내 낙찰가 · 매입가 (만 원)
+              <input type="number" id="ltBid" min="100" step="100" inputmode="numeric">
+              <small id="ltBidEok"></small>
+            </label>
+          </div>
+          <div class="lt-row">
+            <label class="lt-field">부대비용 합계 (만 원) <small>취득세·명도·인테리어 등</small>
+              <input type="number" id="ltCosts" min="0" step="50" inputmode="numeric">
+              <small id="ltCostsNote"></small>
+            </label>
+            <label class="lt-field">선택 · 보유 가정 <small>대출금·금리 (단순 참고용)</small>
+              <span class="lt-inline">
+                <input type="number" id="ltLoan" min="0" step="100" inputmode="numeric" aria-label="대출금 (만 원)" placeholder="대출금(만원)">
+                <input type="number" id="ltRate" min="0" max="20" step="0.1" inputmode="decimal" aria-label="대출 금리 (연 %)" placeholder="금리(연%)">
+              </span>
+              <small id="ltLoanNote"></small>
+            </label>
+          </div>
+          <div class="lt-row">
+            <div class="lt-field lt-wide">
+              <label for="ltPop">인구 유출입 변동 가정 (연 %) <b id="ltPopLabel">0.0%</b></label>
+              <input type="range" id="ltPop" class="eo-range" min="-2" max="2" step="0.1" value="0">
+              <div class="lt-scale"><span>−2.0% 유출</span><span>0% (중립)</span><span>+2.0% 유입</span></div>
+            </div>
+            <label class="lt-field">국가 정책 변동 시나리오
+              <select id="ltPolicy" aria-label="국가 정책 변동 시나리오"></select>
+            </label>
+          </div>
+          <div class="lt-row">
+            <div class="lt-field lt-wide">
+              <label for="ltPolicyFine">정책 가정 미세조정 <b id="ltPolicyFineLabel">0</b></label>
+              <input type="range" id="ltPolicyFine" class="eo-range w-range" min="-50" max="50" step="5" value="0">
+              <div class="lt-scale"><span>추가 규제 강화</span><span>선택 시나리오 그대로</span><span>추가 완화·호재</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="lt-kpis" id="ltKpis"></div>
+      </div>
+    </div>
+
+    <div class="card" id="ltChartCard">
+      <div class="card-head">
+        <h3><span id="ltChartIc"></span> 1·3·5·10년 장기 시세 SVG 팬차트</h3>
+        <span class="badge amber">예시·추정 시나리오 · 미래 가격 보장 아님</span>
+      </div>
+      <div id="ltChart" class="chart"></div>
+      <div class="legend">
+        <span><i class="lg em"></i>상승 시나리오 범위</span>
+        <span><i class="lg amb"></i>중간(보합) 구간 — 보합 범위는 표 참조</span>
+        <span><i class="lg coral"></i>하락 시나리오 범위</span>
+        <span><i class="lg ind"></i>기대 중심선</span>
+        <span>점선 ① 낙찰가 ② 낙찰가 + 부대비용 (손익분기)</span>
+      </div>
+      <p class="fine">* 세로축은 예상 시세(만 원 → 억 표기). 바깥 밴드는 기대 중심선 ±1.28σ, 안쪽 밴드는 ±0.674σ이며 시간이 길수록 불확실성이 커집니다.</p>
+    </div>
+
+    <div class="card" id="ltTableCard">
+      <div class="card-head">
+        <h3><span id="ltTableIc"></span> 시점별 3시나리오 예상 시세 · 기대 차익·수익률</h3>
+        <span class="badge ind">상승 · 보합 · 하락</span>
+      </div>
+      <div id="ltTable" class="table-wrap"></div>
+      <div id="ltReturns" class="table-wrap"></div>
+      <div class="card-head" style="margin-top:14px"><h3><span id="ltReasonIc"></span> 시나리오별 근거 — 인구 · 정책 · 금리 · 공급</h3></div>
+      <div id="ltReasons" class="reason-list"></div>
+      <div class="rpt-box" style="margin-top:12px">
+        <b>정직한 한계 고지</b> — 3·5·10년 초장기 시나리오는 금리·인구·정책·공급 가정에 크게 좌우되는 <b>교육·참고용 시뮬레이션</b>이며,
+        실제 미래 가격이나 수익을 보장하지 않습니다. 세금·법원 매각 조건·임대 공실·수선비·최저매각가·유찰 등 실제 경매 변수는 단순화되어 있으므로
+        실제 입찰·매입 전에는 반드시 공식 공공 포털의 실거래가·통계와 법원 경매 공고를 확인하세요.
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TAB 4: 근거 카드 보드 ============ -->
+  <section class="tab-panel" data-panel="evidence" role="tabpanel" aria-label="변수별 근거 카드">
+    <div class="card" id="evidenceCard">
+      <div class="card-head">
+        <h3><span id="evidHeadIc"></span> 변수별 근거 카드 보드 — “왜 오르나 / 왜 내리나”</h3>
+        <span class="badge amber">가정값 · 예시·추정</span>
+      </div>
+      <p class="muted">각 변수의 현재 가정값, 가격에 미치는 방향, 작동 경로 한 줄 설명, 공식 통계 확인처 직링크를 카드로 분리했습니다.
+        “왜 오르나 / 왜 내리나” 두 측면을 함께 보고 판단하세요.</p>
+      <div id="evidenceBoard" class="evidence-grid"></div>
+    </div>
+  </section>
+
+  <!-- ============ TAB 5: 사이클 · 자산 프레임 · 3곳 비교 ============ -->
+  <section class="tab-panel" data-panel="cycle" role="tabpanel" aria-label="장기 사이클과 지역 비교">
+    <div class="card" id="cycleCard">
+      <div class="card-head">
+        <h3><span id="cycleHeadIc"></span> 부동산 10년 주기설 vs 주식 5년 주기설 — 장기 사이클 뷰어</h3>
+        <span class="badge amber">교육·참고용 모식도</span>
+      </div>
+      <p class="muted">과거 2006→2026년 20년 흐름을 <b>모식화한 파동 비교 차트</b>입니다. 실제 통계·지수가 아닌 개념 학습용 그림이며,
+        두 주기설 모두 학계·실무에서 정설로 확정된 법칙이 아닙니다. 아래 슬라이더로 연도를 움직여 국면별 체크리스트를 확인하세요.</p>
+      <div id="cycleChart" class="chart"></div>
+      <div class="cycle-control">
+        <label for="cycleSlider">기준 연도 <strong id="cycleYearLabel">2026</strong></label>
+        <input type="range" id="cycleSlider" min="2006" max="2026" step="1" value="2026">
+        <div class="cycle-scale"><span>2006</span><span>2011</span><span>2016</span><span>2021</span><span>2026</span></div>
+      </div>
+      <div id="cycleStageInfo" class="cycle-info"></div>
+      <div id="cycleChecklist" class="cycle-checklist"></div>
+    </div>
+
+    <div class="card" id="assetFrameCard">
+      <div class="card-head">
+        <h3><span id="frameHeadIc"></span> 자산 유형별 예측 프레임 (아파트 / 토지 / 상가)</h3>
+        <span class="badge ind">전용 변수 프리셋</span>
+      </div>
+      <p class="muted">아파트만이 아닙니다. 토지(개발호재·도로·용도지역·인구유입·금리)와 상가(공실률·임대료·배후수요·금리·소비심리)에 맞춰 변수 세트와 가중치가 전환됩니다.</p>
+      <div id="assetFrames" class="asset-frames"></div>
+    </div>
+
+    <div class="card" id="compareCard">
+      <div class="card-head">
+        <h3><span id="cmpHeadIc"></span> 지역 3곳 전망 나란히 비교</h3>
+        <span class="badge violet">최대 3개 권역</span>
+      </div>
+      <div class="compare-controls">
+        <label>자산 유형<select id="cmpAsset" aria-label="비교 자산 유형"></select></label>
+        <label>권역 1<select id="cmpR1" aria-label="비교 권역 1"></select></label>
+        <label>권역 2<select id="cmpR2" aria-label="비교 권역 2"></select></label>
+        <label>권역 3<select id="cmpR3" aria-label="비교 권역 3"></select></label>
+      </div>
+      <div id="cmpChart" class="chart"></div>
+      <div id="cmpTable" class="table-wrap"></div>
+    </div>
+  </section>
+
+  <!-- ============ TAB 5: 데이터 도구 ============ -->
+  <section class="tab-panel" data-panel="data" role="tabpanel" aria-label="공공 데이터 도구">
+    <div class="card" id="csvCard">
+      <div class="card-head">
+        <h3><span id="csvHeadIc"></span> 공공 통계 CSV / JSON 로컬 데이터 분석기</h3>
+        <span class="badge em">외부 전송 0건</span>
+      </div>
+      <p class="muted">정적 GitHub Pages 웹앱 특성상 실시간 정부 OpenAPI를 자동 호출하지 않습니다.
+        대신 R-ONE·국토교통부 실거래가·ECOS·KOSIS 등에서 내려받은 CSV/JSON 파일을 <b>브라우저 안에서만</b> 불러와
+        추세·이동평균(3기간)·변동률을 SVG 차트로 즉시 분석합니다. 파일은 어디로도 전송되지 않습니다.</p>
+      <div class="row">
+        <label class="btn primary file-btn"><span class="btn-ic" id="csvUploadIc"></span> CSV·JSON 파일 불러오기
+          <input type="file" id="csvFile" accept=".csv,.json,text/csv,application/json" hidden></label>
+        <button type="button" id="btnLoadSample" class="btn">샘플 데이터 불러오기</button>
+        <button type="button" id="btnDownloadSample" class="btn ghost">샘플 CSV 내려받기</button>
+        <button type="button" id="btnApplyCsv" class="btn primary">불러온 데이터를 현재 권역 변수값에 덮어쓰기</button>
+      </div>
+      <div id="csvSummary"></div>
+      <div id="csvChart" class="chart"></div>
+      <div id="csvPreview" class="table-wrap"></div>
+    </div>
+
+    <div class="card" id="v2CsvCard">
+      <div class="card-head">
+        <h3><span class="v2-em-ic">🔗</span> v2.0 실측 데이터 연결 — CSV / JSON 불러와 차트 덮어쓰기</h3>
+        <span class="badge em">외부 전송 0건 · 브라우저 안에서만 처리</span>
+      </div>
+      <p class="muted">국토교통부 실거래가·한국부동산원 R-ONE·KOSIS·한국은행 ECOS·KB부동산 등에서 내려받은 <b>CSV / JSON 파일</b>을 불러와,
+        v2.0 차트(매물 증감률 · KB 지수 변동률 · 계약일 거래량 · 12개월 순이동) 중 원하는 대상을 골라 <b>현재 선택 권역의 실측 수치로 덮어쓸 수 있습니다.</b>
+        파일은 어디로도 전송되지 않으며, 덮어쓴 값은 이 브라우저(localStorage)에만 저장됩니다.</p>
+      <div id="v2CsvBody"></div>
+    </div>
+
+    <div class="card" id="portalCard">
+      <div class="card-head">
+        <h3><span id="portalHeadIc"></span> 공식 공공 포털 허브 (6곳)</h3>
+        <span class="badge ind">공식 정부·공공기관 링크</span>
+      </div>
+      <p class="muted">수치를 확인할 때는 언제나 공공 원천에서 직접 확인하세요. 아래 링크는 새 창에서 공식 사이트로 이동합니다.</p>
+      <div id="portalGrid" class="portal-grid"></div>
+    </div>
+
+    <div class="card" id="compareTableCard">
+      <div class="card-head">
+        <h3><span id="cmpTableHeadIc"></span> 일반 카테고리 비교표</h3>
+        <span class="badge amber">민간 서비스 실명 배제</span>
+      </div>
+      <div id="compareTable" class="table-wrap"></div>
+    </div>
+
+    <div class="card" id="reportCard">
+      <div class="card-head">
+        <h3><span id="reportHeadIc"></span> 고객 브리핑 A4 리포트 &amp; 백업 / 복원</h3>
+        <span class="badge ind">인쇄 최적화</span>
+      </div>
+      <p class="muted">공인중개사·상담사가 고객에게 설명할 때 쓰는 <b>A4 리포트</b>입니다. 선택 권역·자산·지수·3시나리오·변수별 근거·가정·면책 고지가 자동으로 들어가며,
+        현재 설정은 <b>HTML · TXT · CSV(BOM) · JSON</b>으로 백업하고 JSON으로 복원할 수 있습니다. 설정은 이 브라우저에 자동 저장됩니다.</p>
+      <div class="row">
+        <button type="button" id="btnPrint" class="btn primary"><span class="btn-ic" id="printIc"></span> A4 리포트 인쇄 / PDF</button>
+        <button type="button" id="btnBkHtml" class="btn">HTML 백업</button>
+        <button type="button" id="btnBkTxt" class="btn">TXT 백업</button>
+        <button type="button" id="btnBkCsv" class="btn">CSV(BOM) 백업</button>
+        <button type="button" id="btnBkJson" class="btn">JSON 백업</button>
+        <label class="btn ghost file-btn">JSON 복원<input type="file" id="restoreFile" accept=".json,application/json" hidden></label>
+      </div>
+      <div id="reportPreview" class="report-preview"></div>
+    </div>
+  </section>
+
+  <!-- ============ TAB 6: 비아파트 땅값·건물값 분리 추정 + 상속·증여 모의 (v1.1 · 아이템 36-1) ============ -->
+  <section class="tab-panel" data-panel="nonapt" role="tabpanel" aria-label="비아파트 땅값·건물값 분리 추정과 상속·증여 모의 계산">
+    <div class="card" id="naIntroCard">
+      <div class="card-head">
+        <h3><span id="naHeadIc"></span> 비아파트 땅값·건물값 분리 추정 — 상가·숙박·창고·공장·토지</h3>
+        <span class="badge amber">예시·추정 · 오차 범위 공개</span>
+      </div>
+      <p class="muted">아파트 외 자산은 <b>토지(땅값)</b>와 <b>건물(재조달원가 − 감가)</b>을 나눠야 시세를 설명하기 쉽습니다.
+        유형을 고르고 <b>대지면적·연면적·공시지가·재조달 단가</b>를 넣으면 토지·건물 가치를 분리 추정하고 <b>오차 범위(±%)를 함께 공개</b>합니다.
+        아래 <b>상속·증여 모의 계산</b>은 같은 추정 시세를 과세가액으로 자동 반영합니다. 모든 수치는 예시·입력값 기반 참고 추정이며 감정평가가 아닙니다.</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card" id="naInputCard">
+        <div class="card-head">
+          <h3><span id="naInputIc"></span> ① 물건 정보 입력</h3>
+          <span class="badge ind" id="naRegionChip">권역 선택 전</span>
+        </div>
+        <div class="lt-row">
+          <label class="lt-field">비아파트 유형
+            <select id="naType" aria-label="비아파트 유형">
+              <option value="commercial">상가 (근린·상업)</option>
+              <option value="lodging">숙박 (모텔·호텔·펜션)</option>
+              <option value="warehouse">창고</option>
+              <option value="factory">공장</option>
+              <option value="land">토지 (나대지)</option>
+            </select>
+          </label>
+          <label class="lt-field">구조 (건물 감가 내용연수)
+            <select id="naStruct" aria-label="건물 구조">
+              <option value="rc">철근콘크리트 (50년)</option>
+              <option value="steel">철골 (40년)</option>
+              <option value="panel">조립식 판넬 (25년)</option>
+              <option value="wood">목구조 (30년)</option>
+            </select>
+          </label>
+        </div>
+        <div class="row" style="margin-top:8px">
+          <button type="button" id="naLoadRegion" class="btn small ghost">현재 선택 권역 예시값 불러오기</button>
+          <span class="sim-note" id="naRegionNote"></span>
+        </div>
+        <div class="lt-row" style="margin-top:10px">
+          <label class="lt-field">대지면적 (㎡)
+            <input type="number" id="naLandArea" min="0" step="1" inputmode="numeric" value="300" aria-label="대지면적 ㎡">
+            <small id="naLandPyeong"></small>
+          </label>
+          <label class="lt-field">건물 연면적 (㎡)
+            <input type="number" id="naBldgArea" min="0" step="1" inputmode="numeric" value="600" aria-label="건물 연면적 ㎡">
+            <small id="naBldgPyeong"></small>
+          </label>
+        </div>
+        <div class="lt-row" style="margin-top:8px">
+          <label class="lt-field">건물 경과연수 (년)
+            <input type="number" id="naAge" min="0" max="80" step="1" inputmode="numeric" value="15" aria-label="건물 경과연수">
+            <small id="naRemainNote"></small>
+          </label>
+          <label class="lt-field">기준 공시지가 (원/㎡)
+            <input type="number" id="naGongsi" min="0" step="10000" inputmode="numeric" value="720000" aria-label="기준 공시지가 원/㎡">
+            <small>토지이음·부동산공시가격에서 확인</small>
+          </label>
+        </div>
+        <div class="lt-row" style="margin-top:8px">
+          <label class="lt-field">시세 반영률 (%)
+            <input type="number" id="naReflect" min="50" max="300" step="5" inputmode="numeric" value="150" aria-label="공시지가 대비 시세 반영률 %">
+            <small>공시지가 × 반영률 = 토지 시세(참고)</small>
+          </label>
+          <label class="lt-field">건물 재조달 단가 (원/㎡)
+            <input type="number" id="naRebuild" min="0" step="50000" inputmode="numeric" value="1900000" aria-label="건물 재조달 단가 원/㎡">
+            <small>신축 시 ㎡당 공사비(참고)</small>
+          </label>
+        </div>
+        <div class="lt-row" style="margin-top:8px">
+          <label class="lt-field">월 임대료 (만원) <small>수익률 참고용 · 없으면 0</small>
+            <input type="number" id="naRent" min="0" step="10" inputmode="numeric" value="400" aria-label="월 임대료 만원">
+          </label>
+          <label class="lt-field">공실률 (%)
+            <input type="number" id="naVac" min="0" max="90" step="1" inputmode="numeric" value="8" aria-label="공실률 %">
+          </label>
+        </div>
+        <div class="row">
+          <button type="button" id="naCalcBtn" class="btn primary small">🔁 다시 추정</button>
+          <button type="button" id="naCopyBtn" class="btn small">📋 요약 복사</button>
+          <button type="button" id="naPrintBtn" class="btn small">📄 A4 저장/인쇄</button>
+        </div>
+      </div>
+
+      <div class="card" id="naResultCard">
+        <div class="card-head">
+          <h3><span id="naResultIc"></span> ② 땅값 · 건물값 분리 추정 <span class="badge violet" id="naConfBadge">오차 범위 공개</span></h3>
+          <span class="badge amber">감정평가 아님</span>
+        </div>
+        <div id="naKpis" class="na-kpis"></div>
+        <div id="naBar" class="na-bar"></div>
+        <div class="table-wrap" id="naTable"></div>
+        <p class="fine" id="naErrorNote"></p>
+      </div>
+    </div>
+
+    <div class="card" id="naTaxCard">
+      <div class="card-head">
+        <h3><span id="naTaxIc"></span> ③ 상속세 · 증여세 모의 계산 (개략)</h3>
+        <span class="badge coral">참고 개요 · 세무 전문가 확인 필수</span>
+      </div>
+      <p class="muted">위 <b>추정 시세 합계</b>를 과세가액 기본값으로 사용합니다(직접 수정 가능).
+        증여재산공제(배우자 6억 · 직계비속 성인 5천만 · 미성년 2천만 · 기타 1천만, 10년 합산)와
+        상속공제(배우자 공제 최소 5억 + 일괄공제 5억 또는 인적공제)를 개략 반영하고, 누진세율(10~50%)로 <b>예상 세액과 차이</b>를 보여 줍니다.
+        실제 공제 한도·사전증여 합산·세대생략·신고기한 등은 공식 세법·세무 전문가 확인이 필요합니다.</p>
+      <div class="lt-row">
+        <label class="lt-field">과세가액 기준 (만원)
+          <input type="number" id="naTaxBase" min="0" step="100" inputmode="numeric" value="0" aria-label="과세가액 기준 만원">
+          <small id="naTaxBaseNote">추정 시세 합계 자동 반영</small>
+        </label>
+        <label class="lt-field">증여 관계
+          <select id="naGiftRel" aria-label="증여 관계">
+            <option value="spouse">배우자 (공제 6억)</option>
+            <option value="child" selected>성인 자녀 (공제 5천만)</option>
+            <option value="minor">미성년 자녀 (공제 2천만)</option>
+            <option value="other">기타 (공제 1천만)</option>
+          </select>
+        </label>
+      </div>
+      <div class="lt-row" style="margin-top:8px">
+        <label class="lt-field">10년 내 사전증여액 (만원) <small>증여 공제 10년 합산용</small>
+          <input type="number" id="naPriorGift" min="0" step="100" inputmode="numeric" value="0" aria-label="10년 내 사전증여액 만원">
+        </label>
+        <label class="lt-field">상속 가정 <small id="naInheritNote"></small>
+          <span class="lt-inline">
+            <label style="display:flex;align-items:center;gap:6px;font-weight:800"><input type="checkbox" id="naSpouse" checked style="width:auto"> 배우자 있음</label>
+            <label style="display:flex;align-items:center;gap:6px;font-weight:800">자녀 <input type="number" id="naChildren" min="0" max="10" step="1" value="2" style="width:64px">명</label>
+          </span>
+        </label>
+      </div>
+      <div id="naTaxResult" class="na-tax-grid"></div>
+      <p class="fine">※ 세율표(과세표준): 1억 이하 10% · 5억 이하 20%−1,000만 · 10억 이하 30%−6,000만 · 30억 이하 40%−1.6억 · 50억 이하 50%−3.6억 · 50억 초과 60%−6.6억. 증여세는 산출세액의 3% 신고세액공제를 반영했습니다. 상속세는 배우자 공제 최소 5억과 일괄공제 5억(또는 인적공제 2억+자녀 1인 5천만)을 가정한 개략값입니다. 2026년 이후 세법 개정·각종 감면·가업상속·농지특례 등은 반영하지 않았습니다.</p>
+    </div>
+  </section>
+
+  <!-- ============ v2.0 신규 TAB: 시장강도·공급 ============ -->
+  <section class="tab-panel" data-panel="market" role="tabpanel" aria-label="시장강도·공급 분석">
+    <div id="v2MarketRoot"></div>
+  </section>
+
+  <!-- ============ v2.0 신규 TAB: 매물·지수·갭 ============ -->
+  <section class="tab-panel" data-panel="listing" role="tabpanel" aria-label="매물·지수·갭 분석">
+    <div id="v2ListingRoot"></div>
+  </section>
+
+  <!-- ============ v2.0 신규 TAB: 5분위·단지비교 ============ -->
+  <section class="tab-panel" data-panel="heat" role="tabpanel" aria-label="5분위 가격 지도와 단지 비교">
+    <div id="v2HeatRoot"></div>
+  </section>
+
+  <!-- ============ v2.0 신규 TAB: AI점수·거시 ============ -->
+  <section class="tab-panel" data-panel="aiscore" role="tabpanel" aria-label="AI 투자점수와 거시지표">
+    <div id="v2AiRoot"></div>
+  </section>
+
+  <!-- ============ v2.0 신규 TAB: 사용법 10강 ============ -->
+  <section class="tab-panel" data-panel="guide10" role="tabpanel" aria-label="사용법 10강">
+    <div id="v2GuideRoot"></div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-brand"><span id="footLogo"></span><div><strong>부동산 가격 레이더</strong> <small>구 부동산 시세 예보 · 올인원 부동산 빅데이터 분석 v2.0 · 오프라인 PWA</small></div></div>
+    <p>본 서비스는 공공 통계 원천을 안내하는 <b>참고·교육용 시뮬레이터</b>이며, 특정 부동산의 매매·임대 권유나 투자 자문이 아닙니다.
+      모든 수치는 예시·추정 데이터로 실제 시세와 다를 수 있습니다. 개인정보를 수집·전송하지 않으며, 모든 계산과 파일 처리는 브라우저 안에서만 이뤄집니다.
+      실제 투자·계약 판단 전에는 반드시 국토교통부 실거래가 공개시스템, 한국부동산원 R-ONE, KOSIS, 한국은행 ECOS, KB부동산 등 공식 포털의 원문을 확인하세요.</p>
+    <p class="footer-links" id="footerLinks"></p>
+    <p class="fine">© 2026 부동산 가격 레이더 (구 부동산 시세 예보). 외부 자산 0건 · 자체 제작 3D 아이콘 · 오프라인 캐시 estate-outlook-v2.0</p>
+  </footer>
+</main>
+
+<!-- 산식 투명 공개 모달 -->
+<div id="formulaModal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="formulaTitle">
+  <div class="modal-backdrop" data-close="1"></div>
+  <div class="modal-panel">
+    <div class="modal-head">
+      <h3 id="formulaTitle"><span id="formulaIc"></span> 종합 전망 지수 · 확률 · 밴드 산식</h3>
+      <button type="button" class="modal-close" id="btnCloseFormula" aria-label="닫기">✕</button>
+    </div>
+    <div id="formulaBody" class="modal-body"></div>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<!-- A4 인쇄 리포트 영역 (화면에서는 숨김, 인쇄 시에만 표시) -->
+<div id="printReport" class="print-only" aria-hidden="true"></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="nonapt.js"></script>
+<script src="v2-area.js"></script>
+<script src="v2-pro.js"></script>
+<script src="/shared/mobile-back.js" defer></script>
+<script defer src="../shared/db-tracker.js" data-site="estate-outlook"></script>
+</body>
+</html>
