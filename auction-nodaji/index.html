@@ -466,7 +466,7 @@ table.tbl td.good{color:var(--mint)} table.tbl td.bad{color:var(--bad)} table.tb
         <h2>종합 대박 레이더</h2>
         <p class="mod-desc">탱크옥션에서 점검한 경매 물건을 한곳에서 비교합니다. 유형 필터와 0~100점 종합 기회 점수(산식 공개)로 우선순위를 잡고, 상세 분석에서 5개 축을 확인하세요.</p>
       </div>
-      <span class="basis">기준일 2026-12-24</span>
+      <span class="basis">기준일 2026-12-28</span>
     </div>
     <div class="kpi-row" id="radarKpis"></div>
     <div class="card radar-toolbar">
@@ -491,7 +491,7 @@ table.tbl td.good{color:var(--mint)} table.tbl td.bad{color:var(--bad)} table.tb
           <div class="fbox"><b>권리 안전성 <span class="fw">10%</span></b><span>대항력 임차인·법정지상권·제시외 건물·유치권·공부불일치 감점</span></div>
         </div>
         <div>· 등급: <code>80+ 대박 후보</code> · <code>70~79 유망</code> · <code>60~69 관찰</code> · <code>60 미만 주의</code></div>
-        <div>· 모든 점수는 <b>참고 시뮬레이션</b>이며 수익·낙찰·개발 확정을 보장하지 않습니다. 검증 물건 12건은 2026-12-21~24 탱크옥션·법원경매정보 조사 기록 기준이고, <b>예시 시뮬레이션</b>은 제도·시세 가정으로 만든 가상 사례입니다.</div>
+        <div>· 모든 점수는 <b>참고 시뮬레이션</b>이며 수익·낙찰·개발 확정을 보장하지 않습니다. 검증 물건 16건은 2026-12-24~28 탱크옥션·법원경매정보 조사 기록 기준이고, <b>예시 시뮬레이션</b>은 제도·시세 가정으로 만든 가상 사례입니다.</div>
       </div>
     </details>
     <div class="radar-list" id="radarList"></div>
@@ -559,7 +559,7 @@ table.tbl td.good{color:var(--mint)} table.tbl td.bad{color:var(--bad)} table.tb
         <h2>🏭 공장 지붕 태양광·전력 여유용량 계산기</h2>
         <p class="mod-desc">지붕 면적으로 설치 가능 용량을 계산하고, SMP+REC 발전수익과 지붕 임대 수익을 낙찰가와 비교합니다. 계통 여유용량은 한전ON에서 조회한 값을 넣어 판정합니다.</p>
       </div>
-      <span class="basis">시세 기준 2026-12-24</span>
+      <span class="basis">시세 기준 2026-12-28</span>
     </div>
     <div class="calc-grid">
       <div class="card">
@@ -1054,7 +1054,7 @@ table.tbl td.good{color:var(--mint)} table.tbl td.bad{color:var(--bad)} table.tb
 
 <footer class="site-footer">
   <div class="foot-card">
-    <b>경매노다지 (Auction Nodaji)</b> — 경매 물건 리서치 시뮬레이터 · 기준일 2026-12-24
+    <b>경매노다지 (Auction Nodaji)</b> — 경매 물건 리서치 시뮬레이터 · 기준일 2026-12-28
     <div class="foot-links">
       <a href="https://www.tankauction.com" target="_blank" rel="noopener">탱크옥션</a>
       <a href="https://www.courtauction.go.kr" target="_blank" rel="noopener">법원경매정보</a>
@@ -1197,7 +1197,7 @@ const FILTERS = [
 ];
 
 const ITEMS = [
-  /* ===== 기존 검증 물건 (10건) ===== */
+  /* ===== 기존 검증 물건 (16건) ===== */
   { id:'v611', kind:'verified', type:'land', name:'경주 황성동 242-11 외 5', caseNo:'2025타경611', court:'대구지법 경주지원 2계',
     due:'2027-01-19', dueTime:'10:00', area:'300.4평 · 답', zone:'제2종일반주거지역', appraisal:120700, minBid:28981, failCount:4,
     tags:['LH 신축 대지 1순위','6~7m 포장도로','유찰 4회','낙차 9.17억'],
@@ -1308,6 +1308,42 @@ const ITEMS = [
     risks:['농지취득자격증명 필수 — 미제출 시 보증금 몰수','감정시점 2025-04-02 — 약 630일 경과','공부 지목 답 → 현황 잡종지, 토지1 건축허가 상태 확인','공장설립승인지역·역사문화환경보존지역 — 인허가 확인'],
     sub:{income:78, dev:52, special:80, rights:82},
     notes:{income:'농지연금·공공매입 후보 — 평가인정가 5.35배', dev:'도시지역 · 공장설립승인지역', special:'농지연금 후보 · 현황 잡종지(건축허가)', rights:'임차내역 없음 · 권리분석 안전 · 농취증 필수'} },
+
+  { id:'v834', kind:'verified', type:'farm', name:'밀양 용평동 632', caseNo:'2025타경834', court:'창원지법 밀양지원 2계',
+    due:'2027-01-11', dueTime:'10:00', area:'답 2,822㎡(854평)', zone:'생산녹지지역 · 성장관리계획구역', appraisal:10216, minBid:2453, failCount:4, gongsi:35275,
+    tags:['농지연금 후보','5회차 76%↓','임차내역 없음','농취증 필수'],
+    summary:'경남 밀양시 용평동 632. 답 2,822㎡(854평), 생산녹지지역·성장관리계획구역. 감정 10.22억 대비 최저 2.453억 원(24.0%), 2027-01-11 5회차. 공시지가 3.53억(125,000원/㎡), 감정 90% 기준 농지연금 평가인정가 9.19억으로 최저가의 3.75배. 임차내역 없음, 권리분석 안전.',
+    highlights:['감정 10.22억 → 최저 2.453억(24.0%) · 4회 유찰 후 5회차','농지연금 평가인정가(감정 90%=9.19억) 기준 최저가의 3.75배 · 공시지가 3.53억(최저가의 1.44배)','임차내역 없음 · 권리분석 안전 · 평탄한 농경지 · 대로2류 인접','5회 유찰 시 6차 1.717억(2027-02-15) → 7차 1.202억(03-22) → 8차 8,413만(04-19) 예정'],
+    risks:['농지취득자격증명 필수 — 미제출 시 보증금 2,452.8만 몰수','감정시점 2025-07-24 — 약 522일 경과','생산녹지지역·성장관리계획구역 — 개발행위 제한 확인','비닐하우스·컨테이너는 평가 제외(토지만 매각) — 점유·철거 확인'],
+    sub:{income:78, dev:52, special:80, rights:88},
+    notes:{income:'농지연금 후보 — 평가인정가 9.19억, 최저가의 3.75배', dev:'생산녹지지역 · 성장관리계획구역', special:'농지연금 후보 · 공시지가 3.53억', rights:'임차내역 없음 · 권리분석 안전 · 농취증 필수'} },
+
+  { id:'v20798', kind:'verified', type:'factory', name:'의령 의령읍 하리 659 외 3', caseNo:'2025타경20798', court:'창원지법 마산지원 2계',
+    due:'2027-02-04', dueTime:'10:00', area:'토지 3,825㎡(1,157평) · 건물 1,431㎡(433평)', zone:'계획관리지역 · 성장관리계획구역', appraisal:13548, minBid:6639, failCount:2, gongsi:6364,
+    tags:['공장 지붕 태양광','3회차 51%↓','임차인 대항력 없음','구분지상권 인수'],
+    summary:'경남 의령군 의령읍 하리 659 외 3필지. 계획관리지역 공장. 토지 3,825㎡(1,157평)·건물 1,431㎡(공장 1,098·식당·숙소 183·창고 150, 샌드위치판넬지붕). 감정 13.55억 대비 최저 6.639억(49.0%), 2027-02-04 3회차. 임차인 1명(대항력 없음), 인수 위험은 한전 구분지상권 1건.',
+    highlights:['감정 13.55억 → 최저 6.639억(49.0%) · 2회 유찰 후 3회차','공장 1,098㎡+식당·숙소 183㎡+창고 150㎡(샌드위치판넬지붕) — 지붕 태양광 여지','임차인 1명 대항력 없음·배당 없음 · 채권자 은행 경비용역 관리(2025-04~)','공시지가 합계 6,364만원(17,800원/㎡) — 공시 대비 낮은 최저가'],
+    risks:['한국전력 구분지상권(송전선로 공중 269㎡·지료 1,974,460원) — 매각허가로 소멸하지 않는 인수 권리','감정시점 2025-08-20 — 약 495일 경과','지상 태양광발전설비(36.18kW) 미신고 — 매각 제외, 소유관계 분쟁 가능','목록5(답 107㎡) 농취증 필요 · 현황 변경 시 원상회복 명령 가능','기계기구 5,040만 포함 · 일부 기계 소재불명·가동 불가'],
+    sub:{income:80, dev:56, special:84, rights:58},
+    notes:{income:'공장 1,098㎡ 판넬지붕 — 지붕 태양광·임대 병행 후보', dev:'계획관리지역 · 성장관리계획구역', special:'지붕 태양광 후보 · 공시지가 6,364만원', rights:'구분지상권 인수 1건 · 임차인 대항력 없음 · 농취증(목록5)'} },
+
+  { id:'v64224', kind:'verified', type:'factory', name:'파주 동패동 284-29 외 5', caseNo:'2025타경64224', court:'고양지원 16계',
+    due:'2027-02-04', dueTime:'10:00', area:'토지 2,368㎡(716평) · 건물 941㎡(285평)', zone:'계획관리지역 · 토지거래허가구역', appraisal:49508, minBid:24259, failCount:2, gongsi:242576,
+    tags:['창고 지붕 태양광','3회차 51%↓','공시지가 24.3억','임차인 대항력 없음'],
+    summary:'경기도 파주시 동패동 284-29 외 5필지. 계획관리지역 창고시설(냉동·냉장창고). 토지 2,368㎡(716평)·건물 940.7㎡(창고 2동+제시외 작업장). 감정 49.51억 대비 최저 24.259억(49.0%), 2027-02-04 3회차. 임차인 1명(대항력 없음·배당 없음), 권리분석 안전.',
+    highlights:['감정 49.51억 → 최저 24.259억(49.0%) · 2회 유찰 후 3회차','공시지가 합계 24.26억(1,000,000원/㎡ 내외) — 최저가와 거의 같은 수준','파주 교하·운정 배후 창고 — 창고 2동 784.7㎡ + 제시외 156㎡, 판넬지붕','임차인 1명(대항력 없음·배당 없음, 보 1,000만·월 300만) · 권리분석 안전'],
+    risks:['임차인 1명(냉동·냉장창고 사용 중, 대항력 없음) — 명도 협의 필요','감정시점 2025-09-24 — 약 460일 경과','목록7·8(전·답 338㎡) 농취증 필요·원상회복 가능성','토지거래계약허가구역 — 취득 허가 확인 · 화장실 멸실 등 공부·현황 불일치','공시지가 수준 최저가 — 추가 유찰 시(4차 예상 16.98억) 매력 상승'],
+    sub:{income:66, dev:74, special:82, rights:72},
+    notes:{income:'창고 941㎡ 판넬지붕 — 지붕 태양광·임대 후보(월 300만)', dev:'계획관리지역 · 파주 교하·운정 배후', special:'지붕 태양광 후보 · 공시지가 24.26억', rights:'임차인 1명 대항력 없음 · 권리분석 안전 · 토지거래허가'} },
+
+  { id:'v12149', kind:'verified', type:'land', name:'울주 삼남읍 방기리 635-5', caseNo:'2025타경12149', court:'울산지법 9계',
+    due:'2027-01-13', dueTime:'10:00', area:'대지 391.3㎡(118평)', zone:'제2종일반주거지역 · 토지구획정리지구', appraisal:3424, minBid:1678, failCount:2, gongsi:17139,
+    tags:['삼성SDI 남측 배후','3회차 51%↓','임차내역 없음','공시가 1.71억'],
+    summary:'울산 울주군 삼남읍 방기리 635-5. 제2종일반주거지역 대지 391.3㎡(118평). 감정 3.42억 대비 최저 1.678억(49.0%), 2027-01-13 3회차. 삼성SDI 남측 토지구획정리지구 내, 동측 20m·남측 10m 도로 접, 평탄 나지. 임차내역 없음, 권리분석 안전.',
+    highlights:['감정 3.42억 → 최저 1.678억(49.0%) · 2회 유찰 후 3회차','삼성SDI 남측 토지구획정리지구 내 — 동측 20m·남측 10m 도로 접, 평탄 나지','임차내역 없음 · 권리분석 안전 · 공시지가 1.71억(438,000원/㎡)','인근 대지 실거래 38~65만원/㎡ · 낙찰가 환산 42.9만원/㎡'],
+    risks:['감정시점 2025-07-29 — 약 517일 경과','동측 도로 접면 3~4m 구간은 도로개설공사 전','일부 현황 ‘전’(텃밭) 이용 · 제시외 수목·철파이프 — 원상복구 확인','감정가 고평가 여지 — 실거래·주변 시세로 매력 재확인'],
+    sub:{income:68, dev:72, special:72, rights:88},
+    notes:{income:'대지 118평 주거지역 — 신축·임대 후보(공시 1.71억)', dev:'제2종일반주거 · 삼성SDI 남측 · 통도사IC 인근', special:'삼성SDI 배후 대지 · 도로 접', rights:'임차내역 없음 · 권리분석 안전'} },
 
   /* ===== 예시 시뮬레이션 (5건) ===== */
   { id:'ex_factory', kind:'example', type:'factory', name:'경북 포항 흥해 물류창고형 공장 (예시)', caseNo:'예시-공장-01', court:'예시 시뮬레이션',
@@ -1579,7 +1615,7 @@ function renderRadar(){
     '<div class="kpi hero"><span class="k-label">분석 물건</span><div class="k-val">' + items.length + '건</div><div class="k-sub">검증 ' + verified + ' · 예시 ' + examples + (csvN ? ' · CSV ' + csvN : '') + '</div></div>'
     + '<div class="kpi gold"><span class="k-label">최고 기회 점수</span><div class="k-val">' + (top ? top.sc.total.toFixed(1) : '—') + '<span style="font-size:12px;color:var(--muted)"> /100</span></div><div class="k-sub">' + (top ? esc(top.it.name) : '') + '</div></div>'
     + '<div class="kpi mint"><span class="k-label">평균 할인율</span><div class="k-val">' + avgDisc.toFixed(1) + '%</div><div class="k-sub">감정가 대비 최저가</div></div>'
-    + '<div class="kpi sky"><span class="k-label">임박 기일 (D-7 이내)</span><div class="k-val">' + soon + '건</div><div class="k-sub">' + (state.useScenario ? '시나리오 모멘텀 반영 중' : '기준일 2026-12-24') + '</div></div>';
+    + '<div class="kpi sky"><span class="k-label">임박 기일 (D-7 이내)</span><div class="k-val">' + soon + '건</div><div class="k-sub">' + (state.useScenario ? '시나리오 모멘텀 반영 중' : '기준일 2026-12-28') + '</div></div>';
 
   const countOf = k => k === 'all' ? items.length : k === 'hpension' ? items.filter(x => x.it.housePension).length : items.filter(x => x.it.type === k).length;
   $('filterChips').innerHTML = FILTERS.map(f =>
@@ -2750,7 +2786,7 @@ function renderReport(){
   const kv = (label, val, sub) => '<div><span>' + esc(label) + '</span><b>' + val + '</b></div>';
   let h = '';
   h += '<h2>경매노다지 (Auction Nodaji) — 종합 분석 리포트</h2>';
-  h += '<p class="rep-sub">기준일 2026-12-24 · 생성 ' + esc(nowStr) + ' · 참고용 시뮬레이션(투자 권유·수익 보장 아님) · 이 브라우저에서만 생성</p>';
+  h += '<p class="rep-sub">기준일 2026-12-28 · 생성 ' + esc(nowStr) + ' · 참고용 시뮬레이션(투자 권유·수익 보장 아님) · 이 브라우저에서만 생성</p>';
 
   if(sel){
     const sc = computeScore(sel), g = gradeOf(sc.total), disc = discountOf(sel);
@@ -2790,7 +2826,7 @@ function renderReport(){
 
   h += '<h3><span class="rn">!</span> 유의사항 및 고지</h3>';
   h += '<div class="rep-note">· 실시간 탱크옥션·한전 전력 계통·국토부 토지이음 API는 정적 웹앱에서 자동 연동되지 않습니다. 공식 포털 직링크·CSV 입력으로 확인하세요.<br>· 수익률·기회 점수·레버리지 매력도는 참고 시뮬레이션이며 수익·낙찰·개발 확정을 보장하지 않습니다.<br>· 농지연금·산지연금·주택연금의 실제 가입 가능 여부와 월 지급액은 한국농어촌공사·산림청·한국주택금융공사(HF) 공식 심사·조회 기준으로 확정됩니다.<br>· 투자·세무·법률 판단은 전문가 상담과 공식 기관 확인을 거치세요.</div>';
-  h += '<div class="rep-foot">경매노다지 (Auction Nodaji) · 기준일 2026-12-24 · 검증 물건 12건(탱크옥션·법원경매정보 조사 기록) + 예시 시뮬레이션 5건 · 모든 계산은 브라우저 로컬에서 실행</div>';
+  h += '<div class="rep-foot">경매노다지 (Auction Nodaji) · 기준일 2026-12-28 · 검증 물건 16건(탱크옥션·법원경매정보 조사 기록) + 예시 시뮬레이션 5건 · 모든 계산은 브라우저 로컬에서 실행</div>';
   sheet.innerHTML = h;
 }
 function exportJSON(){
