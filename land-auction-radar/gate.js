@@ -1,4 +1,4 @@
-/* 국토선점 경매 레이더 v2 — PRO 잠금 게이트 (SHA-256 해시 대조 + AES-256-GCM 암호문 해제)
+/* 국토선점 경매레이더 v2 — PRO 잠금 게이트 (SHA-256 해시 대조 + AES-256-GCM 암호문 해제)
  * - 공개 파일에는 코드 원문이 없다. 해시(SHA-256(pepper + 정규화 코드))로 검증만 하고,
  *   잠긴 상세는 코드에서 파생한 PBKDF2 키로만 풀리는 암호문(blob)으로 들어 있다.
  * - 해제 상태는 이 기기 localStorage 에 '파생 키'만 저장한다(코드 원문은 저장하지 않음).
@@ -9,6 +9,11 @@
   var LS_OWNER = 'landRadarV2Owner';
   var enc = new TextEncoder();
   var dec = new TextDecoder();
+  var curRole = null;
+
+  function notify() {
+    try { document.dispatchEvent(new CustomEvent('psj-gate-change', { detail: { app: 'land', role: curRole } })); } catch (e) {}
+  }
 
   function gate() {
     return (window.LAND_RADAR && window.LAND_RADAR.gate) || null;
@@ -79,6 +84,7 @@
             try {
               localStorage.setItem(LS_KEY, JSON.stringify({ role: entry.role, key: bytesToB64(new Uint8Array(rawKey)) }));
             } catch (e) {}
+            curRole = entry.role; notify();
             return { role: entry.role, details: details };
           });
         });
@@ -103,7 +109,7 @@
       if (!entry || !o.key) return Promise.resolve(null);
       return crypto.subtle.importKey('raw', b64ToBytes(o.key), { name: 'AES-GCM', length: 256 }, false, ['decrypt'])
         .then(function (key) { return decryptBlob(key, entry.blob); })
-        .then(function (details) { return { role: o.role, details: details }; })
+        .then(function (details) { curRole = o.role; notify(); return { role: o.role, details: details }; })
         .catch(function () { clear(); return null; });
     } catch (e) {
       clear();
@@ -113,6 +119,7 @@
 
   function clear() {
     try { localStorage.removeItem(LS_KEY); } catch (e) {}
+    curRole = null; notify();
   }
 
   window.LandRadarGate = {
@@ -120,6 +127,8 @@
     unlock: unlock,
     restore: restore,
     clear: clear,
-    subtleOK: subtleOK
+    subtleOK: subtleOK,
+    role: function () { return curRole; },
+    isUnlocked: function () { return !!curRole; }
   };
 })();

@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0F2740">
-<title>위장임차인 판별기 — 정부지원 빈집 찾기 · 실전 프로 경매꾼의 알짜 레이더 · 상가 대항력 체크 (100% 무료)</title>
-<meta name="description" content="위장임차인 판별기: 9개 영역 근거 제시형 판별 엔진(법령·대법원 판례·입증 서류 1:1 자동 매칭) + 상가 대항력 체크(최초 사업자등록신청일 vs 말소기준권리 판정·구분등기 미비 상가 전체 보증금 합산·상가건물 임대차현황서 발급 안내) + 정부지원 빈집 찾기 통합 허브(빈집애·그린대로·생활법령정보) + 법원 경매 실매물 24건 알짜 레이더. 100% 무료(가입 없음). 매주 월요일 오전 8시 업데이트.">
+<title>위장임차인 판별기 — 정부지원 빈집 찾기 · 실전 프로 경매꾼의 알짜 레이더 · 상가 대항력 체크 (무료 맛보기 + PRO 잠금)</title>
+<meta name="description" content="위장임차인 판별기: 9개 영역 근거 제시형 판별 엔진(법령·대법원 판례·입증 서류 1:1 자동 매칭) + 상가 대항력 체크(최초 사업자등록신청일 vs 말소기준권리 판정·구분등기 미비 상가 전체 보증금 합산·상가건물 임대차현황서 발급 안내) + 정부지원 빈집 찾기 통합 허브 + 법원 경매 실매물 24건 알짜 레이더. 무료 맛보기(상위 2건·판별기 기본·강의 1강) + 이용 코드로 전체 잠금 해제. 매주 월요일 오전 8시 업데이트.">
 <meta name="application-name" content="위장임차인 판별기">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="위장임차인 판별기">
 <meta name="mobile-web-app-capable" content="yes">
-<meta property="og:title" content="위장임차인 판별기 — 정부지원 빈집 찾기 · 실전 프로 경매꾼의 알짜 레이더 · 상가 대항력 체크 (100% 무료)">
-<meta property="og:description" content="위장임차인 의심 지표를 9개 영역으로 점검하고, 항목마다 법령·대법원 판례·입증 서류를 1:1로 제시합니다. 상가 대항력 체크(최초 사업자등록신청일·구분등기 미비 전체 보증금·현황서 안내)와 정부지원 빈집 찾기 통합 허브, 법원 경매 실매물 24건 알짜 레이더까지 한 화면에. 100% 무료.">
+<meta property="og:title" content="위장임차인 판별기 — 정부지원 빈집 찾기 · 실전 프로 경매꾼의 알짜 레이더 · 상가 대항력 체크">
+<meta property="og:description" content="위장임차인 의심 지표를 9개 영역으로 점검하고, 항목마다 법령·대법원 판례·입증 서류를 1:1로 제시합니다. 상가 대항력 체크와 정부지원 빈집 찾기 통합 허브, 법원 경매 실매물 24건 알짜 레이더까지 한 화면에. 무료 맛보기 2건 · 이용 코드로 전체 잠금 해제.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://sangjun-park-psj.github.io/cleanhome-radar/">
 <meta property="og:locale" content="ko_KR">
@@ -44,7 +44,7 @@
       </svg>
       <span class="brand-txt">
         <span class="bn">위장임차인 판별기</span>
-        <span class="bs">정부지원 빈집 찾기 · 실전 프로 경매꾼의 알짜 레이더 (100% 무료)</span>
+        <span class="bs">정부지원 빈집 찾기 · 실전 프로 경매꾼의 알짜 레이더 (무료 맛보기 · PRO 잠금)</span>
       </span>
     </a>
 
@@ -58,6 +58,8 @@
     </nav>
 
     <div class="top-actions">
+      <span id="roleChip" class="role-chip" hidden></span>
+      <button type="button" id="gateBtn" class="chip-btn gate-btn">🔑 코드 입력</button>
       <a class="chip-btn" id="backApps" href="https://sangjun-park-psj.github.io/app-boutique/">← 앱목록</a>
       <button type="button" id="topInstall" class="chip-btn">📲 앱 설치</button>
     </div>
@@ -71,8 +73,8 @@
   <div class="wrap">
     <div class="hero">
       <div class="hero-eyebrow">법원 경매 실매물 직접 확인 · 기준일 <b id="heroBaseDate">2026-12-26</b> · <b id="heroSchedule">매주 월요일 오전 8시</b> 정기 업데이트</div>
-      <h1>오늘의 <em>알짜 경매 레이더</em><br><span class="h1-sub">위장임차인 점검 12건 · 빈집 검토 12건 — 100% 무료</span></h1>
-      <p class="hero-lead">법원 경매 진행 중인 매물 상세를 <b>2026-12-26 직접 열어 확인</b>한 값만 담았습니다. 모든 물건의 상세·임차인 점검 포인트·<b>판별기 바로 연동</b>·입찰 전 서류 체크가 회원가입 없이 바로 열립니다. 의심 지표는 “점검 필요 지표”로만 정직하게 표기하며, 위장임차인 여부를 단정하지 않습니다.</p>
+      <h1>오늘의 <em>알짜 경매 레이더</em><br><span class="h1-sub">위장임차인 점검 12건 · 빈집 검토 12건 — 상위 2건 무료 맛보기</span></h1>
+      <p class="hero-lead">법원 경매 진행 중인 매물 상세를 <b>2026-12-26 직접 열어 확인</b>한 값만 담았습니다. <b>상위 2건</b>은 상세·임차인 점검 포인트·<b>판별기 바로 연동</b>·입찰 전 서류 체크가 무료로 열리고, 나머지 <b>22건</b>의 상세와 판별기·상가 대항력 상세 리포트는 <b>이용 코드</b>로 잠금 해제됩니다. 의심 지표는 “점검 필요 지표”로만 정직하게 표기하며, 위장임차인 여부를 단정하지 않습니다.</p>
       <div class="hero-actions">
         <button type="button" class="btn btn-primary" id="heroAnalyzerBtn">🕵️ 위장임차인 판별기 열기</button>
         <button type="button" class="btn btn-line" id="heroMarketBtn">🏪 상가 대항력 체크</button>
@@ -81,6 +83,17 @@
     </div>
 
     <div id="statsRow" class="stats" aria-label="요약 통계"></div>
+
+    <div id="lockBanner" class="banner banner-lock no-print">
+      <span class="banner-ico" aria-hidden="true">🔒</span>
+      <div class="banner-txt"><b>무료 맛보기 중입니다.</b> 상위 <b>2건</b>은 지금 바로 열려 있고, 나머지 <b id="lockedCountTxt">22</b>건의 상세(사건번호·소재지·감정가·최저가·임차인 현황·입찰 전 서류 체크)와 <b>박쌤 강의 2~3강</b>, <b>판별기·상가 대항력 상세 리포트</b>는 <b>이용 코드</b>로 잠금 해제됩니다.</div>
+      <button type="button" class="btn btn-primary" data-open-gate="1">코드 입력</button>
+    </div>
+    <div id="unlockBanner" class="banner banner-ok no-print" hidden>
+      <span class="banner-ico" aria-hidden="true">🔓</span>
+      <div class="banner-txt"><b id="unlockTitle">잠금 해제 완료.</b> 전체 24건의 상세와 판별기·상가 대항력 상세 리포트, 박쌤 강의 2~3강을 이용 중입니다. 이 기기에만 기억되고, [잠금] 을 누르면 바로 닫힙니다.</div>
+      <button type="button" class="btn btn-line" id="relockBtn">잠금</button>
+    </div>
 
     <div class="filters no-print" id="radarFilters">
       <label class="fld"><span>유형</span>
@@ -331,7 +344,7 @@
     <div class="hero hero-sm">
       <div class="hero-eyebrow">전국 모든 플랫폼의 장점을 한 화면에</div>
       <h1>통합 장점 · <em>업데이트 안내</em></h1>
-      <p class="hero-lead">빈집 정보(공공) + 경매 실매물(법원) + 판별 기법(근거·판례)을 하나로 모았습니다. 100% 무료이며 회원가입 없이 누구나 모든 기능을 씁니다.</p>
+      <p class="hero-lead">빈집 정보(공공) + 경매 실매물(법원) + 판별 기법(근거·판례)을 하나로 모았습니다. 무료 맛보기(상위 2건·판별기 기본·강의 1강)는 가입 없이 바로 쓰고, 전체 24건과 상세 리포트·강의 2~3강은 이용 코드로 잠금 해제됩니다.</p>
     </div>
 
     <h2 class="sec-title">기존 플랫폼 장점 취합 비교표</h2>
@@ -404,10 +417,32 @@
 
 <footer class="site-foot">
   <div class="wrap">
-    <div>위장임차인 판별기 — 정부지원 빈집 찾기 · 실전 프로 경매꾼의 알짜 레이더 (100% 무료)</div>
+    <div>위장임차인 판별기 — 정부지원 빈집 찾기 · 실전 프로 경매꾼의 알짜 레이더 (무료 맛보기 · PRO 잠금)</div>
     <div>기준일 2026-12-26 · 매주 월요일 오전 8시 업데이트 · 정보 제공 목적 · 투자 권유 아님 · 낙찰·수익을 약속하지 않습니다.</div>
   </div>
 </footer>
+
+<!-- ============ 코드 입력 모달 ============ -->
+<div id="gateModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="gateTitle" hidden>
+  <div class="modal-back" data-close="gateModal"></div>
+  <div class="modal-card modal-sm">
+    <button type="button" class="modal-x" data-close="gateModal" aria-label="닫기">✕</button>
+    <div class="m-eyebrow">PRO 잠금 해제</div>
+    <h2 id="gateTitle">이용 코드 입력</h2>
+    <p class="m-lead">코드를 넣으면 나머지 <b>22건</b>의 상세(사건번호·소재지·감정가·최저가·임차인 현황)와 <b>박쌤 강의 2~3강</b>, <b>판별기·상가 대항력 상세 리포트</b>가 열립니다.</p>
+    <form id="gateForm" autocomplete="off">
+      <label class="sr-only" for="gateCode">이용 코드</label>
+      <input id="gateCode" type="text" inputmode="text" autocapitalize="characters" spellcheck="false" placeholder="예: XXXX-XXXX-XXXX-XXXX" maxlength="40" autocomplete="off">
+      <div id="gateErr" class="gate-err" role="alert" hidden></div>
+      <div class="gate-actions">
+        <button type="button" class="btn btn-line" data-close="gateModal">취소</button>
+        <button type="submit" class="btn btn-primary" id="gateSubmit">잠금 해제</button>
+      </div>
+    </form>
+    <p class="m-note">코드는 공개 페이지에 저장되지 않습니다. 확인은 기기 안에서만 이뤄집니다.</p>
+    <p class="m-note">📖 전자책 구매자라면 책 안의 이용 코드를 넣어도 열립니다.</p>
+  </div>
+</div>
 
 <!-- 물건 상세 모달 -->
 <div id="detailModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="detailTitle" hidden>
@@ -431,6 +466,7 @@
 
 <script src="./data.js"></script>
 <script src="./analyzer.js"></script>
+<script src="./gate.js"></script>
 <script src="./app.js" defer></script>
 <script src="./lectures.js" defer></script>
 <script src="https://sangjun-park-psj.github.io/shared/pwa-install.js" defer data-app="위장임차인 판별기" data-no-fab="1" data-sw="./sw.js"></script>

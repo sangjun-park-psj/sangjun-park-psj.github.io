@@ -18,7 +18,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="v2-pro.css?v=2.0.2">
+<link rel="stylesheet" href="v2-pro.css?v=2.0.3">
 
 <script src="../shared/pwa-install.js" defer data-app="부동산 가격 레이더" data-sw="sw.js"></script>
 </head>
@@ -53,6 +53,9 @@
       </span>
     </a>
     <div class="top-actions">
+      <span id="roleChip" class="eo-role-chip" hidden></span>
+      <button type="button" id="gateBtn" class="btn ghost small gate-btn">🔑 코드 입력</button>
+      <button type="button" id="relockBtn" class="btn ghost small gate-btn" hidden>🔒 잠금</button>
       <div class="fs-group" role="group" aria-label="큰 글씨 설정">
         <button type="button" class="fs-btn" data-size="0">보통</button>
         <button type="button" class="fs-btn" data-size="1">크게</button>
@@ -669,7 +672,7 @@
       모든 수치는 예시·추정 데이터로 실제 시세와 다를 수 있습니다. 개인정보를 수집·전송하지 않으며, 모든 계산과 파일 처리는 브라우저 안에서만 이뤄집니다.
       실제 투자·계약 판단 전에는 반드시 국토교통부 실거래가 공개시스템, 한국부동산원 R-ONE, KOSIS, 한국은행 ECOS, KB부동산 등 공식 포털의 원문을 확인하세요.</p>
     <p class="footer-links" id="footerLinks"></p>
-    <p class="fine">© 2026 부동산 가격 레이더 (구 부동산 시세 예보). 외부 자산 0건 · 자체 제작 3D 아이콘 · 오프라인 캐시 estate-outlook-v2.0.2</p>
+    <p class="fine">© 2026 부동산 가격 레이더 (구 부동산 시세 예보). 외부 자산 0건 · 자체 제작 3D 아이콘 · 오프라인 캐시 estate-outlook-v2.0.3</p>
   </footer>
 </main>
 
@@ -687,14 +690,40 @@
 
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
+<!-- 이용 코드 입력 모달 (PRO 잠금 해제) -->
+<div id="gateModal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+  <div class="modal-backdrop" data-close="1"></div>
+  <div class="modal-panel eo-gate-panel">
+    <div class="modal-head">
+      <h3 id="gateTitle">🔑 이용 코드 입력</h3>
+      <button type="button" class="modal-close" data-close="1" aria-label="닫기">✕</button>
+    </div>
+    <div class="modal-body">
+      <p class="eo-gate-lead">코드를 넣으면 <b>🎬 사용법 10강 2~10강</b>, <b>세부 분석 탭 4개</b>(📊 시장강도·공급 · 📈 매물·지수·갭 · 🗺️ 5분위·단지비교 · 🤖 AI점수·거시), <b>⚖️ 경매 사건번호 심화 분석</b>, <b>A4 리포트·다운로드</b>가 열립니다.</p>
+      <form id="gateForm" autocomplete="off">
+        <label class="sr-only" for="gateCode">이용 코드</label>
+        <input id="gateCode" class="eo-gate-input" type="text" inputmode="text" autocapitalize="characters" spellcheck="false" placeholder="예: XXXX-XXXX-XXXX-XXXX" maxlength="40" autocomplete="off">
+        <div id="gateErr" class="eo-gate-err" role="alert" hidden></div>
+        <div class="eo-gate-actions">
+          <button type="button" class="btn ghost" data-close="1">취소</button>
+          <button type="submit" class="btn primary" id="gateSubmit">잠금 해제</button>
+        </div>
+      </form>
+      <p class="eo-gate-note">코드는 공개 페이지에 저장되지 않습니다. 확인은 기기 안에서만 이뤄집니다.</p>
+      <p class="eo-gate-note">📖 전자책 구매자라면 책 안의 이용 코드를 넣어도 열립니다.</p>
+    </div>
+  </div>
+</div>
+
 <!-- A4 인쇄 리포트 영역 (화면에서는 숨김, 인쇄 시에만 표시) -->
 <div id="printReport" class="print-only" aria-hidden="true"></div>
 
+<script src="gate.js"></script>
 <script src="data.js"></script>
 <script src="app.js"></script>
 <script src="nonapt.js"></script>
 <script src="v2-area.js"></script>
-<script src="v2-pro.js?v=2.0.2"></script>
+<script src="v2-pro.js?v=2.0.3"></script>
 <script src="/shared/mobile-back.js" defer></script>
 <script defer src="../shared/db-tracker.js" data-site="estate-outlook"></script>
 </body>

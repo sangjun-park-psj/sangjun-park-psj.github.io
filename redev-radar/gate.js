@@ -8,6 +8,11 @@
   var LS_KEY = 'redevRadarProV1';
   var enc = new TextEncoder();
   var dec = new TextDecoder();
+  var curRole = null;
+
+  function notify() {
+    try { document.dispatchEvent(new CustomEvent('psj-gate-change', { detail: { app: 'redev', role: curRole } })); } catch (e) {}
+  }
 
   function gate() {
     return (window.REDEV_RADAR && window.REDEV_RADAR.gate) || null;
@@ -77,6 +82,7 @@
             try {
               localStorage.setItem(LS_KEY, JSON.stringify({ role: entry.role, key: bytesToB64(new Uint8Array(rawKey)) }));
             } catch (e) {}
+            curRole = entry.role; notify();
             return { role: entry.role, payload: payload };
           });
         });
@@ -100,7 +106,7 @@
       if (!entry || !o.key) return Promise.resolve(null);
       return crypto.subtle.importKey('raw', b64ToBytes(o.key), { name: 'AES-GCM', length: 256 }, false, ['decrypt'])
         .then(function (key) { return decryptBlob(key, entry.blob); })
-        .then(function (payload) { return { role: o.role, payload: payload }; })
+        .then(function (payload) { curRole = o.role; notify(); return { role: o.role, payload: payload }; })
         .catch(function () { clear(); return null; });
     } catch (e) {
       clear();
@@ -110,6 +116,7 @@
 
   function clear() {
     try { localStorage.removeItem(LS_KEY); } catch (e) {}
+    curRole = null; notify();
   }
 
   window.RedevGate = {
@@ -117,6 +124,8 @@
     unlock: unlock,
     restore: restore,
     clear: clear,
-    subtleOK: subtleOK
+    subtleOK: subtleOK,
+    role: function () { return curRole; },
+    isUnlocked: function () { return !!curRole; }
   };
 })();

@@ -1155,13 +1155,14 @@
         '<div class="v2-chance-head"><h5><span class="v2-em-ic">⭐</span> 특별 찬스 · 국가/지자체 개발호재 근거 보드</h5><span class="v2-chance-score">특별 찬스 가점 ' + M.chanceSignal + ' / 100 · 상방 모멘텀 ' + (M.weights.chance * M.chanceSignal).toFixed(1) + '점 반영</span></div>' +
         '<div class="v2-chance-grid">' + chanceCards + '</div>' +
         '<div class="v2-radar-links">' +
-          '<a class="v2-radar-link" href="https://sangjun-park-psj.github.io/land-auction-radar/" target="_blank" rel="noopener noreferrer">🧭 국토선점×탱크옥션 경매 레이더</a>' +
+          '<a class="v2-radar-link" href="https://sangjun-park-psj.github.io/land-auction-radar/" target="_blank" rel="noopener noreferrer">🧭 국토선점 경매레이더</a>' +
           '<a class="v2-radar-link" href="https://sangjun-park-psj.github.io/redev-radar/" target="_blank" rel="noopener noreferrer">🏗️ 재개발·재건축 레이더</a>' +
           '<a class="v2-radar-link" href="https://sangjun-park-psj.github.io/bosang-reader/" target="_blank" rel="noopener noreferrer">💰 토지보상 판독기</a>' +
         '</div>' +
         '<p class="v2-board-note">※ 토글(예/모름/아니오)을 바꾸면 특별 찬스 가점이 위 통합 예측 그래프에 즉시 반영됩니다. 예 +25점 · 모름 +8점 · 아니오 0점(4항목 합계 100점 만점)이며, 항목을 고르지 않은 기본 상태는 모름(+8점)으로 계산합니다. 모든 수치는 예시·추정 참고 프로파일이며 실측이 아닙니다. 아래 v1.1 전망 종합 대시보드의 ‘종합 전망 지수’는 10대 변수만 반영한 값이라 이 통합 점수와 범위가 달라 다를 수 있습니다. 실제 투자·계약 판단 전에는 국토교통부 실거래가·한국부동산원 R-ONE·KOSIS·한국은행 ECOS·KB부동산·대법원 법원경매정보 등 공식 포털의 원문을 확인하세요.</p>' +
       '</div>';
     $('v2IntBoard').innerHTML = boardHtml;
+    if (window.EstateGate && window.EstateGate.applyAuctionLock) window.EstateGate.applyAuctionLock();
   }
 
   /* ============================================================
@@ -1649,9 +1650,24 @@
   function buildGuideModule() {
     var root = $('v2GuideRoot'); if (!root) return;
     var withVideo = GUIDE_LECTURES.filter(function (L) { return !!L.video; }).length;
+    var gate = window.EstateGate || null;
+    var unlocked = !!(gate && gate.isUnlocked && gate.isUnlocked());
+    var lockedN = GUIDE_LECTURES.length - 1;
+    function isLecLocked(L) { return !unlocked && L.no > 1; }
+    function plItem(L) {
+      var lk = isLecLocked(L);
+      return '<button type="button" class="v2-pl-item' + (lk ? ' is-locked' : '') + '" data-lec-jump="' + L.no + '"' + (lk ? ' data-lec-locked="1"' : '') + '><em>' + (L.no < 10 ? '0' : '') + L.no + '</em><span>' + esc(L.title) + '</span><small>' + (lk ? '🔒 ' : '') + esc(L.duration) + '</small></button>';
+    }
     var cards = GUIDE_LECTURES.map(function (L) {
       var has = !!L.video;
-      var player = has
+      var lk = isLecLocked(L);
+      var lockHtml = '<div class="v2-lec-lock" role="button" tabindex="0" data-open-gate="1" aria-label="' + esc(L.title) + ' — PRO 잠금 · 코드 입력 시 전체 시청">' +
+        '<span class="v2-lec-lock-ico" aria-hidden="true">🔒</span>' +
+        '<span class="v2-lec-lock-badge">🔒 PRO 잠금 · 코드 입력 시 전체 시청</span>' +
+        '<b class="v2-lec-lock-t">' + (L.no < 10 ? '0' : '') + L.no + '강 · ' + esc(L.title) + '</b>' +
+        '<small>이 강의 영상은 이용 코드를 입력하면 시청할 수 있습니다. 1강은 무료 맛보기로 바로 볼 수 있습니다.</small>' +
+        '<span class="v2-lec-lock-btn">🔑 코드 입력하기</span></div>';
+      var player = lk ? lockHtml : has
         ? '<video class="v2-video-el" controls playsinline preload="metadata" poster="' + esc(L.poster || '') + '" aria-label="' + esc(L.title) + ' 사용법 영상 (자체 호스팅 MP4)"><source src="' + esc(L.video) + '" type="video/mp4">브라우저가 동영상 재생을 지원하지 않습니다. <a href="' + esc(L.video) + '">영상 파일 열기</a></video>'
         : '<div class="v2-video-slot" role="img" aria-label="영상 제작 중 곧 공개됩니다"><span class="v2-play">▶</span><b>영상 제작 중 · 곧 공개됩니다</b><small>실제 라이브 화면을 캡처해 3분 내외로 제작</small></div>';
       var chap = (L.chapters || []).map(function (c) {
@@ -1662,20 +1678,20 @@
         return '<button type="button" class="v2-chap-btn" data-lec-chapter="' + sec + '" title="이 장면으로 건너뛰기"><b>' + esc(tm) + '</b><span>' + esc(label) + '</span></button>';
       }).join('');
       var pts = (L.points || []).map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('');
-      return '<article class="v2-lec-card" id="v2Lec' + L.no + '">' +
+      return '<article class="v2-lec-card' + (lk ? ' is-locked' : '') + '" id="v2Lec' + L.no + '">' +
         '<div class="v2-lec-head"><span class="v2-lec-no">' + (L.no < 10 ? '0' : '') + L.no + '</span><div><h4 class="v2-lec-title">' + esc(L.title) + '</h4>' +
-          '<div class="v2-lec-meta"><span class="badge ind">' + esc(L.duration) + '</span>' + (has ? '<span class="badge em">▶ 앱에서 바로 재생</span>' : '<span class="badge amber">영상 제작 중 · 곧 공개됩니다</span>') + '<span class="badge violet">' + esc(L.tabLabel) + '</span>' + (L.yt ? '<a class="badge ind v2-yt-link" href="' + esc(L.yt) + '" target="_blank" rel="noopener">유튜브 1강 공개본 ↗</a>' : '') + '</div></div></div>' +
+          '<div class="v2-lec-meta"><span class="badge ind">' + esc(L.duration) + '</span>' + (lk ? '<span class="badge amber">🔒 PRO 잠금 · 코드 입력 시 전체 시청</span>' : (has ? '<span class="badge em">▶ 앱에서 바로 재생</span>' : '<span class="badge amber">영상 제작 중 · 곧 공개됩니다</span>')) + '<span class="badge violet">' + esc(L.tabLabel) + '</span>' + (L.yt ? '<a class="badge ind v2-yt-link" href="' + esc(L.yt) + '" target="_blank" rel="noopener">유튜브 1강 공개본 ↗</a>' : '') + '</div></div></div>' +
         '<p class="v2-lec-desc">' + esc(L.desc) + '</p>' +
         player +
-        (pts ? '<div class="v2-lec-points"><b>핵심 포인트</b><ul>' + pts + '</ul></div>' : '') +
-        (chap ? '<div class="v2-lec-chap" aria-label="챕터 — 누르면 해당 장면으로 이동">' + chap + '</div>' : '') +
-        '<div class="v2-lec-foot"><button type="button" class="btn small primary" data-goto-tab="' + L.tab + '">' + esc(L.tabLabel) + ' 바로가기 →</button>' + (L.appTab ? '<button type="button" class="btn small ghost" data-goto-tab="' + L.appTab + '">' + esc(L.appTabLabel) + ' 바로가기 →</button>' : '') + (has ? '<span class="fine">' + esc(L.fileNote || ('자체 호스팅 MP4 · ' + L.duration)) + '</span>' : '<span class="fine">영상 준비 중</span>') + '</div>' +
+        (lk ? '' : (pts ? '<div class="v2-lec-points"><b>핵심 포인트</b><ul>' + pts + '</ul></div>' : '')) +
+        (lk ? '' : (chap ? '<div class="v2-lec-chap" aria-label="챕터 — 누르면 해당 장면으로 이동">' + chap + '</div>' : '')) +
+        '<div class="v2-lec-foot"><button type="button" class="btn small primary" data-goto-tab="' + L.tab + '">' + esc(L.tabLabel) + ' 바로가기 →</button>' + (L.appTab ? '<button type="button" class="btn small ghost" data-goto-tab="' + L.appTab + '">' + esc(L.appTabLabel) + ' 바로가기 →</button>' : '') + (lk ? '<span class="fine">1강 무료 맛보기 · 2~' + lockedN + '강 코드 입력 시 전체 시청</span>' : (has ? '<span class="fine">' + esc(L.fileNote || ('자체 호스팅 MP4 · ' + L.duration)) + '</span>' : '<span class="fine">영상 준비 중</span>')) + '</div>' +
       '</article>';
     }).join('');
     root.innerHTML = '<div class="v2-mod">' +
-      '<div class="v2-guide-hero"><h3>🎬 부동산 가격 레이더 사용법 10강 <span class="badge em">영상 ' + withVideo + '편 공개 · 앱에서 바로 재생</span></h3>' +
-      '<p>실제 라이브 화면을 캡처해 만든 <b>3분 내외 사용법 영상 10편</b>입니다. 영상은 앱에 직접 내장된 MP4로 이 탭에서 <b>바로 재생</b>되고, 재생목록 카드나 각 카드의 <b>챕터</b>를 누르면 해당 장면으로 건너뜁니다. 각 카드의 <b>바로가기</b> 버튼으로 실제 기능을 바로 써 볼 수 있습니다.</p>' +
-      '<div class="v2-playlist-card"><b>▶ 재생목록 「부동산 가격 레이더 사용법 10강」</b><div class="v2-playlist-list">' + GUIDE_LECTURES.map(function (L) { return '<button type="button" class="v2-pl-item" data-lec-jump="' + L.no + '"><em>' + (L.no < 10 ? '0' : '') + L.no + '</em><span>' + esc(L.title) + '</span><small>' + esc(L.duration) + '</small></button>'; }).join('') + '</div></div></div>' +
+      '<div class="v2-guide-hero"><h3>🎬 부동산 가격 레이더 사용법 10강 ' + (unlocked ? '<span class="badge em">영상 ' + withVideo + '편 공개 · 앱에서 바로 재생</span>' : '<span class="badge amber">1강 무료 맛보기 · 2~' + lockedN + '강 PRO 잠금(코드 입력 시 전체 시청)</span>') + '</h3>' +
+      '<p>실제 라이브 화면을 캡처해 만든 <b>3분 내외 사용법 영상 10편</b>입니다. 영상은 앱에 직접 내장된 MP4로 이 탭에서 <b>바로 재생</b>되고, 재생목록 카드나 각 카드의 <b>챕터</b>를 누르면 해당 장면으로 건너뜁니다. 각 카드의 <b>바로가기</b> 버튼으로 실제 기능을 바로 써 볼 수 있습니다.</p>' + (unlocked ? '' : ' <b>1강은 무료 맛보기</b>로 바로 볼 수 있고, <b>2~' + lockedN + '강</b>은 <b>이용 코드</b>를 입력하면 전체 시청할 수 있습니다.') +
+      '<div class="v2-playlist-card"><b>▶ 재생목록 「부동산 가격 레이더 사용법 10강」</b><div class="v2-playlist-list">' + GUIDE_LECTURES.map(plItem).join('') + '</div></div></div>' +
       '<div class="v2-lecture-grid">' + cards + '</div>' +
       '<div class="v2-card" style="margin-top:14px"><p class="v2-fine">※ 각 강의 영상은 1280×720 H.264 MP4(편당 약 5MB)로 앱에 직접 내장되어 있으며, 오프라인 캐시(서비스워커 프리캐시)에는 큰 영상 파일을 넣지 않습니다. 내레이션은 AI 합성 음성(박쌤 톤)이며, 모든 초기 수치는 예시·추정 참고 프로파일(실측 아님)입니다.</p></div>' +
     '</div>';
@@ -1701,7 +1717,11 @@
       b.addEventListener('click', function () {
         var card = document.getElementById('v2Lec' + b.getAttribute('data-lec-jump'));
         if (card) card.scrollIntoView({ block: 'start', behavior: 'smooth' });
+        if (b.getAttribute('data-lec-locked') === '1' && gate && gate.open) gate.open();
       });
+    });
+    Array.prototype.forEach.call(root.querySelectorAll('.v2-lec-lock'), function (b) {
+      b.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (gate && gate.open) gate.open(); } });
     });
   }
 
@@ -2109,6 +2129,12 @@
 
   window.EOV2 = {
     tabs: V2_TABS,
+    refreshLock: function () {
+      updateIntegration();
+      var st = getState();
+      if (st && DETAIL_TABS.indexOf(st.tab) >= 0) showDetailTab(st.tab);
+      if (window.EstateGate && window.EstateGate.applyAuctionLock) window.EstateGate.applyAuctionLock();
+    },
     guideLectures: GUIDE_LECTURES,
     reportHtml: function (no) { return (typeof reportHtml === 'function') ? reportHtml(no) : ''; },
     getModel: function () { return getModel(); },

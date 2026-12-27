@@ -1,6 +1,6 @@
-/* 재개발·재건축 알짜 선점 레이더 — 서비스워커 (캐시 prefix: redev-radar- · 버전 v4: 🎬 박쌤 강의 탭 · 앱 내장 MP4) */
+/* 재개발·재건축 알짜 선점 레이더 — 서비스워커 (캐시 prefix: redev-radar- · 버전 v5: 🎬 박쌤 강의 2~3강 PRO 잠금 · 앱 내장 MP4) */
 const CACHE_PREFIX = "redev-radar-";
-const CACHE = "redev-radar-v4";
+const CACHE = "redev-radar-v5";
 const ASSETS = [
   "./",
   "./index.html",
@@ -57,6 +57,8 @@ self.addEventListener("fetch", (event) => {
 
   const scopePath = new URL(self.registration.scope).pathname;
   if (url.pathname.indexOf(scopePath) !== 0) return;
+  /* 강의 영상(대용량 MP4)은 서비스워커 캐시(오프라인 프리캐시)에 넣지 않음 */
+  if (/\.(mp4|webm|mov|m4v)$/i.test(url.pathname)) return;
 
   /* HTML 내비게이션: 네트워크 우선 → 실패 시 캐시 → 오프라인 페이지 */
   if (request.mode === "navigate") {

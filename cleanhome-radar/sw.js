@@ -1,9 +1,9 @@
-/* 위장임차인 판별기 — 서비스워커 (캐시 prefix: cleanhome-radar- · 버전 cleanhome-radar-v3: 🎬 박쌤 강의 탭 · 앱 내장 MP4) */
+/* 위장임차인 판별기 — 서비스워커 (캐시 prefix: cleanhome-radar- · 버전 cleanhome-radar-v4: PRO 잠금 게이트 gate.js · 🎬 박쌤 강의 탭 · 앱 내장 MP4) */
 const CACHE_PREFIX = "cleanhome-radar-";
-const CACHE = "cleanhome-radar-v3";
+const CACHE = "cleanhome-radar-v4";
 const SHELL = "./index.html";
 const ASSETS = [
-  "./", "./index.html", "./styles.css", "./lectures.css", "./data.js", "./analyzer.js", "./app.js", "./lectures.js",
+  "./", "./index.html", "./styles.css", "./lectures.css", "./data.js", "./analyzer.js", "./gate.js", "./app.js", "./lectures.js",
   "./manifest.json", "./offline.html", "./llms.txt",
   "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-maskable-512.png", "./icons/apple-touch-icon.png"
 ];
@@ -42,6 +42,8 @@ self.addEventListener("fetch", (event) => {
   if (url.origin !== self.location.origin) return; /* 외부 링크·공유 스크립트는 가로채지 않음 */
   const scopePath = new URL(self.registration.scope).pathname;
   if (url.pathname.indexOf(scopePath) !== 0) return;
+  /* 강의 영상(대용량 MP4)은 서비스워커 캐시(오프라인 프리캐시)에 넣지 않음 */
+  if (/\.(mp4|webm|mov|m4v)$/i.test(url.pathname)) return;
 
   if (request.mode === "navigate") {
     event.respondWith(

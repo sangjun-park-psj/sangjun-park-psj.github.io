@@ -7,6 +7,14 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
+  /* ================= PRO 잠금 게이트 (gate.js) ================= */
+  function gateApi() { return window.CleanGate || null; }
+  function gateUnlocked() { var g = gateApi(); return !!(g && g.isUnlocked && g.isUnlocked()); }
+  function openGate() { var g = gateApi(); if (g && g.open) g.open(); }
+  var FREE_IDS = ['2398623', '2406545'];   /* 기일 임박순 상위 2건 — 무료 맛보기 */
+  function isFreePreview(x) { return FREE_IDS.indexOf(String(x.id)) >= 0; }
+  function itemLocked(x) { return !gateUnlocked() && !isFreePreview(x); }
+
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
   function wonShort(w) {
     w = Number(w) || 0;
@@ -102,10 +110,11 @@
     if (state.sort === 'price') items.sort(function (a, b) { return (a.minBid || 0) - (b.minBid || 0); });
 
     var cnt = $('#radarCount');
-    if (cnt) cnt.textContent = '표시 ' + items.length + '건 / 전체 ' + allItems().length + '건';
+    if (cnt) cnt.textContent = '표시 ' + items.length + '건 / 전체 ' + allItems().length + '건' + (gateUnlocked() ? ' · 잠금 해제' : ' · 무료 맛보기 ' + FREE_IDS.length + '건 · 잠금 ' + (allItems().length - FREE_IDS.length) + '건');
     var grid = $('#cardGrid');
     if (!items.length) { grid.innerHTML = '<div class="empty">조건에 맞는 물건이 없습니다. 필터를 조정해 보세요.</div>'; return; }
     grid.innerHTML = items.map(function (x) {
+      if (itemLocked(x)) return lockedCardHtml(x);
       var d = daysFromBase(x.bidDate);
       var cls = x.type === 'A' ? 'type-A' : 'type-B';
       var bcls = x.type === 'A' ? 'badge-A' : 'badge-B';
@@ -131,11 +140,24 @@
     }).join('');
   }
 
+  function lockedCardHtml(x) {
+    var cls = x.type === 'A' ? 'type-A' : 'type-B';
+    var bcls = x.type === 'A' ? 'badge-A' : 'badge-B';
+    return '<article class="card is-locked ' + cls + '" data-id="' + esc(x.id) + '" data-type="' + x.type + '" data-open-gate="1">' +
+      '<div class="card-top"><span class="badge ' + bcls + '">' + esc(x.badge) + '</span><span class="badge b-lock">🔒 PRO 잠금</span><span class="dday">' + ddayLabel(x.bidDate) + ' · ' + esc(x.bidDate) + '</span></div>' +
+      '<h3>🔒 사건번호 · 소재지 잠금</h3>' +
+      '<div class="loc">' + esc(x.region) + ' · ' + esc(x.kind) + ' · 할인율 ' + (x.discountPct != null ? x.discountPct : '-') + '%</div>' +
+      '<div class="lockline"><span>🔒</span><span class="bar"></span><span>사건번호 · 감정가 · 임차인 현황</span></div>' +
+      '<div class="card-actions"><button type="button" class="btn btn-primary" data-open-gate="1">🔑 코드 입력하고 열기</button></div>' +
+      '</article>';
+  }
+
   function openModal(id) { var m = document.getElementById(id); if (m) { m.hidden = false; document.body.style.overflow = 'hidden'; } }
   function closeModal(id) { var m = document.getElementById(id); if (m) { m.hidden = true; document.body.style.overflow = ''; } }
 
   function showDetail(tid) {
     var x = findItem(tid); if (!x) return;
+    if (itemLocked(x)) { openGate(); return; }
     var b = $('#detailBody');
     var bcls = x.type === 'A' ? 'badge-A' : 'badge-B';
     b.innerHTML =
@@ -184,6 +206,7 @@
   ];
   function showService(tid) {
     var x = findItem(tid); if (!x) return;
+    if (itemLocked(x)) { openGate(); return; }
     var list = x.type === 'A' ? CHECK_A : CHECK_B;
     var b = $('#serviceBody');
     b.innerHTML =
@@ -276,6 +299,7 @@
 
   function renderResult(st) {
     var out = $('#analysisResult'); if (!out) return;
+    if (!gateUnlocked()) { renderResultLocked(st); return; }
     var res = st.res, inp = st.inp;
     var domBars = res.domainScores.map(function (d) {
       var pct = Math.round(d.score / d.dom.weight * 100);
@@ -323,10 +347,52 @@
     out.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
+  /* 위장임차인 판별기 — 잠김 상태: 점수·등급 + 첫 항목 근거 카드만 무료 맛보기, 상세 리포트는 잠금 */
+  function renderResultLocked(st) {
+    var out = $('#analysisResult'); if (!out) return;
+    var res = st.res;
+    var n = res.cards.length;
+    var autoHtml = res.auto.length ? res.auto.map(function (a) { return '<div class="auto-item ' + a.lv + '"><b>' + esc(a.t) + '</b><span>' + esc(a.d) + '</span></div>'; }).join('') : '<div class="auto-item neutral"><b>기본 정보가 비어 있습니다</b><span>입력하시면 대항력·확정일자·소액임차인 자동 점검이 함께 표시됩니다.</span></div>';
+    var firstCard = '';
+    if (res.cards.length) {
+      var c = res.cards[0], ev = c.it.ev;
+      firstCard = '<div class="res-card"><h4 class="d-sec" style="margin-top:0">👀 무료 맛보기 — 첫 항목 근거 카드 <span class="opt">(체크 ' + n + '개 항목 중 1개)</span></h4>' +
+        '<div class="ev-card lv-' + c.lv + '">' +
+        '<div class="ev-head"><span class="tag">' + c.dom.no + '. ' + esc(c.dom.name) + '</span><b>' + esc(c.it.label) + '</b><span class="tag">+' + c.it.w + '점</span></div>' +
+        '<div class="ev-grid">' +
+          '<div class="ev-cell wide"><div class="k">① 판별 근거 (무엇을 의미하나)</div><div class="v">' + esc(ev.mean) + '</div></div>' +
+          '<div class="ev-cell"><div class="k">② 법령·대법원 판례 근거</div><div class="v">' + esc(ev.law) + '</div></div>' +
+          '<div class="ev-cell"><div class="k">③ 입증 방법·필요 서류</div><div class="v">' + esc(ev.prove) + '</div></div>' +
+          '<div class="ev-cell"><div class="k">④ 출처 구분</div><div class="v">' + esc(ev.src) + '</div></div>' +
+        '</div></div></div>';
+    }
+    out.innerHTML =
+      '<div class="res-card" id="resReport">' +
+        '<div class="res-top">' +
+          '<div class="gauge" style="--p:' + res.score + ';--gc:' + gaugeColor(res.score) + '"><div class="gauge-txt"><span class="n">' + res.score + '</span><span class="l">/ 100점</span></div></div>' +
+          '<div style="flex:1;min-width:220px">' +
+            '<div class="d-sub" style="margin:0 0 4px">' + esc(st.label || '위장임차인 판별 결과') + ' · ' + new Date(st.ts).toLocaleString('ko-KR') + ' · 무료 맛보기</div>' +
+            '<span class="grade-badge ' + gradeCls(res.grade.key) + '">위험 등급: ' + esc(res.grade.label) + '</span>' +
+            '<p class="res-desc">' + esc(res.grade.desc) + '</p>' +
+          '</div>' +
+        '</div>' +
+        '<div class="d-sec"><h4>기본 정보 자동 정합성 진단</h4><div class="auto-checks">' + autoHtml + '</div></div>' +
+      '</div>' +
+      firstCard +
+      '<div class="res-card lock-panel-card">' +
+        '<div class="lock-head"><span aria-hidden="true">🔒</span> <b>PRO 잠금 · 상세 판정 리포트</b></div>' +
+        '<p>9개 영역별 점수 막대 · 항목별 1:1 근거 카드 전체(' + n + '개 항목) · 관련 대법원 판례 · 근거 기반 액션 로드맵 · 결과 저장·JSON 내보내기·인쇄/PDF는 <b>이용 코드</b>를 입력하면 열립니다.</p>' +
+        '<div class="lock-actions"><button type="button" class="btn btn-primary" data-open-gate="1">🔑 코드 입력하기</button></div>' +
+      '</div>' +
+      '<div class="disclaimer">법률 고지: 이 리포트는 참고용 의심 지표이며 위장 임대차 여부의 최종 판단은 법원의 증거 심리 결과에 따릅니다. 법령·시행령 기준(소액임차인 기준 시행 2026.7.1.)은 바뀔 수 있으므로 입찰·소송 전 최신 법령과 법원 공부를 확인하세요. 이 앱은 법률 자문이 아닙니다.</div>';
+    out.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
   var currentLabel = '';
 
   function prefillAnalyzer(tid) {
     var x = findItem(tid); if (!x) return;
+    if (itemLocked(x)) { openGate(); return; }
     buildChecklist();
     var p = x.prefill || {};
     $('#inMalsoDate').value = p.malsoDate || '';
@@ -397,12 +463,14 @@
       toast('입력과 체크를 초기화했습니다');
     });
     var bS = $('#btnSave'); if (bS) bS.addEventListener('click', function () {
+      if (!gateUnlocked()) { openGate(); toast('코드 입력 후 상세 리포트를 저장할 수 있습니다'); return; }
       if (!lastResult) { toast('먼저 [판별 실행]을 해 주세요'); return; }
       var arr = loadSaved();
       arr.unshift({ ts: new Date().toISOString(), label: lastResult.label || '수동 입력 판별', score: lastResult.res.score, gradeLabel: lastResult.res.grade.label, inp: lastResult.inp, checked: lastResult.checked });
       writeSaved(arr); renderSaved(); toast('판별 결과를 이 기기에 저장했습니다');
     });
     var bE = $('#btnExport'); if (bE) bE.addEventListener('click', function () {
+      if (!gateUnlocked()) { openGate(); toast('코드 입력 후 JSON으로 내보낼 수 있습니다'); return; }
       if (!lastResult) { toast('먼저 [판별 실행]을 해 주세요'); return; }
       var payload = { app: '위장임차인 판별기', generatedAt: new Date().toISOString(), input: lastResult.inp, checked: lastResult.checked, score: lastResult.res.score, grade: lastResult.res.grade.label, domainScores: lastResult.res.domainScores.map(function (d) { return { domain: d.dom.name, score: d.score, weight: d.dom.weight }; }), evidence: lastResult.res.cards.map(function (c) { return { domain: c.dom.name, item: c.it.label, points: c.it.w, meaning: c.it.ev.mean, law: c.it.ev.law, prove: c.it.ev.prove, source: c.it.ev.src }; }) };
       var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
@@ -410,7 +478,7 @@
       document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
       toast('JSON 파일로 내보냈습니다');
     });
-    var bP = $('#btnPrint'); if (bP) bP.addEventListener('click', function () { if (!lastResult) { toast('먼저 [판별 실행]을 해 주세요'); return; } window.print(); });
+    var bP = $('#btnPrint'); if (bP) bP.addEventListener('click', function () { if (!gateUnlocked()) { openGate(); toast('코드 입력 후 근거 포함 인쇄/PDF를 이용할 수 있습니다'); return; } if (!lastResult) { toast('먼저 [판별 실행]을 해 주세요'); return; } window.print(); });
     // library
     var lib = $('#libraryBody');
     if (lib) {
@@ -664,8 +732,26 @@
       facts + notes + (extra || '') + '</div>';
   }
 
+  /* 상가 대항력 체크 — 잠김 상태: ① 대항력 발생일 판정만 무료 맛보기, 나머지·종합 판정은 잠금 */
+  function renderMarketLocked(res) {
+    var out = $('#mkResult'); if (!out) return;
+    out.innerHTML =
+      '<div class="res-card" id="mkReport"><div class="mk-sum">' +
+        '<span class="grade-badge grade-idle">🔒 종합 판정 잠금</span>' +
+        '<p class="res-desc">종합 판정과 전체 체크 결과(② 구분등기 미비 상가 전체 보증금 합산 · ③ 확정일자 · 상가건물 임대차현황서 발급 안내)는 <b>이용 코드</b>를 입력하면 열립니다. 아래 <b>① 대항력 발생일 판정</b>은 무료 맛보기로 제공됩니다.</p>' +
+      '</div></div>' +
+      mkCardHtml(res.tenancy) +
+      '<div class="res-card lock-panel-card">' +
+        '<div class="lock-head"><span aria-hidden="true">🔒</span> <b>PRO 잠금 · 전체 체크 결과</b></div>' +
+        '<p>② 구분등기 미비 상가 — 전체 보증금 합산(예상 낙찰가 대비 배당 비율 판정) · ③ 확정일자 · 상가건물 임대차현황서 발급 안내 · 종합 판정 · 결과 인쇄/PDF는 <b>이용 코드</b>를 입력하면 열립니다.</p>' +
+        '<div class="lock-actions"><button type="button" class="btn btn-primary" data-open-gate="1">🔑 코드 입력하기</button></div>' +
+      '</div>' +
+      '<div class="disclaimer"><b>법률 고지:</b> 이 리포트는 참고용 체크 결과이며 법률 자문이 아닙니다. 최종 권리분석·입찰 판단은 등기부등본·매각물건명세서·현황조사서·상가건물 임대차현황서 원문 확인이 필수입니다. 배당 비율 기준(70%·90%)은 이 도구의 참고 기준이며, 최우선변제·당해세·집행비용·배당순위는 반영하지 않았습니다.</div>';
+  }
+
   function renderMarket(res) {
     var out = $('#mkResult'); if (!out) return;
+    if (!gateUnlocked()) { renderMarketLocked(res); return; }
     var ov = res.overall;
     var lbl = ov === 'danger' ? '종합 판정: 위험 — 즉시 확인 필요' : ov === 'caution' ? '종합 판정: 주의 — 추가 확인 필요' : ov === 'safe' ? '종합 판정: 안전 — 입력 기준 통과' : '종합 판정: 입력 대기';
     var desc = ov === 'danger' ? '입력값 기준으로 대항력 인수 또는 배당에서 위험 신호가 있습니다. 등기부등본·매각물건명세서·상가건물 임대차현황서 원문으로 확인하세요.' : ov === 'caution' ? '입력이 더 필요하거나 경계에 있습니다. 빠진 항목을 채우고 공부 원문을 확인하세요.' : ov === 'safe' ? '입력값 기준으로 말소기준권리보다 늦고 배당 여유가 있습니다. 최종 판단은 등기부·매각물건명세서로 확인하세요.' : '왼쪽에 날짜와 금액을 입력한 뒤 [체크 실행]을 누르면 이곳에 판정 리포트가 표시됩니다.';
@@ -698,7 +784,7 @@
       ids.forEach(function (id) { var el = document.getElementById(id); if (!el) return; if (el.tagName === 'SELECT') el.selectedIndex = 0; else el.value = ''; });
       runMarket(); toast('입력을 초기화했습니다');
     });
-    var bP = $('#mkPrint'); if (bP) bP.addEventListener('click', function () { window.print(); });
+    var bP = $('#mkPrint'); if (bP) bP.addEventListener('click', function () { if (!gateUnlocked()) { openGate(); toast('코드 입력 후 결과 인쇄/PDF를 이용할 수 있습니다'); return; } window.print(); });
     runMarket();
   }
 
@@ -731,5 +817,11 @@
     else document.body.setAttribute('data-tab', 'radar');
     // 탭 버튼 외부에서 switchTab 호출용
     window.__chaSwitchTab = switchTab;
+    // 잠금 해제/재잠금 시 화면 즉시 갱신 (gate.js 가 psj-gate-change 발송)
+    document.addEventListener('psj-gate-change', function () {
+      renderRadar();
+      if (lastResult) renderResult(lastResult);
+      runMarket();
+    });
   });
 })();
