@@ -298,7 +298,7 @@ window.CHA_ENGINE = (function () {
     var reg = REGIONS[inp.regionClass] || REGIONS.other;
 
     if (malso && moveIn) {
-      var d = daysBetween(malso, moveIn);
+      var d = daysBetween(moveIn, malso);   /* 말소기준일 − 전입일: 양수 = 전입이 앞섬 */
       if (d >= 0) {
         out.push({ k: 'opp', t: '대항력 여지 있음 — 전입일이 말소기준권리보다 ' + Math.abs(d) + '일 앞섬', d: '전입일이 말소기준권리 설정일보다 앞서면 임차인이 대항력·우선변제권을 주장할 수 있습니다. 배당·인수 여부를 반드시 확인하세요.', lv: 'high' });
       } else if (Math.abs(d) <= 60) {
@@ -308,7 +308,7 @@ window.CHA_ENGINE = (function () {
       }
     }
     if (moveIn && conf) {
-      var dc = daysBetween(moveIn, conf);
+      var dc = daysBetween(conf, moveIn);   /* 전입일 − 확정일자: 양수 = 확정일자가 앞섬 */
       if (dc > 0) out.push({ k: 'conf_before', t: '확정일자가 전입일보다 ' + dc + '일 빠름 — 기록 정합성 의문', d: '확정일자는 전입신고 후에 받는 것이 원칙입니다. 확정일자 부여현황과 주민등록 초본을 대조하세요.', lv: 'high' });
       else if (dc === 0) out.push({ k: 'conf_same', t: '전입일과 확정일자가 같은 날', d: '한꺼번에 처리한 서류일 수 있습니다. 계약서 작성일·신청 경로를 확인하세요.', lv: 'caution' });
       else out.push({ k: 'conf_after', t: '확정일자가 전입일보다 ' + Math.abs(dc) + '일 뒤 — 순서 정상', d: '전입 후 확정일자 순서 자체는 통상적입니다. 다만 확정일자가 배당요구종기일 이후인지 확인하세요.', lv: 'neutral' });

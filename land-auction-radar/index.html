@@ -27,6 +27,7 @@
 <link rel="icon" type="image/png" href="./icons/icon-192.png">
 <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
 <link rel="stylesheet" href="./styles.css">
+<link rel="stylesheet" href="./lectures.css">
 </head>
 <body>
 
@@ -53,6 +54,7 @@
       <button type="button" id="tabRadar" class="tab is-active" role="tab" aria-selected="true" aria-controls="viewRadar">알짜 레이더</button>
       <button type="button" id="tabQuick" class="tab" role="tab" aria-selected="false" aria-controls="viewQuick">⚡ 온비드 빠른입찰</button>
       <button type="button" id="tabBasis" class="tab" role="tab" aria-selected="false" aria-controls="viewBasis">참고 근거</button>
+      <button type="button" id="tabLectures" class="tab" role="tab" aria-selected="false" aria-controls="viewLectures">🎬 박쌤 강의</button>
     </nav>
 
     <div class="top-actions">
@@ -291,6 +293,32 @@
       </div>
     </div>
   </section>
+
+  <!-- ============ 🎬 박쌤 강의 (앱 내장 영상 3편 · 추가) ============ -->
+  <section id="viewLectures" role="tabpanel" aria-labelledby="tabLectures" hidden>
+    <div class="wrap">
+      <div class="lec-root" id="lectureRoot">
+        <div class="lec-hero">
+          <p class="lec-kicker">🎬 박쌤 강의 · 웹앱 내장 영상 3편</p>
+          <h2>국토선점 경매 레이더 <em>3분 사용법</em> — 박쌤과 함께</h2>
+          <p>10분 경매스쿨 박쌤의 목소리와 3D 캐릭터로 앱 핵심 기능을 3편에 담았습니다. 아래 플레이어에서 바로 재생하거나, 오른쪽 강의 카드를 눌러 이동하세요.</p>
+          <div class="lec-hero-tags"><span>앱 내장 MP4 · 1280×720</span><span>3편 · 각 2:30~3:30</span><span>박쌤 3D 캐릭터 3포즈</span></div>
+        </div>
+        <div class="lec-grid">
+          <div class="lec-player-card">
+            <video id="lecVideo" controls playsinline preload="metadata" poster="./videos/poster_ep01.jpg" width="1280" height="720">
+              <source id="lecSource" src="./videos/ep01.mp4" type="video/mp4">
+              이 브라우저는 MP4 영상을 지원하지 않습니다. <a href="./videos/ep01.mp4">1강 영상 파일 보기</a>
+            </video>
+            <div class="lec-now" id="lecNow"></div>
+          </div>
+          <aside class="lec-list" id="lecList" aria-label="강의 선택"></aside>
+        </div>
+        <div class="lec-detail" id="lecDetail"></div>
+        <p class="lec-foot">🎬 박쌤 강의는 이 앱 안에 포함된 MP4 영상으로 재생됩니다. 별도 외부 접속 없이 이 앱 안에서 바로 볼 수 있으며, 교육·참고용 고지는 모든 강의에 공통 적용됩니다.</p>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer class="site-foot">
@@ -337,6 +365,7 @@
 <script src="./gate.js" defer></script>
 <script src="./app.js" defer></script>
 <script src="./quick.js" defer></script>
+<script src="./lectures.js" defer></script>
 <script src="./shared/pwa-install.js" defer data-app="국토선점 경매 레이더" data-no-fab="1" data-sw="./sw.js"></script>
 <script src="./shared/mobile-back.js" defer></script>
 <script defer src="https://sangjun-park-psj.github.io/shared/db-tracker.js" data-site="land-auction-radar"></script>

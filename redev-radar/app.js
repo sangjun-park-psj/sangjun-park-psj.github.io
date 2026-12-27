@@ -643,7 +643,7 @@
     state.tab = name;
     var tabs = document.querySelectorAll('.tab');
     for (var i = 0; i < tabs.length; i++) tabs[i].classList.toggle('is-on', tabs[i].getAttribute('data-tab') === name);
-    ['radar', 'guide', 'sim', 'pricing'].forEach(function (n) { $('view-' + n).hidden = (n !== name); });
+    ['radar', 'guide', 'sim', 'pricing', 'lectures'].forEach(function (n) { $('view-' + n).hidden = (n !== name); });
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
@@ -757,6 +757,10 @@
     renderGuide();
     renderSim();
     $('footSrc').textContent = '데이터 출처: ' + ((RR.meta && RR.meta.source_note) || '') + ' · ' + ((RR.meta && RR.meta.disclaimer) || '');
+    if (location.hash === '#guide') switchTab('guide');
+    else if (location.hash === '#sim') switchTab('sim');
+    else if (location.hash === '#pricing') switchTab('pricing');
+    else if (location.hash === '#lectures') switchTab('lectures');
     if (window.RedevGate) {
       window.RedevGate.restore().then(function (res) {
         if (res) { applyUnlock(res); }

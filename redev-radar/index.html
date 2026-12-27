@@ -13,6 +13,7 @@
 <link rel="icon" href="./icons/icon-192.png">
 <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
 <link rel="stylesheet" href="./styles.css">
+<link rel="stylesheet" href="./lectures.css">
 </head>
 <body>
 
@@ -37,6 +38,7 @@
     <button class="tab" data-tab="guide" type="button">📚 절차 가이드</button>
     <button class="tab" data-tab="sim" type="button">🧮 수익·전략 시뮬레이터 <span class="lock-dot" id="simLockDot">🔒</span></button>
     <button class="tab" data-tab="pricing" type="button">💳 요금제</button>
+    <button class="tab" data-tab="lectures" type="button">🎬 박쌤 강의</button>
   </nav>
 </header>
 
@@ -231,6 +233,32 @@
 
     <p class="section-foot">※ 본 화면의 모든 금액·단계·일정은 참고 정보이며 투자 권유가 아닙니다. 입찰 전 법원 공부(등기부등본·매각물건명세서·현황조사서·감정평가서)와 구청·조합·세무사 확인이 필수입니다.</p>
   </section>
+
+  <!-- ============ 🎬 박쌤 강의 (앱 내장 영상 3편 · 추가) ============ -->
+  <section id="view-lectures" class="view" hidden>
+    <div class="wrap">
+      <div class="lec-root" id="lectureRoot">
+        <div class="lec-hero">
+          <p class="lec-kicker">🎬 박쌤 강의 · 웹앱 내장 영상 3편</p>
+          <h2>재개발·재건축 알짜 선점 레이더 <em>3분 사용법</em> — 박쌤과 함께</h2>
+          <p>10분 경매스쿨 박쌤의 목소리와 3D 캐릭터로 앱 핵심 기능을 3편에 담았습니다. 아래 플레이어에서 바로 재생하거나, 오른쪽 강의 카드를 눌러 이동하세요.</p>
+          <div class="lec-hero-tags"><span>앱 내장 MP4 · 1280×720</span><span>3편 · 각 2:30~3:30</span><span>박쌤 3D 캐릭터 3포즈</span></div>
+        </div>
+        <div class="lec-grid">
+          <div class="lec-player-card">
+            <video id="lecVideo" controls playsinline preload="metadata" poster="./videos/poster_ep01.jpg" width="1280" height="720">
+              <source id="lecSource" src="./videos/ep01.mp4" type="video/mp4">
+              이 브라우저는 MP4 영상을 지원하지 않습니다. <a href="./videos/ep01.mp4">1강 영상 파일 보기</a>
+            </video>
+            <div class="lec-now" id="lecNow"></div>
+          </div>
+          <aside class="lec-list" id="lecList" aria-label="강의 선택"></aside>
+        </div>
+        <div class="lec-detail" id="lecDetail"></div>
+        <p class="lec-foot">🎬 박쌤 강의는 이 앱 안에 포함된 MP4 영상으로 재생됩니다. 별도 외부 접속 없이 이 앱 안에서 바로 볼 수 있으며, 교육·참고용 고지는 모든 강의에 공통 적용됩니다.</p>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer class="foot">
@@ -270,6 +298,7 @@
 <script src="./data.js"></script>
 <script src="./gate.js"></script>
 <script src="./app.js"></script>
+<script src="./lectures.js"></script>
 <script src="./shared/pwa-install.js" defer data-app="재개발·재건축 알짜 선점 레이더" data-no-fab="1" data-sw="./sw.js"></script>
 <script src="./shared/mobile-back.js" defer></script>
 </body>

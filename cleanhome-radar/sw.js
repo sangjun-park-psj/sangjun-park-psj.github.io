@@ -1,9 +1,9 @@
-/* 위장임차인 판별기 — 서비스워커 (캐시 prefix: cleanhome-radar- · 버전 cleanhome-radar-v2) */
+/* 위장임차인 판별기 — 서비스워커 (캐시 prefix: cleanhome-radar- · 버전 cleanhome-radar-v3: 🎬 박쌤 강의 탭 · 앱 내장 MP4) */
 const CACHE_PREFIX = "cleanhome-radar-";
-const CACHE = "cleanhome-radar-v2";
+const CACHE = "cleanhome-radar-v3";
 const SHELL = "./index.html";
 const ASSETS = [
-  "./", "./index.html", "./styles.css", "./data.js", "./analyzer.js", "./app.js",
+  "./", "./index.html", "./styles.css", "./lectures.css", "./data.js", "./analyzer.js", "./app.js", "./lectures.js",
   "./manifest.json", "./offline.html", "./llms.txt",
   "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-maskable-512.png", "./icons/apple-touch-icon.png"
 ];

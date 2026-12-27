@@ -1,6 +1,6 @@
-/* 재개발·재건축 알짜 선점 레이더 — 서비스워커 (캐시 prefix: redev-radar- · 버전 v2: 월 구독 3단 요금제 추가) */
+/* 재개발·재건축 알짜 선점 레이더 — 서비스워커 (캐시 prefix: redev-radar- · 버전 v4: 🎬 박쌤 강의 탭 · 앱 내장 MP4) */
 const CACHE_PREFIX = "redev-radar-";
-const CACHE = "redev-radar-v3";
+const CACHE = "redev-radar-v4";
 const ASSETS = [
   "./",
   "./index.html",
@@ -8,6 +8,8 @@ const ASSETS = [
   "./data.js",
   "./gate.js",
   "./app.js",
+  "./lectures.css",
+  "./lectures.js",
   "./manifest.webmanifest",
   "./offline.html",
   "./icons/icon-192.png",

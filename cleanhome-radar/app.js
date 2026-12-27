@@ -36,7 +36,7 @@
   }
 
   /* ================= 탭 ================= */
-  var VIEWS = { radar: ['tabRadar', 'viewRadar'], analyzer: ['tabAnalyzer', 'viewAnalyzer'], market: ['tabMarket', 'viewMarket'], vacant: ['tabVacant', 'viewVacant'], guide: ['tabGuide', 'viewGuide'] };
+  var VIEWS = { radar: ['tabRadar', 'viewRadar'], analyzer: ['tabAnalyzer', 'viewAnalyzer'], market: ['tabMarket', 'viewMarket'], vacant: ['tabVacant', 'viewVacant'], guide: ['tabGuide', 'viewGuide'], lectures: ['tabLectures', 'viewLectures'] };
   function switchTab(key, push) {
     Object.keys(VIEWS).forEach(function (k) {
       var btn = document.getElementById(VIEWS[k][0]), view = document.getElementById(VIEWS[k][1]);

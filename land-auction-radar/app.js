@@ -442,7 +442,8 @@
   var TABS = [
     { key: 'radar', view: 'viewRadar', tab: 'tabRadar' },
     { key: 'quick', view: 'viewQuick', tab: 'tabQuick' },
-    { key: 'basis', view: 'viewBasis', tab: 'tabBasis' }
+    { key: 'basis', view: 'viewBasis', tab: 'tabBasis' },
+    { key: 'lectures', view: 'viewLectures', tab: 'tabLectures' }
   ];
   function switchTab(tab) {
     if (!TABS.some(function (t) { return t.key === tab; })) tab = 'radar';
@@ -466,6 +467,7 @@
     $('#tabRadar').addEventListener('click', function () { switchTab('radar'); });
     $('#tabQuick').addEventListener('click', function () { switchTab('quick'); });
     $('#tabBasis').addEventListener('click', function () { switchTab('basis'); });
+    $('#tabLectures').addEventListener('click', function () { switchTab('lectures'); });
     $('#heroBasisBtn').addEventListener('click', function () { switchTab('basis'); });
     $('#gateBasisLink').addEventListener('click', function (e) { e.preventDefault(); closeModal('gateModal'); switchTab('basis'); });
 
@@ -523,6 +525,7 @@
     wire();
     if (location.hash === '#basis') switchTab('basis');
     else if (location.hash === '#quick') switchTab('quick');
+    else if (location.hash === '#lectures') switchTab('lectures');
 
     // 저장된 해제 상태 복원
     if (window.LandRadarGate && window.LandRadarGate.subtleOK && window.LandRadarGate.subtleOK()) {
