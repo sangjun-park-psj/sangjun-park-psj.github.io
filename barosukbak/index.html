@@ -1297,7 +1297,7 @@ input[type="range"] {
   max-width: 640px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   gap: 4px;
 }
 
@@ -1323,6 +1323,10 @@ input[type="range"] {
 }
 
 .nav-btn.active svg { color: var(--accent-strong); }
+
+/* 크리에이터 제휴 탭 (추가) */
+.nav-btn .nav-emoji { font-size: 19px; line-height: 1; height: 20px; display: inline-flex; align-items: center; }
+.nav-btn[data-view="creator"] span:last-child { font-size: 10px; letter-spacing: -.04em; line-height: 1.12; }
 
 .nav-badge {
   position: absolute;
@@ -2499,6 +2503,77 @@ html { scroll-behavior: smooth; }
   .room-chips { flex-direction: row; flex-wrap: wrap; }
   .room-chip { flex: 1 1 calc(50% - 3px); width: auto; }
 }
+
+/* ===== 크리에이터 제휴 추적 탭 (추가 전용) ===== */
+.cr-hero {
+  border-radius: var(--radius);
+  padding: 18px 18px 16px;
+  margin-bottom: 16px;
+  color: #FAF7F1;
+  background:
+    radial-gradient(circle at 88% 12%, rgba(227,192,121,.24), transparent 46%),
+    linear-gradient(150deg, #143C31 0%, #1C4A3D 58%, #12332B 100%);
+  box-shadow: var(--shadow-sm);
+}
+.cr-hero-kicker { font-size: 11px; font-weight: 800; letter-spacing: .14em; color: #E3C079; margin-bottom: 8px; }
+.cr-hero-lead { margin: 0 0 14px; font-size: 14px; line-height: 1.62; color: #DCE9E1; word-break: keep-all; }
+.cr-hero-lead b { color: #FFFFFF; }
+.cr-stat-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+@media (min-width: 640px) { .cr-stat-row { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.cr-stat { border: 1px solid rgba(227,192,121,.30); background: rgba(255,255,255,.06); border-radius: 12px; padding: 9px 11px; min-width: 0; }
+.cr-stat span { display: block; font-size: 10.5px; font-weight: 700; color: #BFD4C8; letter-spacing: .02em; margin-bottom: 3px; }
+.cr-stat b { display: block; font-size: 14px; font-weight: 800; color: #FFFFFF; letter-spacing: -.02em; word-break: keep-all; line-height: 1.3; }
+.cr-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
+.cr-grid > * { min-width: 0; }
+@media (min-width: 860px) { .cr-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; } }
+.cr-panel { padding: 16px; }
+.cr-step { display: flex; align-items: center; gap: 8px; font-family: var(--font-serif); font-size: 17px; font-weight: 700; letter-spacing: -.02em; color: var(--ink); margin-bottom: 7px; }
+.cr-step i { flex: 0 0 auto; width: 24px; height: 24px; border-radius: 50%; background: linear-gradient(135deg, #E7CB98, #B58E55); color: #231A05; font-style: normal; font-family: var(--font-body); font-size: 12px; font-weight: 900; display: inline-flex; align-items: center; justify-content: center; }
+.cr-desc { margin: 0 0 12px; font-size: 13px; line-height: 1.6; color: var(--ink-secondary); word-break: keep-all; }
+.cr-desc b { color: var(--ink); }
+.cr-row { display: flex; gap: 8px; align-items: stretch; margin-bottom: 8px; }
+.cr-row-tight { margin-top: 8px; margin-bottom: 0; flex-wrap: wrap; }
+.cr-input { flex: 1 1 auto; min-width: 0; height: 46px; padding: 0 13px; border-radius: 12px; border: 1px solid var(--line-strong); background: var(--bg); color: var(--ink); font-size: 15px; font-weight: 700; letter-spacing: .02em; text-transform: uppercase; }
+.cr-prefix { flex: 0 0 auto; display: inline-flex; align-items: center; padding: 0 10px; border-radius: 12px; background: var(--accent-soft); color: var(--accent-strong); font-size: 13px; font-weight: 800; }
+#crLinkCode { text-transform: lowercase; }
+.cr-btn { min-height: 46px; padding: 0 14px; font-size: 14px; white-space: nowrap; flex: 1 1 auto; }
+.cr-row .cr-btn { flex: 0 0 auto; }
+.cr-msg { min-height: 18px; margin: 0 0 8px; font-size: 12.5px; font-weight: 700; color: var(--forest); }
+.cr-msg.err { color: var(--rose); }
+.cr-quick-row { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin-top: 8px; }
+.cr-quick-label { font-size: 11.5px; font-weight: 700; color: var(--ink-muted); }
+.cr-chip { border: 1px solid rgba(156,122,76,.45); background: var(--accent-soft); color: var(--accent-strong); border-radius: 999px; padding: 7px 12px; font-size: 12px; font-weight: 800; letter-spacing: -.01em; }
+.cr-chip em { font-style: normal; font-weight: 600; color: var(--ink-secondary); }
+.cr-clear-btn { flex: 0 1 auto; min-height: 38px; font-size: 12.5px; padding: 0 12px; border-radius: 10px; }
+.cr-link-box { margin: 4px 0 0; padding: 11px 12px; border-radius: 12px; border: 1px dashed var(--line-strong); background: var(--bg-alt); color: var(--ink-secondary); font-size: 12.5px; font-weight: 600; word-break: break-all; line-height: 1.5; min-height: 44px; }
+.cr-link-box.has-link { border-style: solid; border-color: rgba(156,122,76,.5); background: var(--accent-soft); color: var(--ink); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; font-weight: 700; }
+.cr-sim-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+@media (min-width: 720px) { .cr-sim-grid { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr); } }
+.cr-sim-grid .field { margin-bottom: 4px; }
+.cr-sim-out { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
+@media (min-width: 720px) { .cr-sim-out { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.cr-sim-cell { border-radius: 12px; background: var(--bg-alt); padding: 10px 11px; border: 1px solid var(--line); min-width: 0; }
+.cr-sim-cell span { display: block; font-size: 11px; font-weight: 700; color: var(--ink-muted); margin-bottom: 3px; }
+.cr-sim-cell b { display: block; font-size: 15px; font-weight: 800; color: var(--ink); letter-spacing: -.02em; }
+.cr-sim-cell.hl { background: var(--forest); border-color: var(--forest); }
+.cr-sim-cell.hl span { color: #BFD4C8; }
+.cr-sim-cell.hl b { color: #FFFFFF; font-size: 16px; }
+.cr-track-list { display: flex; flex-direction: column; gap: 7px; }
+.cr-track-row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 9px 11px; border-radius: 11px; background: var(--bg-alt); font-size: 13px; line-height: 1.45; }
+.cr-track-row span { color: var(--ink-secondary); }
+.cr-track-row b { color: var(--ink); font-weight: 800; text-align: right; word-break: keep-all; }
+.cr-track-row.inq { background: var(--forest-soft); }
+.cr-track-row.inq span { color: var(--forest); font-size: 12.5px; }
+.cr-apply { margin: 0; padding: 12px 13px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg-alt); color: var(--ink-secondary); font-family: inherit; font-size: 12.5px; line-height: 1.62; white-space: pre-wrap; word-break: keep-all; }
+.cr-rules { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 5px; }
+.cr-rules li { position: relative; padding-left: 11px; font-size: 12.5px; line-height: 1.5; color: var(--ink-secondary); word-break: keep-all; }
+.cr-rules li::before { content: ""; position: absolute; left: 0; top: 7px; width: 4px; height: 4px; border-radius: 50%; background: var(--accent); }
+.cr-rules li b { color: var(--ink); }
+@media (prefers-color-scheme: dark) {
+  .cr-sim-cell.hl { background: #244743; border-color: #244743; }
+  .cr-track-row.inq { background: rgba(67,168,154,.16); }
+  .cr-track-row.inq span { color: #9FD8CE; }
+}
 </style>
 <link rel="canonical" href="https://sangjun-park-psj.github.io/barosukbak/">
 <meta name="robots" content="index,follow">
@@ -3185,6 +3260,117 @@ window.ProGate={isUnlocked:ok};})();
       <p class="sustain-foot">※ 위 유료 옵션은 지속가능성 설계를 위한 <b>예시 구조안</b>이며, 가격·범위는 출시 전에 확정합니다. 기본 기능은 어떤 경우에도 유료 전환하지 않는 것을 원칙으로 합니다.</p>
     </section>
   </section>
+
+  <!-- VIEW 5: CREATOR PARTNERSHIP (추가 전용) -->
+  <section id="view-creator" class="view" aria-label="크리에이터 제휴">
+    <div class="section-head" style="margin-top:22px;">
+      <h2 class="section-title">🤝 크리에이터 제휴</h2>
+      <span class="section-note">전용 코드 · 전용 링크 · 월 1회 정산</span>
+    </div>
+
+    <div class="cr-hero">
+      <div class="cr-hero-kicker">CREATOR PARTNER · 보문채펜션 1호 파일럿</div>
+      <p class="cr-hero-lead">여행 유튜버·블로거·쇼츠 제작자가 <b>전용 코드</b>와 <b>전용 링크(?ref=)</b>로 보문채펜션을 소개합니다. 체크아웃 완료된 예약에 한해 <b>월 1회</b> 크리에이터 수수료 <b>5~7%</b>를 정산(사업소득 3.3% 원천징수)합니다.</p>
+      <div class="cr-stat-row">
+        <div class="cr-stat"><span>이 기기의 추천 코드</span><b id="crRefNow">–</b></div>
+        <div class="cr-stat"><span>남은 기록 기간</span><b id="crRefLeft">–</b></div>
+        <div class="cr-stat"><span>정산 주기</span><b>월 1회</b></div>
+        <div class="cr-stat"><span>원천징수</span><b>3.3%</b></div>
+      </div>
+    </div>
+
+    <div class="cr-grid">
+      <div class="panel cr-panel">
+        <div class="cr-step"><i>1</i>손님 혜택 코드 입력</div>
+        <p class="cr-desc">크리에이터가 알려 준 전용 코드(예: <b>KIM-BM</b>)를 입력하면 이 기기에 <b>30일간</b> 저장되고, 숙소 상세의 예약 문의 문구·문자에 코드가 자동으로 첨부됩니다.</p>
+        <div class="cr-row">
+          <input id="crCodeInput" class="cr-input" type="text" maxlength="24" inputmode="text" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="전용 코드 입력 (예: KIM-BM)" aria-label="손님 혜택 코드 입력">
+          <button type="button" class="btn btn-primary cr-btn" id="crCodeApply">코드 적용</button>
+        </div>
+        <p id="crCodeMsg" class="cr-msg" role="status" aria-live="polite"></p>
+        <div class="cr-quick-row">
+          <span class="cr-quick-label">발급 예시 코드</span>
+          <button type="button" class="cr-chip" data-cr-quick="KIM-BM">KIM-BM · 예시(1만 원 할인/서비스)</button>
+        </div>
+        <div class="cr-quick-row">
+          <button type="button" class="btn btn-soft cr-clear-btn" id="crCodeClear">이 기기의 코드 지우기</button>
+        </div>
+      </div>
+
+      <div class="panel cr-panel">
+        <div class="cr-step"><i>2</i>내 전용 링크 생성기</div>
+        <p class="cr-desc">크리에이터 코드(영문·숫자)를 입력하면 <b>?ref=코드</b>가 붙은 전용 링크를 바로 만들어 복사할 수 있습니다. 링크로 들어온 손님의 기기에는 추천 코드가 <b>30일간</b> 자동 저장됩니다.</p>
+        <div class="cr-row">
+          <span class="cr-prefix" aria-hidden="true">?ref=</span>
+          <input id="crLinkCode" class="cr-input" type="text" maxlength="24" inputmode="text" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="크리에이터 코드 (예: kim)" aria-label="전용 링크에 넣을 크리에이터 코드">
+          <button type="button" class="btn btn-gold cr-btn" id="crLinkMake">링크 만들기</button>
+        </div>
+        <div class="cr-link-box" id="crLinkOut" aria-live="polite">코드를 입력하면 전용 링크가 여기에 표시됩니다.</div>
+        <div class="cr-row cr-row-tight">
+          <button type="button" class="btn btn-primary cr-btn" id="crLinkCopy" disabled>전용 링크 복사</button>
+          <button type="button" class="btn btn-soft cr-btn" id="crLinkOpen" disabled>미리보기 열기</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel cr-panel">
+      <div class="cr-step"><i>3</i>수수료·정산 시뮬레이터</div>
+      <p class="cr-desc">1박 평균 객실 요금과 월 예약 건수를 넣으면 예상 크리에이터 수익과 <b>3.3% 원천징수 후 실수령액</b>을 계산합니다. (체크아웃 완료·입금 확인된 예약만 기준)</p>
+      <div class="cr-sim-grid">
+        <div class="field">
+          <label for="crSimPrice">1박 평균 객실 요금</label>
+          <input id="crSimPrice" type="number" inputmode="numeric" min="0" step="10000" value="150000">
+        </div>
+        <div class="field">
+          <label for="crSimCount">월 예약 건수</label>
+          <input id="crSimCount" type="number" inputmode="numeric" min="0" step="1" value="4">
+        </div>
+        <div class="field">
+          <label for="crSimRate">크리에이터 수수료율</label>
+          <select id="crSimRate">
+            <option value="5" selected>5% (표준)</option>
+            <option value="6">6%</option>
+            <option value="7">7% (상한)</option>
+          </select>
+        </div>
+      </div>
+      <div class="cr-sim-out" aria-live="polite">
+        <div class="cr-sim-cell"><span>예약 매출 합계</span><b id="crSimGross">–</b></div>
+        <div class="cr-sim-cell"><span>크리에이터 수수료</span><b id="crSimFee">–</b></div>
+        <div class="cr-sim-cell"><span>원천징수 3.3%</span><b id="crSimTax">–</b></div>
+        <div class="cr-sim-cell hl"><span>실수령액</span><b id="crSimNet">–</b></div>
+      </div>
+      <p class="muted-note" style="margin:10px 0 0;">※ 예시 계산입니다. 손님 혜택(예: 1만 원 할인)을 함께 적용하면 정산 기준액은 <b>결제액(할인 후)</b>이며, 크리에이터 수수료는 결제액 × 요율로 계산합니다.</p>
+    </div>
+
+    <div class="panel cr-panel">
+      <div class="cr-step"><i>4</i>이 기기의 추적 현황</div>
+      <div id="crTrackList" class="cr-track-list"></div>
+      <div class="cr-row cr-row-tight">
+        <button type="button" class="btn btn-soft cr-btn" id="crRefClear">저장된 링크 추천 코드 지우기</button>
+      </div>
+      <p class="muted-note" style="margin:10px 0 0;">※ 실제 예약 확정은 호스트가 예약 메모(bookingplay)에 적힌 코드와 대조해 <b>체크아웃 완료·입금 확인 건</b>만 월 1회 정산합니다.</p>
+    </div>
+
+    <div class="panel cr-panel">
+      <div class="cr-step"><i>5</i>크리에이터 발급 신청 안내</div>
+      <p class="cr-desc">보문채펜션 1호 파일럿에 참여할 크리에이터는 아래 신청 문구를 복사해 운영팀에 전달해 주세요. 접수 후 <b>전용 코드 1개</b>와 <b>전용 링크</b>를 발급합니다. (안내에 개인 연락처는 표기하지 않습니다)</p>
+      <pre class="cr-apply" id="crApplyText">[바로숙박 0% · 크리에이터 제휴 신청]
+· 크리에이터 채널명 / 링크 :
+· 주제·지역 (예: 경주 여행, 가족펜션) :
+· 희망 코드 (영문·숫자 2~12자, 예: KIM-BM) :
+· 연락받을 이메일 :
+· 진행 콘텐츠 형식 (유튜브·블로그·쇼츠 등) :</pre>
+      <div class="cr-row cr-row-tight">
+        <button type="button" class="btn btn-gold cr-btn" id="crApplyCopy">신청 문구 복사</button>
+      </div>
+      <ul class="cr-rules">
+        <li><b>수수료</b>: 체크아웃 완료·입금 확인된 예약만 5~7% (월 1회 정산, 사업소득 3.3% 원천징수)</li>
+        <li><b>표기</b>: 경제적 대가(수수료)를 받는 제휴 콘텐츠임을 제목·설명란 상단에 표시</li>
+        <li><b>제외</b>: 취소·노쇼·중복 예약, 본인 예약, 기간 내 중복 코드 사용 건</li>
+      </ul>
+    </div>
+  </section>
 </div>
 
 <!-- DETAIL SHEET MODAL -->
@@ -3332,10 +3518,77 @@ window.ProGate={isUnlocked:ok};})();
       <svg class="glyph"><use href="#glyph-chart-bar"></use></svg>
       <span>수수료 계산</span>
     </button>
+    <button type="button" class="nav-btn" data-view="creator">
+      <span class="nav-emoji" aria-hidden="true">🤝</span>
+      <span>크리에이터 제휴</span>
+    </button>
   </div>
 </nav>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- CREATOR_PARTNER_CORE_START — 전용 링크 ?ref= 추적 (잠금 화면에서도 동작) -->
+<script id="bsbCreatorCore">
+(function(){
+  "use strict";
+  var REF_KEY = "bsb_creator_ref_v1";
+  var CODE_KEY = "bsb_creator_code_v1";
+  var TTL = 30 * 24 * 60 * 60 * 1000;
+  function norm(v){ return String(v == null ? "" : v).trim().toUpperCase().replace(/[^A-Z0-9-]/g, "").replace(/-+/g, "-").replace(/^-|-$/g, "").slice(0, 24); }
+  function read(key){
+    try {
+      var raw = localStorage.getItem(key);
+      if (!raw) return null;
+      var o = JSON.parse(raw);
+      if (!o || !o.code || !o.exp || Date.now() > o.exp) { try { localStorage.removeItem(key); } catch (e) {} return null; }
+      return o;
+    } catch (e) { return null; }
+  }
+  function write(key, code, source){
+    var o = { code: code, ts: Date.now(), exp: Date.now() + TTL, src: source || "link" };
+    try { localStorage.setItem(key, JSON.stringify(o)); } catch (e) {}
+    return o;
+  }
+  function captureFromUrl(){
+    try {
+      var q = new URLSearchParams(location.search);
+      var r = norm(q.get("ref") || "");
+      if (r) return write(REF_KEY, r, "link");
+    } catch (e) {}
+    return null;
+  }
+  window.BsbCreator = {
+    REF_KEY: REF_KEY, CODE_KEY: CODE_KEY, TTL: TTL, DAYS: 30,
+    norm: norm,
+    getRef: function(){ return read(REF_KEY); },
+    getCode: function(){ return read(CODE_KEY); },
+    setCode: function(c){ return write(CODE_KEY, norm(c), "manual"); },
+    clearCode: function(){ try { localStorage.removeItem(CODE_KEY); } catch (e) {} },
+    clearRef: function(){ try { localStorage.removeItem(REF_KEY); } catch (e) {} },
+    active: function(){ return read(CODE_KEY) || read(REF_KEY); },
+    captureFromUrl: captureFromUrl,
+    inquiryLine: function(){
+      var c = read(CODE_KEY), r = read(REF_KEY);
+      var a = c || r;
+      if (!a) return "";
+      var via = c ? "혜택 코드 입력" : "전용 링크 경유";
+      var d = Math.max(1, Math.ceil((a.exp - Date.now()) / 86400000));
+      return "• 크리에이터 제휴 코드: " + a.code + " (" + via + " · " + d + "일 유효) — 제휴 혜택 적용 확인 부탁드립니다";
+    },
+    noteHTML: function(){
+      var c = read(CODE_KEY), r = read(REF_KEY);
+      var a = c || r;
+      if (!a) return "";
+      var via = c ? "혜택 코드 입력" : "전용 링크 경유";
+      var d = Math.max(1, Math.ceil((a.exp - Date.now()) / 86400000));
+      return " 🤝 크리에이터 제휴 코드 <b>" + a.code + "</b>(" + via + ", " + d + "일 유효)가 문의 문구에 자동 첨부됩니다.";
+    }
+  };
+  /* 유입 즉시 기록(유료 잠금 화면에서도 동작) */
+  window.__bsbRefCaptured = captureFromUrl();
+})();
+</script>
+<!-- CREATOR_PARTNER_CORE_END -->
 
 <script>
 /* ==========================================================================
@@ -4305,6 +4558,7 @@ function renderSaved() {
         </div>
         <div class="inquiry-meta">${esc(item.checkIn)} ~ ${esc(item.checkOut)} (${item.nights}박) · ${item.guests}명</div>
         <div class="inq-detail-line">예약금 ${item.depositRate || 20}% <b>${won(dep)}</b> · 잔금 <b>${won((item.total || 0) - dep)}</b>${item.policyName ? ` · ${esc(item.policyName)}` : ""}</div>
+        ${item.creatorCode ? `<div class="inq-detail-line">🤝 크리에이터 제휴 코드 <b>${esc(item.creatorCode)}</b></div>` : ""}
         <div class="inq-meta-row">
           <span class="status-chip ${st}">${STATUS_LABELS[st] || "대기"} · ${STATUS_DESC[st] || "문의 접수"}</span>
           <span class="inquiry-price">${won(item.total || 0)}</span>
@@ -4606,6 +4860,7 @@ function buildInquiryMessage(stay, room, quote, policy) {
     const dow = DOW_KO[parseDate(l.date).getDay()];
     return `${shortDate(l.date)}(${dow}·${DAY_TYPE[l.type].label}) ${won(l.amount)}`;
   }).join(" + ");
+  const crLine = (window.BsbCreator && window.BsbCreator.inquiryLine()) || "";
   return `안녕하세요! [바로숙박 0%]에서 보고 직거래 문의드립니다.
 • 숙소: ${stay.name}
 • 객실: ${room.name}
@@ -4613,7 +4868,7 @@ function buildInquiryMessage(stay, room, quote, policy) {
 • 인원: ${state.guests}명
 • 요금: ${comp} = ${won(quote.total)} (수수료 0원)
 • 예약금 ${depRate}%: ${won(dep)} / 잔금: ${won(quote.total - dep)}
-• 환불 규정: ${policy.name}
+• 환불 규정: ${policy.name}${crLine ? "\n" + crLine : ""}
 
 해당 날짜 예약 가능 여부와 입금/이용 안내 부탁드립니다!`;
 }
@@ -4640,9 +4895,9 @@ function setContactLinks(stay, msgText) {
     kakao.classList.add("hidden");
   }
 
-  document.getElementById("modalContactNote").innerHTML = isDummy
+  document.getElementById("modalContactNote").innerHTML = (isDummy
     ? `예시 숙소는 직통 번호가 <b>010-0000-0000</b>(더미)으로 연결됩니다. 실제 서비스에서는 호스트 인증 번호로 바뀝니다. 문자 본문에는 선택하신 일정·요금이 자동으로 들어갑니다.`
-    : `등록하신 번호 <b>${esc(phoneRaw)}</b>로 문자·전화가 바로 연결됩니다. (이 브라우저에만 표시)`;
+    : `등록하신 번호 <b>${esc(phoneRaw)}</b>로 문자·전화가 바로 연결됩니다. (이 브라우저에만 표시)`) + ((window.BsbCreator && window.BsbCreator.noteHTML()) || "");
 }
 
 function renderModalDetails(stay) {
@@ -4787,6 +5042,7 @@ function switchView(v) {
   if (v === "saved") renderSaved();
   if (v === "host") renderHostPreview();
   if (v === "calc") renderCalc();
+  if (v === "creator" && typeof renderCreator === "function") renderCreator();
 }
 
 function renderAll() {
@@ -4994,6 +5250,7 @@ function bindEvents() {
       depositRate: depRate,
       policyName: policy.name,
       status: "pending",
+      creatorCode: (window.BsbCreator && window.BsbCreator.active() && window.BsbCreator.active().code) || null,
       createdAt: Date.now()
     };
     BaroStore.saveInquiry(rec);
@@ -5214,6 +5471,138 @@ function init() {
 }
 init();
 
+</script>
+<!-- CREATOR_PARTNER_UI_START — 크리에이터 제휴 탭 동작 (추가 전용) -->
+<script id="bsbCreatorUI">
+(function(){
+  "use strict";
+  var C = window.BsbCreator;
+  if (!C) return;
+  var BASE = "https://sangjun-park-psj.github.io/barosukbak/";
+  var lastLink = "";
+
+  function $(id){ return document.getElementById(id); }
+  function fmtWon(n){ return Math.round(Number(n) || 0).toLocaleString("ko-KR") + "원"; }
+  function dateKo(ts){ try { return new Date(ts).toLocaleDateString("ko-KR"); } catch (e) { return ""; } }
+  function daysLeft(exp){ return Math.max(0, Math.ceil((exp - Date.now()) / 86400000)); }
+  function safe(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(ch){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]; }); }
+  function refreshOpenModal(){
+    var ov = $("detailOverlay");
+    if (!ov || !ov.classList.contains("open")) return;
+    if (typeof state !== "undefined" && state.modalStayId && typeof getStayById === "function") {
+      var st = getStayById(state.modalStayId);
+      if (st) renderModalDetails(st);
+    }
+  }
+  function setMsg(text, isErr){
+    var el = $("crCodeMsg"); if (!el) return;
+    el.textContent = text || "";
+    el.classList.toggle("err", !!isErr);
+  }
+  function sim(){
+    var p = Math.max(0, Number(($("crSimPrice") || {}).value) || 0);
+    var c = Math.max(0, Number(($("crSimCount") || {}).value) || 0);
+    var r = Number(($("crSimRate") || {}).value) || 5;
+    var gross = p * c;
+    var fee = Math.round(gross * r / 100);
+    var tax = Math.round(fee * 3.3 / 100);
+    $("crSimGross").textContent = fmtWon(gross);
+    $("crSimFee").textContent = fmtWon(fee) + " (" + r + "%)";
+    $("crSimTax").textContent = fmtWon(tax);
+    $("crSimNet").textContent = fmtWon(fee - tax);
+  }
+  function buildLink(raw){
+    var v = String(raw == null ? "" : raw).trim().replace(/[^A-Za-z0-9_-]/g, "").slice(0, 24);
+    return v ? BASE + "?ref=" + encodeURIComponent(v) : "";
+  }
+  function renderLink(raw){
+    var box = $("crLinkOut");
+    lastLink = buildLink(raw);
+    if (lastLink) {
+      box.textContent = lastLink;
+      box.classList.add("has-link");
+      $("crLinkCopy").disabled = false; $("crLinkOpen").disabled = false;
+    } else {
+      box.textContent = "코드를 입력하면 전용 링크가 여기에 표시됩니다.";
+      box.classList.remove("has-link");
+      $("crLinkCopy").disabled = true; $("crLinkOpen").disabled = true;
+    }
+  }
+  function fallbackCopy(text, okMsg, failMsg){
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      var ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      if (ok) { showToast(okMsg); return; }
+    } catch (e) {}
+    showToast(failMsg || "복사가 되지 않았어요. 길게 눌러 복사해 주세요");
+  }
+  function copyText(text, okMsg, failMsg){
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function(){ showToast(okMsg); }, function(){ fallbackCopy(text, okMsg, failMsg); });
+    } else { fallbackCopy(text, okMsg, failMsg); }
+  }
+  function renderCreator(){
+    var ref = C.getRef(), code = C.getCode();
+    var active = code || ref;
+    $("crRefNow").textContent = active ? active.code : "없음";
+    $("crRefLeft").textContent = active ? ("D-" + daysLeft(active.exp) + " · " + dateKo(active.exp) + "까지") : "–";
+    if (code) $("crCodeInput").value = code.code;
+    var linkEl = $("crLinkCode");
+    if (linkEl && !linkEl.value && ref) renderLink(ref.code);
+    sim();
+    var rows = [];
+    function row(k, v, cls){ return '<div class="cr-track-row' + (cls ? " " + cls : "") + '"><span>' + k + '</span><b>' + v + '</b></div>'; }
+    rows.push(row("링크 추천 코드 (?ref=)", ref ? (safe(ref.code) + " · D-" + daysLeft(ref.exp) + " (" + dateKo(ref.exp) + " 만료)") : "없음 — 전용 링크로 들어오면 자동 저장"));
+    rows.push(row("손님 혜택 코드 (직접 입력)", code ? (safe(code.code) + " · D-" + daysLeft(code.exp) + " (" + dateKo(code.exp) + " 만료)") : "없음"));
+    var inqs = (typeof getInquiries === "function") ? getInquiries() : [];
+    var tagged = inqs.filter(function(it){ return it && it.creatorCode; });
+    rows.push(row("제휴 코드가 붙은 저장 문의", tagged.length + "건 / 전체 " + inqs.length + "건"));
+    tagged.slice(0, 5).forEach(function(it){
+      rows.push(row(safe(it.stayName) + " · " + safe(it.checkIn) + "~" + safe(it.checkOut), "🤝 " + safe(it.creatorCode) + " · " + fmtWon(it.total || 0), "inq"));
+    });
+    $("crTrackList").innerHTML = rows.join("");
+  }
+  function applyCode(raw){
+    var v = C.norm(raw);
+    if (!v) { setMsg("전용 코드를 입력해 주세요. (예: KIM-BM)", true); return; }
+    if (v.length < 2) { setMsg("코드는 영문·숫자 2자 이상이어야 합니다.", true); return; }
+    C.setCode(v);
+    $("crCodeInput").value = v;
+    setMsg("코드 " + v + " 가 이 기기에 30일간 저장되었습니다. 예약 문의 문구에 자동으로 첨부됩니다.", false);
+    renderCreator(); refreshOpenModal();
+    showToast("크리에이터 혜택 코드 " + v + " 적용 (30일)");
+  }
+
+  var applyBtn = $("crCodeApply"); if (applyBtn) applyBtn.addEventListener("click", function(){ applyCode($("crCodeInput").value); });
+  var codeInput = $("crCodeInput"); if (codeInput) codeInput.addEventListener("keydown", function(e){ if (e.key === "Enter") { e.preventDefault(); applyCode(codeInput.value); } });
+  var clearBtn = $("crCodeClear"); if (clearBtn) clearBtn.addEventListener("click", function(){ C.clearCode(); setMsg("이 기기에 입력한 혜택 코드를 지웠습니다.", false); renderCreator(); refreshOpenModal(); showToast("혜택 코드를 지웠어요"); });
+  var refClear = $("crRefClear"); if (refClear) refClear.addEventListener("click", function(){ C.clearRef(); renderCreator(); refreshOpenModal(); showToast("저장된 링크 추천 코드를 지웠어요"); });
+  document.addEventListener("click", function(e){
+    var q = e.target && e.target.closest ? e.target.closest("[data-cr-quick]") : null;
+    if (q) { $("crCodeInput").value = q.getAttribute("data-cr-quick"); applyCode(q.getAttribute("data-cr-quick")); }
+  });
+  var linkInput = $("crLinkCode");
+  if (linkInput) {
+    linkInput.addEventListener("input", function(){ renderLink(linkInput.value); });
+    linkInput.addEventListener("keydown", function(e){ if (e.key === "Enter") { e.preventDefault(); renderLink(linkInput.value); } });
+  }
+  var makeBtn = $("crLinkMake"); if (makeBtn) makeBtn.addEventListener("click", function(){ renderLink(linkInput.value); showToast(lastLink ? "전용 링크를 만들었어요 — 복사해 크리에이터에게 전달하세요" : "크리에이터 코드를 영문·숫자로 입력해 주세요"); });
+  var copyBtn = $("crLinkCopy"); if (copyBtn) copyBtn.addEventListener("click", function(){ if (lastLink) copyText(lastLink, "전용 링크를 복사했어요", "복사가 되지 않았어요. 링크를 길게 눌러 복사해 주세요"); });
+  var openBtn = $("crLinkOpen"); if (openBtn) openBtn.addEventListener("click", function(){ if (lastLink) window.open(lastLink, "_blank", "noopener"); });
+  ["crSimPrice", "crSimCount", "crSimRate"].forEach(function(id){ var el = $(id); if (el) { el.addEventListener("input", sim); el.addEventListener("change", sim); } });
+  var applyCopy = $("crApplyCopy"); if (applyCopy) applyCopy.addEventListener("click", function(){ copyText($("crApplyText").textContent, "신청 문구를 복사했어요", "복사가 되지 않았어요. 신청 문구를 길게 눌러 복사해 주세요"); });
+
+  window.renderCreator = renderCreator;
+
+  renderCreator();
+  if (window.__bsbRefCaptured && typeof proOK === "function" && proOK() && typeof showToast === "function") {
+    var a = C.getRef();
+    if (a) showToast("크리에이터 추천 코드 " + a.code + " — 30일간 저장되었어요");
+  }
+})();
 </script>
 <script>if ('serviceWorker' in navigator && location.protocol === 'https:') {window.addEventListener('load', function () { navigator.serviceWorker.register('./sw.js').catch(function () {}); }); }</script>
 <script src="/shared/db-tracker.js" defer data-site="barosukbak"></script>
