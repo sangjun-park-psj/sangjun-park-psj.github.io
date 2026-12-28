@@ -250,7 +250,7 @@
       '<h2 id="detailTitle">' + esc(x.title) + '</h2>' +
       '<p class="d-addr">' + esc(x.address_full) + ' &nbsp;|&nbsp; 도로명: ' + esc(x.road) + ' &nbsp;|&nbsp; ' + esc(x.ptype) + '</p>' +
 
-      '<div class="d-sec"><h4>📌 경매 기본 정보 <span class="r">탱크옥션 상세페이지 2026-12-26 직접 확인</span></h4>' +
+      '<div class="d-sec"><h4>📌 경매 기본 정보 <span class="r">탱크옥션 상세페이지 2026-12-29 직접 확인</span></h4>' +
         '<div class="d-grid">' +
           '<div class="d-cell"><span class="k">사건번호</span><span class="v">' + esc(x.case_no) + '</span></div>' +
           '<div class="d-cell"><span class="k">관할 법원</span><span class="v">' + esc(x.court) + ' ' + esc(x.dept) + '</span></div>' +
