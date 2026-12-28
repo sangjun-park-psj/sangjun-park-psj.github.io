@@ -383,6 +383,67 @@ table.tbl td.good{color:var(--mint)} table.tbl td.bad{color:var(--bad)} table.tb
   .report-sheet h3{page-break-after:avoid}
   .rep-kv div,.report-sheet tr{page-break-inside:avoid}
 }
+
+/* ============ 🚪 출구 전략 & 스토리 판독 (v5 추가) ============ */
+.market-card{margin-bottom:10px}
+.market-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.mk-box{border:1px solid var(--line);border-radius:12px;padding:9px 11px;background:rgba(2,16,26,.42);min-width:0}
+.mk-box span{display:block;font-size:10.8px;color:var(--muted)}
+.mk-box b{display:block;font-size:19px;letter-spacing:-.02em;color:var(--gold);font-variant-numeric:tabular-nums;line-height:1.25;overflow-wrap:anywhere}
+.mk-box em{display:block;font-style:normal;font-size:10.8px;color:#c6dbe3;line-height:1.45;margin-top:2px}
+.grade-legend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.gl-box{border:1px solid var(--line);border-radius:11px;padding:8px 10px;font-size:11px;color:var(--muted);line-height:1.5;background:rgba(2,16,26,.35);min-width:0}
+.gl-box b{color:var(--text);font-size:12px}
+.gl-box.s-a{border-color:rgba(246,201,100,.45)} .gl-box.s-b{border-color:rgba(46,230,176,.35)} .gl-box.s-c{border-color:rgba(255,138,138,.45)}
+.cmp-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:10px;border:1px solid var(--line);border-radius:12px}
+table.cmp-tbl{width:100%;border-collapse:collapse;font-size:11.8px;min-width:620px}
+table.cmp-tbl th,table.cmp-tbl td{padding:8px 10px;border-bottom:1px solid rgba(140,220,210,.1);text-align:left;vertical-align:top;line-height:1.5}
+table.cmp-tbl th{background:rgba(2,16,26,.55);color:var(--muted);font-size:10.8px;font-weight:700}
+table.cmp-tbl td b{color:var(--text)}
+table.cmp-tbl td.warnc{color:#ffd7a1}
+table.cmp-tbl tr:last-child td{border-bottom:none}
+.story-toolbar{padding:10px 13px;margin-bottom:10px;display:flex;flex-direction:column;gap:8px}
+.story-row{display:flex;align-items:flex-start;gap:8px;flex-wrap:wrap}
+.story-lab{flex:0 0 auto;font-size:11px;font-weight:800;color:var(--mint-soft);padding:7px 0;letter-spacing:.02em}
+.story-row .filter-chips{flex:1;min-width:0}
+.chip.s-chip.active{background:linear-gradient(135deg,rgba(246,201,100,.26),rgba(108,184,255,.14));border-color:rgba(246,201,100,.6)}
+.b-story{font-weight:800}
+.b-story.s-A{background:rgba(246,201,100,.18);color:#f6d68c;border-color:rgba(246,201,100,.55)}
+.b-story.s-B{background:rgba(46,230,176,.14);color:#86f2d2;border-color:rgba(46,230,176,.42)}
+.b-story.s-C{background:rgba(255,138,138,.15);color:#ffbcbc;border-color:rgba(255,138,138,.5)}
+.story-strip{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 6px;margin-top:8px;padding:8px 10px;border-radius:10px;border:1px solid rgba(246,201,100,.28);background:rgba(246,201,100,.06);font-size:11.5px;line-height:1.5;color:#e9dcc0;overflow-wrap:anywhere}
+.story-strip b{color:var(--gold-soft);font-size:11.5px}
+.story-strip .ss-main{color:#fff;font-weight:700}
+.exit-sec{margin-top:12px;border:1px solid rgba(246,201,100,.35);border-radius:14px;padding:12px 13px 13px;background:linear-gradient(165deg,rgba(246,201,100,.08),rgba(46,230,176,.05))}
+.exit-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+.exit-head h4{margin:0;font-size:14.5px;letter-spacing:-.01em}
+.exit-why{font-size:11px;color:var(--muted);margin:0 0 6px;line-height:1.5}
+.exit-headline{margin:0 0 8px;font-size:12.5px;color:#f3ead4;line-height:1.55;font-weight:600}
+.exit-primary{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.exit-type{font-size:11px;font-weight:700;border:1px solid rgba(46,230,176,.4);background:rgba(46,230,176,.1);color:#b9f3e2;border-radius:999px;padding:3px 9px;line-height:1.4}
+.exit-block{margin-top:8px}
+.exit-block h5{margin:0 0 4px;font-size:11.5px;color:var(--mint-soft);letter-spacing:.02em;display:flex;align-items:center;gap:5px}
+.exit-block h5 .sn{font-size:9.5px;border:1px solid rgba(46,230,176,.35);border-radius:99px;padding:0 6px;font-weight:800;letter-spacing:.05em}
+.exit-steps{margin:0;padding:0;list-style:none;counter-reset:exstep;display:flex;flex-direction:column;gap:4px}
+.exit-steps li{counter-increment:exstep;position:relative;padding-left:24px;font-size:12px;line-height:1.55;color:#d9e9ee}
+.exit-steps li::before{content:counter(exstep);position:absolute;left:0;top:2px;width:17px;height:17px;border-radius:50%;background:rgba(46,230,176,.18);border:1px solid rgba(46,230,176,.45);color:#9ff3dd;font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center;line-height:1}
+.exit-basis{margin:0;padding-left:16px;font-size:12px;line-height:1.55;color:#cfe7e2}
+.exit-basis li{margin-bottom:2px}
+.exit-basis li::marker{color:var(--mint)}
+.exit-warn{margin:0;padding-left:16px;font-size:12px;line-height:1.55;color:#f0dfbd}
+.exit-warn li{margin-bottom:2px}
+.exit-warn li::marker{color:var(--gold)}
+.exit-apps{display:flex;flex-wrap:wrap;gap:6px;margin-top:3px}
+.exit-app{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;text-decoration:none;color:#d6ecf3;border:1px solid var(--line-2);background:rgba(2,16,26,.5);border-radius:999px;padding:4px 10px}
+.exit-app:hover{border-color:var(--gold);color:#fff}
+.exit-app i{font-style:normal;color:var(--gold)}
+.exit-note{margin:8px 0 0;font-size:10.8px;color:var(--muted);line-height:1.5}
+@media (max-width:760px){
+  .market-grid,.grade-legend{grid-template-columns:1fr}
+  .story-lab{padding:0}
+  .story-row{flex-direction:column;gap:4px}
+  .mk-box b{font-size:17px}
+}
 </style>
 <link rel="stylesheet" href="./lectures.css">
 </head>
@@ -469,6 +530,34 @@ table.tbl td.good{color:var(--mint)} table.tbl td.bad{color:var(--bad)} table.tb
       <span class="basis">기준일 2026-12-28</span>
     </div>
     <div class="kpi-row" id="radarKpis"></div>
+
+    <!-- ===== 🚪 출구 스토리 판독 — 2026 경매·공매 초양극화 요약 · 등급 기준 · 명도 절차 비교 (v5 추가) ===== -->
+    <section class="card market-card" id="marketCard" aria-label="2026 경매·공매 초양극화 요약과 출구 스토리 판독 기준">
+      <h3 class="card-title">📊 2026 경매·공매 초양극화 요약 <span class="cnt">기준 2026-12-28 · 출처 매일경제(2026-12-15 · 2026-12-28)</span></h3>
+      <div class="market-grid">
+        <div class="mk-box"><span>전국 법원경매 진행 (2026년 1~11월)</span><b>332,116건</b><em>2009년 290,830건 돌파 — 20년 만 최다</em></div>
+        <div class="mk-box"><span>평균 매각가율</span><b>58.3%</b><em>사상 첫 60% 하회</em></div>
+        <div class="mk-box"><span>지방 신탁공매 낙찰률</span><b>5.3%</b><em>8,967건 중 471건 · 낙찰가율 중앙값 53.2% · 평균 7.4회 유찰</em></div>
+      </div>
+      <p class="hint">반값에도 안 팔리는 시대일수록 <b>가격이 아니라 출구 스토리</b>가 있는 물건만 골라야 합니다. 아래 [스토리 등급]·[출구 유형] 칩으로 걸러 보세요.</p>
+      <div class="grade-legend">
+        <div class="gl-box s-a"><b>🚪 스토리 A · 제도권 출구 검증</b><br>출구 수단이 제도·공고로 확인되고 수익·방어 근거 수치가 검증된 물건</div>
+        <div class="gl-box s-b"><b>🚪 스토리 B · 조건부 출구</b><br>출구 수단은 있으나 요건·절차·명도 등 확인이 필요한 물건</div>
+        <div class="gl-box s-c"><b>🚪 스토리 C · 선행 정리 필요</b><br>인수 권리·미신고 설비·명도·요건 불확실로 선행 정리가 필요한 물건</div>
+      </div>
+      <div class="cmp-wrap">
+        <table class="cmp-tbl">
+          <thead><tr><th>구분</th><th>법원경매 (대법원)</th><th>온비드 공매 (압류·신탁)</th></tr></thead>
+          <tbody>
+            <tr><td><b>점유자 명도 수단</b></td><td><b>인도명령</b> — 민사집행법 제136조. 법원에 신청하면 집행관이 인도</td><td class="warnc"><b>인도명령 규정 없음 → 명도소송 필요</b>. 대금납부 후 민사소송으로 점유자를 내보내야 함</td></tr>
+            <tr><td><b>신청·납부 시한</b></td><td>매각대금 납부 후 <b>6개월 이내</b> 인도명령 신청</td><td>대금납부 <b>7일 이내</b>(매각결정 후 기한 내 납부)</td></tr>
+            <tr><td><b>실무 포인트</b></td><td>대금납부 직후 인도명령 신청서를 준비하면 명도 기간을 줄일 수 있음</td><td>점유 중인 물건은 명도소송 기간·비용(수개월~1년 이상)을 낙찰가에 반영</td></tr>
+            <tr><td><b>유찰 시 최저가</b></td><td>유찰마다 법이 정한 범위에서 최저가 감액(이 앱 기일 예고 참고)</td><td>공매 유찰도 회차마다 최저 입찰가 감액 — 올해 지방 신탁공매 물건 평균 7.4회 유찰</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="hint">※ 명도 절차는 제도상 일반 원칙이며 개별 물건의 점유 관계·특수조건에 따라 달라집니다. 매각물건명세서·공매 공고문을 반드시 확인하세요.</p>
+    </section>
     <div class="card radar-toolbar">
       <div class="filter-chips" id="filterChips" role="group" aria-label="물건 유형 필터"></div>
       <label class="sort-field">정렬
@@ -478,6 +567,12 @@ table.tbl td.good{color:var(--mint)} table.tbl td.bad{color:var(--bad)} table.tb
           <option value="discount">할인율순</option>
         </select>
       </label>
+    </div>
+
+    <!-- ===== 🚪 스토리 등급·출구 유형 필터 (v5 추가 · 기존 유형 필터 100% 유지) ===== -->
+    <div class="card story-toolbar" id="storyToolbar" aria-label="출구 스토리 필터">
+      <div class="story-row"><span class="story-lab">🚪 스토리 등급</span><div class="filter-chips" id="storyChips" role="group" aria-label="스토리 등급 필터"></div></div>
+      <div class="story-row"><span class="story-lab">🚪 출구 유형</span><div class="filter-chips" id="exitChips" role="group" aria-label="출구 유형 필터"></div></div>
     </div>
     <details class="card formula-card" id="formulaCard">
       <summary>종합 기회 점수 산식 — 투명하게 공개합니다</summary>
@@ -1274,7 +1369,7 @@ const ITEMS = [
     notes:{income:'리모델링 후 임대·매각(감정가 1.68억)', dev:'포항 북구 도심 · 노후주택', special:'주택연금 검토 가능(단독·공시가 확인 필요)', rights:'임차인 인수 부담 0원 — 매각물건명세서 확인'} },
 
   { id:'v76592', kind:'verified', type:'factory', name:'영광 대마면 송죽리 1029-11 외 1', caseNo:'2024타경76592', court:'광주지법 5계',
-    due:'2027-02-03', dueTime:'09:55', area:'토지 6,610.9㎡(2,000평) · 건물 1,586.9㎡(480평)', zone:'일반공업지역 · 대마전기자동차산업단지', appraisal:25628, minBid:9185, failCount:4, gongsi:65514,
+    due:'2027-02-03', dueTime:'09:55', area:'토지 6,610.9㎡(2,000평) · 건물 1,586.9㎡(480평)', zone:'일반공업지역 · 대마전기자동차산업단지', appraisal:256280, minBid:91850, failCount:4, gongsi:65514,
     tags:['공장 지붕 태양광','6차 기일(미납 재매각)','임차인 없음','공시가 6.55억'],
     summary:'전남 영광군 대마면 송죽리 1029-11 외 1필지. 대마전기자동차산업단지 공장. 토지 6,610.9㎡(2,000평)·건물 1,586.9㎡(480평, 판넬지붕). 최저가 9억 1,851만 원(감정가 25.6억의 35.8%), 2027-02-03 09:55 6회차(5차 매각 후 미납). 임차내역 없음, 권리분석 안전.',
     highlights:['감정 25.63억 → 최저 9.185억(35.8%) — 공시지가 합계 6.55억(99,100원/㎡)','공장 1,362.4㎡+2층 224.5㎡(난연판넬지붕) — 옥상 태양광 여지','임차내역 없음 · 권리분석 안전 · 동측 왕복 6차선 접','5차 매각 12억(46.8%) 미납 → 6차 재매각'],
@@ -1283,7 +1378,7 @@ const ITEMS = [
     notes:{income:'공장 1,362㎡ 판넬지붕 — 지붕 태양광·임대 병행 후보', dev:'일반공업지역 · 대마전기자동차산업단지', special:'지붕 태양광 후보 · 공시지가 6.55억', rights:'임차내역 없음 · 권리분석 안전 · 미납 재매각'} },
 
   { id:'v31505', kind:'verified', type:'factory', name:'고령 개진면 부리 171-3 외 3', caseNo:'2025타경31505(1)', court:'대구지법 대구서부지원 4계',
-    due:'2027-01-07', dueTime:'10:00', area:'토지 1,674㎡(506평) · 건물 663.3㎡+제시외 72.4㎡', zone:'계획관리지역 · 성장관리계획구역', appraisal:11749, minBid:4030, failCount:3, gongsi:32933,
+    due:'2027-01-07', dueTime:'10:00', area:'토지 1,674㎡(506평) · 건물 663.3㎡+제시외 72.4㎡', zone:'계획관리지역 · 성장관리계획구역', appraisal:117490, minBid:40300, failCount:3, gongsi:32933,
     tags:['공장 지붕 태양광','4회차 65.7%↓','임차인 대항력 없음','NPL(아이엠뱅크)'],
     summary:'경북 고령군 개진면 부리 171-3 외 3필지. 계획관리지역 공장용지. 토지 1,674㎡(506평)·건물 663.3㎡(공장 496.5·창고 102.3·사무실 64.5). 감정 11.75억 대비 최저 4.03억(34.3%), 2027-01-07 4회차. 임차인 1명 있으나 대항력 없음, 권리분석 안전.',
     highlights:['감정 11.75억 → 최저 4.03억(34.3%) · 3회 유찰 후 4회차','공장 496.5㎡+창고·사무실(판넬지붕) · 2020년 보존등기','임차인 1명 대항력 없음 · 권리분석 안전 · NPL(아이엠뱅크)','공시지가 196,700원/㎡ — 공시 합계 3.29억(최저가의 82%)'],
@@ -1292,7 +1387,7 @@ const ITEMS = [
     notes:{income:'공장 496.5㎡ 판넬지붕 — 지붕 태양광·임대 병행 후보', dev:'계획관리지역 · 성장관리계획구역', special:'지붕 태양광 후보 · 공시지가 3.29억', rights:'임차인 대항력 없음 · 권리 안전 · 임금채권자'} },
 
   { id:'v1551', kind:'verified', type:'forest', name:'제주 조천읍 교래리 409-5 외 2', caseNo:'2025타경1551', court:'제주지법 1계',
-    due:'2027-01-12', dueTime:'10:00', area:'임야 10,995㎡(3,326평)', zone:'생산관리지역 · 건축계획심의대상구역', appraisal:11875, minBid:4073, failCount:3, gongsi:15025,
+    due:'2027-01-12', dueTime:'10:00', area:'임야 10,995㎡(3,326평)', zone:'생산관리지역 · 건축계획심의대상구역', appraisal:118750, minBid:40730, failCount:3, gongsi:15025,
     tags:['산지연금 후보','3,326평 임야','임차내역 없음','공시가 1.50억'],
     summary:'제주시 조천읍 교래리 409-5 외 2필지. 임야 10,995㎡(3,326평). 감정 11.88억 대비 최저 4.073억(34.3%), 2027-01-12 4회차. 임차내역 없음, 권리분석 안전. 비교적 평탄한 지형에 도로 접근.',
     highlights:['감정 11.88억 → 최저 4.073억(34.3%) · 3회 유찰 후 4회차','등고·평탄한 임야 10,995㎡ — 서측 2~3m 콘크리트 포장도로 접','임차내역 없음 · 권리분석 안전(근저당·지상권 30년 소멸)','공시지가 합계 1.50억(최저가의 37%)'],
@@ -1301,7 +1396,7 @@ const ITEMS = [
     notes:{income:'산지연금·개발 후보 — 감정 11.88억, 최저 4.073억', dev:'생산관리지역 · 교래리 야산지대', special:'산지연금 후보 · 완경사 · 도로 접', rights:'임차내역 없음 · 권리분석 안전'} },
 
   { id:'v11545', kind:'verified', type:'farm', name:'울주 두동면 은편리 555 외 1', caseNo:'2025타경11545', court:'울산지법 2계',
-    due:'2027-01-11', dueTime:'10:00', area:'답 6,025㎡(1,823평) · 현황 잡종지', zone:'도시지역 · 공장설립승인지역(자연녹지)', appraisal:19735, minBid:3317, failCount:5, gongsi:60491,
+    due:'2027-01-11', dueTime:'10:00', area:'답 6,025㎡(1,823평) · 현황 잡종지', zone:'도시지역 · 공장설립승인지역(자연녹지)', appraisal:197350, minBid:33170, failCount:5, gongsi:60491,
     tags:['농지연금 후보','6회차 83.2%↓','임차내역 없음','농취증 필수'],
     summary:'울산 울주군 두동면 은편리 555 외 1필지. 답 6,025㎡(1,823평)·현황 잡종지(토지1 건축허가). 감정 19.73억 대비 최저 3.317억(16.8%), 2027-01-11 6회차. 임차내역 없음, 권리분석 안전, 농지연금·공공매입 후보.',
     highlights:['감정 19.73억 → 최저 3.317억(16.8%) · 5회 유찰 후 6회차','농지연금 평가인정가(감정 90%=17.76억) 기준 최저가의 5.35배','공시지가 100,400원/㎡ — 공시 합계 6.05억(최저가의 1.8배)','임차내역 없음 · 권리분석 안전 · 남측 소로 접 · 평탄'],
@@ -1310,7 +1405,7 @@ const ITEMS = [
     notes:{income:'농지연금·공공매입 후보 — 평가인정가 5.35배', dev:'도시지역 · 공장설립승인지역', special:'농지연금 후보 · 현황 잡종지(건축허가)', rights:'임차내역 없음 · 권리분석 안전 · 농취증 필수'} },
 
   { id:'v834', kind:'verified', type:'farm', name:'밀양 용평동 632', caseNo:'2025타경834', court:'창원지법 밀양지원 2계',
-    due:'2027-01-11', dueTime:'10:00', area:'답 2,822㎡(854평)', zone:'생산녹지지역 · 성장관리계획구역', appraisal:10216, minBid:2453, failCount:4, gongsi:35275,
+    due:'2027-01-11', dueTime:'10:00', area:'답 2,822㎡(854평)', zone:'생산녹지지역 · 성장관리계획구역', appraisal:102160, minBid:24530, failCount:4, gongsi:35275,
     tags:['농지연금 후보','5회차 76%↓','임차내역 없음','농취증 필수'],
     summary:'경남 밀양시 용평동 632. 답 2,822㎡(854평), 생산녹지지역·성장관리계획구역. 감정 10.22억 대비 최저 2.453억 원(24.0%), 2027-01-11 5회차. 공시지가 3.53억(125,000원/㎡), 감정 90% 기준 농지연금 평가인정가 9.19억으로 최저가의 3.75배. 임차내역 없음, 권리분석 안전.',
     highlights:['감정 10.22억 → 최저 2.453억(24.0%) · 4회 유찰 후 5회차','농지연금 평가인정가(감정 90%=9.19억) 기준 최저가의 3.75배 · 공시지가 3.53억(최저가의 1.44배)','임차내역 없음 · 권리분석 안전 · 평탄한 농경지 · 대로2류 인접','5회 유찰 시 6차 1.717억(2027-02-15) → 7차 1.202억(03-22) → 8차 8,413만(04-19) 예정'],
@@ -1319,7 +1414,7 @@ const ITEMS = [
     notes:{income:'농지연금 후보 — 평가인정가 9.19억, 최저가의 3.75배', dev:'생산녹지지역 · 성장관리계획구역', special:'농지연금 후보 · 공시지가 3.53억', rights:'임차내역 없음 · 권리분석 안전 · 농취증 필수'} },
 
   { id:'v20798', kind:'verified', type:'factory', name:'의령 의령읍 하리 659 외 3', caseNo:'2025타경20798', court:'창원지법 마산지원 2계',
-    due:'2027-02-04', dueTime:'10:00', area:'토지 3,825㎡(1,157평) · 건물 1,431㎡(433평)', zone:'계획관리지역 · 성장관리계획구역', appraisal:13548, minBid:6639, failCount:2, gongsi:6364,
+    due:'2027-02-04', dueTime:'10:00', area:'토지 3,825㎡(1,157평) · 건물 1,431㎡(433평)', zone:'계획관리지역 · 성장관리계획구역', appraisal:135480, minBid:66390, failCount:2, gongsi:6364,
     tags:['공장 지붕 태양광','3회차 51%↓','임차인 대항력 없음','구분지상권 인수'],
     summary:'경남 의령군 의령읍 하리 659 외 3필지. 계획관리지역 공장. 토지 3,825㎡(1,157평)·건물 1,431㎡(공장 1,098·식당·숙소 183·창고 150, 샌드위치판넬지붕). 감정 13.55억 대비 최저 6.639억(49.0%), 2027-02-04 3회차. 임차인 1명(대항력 없음), 인수 위험은 한전 구분지상권 1건.',
     highlights:['감정 13.55억 → 최저 6.639억(49.0%) · 2회 유찰 후 3회차','공장 1,098㎡+식당·숙소 183㎡+창고 150㎡(샌드위치판넬지붕) — 지붕 태양광 여지','임차인 1명 대항력 없음·배당 없음 · 채권자 은행 경비용역 관리(2025-04~)','공시지가 합계 6,364만원(17,800원/㎡) — 공시 대비 낮은 최저가'],
@@ -1328,7 +1423,7 @@ const ITEMS = [
     notes:{income:'공장 1,098㎡ 판넬지붕 — 지붕 태양광·임대 병행 후보', dev:'계획관리지역 · 성장관리계획구역', special:'지붕 태양광 후보 · 공시지가 6,364만원', rights:'구분지상권 인수 1건 · 임차인 대항력 없음 · 농취증(목록5)'} },
 
   { id:'v64224', kind:'verified', type:'factory', name:'파주 동패동 284-29 외 5', caseNo:'2025타경64224', court:'고양지원 16계',
-    due:'2027-02-04', dueTime:'10:00', area:'토지 2,368㎡(716평) · 건물 941㎡(285평)', zone:'계획관리지역 · 토지거래허가구역', appraisal:49508, minBid:24259, failCount:2, gongsi:242576,
+    due:'2027-02-04', dueTime:'10:00', area:'토지 2,368㎡(716평) · 건물 941㎡(285평)', zone:'계획관리지역 · 토지거래허가구역', appraisal:495080, minBid:242590, failCount:2, gongsi:242576,
     tags:['창고 지붕 태양광','3회차 51%↓','공시지가 24.3억','임차인 대항력 없음'],
     summary:'경기도 파주시 동패동 284-29 외 5필지. 계획관리지역 창고시설(냉동·냉장창고). 토지 2,368㎡(716평)·건물 940.7㎡(창고 2동+제시외 작업장). 감정 49.51억 대비 최저 24.259억(49.0%), 2027-02-04 3회차. 임차인 1명(대항력 없음·배당 없음), 권리분석 안전.',
     highlights:['감정 49.51억 → 최저 24.259억(49.0%) · 2회 유찰 후 3회차','공시지가 합계 24.26억(1,000,000원/㎡ 내외) — 최저가와 거의 같은 수준','파주 교하·운정 배후 창고 — 창고 2동 784.7㎡ + 제시외 156㎡, 판넬지붕','임차인 1명(대항력 없음·배당 없음, 보 1,000만·월 300만) · 권리분석 안전'],
@@ -1337,7 +1432,7 @@ const ITEMS = [
     notes:{income:'창고 941㎡ 판넬지붕 — 지붕 태양광·임대 후보(월 300만)', dev:'계획관리지역 · 파주 교하·운정 배후', special:'지붕 태양광 후보 · 공시지가 24.26억', rights:'임차인 1명 대항력 없음 · 권리분석 안전 · 토지거래허가'} },
 
   { id:'v12149', kind:'verified', type:'land', name:'울주 삼남읍 방기리 635-5', caseNo:'2025타경12149', court:'울산지법 9계',
-    due:'2027-01-13', dueTime:'10:00', area:'대지 391.3㎡(118평)', zone:'제2종일반주거지역 · 토지구획정리지구', appraisal:3424, minBid:1678, failCount:2, gongsi:17139,
+    due:'2027-01-13', dueTime:'10:00', area:'대지 391.3㎡(118평)', zone:'제2종일반주거지역 · 토지구획정리지구', appraisal:34240, minBid:16780, failCount:2, gongsi:17139,
     tags:['삼성SDI 남측 배후','3회차 51%↓','임차내역 없음','공시가 1.71억'],
     summary:'울산 울주군 삼남읍 방기리 635-5. 제2종일반주거지역 대지 391.3㎡(118평). 감정 3.42억 대비 최저 1.678억(49.0%), 2027-01-13 3회차. 삼성SDI 남측 토지구획정리지구 내, 동측 20m·남측 10m 도로 접, 평탄 나지. 임차내역 없음, 권리분석 안전.',
     highlights:['감정 3.42억 → 최저 1.678억(49.0%) · 2회 유찰 후 3회차','삼성SDI 남측 토지구획정리지구 내 — 동측 20m·남측 10m 도로 접, 평탄 나지','임차내역 없음 · 권리분석 안전 · 공시지가 1.71억(438,000원/㎡)','인근 대지 실거래 38~65만원/㎡ · 낙찰가 환산 42.9만원/㎡'],
@@ -1391,6 +1486,50 @@ const ITEMS = [
     sub:{income:60, dev:86, special:82, rights:60},
     notes:{income:'정비사업 후 가치 상승 시나리오(예시)', dev:'정비구역 인접 · 1991년 빌라', special:'재개발·재건축 후보', rights:'임차인 다수 — 명도 확인 필요'} }
 ];
+
+/* ===== 🚪 출구 전략 & 스토리 판독 (v5 추가 · 기존 점수·물건·기능 보존) ===== */
+const EXIT_TYPES = [{"k": "all", "label": "전체"}, {"k": "pension", "label": "🏦 연금형"}, {"k": "public", "label": "🏛️ 공공매입·토지보상"}, {"k": "redev", "label": "🏗️ 재개발·재건축"}, {"k": "solar", "label": "☀️ 태양광·임대"}, {"k": "value", "label": "📈 밸류애드·매각"}];
+const STORY_FILTERS = [{"k": "all", "label": "전체 스토리"}, {"k": "A", "label": "스토리 A만"}, {"k": "B+", "label": "스토리 B+"}, {"k": "C", "label": "스토리 C"}];
+const EXIT_GRADES = {"A": {"short": "제도권 출구 검증", "desc": "출구 수단이 제도·공고로 확인되고 수익·방어 근거 수치가 검증된 물건"}, "B": {"short": "조건부 출구", "desc": "출구 수단은 있으나 요건·절차·명도 등 확인이 필요한 물건"}, "C": {"short": "선행 정리 필요", "desc": "출구는 있으나 인수 권리·미신고 설비·명도·요건 불확실로 선행 정리가 필요한 물건"}};
+const EXIT_APP_LINKS = {"bosang": {"name": "토지보상 판독기", "url": "https://sangjun-park-psj.github.io/bosang-reader/"}, "redev": {"name": "재개발·재건축 알짜 선점 레이더", "url": "https://sangjun-park-psj.github.io/redev-radar/"}, "rent10m": {"name": "월천메이커", "url": "https://sangjun-park-psj.github.io/rent10m-maker/"}, "landradar": {"name": "국토선점 경매레이더", "url": "https://sangjun-park-psj.github.io/land-auction-radar/"}, "forest": {"name": "임야 대박나기", "url": "https://sangjun-park-psj.github.io/forest-jackpot/"}, "cleanhome": {"name": "위장임차인 판별기", "url": "https://sangjun-park-psj.github.io/cleanhome-radar/"}, "outlook": {"name": "부동산 가격 레이더", "url": "https://sangjun-park-psj.github.io/estate-outlook/"}, "wealth": {"name": "PSJ자산관리", "url": "https://sangjun-park-psj.github.io/psj-wealth/"}, "boutique": {"name": "앱부티크", "url": "https://sangjun-park-psj.github.io/app-boutique/"}};
+const EXITS = {"v611": {"g": "A", "t": ["public"], "primary": "LH 신축 매입약정 대지 매각", "why": "제도권 출구(LH 신축 매입약정 대지 1순위 후보)와 낙차 9.17억 추정치가 모두 확인된 물건", "head": "감정가 12.07억 대비 최저가 2.90억(24%) — LH 신축 매입약정 1순위 후보로 낙차 9.17억(보수 2.0억) 추정", "steps": ["낙찰·잔금 → 6필지 합필 가능성·도로 접면 필지(1필지) 정리", "지목 \"답\" → 대지 전환·농지전용 절차, 상대보호구역 교육환경영향평가 확인", "LH 신축 매입약정 공고(대구·경북 2027년) 응모 — 대지 1순위 후보 요건 대조", "매입약정 체결 → 신축 설계·착공 → 준공 후 LH 매입·잔금 회수(매입심사 일정 별도 확인)", "약정 미성사 시 대안 출구: 주거지 대지 신축·매각(부동산 가격 레이더로 시세 재확인)"], "basis": ["감정가 12.07억 → 최저가 2.898억(24.0%) · 유찰 4회", "LH 신축 매입약정 대지 1순위 후보 — 감정가 기준 낙차 9.17억(보수 가정 2.0억, 추정)", "제2종일반주거지역 · 6~7m 포장도로 접면 1필지 포함 · 임차인·유치권 이슈 미확인(권리 안전)", "유찰 시 향후 기일: 2027-03-02 2.029억 → 2027-04-06 1.420억 예정"], "warn": ["6필지 중 도로 접면이 1필지뿐 — 합필·진입로 설계 필요", "상대보호구역 — 교육환경영향평가 결과에 따라 개발 제한 가능", "지목 \"답\" — 농지전용 허가·농취증 해당 여부 확인", "LH 2027 공고 미확정 — 매입약정 요건·물량은 공고문으로 재확인"], "apps": ["landradar", "bosang", "outlook"]}, "v10045": {"g": "B", "t": ["public"], "primary": "LH 신축 매입약정 대지 매각(2순위)", "why": "LH 매입약정 2순위 후보로 출구는 있으나 1순위 대비 체결 조건 확인 필요", "head": "최저가 1.999억(감정 8.33억의 24%) — LH 신축 대지 2순위 후보, 감정가 기준 낙차 6.33억(보수 1.5~3.0억 추정)", "steps": ["낙찰·잔금 → 대지 239.9평 실측·도로 3~4m 구간 건축선 후퇴 확인", "LH 신축 매입약정 공고 요건 대조(2순위 — 1순위 대체 후보)", "매입약정 체결 → 신축 → LH 매입·잔금 회수", "미성사 시 대안: 외동읍 주거지 대지 분할 매각·신축 임대"], "basis": ["감정 8.327억 → 최저 1.999억(24.0%) · 유찰 4회", "임차인 없음 · 임금채권자 특수조건(낙찰자 부담 아님)", "제2종일반주거지역 · 3~4m 도로 접면 · 외동읍"], "warn": ["도로 3~4m — 3m 구간 건축선 후퇴로 실사용 면적 감소 가능", "LH 매입 2순위 — 1순위 후보 대비 체결 불확실성", "감정가 기준 마진은 보수적 재산정 필요"], "apps": ["landradar", "bosang", "outlook"]}, "v31721": {"g": "A", "t": ["public", "pension"], "primary": "농어촌공사 공공매입 + 농지연금 후보", "why": "공공매입 상한단가 기준 추정 마진이 최저가의 6.7~10.0배이고 농지연금 대안까지 겹침", "head": "최저가 2,033만(감정 2.469억의 8.2%) — 공공매입 상한단가 기준 추정 마진 1.15~1.83억(6.7~10.0배)", "steps": ["입찰 전 농지취득자격증명(농취증) 신청 — 미제출 시 보증금 몰수", "낙찰·잔금 → 소유권 이전, 농어촌공사 지사 사전 협의(보전관리·공장설립승인지역)", "2년 이상 보유(비농업인은 5년 위탁·무상사용) 후 농어촌공사 매도 신청", "공사 매입 심사·단가 확정(상한 28,000~42,000원/㎡ 기준) → 매각대금 회수", "대안 출구: 만 60세·영농경력 5년 등 요건 충족 시 농지연금 가입으로 전환"], "basis": ["감정 2.469억 → 최저 2,033만(8.2%) · 유찰 7회", "상한단가 28,000원/㎡ = 1억 1,521만 / 42,000원/㎡ = 1억 8,299만 → 최저가 대비 6.7~10.0배(추정)", "4,841㎡(1,464평) 단일 필지 · 2027-02-01 8회차"], "warn": ["농취증 필수 — 미제출 시 보증금 몰수", "낙찰 후 2년 이상 보유(+비농업인 5년 위탁·무상사용) 후 매도 신청 — 회수까지 2년 이상 소요", "보전관리지역·공장설립승인지역 — 지사 사전 문의 필요", "공공매입 단가·예산은 연도별 공사 기준으로 확정 — 추정 마진"], "apps": ["bosang", "outlook"]}, "v5388": {"g": "B", "t": ["public", "pension"], "primary": "농어촌공사 농지 공공매입(안정형) + 농지연금 후보", "why": "공공매입 출구는 확인되나 공부불일치·두릅 식재·감정 경과로 선행 정리 필요", "head": "최저가 1,171만(감정 6,669만의 17.6%) — 공공매입 추정 마진 5,498만(5.7배)", "steps": ["농취증 신청(필수) → 입찰·낙찰·잔금", "공부상 \"답\"·현황 \"전\" 불일치 정리(현황 조사·지적 정리)", "2년 보유 후 농어촌공사 매도 신청 → 공사 심사·매입", "대안: 농지연금 요건(만 60세·영농경력 5년·2년 보유) 충족 시 가입 전환"], "basis": ["감정 6,669만 → 최저 1,171만(17.6%) · 유찰 6회", "농어촌공사 매입 상한 기준 추정 마진 5,498만(5.7배, 추정)", "농림지역·농업진흥구역 2,565㎡(776평)"], "warn": ["공부(답)와 현황(전) 불일치 — 지적 정리 필요", "북측 일부 두릅 식재·소유자 미상 — 점유·수확물 정리 확인", "감정 시점 486일 경과 · 2년 보유·농취증 필요"], "apps": ["bosang", "outlook"]}, "v6898": {"g": "A", "t": ["public"], "primary": "LH 기축 매입임대 매각(1순위)", "why": "LH 기축 매입임대 1순위 후보 + 인수보증금 0원 + 실마진 4.5~6.0억 추정", "head": "최저가 7.22억(감정 14.74억의 49%) — LH 매입가 12.5~14.0억 가정 시 실마진 4.5~6.0억 추정", "steps": ["낙찰·잔금 → 다락 38.5㎡ 건축물대장 미등록 정정·공부 정리", "LH 기축 매입임대 공고 확인·신청(1순위 후보) — 5가구·2018년 사용승인·인수보증금 0원 요건 대조", "LH 현장 심사·감정 → 매입가 확정 → 소유권 이전·대금 회수", "미성사 시 대안: 5가구 임대 운영(월천메이커로 ROE 산정) 또는 일반 매각"], "basis": ["감정 14.74억 → 최저 7.22억(49.0%) · 유찰 6회", "LH 기축 매입임대 1순위 후보 — 매입가 12.5~14.0억 가정 시 실마진 4.5~6.0억(추정)", "2018-11-05 사용승인 5가구 · 인수보증금 0원 · 옥외주차 6대"], "warn": ["3층 다락 38.5㎡ 건축물대장 미등록 — 공부불일치 정정 선행", "무승강기 3층 · 외벽 마감재·내진 확인", "2026-11-10 매각불허가 이력 — 재매각 조건 확인", "LH 매입가·매입 물량은 공고 기준으로 확정 — 추정치"], "apps": ["rent10m", "outlook"]}, "v112976": {"g": "C", "t": ["pension", "solar"], "primary": "다가구 17가구 임대 현금흐름 + 주택연금 비교", "why": "가격 메리트는 크지만 임차인 17명 명도·주택연금 실거주 요건이 확인돼야 출구가 성립", "head": "최저가 3.236억(감정 13.48억의 24%) · 공시가 6.02억 — 임차인 17명·인수보증금 500~800만으로 명도·주택연금 전환 조건 확인 필요", "steps": ["매각물건명세서·임대차 현황 재확인(임차인 17명·대항력 여부) → 인수보증금 500~800만 반영", "낙찰·잔금 → 인도명령(법원경매·대금납부 후 6개월 내) 또는 협의 명도", "다가구 17가구 임대 운영(월천메이커로 ROE 산정) — 점유·보증금 정리 후 임대차 재정비", "주택연금은 실거주·보증금 있는 임대차 없음 요건 필요 — 세대 정리·전환 후 HF 상담"], "basis": ["감정 13.48억 → 최저 3.236억(24.0%) · 유찰 4회", "2026년 개별주택가격 6.02억 · 공부상 주택 100%", "인수보증금 최대 500~800만(신수열 500만·백진석 300만)", "다가구 17가구 4층 — 임대수익 잠재"], "warn": ["임차인 총 17명 — 명도·보증금 정리에 시간·비용 소요", "주택연금은 실거주·보증금 있는 임대차 없음 등 요건 필요 — 임대 중 상태로는 가입 어려움", "2027-01-04 전후 확정 공고·매각물건명세서 재확인 필요"], "apps": ["rent10m", "cleanhome", "outlook"]}, "v9061": {"g": "B", "t": ["pension", "solar"], "primary": "주택연금 가입(요건 충족) + 상가주택 임대", "why": "주택연금 요건은 충족하나 할인폭 30%·임차인 6명이라 조건 확인 후 접근", "head": "주거면적 73.7%·공시가 3.82억으로 주택연금 요건 충족 — 낙찰가 7.681억(감정 10.97억의 70%)으로 할인폭은 작음", "steps": ["낙찰·잔금 → 1층 근생·2~4층 다가구(325.8㎡) 용도·임차인 6명 현황 정리", "점유·보증금 관계 해소(실거주·보증금 있는 임대차 없음 요건) — 명도 협의", "HF 주택연금 요건 심사·가입(만 55세 이상 등) → 종신 연금 수령", "대안: 상가주택 임대(1층 상가 + 다가구)로 현금흐름 확보"], "basis": ["감정 10.97억 → 최저 7.681억(70.0%) · 유찰 1회", "주거면적 73.7%·공시가 3.82억 ≤ 12억 — 주택연금 요건 충족", "대항력 있는 임차인 미확인(임차인 6명)"], "warn": ["할인율 30% — 저가 메리트 제한적", "임차인 6명 — 명도·보증금 명세서 확인 필요", "상가주택 — 1층 근생을 주거 외로 사용하면 주택연금 지급정지 가능", "HF 공식 상담으로 가입 요건 최종 확인"], "apps": ["rent10m", "cleanhome"]}, "v456": {"g": "B", "t": ["pension", "value"], "primary": "리모델링 후 임대·매각 / 주택연금 검토", "why": "임차인 부담 0원으로 명도가 쉬우나 리모델링 비용·기일 변수 확인 필요", "head": "임차인 인수 부담 0원 · 최저가 5,778만(감정 1.68억의 34%) — 노후 2층 주택 리모델링 또는 주택연금 전환", "steps": ["3회차(2026-12-07) 결과 확인 → 2027-01-04 4회차 기일·최저가 재확인", "낙찰·잔금 → 점유자 4명 명도(대항력 없음)", "노후 주택 수리·리모델링(비용 반영) → 임대 또는 매각", "대안: 공시가·실거주 요건 확인 후 주택연금 가입 상담"], "basis": ["감정 1.6845억 → 최저 5,778만(34.0%, 3회 유찰 전제)", "임차인 인수 부담 0원 — 점유자 4명 대항력 없음(매각물건명세서 확인)", "대지 201㎡·건물 126.42㎡ · 포항 북구 도심"], "warn": ["3회차 결과 확인 후 기일·최저가 재확인(4회차 예정)", "노후 주택 — 수리·철거 비용 반영 필요", "주택연금은 공시가·실거주 요건 확인 필요"], "apps": ["rent10m", "outlook"]}, "v76592": {"g": "B", "t": ["solar", "value"], "primary": "공장 지붕 태양광·임대 + 산단 공장 매각", "why": "지붕 태양광·임대 출구와 공시지가 대비 낮은 최저가 — 미납 재매각·감정 경과 확인 필요", "head": "최저가 9.185억(감정 25.63억의 35.8%) — 공시지가 6.55억, 판넬지붕 공장 1,586.9㎡ 지붕 태양광·임대 여지, 임차내역 없음", "steps": ["현장 점유·시설 상태 확인(5차 매각 12억 미납 재매각 — 납부 이력·점유 재확인)", "낙찰·잔금 → 임차내역 없음·권리분석 안전 확인 후 인도", "지붕 1,362.4㎡ 판넬지붕 태양광 계산기로 용량·수익 산정 → 한전ON 계통 여유 확인", "임대(공장·창고) 또는 대마전기자동차산업단지 입주 요건 확인 후 매각"], "basis": ["감정 25.63억 → 최저 9.185억(35.8%) · 6회차(5차 12억 미납 재매각)", "공시지가 합계 6.55억(99,100원/㎡) — 최저가의 약 71% 수준", "공장 1,362.4㎡+2층 224.5㎡ 판넬지붕 — 옥상 태양광 여지", "임차내역 없음 · 권리분석 안전 · 동측 왕복 6차선 접"], "warn": ["감정 시점 2024-10-07 — 약 800일 경과", "미납 재매각 물건 — 현장 점유·납부 이력 재확인", "기계기구 6.29억 포함(가동 여부 미확인) · 제시외 건물 포함", "대마전기자동차산업단지 — 입주 업종·요건 확인 · 태양광은 계통 여유 확인 필요"], "apps": ["landradar", "outlook"]}, "v31505": {"g": "B", "t": ["solar", "value"], "primary": "공장 지붕 태양광·임대 + 공장 매각", "why": "지붕 태양광 출구는 있으나 공유지분·임금채권자·임차인 명도 확인 필요", "head": "최저가 4.03억(감정 11.75억의 34.3%) — 공시지가 3.29억, 판넬지붕 공장 496.5㎡, 임차인 대항력 없음", "steps": ["도로 3필 공유지분 1/3 매각·임금채권자 특수조건·임차인 보증금 1.3억(대항력 없음) 확인", "낙찰·잔금 → 임차인 명도(대항력 없음)·공유지분 정리", "지붕 태양광 계산기로 496.5㎡ 판넬지붕 용량 산정 → 계통 여유 확인", "공장·창고 임대 또는 매각(계획관리지역·성장관리계획구역)"], "basis": ["감정 11.75억 → 최저 4.03억(34.3%) · 유찰 3회", "공시지가 3.29억(196,700원/㎡) — 최저가의 82%", "공장 496.5㎡+창고 102.3㎡+사무실 64.5㎡ 판넬지붕", "임차인 1명 대항력 없음 · NPL(아이엠뱅크)"], "warn": ["도로 3필(148/193/101㎡)은 1/3 공유지분 매각 — 지분 정리 필요", "임금채권자 특수조건 — 배당 순위 확인", "임차인 보증금 1.3억(대항력 없음·배당 0) — 명도 협의 필요", "감정 시점 2025-07-17 — 약 525일 경과"], "apps": ["landradar", "outlook"]}, "v1551": {"g": "B", "t": ["pension", "value"], "primary": "산지연금형 사유림 매수 후보 / 개발 후 매각", "why": "산지연금 후보이나 공익·경영임지 요건이 확인되지 않아 조건부", "head": "최저가 4.073억(감정 11.88억의 34.3%) — 공시지가 1.50억, 임야 3,326평, 산지연금 요건은 관할 산림청 확인 필요", "steps": ["관할 지방산림청 국유림관리소에 산지연금 요건(공익임지·경영임지) 사전 문의", "낙찰·잔금 → 임차내역 없음·권리분석 안전 확인(지상권 30년 소멸)", "산지연금형 사유림 매수 신청 — 감정평가(2인 이상 평균)로 매매대금 확정 → 선지급 40% + 120회 월 분할", "대안: 생산관리지역 개발행위(건축계획심의) 또는 임야 매각"], "basis": ["감정 11.88억 → 최저 4.073억(34.3%) · 유찰 3회", "공시지가 합계 1.50억(최저가의 37%)", "임야 10,995㎡(3,326평) · 서측 2~3m 콘크리트 포장도로 접 · 임차내역 없음", "권리분석 안전(근저당·지상권 30년 소멸)"], "warn": ["산지연금 요건(경영임지·공익임지 등)은 관할 산림청 확인 필요 — 요건 미충족 시 출구 무산", "생산관리지역·건축계획심의대상구역 — 개발행위 제한", "감정 시점 2025-08-18 — 약 490일 경과", "목록1 일부 시멘트 포장 도로 점유 · 입목·노루망 포함 평가"], "apps": ["forest", "bosang"]}, "v11545": {"g": "A", "t": ["pension", "public"], "primary": "농지연금 가입(평가인정가 가정 17.76억) + 공공매입 후보", "why": "농지연금 평가인정가 5.35배 + 공시지가 방어 — 요건(농취증·영농경력) 충족 전제", "head": "최저가 3.317억(감정 19.73억의 16.8%) — 감정 90% 기준 농지연금 평가인정가 17.76억으로 최저가의 5.35배", "steps": ["농취증 신청(필수) → 입찰·낙찰·잔금", "공부 지목 \"답\"·현황 잡종지(토지1 건축허가) 확인 — 원상복구·건축허가 상태 점검", "만 60세·영농경력 5년·2년 보유·주소지 30km 요건 확인 → 농지연금 가입 신청(농어촌공사 지사)", "가입 시 평가인정가 기준 월 연금 수령 / 미가입 시 농어촌공사 공공매입 검토"], "basis": ["감정 19.73억 → 최저 3.317억(16.8%) · 유찰 5회", "농지연금 평가인정가(감정 90% 가정 = 17.76억) ÷ 최저가 = 5.35배", "공시지가 6.05억(100,400원/㎡) — 최저가의 1.8배", "임차내역 없음 · 권리분석 안전 · 남측 소로 접 · 평탄"], "warn": ["농취증 필수 — 미제출 시 보증금 몰수", "공부 \"답\"·현황 잡종지(토지1 건축허가) — 현황 변경 시 원상회복 명령 가능", "공장설립승인지역·역사문화환경보존지역 — 인허가 확인", "감정 시점 2025-04-02 — 약 630일 경과 · 실제 평가인정가는 공사 심사로 확정"], "apps": ["bosang", "forest"]}, "v834": {"g": "A", "t": ["pension"], "primary": "농지연금 가입(평가인정가 가정 9.19억)", "why": "농지연금 평가인정가 3.75배 + 공시지가 방어 + 권리 안전", "head": "최저가 2.453억(감정 10.22억의 24%) — 농지연금 평가인정가 9.19억으로 최저가의 3.75배, 공시지가 3.53억(1.44배)", "steps": ["농취증 신청(필수) → 입찰·낙찰·잔금(보증금 2,452.8만)", "비닐하우스·컨테이너(평가 제외) 점유·철거 확인", "2년 보유·만 60세·영농경력 5년·주소지 30km 요건 → 농지연금 가입 신청", "유찰 시 대안: 6차 1.717억(2027-02-15) → 7차 1.202억(03-22) → 8차 8,413만(04-19) 예정"], "basis": ["감정 10.22억 → 최저 2.453억(24.0%) · 유찰 4회", "농지연금 평가인정가(감정 90% 가정 9.19억) ÷ 최저가 = 3.75배", "공시지가 3.53억(125,000원/㎡) — 최저가의 1.44배", "임차내역 없음 · 권리분석 안전 · 평탄 · 대로2류 인접"], "warn": ["농취증 필수 — 미제출 시 보증금 2,452.8만 몰수", "생산녹지지역·성장관리계획구역 — 개발행위 제한 확인", "비닐하우스·컨테이너는 평가 제외(토지만 매각) — 점유·철거 확인", "감정 시점 2025-07-24 — 약 522일 경과"], "apps": ["bosang", "forest"]}, "v20798": {"g": "C", "t": ["solar", "value"], "primary": "공장 지붕 태양광·임대(구분지상권 인수·미신고 설비 정리 선행)", "why": "인수 권리(구분지상권)와 미신고 설비로 출구 실현 전 정리가 더 필요", "head": "최저가 6.639억(감정 13.55억의 49%) — 판넬지붕 공장 1,098㎡, 다만 한전 구분지상권 인수·지상 태양광 36.18kW 미신고가 관건", "steps": ["한전 구분지상권(송전선로 공중 269㎡·지료 1,974,460원) 인수 조건·지료 부담 확인", "지상 태양광발전설비(36.18kW) 미신고 — 소유관계·매각 제외 범위 확인", "낙찰·잔금 → 목록5(답 107㎡) 농취증 확인·임차인(대항력 없음) 명도", "지붕 1,098㎡ 판넬지붕 태양광 계산기로 용량 산정 → 계통 여유 확인 → 임대·매각"], "basis": ["감정 13.55억 → 최저 6.639억(49.0%) · 유찰 2회", "공장 1,098㎡+식당·숙소 183㎡+창고 150㎡ 샌드위치판넬지붕", "임차인 1명 대항력 없음·배당 없음 · 채권자 은행 경비용역 관리(2025-04~)"], "warn": ["한국전력 구분지상권(송전선로 공중 269㎡·지료 1,974,460원) — 매각허가로 소멸하지 않는 인수 권리", "지상 태양광발전설비(36.18kW) 미신고 — 매각 제외, 소유관계 분쟁 가능", "목록5(답 107㎡) 농취증 필요 · 현황 변경 시 원상회복 명령 가능", "감정 시점 2025-08-20 — 약 495일 경과 · 기계기구 5,040만 포함(일부 가동 불가)", "공시지가 6,364만(17,800원/㎡) — 공시 기준 저평가는 아님, 감정가 기준으로 판단"], "apps": ["landradar", "cleanhome"]}, "v64224": {"g": "B", "t": ["solar", "value"], "primary": "창고 지붕 태양광·임대(월 300만) + 매각", "why": "공시지가 수준 최저가·임대 수익까지 있으나 토지거래허가·명도·농취증 확인 필요", "head": "최저가 24.259억(감정 49.51억의 49%) — 공시지가 24.26억으로 최저가와 거의 같은 수준, 냉동·냉장창고 2동", "steps": ["토지거래계약허가구역 — 취득 허가 신청·가능 여부 확인", "임차인 1명(대항력 없음·월 300만) 명도 협의 · 목록7·8(전·답 338㎡) 농취증·원상회복 확인", "낙찰·잔금 → 창고 784.7㎡ 판넬지붕 태양광 계산기로 용량 산정 → 계통 여유 확인", "창고 임대(월 300만) 또는 매각 · 추가 유찰 시 4차 예상 16.98억(추정)"], "basis": ["감정 49.51억 → 최저 24.259억(49.0%) · 유찰 2회", "공시지가 합계 24.26억(약 1,000,000원/㎡) — 최저가와 거의 같은 수준", "창고 2동 784.7㎡ + 제시외 156㎡ 판넬지붕 · 파주 교하·운정 배후", "임차인 1명 대항력 없음·배당 없음(보 1,000만·월 300만)"], "warn": ["토지거래계약허가구역 — 취득 허가 확인", "임차인 1명(냉동·냉장창고 사용 중, 대항력 없음) — 명도 협의 필요", "목록7·8 농취증 필요·원상회복 가능성 · 화장실 멸실 등 공부·현황 불일치", "감정 시점 2025-09-24 — 약 460일 경과"], "apps": ["landradar", "cleanhome"]}, "v12149": {"g": "B", "t": ["value"], "primary": "대지 신축·임대 또는 매각", "why": "공시지가 방어·권리 안전은 좋으나 할인율 49%로 신축·매각 시세 확인 필요", "head": "최저가 1.678억(감정 3.42억의 49%) — 삼성SDI 남측 토지구획정리지구 내 118평, 공시지가 1.71억(최저가의 약 1.02배)", "steps": ["동측 도로 접면 3~4m 구간 도로개설공사 전 상태·일부 현황 \"전\" 이용 확인", "낙찰·잔금 → 제시외 수목·철파이프 원상복구 확인", "제2종일반주거지역 대지 391.3㎡ — 신축·임대(월천메이커로 ROE 산정) 또는 나지 매각", "삼성SDI 배후 수요·인근 실거래(38~65만원/㎡) 대조해 매각가 판단"], "basis": ["감정 3.424억 → 최저 1.678억(49.0%) · 유찰 2회", "공시지가 1.71억(438,000원/㎡) — 최저가의 약 1.02배", "낙찰가 환산 42.9만원/㎡ vs 인근 대지 실거래 38~65만원/㎡", "임차내역 없음 · 권리분석 안전 · 동측 20m·남측 10m 도로 접"], "warn": ["감정가 고평가 여지 — 실거래·주변 시세로 매력 재확인", "동측 도로 접면 3~4m 구간은 도로개설공사 전", "일부 현황 \"전\"(텃밭) 이용 · 제시외 수목·철파이프 원상복구 확인", "감정 시점 2025-07-29 — 약 517일 경과"], "apps": ["landradar", "outlook"]}, "ex_factory": {"g": "A", "t": ["solar", "value"], "primary": "지붕 태양광 발전·지붕 임대", "why": "예시 물건 — 지붕 태양광 단일 출구가 숫자로 검증된 유형", "head": "지붕 1,800평 → 약 1,000kW 설치 가정 · 연 순수익 약 2.9억(낙찰가 21억 대비 13.9%) · 지붕 임대 연 4,012만", "steps": ["지붕 하중·방수·계통연계(한전ON 여유용량) 확인", "지붕 태양광 계산기(내장 MODULE 03)로 용량·수익·회수기간 산정", "직접 발전(발전사업 허가) 또는 지붕 임대형(4만원/kW·년) 중 선택", "20년 운영 또는 발전수익권·공장 매각"], "basis": ["지붕 1,800평 × 사용률 70% ÷ 4.15㎡/kW ≈ 1,000kW(예시 가정)", "연 순수익 약 2.9억 ÷ 낙찰가 21억 = 13.9%(예시 시뮬레이션)", "지붕 임대형 연 4,012만 원(kW당 4만 원 가정)"], "warn": ["예시 시뮬레이션 — 실제 매물 아님", "지붕 하중·방수·계통연계 확인 필요", "SMP·REC 시세 변동"], "apps": ["landradar", "outlook"]}, "ex_land": {"g": "B", "t": ["value"], "primary": "토지 밸류애드(개발·용도 상향 후 매각)", "why": "예시 물건 — 밸류업 출구는 개발 인허가 확실성이 관건", "head": "감정 6.5억 → 최저 2.6억(40%) — 산단 배후 계획관리지역, 10~20년 밸류업 시나리오", "steps": ["토지이음으로 용도지역·개발행위허가·도로·진입 조건 확인", "개발 시나리오 모듈(내장 MODULE 04)로 10·20년 보수·기본·낙관 시나리오 비교", "용도 상향·산단 배후 수요 확인 후 개발행위허가 또는 분할 매각", "매각 시점·세금은 PSJ자산관리에서 점검"], "basis": ["감정 6.5억 → 최저 2.6억(40%)", "개발·정책 모멘텀 88(예시) — 시나리오 모듈에서 조정 가능"], "warn": ["예시 시뮬레이션 — 실제 매물 아님", "용도지역 상향·개발행위허가 불확실", "도로·진입 조건 확인 필요"], "apps": ["landradar", "outlook", "wealth"]}, "ex_forest": {"g": "A", "t": ["pension"], "primary": "산지연금형 사유림 매수", "why": "예시 물건 — 산지연금 구조가 그대로 적용되는 대표 유형", "head": "매매대금 4.2억 가정 시 선지급 40%(1.68억) + 10년 월 약 310만 원(시뮬레이션)", "steps": ["공익임지·경영임지 요건, 평균 경사도·암석지 비율 현장 확인", "산림청 관할 국유림관리소 사전 상담", "감정평가(2인 이상 산술평균)로 매매대금 확정", "선지급 40% + 잔여 60% 이자(연 2.0%)·지가보상(연 2.85%) 120회 월 분할 수령"], "basis": ["산지연금형 매수 요건 충족 가정 — 매매대금 4.2억", "선지급 40%(1.68억) + 10년 월 분할(참고 310만 원)"], "warn": ["예시 시뮬레이션 — 실제 매물 아님", "공익임지·경영임지 요건, 사권 설정 여부 확인 필요", "평균 경사도·암석지 비율 현장 확인"], "apps": ["forest", "bosang"]}, "ex_farm": {"g": "A", "t": ["pension"], "primary": "농지연금 가입", "why": "예시 물건 — 농지연금 평가인정가 배수 2.5배", "head": "평가인정가 2.98억 ÷ 낙찰가 1.2억 = 2.5배 · 만 65세·영농경력 5년 가정 시 종신형 월 약 101만 원(참고)", "steps": ["농취증·2년 보유·주소지 30km·영농경력 5년 확인", "농지연금 판별기(내장 MODULE 06)로 평가인정가·월 지급액 산정", "한국농어촌공사 지사 상담·가입 신청", "종신 월 연금 수령(처분 제한·환수 규정 확인)"], "basis": ["공시지가 30,000원/㎡ 기준 평가인정가 2.98억", "평가인정가 2.98억 ÷ 낙찰가 1.2억 = 2.5배", "종신형 월 약 101만 원(예시 가정)"], "warn": ["예시 시뮬레이션 — 실제 매물 아님", "농취증·2년 보유·주소지 30km 확인", "공시지가·감정가 변동 — 공사 심사로 확정"], "apps": ["bosang", "forest"]}, "ex_redev": {"g": "A", "t": ["redev"], "primary": "재개발·재건축 정비사업(구역 편입·조합원 지위)", "why": "예시 물건 — 재개발·재건축 출구의 유일한 판독 사례", "head": "감정 11억 → 최저 5.5억(50%) — 정비구역 인접·1991년 빌라 12세대, 정비사업 모멘텀 86 가정", "steps": ["정비구역 지정 고시·안전진단 진행 여부 확인(재개발 레이더·지자체 고시)", "7단계 절차(구역지정 → 조합설립 → 사업시행 → 관리처분 → 이주철거 → 착공 → 준공) 타임라인 점검", "조합원 지위 양도 가능 시점(관리처분인가 후 원칙)·감정평가 기준 확인", "구역 미편입 시 대안: 노후 빌라 리모델링 임대·매각"], "basis": ["감정 11억 → 최저 5.5억(50%)", "정비사업 모멘텀 86(예시 가정)", "1991년 사용승인 12세대 · 대지 320㎡"], "warn": ["예시 시뮬레이션 — 실제 매물 아님", "정비구역 지정 여부·안전진단 통과 불확실", "임차인 다수 — 명도·보증금 확인 필요"], "apps": ["redev", "cleanhome"]}};
+function exitOf(it){ return (it && EXITS[it.id]) || null; }
+function storyMatch(it){
+  const ex = exitOf(it); if(!ex) return false;
+  if(state.story === 'A') return ex.g === 'A';
+  if(state.story === 'B+') return ex.g === 'A' || ex.g === 'B';
+  if(state.story === 'C') return ex.g === 'C';
+  return true;
+}
+function exitMatch(it){
+  const ex = exitOf(it); if(!ex) return false;
+  if(state.exitType === 'all') return true;
+  return ex.t.indexOf(state.exitType) >= 0;
+}
+function buildExitHTML(it){
+  const ex = exitOf(it);
+  if(!ex) return '<div class="exit-sec"><div class="exit-head"><h4>🚪 출구 전략 &amp; 스토리 판독</h4></div><p class="exit-note">CSV로 붙여넣은 물건은 출구 스토리 판독 대상이 아닙니다. 내장 검증 16건·예시 5건에만 스토리 등급이 부여됩니다.</p></div>';
+  const GR = EXIT_GRADES[ex.g] || EXIT_GRADES.C;
+  const types = (ex.t || []).map(k => { const t = EXIT_TYPES.find(x => x.k === k); return t ? '<span class="exit-type">' + esc(t.label) + '</span>' : ''; }).join('');
+  const steps = (ex.steps || []).map(s => '<li>' + esc(s) + '</li>').join('');
+  const basis = (ex.basis || []).map(s => '<li>' + esc(s) + '</li>').join('');
+  const warn = (ex.warn || []).map(s => '<li>' + esc(s) + '</li>').join('');
+  const apps = (ex.apps || []).map(k => {
+    const a = EXIT_APP_LINKS[k]; if(!a) return '';
+    return a.url ? '<a class="exit-app" href="' + esc(a.url) + '" target="_blank" rel="noopener">' + esc(a.name) + ' <i>↗</i></a>' : '<span class="exit-app">' + esc(a.name) + '</span>';
+  }).join('');
+  return '<div class="exit-sec" id="exitSec">'
+    + '<div class="exit-head"><h4>🚪 출구 전략 &amp; 스토리 판독</h4><span class="badge b-story s-' + ex.g + '">스토리 ' + ex.g + ' · ' + esc(GR.short) + '</span></div>'
+    + '<p class="exit-why">등급 근거 — ' + esc(ex.why || GR.desc) + '</p>'
+    + '<p class="exit-headline">' + esc(ex.head) + '</p>'
+    + '<div class="exit-primary"><span class="exit-type">주력 출구: ' + esc(ex.primary) + '</span>' + types + '</div>'
+    + '<div class="exit-block"><h5><span class="sn">STEP</span> 단계별 실행 절차</h5><ol class="exit-steps">' + steps + '</ol></div>'
+    + '<div class="exit-block"><h5><span class="sn">BASIS</span> 핵심 수익·방어 근거</h5><ul class="exit-basis">' + basis + '</ul></div>'
+    + '<div class="exit-block"><h5><span class="sn">WARN</span> 주의·리스크 포인트</h5><ul class="exit-warn">' + warn + '</ul></div>'
+    + (apps ? '<div class="exit-block"><h5><span class="sn">APPS</span> 관련 전문 앱</h5><div class="exit-apps">' + apps + '</div></div>' : '')
+    + '<p class="exit-note">※ 숫자는 기존 검증 기록(2026-12-24~28)과 공개 제도 기준을 재사용한 참고치이며, "추정" 표시 외의 수익·매입·가입 확정을 보장하지 않습니다. 실제 매입·가입·보상 여부는 해당 기관 공고·심사로 확정됩니다.</p>'
+    + '</div>';
+}
 
 const ZONES = {
   j1:{label:'제1종일반주거지역', base:52}, j2:{label:'제2종일반주거지역', base:62}, j3:{label:'제3종일반주거지역', base:68},
@@ -1474,7 +1613,7 @@ const SAFETY_CHECKS = [
 ];
 
 const DEFAULT_STATE = {
-  tab:'radar', filter:'all', sort:'score', useScenario:false, selectedItemId:'',
+  tab:'radar', filter:'all', story:'all', exitType:'all', sort:'score', useScenario:false, selectedItemId:'',
   csvItems:[],
   scenario:{ zone:'j2', price:100000, w:{natl:5,urban:5,traffic:5,industry:5,renewal:5,demand:5} },
   solar:{ area:1800, unit:'py', usable:70, hours:3.6, smp:126.15, rec:71.47, install:140, opex:5, subsidy:true, rent:40000, bid:210000, grid:'' },
@@ -1569,6 +1708,9 @@ function quickTarget(it){
 
 function itemCardHTML(it, sc, disc){
   const g = gradeOf(sc.total);
+  const ex = exitOf(it);
+  const exBadge = ex ? '<span class="badge b-story s-' + ex.g + '">🚪 스토리 ' + ex.g + '</span>' : '';
+  const exStrip = ex ? '<div class="story-strip"><b>🚪 출구 전략</b><span class="ss-main">' + esc(ex.primary) + '</span><span>· ' + esc(ex.head) + '</span></div>' : '';
   const kindBadge = it.kind === 'verified' ? '<span class="badge b-verified">✓ 기존 검증 물건</span>'
     : it.kind === 'example' ? '<span class="badge b-example">◇ 예시 시뮬레이션</span>'
     : '<span class="badge b-csv">◈ CSV 분석</span>';
@@ -1583,7 +1725,7 @@ function itemCardHTML(it, sc, disc){
     + '<svg viewBox="0 0 68 68"><circle class="ring-bg" cx="34" cy="34" r="28"></circle><circle class="ring-fg" cx="34" cy="34" r="28" style="stroke-dasharray:' + dash + ' 175.93"></circle></svg>'
     + '<div class="ring-txt"><b>' + sc.total.toFixed(1) + '</b><span>/100</span></div></div>'
     + '<div class="item-body">'
-    + '<div class="badges">' + kindBadge + '<span class="badge b-type">' + esc(typeLabel) + '</span>' + hp + '<span class="badge ' + dd.cls + '">' + dd.label + '</span><span class="badge b-grade ' + g.cls + '">' + g.t + '</span></div>'
+    + '<div class="badges">' + kindBadge + '<span class="badge b-type">' + esc(typeLabel) + '</span>' + hp + '<span class="badge ' + dd.cls + '">' + dd.label + '</span><span class="badge b-grade ' + g.cls + '">' + g.t + '</span>' + exBadge + '</div>'
     + '<h3 class="item-name">' + esc(it.name) + '</h3>'
     + '<div class="item-meta">' + esc(it.caseNo) + (it.court ? ' · ' + esc(it.court) : '') + ' · 기일 ' + esc(it.due) + ' ' + esc(it.dueTime || '') + '</div>'
     + '<p class="item-sum">' + esc(it.summary || '') + '</p>'
@@ -1594,6 +1736,7 @@ function itemCardHTML(it, sc, disc){
     + '<div><span>유찰</span><b>' + (it.failCount === null || it.failCount === undefined ? '—' : it.failCount + '회') + '</b></div>'
     + '</div>'
     + '<div class="tags">' + tags + '</div>'
+    + exStrip
     + (locked ? '<div class="gate-strip"><span>🔒 <b>이용 코드 잠금</b> — 무료 맛보기 2건 외 상세 분석</span><button type="button" class="gate-open-btn" data-gate-open>🔑 코드 입력</button></div>' : '')
     + '</div>'
     + '<div class="item-actions">'
@@ -1622,7 +1765,21 @@ function renderRadar(){
     '<button type="button" class="chip' + (state.filter === f.k ? ' active' : '') + '" data-filter="' + f.k + '">' + esc(f.label) + '<span class="c">' + countOf(f.k) + '</span></button>'
   ).join('');
 
+  const storyBox = $('storyChips');
+  if(storyBox) storyBox.innerHTML = STORY_FILTERS.map(f => {
+    const n = f.k === 'all' ? items.filter(x => exitOf(x.it)).length : items.filter(x => { const ex = exitOf(x.it); if(!ex) return false; return f.k === 'A' ? ex.g === 'A' : f.k === 'B+' ? (ex.g === 'A' || ex.g === 'B') : ex.g === 'C'; }).length;
+    return '<button type="button" class="chip s-chip' + (state.story === f.k ? ' active' : '') + '" data-story="' + f.k + '">' + esc(f.label) + '<span class="c">' + n + '</span></button>';
+  }).join('');
+  const exitBox = $('exitChips');
+  if(exitBox) exitBox.innerHTML = EXIT_TYPES.map(f => {
+    const n = f.k === 'all' ? items.filter(x => exitOf(x.it)).length : items.filter(x => { const ex = exitOf(x.it); return ex && ex.t.indexOf(f.k) >= 0; }).length;
+    return '<button type="button" class="chip s-chip' + (state.exitType === f.k ? ' active' : '') + '" data-exit="' + f.k + '">' + esc(f.label) + '<span class="c">' + n + '</span></button>';
+  }).join('');
+
   let list = items.filter(x => state.filter === 'all' ? true : state.filter === 'hpension' ? !!x.it.housePension : x.it.type === state.filter);
+  if(state.story !== 'all' || state.exitType !== 'all'){
+    list = list.filter(x => { const ex = exitOf(x.it); if(!ex) return false; return storyMatch(x.it) && exitMatch(x.it); });
+  }
   if(state.sort === 'score') list.sort((a, b) => b.sc.total - a.sc.total);
   else if(state.sort === 'due') list.sort((a, b) => new Date(a.it.due + 'T10:00:00+09:00') - new Date(b.it.due + 'T10:00:00+09:00'));
   else list.sort((a, b) => b.disc - a.disc);
@@ -1681,6 +1838,7 @@ function buildDetailHTML(it){
     + '<p class="item-sum" style="margin-top:8px">' + esc(it.summary || '') + '</p>'
     + (hl ? '<h4 class="section-title" style="margin:10px 0 2px"><span class="n">POINT</span> 핵심 포인트</h4><ul class="ul good">' + hl + '</ul>' : '')
     + (rk ? '<h4 class="section-title" style="margin:10px 0 2px"><span class="n">RISK</span> 리스크·확인 사항</h4><ul class="ul warn">' + rk + '</ul>' : '')
+    + buildExitHTML(it)
     + '<div class="btn-row">'
     + '<button type="button" class="btn primary" data-action="report" data-id="' + esc(it.id) + '">📄 리포트에 반영</button>'
     + '<button type="button" class="btn gold" data-action="quick" data-id="' + esc(it.id) + '">' + quickLabel(it) + ' 반영</button>'
@@ -2796,6 +2954,8 @@ function renderReport(){
     h += rows.map(r => '<div class="rep-bd"><span>' + r[0] + '</span><span class="t"><i style="width:' + clamp(r[1], 0, 100) + '%"></i></span><b>' + (+r[1]).toFixed(1) + '</b></div>').join('');
     h += '<div class="rep-note">' + esc(sel.summary || '') + '</div>';
     if(sel.risks && sel.risks.length) h += '<div class="rep-note"><b>리스크·확인:</b> ' + sel.risks.map(esc).join(' / ') + '</div>';
+    const exSel = exitOf(sel);
+    if(exSel) h += '<div class="rep-note"><b>🚪 출구 스토리 ' + exSel.g + ' · ' + esc(exSel.primary) + ':</b> ' + esc(exSel.head) + ' / ' + esc(exSel.why) + '</div>';
   }
 
   h += '<h3><span class="rn">02</span> 공장 지붕 태양광 (참고 시뮬레이션)</h3>';
@@ -2838,9 +2998,10 @@ function exportJSON(){
 }
 function exportRadarCSV(){
   const items = allItems().map(it => ({it, sc: computeScore(it)}));
-  const rows = [['사건번호','소재지','유형','감정가(만원)','최저가(만원)','할인율(%)','기일','유찰','기회점수','구분']];
+  const rows = [['사건번호','소재지','유형','감정가(만원)','최저가(만원)','할인율(%)','기일','유찰','기회점수','스토리등급','주력출구','구분']];
   for(const x of items){
-    rows.push([x.it.caseNo, x.it.name, TYPES[x.it.type] || '', x.it.appraisal, x.it.minBid, discountOf(x.it).toFixed(1), x.it.due, (x.it.failCount === null || x.it.failCount === undefined) ? '' : x.it.failCount, x.sc.total.toFixed(1), x.it.kind === 'verified' ? '검증' : x.it.kind === 'example' ? '예시' : 'CSV']);
+    const ex = exitOf(x.it);
+    rows.push([x.it.caseNo, x.it.name, TYPES[x.it.type] || '', x.it.appraisal, x.it.minBid, discountOf(x.it).toFixed(1), x.it.due, (x.it.failCount === null || x.it.failCount === undefined) ? '' : x.it.failCount, x.sc.total.toFixed(1), ex ? ex.g : '', ex ? ex.primary : '', x.it.kind === 'verified' ? '검증' : x.it.kind === 'example' ? '예시' : 'CSV']);
   }
   const csv = '\uFEFF' + rows.map(r => r.map(v => {
     const s = String(v === undefined || v === null ? '' : v);
@@ -2940,6 +3101,10 @@ function bindAll(){
     state.filter = c.dataset.filter; saveState(); renderRadar();
   });
   $('sortSel').addEventListener('change', e => { state.sort = e.target.value; saveState(); renderRadar(); });
+  const storyBox = $('storyChips');
+  if(storyBox) storyBox.addEventListener('click', e => { const c = e.target.closest('.chip'); if(!c) return; state.story = c.dataset.story || 'all'; saveState(); renderRadar(); });
+  const exitBox = $('exitChips');
+  if(exitBox) exitBox.addEventListener('click', e => { const c = e.target.closest('.chip'); if(!c) return; state.exitType = c.dataset.exit || 'all'; saveState(); renderRadar(); });
   $('radarList').addEventListener('click', e => {
     const b = e.target.closest('[data-action]'); if(!b) return;
     const id = b.dataset.id; const it = allItems().find(x => x.id === id);
