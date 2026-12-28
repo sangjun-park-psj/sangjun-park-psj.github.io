@@ -1,5 +1,5 @@
 /* ============================================================
-   AI추천대장 — 앱 로직 (v0.2 · 지역 프로필 점검 추가)
+   AI추천대장 — 앱 로직 (v0.6 · 4단계 누수 진단 & 후기 QR 세팅팩 추가)
    - 무료 AI 추천 진단: 질문 30개 발굴 → 답변 붙여넣기 → 규칙 기반 판독 → AI 추천 지수
    - 콘텐츠 공장: FAQ형 · 비교형 · 답변 페이지형 + JSON-LD + llms.txt
    - AI 운영팀: 30일 작전판(localStorage 체크) + 대장 보고서 샘플
@@ -37,7 +37,10 @@
     planTasks: null,
     lpBiz: 'machomarine',
     pmFields: null,
-    pmReport: null
+    pmReport: null,
+    lkBiz: 'machomarine',  /* v0.6 4단계 누수 진단 — 사업장 */
+    lkTab: 'check',        /* v0.6 — 하위 탭: check | map4 | qr */
+    lkQr: null             /* v0.6 — 후기 QR 안내문 입력값 */
   };
 
   /* ---------- 작은 도우미 ---------- */
@@ -499,7 +502,7 @@
   /* ============================================================
      화면 전환
      ============================================================ */
-  var VIEWS = ['home', 'diagnose', 'factory', 'plan', 'profile', 'product', 'dashboard'];
+  var VIEWS = ['home', 'diagnose', 'factory', 'plan', 'profile', 'leak', 'product', 'dashboard'];
   function currentView() {
     var h = (location.hash || '#home').replace('#', '');
     return VIEWS.indexOf(h) >= 0 ? h : 'home';
@@ -515,6 +518,7 @@
     if (name === 'factory') renderFactory();
     if (name === 'plan') renderPlan();
     if (name === 'profile') renderProfile();
+    if (name === 'leak') renderLeak();
     if (name === 'product') renderProduct();
     if (name === 'dashboard') renderDashboard();
     try { window.scrollTo(0, 0); } catch (e) {}
@@ -2095,6 +2099,574 @@
   }
 
   /* ============================================================
+     🕳️ 4단계 누수 진단 & 후기 QR 세팅팩 (v0.6 · 39회차 2번)
+     · ① 4단계 누수 체크표 — 클릭 → 저장 → 길찾기/전화 → 리뷰
+     · ② 지도 4곳 정보 통일 — 네이버 플레이스 · 카카오맵 · 구글맵 · 당근 비즈프로필
+     · ③ 후기 QR 안내문 1장 생성기 — A4 / 카드형(A6) · 인쇄(window.print) · 내장 QR
+     ============================================================ */
+  var K_LK = 'aid_leak_v1_';      /* 4단계 체크 — 사업장×항목 */
+  var K_LKBIZ = 'aid_leak_biz_v1';
+  var K_LKTAB = 'aid_leak_tab_v1';
+  var K_LK4 = 'aid_lk4_v1_';      /* 지도 4곳 일치 체크 */
+  var K_LKQR = 'aid_lkqr_v1';     /* 후기 QR 안내문 입력값 */
+  var LK_TABS = ['check', 'map4', 'qr'];
+
+  function lkKit() { return AID.LEAK_KIT || null; }
+  function lkBizList() { var L = lkKit(); return (L && L.biz) || []; }
+  function lkBizById(id) {
+    var list = lkBizList();
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+    return list[0] || null;
+  }
+  function lkGet(bizId, itemId) { return lsGet(K_LK + bizId + '_' + itemId, null) === '1'; }
+  function lkSet(bizId, itemId, on) { lsSet(K_LK + bizId + '_' + itemId, on ? '1' : '0'); }
+  function lkStats(biz) {
+    var done = 0, total = 0;
+    lkKit().stages.forEach(function (st) {
+      st.items.forEach(function (it) { total++; if (lkGet(biz.id, it.id)) done++; });
+    });
+    return { done: done, total: total, pct: total ? Math.round(done / total * 100) : 0 };
+  }
+  function lkStageStats(biz, st) {
+    var done = 0, total = st.items.length;
+    st.items.forEach(function (it) { if (lkGet(biz.id, it.id)) done++; });
+    var leak = total - done;
+    return { done: done, total: total, leak: leak, pct: total ? Math.round(done / total * 100) : 0, leakPct: total ? Math.round(leak / total * 100) : 0 };
+  }
+  function lkBottleneckTip(s) {
+    if (s.id === 'click') return '검색·지도 카드에서 클릭이 안 되면 뒤 3단계는 아예 시작되지 않습니다. 대표 사진·지역+업종 키워드·최근 리뷰부터 손보세요.';
+    if (s.id === 'save') return '들어온 손님이 저장을 눌러야 다시 찾습니다. 영업시간·메뉴 가격(텍스트)·주차·소식·예약 경로를 한 번에 채우세요.';
+    if (s.id === 'go') return '저장한 손님이 헤매면 도착 전에 이탈합니다. 지도 핀·입구 사진·주차 안내·전화 응대를 점검하세요.';
+    return '다녀간 손님이 후기를 남겨야 다음 손님이 옵니다. 리뷰 요청 접점(후기 QR 안내문)과 24시간 내 답글을 만드세요.';
+  }
+  function lkAnalyze(bizId) {
+    var L = lkKit(); var biz = lkBizById(bizId);
+    if (!L || !biz) return null;
+    var stages = L.stages.map(function (st) {
+      var s = lkStageStats(biz, st);
+      s.id = st.id; s.no = st.no; s.title = st.title; s.icon = st.icon; s.sub = st.sub;
+      s.weight = (L.stageWeights && L.stageWeights[st.id]) || 1;
+      s.score = Math.round(s.leakPct * s.weight * 10) / 10;
+      return s;
+    });
+    var done = 0, total = 0;
+    stages.forEach(function (s) { done += s.done; total += s.total; });
+    var checkedAny = done > 0;
+    var bottleneck = null;
+    if (checkedAny) {
+      stages.forEach(function (s) {
+        if (s.leak <= 0) return;
+        if (!bottleneck || s.score > bottleneck.score || (s.score === bottleneck.score && s.no < bottleneck.no)) bottleneck = s;
+      });
+    }
+    /* 우선순위 3 — 체크 안 된 항목을 앞 단계부터, 남는 자리는 「유지 점검」으로 채움 */
+    var fixes = [];
+    L.stages.forEach(function (st) {
+      st.items.forEach(function (it) {
+        if (!lkGet(biz.id, it.id)) {
+          fixes.push({ kind: 'fix', stageNo: st.no, stageTitle: st.title, stageId: st.id, icon: st.icon, title: it.title, help: it.help });
+        }
+      });
+    });
+    var priorities = fixes.slice(0, 3);
+    var mi = 0;
+    while (priorities.length < 3 && L.maintain && mi < L.maintain.length) {
+      var m = L.maintain[mi++];
+      priorities.push({ kind: 'keep', stageNo: 0, stageTitle: '유지 점검', stageId: 'keep', icon: '♻️', title: m.title, help: m.help });
+    }
+    mi = 0;
+    while (priorities.length < 3 && L.maintain && L.maintain.length) {
+      var m2 = L.maintain[mi++ % L.maintain.length];
+      priorities.push({ kind: 'keep', stageNo: 0, stageTitle: '유지 점검', stageId: 'keep', icon: '♻️', title: m2.title, help: m2.help });
+    }
+    return {
+      biz: biz, stages: stages, done: done, total: total,
+      pct: total ? Math.round(done / total * 100) : 0,
+      checkedAny: checkedAny, bottleneck: bottleneck, fixes: fixes, priorities: priorities
+    };
+  }
+  function lkPrioText(an) {
+    var lines = ['[' + an.biz.name + ' · 4단계 누수 진단 우선순위 3]'];
+    if (an.bottleneck) lines.push('가장 큰 병목: ' + an.bottleneck.title + ' — ' + an.bottleneck.total + '개 중 ' + an.bottleneck.leak + '개 누수 (' + an.bottleneck.leakPct + '%)');
+    else lines.push('가장 큰 병목: 없음 — 4단계 전부 통과');
+    lines.push('통과율: ' + an.pct + '% (' + an.done + ' / ' + an.total + ')');
+    an.priorities.forEach(function (p, i) { lines.push((i + 1) + '. [' + p.stageTitle + '] ' + p.title + ' — ' + p.help); });
+    lines.push('※ ' + todayStr() + ' 기준 · AI추천대장 4단계 누수 진단');
+    return lines.join('\n');
+  }
+  function lkSummaryHtml(an) {
+    if (!an) return '';
+    if (!an.checkedAny) {
+      return '<div class="card lk-summary lk-summary-empty" id="lkSummaryCard">' +
+        '<h3 class="card-title">🩺 아직 체크한 항목이 없습니다</h3>' +
+        '<p class="card-sub">아래 4단계 체크표에서 우리 가게에 해당하는 항목을 체크하세요. 체크하는 순간 <b>가장 큰 병목 단계</b>와 <b>바로 고칠 우선순위 3가지</b>가 이 자리에 자동으로 계산됩니다. (15개 항목 · 이 브라우저에만 저장)</p>' +
+        '</div>';
+    }
+    var b = an.bottleneck;
+    var ringLen = 263.89;
+    var html = [];
+    html.push('<div class="card lk-summary" id="lkSummaryCard">');
+    html.push('<div class="lk-sum-top">' +
+      '<div class="ring" aria-hidden="true"><svg viewBox="0 0 100 100">' +
+        '<circle cx="50" cy="50" r="42" fill="none" stroke="#ECE5D6" stroke-width="9"></circle>' +
+        '<circle cx="50" cy="50" r="42" fill="none" stroke="#C99B3F" stroke-width="9" stroke-linecap="round" stroke-dasharray="263.89" stroke-dashoffset="' + (ringLen * (1 - an.pct / 100)).toFixed(1) + '" style="transition:stroke-dashoffset .5s ease"></circle>' +
+      '</svg><div class="ring-num"><span>' + an.pct + '%</span><small>' + an.done + ' / ' + an.total + '</small></div></div>' +
+      '<div class="lk-bottleneck">' +
+        '<span class="lk-bot-eyebrow">🕳️ 가장 큰 병목 단계</span>' +
+        (b ? '<h3 class="lk-bot-title"><span class="lk-bot-ic">' + b.icon + '</span>' + esc(b.title) + '</h3>' +
+             '<p class="lk-bot-desc">' + b.total + '개 중 <b>' + b.leak + '개 누수</b> (누수율 ' + b.leakPct + '%). ' + esc(lkBottleneckTip(b)) + '</p>'
+           : '<h3 class="lk-bot-title"><span class="lk-bot-ic">🎉</span>병목 없음 — 4단계 전부 통과</h3>' +
+             '<p class="lk-bot-desc">15개 항목이 모두 체크됐습니다. 아래 <b>유지 점검</b>으로 지금 상태를 지키고, 30일마다 다시 점검하세요.</p>') +
+      '</div>' +
+    '</div>');
+    html.push('<div class="lk-funnel">' + an.stages.map(function (s) {
+      var cls = s.leak === 0 ? 'ok' : (s.leakPct >= 50 ? 'low' : 'mid');
+      var bot = (b && b.id === s.id) ? ' is-bottleneck' : '';
+      var shortName = s.title.replace(/^\d+\s*단계\s*·\s*/, '');
+      return '<div class="lk-fn-item ' + cls + bot + '" data-lk-fn="' + s.id + '">' +
+        '<div class="lk-fn-top"><span class="lk-fn-no">' + s.no + '단계</span><span class="lk-fn-name">' + esc(shortName) + '</span>' +
+          (bot ? '<span class="lk-fn-bot">병목</span>' : (s.leak === 0 ? '<span class="lk-fn-ok">통과</span>' : '')) + '</div>' +
+        '<div class="lk-fn-bar"><i style="width:' + s.pct + '%"></i></div>' +
+        '<div class="lk-fn-meta"><span>' + s.done + ' / ' + s.total + '</span><b>누수 ' + s.leakPct + '%</b></div>' +
+      '</div>';
+    }).join('') + '</div>');
+    html.push('<div class="lk-prio-head"><h4>⚡ 바로 고칠 우선순위 3</h4><button type="button" class="btn btn-line btn-sm" id="lkCopyPrio">📋 복사</button></div>');
+    html.push('<ol class="lk-prio-list">' + an.priorities.map(function (p, i) {
+      return '<li class="lk-prio' + (p.kind === 'keep' ? ' keep' : '') + '">' +
+        '<span class="lk-prio-no">' + (i + 1) + '</span>' +
+        '<div class="lk-prio-body">' +
+          '<span class="lk-prio-stage">' + (p.icon ? p.icon + ' ' : '') + esc(p.stageTitle) + '</span>' +
+          '<b class="lk-prio-title">' + esc(p.title) + '</b>' +
+          '<span class="lk-prio-help">' + esc(p.help) + '</span>' +
+        '</div></li>';
+    }).join('') + '</ol>');
+    html.push('<p class="lk-method">계산 기준 · 병목 점수 = 단계 누수율 × 가중치(클릭 1.3 · 저장 1.2 · 길찾기 1.15 · 리뷰 1.1). 누수가 가장 큰 단계를 「병목」으로, 체크 안 된 항목을 앞 단계부터 3개까지 「우선순위」로 고릅니다.</p>');
+    html.push('</div>');
+    return html.join('');
+  }
+  function lkSubtabsHtml() {
+    var tabs = [
+      { id: 'check', label: '🕳️ 4단계 누수 체크표' },
+      { id: 'map4', label: '🗺️ 지도 4곳 정보 통일' },
+      { id: 'qr', label: '🖼️ 후기 QR 안내문' }
+    ];
+    return '<div class="lk-subtabs" id="lkSubtabs" role="tablist" aria-label="4단계 누수 진단 &amp; QR 팩 메뉴">' + tabs.map(function (t) {
+      var on = state.lkTab === t.id;
+      return '<button type="button" role="tab" id="lkTab-' + t.id + '" aria-selected="' + (on ? 'true' : 'false') + '" aria-controls="lkPanel-' + t.id + '" class="lk-subtab' + (on ? ' active' : '') + '" data-lk-tab="' + t.id + '">' + t.label + '</button>';
+    }).join('') + '</div>';
+  }
+  function lkBizTabsHtml(biz) {
+    return '<div class="lk-biz-tabs" role="tablist" aria-label="진단할 사업장">' + lkBizList().map(function (b) {
+      var s = lkStats(b), on = b.id === biz.id;
+      return '<button type="button" role="tab" aria-selected="' + (on ? 'true' : 'false') + '" class="lk-biz-tab' + (on ? ' active' : '') + '" data-lk-biz="' + esc(b.id) + '">' +
+        '<span class="lk-biz-ic" aria-hidden="true">' + b.icon + '</span>' +
+        '<span class="lk-biz-name">' + esc(b.name) + '</span>' +
+        '<span class="lk-biz-region">' + esc(b.region) + '</span>' +
+        '<span class="lk-biz-pct">' + s.done + ' / ' + s.total + ' · ' + s.pct + '%</span>' +
+      '</button>';
+    }).join('') + '</div>';
+  }
+  function lkCheckPanelHtml(biz) {
+    var L = lkKit(); var an = lkAnalyze(biz.id);
+    var html = [];
+    html.push(lkBizTabsHtml(biz));
+    html.push('<div id="lkSummary">' + lkSummaryHtml(an) + '</div>');
+    html.push('<div class="lk-tools">' +
+      '<button type="button" class="btn btn-line btn-sm" id="lkReset" data-lk-reset="' + esc(biz.id) + '">↺ 이 사업장 체크 초기화</button>' +
+      '<a class="btn btn-line btn-sm" href="#profile">📍 지역 프로필 점검과 함께 보기</a>' +
+      '<button type="button" class="btn btn-navy btn-sm" id="lkGoQr" data-lk-tab="qr">🖼️ 후기 QR 안내문 만들기 →</button>' +
+      '</div>');
+    L.stages.forEach(function (st) {
+      var ss = lkStageStats(biz, st);
+      html.push('<div class="card lk-stage" data-lk-stage="' + st.id + '">' +
+        '<div class="lk-stage-head">' +
+          '<span class="lk-stage-ic" aria-hidden="true">' + st.icon + '</span>' +
+          '<div class="lk-stage-title"><h3>' + esc(st.title) + '</h3><p>' + esc(st.sub) + '</p></div>' +
+          '<span class="lk-stage-prog' + (ss.leak === 0 ? ' full' : '') + '" id="lkStageProg-' + st.id + '">' + ss.done + ' / ' + ss.total + (ss.leak === 0 ? ' · 통과' : ' · 누수 ' + ss.leakPct + '%') + '</span>' +
+        '</div>' +
+        '<div class="lk-items">' + st.items.map(function (it) {
+          var on = lkGet(biz.id, it.id);
+          return '<label class="lk-item' + (on ? ' done' : '') + '">' +
+            '<input type="checkbox" data-lk-biz="' + esc(biz.id) + '" data-lk-item="' + esc(it.id) + '"' + (on ? ' checked' : '') + '>' +
+            '<span class="lk-box" aria-hidden="true">✓</span>' +
+            '<span class="lk-item-body"><span class="lk-item-title">' + esc(it.title) + '</span>' +
+            '<span class="lk-help">' + esc(it.help) + '</span></span></label>';
+        }).join('') + '</div>' +
+      '</div>');
+    });
+    html.push('<div class="disclaimer">🕳️ 체크 상태는 이 브라우저(localStorage)에만 저장되며 실제 플레이스는 바뀌지 않습니다. 2026-12-28 기준 항목으로, 업종마다 맞지 않는 항목은 도움말을 보고 판단해 주세요.</div>');
+    return html.join('');
+  }
+  function lkRefreshCheck(bizId) {
+    var biz = lkBizById(bizId);
+    if (!biz || state.lkBiz !== bizId) return;
+    var an = lkAnalyze(bizId);
+    var sum = $('lkSummary');
+    if (sum) sum.innerHTML = lkSummaryHtml(an);
+    var pct = document.querySelector('.lk-biz-tab[data-lk-biz="' + bizId + '"] .lk-biz-pct');
+    if (pct) pct.textContent = an.done + ' / ' + an.total + ' · ' + an.pct + '%';
+    lkKit().stages.forEach(function (st) {
+      var el = $('lkStageProg-' + st.id);
+      if (!el) return;
+      var ss = lkStageStats(biz, st);
+      el.textContent = ss.done + ' / ' + ss.total + (ss.leak === 0 ? ' · 통과' : ' · 누수 ' + ss.leakPct + '%');
+      el.classList.toggle('full', ss.leak === 0);
+    });
+  }
+
+  /* ---------- ② 지도 4곳 정보 통일 ---------- */
+  function lk4Get(bizId, rowId, platId) { return lsGet(K_LK4 + bizId + '_' + rowId + '_' + platId, null) === '1'; }
+  function lk4Stats(bizId) {
+    var L = lkKit();
+    var total = L.mapRows.length * L.platforms.length, done = 0;
+    var perPlat = {}, perRow = {};
+    L.platforms.forEach(function (p) { perPlat[p.id] = 0; perRow[p.id] = []; });
+    var rowMiss = {};
+    L.mapRows.forEach(function (r) {
+      rowMiss[r.id] = [];
+      L.platforms.forEach(function (p) {
+        if (lk4Get(bizId, r.id, p.id)) { done++; perPlat[p.id]++; }
+        else { rowMiss[r.id].push(p.id); }
+      });
+    });
+    return { done: done, total: total, pct: total ? Math.round(done / total * 100) : 0, perPlat: perPlat, rowMiss: rowMiss };
+  }
+  function lk4SummaryHtml(biz) {
+    var L = lkKit(); var s = lk4Stats(biz.id);
+    var html = [];
+    html.push('<div class="lk4-sum">' +
+      '<div class="lk4-sum-head"><b>4곳 일치율</b> <span>' + s.done + ' / ' + s.total + ' · ' + s.pct + '%</span></div>' +
+      '<div class="lk4-plats">' + L.platforms.map(function (p) {
+        var n = s.perPlat[p.id], full = n === L.mapRows.length;
+        return '<span class="lk4-plat-chip' + (full ? ' full' : '') + '">' + esc(p.name) + ' <b>' + n + ' / ' + L.mapRows.length + '</b>' + (full ? ' ✓' : '') + '</span>';
+      }).join('') + '</div>');
+    var missLines = [];
+    L.platforms.forEach(function (p) {
+      var miss = L.mapRows.filter(function (r) { return s.rowMiss[r.id].indexOf(p.id) >= 0; }).map(function (r) { return r.name; });
+      if (miss.length) missLines.push('<li><b>' + esc(p.name) + '</b> — ' + esc(miss.join(' · ')) + '</li>');
+    });
+    if (!missLines.length) html.push('<p class="lk4-allok">✅ 4곳 모두 같은 문장으로 통일됐습니다. 이제 4단계 리뷰(QR 안내문)로 넘어가세요.</p>');
+    else html.push('<p class="lk4-miss-title">빠진 곳 — 이 지도에 아직 같은 문장이 없습니다</p><ul class="lk4-miss">' + missLines.join('') + '</ul>');
+    html.push('</div>');
+    return html.join('');
+  }
+  function lkMapPanelHtml(biz) {
+    var L = lkKit();
+    var s = lk4Stats(biz.id);
+    var html = [];
+    html.push(lkBizTabsHtml(biz));
+    html.push('<div class="notice notice-info">🗺️ 같은 사실은 <b>4곳에 같은 문장</b>으로. 손님이 어느 지도에서 보든 영업시간·대표메뉴·주차·소개글이 다르면 저장·길찾기 전에 신뢰가 깎입니다. 각 칸은 「그 지도에 기준값과 똑같이 적혀 있는지」를 체크합니다.</div>');
+    html.push('<div class="card lk4-card">');
+    html.push('<div class="lk4-head"><h3 class="card-title">🗺️ 지도 4곳 정보 통일 체크리스트</h3><span class="lk4-count" id="lk4Count">' + s.done + ' / ' + s.total + ' 일치</span></div>');
+    html.push('<p class="card-sub">' + biz.icon + ' ' + esc(biz.name) + ' 기준값입니다. 기준값을 복사해 4곳에 같은 문장으로 붙여 넣고, 일치하는 곳을 체크하세요.</p>');
+    html.push('<div class="lk4-scroll"><table class="lk4-table"><thead><tr><th scope="col" class="lk4-th-base">기준 항목 · 기준값</th>' +
+      L.platforms.map(function (p) {
+        return '<th scope="col" class="lk4-th-plat"><a href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer" title="' + esc(p.name) + ' 열기 ↗">' + esc(p.name) + '<span aria-hidden="true"> ↗</span></a></th>';
+      }).join('') + '</tr></thead><tbody>');
+    L.mapRows.forEach(function (row) {
+      var base = (biz.base && biz.base[row.id]) || '';
+      html.push('<tr><th scope="row" class="lk4-rowhead">' +
+        '<span class="lk4-rowname">' + row.icon + ' ' + esc(row.name) + '</span>' +
+        '<span class="lk4-base">' + esc(base) + '</span>' +
+        '<button type="button" class="lk4-copy" data-lk4-copy="' + esc(base) + '" aria-label="' + esc(row.name) + ' 기준값 복사">📋 기준값 복사</button>' +
+        '<span class="lk4-rowhelp">' + esc(row.help) + '</span>' +
+        '</th>' +
+        L.platforms.map(function (p) {
+          var on = lk4Get(biz.id, row.id, p.id);
+          return '<td class="lk4-td"><label class="lk4-cell' + (on ? ' done' : '') + '" title="' + esc(p.name + ' · ' + row.name) + '">' +
+            '<input type="checkbox" data-lk4-biz="' + esc(biz.id) + '" data-lk4-row="' + esc(row.id) + '" data-lk4-plat="' + esc(p.id) + '"' + (on ? ' checked' : '') + ' aria-label="' + esc(p.name + ' ' + row.name + ' 일치') + '">' +
+            '<span class="lk4-box" aria-hidden="true">✓</span></label></td>';
+        }).join('') + '</tr>');
+    });
+    html.push('</tbody></table></div>');
+    html.push('<div id="lk4Summary">' + lk4SummaryHtml(biz) + '</div>');
+    html.push('<div class="lk-tools"><button type="button" class="btn btn-line btn-sm" id="lk4Reset" data-lk4-reset="' + esc(biz.id) + '">↺ 이 사업장 통일 체크 초기화</button></div>');
+    html.push('</div>');
+    html.push('<div class="disclaimer">🗺️ 4곳 = 네이버 플레이스 · 카카오맵 · 구글맵 · 당근 비즈프로필(당근마켓 「내 가게」). 체크 상태는 이 브라우저에만 저장됩니다.</div>');
+    return html.join('');
+  }
+  function lkRefreshMap4(bizId) {
+    var biz = lkBizById(bizId);
+    if (!biz || state.lkBiz !== bizId) return;
+    var s = lk4Stats(bizId);
+    var sum = $('lk4Summary');
+    if (sum) sum.innerHTML = lk4SummaryHtml(biz);
+    var cnt = $('lk4Count');
+    if (cnt) cnt.textContent = s.done + ' / ' + s.total + ' 일치';
+  }
+
+  /* ---------- ③ 후기 QR 안내문 1장 생성기 ---------- */
+  function lkQrDefault() { return { name: '', intro: '', benefit: '', link: '', format: 'a4' }; }
+  function lkQrLoad() {
+    var d = lkQrDefault();
+    var v = lsJSON(K_LKQR, null);
+    if (v && typeof v === 'object') {
+      ['name', 'intro', 'benefit', 'link', 'format'].forEach(function (k) { if (typeof v[k] === 'string') d[k] = v[k]; });
+    }
+    if (d.format !== 'card') d.format = 'a4';
+    return d;
+  }
+  function lkQrSave() { try { lsSet(K_LKQR, JSON.stringify(state.lkQr || lkQrDefault())); } catch (e) {} }
+  function qrLinkValid(link) { return /^https?:\/\/[^\s]+$/i.test(String(link || '').trim()); }
+  function qrSvgFor(link) {
+    if (typeof qrcode !== 'function' || !link) return '';
+    try {
+      if (qrcode.stringToBytesFuncs && qrcode.stringToBytesFuncs['UTF-8']) qrcode.stringToBytes = qrcode.stringToBytesFuncs['UTF-8'];
+      var q = qrcode(0, 'M');
+      q.addData(link);
+      q.make();
+      return q.createSvgTag({ cellSize: 4, margin: 2, scalable: true, alt: '후기 작성 QR 코드' });
+    } catch (e) { return ''; }
+  }
+  function lkQrPanelHtml(biz) {
+    var L = lkKit(); var q = state.lkQr || lkQrDefault();
+    var P = L.qrPresets || {};
+    var isCard = q.format === 'card';
+    var html = [];
+    html.push('<div class="card lk-qr-form" id="lkQrForm">');
+    html.push('<h3 class="card-title">🖼️ 후기 QR 안내문 1장 만들기</h3>');
+    html.push('<p class="card-sub">매장명·안내 문구·리뷰 링크를 넣으면 QR이 들어간 안내문 미리보기가 바로 만들어집니다. 아래 <b>[인쇄 / PDF 저장]</b>으로 A4 포스터나 카드형(A6)으로 뽑으세요.</p>');
+    html.push('<div class="lk-presets"><span class="lk-presets-label">원클릭 예시</span>' +
+      Object.keys(P).map(function (k) {
+        return '<button type="button" class="btn btn-line btn-sm lk-preset" data-lkqr-preset="' + esc(k) + '">' + esc(P[k].label) + '</button>';
+      }).join('') + '</div>');
+    html.push('<div class="lk-qr-grid">' +
+      '<label class="field"><span class="field-label">매장명 <em>*</em></span><input id="qrName" type="text" maxlength="30" placeholder="예: 마초마린카페" autocomplete="off" value="' + esc(q.name) + '"></label>' +
+      '<label class="field"><span class="field-label">한 줄 소개 <small>(선택)</small></span><input id="qrIntro" type="text" maxlength="70" placeholder="예: 포항역 차로 3분 · 9.77톤 배가 전시된 카페 · 09:00~22:00 (화요일 휴무)" autocomplete="off" value="' + esc(q.intro) + '"></label>' +
+      '<label class="field"><span class="field-label">리뷰 안내·혜택 문구 <small>(선택)</small></span><input id="qrBenefit" type="text" maxlength="70" placeholder="예: 사진 3장·200자 리뷰 시 아메리카노/디저트" autocomplete="off" value="' + esc(q.benefit) + '"></label>' +
+      '<label class="field"><span class="field-label">리뷰 링크 <em>*</em> <small>— 네이버 플레이스 「방문자 리뷰」 주소</small></span><input id="qrLink" type="url" inputmode="url" maxlength="220" placeholder="https://m.place.naver.com/restaurant/…/review/visitor" autocomplete="off" value="' + esc(q.link) + '"></label>' +
+    '</div>');
+    html.push('<p class="lk-qr-err" id="qrErr" role="alert" hidden></p>');
+    html.push('<div class="lk-caution">⚠️ <b>안내</b> — ' + esc(L.qrCaution) + '</div>');
+    html.push('<div class="lk-format-row"><span class="field-label">형식</span><div class="seg lk-fmt-seg" role="group" aria-label="안내문 형식">' +
+      '<button type="button" data-lkqr-format="a4" class="' + (!isCard ? 'active' : '') + '" aria-pressed="' + (!isCard ? 'true' : 'false') + '">📄 A4 포스터</button>' +
+      '<button type="button" data-lkqr-format="card" class="' + (isCard ? 'active' : '') + '" aria-pressed="' + (isCard ? 'true' : 'false') + '">🪪 카드형 (A6)</button>' +
+    '</div></div>');
+    html.push('<div class="form-actions">' +
+      '<button type="button" class="btn btn-gold" id="qrMake">✨ 안내문 만들기</button>' +
+      '<button type="button" class="btn btn-navy" id="qrPrint">🖨️ 인쇄 / PDF 저장</button>' +
+      '<button type="button" class="btn btn-line" id="qrCopyText">📋 안내문 문구 복사</button>' +
+    '</div>');
+    html.push('</div>');
+    html.push('<div class="card lk-qr-preview-card">' +
+      '<div class="lk-qr-preview-head no-print"><h3 class="card-title">👀 미리보기</h3><span class="lk-qr-preview-note" id="qrSizeNote">' + (isCard ? '카드형 A6 · 105×148mm' : 'A4 포스터 (A4 210×297mm 기준)') + '</span></div>' +
+      '<div id="qrSheet" class="qr-sheet ' + (isCard ? 'qr-card' : 'qr-a4') + '" aria-label="후기 QR 안내문 미리보기"></div>' +
+    '</div>');
+    html.push('<div class="disclaimer">🖼️ 안내문은 이 브라우저에서만 만들어지며 외부로 전송되지 않습니다. QR은 내장 생성기로 그려 외부 CDN을 쓰지 않습니다. 인쇄 창에서 「PDF로 저장」을 고르면 파일로도 남길 수 있습니다.</div>');
+    return html.join('');
+  }
+  function readQrInputs() {
+    var q = state.lkQr || lkQrDefault();
+    if ($('qrName')) q.name = $('qrName').value.replace(/\s+/g, ' ').trim();
+    if ($('qrIntro')) q.intro = $('qrIntro').value.replace(/\s+/g, ' ').trim();
+    if ($('qrBenefit')) q.benefit = $('qrBenefit').value.replace(/\s+/g, ' ').trim();
+    if ($('qrLink')) q.link = $('qrLink').value.trim();
+    state.lkQr = q;
+    return q;
+  }
+  function renderQrSheet() {
+    var sheet = $('qrSheet');
+    if (!sheet) return;
+    var q = state.lkQr || lkQrDefault();
+    var name = String(q.name || '').trim();
+    var intro = String(q.intro || '').trim();
+    var benefit = String(q.benefit || '').trim();
+    var link = String(q.link || '').trim();
+    var hasLink = qrLinkValid(link);
+    var svg = hasLink ? qrSvgFor(link) : '';
+    var err = $('qrErr');
+    if (err) {
+      if (link && !hasLink) { err.textContent = '리뷰 링크는 http:// 또는 https://로 시작하는 주소여야 합니다.'; err.hidden = false; }
+      else if (!link && name) { err.textContent = '리뷰 링크를 넣어야 QR이 만들어집니다.'; err.hidden = false; }
+      else { err.hidden = true; err.textContent = ''; }
+    }
+    sheet.className = 'qr-sheet ' + (q.format === 'card' ? 'qr-card' : 'qr-a4');
+    var codeHtml = svg
+      ? '<div class="qr-code" id="qrCode">' + svg + '</div>'
+      : '<div class="qr-code qr-code-empty" id="qrCode"><span>' + (link && !hasLink ? '링크 형식을 확인하세요' : '리뷰 링크를 입력하면<br>QR이 여기에 생깁니다') + '</span></div>';
+    sheet.innerHTML = '<div class="qr-inner">' +
+      '<div class="qr-head"><span class="qr-badge">NAVER REVIEW</span><span class="qr-head-sub">네이버 플레이스 방문자 리뷰</span></div>' +
+      '<h3 class="qr-store' + (name ? '' : ' is-empty') + '">' + (name ? esc(name) : '매장명을 입력하세요') + '</h3>' +
+      (intro ? '<p class="qr-intro">' + esc(intro) + '</p>' : '') +
+      '<div class="qr-code-wrap">' + codeHtml +
+        '<div class="qr-scan"><b>휴대폰 카메라로<br>QR을 찍어 주세요</b><span>네이버 앱 카메라·렌즈로도 열립니다</span></div>' +
+      '</div>' +
+      (benefit ? '<div class="qr-benefit">' + esc(benefit) + '</div>' : '<div class="qr-benefit qr-benefit-empty">솔직한 후기 한 줄을 남겨 주시면 큰 힘이 됩니다</div>') +
+      '<ol class="qr-steps"><li><i>1</i><span>QR 찍기</span></li><li><i>2</i><span>네이버 로그인</span></li><li><i>3</i><span>사진·후기 남기기</span></li></ol>' +
+      (benefit ? '<p class="qr-consent">※ 혜택을 받고 후기를 남기셨다면 그 사실을 함께 밝혀 주세요.</p>' : '') +
+      (hasLink ? '<p class="qr-link"><span>리뷰 링크</span><code>' + esc(link) + '</code></p>' : '') +
+      '<p class="qr-foot">' + (name ? esc(name) + ' · ' : '') + '함께해 주셔서 감사합니다</p>' +
+    '</div>';
+  }
+  function applyQrPreset(key) {
+    var L = lkKit(); var p = L.qrPresets && L.qrPresets[key];
+    if (!p) return;
+    var fmt = (state.lkQr && state.lkQr.format) || 'a4';
+    state.lkQr = { name: p.name, intro: p.intro, benefit: p.benefit, link: p.link, format: fmt };
+    var map = { qrName: p.name, qrIntro: p.intro, qrBenefit: p.benefit, qrLink: p.link };
+    Object.keys(map).forEach(function (id) { var el = $(id); if (el) el.value = map[id]; });
+    lkQrSave();
+    renderQrSheet();
+    toast(p.name + ' 예시를 불러왔어요 — 미리보기와 QR이 바뀌었습니다.');
+    try { var s = $('qrSheet'); if (s && s.scrollIntoView) s.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+  }
+  function updateQrFormatUi() {
+    var q = state.lkQr || lkQrDefault();
+    var btns = document.querySelectorAll('#lkQrForm [data-lkqr-format]');
+    for (var i = 0; i < btns.length; i++) {
+      var on = btns[i].getAttribute('data-lkqr-format') === q.format;
+      btns[i].classList.toggle('active', on);
+      btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    var note = $('qrSizeNote');
+    if (note) note.textContent = q.format === 'card' ? '카드형 A6 · 105×148mm' : 'A4 포스터 (A4 210×297mm 기준)';
+  }
+  function qrPlainText() {
+    var q = state.lkQr || lkQrDefault();
+    var parts = [];
+    if (q.name) parts.push('[' + q.name + ' 후기 안내]');
+    if (q.intro) parts.push(q.intro);
+    parts.push('휴대폰 카메라로 QR을 찍어 네이버 방문자 리뷰를 남겨 주세요.');
+    if (q.benefit) parts.push(q.benefit);
+    if (qrLinkValid(q.link)) parts.push('리뷰 링크: ' + q.link);
+    if (q.benefit) parts.push('※ 혜택을 받고 후기를 남기셨다면 그 사실을 함께 밝혀 주세요.');
+    return parts.join('\n');
+  }
+  function printQrSheet() {
+    var q = readQrInputs();
+    renderQrSheet();
+    if (!qrLinkValid(q.link)) { toast('리뷰 링크를 먼저 입력해 주세요.'); var l = $('qrLink'); if (l) { try { l.focus(); } catch (e) {} } return; }
+    if (!String(q.name || '').trim()) { toast('매장명을 먼저 입력해 주세요.'); var n = $('qrName'); if (n) { try { n.focus(); } catch (e) {} } return; }
+    lkQrSave();
+    document.body.classList.add('print-qr');
+    try { window.print(); } catch (e) {}
+  }
+  function renderLeak() {
+    var el = $('leakBody');
+    var L = lkKit();
+    if (!el || !L) return;
+    var biz = lkBizById(state.lkBiz || 'machomarine');
+    if (!biz) return;
+    state.lkBiz = biz.id;
+    if (LK_TABS.indexOf(state.lkTab) < 0) state.lkTab = 'check';
+    if (!state.lkQr) state.lkQr = lkQrLoad();
+    var html = [];
+    html.push(lkSubtabsHtml());
+    html.push('<div class="lk-panel" id="lkPanel-' + state.lkTab + '" role="tabpanel" aria-labelledby="lkTab-' + state.lkTab + '">');
+    if (state.lkTab === 'map4') html.push(lkMapPanelHtml(biz));
+    else if (state.lkTab === 'qr') html.push(lkQrPanelHtml(biz));
+    else html.push(lkCheckPanelHtml(biz));
+    html.push('</div>');
+    el.innerHTML = html.join('');
+    if (state.lkTab === 'qr') renderQrSheet();
+  }
+  function onLeakChange(ev) {
+    var t = ev.target;
+    if (!t || !t.getAttribute) return;
+    var itemId = t.getAttribute('data-lk-item');
+    if (itemId) {
+      var bizId = t.getAttribute('data-lk-biz');
+      lkSet(bizId, itemId, t.checked);
+      var lab = t.closest ? t.closest('.lk-item') : null;
+      if (lab) lab.classList.toggle('done', t.checked);
+      lkRefreshCheck(bizId);
+      toast(t.checked ? '체크했어요 — 병목과 우선순위를 다시 계산했습니다.' : '체크를 풀었어요.');
+      return;
+    }
+    var rowId = t.getAttribute('data-lk4-row');
+    if (rowId) {
+      var platId = t.getAttribute('data-lk4-plat');
+      var bId = t.getAttribute('data-lk4-biz');
+      lsSet(K_LK4 + bId + '_' + rowId + '_' + platId, t.checked ? '1' : '0');
+      var cell = t.closest ? t.closest('.lk4-cell') : null;
+      if (cell) cell.classList.toggle('done', t.checked);
+      lkRefreshMap4(bId);
+      toast(t.checked ? '일치 확인 — 이 기기에 저장됐습니다.' : '일치 체크를 풀었어요.');
+    }
+  }
+  function onLeakClick(ev) {
+    var t = ev.target;
+    if (!t || !t.closest) return;
+    var sub = t.closest('[data-lk-tab]');
+    if (sub) {
+      state.lkTab = sub.getAttribute('data-lk-tab');
+      lsSet(K_LKTAB, state.lkTab);
+      renderLeak();
+      try { window.scrollTo(0, 0); } catch (e) {}
+      return;
+    }
+    var bizBtn = t.closest('.lk-biz-tab');
+    if (bizBtn) {
+      state.lkBiz = bizBtn.getAttribute('data-lk-biz');
+      lsSet(K_LKBIZ, state.lkBiz);
+      renderLeak();
+      return;
+    }
+    var rs = t.closest('[data-lk-reset]');
+    if (rs) {
+      var b = lkBizById(rs.getAttribute('data-lk-reset'));
+      if (!b) return;
+      lkKit().stages.forEach(function (st) { st.items.forEach(function (it) { lsDel(K_LK + b.id + '_' + it.id); }); });
+      renderLeak();
+      toast(b.name + ' 4단계 체크를 처음으로 되돌렸어요.');
+      return;
+    }
+    var r4 = t.closest('[data-lk4-reset]');
+    if (r4) {
+      var b4 = lkBizById(r4.getAttribute('data-lk4-reset'));
+      if (!b4) return;
+      lkKit().mapRows.forEach(function (r) { lkKit().platforms.forEach(function (p) { lsDel(K_LK4 + b4.id + '_' + r.id + '_' + p.id); }); });
+      renderLeak();
+      toast(b4.name + ' 지도 4곳 일치 체크를 처음으로 되돌렸어요.');
+      return;
+    }
+    var cp4 = t.closest('[data-lk4-copy]');
+    if (cp4) {
+      copyText(String(cp4.getAttribute('data-lk4-copy') || '')).then(function (ok) { toast(ok ? '기준값을 복사했어요 — 그대로 붙여 넣으세요.' : '복사 권한이 없어요. 길게 눌러 복사해 주세요.'); });
+      return;
+    }
+    if (t.closest('#lkCopyPrio')) {
+      var an = lkAnalyze(state.lkBiz);
+      if (!an || !an.checkedAny) { toast('먼저 체크표에서 항목을 체크해 주세요.'); return; }
+      copyText(lkPrioText(an)).then(function (ok) { toast(ok ? '우선순위 3가지를 복사했어요.' : '복사 권한이 없어요.'); });
+      return;
+    }
+    var pre = t.closest('[data-lkqr-preset]');
+    if (pre) { applyQrPreset(pre.getAttribute('data-lkqr-preset')); return; }
+    var fmt = t.closest('[data-lkqr-format]');
+    if (fmt) {
+      state.lkQr = state.lkQr || lkQrDefault();
+      state.lkQr.format = fmt.getAttribute('data-lkqr-format') === 'card' ? 'card' : 'a4';
+      lkQrSave();
+      updateQrFormatUi();
+      renderQrSheet();
+      return;
+    }
+    if (t.closest('#qrMake')) {
+      readQrInputs(); lkQrSave(); renderQrSheet();
+      var q = state.lkQr;
+      if (!qrLinkValid(q.link)) toast('리뷰 링크를 넣으면 QR이 만들어집니다.');
+      else toast('후기 QR 안내문을 만들었어요.');
+      try { var sh = $('qrSheet'); if (sh && sh.scrollIntoView) sh.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+      return;
+    }
+    if (t.closest('#qrPrint')) { printQrSheet(); return; }
+    if (t.closest('#qrCopyText')) {
+      readQrInputs();
+      copyText(qrPlainText()).then(function (ok) { toast(ok ? '안내문 문구를 복사했어요.' : '복사 권한이 없어요.'); });
+      return;
+    }
+  }
+  function onLeakInput(ev) {
+    var t = ev.target;
+    if (!t || !t.id) return;
+    if (['qrName', 'qrIntro', 'qrBenefit', 'qrLink'].indexOf(t.id) < 0) return;
+    readQrInputs();
+    lkQrSave();
+    renderQrSheet();
+  }
+
+  /* ============================================================
      이벤트 연결
      ============================================================ */
   function bindEvents() {
@@ -2235,6 +2807,19 @@
       pv.addEventListener('click', onProfileClick);
     }
 
+    /* 🕳️ 4단계 누수 진단 & 후기 QR 세팅팩 (v0.6) */
+    var lv = $('view-leak');
+    if (lv) {
+      lv.addEventListener('change', onLeakChange);
+      lv.addEventListener('click', onLeakClick);
+      lv.addEventListener('input', onLeakInput);
+    }
+    window.addEventListener('beforeprint', function () {
+      if (currentView() === 'leak' && state.lkTab === 'qr' && $('qrSheet')) document.body.classList.add('print-qr');
+      else document.body.classList.remove('print-qr');
+    });
+    window.addEventListener('afterprint', function () { document.body.classList.remove('print-qr'); });
+
     /* 진단 상품 모드 */
     var pdv = $('view-product');
     if (pdv) {
@@ -2279,6 +2864,12 @@
     state.lpBiz = lsGet(K_LPBIZ, 'machomarine') || 'machomarine';
     if (!lpBizById(state.lpBiz)) state.lpBiz = 'machomarine';
     if (['faq', 'compare', 'answer'].indexOf(state.factoryType) < 0) state.factoryType = 'faq';
+    /* v0.6 4단계 누수 진단 & 후기 QR 세팅팩 상태 불러오기 */
+    state.lkBiz = lsGet(K_LKBIZ, 'machomarine') || 'machomarine';
+    if (!lkBizById(state.lkBiz)) state.lkBiz = 'machomarine';
+    state.lkTab = lsGet(K_LKTAB, 'check') || 'check';
+    if (LK_TABS.indexOf(state.lkTab) < 0) state.lkTab = 'check';
+    state.lkQr = lkQrLoad();
 
     /* 저장된 답변 불러오기 */
     state.answers = {};
@@ -2311,8 +2902,26 @@
     window.AIDDebug = {
       parseAnswer: function (text) { return state.profile ? parseAnswer(text, state.profile) : null; },
       analyze: function () { return state.profile ? analyze(state.profile, state.questions, state.answers) : null; },
-      state: function () { return { view: currentView(), step: state.diagStep, profile: state.profile, questionCount: state.questions.length, report: state.report ? { score: state.report.score, answered: state.report.answered, total: state.report.total } : null, lpBiz: state.lpBiz, pmReport: state.pmReport ? state.pmReport.name : null, pmApps: pmApps().length, minicourse: miniList().length }; }, 
+      state: function () { return { view: currentView(), step: state.diagStep, profile: state.profile, questionCount: state.questions.length, report: state.report ? { score: state.report.score, answered: state.report.answered, total: state.report.total } : null, lpBiz: state.lpBiz, pmReport: state.pmReport ? state.pmReport.name : null, pmApps: pmApps().length, minicourse: miniList().length, lkBiz: state.lkBiz, lkTab: state.lkTab }; }, 
       minicourse: function () { return miniList(); },
+      leak: function () {
+        var an = lkAnalyze(state.lkBiz);
+        if (!an) return null;
+        return {
+          biz: state.lkBiz, tab: state.lkTab, done: an.done, total: an.total, pct: an.pct, checkedAny: an.checkedAny,
+          bottleneck: an.bottleneck ? { id: an.bottleneck.id, no: an.bottleneck.no, title: an.bottleneck.title, leak: an.bottleneck.leak, leakPct: an.bottleneck.leakPct, score: an.bottleneck.score } : null,
+          stages: an.stages.map(function (s) { return { id: s.id, done: s.done, total: s.total, leak: s.leak, leakPct: s.leakPct, score: s.score }; }),
+          priorities: an.priorities.map(function (p) { return { kind: p.kind, stageTitle: p.stageTitle, title: p.title }; })
+        };
+      },
+      leak4: function () {
+        var s = lk4Stats(state.lkBiz);
+        return { biz: state.lkBiz, done: s.done, total: s.total, pct: s.pct, perPlat: s.perPlat };
+      },
+      qr: function () {
+        var q = state.lkQr || lkQrDefault();
+        return { name: q.name, intro: q.intro, benefit: q.benefit, link: q.link, format: q.format, hasQr: !!document.querySelector('#qrCode svg') };
+      },
       localProfile: function () {
         if (!AID.LOCAL_PROFILE) return null;
         return AID.LOCAL_PROFILE.businesses.map(function (b) { var s = lpStats(b); return { id: b.id, done: s.done, total: s.total, pct: s.pct }; });

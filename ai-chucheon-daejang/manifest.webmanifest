@@ -23,6 +23,7 @@
     { "name": "콘텐츠 공장", "short_name": "콘텐츠 공장", "url": "./index.html#factory", "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }] },
     { "name": "30일 작전판", "short_name": "작전판", "url": "./index.html#plan", "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }] },
     { "name": "지역 프로필 점검", "short_name": "지역 프로필", "url": "./index.html#profile", "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "4단계 누수 진단 & QR 팩", "short_name": "누수·QR", "url": "./index.html#leak", "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }] },
     { "name": "진단 상품 모드", "short_name": "진단 상품", "url": "./index.html#product", "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }] },
     { "name": "호스팅 대시보드", "short_name": "대시보드", "url": "./index.html#dashboard", "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192" }] }
   ]

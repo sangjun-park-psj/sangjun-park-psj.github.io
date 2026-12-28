@@ -1,6 +1,6 @@
-/* AI추천대장 — 서비스워커 (캐시 prefix: ai-chucheon-daejang- · 버전 ai-chucheon-daejang-v5) */
+/* AI추천대장 — 서비스워커 (캐시 prefix: ai-chucheon-daejang- · 버전 ai-chucheon-daejang-v6) */
 const CACHE_PREFIX = "ai-chucheon-daejang-";
-const CACHE = "ai-chucheon-daejang-v5";
+const CACHE = "ai-chucheon-daejang-v6";
 const SHELL = "./index.html";
 const ASSETS = [
   "./",
@@ -20,7 +20,8 @@ const ASSETS = [
   "./assets/daejang_smile.jpg",
   "./assets/daejang_command.jpg",
   "./shared/pwa-install.js",
-  "./shared/mobile-back.js"
+  "./shared/mobile-back.js",
+  "./shared/qrcode-generator.js"
 ];
 
 self.addEventListener("install", (event) => {
