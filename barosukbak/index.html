@@ -2741,11 +2741,11 @@ html:not(.pro-locked) #proGate{display:none!important}
 @media (max-width:600px){#proBadgeBar .pg-bb-sub{display:none}}
 </style>
 <script id="proGateBoot">
-window.PRO_GATE={store:'psj_pro_pass_v1',hashes:['adb50a1c78d05635a0c5da836fbce60551209ca06cb7a06f2f8f7913176c8cc0','3b79e774f1dd4a07fea4e153dba685ffeef8df69602e5669088572dadc82cda3','3a942f67683a852453cb9225052bf22bd3230ebbd0a79522435c43e03b3ee474','c4616931bccca40e4c9857deaf7a563e9cec8095ae474cdeadcf899f41c4d419','e84e227b4bd484b1e2b589138820a0690e2ac291ce068bacb493a6cc9696c81f','357669f29143050d1d01980a35a0996902571dd18e0c8c9560199376364c6e04'],ownerHashes:['3a942f67683a852453cb9225052bf22bd3230ebbd0a79522435c43e03b3ee474','c4616931bccca40e4c9857deaf7a563e9cec8095ae474cdeadcf899f41c4d419'],tmKey:'telemed-setup-v4-pro',tmOwnerHash:'3312f1bb11d0ec80bf0d5e58ad14c5ddc592dfd73cbf99621be4dba46fee3742'};
+window.PRO_GATE={store:'psj_pro_pass_v1',hashes:['adb50a1c78d05635a0c5da836fbce60551209ca06cb7a06f2f8f7913176c8cc0','3b79e774f1dd4a07fea4e153dba685ffeef8df69602e5669088572dadc82cda3','3a942f67683a852453cb9225052bf22bd3230ebbd0a79522435c43e03b3ee474','c4616931bccca40e4c9857deaf7a563e9cec8095ae474cdeadcf899f41c4d419','e84e227b4bd484b1e2b589138820a0690e2ac291ce068bacb493a6cc9696c81f','357669f29143050d1d01980a35a0996902571dd18e0c8c9560199376364c6e04'],ownerHashes:['3a942f67683a852453cb9225052bf22bd3230ebbd0a79522435c43e03b3ee474','c4616931bccca40e4c9857deaf7a563e9cec8095ae474cdeadcf899f41c4d419'],tmKey:'telemed-setup-v4-pro',tmOwnerHash:'3312f1bb11d0ec80bf0d5e58ad14c5ddc592dfd73cbf99621be4dba46fee3742',freeOpen:true};
 (function(){var c=window.PRO_GATE;
 function rd(){var v='';try{v=localStorage.getItem(c.store)||''}catch(e){}return v;}
 function tm(){try{var s=JSON.parse(localStorage.getItem(c.tmKey)||'null');return !!(s&&s.v===4&&s.h===c.tmOwnerHash);}catch(e){return false;}}
-function ok(){return c.hashes.indexOf(rd())>-1||tm();}
+function ok(){return c.freeOpen===true||c.hashes.indexOf(rd())>-1||tm();}
 document.documentElement.classList.add(ok()?'pro-unlocked':'pro-locked');
 window.ProGate={isUnlocked:ok};})();
 </script>
@@ -5686,7 +5686,7 @@ init();
     if (!TM_OWNER) return false;
     try { var s = JSON.parse(localStorage.getItem(TM_KEY) || 'null'); return !!(s && s.v === 4 && s.h === TM_OWNER); } catch (e) { return false; }
   }
-  function isUnlocked() { return HASHES.indexOf(stored()) > -1 || tmOwnerOn(); }
+  function isUnlocked() { if (CFG.freeOpen) return true; return HASHES.indexOf(stored()) > -1 || tmOwnerOn(); }
   PG.isUnlocked = isUnlocked;
   PG.sha256hex = sha256hex;
   PG.lock = function () {
@@ -5744,7 +5744,7 @@ init();
     var root = document.documentElement;
     root.classList.toggle('pro-locked', !ok);
     root.classList.toggle('pro-unlocked', ok);
-    if (ok) mountBadge();
+    if (ok && !CFG.freeOpen) mountBadge();
     var form = $('pgForm'), input = $('pgCode');
     if (form) form.addEventListener('submit', function (e) { e.preventDefault(); tryUnlock(input ? input.value : ''); });
     if (input) input.addEventListener('input', function () { var m = $('pgMsg'); if (m && m.textContent) setMsg(''); });
