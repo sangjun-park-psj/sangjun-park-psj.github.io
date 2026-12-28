@@ -2519,7 +2519,8 @@ html { scroll-behavior: smooth; }
 .cr-hero-lead { margin: 0 0 14px; font-size: 14px; line-height: 1.62; color: #DCE9E1; word-break: keep-all; }
 .cr-hero-lead b { color: #FFFFFF; }
 .cr-stat-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-@media (min-width: 640px) { .cr-stat-row { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 640px) { .cr-stat-row { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 960px) { .cr-stat-row { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
 .cr-stat { border: 1px solid rgba(227,192,121,.30); background: rgba(255,255,255,.06); border-radius: 12px; padding: 9px 11px; min-width: 0; }
 .cr-stat span { display: block; font-size: 10.5px; font-weight: 700; color: #BFD4C8; letter-spacing: .02em; margin-bottom: 3px; }
 .cr-stat b { display: block; font-size: 14px; font-weight: 800; color: #FFFFFF; letter-spacing: -.02em; word-break: keep-all; line-height: 1.3; }
@@ -2549,6 +2550,7 @@ html { scroll-behavior: smooth; }
 .cr-link-box.has-link { border-style: solid; border-color: rgba(156,122,76,.5); background: var(--accent-soft); color: var(--ink); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; font-weight: 700; }
 .cr-sim-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 @media (min-width: 720px) { .cr-sim-grid { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr); } }
+@media (max-width: 719px) { .cr-sim-grid .cr-rate-field { grid-column: 1 / -1; } }
 .cr-sim-grid .field { margin-bottom: 4px; }
 .cr-sim-out { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
 @media (min-width: 720px) { .cr-sim-out { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
@@ -3270,8 +3272,9 @@ window.ProGate={isUnlocked:ok};})();
 
     <div class="cr-hero">
       <div class="cr-hero-kicker">CREATOR PARTNER · 보문채펜션 1호 파일럿</div>
-      <p class="cr-hero-lead">여행 유튜버·블로거·쇼츠 제작자가 <b>전용 코드</b>와 <b>전용 링크(?ref=)</b>로 보문채펜션을 소개합니다. 체크아웃 완료된 예약에 한해 <b>월 1회</b> 크리에이터 수수료 <b>5~7%</b>를 정산(사업소득 3.3% 원천징수)합니다.</p>
+      <p class="cr-hero-lead">여행 유튜버·블로거·쇼츠 제작자가 <b>전용 코드</b>와 <b>전용 링크(?ref=)</b>로 보문채펜션을 소개합니다. 체크아웃 완료된 예약에 한해 <b>월 1회</b> 크리에이터 수수료 <b>기본 8%</b> · <b>창립 크리에이터 10명 한정 10%</b>를 정산(사업소득 3.3% 원천징수)합니다.</p>
       <div class="cr-stat-row">
+        <div class="cr-stat"><span>크리에이터 수수료</span><b>기본 8% · 창립 10명 한정 10%</b></div>
         <div class="cr-stat"><span>이 기기의 추천 코드</span><b id="crRefNow">–</b></div>
         <div class="cr-stat"><span>남은 기록 기간</span><b id="crRefLeft">–</b></div>
         <div class="cr-stat"><span>정산 주기</span><b>월 1회</b></div>
@@ -3306,6 +3309,7 @@ window.ProGate={isUnlocked:ok};})();
           <button type="button" class="btn btn-gold cr-btn" id="crLinkMake">링크 만들기</button>
         </div>
         <div class="cr-link-box" id="crLinkOut" aria-live="polite">코드를 입력하면 전용 링크가 여기에 표시됩니다.</div>
+        <p class="muted-note" id="crBaseLinkNote" style="margin:8px 0 0;">보문채 대표 링크(기본 주소): <b style="word-break:break-all;">https://sangjun-park-psj.github.io/barosukbak/</b></p>
         <div class="cr-row cr-row-tight">
           <button type="button" class="btn btn-primary cr-btn" id="crLinkCopy" disabled>전용 링크 복사</button>
           <button type="button" class="btn btn-soft cr-btn" id="crLinkOpen" disabled>미리보기 열기</button>
@@ -3323,14 +3327,13 @@ window.ProGate={isUnlocked:ok};})();
         </div>
         <div class="field">
           <label for="crSimCount">월 예약 건수</label>
-          <input id="crSimCount" type="number" inputmode="numeric" min="0" step="1" value="4">
+          <input id="crSimCount" type="number" inputmode="numeric" min="0" step="1" value="1">
         </div>
-        <div class="field">
+        <div class="field cr-rate-field">
           <label for="crSimRate">크리에이터 수수료율</label>
           <select id="crSimRate">
-            <option value="5" selected>5% (표준)</option>
-            <option value="6">6%</option>
-            <option value="7">7% (상한)</option>
+            <option value="8">8% (기본)</option>
+            <option value="10" selected>10% (창립 10명 한정)</option>
           </select>
         </div>
       </div>
@@ -3340,7 +3343,7 @@ window.ProGate={isUnlocked:ok};})();
         <div class="cr-sim-cell"><span>원천징수 3.3%</span><b id="crSimTax">–</b></div>
         <div class="cr-sim-cell hl"><span>실수령액</span><b id="crSimNet">–</b></div>
       </div>
-      <p class="muted-note" style="margin:10px 0 0;">※ 예시 계산입니다. 손님 혜택(예: 1만 원 할인)을 함께 적용하면 정산 기준액은 <b>결제액(할인 후)</b>이며, 크리에이터 수수료는 결제액 × 요율로 계산합니다.</p>
+      <p class="muted-note" style="margin:10px 0 0;">※ 예시 계산입니다. 기본 수수료는 <b>8%</b>, <b>창립 크리에이터 10명 한정 10%</b>(1박 15만 원 기준 15,000원 → 3.3% 원천징수 후 14,505원)가 적용됩니다. 손님 혜택(예: 1만 원 할인)을 함께 적용하면 정산 기준액은 <b>결제액(할인 후)</b>이며, 크리에이터 수수료는 결제액 × 요율로 계산합니다.</p>
     </div>
 
     <div class="panel cr-panel">
@@ -3365,7 +3368,7 @@ window.ProGate={isUnlocked:ok};})();
         <button type="button" class="btn btn-gold cr-btn" id="crApplyCopy">신청 문구 복사</button>
       </div>
       <ul class="cr-rules">
-        <li><b>수수료</b>: 체크아웃 완료·입금 확인된 예약만 5~7% (월 1회 정산, 사업소득 3.3% 원천징수)</li>
+        <li><b>수수료</b>: 체크아웃 완료·입금 확인된 예약만 <b>기본 8% · 창립 크리에이터 10명 한정 10%</b> (월 1회 정산, 사업소득 3.3% 원천징수)</li>
         <li><b>표기</b>: 경제적 대가(수수료)를 받는 제휴 콘텐츠임을 제목·설명란 상단에 표시</li>
         <li><b>제외</b>: 취소·노쇼·중복 예약, 본인 예약, 기간 내 중복 코드 사용 건</li>
       </ul>
@@ -5502,7 +5505,7 @@ init();
   function sim(){
     var p = Math.max(0, Number(($("crSimPrice") || {}).value) || 0);
     var c = Math.max(0, Number(($("crSimCount") || {}).value) || 0);
-    var r = Number(($("crSimRate") || {}).value) || 5;
+    var r = Number(($("crSimRate") || {}).value) || 8;
     var gross = p * c;
     var fee = Math.round(gross * r / 100);
     var tax = Math.round(fee * 3.3 / 100);
