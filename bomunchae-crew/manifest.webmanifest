@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "보문채 크루 — 보문채펜션 크리에이터 제휴",
+  "short_name": "보문채 크루",
+  "description": "링크 하나로 경주 보문채펜션을 소개하고, 예약이 들어오면 수수료. 기본 8% · 창립 크루 10명 한정 10%.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui", "browser"],
+  "orientation": "portrait",
+  "theme_color": "#0E1B33",
+  "background_color": "#F7F4EC",
+  "categories": ["travel", "lifestyle"],
+  "icons": [
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
