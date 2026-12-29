@@ -444,6 +444,25 @@ table.cmp-tbl tr:last-child td{border-bottom:none}
   .story-row{flex-direction:column;gap:4px}
   .mk-box b{font-size:17px}
 }
+/* ===== 45회차 3번 · 무료 1건 완결 체험(비잠금) + 2건째부터 전환 CTA ===== */
+.badge.b-free{background:linear-gradient(135deg,rgba(46,230,176,.24),rgba(108,184,255,.16));color:#8ff0d4;border-color:rgba(46,230,176,.6)}
+.item-card.is-free{border-color:rgba(46,230,176,.55);box-shadow:0 0 0 1px rgba(46,230,176,.22),0 10px 26px rgba(0,0,0,.22)}
+.free-strip{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px;padding:8px 10px;border-radius:10px;background:rgba(46,230,176,.10);border:1px solid rgba(46,230,176,.45);font-size:12px;color:#c9f7e8;line-height:1.45}
+.free-strip b{color:#8ff0d4}
+.ft-banner{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:linear-gradient(135deg,rgba(46,230,176,.14),rgba(255,200,61,.10));border:1px solid rgba(46,230,176,.5);border-radius:14px;padding:13px 15px;font-size:13px;color:#eaf5f7;line-height:1.55;margin:0 0 12px}
+.ft-banner .ft-body{flex:1 1 320px;min-width:0}
+.ft-banner .ft-kicker{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:800;letter-spacing:.02em;color:#062033;background:linear-gradient(135deg,#8ff0d4,#2ee6b0);border-radius:999px;padding:3px 10px;margin:0 4px 4px 0}
+.ft-banner b{color:#8ff0d4}
+.ft-banner .ft-sub{display:block;margin-top:3px;color:#b9d6e2;font-size:12.5px}
+.ft-banner .ft-cta{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;background:linear-gradient(135deg,#ffd45e,#e8ae3a);color:#1b1608;border-radius:999px;padding:10px 16px;font-size:13px;font-weight:800;cursor:pointer;font-family:inherit;white-space:nowrap}
+.ft-detail-note{display:flex;gap:9px;align-items:flex-start;margin:10px 0 0;padding:10px 12px;border-radius:12px;background:rgba(46,230,176,.10);border:1px solid rgba(46,230,176,.45);font-size:12.5px;color:#c9f7e8;line-height:1.5}
+.ft-detail-note b{color:#8ff0d4}
+.ft-cta-box{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px;padding:13px 14px;border-radius:14px;background:linear-gradient(135deg,rgba(255,200,61,.15),rgba(46,230,176,.10));border:1px dashed rgba(255,200,61,.65);line-height:1.5}
+.ft-cta-box .ft-cta-txt{flex:1 1 260px;min-width:0;font-size:12.5px;color:#eaf5f7}
+.ft-cta-box .ft-cta-txt b{display:block;font-size:14px;color:#ffd45e;margin-bottom:2px}
+.ft-cta-box .ft-cta-txt span{color:#b9d6e2}
+.ft-cta-box .ft-cta-btn{flex:0 0 auto;border:0;background:linear-gradient(135deg,#ffd45e,#e8ae3a);color:#1b1608;border-radius:999px;padding:10px 16px;font-size:13px;font-weight:800;cursor:pointer;font-family:inherit;white-space:nowrap}
+@media (max-width:560px){.ft-banner .ft-cta,.ft-cta-box .ft-cta-btn{width:100%;justify-content:center}}
 </style>
 <link rel="stylesheet" href="./lectures.css">
 </head>
@@ -1686,11 +1705,14 @@ function gradeOf(score){
   if(score >= 60) return {t:'관찰', cls:'g-watch'};
   return {t:'주의', cls:'g-risk'};
 }
-/* ===== 유료 맛보기 잠금 (무료: 기회 점수 상위 2건 · 나머지 물건·심화 모듈은 이용 코드) ===== */
-const FREE_IDS = ITEMS.slice().sort((a, b) => computeScore(b).total - computeScore(a).total).slice(0, 2).map(x => x.id);
+/* ===== 유료 맛보기 잠금 (45회차 3번 · 무료 1건은 결론까지 100% 완결 공개, 2건째부터 이용 코드) ===== */
+const FREE_IDS = ITEMS.slice().sort((a, b) => computeScore(b).total - computeScore(a).total).slice(0, 1).map(x => x.id);
+const FREE_COUNT = FREE_IDS.length;
+function freeItemName(){ const fi = ITEMS.find(x => x.id === FREE_IDS[0]); return fi ? fi.name : ''; }
+function freeRestCount(){ return Math.max(0, allItems().length - FREE_COUNT); }
 function gateOpen(){ return !!(window.AppGate && window.AppGate.isOpen()); }
 function isFreeItem(id){ return FREE_IDS.indexOf(id) >= 0; }
-function gateNeed(msg){ if(gateOpen()) return false; if(window.AppGate) window.AppGate.prompt({ title: '🔒 이용 코드로 열람', msg: msg || '이 물건의 상세 분석은 이용 코드로 열람합니다.' }); return true; }
+function gateNeed(msg){ if(gateOpen()) return false; if(window.AppGate) window.AppGate.prompt({ title: '🔒 이용 코드로 열람', msg: msg || ('무료 1건(' + freeItemName() + ')은 끝까지 무료로 확인했습니다. 나머지 ' + freeRestCount() + '건의 상세 분석은 이용 코드로 열람합니다.') }); return true; }
 function quickLabel(it){
   if(it.type === 'factory') return '태양광 계산기로';
   if(it.type === 'forest') return '산지연금으로';
@@ -1720,12 +1742,13 @@ function itemCardHTML(it, sc, disc){
   const tags = (it.tags || []).slice(0, 5).map(t => '<span class="tag">' + esc(t) + '</span>').join('');
   const dash = (clamp(sc.total, 0, 100) / 100 * 175.93).toFixed(1);
   const locked = !gateOpen() && !isFreeItem(it.id);
-  return '<article class="item-card card' + (state.selectedItemId === it.id ? ' selected' : '') + (locked ? ' gate-locked' : '') + '" data-id="' + esc(it.id) + '">'
+  const isFree = !gateOpen() && isFreeItem(it.id);
+  return '<article class="item-card card' + (state.selectedItemId === it.id ? ' selected' : '') + (locked ? ' gate-locked' : '') + (isFree ? ' is-free' : '') + '" data-id="' + esc(it.id) + '">'
     + '<div class="ring-wrap ' + g.cls + '" aria-label="기회 점수 ' + sc.total + '점">'
     + '<svg viewBox="0 0 68 68"><circle class="ring-bg" cx="34" cy="34" r="28"></circle><circle class="ring-fg" cx="34" cy="34" r="28" style="stroke-dasharray:' + dash + ' 175.93"></circle></svg>'
     + '<div class="ring-txt"><b>' + sc.total.toFixed(1) + '</b><span>/100</span></div></div>'
     + '<div class="item-body">'
-    + '<div class="badges">' + kindBadge + '<span class="badge b-type">' + esc(typeLabel) + '</span>' + hp + '<span class="badge ' + dd.cls + '">' + dd.label + '</span><span class="badge b-grade ' + g.cls + '">' + g.t + '</span>' + exBadge + '</div>'
+    + '<div class="badges">' + kindBadge + '<span class="badge b-type">' + esc(typeLabel) + '</span>' + hp + '<span class="badge ' + dd.cls + '">' + dd.label + '</span><span class="badge b-grade ' + g.cls + '">' + g.t + '</span>' + exBadge + (isFree ? '<span class="badge b-free">🔓 무료 1건 완결 체험</span>' : '') + '</div>'
     + '<h3 class="item-name">' + esc(it.name) + '</h3>'
     + '<div class="item-meta">' + esc(it.caseNo) + (it.court ? ' · ' + esc(it.court) : '') + ' · 기일 ' + esc(it.due) + ' ' + esc(it.dueTime || '') + '</div>'
     + '<p class="item-sum">' + esc(it.summary || '') + '</p>'
@@ -1737,7 +1760,8 @@ function itemCardHTML(it, sc, disc){
     + '</div>'
     + '<div class="tags">' + tags + '</div>'
     + exStrip
-    + (locked ? '<div class="gate-strip"><span>🔒 <b>이용 코드 잠금</b> — 무료 맛보기 2건 외 상세 분석</span><button type="button" class="gate-open-btn" data-gate-open>🔑 코드 입력</button></div>' : '')
+    + (isFree ? '<div class="free-strip"><span>✅ <b>무료 1건 완결 체험</b> — 점수·5요소 분해·핵심 포인트·리스크·출구 전략·스토리 판독까지 코드 없이 끝까지 열람합니다.</span></div>' : '')
+    + (locked ? '<div class="gate-strip"><span>🔒 <b>1건 무료 완결 체험 후 잠금</b> — 나머지 ' + freeRestCount() + '건 상세 분석·심화 모듈</span><button type="button" class="gate-open-btn" data-gate-open>🔑 나머지 ' + freeRestCount() + '건 전체 열기</button></div>' : '')
     + '</div>'
     + '<div class="item-actions">'
     + '<button type="button" class="btn primary sm" data-action="detail" data-id="' + esc(it.id) + '">상세 분석</button>'
@@ -1789,7 +1813,7 @@ function renderRadar(){
     box.innerHTML = '<div class="card" style="grid-column:1/-1"><p class="mod-desc">조건에 맞는 물건이 없습니다. 필터를 바꾸거나 [CSV 분석] 탭에서 물건을 추가해 보세요.</p></div>';
     return;
   }
-  const gateBanner = gateOpen() ? '' : '<div class="gate-banner" style="grid-column:1/-1"><span>🔒 <b>무료 맛보기</b> — 종합 기회 점수 상위 2건(경주 황성동·경주 모화리) 외 ' + Math.max(0, items.length - FREE_IDS.length) + '건의 상세 분석과 공장 태양광·개발 시나리오·3연금·안전마진·메가·3D 매스 <b>심화 모듈</b>은 이용 코드로 열람합니다.</span><button type="button" class="ag-btn ag-btn-gold" data-gate-open>🔑 코드 입력</button></div>';
+  const gateBanner = gateOpen() ? '' : '<div class="ft-banner"><div class="ft-body"><span class="ft-kicker">🔓 무료 1건 완결 체험</span><b>종합 기회 점수 1위 「' + esc(freeItemName()) + '」</b> — 종합 기회 점수·5요소 분해·핵심 포인트·리스크·출구 전략·스토리 판독까지 이용 코드 없이 <b>끝까지</b> 공개합니다.<span class="ft-sub">2건째부터 — 나머지 ' + freeRestCount() + '건의 상세 분석과 공장 태양광·개발 시나리오·3연금·안전마진·메가·3D 매스 <b>심화 모듈</b>은 이용 코드로 한 번에 열립니다.</span></div><button type="button" class="ft-cta" data-gate-open>🔑 나머지 ' + freeRestCount() + '건 전체 열기</button></div>';
   box.innerHTML = gateBanner + list.map(x => itemCardHTML(x.it, x.sc, x.disc)).join('');
 }
 
@@ -1826,6 +1850,7 @@ function buildDetailHTML(it){
     + '<h3 style="margin:6px 0 2px;font-size:19px;letter-spacing:-.015em">' + esc(it.name) + '</h3>'
     + '<div class="item-meta">' + esc(it.caseNo) + (it.court ? ' · ' + esc(it.court) : '') + ' · 기일 ' + esc(it.due) + ' ' + esc(it.dueTime || '') + '</div></div>'
     + '<button type="button" class="modal-close" data-action="close" aria-label="상세 닫기">✕</button></div>'
+    + ((!gateOpen() && isFreeItem(it.id)) ? '<div class="ft-detail-note"><span aria-hidden="true">🔓</span><div><b>무료 1건 완결 체험 — 이 물건은 끝까지 무료입니다.</b> 종합 기회 점수·5요소 분해·핵심 포인트·리스크·출구 전략·스토리 판독까지 이용 코드 없이 모두 공개합니다.</div></div>' : '')
     + '<div class="item-stats" style="grid-template-columns:repeat(4,minmax(0,1fr))">'
     + '<div><span>감정가</span><b>' + fmtMan(it.appraisal) + '</b></div>'
     + '<div><span>최저가</span><b class="gold">' + fmtMan(it.minBid) + '</b></div>'
@@ -1839,6 +1864,7 @@ function buildDetailHTML(it){
     + (hl ? '<h4 class="section-title" style="margin:10px 0 2px"><span class="n">POINT</span> 핵심 포인트</h4><ul class="ul good">' + hl + '</ul>' : '')
     + (rk ? '<h4 class="section-title" style="margin:10px 0 2px"><span class="n">RISK</span> 리스크·확인 사항</h4><ul class="ul warn">' + rk + '</ul>' : '')
     + buildExitHTML(it)
+    + ((!gateOpen() && isFreeItem(it.id)) ? '<div class="ft-cta-box"><div class="ft-cta-txt"><b>✅ 1건은 끝까지 무료로 확인했습니다.</b><span>2건째부터 — 나머지 ' + freeRestCount() + '건의 상세 분석과 공장 태양광·개발 시나리오·3연금·안전마진·메가·3D 매스 심화 모듈은 이용 코드로 한 번에 열립니다.</span></div><button type="button" class="ft-cta-btn" data-gate-open>🔑 나머지 ' + freeRestCount() + '건 전체 열기</button></div>' : '')
     + '<div class="btn-row">'
     + '<button type="button" class="btn primary" data-action="report" data-id="' + esc(it.id) + '">📄 리포트에 반영</button>'
     + '<button type="button" class="btn gold" data-action="quick" data-id="' + esc(it.id) + '">' + quickLabel(it) + ' 반영</button>'
@@ -1846,7 +1872,7 @@ function buildDetailHTML(it){
     + '</div>';
 }
 function openDetail(id){
-  if(!isFreeItem(id) && gateNeed('상세 분석과 수익 시나리오는 이용 코드로 열람합니다.')) return;
+  if(!isFreeItem(id) && gateNeed('무료 1건(' + freeItemName() + ')은 끝까지 무료로 확인했습니다. 나머지 ' + freeRestCount() + '건의 상세 분석과 출구 전략·스토리 판독은 이용 코드로 열람합니다.')) return;
   const it = allItems().find(x => x.id === id);
   if(!it) return;
   state.selectedItemId = id;
@@ -1859,7 +1885,7 @@ function closeDetail(){ $('detailModal').classList.remove('open'); }
 
 function quickApply(it){
   if(!it) return;
-  if(!isFreeItem(it.id) && gateNeed('이 물건을 계산기로 넘기는 기능은 이용 코드로 열람합니다.')) return;
+  if(!isFreeItem(it.id) && gateNeed('무료 1건 외 나머지 ' + freeRestCount() + '건을 계산기로 넘기는 기능은 이용 코드로 열람합니다.')) return;
   if(it.type === 'factory'){
     state.solar.bid = it.minBid;
     syncSolarForm(); saveState(); renderSolar(); switchTab('solar');
