@@ -1,9 +1,9 @@
-/* 보문채 펜션 랜딩·웰컴팩 — 서비스워커 (캐시 prefix: bomunchae- · 버전 bomunchae-v2)
+/* 보문채 펜션 랜딩·웰컴팩 — 서비스워커 (캐시 prefix: bomunchae- · 버전 bomunchae-v3)
    - 문서(HTML)는 network-first → 실패 시 캐시된 셸
    - 정적 자산(아이콘·매니페스트·QR)은 캐시 우선 + 백그라운드 갱신
    - /bomunchae/ 범위 밖(/shared/*.js 등)·외부 도메인은 가로채지 않는다 */
 const CACHE_PREFIX = 'bomunchae-';
-const CACHE = 'bomunchae-v2';
+const CACHE = 'bomunchae-v3';
 const ASSETS = [
   './', './index.html', './welcome.html',
   './manifest.json', './welcome-qr.png', './llms.txt', './llms-full.txt', './schema.jsonld',

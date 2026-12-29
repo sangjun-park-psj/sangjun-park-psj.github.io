@@ -1,9 +1,9 @@
-/* 마초마린카페 랜딩·웰컴팩 — 서비스워커 (캐시 prefix: machomarine- · 버전 machomarine-v2)
+/* 마초마린카페 랜딩·웰컴팩 — 서비스워커 (캐시 prefix: machomarine- · 버전 machomarine-v3)
    - 문서(HTML)는 network-first → 실패 시 캐시된 셸
    - 정적 자산(아이콘·매니페스트·QR)은 캐시 우선 + 백그라운드 갱신
    - /machomarine/ 범위 밖(/shared/*.js 등)·외부 도메인은 가로채지 않는다 */
 const CACHE_PREFIX = 'machomarine-';
-const CACHE = 'machomarine-v2';
+const CACHE = 'machomarine-v3';
 const SHELL_PAGES = ['./index.html', './welcome.html'];
 const ASSETS = [
   './', './index.html', './welcome.html',
