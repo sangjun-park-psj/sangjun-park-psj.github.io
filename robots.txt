@@ -49,3 +49,5 @@ Sitemap: https://sangjun-park-psj.github.io/keywordsegong/sitemap.xml
 Sitemap: https://sangjun-park-psj.github.io/app-boutique/sitemap.xml
 Sitemap: https://sangjun-park-psj.github.io/machomarine/sitemap.xml
 Sitemap: https://sangjun-park-psj.github.io/bomunchae/sitemap.xml
+Sitemap: https://sangjun-park-psj.github.io/auction-nodaji/sitemap.xml
+Sitemap: https://sangjun-park-psj.github.io/auction-academy/sitemap.xml

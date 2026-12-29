@@ -3,15 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>경매노다지 (Auction Nodaji) — 경매·태양광·개발·산지연금·농지연금·주택연금·레버리지·3D 매스</title>
-<meta name="description" content="경매노다지 (Auction Nodaji) — 탱크옥션 경매 물건 점수화, 공장 지붕 태양광, 국토·도시개발 10·20년 시나리오, 임야 산지연금, 농지연금, 주택연금, 권리 안전마진, 메가프로젝트 레버리지, 내장 3D 신축 매스까지 한 화면에서 시뮬레이션하는 오프라인 PWA.">
+<title>경매노다지 (Auction Nodaji) — 경매 물건 권리분석·수익률 계산 | 태양광·개발·연금·3D 매스</title>
+<meta name="description" content="경매노다지 (Auction Nodaji) — 경매 물건 권리분석·안전마진·수익률을 한 화면에서 점검하는 무료 경매 분석 PWA. 종합 기회 점수 1위 물건 1건은 무료로 끝까지 공개. 탱크옥션 경매 물건 점수화, 공장 지붕 태양광, 국토·도시개발 10·20년 시나리오, 임야 산지연금, 농지연금, 주택연금, 메가프로젝트 레버리지, 내장 3D 신축 매스. 경매 임장·입찰 전 사전 점검용. 공인중개사·매수신청대리인이 운영합니다.">
 <meta name="theme-color" content="#06263c">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" href="./icons/icon-192.png">
 <link rel="apple-touch-icon" href="./icons/icon-192.png">
-<meta property="og:title" content="경매노다지 (Auction Nodaji)">
-<meta property="og:description" content="경매 물건을 태양광·개발 시나리오·산지연금·농지연금·안전마진·레버리지·3D 매스로 한 번에 시뮬레이션하는 오프라인 리서치 웹앱">
+<meta property="og:title" content="경매노다지 (Auction Nodaji) — 경매 물건 권리분석·수익률 계산">
+<meta property="og:description" content="경매 물건 권리분석·안전마진·수익률을 태양광·개발 시나리오·산지연금·농지연금·주택연금·레버리지·3D 매스로 한 번에 점검하는 무료 경매 분석 PWA. 1위 물건 1건은 무료로 끝까지 공개.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://sangjun-park-psj.github.io/auction-nodaji/">
+<meta property="og:site_name" content="경매노다지 (Auction Nodaji)">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="경매노다지 — 경매 물건 권리분석·수익률 계산">
+<meta name="twitter:description" content="경매 물건 권리분석·안전마진·수익률을 한 화면에서 점검하는 무료 경매 분석 PWA">
+<link rel="canonical" href="https://sangjun-park-psj.github.io/auction-nodaji/">
 <style>
 *,*::before,*::after{box-sizing:border-box}
 :root{
@@ -466,6 +473,72 @@ table.cmp-tbl tr:last-child td{border-bottom:none}
 .ag-openbox[hidden]{display:none!important}
 </style>
 <link rel="stylesheet" href="./lectures.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "@id": "https://sangjun-park-psj.github.io/auction-nodaji/#app",
+   "name": "경매노다지 (Auction Nodaji)",
+   "alternateName": "경매노다지",
+   "url": "https://sangjun-park-psj.github.io/auction-nodaji/",
+   "applicationCategory": "FinanceApplication",
+   "operatingSystem": "Web (PWA)",
+   "inLanguage": "ko",
+   "description": "경매 물건 권리분석·안전마진·수익률을 한 화면에서 점검하는 무료 경매 분석 PWA. 종합 기회 점수 1위 물건 1건은 무료로 끝까지 공개하고, 탱크옥션 경매 물건 점수화·공장 지붕 태양광·국토·도시개발 10·20년 시나리오·임야 산지연금·농지연금·주택연금·메가프로젝트 레버리지·3D 신축 매스 모듈을 제공합니다.",
+   "isAccessibleForFree": true,
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "KRW"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "스마트팜공인중개사사무소 · 더현장 경매임장센터"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://sangjun-park-psj.github.io/auction-nodaji/#faq",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "경매노다지는 무료인가요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "종합 기회 점수 1위 물건 1건은 이용 코드 없이 끝까지 무료로 공개합니다. 나머지 물건의 상세 분석과 태양광·개발 시나리오·산지연금·농지연금·주택연금·안전마진·메가프로젝트·3D 매스 모듈은 이용 코드로 열립니다."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "어떤 자료로 채점하나요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "탱크옥션 경매 물건 정리본과 CSV·JSON 붙여넣기 분석으로 종합 기회 점수(0~100점)를 계산합니다. 실시간 법원·탱크옥션 원문 대조는 자동이 아니므로 최종 판단 전 공식 포털에서 감정가·최저가·기일·매각물건명세서를 확인하세요."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "경매 임장이나 입찰 대리도 받아 주나요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "운영 주체인 더현장 경매임장센터(스마트팜공인중개사사무소)가 포항·경주·대구경북을 중심으로 경매 임장 대행과 법원 경매 입찰 대리(매수신청대리인 등록 제12-24-9호)를 제공합니다. 무료 경매 강의 10분 경매스쿨도 함께 볼 수 있습니다."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "설치 없이도 쓸 수 있나요?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "네. 브라우저에서 바로 열 수 있고, 홈 화면에 설치(PWA)하면 오프라인에서도 열 수 있습니다."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
 </head>
 <body>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
@@ -504,6 +577,12 @@ table.cmp-tbl tr:last-child td{border-bottom:none}
 </header>
 
 <main class="wrap" id="main">
+
+  <!-- ===== 검색 유입 안내 (2026-12-30) — 경매 물건 권리분석·수익률 무료 사전 점검 ===== -->
+  <section class="card" id="seoIntro" aria-label="경매 물건 권리분석·수익률 무료 사전 점검">
+    <h2 class="card-title">경매 물건, 임장·입찰 전에 권리분석·수익률부터 무료로 점검하세요</h2>
+    <p class="mod-desc" style="margin-top:6px">경매노다지는 경매 물건의 <b>권리분석·안전마진·수익률</b>을 한 화면에서 점검하는 무료 경매 분석 PWA입니다. 종합 기회 점수 1위 물건 1건은 이용 코드 없이 끝까지 공개합니다. <a href="https://sangjun-park-psj.github.io/thehyunjang-auction/" target="_blank" rel="noopener">경매 임장 대행·법원 경매 입찰 대리(더현장 경매임장센터)</a>와 <a href="https://sangjun-park-psj.github.io/auction-academy/" target="_blank" rel="noopener">무료 경매 강의 30강(10분 경매스쿨)</a>도 함께 이용해 보세요.</p>
+  </section>
 
   <!-- ================= SUPER SUITE BAR ================= -->
   <section class="suite-bar" aria-label="크로스앱 슈퍼 스위트 연동 허브">
