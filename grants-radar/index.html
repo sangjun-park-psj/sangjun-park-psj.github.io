@@ -28,7 +28,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
 /* ==========================================================================
-   지원금레이더 v2.0 — Public-finance premium theme
+   지원금레이더 v2.1 — Public-finance premium theme (2026-12-29 통합공고 25개 사업 반영)
    Deep navy · Emerald · Warm gold on clean ledger white. Dark mode included.
    No external fonts / images / scripts. Everything is inline SVG + system fonts.
    ========================================================================== */
@@ -344,7 +344,7 @@ html[data-wide] .wrap { max-width: 1260px; }
 .hero-title em { font-style: normal; color: #7FE3C4; }
 .hero-sub { margin: 0; font-size: 14.5px; line-height: 1.65; color: rgba(255, 255, 255, 0.86); max-width: 640px; }
 .hero-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 16px; max-width: 560px; }
-@media (min-width: 760px) { .hero-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 720px; } }
+@media (min-width: 760px) { .hero-stats { grid-template-columns: repeat(5, minmax(0, 1fr)); max-width: 920px; } }
 .hero-stat {
   background: rgba(255, 255, 255, 0.07);
   border: 1px solid rgba(255, 255, 255, 0.16);
@@ -1126,7 +1126,8 @@ html[data-wide] .wrap { max-width: 1260px; }
 .c27-block-head h2 { font-family: var(--font-display); font-size: 21px; font-weight: 700; letter-spacing: -0.02em; margin: 0; color: var(--ink); }
 .c27-block-head .sub { font-size: 12px; color: var(--ink-muted); }
 .c27-trio { display: grid; grid-template-columns: 1fr; gap: 8px; margin: 4px 0 12px; }
-@media (min-width: 640px) { .c27-trio { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 640px) { .c27-trio { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 900px) { .c27-trio { grid-template-columns: repeat(4, 1fr); } }
 .c27-trio-card { background: var(--surface); border: 1px solid var(--line); border-radius: 15px; padding: 12px 13px; box-shadow: var(--shadow-sm); min-width: 0; }
 .c27-trio-card b { display: block; font-size: 18px; font-weight: 800; letter-spacing: -0.02em; color: var(--sel-text); line-height: 1.2; font-variant-numeric: tabular-nums; }
 .c27-trio-card span { display: block; font-size: 11px; font-weight: 700; color: var(--ink-muted); margin-top: 3px; line-height: 1.45; }
@@ -1187,6 +1188,62 @@ html[data-wide] .wrap { max-width: 1260px; }
 .c27-wp-counts { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
 .c27-group-title { display: flex; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 800; color: var(--ink); margin: 16px 0 8px; }
 .c27-group-title::before { content: ""; width: 4px; height: 15px; border-radius: 2px; background: var(--accent); }
+
+/* ===== 2027 소상공인 지원사업·융자 통합 공고 (2026-12-29 반영) ===== */
+@media (max-width: 420px) { .c27-hero h2 { font-size: 21px; } }
+
+.c27-n-offi { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 0 0 10px; font-size: 11.5px; color: var(--ink-muted); line-height: 1.5; }
+.c27-n-offi a { color: var(--sel-text); font-weight: 700; text-decoration: none; border: 1px solid var(--line-strong); border-radius: 8px; padding: 4px 8px; background: var(--surface-2); font-size: 11px; }
+.c27-n-offi a:hover { border-color: var(--accent); color: var(--accent-strong); }
+.c27-n-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 4px 0 12px; }
+@media (min-width: 760px) { .c27-n-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.c27-n-stat { background: var(--surface); border: 1px solid var(--line); border-radius: 15px; padding: 12px 13px; box-shadow: var(--shadow-sm); min-width: 0; }
+.c27-n-stat b { display: block; font-size: 17px; font-weight: 800; letter-spacing: -0.02em; color: var(--sel-text); line-height: 1.2; font-variant-numeric: tabular-nums; }
+.c27-n-stat span { display: block; font-size: 11px; font-weight: 700; color: var(--ink-muted); margin-top: 3px; line-height: 1.45; }
+.c27-subhead { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; font-size: 14px; font-weight: 800; color: var(--ink); margin: 16px 0 8px; }
+.c27-subhead::before { content: ""; width: 4px; height: 15px; border-radius: 2px; background: var(--accent); }
+.c27-subhead small { font-size: 11px; font-weight: 600; color: var(--ink-muted); }
+.c27-n-newgrid { display: grid; grid-template-columns: 1fr; gap: 8px; margin: 0 0 4px; }
+@media (min-width: 720px) { .c27-n-newgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.c27-n-new { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 13px; padding: 11px 12px; box-shadow: var(--shadow-sm); min-width: 0; }
+.c27-n-new.up { border-left-color: var(--gold); }
+.c27-n-new .nb { display: inline-flex; align-items: center; font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-strong); margin-bottom: 4px; }
+.c27-n-new.up .nb { background: var(--gold-soft); color: var(--gold-ink); }
+.c27-n-new b { display: block; font-size: 13.5px; font-weight: 800; color: var(--ink); line-height: 1.4; }
+.c27-n-new span { display: block; font-size: 12px; color: var(--ink-2); line-height: 1.55; margin-top: 3px; }
+.c27-n-timeline { list-style: none; margin: 0 0 4px; padding: 0; display: grid; gap: 6px; }
+.c27-n-timeline li { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: flex-start; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 9px 11px; }
+.c27-n-timeline li.first { border-color: var(--coral-line); background: var(--coral-soft); }
+.c27-n-timeline .when { flex: 0 0 auto; font-size: 12px; font-weight: 800; color: var(--sel-text); font-variant-numeric: tabular-nums; min-width: 92px; }
+.c27-n-timeline li.first .when { color: var(--coral-strong); }
+.c27-n-timeline .what { flex: 1 1 220px; font-size: 12px; line-height: 1.55; color: var(--ink-2); min-width: 0; }
+.c27-n-timeline .what b { color: var(--ink); font-weight: 800; }
+.c27-n-funds { display: grid; grid-template-columns: 1fr; gap: 8px; margin: 0 0 4px; }
+@media (min-width: 760px) { .c27-n-funds { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.c27-n-fund { background: var(--surface); border: 1px solid var(--line); border-radius: 13px; padding: 11px 12px; box-shadow: var(--shadow-sm); min-width: 0; }
+.c27-n-fund .fh { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-bottom: 4px; }
+.c27-n-fund b { font-size: 13.5px; font-weight: 800; color: var(--ink); }
+.c27-n-fund .amt { font-size: 14px; font-weight: 800; color: var(--accent-strong); margin: 2px 0 4px; font-variant-numeric: tabular-nums; }
+.c27-n-fund p { font-size: 12px; line-height: 1.55; color: var(--ink-2); margin: 0; }
+.c27-tag { display: inline-flex; align-items: center; font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 999px; white-space: nowrap; letter-spacing: -0.01em; line-height: 1.3; }
+.c27-tag.t-grant { background: var(--accent-soft); color: var(--accent-strong); }
+.c27-tag.t-loan { background: var(--sel-soft); color: var(--sel-text); }
+.c27-tag.t-interest { background: var(--gold-soft); color: var(--gold-ink); }
+.c27-tag.t-ins { background: var(--violet-soft); color: var(--violet); }
+.c27-tag.t-consult { background: var(--cyan-soft); color: var(--cyan); }
+.c27-tag.t-select { background: var(--blue-soft); color: var(--blue); }
+.c27-tag.t-new { background: var(--coral-soft); color: var(--coral-strong); }
+.c27-n-filterlabel { font-size: 11.5px; font-weight: 800; color: var(--ink-muted); margin: 0 0 5px; }
+.c27-n-search { width: 100%; min-height: 42px; border: 1px solid var(--line-strong); border-radius: 11px; padding: 0 12px; font-size: 13px; background: var(--surface); color: var(--ink); margin: 0 0 10px; }
+.c27-n-search:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.c27-n-meta { display: flex; flex-wrap: wrap; gap: 4px 5px; align-items: center; margin: 0 0 6px; }
+.c27-n-no { display: inline-flex; align-items: center; justify-content: center; min-width: 30px; height: 24px; padding: 0 6px; border-radius: 8px; background: var(--sel); color: #FFFFFF; font-size: 11px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.c27-n-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; margin: 7px 0 5px; }
+@media (min-width: 700px) { .c27-n-facts { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.c27-n-fact { background: var(--surface-2); border: 1px solid var(--line); border-radius: 9px; padding: 6px 8px; font-size: 11.5px; line-height: 1.4; min-width: 0; }
+.c27-n-fact small { display: block; font-size: 10px; color: var(--ink-muted); font-weight: 700; }
+.c27-n-fact b { display: block; color: var(--ink); font-weight: 800; font-size: 12px; overflow-wrap: break-word; }
+.c27-n-empty { text-align: center; padding: 26px 14px; font-size: 13px; color: var(--ink-muted); background: var(--surface); border: 1px dashed var(--line-strong); border-radius: 14px; }
 
 /* ===== Desktop ===== */
 @media (min-width: 980px) {
@@ -1300,7 +1357,7 @@ html[data-wide] .wrap { max-width: 1260px; }
         <button type="button" class="dnav-btn active" data-view="match">매칭 찾기</button>
         <button type="button" class="dnav-btn" data-view="saved">관심 공고</button>
         <button type="button" class="dnav-btn" data-view="check">마감 체크</button>
-        <button type="button" class="dnav-btn" data-view="cal2027">2027 캘린더·판독</button>
+        <button type="button" class="dnav-btn" data-view="cal2027">2027 통합공고·캘린더</button>
         <button type="button" class="dnav-btn" data-view="portals">공식 포털</button>
       </nav>
       <div class="top-actions">
@@ -1318,10 +1375,11 @@ html[data-wide] .wrap { max-width: 1260px; }
     <div class="hero-main">
       <div class="hero-kicker">Public &amp; Small-business Grants</div>
       <h1 class="hero-title">내 조건에 맞는 <em>지원금·지원사업</em>,<br>놓치지 않게 한눈에.</h1>
-      <p class="hero-sub">대상 유형·지역·관심 분야를 고르면 조건에 맞는 정부·소상공인 지원사업을 즉시 계산해 보여 드려요. 관심 공고는 저장하고, D-day 정렬과 자격·서류 준비 요약 시트로 마감 전에 준비하세요.</p>
+      <p class="hero-sub">대상 유형·지역·관심 분야를 고르면 조건에 맞는 정부·소상공인 지원사업을 즉시 계산해 보여 드려요. 2026-12-29 중기부 「2027년 소상공인 지원사업·융자 통합 공고」 25개 사업과 정책자금 4조 5,500억 원까지 한눈에 확인하고, 관심 공고 저장·D-day 정렬·자격·서류 준비 요약 시트로 마감 전에 준비하세요.</p>
       <div class="hero-stats" aria-label="앱 요약">
+        <div class="hero-stat"><b>25개 사업</b><span>2027 통합공고 (2026-12-29)</span></div>
         <div class="hero-stat"><b>12건</b><span>안내 예시 공고</span></div>
-        <div class="hero-stat"><b>6곳</b><span>공식 포털 바로가기</span></div>
+        <div class="hero-stat"><b>14곳</b><span>공식 포털 바로가기</span></div>
         <div class="hero-stat"><b>D-day</b><span>마감 자동 계산</span></div>
         <div class="hero-stat"><b>요약 시트</b><span>자격·서류 한 장</span></div>
       </div>
@@ -1416,7 +1474,7 @@ html[data-wide] .wrap { max-width: 1260px; }
   <!-- ============ VIEW: PORTALS ============ -->
   <section id="view-portals" class="view">
     <div class="section-head" style="margin-top:22px;">
-      <h2 class="section-title">공식 포털 6곳</h2>
+      <h2 class="section-title">공식 포털 14곳</h2>
       <span class="section-note">실제 공고·신청은 공식 포털에서</span>
     </div>
     <div class="portal-grid" id="portalGrid"></div>
@@ -1438,29 +1496,66 @@ html[data-wide] .wrap { max-width: 1260px; }
   </section>
 
   <!-- ============ VIEW: 2027 CALENDAR · JUDGE · MY WORKPLACES ============ -->
-  <section id="view-cal2027" class="view c27-sec" aria-label="2027 정책자금 캘린더와 자격 판독">
+  <section id="view-cal2027" class="view c27-sec" aria-label="2027 소상공인 통합공고·정책자금 캘린더와 자격 판독">
     <div class="c27-hero">
-      <div class="c27-overline">2027 POLICY FUNDS &amp; GRANTS</div>
-      <h2>2027 정책자금 캘린더<br>· 자격 판독 · 우리 사업장 3곳</h2>
-      <p>2027년 중소기업·소상공인·창업 정책자금과 지원사업 일정을 접수 임박 순으로 정리했어요. 5문항 자가 판독과 우리 사업장 3곳 맞춤 추천까지 한 화면에서 확인하세요.</p>
-      <span class="c27-base-pill">기준일 2026-12-27 · 공고 전 항목은 ‘예상’·‘공고 전’ 표기</span>
+      <div class="c27-overline">2027 POLICY FUNDS &amp; GRANTS · 2026-12-29 통합공고</div>
+      <h2>2027 소상공인 통합공고 25개 사업<br>· 정책자금 캘린더 · 자격 판독</h2>
+      <p>2026-12-29 중기부 「2027년 소상공인 지원사업·융자 통합 공고」(공고 제2026-702호)를 반영했어요. 7개 분야 25개 사업을 자격·유형(지원금·이차보전·융자·보험료)으로 필터링하고, 12-30 사회보험료 지원사업부터 이어지는 순차 공고 일정과 우리 사업장 3곳 맞춤 추천까지 한 화면에서 확인하세요.</p>
+      <span class="c27-base-pill">기준일 2026-12-29 · 통합공고 공식 원문 반영 · 공고 전 항목은 ‘예상’ 표기</span>
     </div>
 
     <nav class="c27-jump" aria-label="2027 섹션 바로가기">
+      <a href="#c27-notice" data-c27-jump="notice">2027 통합공고 25개 사업</a>
       <a href="#c27-cal" data-c27-jump="cal">2027 정책자금 캘린더</a>
       <a href="#c27-judge" data-c27-jump="judge">자격 판독 5문항</a>
       <a href="#c27-mine" data-c27-jump="mine">우리 사업장 3곳</a>
     </nav>
 
+    <!-- 2027 통합공고 25개 사업 -->
+    <div id="c27-notice" class="c27-block">
+      <div class="c27-block-head">
+        <h2>2027 소상공인 통합공고 25개 사업</h2>
+        <span class="sub">중기부 공고 제2026-702호 · 2026-12-29 · 7개 분야 25개 사업 1조 311억 원</span>
+      </div>
+      <div class="c27-n-offi">
+        <span>공식 원문</span>
+        <a href="https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=310&bcIdx=1073760" target="_blank" rel="noopener">중기부 통합공고 ↗</a>
+        <a href="https://eiec.kdi.re.kr/policy/materialView.do?depth1=M0000&depth2=A&device=pc&num=292132" target="_blank" rel="noopener">KDI 보도자료·인포그래픽 ↗</a>
+        <a href="https://www.korea.kr/briefing/pressReleaseView.do?newsId=156795628" target="_blank" rel="noopener">정책브리핑 보도자료 ↗</a>
+      </div>
+      <div class="c27-n-stats" id="c27NStats" aria-label="2027 통합공고 핵심 수치"></div>
+
+      <div class="c27-subhead">신설 · 확대 사업 <small>2027년 새로 생기거나 규모가 커지는 사업</small></div>
+      <div class="c27-n-newgrid" id="c27NNew"></div>
+
+      <div class="c27-subhead">순차 공고 일정 <small>2026-12-30(수) 사회보험료 지원사업부터</small></div>
+      <ul class="c27-n-timeline" id="c27NTimeline"></ul>
+
+      <div class="c27-subhead">2027 소상공인 정책자금 <small>4개 분야 6개 자금 4조 5,500억 원 (+35.3%) · 이차보전 1개 · 융자 5개</small></div>
+      <div class="c27-n-funds" id="c27NFunds"></div>
+
+      <div class="c27-subhead" style="margin-top:22px;">25개 경상사업 전체 목록 <small>자격 필터 · 지원 유형 태그 · 공식 신청처 링크</small></div>
+      <div class="c27-n-filterlabel">자격(대상) 필터</div>
+      <div class="c27-filters" id="c27Ncat" role="group" aria-label="대상 자격 필터"></div>
+      <div class="c27-n-filterlabel">지원 유형 필터 <small style="font-weight:600;">(지원금 · 보험료 환급 · 교육·컨설팅 · 선정·인증 — 이차보전·융자는 위 정책자금 카드의 태그)</small></div>
+      <div class="c27-filters" id="c27Ntype" role="group" aria-label="지원 유형 필터"></div>
+      <input type="search" class="c27-n-search" id="c27NSearch" placeholder="사업명·내용 검색 (예: 사회보험료, 건강돌봄, 배달앱, 로컬앵커)" aria-label="25개 사업 검색">
+      <div class="c27-row" id="c27NCount" style="margin:0 0 8px;font-weight:700;color:var(--ink-muted);"></div>
+      <ul class="c27-list" id="c27NList"></ul>
+      <div class="notice-box info" style="margin-top:6px;">
+        <strong>읽는 법:</strong> 예산·규모·대상·개별 공고 시기는 중기부 공고 제2026-702호 원문의 사업 개요표 기준입니다. 사업별 세부 자격·지원 금액·접수 기간은 <strong>개별 공고</strong>에서 확정되며, ‘예상’ 항목은 확정이 아닙니다. 7개 분야 25개 사업 예산 합계는 1조 311억 원(온누리상품권 등 미공모 사업 제외)입니다.
+      </div>
+    </div>
+
     <!-- 2027 CALENDAR -->
     <div id="c27-cal" class="c27-block">
       <div class="c27-block-head">
         <h2>2027 정책자금 캘린더</h2>
-        <span class="sub">접수 임박 순 · 기준일 2026-12-27</span>
+        <span class="sub">접수 임박 순 · 기준일 2026-12-29</span>
       </div>
       <div class="c27-trio" id="c27Trio" aria-label="2027 핵심 규모"></div>
       <div class="notice-box info" style="margin-top:10px;">
-        <strong>읽는 법:</strong> 일정·금액은 2026-12-27에 확인한 공고·보도 자료 기준입니다. <strong>‘예상’·‘공고 전’</strong> 항목은 확정이 아니며, 실제 접수일·자격·금액은 공식 공고문에서 확인하세요. D-day는 오늘 날짜 기준으로 자동 계산됩니다.
+        <strong>읽는 법:</strong> 일정·금액은 2026-12-29에 확인한 중기부 「2027년 소상공인 지원사업·융자 통합 공고」·보도자료 기준입니다. <strong>‘예상’·‘공고 전’</strong> 항목은 확정이 아니며, 실제 접수일·자격·금액은 개별 공고문에서 확인하세요. D-day는 오늘 날짜 기준으로 자동 계산됩니다.
       </div>
       <div class="c27-filters" id="c27Filters" role="group" aria-label="캘린더 상태 필터"></div>
       <ul class="c27-list" id="c27CalList"></ul>
@@ -1487,7 +1582,7 @@ html[data-wide] .wrap { max-width: 1260px; }
     <div id="c27-mine" class="c27-block">
       <div class="c27-block-head">
         <h2>우리 사업장 3곳 맞춤 추천</h2>
-        <span class="sub">기준일 2026-12-27 · 공고·공식 근거 기준</span>
+        <span class="sub">기준일 2026-12-29 · 공고·공식 근거 기준</span>
       </div>
       <div class="notice-box info" style="margin-top:0;">
         <strong>대상 3곳:</strong> 스마트팜공인중개사사무소 · 경주 보문채펜션 · (주)대동기업. 각 사업장에 걸리는 정책자금·지원사업·감면·체크 항목을 상태·자격 요건·공식 링크와 함께 정리했어요. <strong>소상공인 경영안정 바우처 25만 원은 대표자 1인 1사업장 한도로 기수령 완료</strong>(2026년 몫)로 표시했습니다.
@@ -1504,7 +1599,7 @@ html[data-wide] .wrap { max-width: 1260px; }
 <footer class="site-footer">
   <div class="wrap">
     <div class="footer-brand">지원금레이더 · 정부·소상공인 지원사업 매칭</div>
-    <div>수수료 0원·광고비 0원, 내 조건에 맞는 지원사업을 찾아 주는 무료 생활 정보 웹 앱 · v2.0 라이브</div>
+    <div>수수료 0원·광고비 0원, 내 조건에 맞는 지원사업을 찾아 주는 무료 생활 정보 웹 앱 · v2.1 라이브</div>
     <div class="footer-disclaimer">
       ※ 안내: 이 앱의 지원사업·금액·마감일·자격 정보는 모두 화면 구성과 기능을 소개하기 위한 <strong>안내 예시</strong>이며 실제 공고와 다를 수 있습니다. 신청 전 공식 포털(보조금24 gov.kr · 기업마당 bizinfo.go.kr · 소상공인24 sbiz24.kr · 정부24 gov.kr · 복지로 bokjiro.go.kr · K-Startup k-startup.go.kr)에서 최신 공고를 확인해 주세요. 관심 공고·체크리스트·메모는 사용자의 브라우저(localStorage)에만 저장됩니다.
     </div>
@@ -1520,7 +1615,7 @@ html[data-wide] .wrap { max-width: 1260px; }
       <span class="meta-pill accent">로컬 저장</span>
       <span class="meta-pill">외부 전송 없음</span>
       <span class="meta-pill">예시 데이터</span>
-      <span class="meta-pill">v2.0 라이브</span>
+      <span class="meta-pill">v2.1 라이브</span>
     </div>
   </div>
 </footer>
@@ -1635,7 +1730,7 @@ html[data-wide] .wrap { max-width: 1260px; }
 <script>
 "use strict";
 /* ==========================================================================
-   지원금레이더 v2.0 — 라이브 (로컬 저장 기반 무료 안내 서비스)
+   지원금레이더 v2.1 — 라이브 (로컬 저장 기반 무료 안내 서비스)
    · 예시 공고 데이터 · 사용자 데이터는 이 브라우저(localStorage)에만
    · 방문 통계는 공통 트래커(/shared/db-tracker.js)가 익명 페이지뷰·클릭만 집계
    · 저장 키 호환: jr_fav_<id> · jr_check_<id>_<n> · jr_memo_<id>
@@ -1732,7 +1827,15 @@ const PORTALS = [
   { id: "bojo24", name: "보조금24", sub: "정부24 혜택알리미 · 맞춤 보조금", url: "https://www.gov.kr/portal/rcvfvrSvc/main", desc: "정부24 로그인 후 내가 받을 수 있는 중앙부처·지자체·공공기관 보조금 혜택을 맞춤 안내받을 수 있습니다. (현재 정부24 혜택알리미로 운영)" },
   { id: "gov24", name: "정부24", sub: "민원·보조금·바우처 신청", url: "https://www.gov.kr", desc: "정부 민원, 보조금·바우처, 국민내일배움카드 등 각종 신청을 한곳에서 안내합니다." },
   { id: "bokjiro", name: "복지로", sub: "복지 서비스 검색·모의계산", url: "https://www.bokjiro.go.kr", desc: "복지 서비스 검색, 모의계산, 긴급복지·기초생활보장 등 복지 급여 신청을 안내합니다." },
-  { id: "kstartup", name: "K-Startup", sub: "예비·초기 창업 지원사업", url: "https://www.k-startup.go.kr", desc: "예비창업·청년·중장년 창업 지원사업 공고와 사업화 지원을 안내합니다." }
+  { id: "kstartup", name: "K-Startup", sub: "예비·초기 창업 지원사업", url: "https://www.k-startup.go.kr", desc: "예비창업·청년·중장년 창업 지원사업 공고와 사업화 지원을 안내합니다." },
+  { id: "semasloan", name: "소상공인정책자금 누리집", sub: "2027 정책자금 융자공고·온라인 신청", url: "https://ols.semas.or.kr", desc: "소상공인 정책자금(이차보전·신용취약·대환대출·성장촉진·위기대응 등) 융자 공고 확인과 온라인 신청을 할 수 있습니다." },
+  { id: "sminfo", name: "중소기업확인서 발급", sub: "소상공인확인서(중소기업확인서) 발급", url: "https://sminfo.mss.go.kr", desc: "소상공인확인서·중소기업확인서를 온라인으로 발급받는 중기부 확인서 발급 시스템입니다. 많은 지원사업의 공통 필수 서류입니다." },
+  { id: "mss", name: "중소벤처기업부", sub: "2027 소상공인 통합공고·사업 공고", url: "https://www.mss.go.kr", desc: "2027년 소상공인 지원사업·융자 통합 공고(제2026-702호)와 사업별 개별 공고 원문을 확인할 수 있습니다." },
+  { id: "semas", name: "소상공인시장진흥공단", sub: "소상공인 지원사업 수행기관", url: "https://www.semas.or.kr", desc: "소상공인24 운영과 소상공인 지원사업 수행을 맡는 공공기관 누리집입니다." },
+  { id: "fanfandaero", name: "판판대로", sub: "온라인판로·브랜드 소상공인 신청", url: "https://www.fanfandaero.kr", desc: "한국중소벤처기업유통원의 온라인판로 지원과 브랜드 소상공인 육성 신청·접수 창구입니다." },
+  { id: "smst", name: "소상공인 스마트상점", sub: "스마트 기술보급 신청·접수", url: "https://www.sbiz.or.kr/smst", desc: "2027 소상공인 스마트 기술보급(디지털기기 구입비 70%·경영지원 S/W 구독료 80%) 신청 페이지입니다." },
+  { id: "edu", name: "소상공인 지식배움터", sub: "무료 온라인 교육·전자책", url: "https://edu.sbiz.or.kr", desc: "소상공인 온·오프라인 교육의 온라인 강의와 전자도서관을 무료로 이용할 수 있습니다." },
+  { id: "total", name: "고용·산재보험 토탈서비스", sub: "자영업자 고용보험 가입·보험료 지원 동시 신청", url: "https://total.comwel.or.kr", desc: "근로복지공단 서비스로, 고용보험 신규가입자는 자영업자 고용보험 가입과 고용보험료 지원을 동시에 신청합니다." }
 ];
 const PORTAL_BY_ID = {};
 PORTALS.forEach(p => { PORTAL_BY_ID[p.id] = p; });
@@ -2394,10 +2497,10 @@ function closeSummary() {
 
 /* --------------------------------------------------------------------------
    7.5) 2027 정책자금 캘린더 · 자격 판독 · 우리 사업장 3곳
-   · 기준일 2026-12-27 확인분만 사용 · 공고 전/예상은 상태 배지로 구분
+   · 기준일 2026-12-29 (중기부 공고 제2026-702호·보도자료) · 공고 전/예상은 상태 배지로 구분
    · 날짜·금액·자격은 출처 링크와 함께 표시 · 모르는 것은 '확인 필요'
    -------------------------------------------------------------------------- */
-const C27_BASE = "2026-12-27";
+const C27_BASE = "2026-12-29";
 const C27_SRC = {
   onetopm: { name: "원탑경영컨설팅 2027 총정리", url: "https://onetopm.com/support/2027" },
   fnnews: { name: "파이낸셜뉴스 2026-12-23", url: "https://www.fnnews.com/news/202612231345592654" },
@@ -2425,7 +2528,16 @@ const C27_SRC = {
   gyeongju: { name: "경주시청", url: "https://www.gyeongju.go.kr" },
   pohangCity: { name: "포항시청", url: "https://www.pohang.go.kr" },
   ntsMain: { name: "국세청", url: "https://www.nts.go.kr" },
-  nipa: { name: "NIPA", url: "https://www.nipa.kr" }
+  nipa: { name: "NIPA", url: "https://www.nipa.kr" },
+  mss702: { name: "중기부 공고 제2026-702호 (2026-12-29)", url: "https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=310&bcIdx=1073760" },
+  kdi: { name: "KDI 보도자료·인포그래픽 (2026-12-29)", url: "https://eiec.kdi.re.kr/policy/materialView.do?depth1=M0000&depth2=A&device=pc&num=292132" },
+  koreaGov: { name: "정책브리핑 보도자료 (2026-12-28)", url: "https://www.korea.kr/briefing/pressReleaseView.do?newsId=156795628" },
+  sminfo: { name: "중소기업확인서 발급", url: "https://sminfo.mss.go.kr" },
+  fanfandaero: { name: "판판대로", url: "https://www.fanfandaero.kr" },
+  smst: { name: "소상공인 스마트상점", url: "https://www.sbiz.or.kr/smst" },
+  edu: { name: "소상공인 지식배움터", url: "https://edu.sbiz.or.kr" },
+  total: { name: "고용·산재보험 토탈서비스", url: "https://total.comwel.or.kr" },
+  coop: { name: "소상공인 협업활성화", url: "https://coop.sbiz.or.kr" }
 };
 
 const P27 = {
@@ -2470,16 +2582,16 @@ const P27 = {
   },
   "p27-sbiz-loan": {
     id: "p27-sbiz-loan", isCal: true,
-    name: "2027년 소상공인 정책자금 (소진공)",
+    name: "2027년 소상공인 정책자금 (4개 분야 6개 자금)",
     org: "중소벤처기업부 · 소상공인시장진흥공단",
-    stateCls: "expected", stateLabel: "예상(공고 전)",
-    amount: "4조 5,500억 원 (+1조 1,880억 원)",
+    stateCls: "scheduled", stateLabel: "공고 완료 · 자금별 접수 예정",
+    amount: "4조 5,500억 원 (+35.3%) — 6개 자금 + 이차보전",
     sortKey: "2026-12-29",
-    schedule: "2026-12-29~30 공고 예상 — 전년(2026년도) 12-29 공고 기준 · 확정 아님",
-    detail: "2026년 3조 3,620억 원 → 2027년 4조 5,500억 원으로 확대. 국회 심의에서 신용취약자금 등 3,000억 원 증액.",
-    req: "소상공인 — 세부 자금별 자격·한도·금리는 공고 후 확정. 공고 전이므로 확인 필요.",
-    caution: "공고 전입니다. 전년 12/29 공고 기준 ‘예상’이며 실제 공고일·조건은 소상공인24·기업마당에서 확인하세요.",
-    src: ["pathmore", "koreaFocus"], official: [{ name: "소상공인24", url: "https://www.sbiz24.kr" }, { name: "소상공인정책자금 누리집", url: "https://ols.semas.or.kr/ols/man/SMAN010M/page.do" }]
+    schedule: "2026-12-29 「2027년 소상공인 정책자금 융자계획 공고」·통합공고 동시 발표 — 자금별 개별 공고·접수 일정 확인",
+    detail: "이차보전(일반경영안정자금) 2조 원 · 신용취약 소상공인자금 1조 원(금리 1%p 한시 인하) · 대환대출 4,000억 원(연 7% 이상 → 연 4.5% 고정) · 재도전특별자금 2,000억 원 · 성장촉진자금 7,000억 원(4개 자금 통합·SCB 도입) · 위기대응자금 2,500억 원(사업장 이전 전용 200억 원 신설).",
+    req: "소상공인 — 자금별 업력·매출·신용·업종 요건과 한도·금리는 개별 공고에서 확인.",
+    caution: "선착순 접수 폐지 → 자금별 정책 목적·지원 필요성을 따지는 ‘정책우선도 평가’ 전면 도입. 자격·한도는 자금별 공고 확인.",
+    src: ["mss702", "kdi", "koreaGov"], official: [{ name: "소상공인24", url: "https://www.sbiz24.kr" }, { name: "소상공인정책자금 누리집", url: "https://ols.semas.or.kr" }, { name: "중소기업확인서 발급", url: "https://sminfo.mss.go.kr" }]
   },
   "p27-startup": {
     id: "p27-startup", isCal: true,
@@ -2496,23 +2608,24 @@ const P27 = {
   },
   "p27-sbiz-new": {
     id: "p27-sbiz-new", isCal: true,
-    name: "2027년 소상공인 신설·재보증 사업 (예산 확정 · 공고 전)",
-    org: "중소벤처기업부 · 소상공인시장진흥공단 · 지역신용보증재단",
-    stateCls: "prenotice", stateLabel: "공고 전 · 예산 확정",
-    amount: "건강돌봄비 1,330억 · 이차보전 200억 · 청년창업안심보험 300억 · 정책상담사 135억 · 산재보험료 약 42억 · 지역신보 재보증 3,429억",
+    name: "2027년 소상공인 신설·확대 사업 (통합공고 발표)",
+    org: "중소벤처기업부 · 소상공인시장진흥공단 · 근로복지공단",
+    stateCls: "scheduled", stateLabel: "통합공고 발표 · 세부 공고 순차",
+    amount: "건강돌봄 1,330억 · 청년창업안심보험 300억 · 상생배달앱 1,240억 · 산재보험료 42억 · 이차보전 2조 · 디지털 저변확대 113억",
     items: [
-      { name: "소상공인 건강돌봄비", amount: "1,330억 원", note: "국가건강검진 수검 시 최대 10만 원 — 1인 소상공인 우선(정부 발표 기준), 2027년 7월 이후 전망" },
-      { name: "청년창업안심보험", amount: "300억 원", note: "창업 5년 미만 청년 소상공인 휴·폐업 보장 — 세부 보장·비율 미확정" },
-      { name: "찾아가는 자영업 정책상담사", amount: "135억 원", note: "취약·고령·1인 자영업자 직접 방문 상담" },
-      { name: "소상공인 이차보전", amount: "200억 원", note: "민간금융 대출 2조 원 이자 일부 지원 — 업체당 최대 1억 원·연 2%p 수준 검토(보도 기준)" },
-      { name: "사업주 산재보험료 지원", amount: "약 42억 원", note: "보험료 약 70% 지원 — 세부 조건 공고 전" },
-      { name: "지역신용보증재단 재보증", amount: "3,429억 원 (+1,747억 원)", note: "담보력이 부족한 지역 소상공인 보증 공급 확대" }
+      { name: "소상공인 건강돌봄 지원 (신규)", amount: "1,330억 원 · 약 130만 명", note: "국가 일반건강검진 수검 확인 후 10만 원 — 개별 공고 7월, 신청 7월~2028.1월" },
+      { name: "청년창업 안심보험 (신규)", amount: "300억 원 · 약 4.8만 명", note: "창업 5년 미만 청년 소상공인 — 1~2년차 80% · 3~5년차 60%, 개별 공고 7월" },
+      { name: "소상공인 산재보험료 지원 (신규)", amount: "42억 원 · 약 1.2만 명", note: "중소기업 사업주 산재보험 가입 소상공인 — 50~80% 최대 5년, 개별 공고 3월" },
+      { name: "상생배달앱 지원 (신규)", amount: "1,240억 원", note: "공공배달앱 3개사 내외 선정 — 할인쿠폰·스탬프 쿠폰·지역행사 연계, 개별 공고 1월" },
+      { name: "소상공인 이차보전 (일반경영안정자금 전환)", amount: "2조 원", note: "협약은행 최대 1억 원 대출, 정부가 3년간 대출금리 2%p 지원" },
+      { name: "소상공인 디지털 저변확대 (신규)", amount: "113억 원 · 4.8만 개사 내외", note: "청년 AX·DX 컨설턴트가 사업장을 방문해 플랫폼 입점·디지털 정보 등록 지원 — 개별 공고 2월" },
+      { name: "지역신용보증재단 재보증 (별도 사업)", amount: "3,429억 원 (+1,747억 원)", note: "통합공고 25개 사업 외 — 담보력이 부족한 지역 소상공인 보증 공급 확대" }
     ],
-    schedule: "예산 확정(2026-12-02 국회 본회의) · 개별 공고 전 — 세부 시기·자격은 공고에서 확정",
-    detail: "2027년 전 부처 소상공인 예산 8조 5,871억 원(+27.1%). 신설·확대 사업은 모두 예산만 확정된 ‘공고 전’ 상태입니다.",
-    req: "사업별 상이 — 모두 공고 전이라 자격·신청 기간·지급 방식은 2027년 개별 공고에서 확정됩니다.",
-    caution: "예산 확정·공고 전 항목입니다. 보도·정부 발표 기준이며 세부 조건은 바뀔 수 있습니다.",
-    src: ["pathmore", "koreaFocus", "koreaCard"], official: [{ name: "소상공인24", url: "https://www.sbiz24.kr" }, { name: "기업마당", url: "https://www.bizinfo.go.kr" }]
+    schedule: "통합공고 2026-12-29 · 개별 공고는 12-30 소상공인 사회보험료 지원사업부터 순차 — 세부 시기·자격은 개별 공고에서 확정",
+    detail: "2027년 전 부처 소상공인 예산 8조 5,871억 원(+27.1%), 중기부 소관 4조 8,175억 원(융자 2조 5,700억 + 경상 2조 2,475억). 통합공고 7개 분야 25개 경상사업 1조 311억 원.",
+    req: "사업별 상이 — 통합공고는 예고이며 자격·신청 기간·지급 방식은 개별 공고에서 확정됩니다.",
+    caution: "통합공고 단계입니다. 예산안 당시의 ‘찾아가는 자영업 정책상담사’는 통합공고에서 ‘소상공인 디지털 저변확대(청년 AX·DX 컨설턴트)’로 반영됐습니다.",
+    src: ["mss702", "kdi", "koreaGov"], official: [{ name: "소상공인24", url: "https://www.sbiz24.kr" }, { name: "중기부 통합공고", url: "https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=310&bcIdx=1073760" }]
   },
 
   "p27-rebao": {
@@ -2529,51 +2642,51 @@ const P27 = {
   },
   "p27-interest": {
     id: "p27-interest",
-    name: "소상공인 이차보전 지원 (2027 신설)",
+    name: "소상공인 이차보전 (일반경영안정자금 전환)",
     org: "중소벤처기업부 · 소상공인시장진흥공단",
-    stateCls: "prenotice", stateLabel: "공고 전 · 예산 확정",
-    amount: "200억 원 — 업체당 최대 1억 원·연 2%p 수준(보도 기준)",
-    schedule: "2027년 예산 확정 · 공고 전 (금리·은행·한도 공고 대기)",
-    detail: "정부가 직접 빌려주는 대신 민간은행 대출 2조 원 규모의 이자 일부를 보전. 최대 3년·성장잠재력·취약차주 우대 시 최대 3%p 검토(보도 기준).",
-    req: "소상공인 — 참여 은행·금리·신규/기존 대출 포함 여부는 공고에서 확정.",
-    caution: "확인 필요 — 은행 심사 필수이며 조건은 공고에서 최종 확정됩니다.",
-    src: ["pathmore", "kbizlab"], official: [{ name: "소상공인24", url: "https://www.sbiz24.kr" }]
+    stateCls: "scheduled", stateLabel: "공고 완료 · 자금별 접수 예정",
+    amount: "2조 원 — 협약은행 최대 1억 원 · 3년간 2%p",
+    schedule: "2026-12-29 통합공고·융자계획 발표 — 협약은행·자금별 접수 일정은 개별 공고 확인",
+    detail: "일반경영안정자금을 민간금융과 연계한 이차보전 방식으로 전환해 2조 원 규모로 공급. 선정된 소상공인은 협약은행에서 최대 1억 원까지 대출받고 정부가 3년간 대출금리의 2%p를 지원.",
+    req: "소상공인 — 참여 은행·금리·신규/기존 대출 포함 여부는 자금별 공고에서 확인.",
+    caution: "은행 심사 필수 — 실제 조건은 자금별 공고에서 최종 확정됩니다.",
+    src: ["mss702", "kdi", "koreaGov"], official: [{ name: "소상공인정책자금 누리집", url: "https://ols.semas.or.kr" }, { name: "소상공인24", url: "https://www.sbiz24.kr" }]
   },
   "p27-owner-sanjae": {
     id: "p27-owner-sanjae",
-    name: "사업주 산재보험료 지원 (2027 신설)",
-    org: "중소벤처기업부 · 근로복지공단",
-    stateCls: "prenotice", stateLabel: "공고 전 · 예산 확정",
-    amount: "약 42억 원(4,201백만 원) — 보험료 약 70% 지원",
-    schedule: "2027년 예산 확정 · 공고 전",
-    detail: "「산업재해보상보험법」상 중·소기업 사업주 산재보험에 가입한 소상공인에게 보험료의 약 70%를 지원. 기존 자영업자 고용보험료 지원과 별도 사업.",
-    req: "중·소기업 사업주 산재보험 가입 소상공인 — 세부 지원 기간·조건은 공고 전.",
-    caution: "공고 전 — 가입 여부와 지원 조건은 공고문·근로복지공단에서 확인하세요.",
-    src: ["pathmore"], official: [{ name: "4대사회보험 정보연계센터", url: "https://www.4insure.or.kr" }]
+    name: "소상공인 산재보험료 지원 (신규)",
+    org: "중소벤처기업부 · 소상공인시장진흥공단 · 근로복지공단",
+    stateCls: "scheduled", stateLabel: "개별 공고 3월 · 신청 3월~",
+    amount: "42억 원 · 약 1.2만 명 — 납부 보험료의 50~80% 최대 5년",
+    schedule: "사업공고 2027.3월 → 신청 2027.3월~ → 지원 2027.5월~ (보험료 납부 약 2개월 후)",
+    detail: "「산업재해보상보험법」 제124조 중·소기업 사업주 산재보험에 가입한 사업주 중 소상공인. 납부한 월 산재보험료의 50~80%를 최대 5년간 지원(환급). 지원비율·지원금액·상한은 사업공고 시 구체화.",
+    req: "중·소기업 사업주 산재보험 가입 사업주 중 소상공인 — 신청: 소상공인24.",
+    caution: "지원비율·상한은 관계기관 의견수렴을 거쳐 공고 시 확정 — 소상공인시장진흥공단 1533-0100 / 근로복지공단 1588-0075.",
+    src: ["mss702", "kdi"], official: [{ name: "소상공인24", url: "https://www.sbiz24.kr" }, { name: "고용·산재보험 토탈서비스", url: "https://total.comwel.or.kr" }]
   },
   "p27-health": {
     id: "p27-health",
-    name: "소상공인 건강돌봄비 (2027 신설)",
+    name: "소상공인 건강돌봄 지원 (신규)",
     org: "중소벤처기업부 · 소상공인시장진흥공단",
-    stateCls: "prenotice", stateLabel: "공고 전 · 예산 확정",
-    amount: "1,330억 원 — 국가건강검진 수검 시 최대 10만 원",
-    schedule: "예산 확정 · 공고 전 — 2027년 7월 이후 시작 전망",
-    detail: "국가건강검진을 받으면 건강돌봄비 10만 원 이내 지원(정부 발표 기준). 고용원이 없는 1인 소상공인 우선. 부부가 각각 사업자등록을 따로 운영하면 각 10만 원.",
-    req: "1인 소상공인 우선(정부 발표 기준) — 최종 대상·매출 기준은 공고 확인 필요.",
-    caution: "공고 전 — 지급 시기·대상 기준은 세부 지침으로 확정 예정입니다.",
-    src: ["pathmore", "koreaCard"], official: [{ name: "소상공인24", url: "https://www.sbiz24.kr" }]
+    stateCls: "scheduled", stateLabel: "개별 공고 7월 · 신청 7월~2028.1",
+    amount: "1,330억 원 · 약 130만 명 — 검진 수검 시 10만 원",
+    schedule: "건강검진 ~2027.12월 → 사업공고 2027.7월 → 신청 2027.7~2028.1월 → 지급 2027.7~2028.2월",
+    detail: "2027년도 국가 일반건강검진 수검을 완료한 소상공인에게 건강돌봄비 10만 원 지원(휴업·대체인력 활용 비용). 여러 사업체를 경영해도 개인별 연 1회 10만 원 한도.",
+    req: "2027년도 국가 일반건강검진 수검 완료 소상공인 — 업종·매출 등 구체적 자격기준은 개별 공고 확인.",
+    caution: "검진을 먼저 받아야 합니다 — 공고는 7월, 신청은 7월~2028.1월.",
+    src: ["mss702", "kdi"], official: [{ name: "소상공인24", url: "https://www.sbiz24.kr" }]
   },
   "p27-youth-insure": {
     id: "p27-youth-insure",
-    name: "청년창업안심보험 (2027 신설)",
+    name: "청년창업 안심보험료 지원 (신규)",
     org: "중소벤처기업부 · 소상공인시장진흥공단",
-    stateCls: "prenotice", stateLabel: "공고 전 · 예산 확정",
-    amount: "300억 원",
-    schedule: "예산 확정 · 공고 전 (세부 보장·비율 미확정)",
-    detail: "창업 5년 미만 청년 소상공인이 휴업·폐업 등 경영위기를 겪을 때 임차료·인건비·재도전 비용 등을 보장하는 정책보험.",
-    req: "창업 5년 미만 청년 소상공인 — 청년 연령 기준·보장 범위는 확정 전.",
-    caution: "확인 필요 — 보장 비율·한도는 계획안·국회 검토보고서 기준이며 공고에서 확정됩니다.",
-    src: ["pathmore", "koreaCard"], official: [{ name: "소상공인24", url: "https://www.sbiz24.kr" }]
+    stateCls: "scheduled", stateLabel: "개별 공고 7월 · 신청 7~12월",
+    amount: "300억 원 · 약 4.8만 명 — 1~2년차 80% · 3~5년차 60%",
+    schedule: "사업공고 2027.7월 → 신청·보험가입 2027.7~12월 → 사업수행 2027.7~2028.2월",
+    detail: "창업 5년 미만 청년 소상공인의 휴·폐업 위험에 대비한 정책보험. 휴업 최대 3개월간 하루 최대 10만 원, 폐업 최대 2천만 원 일시금. 여러 사업체를 경영해도 개인별 1개 사업체 보험료만 지원.",
+    req: "창업 5년 미만 청년 소상공인 — 청년 연령·업종 등 구체적 자격기준은 개별 공고 확인.",
+    caution: "보험료 지원 비율은 창업 연차별 1~2년차 80%, 3~5년차 60% — 세부 보장·가입 조건은 공고 확인.",
+    src: ["mss702", "kdi"], official: [{ name: "소상공인24", url: "https://www.sbiz24.kr" }]
   },
   "p27-senior": {
     id: "p27-senior",
@@ -2687,15 +2800,67 @@ const P27 = {
   },
   "p27-doak": {
     id: "p27-doak",
-    name: "2027 소상공인 도약 지원사업 (로컬기업 육성·강한소상공인)",
+    name: "유망 로컬기업 성장지원 (로컬앵커·혁신 제품·서비스 트랙)",
     org: "중소벤처기업부 · 소상공인시장진흥공단",
-    stateCls: "expected", stateLabel: "예상(공고 전)",
-    amount: "성장지원 300만 원 + 사업화 최대 5,000만 원(로컬기업) / 최대 1억 원(강한소상공인) — 2026년 기준",
-    schedule: "2026년 3/27 공고·4/1~5/6 접수 기준 → 2027년 1~3월 공고 예상 (확인 필요)",
-    detail: "성장 가능성 있는 소상공인의 사업화·브랜딩·판로 확대 지원. 업력 제한 없음(2026년 기준).",
-    req: "소상공인 — 2027년 자격·규모·명칭은 공고 확인 필요.",
-    caution: "2026년 일정 기준 예상입니다.",
-    src: ["bizinfo"], official: [{ name: "소상공인24", url: "https://www.sbiz24.kr" }]
+    stateCls: "scheduled", stateLabel: "통합공고 발표 · 1~2월 공고",
+    amount: "로컬앵커 600개사(200억) · 혁신 제품·서비스 300개사(285.6억)",
+    schedule: "통합공고 2026-12-29 · 개별 공고 1월(공고 요약표) — 세부 처리절차상 공고 2월·접수 2~3월",
+    detail: "로컬앵커 트랙(舊 로컬기업 육성): 지역의 자연환경·문화적 자산을 소재로 사업적 가치를 창출하는 로컬기업 발굴·육성. 혁신 제품·서비스 트랙(舊 강한소상공인): F&B·뷰티·화장품·라이프 4개 소비재 분야, 단계별 오디션(아이디어 → BM 고도화 → 스케일업).",
+    req: "소상공인 — 트랙별 자격·업력 요건은 개별 공고 확인.",
+    caution: "2026년 대비 지원 규모 확대(로컬앵커 291→600개사, 혁신 제품·서비스 243→300개사). 2026년 기준 사업명·일정과 다릅니다.",
+    src: ["mss702", "kdi"], official: [{ name: "소상공인24", url: "https://www.sbiz24.kr" }]
+  },
+  "p27-sbiz-insurance": {
+    id: "p27-sbiz-insurance", isCal: true,
+    name: "2027 소상공인 사회보험료 지원 (고용보험료·산재보험료)",
+    org: "중소벤처기업부 · 소상공인시장진흥공단 · 근로복지공단",
+    stateCls: "scheduled", stateLabel: "개별 공고 12-30 · 신청 1월~",
+    amount: "고용보험료 199억(5.5만 명) + 산재보험료 42억(1.2만 명) — 납부 보험료의 50~80% 최대 5년",
+    sortKey: "2026-12-30",
+    schedule: "2026-12-30(수) 개별 공고 — 고용보험료 신청 2027.1월~ · 산재보험료 공고 2027.3월·신청 3월~",
+    detail: "① 자영업자 고용보험료: 납부 월 보험료의 50~80% 최대 5년(1등급 32,760원 ~ 7등급 38,025원). 신규가입자는 고용·산재보험 토탈서비스에서 가입과 지원을 동시 신청, 기존가입자는 소상공인24에서 신청. ② 중소기업 사업주 산재보험료(신규): 12등급 기준 월 36,915~119,963원의 50~80%.",
+    req: "자영업자 고용보험 가입 소상공인 / 중소기업 사업주 산재보험 가입 소상공인(사업주 본인) — 소상공인기본법 시행령 제3조 기준.",
+    caution: "사업주 본인의 보험 가입이 전제 — 고용보험 미가입자는 가입과 지원을 동시 신청해야 합니다. 12-30 첫 개별 공고.",
+    src: ["mss702", "kdi", "koreaGov"], official: [{ name: "소상공인24", url: "https://www.sbiz24.kr" }, { name: "고용·산재보험 토탈서비스", url: "https://total.comwel.or.kr" }]
+  },
+  "p27-sangsaeng": {
+    id: "p27-sangsaeng", isCal: true,
+    name: "상생배달앱 지원 (신규)",
+    org: "중소벤처기업부 · 소상공인시장진흥공단",
+    stateCls: "expected", stateLabel: "통합공고 포함 · 개별 공고 1월",
+    amount: "1,240억 원 — 상생배달앱 3개사 내외, 할인쿠폰·스탬프 쿠폰·행사 지원",
+    sortKey: "2027-01-01",
+    schedule: "사업 공고·선정 평가 2027.1월 초 → 선정 발표 1월 중 → 사업 수행 2월~",
+    detail: "공공성·시장성이 우수한 상생배달앱 3개사 내외를 선정해 입점 소상공인의 매출 확대를 지원. 음식 주문 할인쿠폰, 신규·휴면 고객 할인쿠폰, 스탬프 적립 쿠폰, 지자체 축제·관광·전통시장 연계 행사, 통합 브랜드 구축·홍보.",
+    req: "상생배달앱 입점 소상공인 — 앱 3개사 선정 이후 대상·신청 방법 확정.",
+    caution: "세부 지원 내용·일정은 변동 가능 — 개별 공고 확인. 서류제출처 ppaward@semas.or.kr.",
+    src: ["mss702", "kdi"], official: [{ name: "중기부 통합공고", url: "https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=310&bcIdx=1073760" }, { name: "소상공인24", url: "https://www.sbiz24.kr" }]
+  },
+  "p27-strong-allinone": {
+    id: "p27-strong-allinone", isCal: true,
+    name: "강한 소상공인 All-in-One 성장 패키지 (신규)",
+    org: "중소벤처기업부 · 소상공인시장진흥공단",
+    stateCls: "prenotice", stateLabel: "통합공고 포함 · 추후 공고",
+    amount: "지원 규모 추후 공고 — 성장전략 수립부터 사업화까지 패키지",
+    sortKey: "2027-09-30",
+    schedule: "통합공고 2026-12-29 · 개별 공고 추후 — 처리절차·규모 추후 공고",
+    detail: "유망 소상공인의 중규모 기업 도약을 위해 전문 디렉팅(성장 러닝메이트 매칭) 기반 성장전략 수립 → 과제 이행 → 전문가 연결. 사업화·수출·R&D·투자 연계, 연차별 목표 달성 여부를 따지는 마일스톤 방식.",
+    req: "소상공인 — 세부 자격·규모는 추후 개별 공고 확인.",
+    caution: "통합공고에는 포함됐으나 개별 공고는 추후 — 지원 규모·자격 미정(확인 필요).",
+    src: ["mss702", "kdi"], official: [{ name: "소상공인24", url: "https://www.sbiz24.kr" }]
+  },
+  "p27-digital-base": {
+    id: "p27-digital-base", isCal: true,
+    name: "소상공인 디지털 저변확대 (신규 — 청년 AX·DX 컨설턴트)",
+    org: "중소벤처기업부 · 소상공인시장진흥공단",
+    stateCls: "expected", stateLabel: "통합공고 포함 · 개별 공고 2월",
+    amount: "113억 원 · 4.8만 개사 내외",
+    sortKey: "2027-02-01",
+    schedule: "사업공고 2027.2월 → 수행기관 선정 2월 → 소상공인 신청 3월~ → 사업수행 ~12월",
+    detail: "청년 AX·DX 컨설턴트가 사업장을 방문해 플랫폼 입점·디지털 정보 등록 등 현장 컨설팅. e러닝 콘텐츠(소상공인 지식배움터), 권역별 디지털 특성화대학(DX 교육거점) 포함.",
+    req: "소상공인 — 신청은 소상공인24.",
+    caution: "세부 일정은 개별 공고에서 확정 — 2월 공고·3월부터 접수 예정.",
+    src: ["mss702", "kdi"], official: [{ name: "소상공인24", url: "https://www.sbiz24.kr" }, { name: "소상공인 지식배움터", url: "https://edu.sbiz.or.kr" }]
   },
   "p27-gb-fund": {
     id: "p27-gb-fund",
@@ -2711,7 +2876,7 @@ const P27 = {
   }
 };
 
-const C27_CAL_IDS = ["p27-voucher", "p27-hope-return", "p27-kosmes", "p27-sbiz-loan", "p27-startup", "p27-sbiz-new"];
+const C27_CAL_IDS = ["p27-voucher", "p27-hope-return", "p27-kosmes", "p27-sbiz-loan", "p27-startup", "p27-sbiz-new", "p27-sbiz-insurance", "p27-sangsaeng", "p27-strong-allinone", "p27-digital-base"];
 const C27_FILTERS = [
   { key: "all", label: "전체" },
   { key: "now", label: "접수 중·마감 임박" },
@@ -2739,19 +2904,21 @@ const C27_WORKPLACES = {
 
 const MINE27 = {
   smartfarm: [
-    { title: "지금 접수 중 · 마감 임박", items: [
+    { title: "지금 챙길 것 · 마감 임박", items: [
       { pid: "p27-voucher", badge: "done", label: "기수령 완료", note: "2026년 몫 신청·전액 사용 완료(연 1인 1사업장 한도). 2027년 본예산에는 편성되지 않아 다시 신청할 몫이 없습니다." },
       { pid: "p27-pohang-hope", badge: "yes", label: "검토 가능", note: "포항시에 사업장을 둔 소상공인 — 일반 5천만 원·우대 1억 원, 2년간 이자 3% 내 지원. 2026-12-31 18:00 마감." },
-      { pid: "p27-gb-insurance", badge: "check", label: "확인 필요", note: "사업주 본인이 자영업자 고용보험 또는 중소기업사업주 산재보험에 가입해야 합니다 — 1인 사무소는 가입 여부 확인." },
+      { pid: "p27-gb-insurance", badge: "check", label: "확인 필요", note: "사업주 본인이 자영업자 고용보험 또는 중소기업사업주 산재보험에 가입해야 합니다 — 1인 사무소는 가입 여부 확인. 2026-12-31 마감." },
+      { pid: "p27-sbiz-insurance", badge: "check", label: "확인 필요", note: "2027년 소상공인 사회보험료 지원 — 사업주 본인의 자영업자 고용보험·중소기업 사업주 산재보험 가입 여부 확인. 12-30 개별 공고, 신청 2027.1월~. 납부 보험료의 50~80%·최대 5년." },
       { pid: "p27-kosmes", badge: "warn", label: "원칙 제외", note: "공인중개사 개인사업자는 일반 소상공인 — 제조업·혁신성장 등 예외 대상에 해당하지 않으면 신청 어려움." }
     ] },
-    { title: "2027 공고 예정 · 공고 전", items: [
-      { pid: "p27-sbiz-loan", badge: "yes", label: "검토 가능", note: "소상공인 정책자금 4조 5,500억 원 — 12/29~30 공고 예상(공고 전). 공고 후 자격·한도 확인." },
-      { pid: "p27-health", badge: "yes", label: "검토 가능", note: "1인 소상공인 우선(정부 발표 기준) — 국가건강검진 수검 시 최대 10만 원. 공고 전." },
-      { pid: "p27-interest", badge: "yes", label: "검토 가능", note: "민간은행 대출 이자 일부 보전(200억 원) — 업체당 최대 1억·연 2%p 수준 검토 보도. 공고 전." },
-      { pid: "p27-rebao", badge: "yes", label: "검토 가능", note: "담보력이 부족한 지역 소상공인 보증 공급 확대(3,429억 원). 공고 전." },
-      { pid: "p27-owner-sanjae", badge: "check", label: "확인 필요", note: "중소기업 사업주 산재보험 가입자 대상 — 1인 사무소는 가입 여부 확인. 보험료 약 70% 지원(공고 전)." },
-      { pid: "p27-youth-insure", badge: "check", label: "확인 필요", note: "창업 5년 미만 청년 소상공인 대상(300억 원) — 업력·연령 해당 여부 확인 필요." },
+    { title: "2027 통합공고 · 개별 공고 예정", items: [
+      { pid: "p27-sbiz-loan", badge: "yes", label: "검토 가능", note: "소상공인 정책자금 4조 5,500억 원 — 2026-12-29 공고 완료. 6개 자금·이차보전, 자금별 자격·한도 확인(정책우선도 평가)." },
+      { pid: "p27-interest", badge: "yes", label: "검토 가능", note: "일반경영안정자금이 이차보전 2조 원으로 개편 — 협약은행 최대 1억 원·3년간 2%p. 2026-12-29 공고." },
+      { pid: "p27-health", badge: "yes", label: "검토 가능", note: "국가 일반건강검진 수검 시 10만 원 — 약 130만 명, 개별 공고 7월·신청 2027.7~2028.1월." },
+      { pid: "p27-rebao", badge: "yes", label: "검토 가능", note: "담보력이 부족한 지역 소상공인 보증 공급 확대(3,429억 원) — 통합공고 25개 사업 외 별도 사업." },
+      { pid: "p27-owner-sanjae", badge: "check", label: "확인 필요", note: "중소기업 사업주 산재보험 가입자 대상 — 1인 사무소는 가입 여부 확인. 50~80%·최대 5년, 개별 공고 3월." },
+      { pid: "p27-youth-insure", badge: "check", label: "확인 필요", note: "창업 5년 미만 청년 소상공인 대상(300억 원) — 업력·연령 해당 여부 확인 필요. 개별 공고 7월." },
+      { pid: "p27-digital-base", badge: "yes", label: "검토 가능", note: "청년 AX·DX 컨설턴트가 사업장을 방문 — 113억 원·4.8만 개사, 개별 공고 2월·3월~ 접수." },
       { pid: "p27-senior", badge: "check", label: "확인 필요", note: "정년을 운영하는 사업주 대상 — 직원 정년·계속고용제도 여부 확인. 비수도권 월 40만 원·최대 3년." },
       { pid: "p27-durunuri", badge: "check", label: "확인 필요", note: "10명 미만 사업장 신규 가입 근로자 대상 — 직원이 없으면 해당 없음." }
     ] },
@@ -2760,18 +2927,20 @@ const MINE27 = {
     ] }
   ],
   bomunchae: [
-    { title: "지금 접수 중 · 마감 임박", items: [
+    { title: "지금 챙길 것 · 마감 임박", items: [
       { pid: "p27-voucher", badge: "done", label: "기수령 완료", note: "대표자 1인 1사업장 한도로 기수령 완료(2026년 몫). 2027년 본예산 미편성." },
-      { pid: "p27-gb-insurance", badge: "check", label: "확인 필요", note: "경북 사업장 소상공인 — 사업주 본인의 자영업자 고용보험·중소기업사업주 산재보험 가입 여부 확인." },
+      { pid: "p27-gb-insurance", badge: "check", label: "확인 필요", note: "경북 사업장 소상공인 — 사업주 본인의 자영업자 고용보험·중소기업사업주 산재보험 가입 여부 확인. 2026-12-31 마감." },
+      { pid: "p27-sbiz-insurance", badge: "check", label: "확인 필요", note: "2027년 소상공인 사회보험료 지원 — 사업주 본인(신춘자 님)의 자영업자 고용보험·중소기업 사업주 산재보험 가입 여부 확인. 12-30 개별 공고." },
       { pid: "p27-kosmes", badge: "warn", label: "원칙 제외", note: "숙박업 소상공인은 일반 소상공인 — 제조업·혁신성장 등 예외 대상이 아니면 신청 어려움." }
     ] },
-    { title: "2027 공고 예정 · 공고 전", items: [
-      { pid: "p27-sbiz-loan", badge: "yes", label: "검토 가능", note: "소상공인 정책자금 4조 5,500억 원 — 12/29~30 공고 예상(공고 전)." },
-      { pid: "p27-health", badge: "check", label: "확인 필요", note: "정부 발표 기준 1인 소상공인 우선 — 고용원(직원) 여부 확인. 공고 전." },
-      { pid: "p27-interest", badge: "yes", label: "검토 가능", note: "민간은행 대출 이자 일부 보전(200억 원). 공고 전." },
-      { pid: "p27-rebao", badge: "yes", label: "검토 가능", note: "담보력 부족 지역 소상공인 보증 확대(3,429억 원). 공고 전." },
-      { pid: "p27-owner-sanjae", badge: "check", label: "확인 필요", note: "사업주 산재보험 가입 여부 확인 — 보험료 약 70% 지원(공고 전)." },
-      { pid: "p27-youth-insure", badge: "check", label: "확인 필요", note: "창업 5년 미만 청년 소상공인 — 업력·연령 해당 여부 확인 필요." },
+    { title: "2027 통합공고 · 개별 공고 예정", items: [
+      { pid: "p27-sbiz-loan", badge: "yes", label: "검토 가능", note: "소상공인 정책자금 4조 5,500억 원 — 2026-12-29 공고 완료. 자금별 자격·한도 확인." },
+      { pid: "p27-interest", badge: "yes", label: "검토 가능", note: "일반경영안정자금이 이차보전 2조 원으로 개편 — 협약은행 최대 1억 원·3년간 2%p." },
+      { pid: "p27-health", badge: "check", label: "확인 필요", note: "국가 일반건강검진 수검 시 10만 원 — 고용원(직원) 여부·매출 등 구체적 자격기준은 개별 공고 확인. 7월 공고." },
+      { pid: "p27-rebao", badge: "yes", label: "검토 가능", note: "담보력 부족 지역 소상공인 보증 확대(3,429억 원) — 통합공고 25개 사업 외 별도 사업." },
+      { pid: "p27-owner-sanjae", badge: "check", label: "확인 필요", note: "사업주 산재보험 가입 여부 확인 — 50~80%·최대 5년, 개별 공고 3월." },
+      { pid: "p27-youth-insure", badge: "check", label: "확인 필요", note: "창업 5년 미만 청년 소상공인 — 업력·연령 해당 여부 확인 필요. 개별 공고 7월." },
+      { pid: "p27-digital-base", badge: "yes", label: "검토 가능", note: "청년 AX·DX 컨설턴트가 사업장을 방문해 플랫폼 입점·디지털 정보 등록 지원 — 113억 원·4.8만 개사, 개별 공고 2월." },
       { pid: "p27-senior", badge: "check", label: "확인 필요", note: "직원 정년·계속고용제도 운영 여부 확인 — 비수도권 월 40만 원." },
       { pid: "p27-durunuri", badge: "check", label: "확인 필요", note: "직원 고용 시 10명 미만 사업장·신규 가입 근로자 해당 여부 확인." }
     ] },
@@ -2781,21 +2950,24 @@ const MINE27 = {
       { pid: "p27-cashreceipt", badge: "note", label: "체크 항목", note: "숙박업(하숙업 등 기타 숙박업 551017)에 해당하면 2027-01-01부터 의무발행 대상 — 일반·생활숙박업은 이미 기지정. 업종코드 확인." }
     ] },
     { title: "2027 예상 후보 (공고 전 · 확인 필요)", items: [
-      { pid: "p27-doak", badge: "check", label: "예상 후보", note: "2026년 3/27 공고·4/1~5/6 접수 기준 → 2027년 1~3월 예상. 사업화 최대 5,000만 원(로컬기업)·1억 원(강한소상공인) — 2026년 기준." }
+      { pid: "p27-doak", badge: "check", label: "검토 가능", note: "유망 로컬기업 성장지원 — 로컬앵커 600개사(200억)·혁신 제품·서비스 300개사(285.6억), 개별 공고 1~2월. 지역자원 기반 로컬앵커 트랙 검토." }
     ] }
   ],
   daedong: [
-    { title: "지금 접수 중 · 마감 임박", items: [
+    { title: "지금 챙길 것 · 마감 임박", items: [
       { pid: "p27-kosmes", badge: "check", label: "확인 필요", note: "법인 신청 가능 — 다만 일반 소상공인은 원칙 제외. 자금별 업종·매출 요건(제조업·혁신성장 등)을 공고문에서 확인." },
-      { pid: "p27-gb-insurance", badge: "check", label: "확인 필요", note: "경북 사업장 소상공인 + 사업주 본인의 자영업자 고용보험·중소기업사업주 산재보험 가입 여부 확인." }
+      { pid: "p27-gb-insurance", badge: "check", label: "확인 필요", note: "경북 사업장 소상공인 + 사업주 본인의 자영업자 고용보험·중소기업사업주 산재보험 가입 여부 확인. 2026-12-31 마감." },
+      { pid: "p27-sbiz-insurance", badge: "check", label: "확인 필요", note: "2027년 소상공인 사회보험료 지원 — 법인 사업주·대표의 자영업자 고용보험·중소기업 사업주 산재보험 가입 여부 확인. 12-30 개별 공고." }
     ] },
-    { title: "2027 공고 예정 · 공고 전", items: [
-      { pid: "p27-sbiz-loan", badge: "check", label: "확인 필요", note: "소상공인 정책자금 4조 5,500억 원 — 법인이어도 소상공인 요건(업종별 상시근로자 수 등)을 충족하면 검토 가능." },
+    { title: "2027 통합공고 · 개별 공고 예정", items: [
+      { pid: "p27-sbiz-loan", badge: "check", label: "확인 필요", note: "소상공인 정책자금 4조 5,500억 원 — 2026-12-29 공고 완료. 법인이어도 소상공인 요건(업종별 상시근로자 수 등)을 충족하면 검토 가능." },
+      { pid: "p27-strong-allinone", badge: "check", label: "확인 필요", note: "강한 소상공인 All-in-One 성장 패키지(신규) — 중규모 기업 도약 패키지, 규모·자격은 추후 공고." },
       { pid: "p27-rebao", badge: "check", label: "확인 필요", note: "지역 소상공인 보증 공급 확대(3,429억 원) — 소상공인 해당 여부 확인." },
-      { pid: "p27-interest", badge: "check", label: "확인 필요", note: "소상공인 이차보전(200억 원) — 은행 심사·자격 조건을 공고에서 확인." },
-      { pid: "p27-owner-sanjae", badge: "check", label: "확인 필요", note: "사업주 산재보험 가입 여부 확인 — 보험료 약 70% 지원(공고 전)." },
-      { pid: "p27-health", badge: "check", label: "확인 필요", note: "고용원이 없는 1인 소상공인 우선(정부 발표 기준) — 직원 유무 확인. 공고 전." },
+      { pid: "p27-interest", badge: "check", label: "확인 필요", note: "소상공인 이차보전 2조 원(일반경영안정자금 전환) — 협약은행 최대 1억·3년 2%p, 은행 심사·자격 조건은 자금별 공고 확인." },
+      { pid: "p27-owner-sanjae", badge: "check", label: "확인 필요", note: "사업주 산재보험 가입 여부 확인 — 50~80%·최대 5년, 개별 공고 3월." },
+      { pid: "p27-health", badge: "check", label: "확인 필요", note: "국가 일반건강검진 수검 시 10만 원 — 약 130만 명, 개별 공고 7월. 구체적 자격기준은 공고 확인." },
       { pid: "p27-youth-insure", badge: "warn", label: "해당 어려움", note: "창업 5년 미만 청년 소상공인 대상 — 2002년 시작 법인이라 업력 요건 해당이 어렵습니다." },
+      { pid: "p27-digital-base", badge: "check", label: "확인 필요", note: "청년 AX·DX 컨설턴트 사업장 방문 컨설팅 — 113억 원·4.8만 개사, 개별 공고 2월. 법인 사업장 신청 가능 여부는 공고 확인." },
       { pid: "p27-senior", badge: "check", label: "확인 필요", note: "정년·계속고용제도 운영 여부 확인 — 비수도권 월 40만 원·최대 3년." },
       { pid: "p27-durunuri", badge: "check", label: "확인 필요", note: "직원 고용 시 10명 미만 사업장·신규 가입 근로자 해당 여부 확인." }
     ] },
@@ -2805,6 +2977,216 @@ const MINE27 = {
     ] }
   ]
 };
+
+/* --------------------------------------------------------------------------
+   7.6) 2027 소상공인 지원사업·융자 통합 공고 (중기부 공고 제2026-702호, 2026-12-29)
+   · 7개 분야 25개 사업 · 자격 필터 · 지원 유형 태그(이차보전/지원금/융자/보험료/교육·컨설팅/선정·인증)
+   · 예산·규모·대상·개별 공고 시기는 공고 원문의 사업 개요표 기준
+   -------------------------------------------------------------------------- */
+const N27_TYPES = {
+  grant: { label: "지원금", cls: "t-grant" },
+  interest: { label: "이차보전", cls: "t-interest" },
+  loan: { label: "융자", cls: "t-loan" },
+  insurance: { label: "보험료 환급", cls: "t-ins" },
+  consult: { label: "교육·컨설팅", cls: "t-consult" },
+  select: { label: "선정·인증", cls: "t-select" }
+};
+const N27_CATS = [
+  { key: "all", label: "전체" },
+  { key: "소상공인", label: "소상공인" },
+  { key: "예비창업자", label: "예비창업자" },
+  { key: "소공인", label: "소공인" },
+  { key: "폐업(예정) 소상공인", label: "폐업(예정) 소상공인" },
+  { key: "협동조합·단체", label: "협동조합·단체" },
+  { key: "지자체·상권", label: "지자체·상권" }
+];
+const N27_STATS = [
+  { b: "8조 5,871억", s: "2027 전 부처 소상공인 지원예산 (+27.1%)" },
+  { b: "4조 8,175억", s: "중기부 소관 — 융자 2조 5,700억 + 경상 2조 2,475억" },
+  { b: "4조 5,500억", s: "소상공인 정책자금 융자 (+35.3% · 6개 자금 + 이차보전)" },
+  { b: "25개 사업", s: "경상사업 7개 분야 · 1조 311억 원 (온누리상품권 등 제외)" }
+];
+const N27_NEW = [
+  { kind: "new", name: "소상공인 건강돌봄 지원", desc: "1,330억 원 · 약 130만 명 — 국가 일반건강검진 수검 후 1인당 연 1회 최대 10만 원(휴업·대체인력 활용 비용). 개별 공고 7월." },
+  { kind: "new", name: "청년창업 안심보험", desc: "300억 원 · 약 4.8만 명 — 창업 5년 미만 청년 소상공인. 보험료 80%(1~2년차)·60%(3~5년차), 휴업 하루 최대 10만 원(최대 3개월)·폐업 최대 2천만 원. 개별 공고 7월." },
+  { kind: "new", name: "소상공인 산재보험료 지원", desc: "42억 원 · 약 1.2만 명 — 중소기업 사업주 산재보험 가입 소상공인, 납부 보험료의 50~80% 최대 5년. 개별 공고 3월." },
+  { kind: "new", name: "상생배달앱 지원", desc: "1,240억 원 — 공공배달앱 3개사 내외 선정, 음식 주문·신규·휴면·스탬프 할인쿠폰, 지자체 축제·관광·전통시장 연계 행사. 개별 공고 1월." },
+  { kind: "new", name: "강한 소상공인 All-in-One 성장 패키지", desc: "성장전략 수립부터 사업화까지 정책사업을 묶은 패키지 — 성장 러닝메이트 매칭, 마일스톤 방식. 지원 규모 추후 공고." },
+  { kind: "new", name: "소상공인 디지털 저변확대 (청년 AX·DX 컨설턴트)", desc: "113억 원 · 4.8만 개사 내외 — 청년 컨설턴트가 사업장을 방문해 플랫폼 입점·디지털 정보 등록을 지원. 개별 공고 2월." },
+  { kind: "up", name: "자영업자 고용보험료 지원 확대", desc: "2026년 4.2만 명 → 2027년 5.5만 명 · 199억 원 — 납부 보험료의 50~80% 최대 5년. 산재보험료 지원까지 확대." },
+  { kind: "up", name: "유망 로컬기업 성장지원 확대", desc: "로컬앵커 291→600개사(200억) · 혁신 제품·서비스 243→300개사(285.6억) — 개별 공고 1월(세부 2월)." },
+  { kind: "up", name: "소상공인 생활문화 혁신지원 정규사업 편성", desc: "400억 원 · 500개사 내외(2026년 추경 400개사) — 제품·서비스 개발부터 사업화·시장검증·판로까지 패키지." },
+  { kind: "up", name: "혁신 소상공인 투자연계 · 소상공인 스마트 기술보급 확대", desc: "투자연계 300→333개사 내외(332.6억), 스마트 기술보급 20,000개사(349억) — 디지털기기 구입비 70%·경영지원 S/W 구독료 80%." }
+];
+const N27_TIMELINE = [
+  { when: "2026-12-30 (수)", first: true, what: "<b>소상공인 사회보험료 지원 — 자영업자 고용보험료</b>(199억 · 5.5만 명) 첫 개별 공고 — 신청 2027년 1월~" },
+  { when: "2026-12월", what: "지역상권 4개 사업(글로컬·로컬테마·유망골목·도약지원) 공고 · 소공인 복합지원센터 예비공모" },
+  { when: "2027-01", what: "로컬앵커·혁신 제품·서비스, 크라우드 펀딩, 투자연계, 백년소상공인, 생활문화 혁신, 소공인 스마트제조, 협업 활성화, 유통물류, <b>상생배달앱</b>, <b>희망리턴패키지</b>" },
+  { when: "2027-02", what: "글로컬 소상공인, 혁신소상공인 AI 활용지원, <b>소상공인 디지털 저변확대</b>(접수 3월~)" },
+  { when: "2027-03", what: "브랜드 소상공인, 온라인판로, 스마트 기술보급, 소공인 복합지원센터 본공모, <b>산재보험료 지원</b>" },
+  { when: "2027-04", what: "소상공인 온·오프라인 교육 (온라인 지식배움터는 연중 상시)" },
+  { when: "2027-07", what: "<b>소상공인 건강돌봄 지원</b> · <b>청년창업 안심보험</b> — 신청 7월~" },
+  { when: "추후 공고", what: "<b>강한 소상공인 All-in-One 성장 패키지</b> — 지원 규모·처리절차 추후 공고" }
+];
+const N27_FUNDS = [
+  { name: "소상공인 이차보전 (일반경영안정자금 전환)", types: ["interest"], amt: "2조 원", desc: "협약은행에서 최대 1억 원까지 대출, 정부가 3년간 대출금리의 2%p 지원 — 민간금융 연계 이차보전 방식으로 전환." },
+  { name: "신용취약 소상공인자금", types: ["loan"], amt: "1조 원 (2026년 6,000억 → 확대)", desc: "중·저신용 소상공인 — 2027년 한 해 신규 대출과 기존 대출잔액에 적용되는 금리를 한시적으로 1%p 인하." },
+  { name: "대환대출", types: ["loan"], amt: "4,000억 원", desc: "연 7% 이상 고금리 대출을 연 4.5% 고정금리로 전환 — 대환 대상 채무를 2025년 12월 말까지 취급된 대출로 확대." },
+  { name: "재도전특별자금", types: ["loan"], amt: "2,000억 원", desc: "재창업 및 채무조정 소상공인의 재기 지원." },
+  { name: "성장촉진자금", types: ["loan"], amt: "7,000억 원", desc: "기존 4개 성장지원자금 통합 — 매출·고용 성장 실적·잠재력 반영, 소상공인 특화 신용평가모형(SCB)으로 대출한도 우대." },
+  { name: "위기대응자금", types: ["loan"], amt: "2,500억 원", desc: "재해·재난·경영위기 소상공인 — 대규모 점포 폐점·도시정비사업 등 사업장 이전이 불가피한 경우 200억 원 규모 전용 지원유형 신설." }
+];
+const N27_FUND_NOTE = "선착순 접수 폐지 → 자금별 정책 목적·지원 필요성을 따지는 ‘정책우선도 평가’ 전면 도입. 정책자금 상환연장 지원 대상을 성실하게 상환 중인 폐업 소상공인까지 확대하고, 상환 연장 시 부과하던 가산금리를 폐지. 자금별 자격·한도·금리는 개별 공고 확인.";
+const N27 = [
+  { no: "1", isNew: true, name: "강한 소상공인 All-in-One 성장 패키지", field: "기업가형 소상공인 육성", budget: "미정", scale: "미정", target: "소상공인", when: "추후 공고", cats: ["소상공인"], types: ["select", "consult"],
+    desc: "유망 소상공인의 중규모 기업 도약을 위해 전문 디렉팅 기반 성장전략을 수립하고, 기업에 필요한 정책사업을 집중 지원(성장 러닝메이트 매칭·마일스톤 방식).",
+    apply: [{ name: "소상공인24", url: "https://www.sbiz24.kr" }] },
+  { no: "2", name: "유망 로컬기업 성장지원 (로컬앵커 트랙 · 혁신 제품·서비스 트랙)", field: "기업가형 소상공인 육성", budget: "485.6억 원 (로컬앵커 200 + 혁신 제품·서비스 285.6)", scale: "600개사 + 300개사", target: "소상공인", when: "1월 (세부 절차상 2월 공고·2~3월 접수)", cats: ["소상공인"], types: ["grant", "select"],
+    desc: "① 로컬앵커 트랙(舊 로컬기업 육성): 지역의 자연환경·문화적 자산을 소재로 사업적 가치를 창출하는 로컬기업 발굴·육성, 291→600개사. ② 혁신 제품·서비스 트랙(舊 강한소상공인): F&B·뷰티·화장품·라이프 4개 소비재 분야, 단계별 오디션(아이디어 → BM 고도화 → 스케일업), 243→300개사.",
+    apply: [{ name: "소상공인24", url: "https://www.sbiz24.kr" }] },
+  { no: "3", name: "우리동네 크라우드 펀딩", field: "기업가형 소상공인 육성", budget: "40억 원", scale: "1,333개사", target: "소상공인", when: "1월 (세부 절차상 2월 공고·3월~)", cats: ["소상공인"], types: ["grant"],
+    desc: "크라우드펀딩 교육·코칭, 오픈·홍보 지원, 펀딩 수수료·성공 인센티브 등. 대출형·증권형·리워드형.",
+    apply: [{ name: "소상공인24", url: "https://www.sbiz24.kr" }] },
+  { no: "4", name: "혁신 소상공인 투자연계", field: "기업가형 소상공인 육성", budget: "332.6억 원", scale: "333개사 내외", target: "소상공인", when: "1월 (세부 절차상 2월 공고·상시)", cats: ["소상공인"], types: ["grant"],
+    desc: "성장단계 기업가형 소상공인에게 투자자(창업기획자·VC 등)가 선투자하면 최대 3배(2억 원 한도)까지 사업화자금 지원. 2026년 300개사 → 333개사 내외.",
+    apply: [{ name: "소상공인24", url: "https://www.sbiz24.kr" }] },
+  { no: "5", name: "글로컬 소상공인 육성", field: "기업가형 소상공인 육성", budget: "95.2억 원", scale: "100개사", target: "소상공인", when: "2월", cats: ["소상공인"], types: ["grant"],
+    desc: "기업가형 소상공인의 제품을 수출형으로 특화 전환하고 맞춤형 해외판로를 연결 — 소비재 수출 특화교육, 수출 상품화(사업화자금), 해외판로 지원.",
+    apply: [{ name: "소상공인24", url: "https://www.sbiz24.kr" }] },
+  { no: "6", name: "혁신 소상공인 AI 활용지원", field: "기업가형 소상공인 육성", budget: "143.6억 원", scale: "2,000명", target: "소상공인", when: "2월 (세부 절차상 3월 공고·신청)", cats: ["소상공인"], types: ["grant", "consult"],
+    desc: "AI를 활용한 제품개발·서비스 도입으로 차별화된 제품·서비스 창출 — AI 활용 모델부터 비즈니스모델 구현까지 단계별 멘토링·사업화자금.",
+    apply: [{ name: "소상공인24", url: "https://www.sbiz24.kr" }] },
+  { no: "7", name: "백년소상공인(백년가게·백년소공인) 육성", field: "기업가형 소상공인 육성", budget: "26.6억 원", scale: "200개 내외", target: "업력 30년 이상(제조업 15년 이상) 소상공인", when: "1월 (세부 절차상 2월 공고·2~3월 접수)", cats: ["소상공인"], types: ["select"],
+    desc: "백년가게·백년소공인 확인서·인증 현판 제공, 온라인 진출·기획전 등 판로 지원, 소상공인 지원사업 우대 연계, 홍보(방송·신문·O2O). 유효기간 5년.",
+    apply: [{ name: "소상공인24", url: "https://www.sbiz24.kr" }] },
+  { no: "8", name: "소상공인 온·오프라인 교육", field: "기업가형 소상공인 육성", budget: "153.5억 원", scale: "22,000명(오프라인) + 온라인 50,000명", target: "소상공인 및 예비창업자", when: "4월~ (온라인은 연중 상시)", cats: ["소상공인", "예비창업자"], types: ["consult"],
+    desc: "경영개선교육(무료), 업종전문기술교육, AI 상생협업교육, 온라인 교육(소상공인 지식배움터·전자도서관), 찾아가는 1:1 교육.",
+    apply: [{ name: "소상공인24", url: "https://www.sbiz24.kr" }, { name: "소상공인 지식배움터", url: "https://edu.sbiz.or.kr" }] },
+  { no: "9", name: "소상공인 유통물류 지원", field: "소상공인 성장지원", budget: "1억 원", scale: "1개", target: "중소유통물류센터·중소유통 소상공인 등", when: "1월", cats: ["협동조합·단체"], types: ["grant"],
+    desc: "디지털통합물류시스템 보급 확대를 통한 공동구매·공동세일전 등 공동사업 활성화.",
+    apply: [{ name: "소상공인24", url: "https://www.sbiz24.kr" }] },
+  { no: "10", name: "소상공인 협업 활성화", field: "소상공인 성장지원", budget: "66.2억 원", scale: "협동조합 80개 내외", target: "소상공인 50% 이상인 5인 이상 협동조합", when: "1월 (세부 절차상 1월 공고·1~2월 접수)", cats: ["협동조합·단체"], types: ["grant"],
+    desc: "공동생산·공동판매 등 조합 사업에 직접 필요한 비용 지원(공동장비 품목당 300만 원 이상, 공동일반 개발·브랜드·마케팅·네트워크). 총사업비의 20% 내외 자부담.",
+    apply: [{ name: "소상공인 협업활성화", url: "https://coop.sbiz.or.kr" }] },
+  { no: "11", name: "브랜드 소상공인 육성", field: "소상공인 성장지원", budget: "240억 원", scale: "3,500개사 내외", target: "소상공인", when: "3월", cats: ["소상공인"], types: ["grant", "select"],
+    desc: "민간 온라인 플랫폼사와 협업 — 1단계 3,500개사 → 2단계 700개사 → 3단계 30개사. 데이터 기반 1:1 컨설팅, 판매촉진·특화 프로그램, 온·오프라인 판로 확산.",
+    apply: [{ name: "판판대로", url: "https://www.fanfandaero.kr" }] },
+  { no: "12", name: "소상공인 생활문화 혁신지원", field: "소상공인 성장지원", budget: "400억 원", scale: "500개사 내외", target: "소상공인", when: "1월 (세부 절차상 1~2월 공고·1~3월 접수)", cats: ["소상공인"], types: ["grant"],
+    desc: "K-소비재 등 생활 소비시장 수요 기반 제품·서비스 개발부터 사업화·시장검증·판로 확대까지 주관기관과 패키지 지원. 2027년 정규사업 편성(2026년 추경 400개사 → 500개사). 제품개발형·서비스개발형·공동개발형.",
+    apply: [{ name: "판판대로", url: "https://www.fanfandaero.kr" }, { name: "소상공인24", url: "https://www.sbiz24.kr" }] },
+  { no: "13", name: "소공인 스마트제조지원", field: "소공인 특화지원", budget: "500억 원", scale: "1,000개사 내외", target: "상시근로자 10인 미만 제조업체(소공인)", when: "1월 (세부 절차상 1~2월 공고·접수)", cats: ["소공인"], types: ["grant"],
+    desc: "자동화기기, 스마트기술(IoT·AI 등) 등 제조공정 스마트화에 필요한 하드웨어(스마트 장비 구매비)·소프트웨어(임차비)를 항목별 한도 내에서 지원.",
+    apply: [{ name: "소상공인24", url: "https://www.sbiz24.kr" }] },
+  { no: "14", name: "소공인 복합지원센터 구축·운영", field: "소공인 특화지원", budget: "20억 원", scale: "2개소 내외 (센터당 국비 25억 원 이내)", target: "지방자치단체", when: "3월 (예비공모 2026.12월)", cats: ["지자체·상권"], types: ["grant"],
+    desc: "소공인 집적지에 상품기획·디자인·제품개발·전시·판매 원스톱 복합지원센터 구축비 지원(국비 50% 이내·지방비 50% 이상).",
+    apply: [{ name: "소상공인24", url: "https://www.sbiz24.kr" }] },
+  { no: "15", name: "글로컬상권 육성", field: "지역상권 활성화", budget: "72억 원", scale: "6곳 내외", target: "관광·문화 등 경쟁력 있는 상권 컨소시엄", when: "2026.12월 (접수 2026.12~2027.2)", cats: ["지자체·상권"], types: ["grant"],
+    desc: "지역 관광·문화자원을 접목해 K-컬처를 소비하는 글로벌 상품 개발, 앵커스토어 육성, 로컬창업·방문객 편의 제고. 사업기간 2년→3년.",
+    apply: [{ name: "소상공인24", url: "https://www.sbiz24.kr" }] },
+  { no: "16", name: "로컬테마상권 육성", field: "지역상권 활성화", budget: "100억 원", scale: "10곳 내외", target: "특색 있는 지역자원을 보유한 상권 컨소시엄", when: "2026.12월 (접수 2026.12~2027.2)", cats: ["지자체·상권"], types: ["grant"],
+    desc: "지역 미식·문화유산·체험활동 등을 소비하는 콘텐츠 개발, 상권 브랜딩·공간재생·환경개선. 사업기간 2년→3년.",
+    apply: [{ name: "소상공인24", url: "https://www.sbiz24.kr" }] },
+  { no: "17", name: "유망골목상권 육성 (기반조성 + 도약지원)", field: "지역상권 활성화", budget: "185억 원 (기반조성 60억 + 도약지원 125억)", scale: "기반조성 300곳 + 도약지원 50곳", target: "골목형상점가 또는 이에 준하는 곳", when: "2026.12월 (접수 2026.12~2027.2)", cats: ["지자체·상권"], types: ["grant"],
+    desc: "① 기반조성(신설): 상권 강점·성장가능성 분석, 상인 조직화, 성장전략 수립. ② 도약지원: 브랜드·콘텐츠 개발, 거점공간 조성, 네트워킹·마케팅.",
+    apply: [{ name: "소상공인24", url: "https://www.sbiz24.kr" }] },
+  { no: "18", name: "소상공인 온라인판로 지원", field: "소상공인 디지털 역량강화", budget: "724억 원", scale: "17,000개사 내외", target: "소상공인", when: "3월~ 예산 소진 시까지", cats: ["소상공인"], types: ["grant"],
+    desc: "국내: 디지털 콘텐츠 제작·온라인 판로 촉진(판판대로). 해외: 해외 온라인 플랫폼 입점·활용·물류(소상공인24). 인프라: 소담스퀘어·소담상회.",
+    apply: [{ name: "소상공인24", url: "https://www.sbiz24.kr" }, { name: "판판대로", url: "https://www.fanfandaero.kr" }] },
+  { no: "19", name: "소상공인 스마트 기술보급", field: "소상공인 디지털 역량강화", budget: "349억 원", scale: "20,000개사 내외", target: "스마트기술 도입을 희망하는 소상공인", when: "3월", cats: ["소상공인"], types: ["grant"],
+    desc: "디지털기기 구입비용의 70%, 경영지원 S/W 구독료의 80% 지원 — 키오스크·서빙로봇·매출분석·재고관리 등.",
+    apply: [{ name: "소상공인 스마트상점", url: "https://www.sbiz.or.kr/smst" }] },
+  { no: "20", isNew: true, name: "소상공인 디지털 저변확대", field: "소상공인 디지털 역량강화", budget: "113억 원", scale: "48,000명 내외", target: "소상공인", when: "2월 공고 · 3월~ 접수", cats: ["소상공인"], types: ["consult"],
+    desc: "청년 AX·DX 컨설턴트가 전국 사업장을 방문해 플랫폼 입점·디지털 정보 등록 등 현장 컨설팅. e러닝(지식배움터) 무료, 권역별 디지털 특성화대학.",
+    apply: [{ name: "소상공인24", url: "https://www.sbiz24.kr" }, { name: "소상공인 지식배움터", url: "https://edu.sbiz.or.kr" }] },
+  { no: "21", isNew: true, name: "소상공인 사회보험료 지원 (고용보험료 + 산재보험료)", field: "소상공인 경영부담 완화", budget: "241억 원 (고용 199억 + 산재 42억)", scale: "고용 5.5만 명 + 산재 1.2만 명", target: "자영업자 고용보험·중소기업 사업주 산재보험 가입 소상공인", when: "2026-12-30 고용보험료 · 2027.3월 산재보험료", cats: ["소상공인"], types: ["insurance"],
+    desc: "납부한 월 보험료의 50~80%를 최대 5년간 지원(환급). 고용보험 1등급 32,760원~7등급 38,025원, 산재보험 12등급 기준 월 36,915~119,963원의 50~80%. 고용보험 신규가입자는 토탈서비스에서 가입·지원 동시 신청, 기존가입자는 소상공인24.",
+    apply: [{ name: "소상공인24", url: "https://www.sbiz24.kr" }, { name: "고용·산재보험 토탈서비스", url: "https://total.comwel.or.kr" }] },
+  { no: "22", isNew: true, name: "소상공인 건강돌봄 지원", field: "소상공인 경영부담 완화", budget: "1,330억 원", scale: "약 130만 명", target: "2027년도 국가 일반건강검진 수검 완료 소상공인", when: "7월", cats: ["소상공인"], types: ["grant"],
+    desc: "국가 일반건강검진 수검 완료 시 건강돌봄비 10만 원 지원(휴업·대체인력 활용 비용). 신청 2027.7~2028.1월, 지급 2027.7~2028.2월. 여러 사업체를 경영해도 개인별 연 1회 10만 원.",
+    apply: [{ name: "소상공인24", url: "https://www.sbiz24.kr" }] },
+  { no: "23", isNew: true, name: "상생배달앱 지원", field: "소상공인 경영부담 완화", budget: "1,240억 원", scale: "상생배달앱 3개사 내외", target: "상생배달앱 입점 소상공인", when: "1월 (공고·선정평가 1월 초 → 발표 1월 중)", cats: ["소상공인"], types: ["grant"],
+    desc: "음식 주문 할인쿠폰, 신규·휴면 고객 할인쿠폰, 스탬프 적립 쿠폰. 지방정부 축제·관광·전통시장 연계 행사, 통합 브랜드 구축·홍보.",
+    apply: [{ name: "중기부 통합공고", url: "https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=310&bcIdx=1073760" }, { name: "소상공인24", url: "https://www.sbiz24.kr" }] },
+  { no: "24", isNew: true, name: "청년창업 안심보험료 지원", field: "소상공인 재기지원", budget: "300억 원", scale: "약 4.8만 명", target: "창업 5년 미만 청년 소상공인", when: "7월", cats: ["소상공인"], types: ["insurance"],
+    desc: "정책보험 가입 시 보험료 지원 — 창업 1~2년차 80%, 3~5년차 60%. 휴업 시 최대 3개월간 하루 최대 10만 원, 폐업 시 최대 2천만 원 일시금.",
+    apply: [{ name: "소상공인24", url: "https://www.sbiz24.kr" }] },
+  { no: "25", name: "희망리턴패키지", field: "소상공인 재기지원", budget: "3,153억 원", scale: "10만 건 내외", target: "경영위기·폐업(예정) 소상공인", when: "1월~2월 중 (재기사업화 평가 3~4월)", cats: ["폐업(예정) 소상공인"], types: ["grant", "consult"],
+    desc: "① 원스톱 폐업지원: 사업정리 컨설팅, 점포철거비(3.3㎡당 20만 원·최대 600만 원), 법률자문, 채무조정. ② 특화취업지원: 취업교육, 전직장려수당(최대 100만 원), 국민취업연계수당(월 20만 원×6개월). ③ 재기사업화지원: 경영진단, 사업화교육, 사업화자금(국비 최대 2천만 원), 전담 PM.",
+    apply: [{ name: "소상공인24", url: "https://www.sbiz24.kr" }] }
+];
+
+const n27 = { cat: "all", type: "all", q: "" };
+function n27TypeTags(types) {
+  return (types || []).map(function (k) { var x = N27_TYPES[k]; return x ? '<span class="c27-tag ' + x.cls + '">' + esc(x.label) + '</span>' : ""; }).join("");
+}
+function n27ApplyLinks(apply) {
+  return (apply || []).map(function (a) { return '<a href="' + esc(a.url) + '" target="_blank" rel="noopener">' + esc(a.name) + ' ↗</a>'; }).join("");
+}
+function n27QOK(it) {
+  if (!n27.q) return true;
+  var hay = (it.name + " " + it.field + " " + it.desc + " " + it.target + " " + it.when + " " + it.no).toLowerCase();
+  return hay.indexOf(n27.q.toLowerCase()) >= 0;
+}
+function n27Match(it) {
+  if (n27.cat !== "all" && (it.cats || []).indexOf(n27.cat) < 0) return false;
+  if (n27.type !== "all" && (it.types || []).indexOf(n27.type) < 0) return false;
+  return n27QOK(it);
+}
+function n27CardHTML(it) {
+  return '<li class="c27-card c27-n-card" id="c27-n-' + esc(it.no) + '">' +
+    '<div class="c27-n-meta"><span class="c27-n-no">' + esc(it.no) + '</span>' +
+      (it.isNew ? '<span class="c27-tag t-new">신규</span>' : '') +
+      '<span class="c27-pill prenotice">' + esc(it.field) + '</span>' +
+      n27TypeTags(it.types) + '</div>' +
+    '<h3 class="c27-title">' + esc(it.name) + '</h3>' +
+    '<div class="c27-n-facts">' +
+      '<div class="c27-n-fact"><small>예산</small><b>' + esc(it.budget) + '</b></div>' +
+      '<div class="c27-n-fact"><small>규모</small><b>' + esc(it.scale) + '</b></div>' +
+      '<div class="c27-n-fact"><small>대상</small><b>' + esc(it.target) + '</b></div>' +
+      '<div class="c27-n-fact"><small>개별 공고</small><b>' + esc(it.when) + '</b></div>' +
+    '</div>' +
+    '<p class="c27-row">' + esc(it.desc) + '</p>' +
+    '<div class="c27-src"><span class="base">중기부 공고 제2026-702호 · 2026-12-29</span>' + n27ApplyLinks(it.apply) + '</div>' +
+    '</li>';
+}
+function renderC27NChips() {
+  var catBox = document.getElementById("c27Ncat");
+  var typeBox = document.getElementById("c27Ntype");
+  if (!catBox || !typeBox) return;
+  catBox.innerHTML = N27_CATS.map(function (c) {
+    var n = N27.filter(function (it) { return (c.key === "all" || it.cats.indexOf(c.key) >= 0) && (n27.type === "all" || it.types.indexOf(n27.type) >= 0) && n27QOK(it); }).length;
+    return '<button type="button" class="c27-fchip" data-n27-cat="' + esc(c.key) + '" aria-pressed="' + (n27.cat === c.key) + '">' + esc(c.label) + '<span class="n">' + n + '</span></button>';
+  }).join("");
+  var typeList = [{ key: "all", label: "전체" }].concat(Object.keys(N27_TYPES).filter(function (k) { return N27.some(function (it) { return it.types.indexOf(k) >= 0; }); }).map(function (k) { return { key: k, label: N27_TYPES[k].label }; }));
+  typeBox.innerHTML = typeList.map(function (t) {
+    var n = N27.filter(function (it) { return (n27.cat === "all" || it.cats.indexOf(n27.cat) >= 0) && (t.key === "all" || it.types.indexOf(t.key) >= 0) && n27QOK(it); }).length;
+    return '<button type="button" class="c27-fchip" data-n27-type="' + esc(t.key) + '" aria-pressed="' + (n27.type === t.key) + '">' + esc(t.label) + '<span class="n">' + n + '</span></button>';
+  }).join("");
+}
+function renderC27NList() {
+  var list = document.getElementById("c27NList");
+  if (!list) return;
+  var out = N27.filter(n27Match);
+  var cnt = document.getElementById("c27NCount");
+  if (cnt) cnt.textContent = "표시 " + out.length + " / 25개 사업" + (n27.cat !== "all" ? " · 자격: " + n27.cat : "") + (n27.type !== "all" ? " · 유형: " + N27_TYPES[n27.type].label : "") + (n27.q ? " · 검색: " + n27.q : "");
+  list.innerHTML = out.length ? out.map(n27CardHTML).join("") : '<li class="c27-n-empty">조건에 맞는 사업이 없어요. 필터를 바꿔 보세요.</li>';
+}
+function renderC27Notice() {
+  var st = document.getElementById("c27NStats");
+  if (!st) return;
+  st.innerHTML = N27_STATS.map(function (x) { return '<div class="c27-n-stat"><b>' + esc(x.b) + '</b><span>' + esc(x.s) + '</span></div>'; }).join("");
+  document.getElementById("c27NNew").innerHTML = N27_NEW.map(function (x) {
+    return '<div class="c27-n-new' + (x.kind === "up" ? " up" : "") + '"><span class="nb">' + (x.kind === "up" ? "확대·개편" : "신설") + '</span><b>' + esc(x.name) + '</b><span>' + esc(x.desc) + '</span></div>';
+  }).join("");
+  document.getElementById("c27NTimeline").innerHTML = N27_TIMELINE.map(function (x) {
+    return '<li' + (x.first ? ' class="first"' : '') + '><span class="when">' + esc(x.when) + '</span><span class="what">' + x.what + '</span></li>';
+  }).join("");
+  document.getElementById("c27NFunds").innerHTML = N27_FUNDS.map(function (x) {
+    return '<div class="c27-n-fund"><div class="fh"><b>' + esc(x.name) + '</b>' + n27TypeTags(x.types) + '</div><div class="amt">' + esc(x.amt) + '</div><p>' + esc(x.desc) + '</p></div>';
+  }).join("") + '<div class="c27-warn" style="grid-column:1/-1;"><b>정책자금 공통</b> ' + esc(N27_FUND_NOTE) + '</div>';
+  renderC27NChips();
+  renderC27NList();
+}
 
 const c27 = { filter: "all", judge: {}, wp: "smartfarm" };
 
@@ -2860,9 +3242,10 @@ function renderC27Calendar() {
   const trio = document.getElementById("c27Trio");
   if (!trio) return;
   trio.innerHTML =
-    '<div class="c27-trio-card"><b>5조 2,506억</b><span>중진공 2027 중소기업 정책자금 (공고 완료)</span></div>' +
-    '<div class="c27-trio-card"><b>4조 5,500억</b><span>소상공인 정책자금 · 공고 전 예상</span></div>' +
-    '<div class="c27-trio-card"><b>4조 6,943억</b><span>2027 창업지원사업 통합공고 (+35.5%)</span></div>';
+    '<div class="c27-trio-card"><b>8조 5,871억</b><span>2027 전 부처 소상공인 지원예산 (+27.1%)</span></div>' +
+    '<div class="c27-trio-card"><b>4조 8,175억</b><span>중기부 소관 (융자 2조 5,700억 + 경상 2조 2,475억)</span></div>' +
+    '<div class="c27-trio-card"><b>4조 5,500억</b><span>소상공인 정책자금 융자 (+35.3% · 6개 자금 + 이차보전)</span></div>' +
+    '<div class="c27-trio-card"><b>25개 사업</b><span>7개 분야 경상사업 1조 311억 원 (2026-12-29 통합공고)</span></div>';
   const counts = { all: C27_CAL_IDS.length };
   C27_CAL_IDS.forEach(function (id) { const g = c27FilterGroup(P27[id]); counts[g] = (counts[g] || 0) + 1; });
   document.getElementById("c27Filters").innerHTML = C27_FILTERS.map(function (f) {
@@ -2912,7 +3295,7 @@ function c27Judge(a) {
     if (sales === "gt50") {
       out.push({ pid: "p27-sbiz-loan", badge: "check", label: "확인 필요", why: "연 매출 50억 원 이상은 소상공인 요건에 맞지 않을 수 있습니다.", next: "소상공인 해당 여부(업종별 상시근로자 수 등)를 공고문에서 확인하세요." });
     } else {
-      out.push({ pid: "p27-sbiz-loan", badge: "yes", label: "검토 가능", why: (entity === "corp" ? "법인도 소상공인 요건을 충족하면 검토 가능 — " : "") + "2027 소상공인 정책자금 4조 5,500억 원(+1조 1,880억 원).", next: "2026-12-29~30 공고 예상(공고 전) — 실제 공고일·자격·한도는 소상공인24에서 확인." });
+      out.push({ pid: "p27-sbiz-loan", badge: "yes", label: "검토 가능", why: (entity === "corp" ? "법인도 소상공인 요건을 충족하면 검토 가능 — " : "") + "2027 소상공인 정책자금 4조 5,500억 원(+1조 1,880억 원).", next: "2026-12-29 공고 완료 — 자금별 자격·한도는 소상공인24·소상공인정책자금 누리집에서 확인." });
     }
   }
 
@@ -2933,7 +3316,7 @@ function c27Judge(a) {
   if (isBiz) {
     const youthNote = (youth === "yes") ? " 청년이면 청년창업안심보험(300억 원)·청년창업사관학교(3월 예정)도 확인하세요." : "";
     const oneNote = (entity === "sole" && (age !== "none")) ? " 1인 소상공인이면 건강돌봄비 우선 대상(정부 발표 기준)입니다." : "";
-    out.push({ pid: "p27-sbiz-new", badge: "yes", label: "검토 가능", why: "2027년 소상공인 신설·확대 사업 — 건강돌봄비(1,330억, 최대 10만 원)·이차보전(200억, 최대 1억·2%p)·지역신보 재보증(3,429억)·사업주 산재보험료 지원(약 70%)·청년창업안심보험(300억). 모두 공고 전입니다." + oneNote + youthNote, next: "모두 공고 전 — 소상공인24·기업마당 공고 알림을 확인하세요." });
+    out.push({ pid: "p27-sbiz-new", badge: "yes", label: "검토 가능", why: "2027년 소상공인 통합공고 신설·확대 사업 — 사회보험료(고용 199억·산재 42억, 12-30 개별 공고)·건강돌봄(1,330억, 7월)·청년창업안심보험(300억, 7월)·상생배달앱(1,240억, 1월)·이차보전(2조, 최대 1억·3년 2%p)·디지털 저변확대(113억, 2월)." + oneNote + youthNote, next: "통합공고 2026-12-29 발표 — 개별 공고는 12-30 소상공인 사회보험료 지원사업부터 순차. 소상공인24·기업마당 공고 알림을 확인하세요." });
   }
 
   /* 5. 경영안정 바우처 25만 원 */
@@ -3029,13 +3412,14 @@ function renderC27Workplace() {
     }).join("");
 }
 function renderC27() {
+  renderC27Notice();
   renderC27Calendar();
   renderC27Questions();
   renderC27Judge();
   renderC27Workplace();
 }
 function c27ScrollTo(key) {
-  const map = { cal: "c27-cal", judge: "c27-judge", mine: "c27-mine" };
+  const map = { notice: "c27-notice", cal: "c27-cal", judge: "c27-judge", mine: "c27-mine" };
   const el = document.getElementById(map[key] || key);
   if (!el) return;
   const top = el.getBoundingClientRect().top + window.scrollY - 12;
@@ -3094,6 +3478,11 @@ document.getElementById("c27JudgeBtn").addEventListener("click", () => {
   const el = document.getElementById("c27JudgeResult");
   if (el) { const top = el.getBoundingClientRect().top + window.scrollY - 12; window.scrollTo({ top: Math.max(0, top), behavior: "smooth" }); }
 });
+document.getElementById("c27NSearch").addEventListener("input", (e) => {
+  n27.q = e.target.value.trim();
+  renderC27NChips();
+  renderC27NList();
+});
 document.getElementById("c27JudgeReset").addEventListener("click", () => {
   c27.judge = {};
   renderC27Questions();
@@ -3123,6 +3512,10 @@ document.body.addEventListener("click", e => {
   if (cjump) { e.preventDefault(); c27ScrollTo(cjump.dataset.c27Jump); return; }
   const cfilter = e.target.closest("[data-c27-filter]");
   if (cfilter) { c27.filter = cfilter.dataset.c27Filter; renderC27Calendar(); return; }
+  const ncat = e.target.closest("[data-n27-cat]");
+  if (ncat) { n27.cat = ncat.dataset.n27Cat; renderC27NChips(); renderC27NList(); return; }
+  const nty = e.target.closest("[data-n27-type]");
+  if (nty) { n27.type = nty.dataset.n27Type; renderC27NChips(); renderC27NList(); return; }
   const copt = e.target.closest("[data-c27-q]");
   if (copt) {
     const qid = copt.dataset.c27Q, val = copt.dataset.c27V;
