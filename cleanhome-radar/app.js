@@ -3,7 +3,7 @@
   'use strict';
   var DATA = window.CH_DATA;
   var ENG = window.CHA_ENGINE;
-  var BASE_DATE = '2026-12-26';
+  var BASE_DATE = '2026-12-30';
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
@@ -11,7 +11,7 @@
   function gateApi() { return window.CleanGate || null; }
   function gateUnlocked() { var g = gateApi(); return !!(g && g.isUnlocked && g.isUnlocked()); }
   function openGate() { var g = gateApi(); if (g && g.open) g.open(); }
-  var FREE_IDS = ['2398623', '2406545'];   /* 기일 임박순 상위 2건 — 무료 맛보기 */
+  var FREE_IDS = ['2448946', '2509408'];   /* 기일 임박순 상위 2건 — 무료 맛보기 */
   function isFreePreview(x) { return FREE_IDS.indexOf(String(x.id)) >= 0; }
   function itemLocked(x) { return !gateUnlocked() && !isFreePreview(x); }
 
