@@ -1,0 +1,21 @@
+{
+  "id": "/trustroom-os/",
+  "name": "트러스트-룸 OS — TrustRoom OS",
+  "short_name": "트러스트-룸 OS",
+  "description": "매물 광고판을 없앤 부동산 거래 운영체제. 공인중개사가 10분 만에 이해하는 박쌤 3D 설명영상 4편 + 인터랙티브 시제품.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "/trustroom-os/",
+  "scope": "/trustroom-os/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui", "browser"],
+  "orientation": "any",
+  "theme_color": "#0b1220",
+  "background_color": "#0b1220",
+  "categories": ["business", "education", "productivity"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

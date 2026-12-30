@@ -1,0 +1,2209 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="트러스트-룸 OS (TrustRoom OS) — 매물 광고판을 없앤 부동산 거래 운영체제. 박쌤 3D 설명영상 4편과 인터랙티브 시제품.">
+<title>트러스트-룸 OS — TrustRoom OS · 인터랙티브 시제품</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b1220">
+<meta name="application-name" content="트러스트-룸 OS">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="트러스트-룸 OS">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<style>
+/* ============ Base ============ */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+html,body{margin:0;padding:0;overflow-x:clip}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  background:
+    radial-gradient(1100px 560px at 12% -8%, rgba(16,185,129,.16), transparent 62%),
+    radial-gradient(900px 480px at 100% 0%, rgba(229,185,107,.11), transparent 58%),
+    radial-gradient(800px 600px at 50% 120%, rgba(16,185,129,.08), transparent 60%),
+    #0b1220;
+  color:#e9eef8;
+  line-height:1.6;
+  font-size:15.5px;
+  letter-spacing:-0.01em;
+  min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+}
+[hidden]{display:none !important}
+h1,h2,h3,h4,p,ul,ol,dl,dd,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:none}
+svg{display:block}
+.num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+.wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 22px}
+.skip{position:absolute;left:12px;top:-64px;background:#10b981;color:#052e22;padding:8px 14px;border-radius:8px;z-index:200;transition:top .15s}
+.skip:focus{top:12px}
+:focus-visible{outline:2px solid #e5b96b;outline-offset:2px;border-radius:6px}
+
+/* ============ Topbar ============ */
+.topbar{
+  border-bottom:1px solid rgba(148,163,184,.12);
+  background:linear-gradient(180deg, rgba(11,18,32,.9), rgba(11,18,32,.55));
+}
+.topbar-in{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand-mark{width:40px;height:40px;flex:none}
+.brand-text b{display:block;font-size:17px;letter-spacing:.01em;font-weight:800;line-height:1.25}
+.brand-text span{display:block;font-size:11.5px;color:#93a4c3;letter-spacing:.08em;text-transform:uppercase}
+.top-chip{
+  display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:700;
+  border:1px solid rgba(229,185,107,.32);color:#e5b96b;background:rgba(229,185,107,.08);
+  padding:6px 11px;border-radius:999px;white-space:nowrap;
+}
+.top-chip i{width:6px;height:6px;border-radius:50%;background:#e5b96b;display:inline-block;font-style:normal}
+
+/* ============ Tabs ============ */
+.tabbar{
+  position:sticky;top:0;z-index:60;
+  background:rgba(11,18,32,.86);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(148,163,184,.14);
+}
+.tabs{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;
+  padding:10px 0;
+}
+.tab{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  padding:11px 10px;border-radius:12px;border:1px solid transparent;
+  color:#93a4c3;font-weight:700;font-size:14px;line-height:1.3;text-align:center;
+  transition:color .18s,background .18s,border-color .18s;
+  white-space:normal;
+}
+.tab .tab-n{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:7px;background:rgba(148,163,184,.14);font-size:12px;flex:none;transition:inherit}
+.tab:hover{color:#e9eef8;background:rgba(148,163,184,.07)}
+.tab[aria-selected="true"]{
+  color:#fff;background:linear-gradient(180deg, rgba(16,185,129,.22), rgba(16,185,129,.08));
+  border-color:rgba(16,185,129,.55);
+  box-shadow:0 0 0 1px rgba(16,185,129,.15) inset, 0 8px 24px -12px rgba(16,185,129,.6);
+}
+.tab[aria-selected="true"] .tab-n{background:#e5b96b;color:#22190a}
+
+/* ============ Panels & sections ============ */
+main{padding-bottom:10px}
+.panel{padding:34px 0 8px}
+.panel > .wrap > section + section{margin-top:46px}
+.eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#e5b96b;font-weight:800;margin-bottom:10px}
+h2.sec-title{font-size:clamp(22px,2.6vw,30px);font-weight:800;letter-spacing:-.02em;line-height:1.3}
+.sec-sub{color:#93a4c3;margin-top:8px;font-size:14.5px;max-width:760px}
+.sec-head{margin-bottom:20px}
+.gold{color:#e5b96b}
+.em{color:#10b981}
+.muted{color:#93a4c3}
+.small{font-size:13px}
+
+/* ============ Hero ============ */
+.hero{
+  position:relative;
+  display:grid;grid-template-columns:1.25fr .95fr;gap:34px;align-items:center;
+  padding:20px 0 34px;
+}
+.hero-copy .eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(229,185,107,.3);background:rgba(229,185,107,.07);padding:5px 11px;border-radius:999px;letter-spacing:.16em}
+.hero h1{
+  font-size:clamp(30px,4.6vw,54px);line-height:1.16;font-weight:900;letter-spacing:-.035em;margin:16px 0 0;
+}
+.hero h1 .grad{
+  background:linear-gradient(92deg,#10b981 0%,#7fe7c4 38%,#e5b96b 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero p.lead{color:#a9b7d2;font-size:clamp(15px,1.35vw,17.5px);margin-top:16px;max-width:610px}
+.zero-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.zero-chip{
+  display:inline-flex;align-items:baseline;gap:6px;padding:8px 13px;border-radius:12px;
+  border:1px solid rgba(148,163,184,.2);background:rgba(17,29,51,.75);font-weight:800;font-size:13.5px;
+}
+.zero-chip b{font-size:19px;color:#10b981;font-weight:900;letter-spacing:-.02em}
+.zero-chip.gold b{color:#e5b96b}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.hero-visual{position:relative;display:flex;align-items:center;justify-content:center;min-height:300px}
+.hero-visual .halo{
+  position:absolute;width:min(420px,88%);aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%, rgba(16,185,129,.30), transparent 62%),radial-gradient(circle at 70% 70%, rgba(229,185,107,.22), transparent 62%);
+  filter:blur(8px);pointer-events:none;
+}
+.hero-stack{position:relative;width:100%;max-width:420px;perspective:1100px}
+.hero-stack .passport{transform:rotateY(-16deg) rotateX(7deg);position:relative;z-index:2}
+.hero-stack .mini-badge{
+  position:absolute;right:-10px;bottom:-72px;width:56%;z-index:3;
+  transform:rotateY(-12deg) rotateX(4deg) translateZ(30px);
+}
+
+/* ============ Buttons ============ */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:12px 18px;border-radius:12px;font-weight:800;font-size:14.5px;line-height:1.25;
+  background:linear-gradient(180deg,#22d39a,#10b981);color:#04261c;
+  border:1px solid rgba(16,185,129,.8);
+  box-shadow:0 12px 26px -14px rgba(16,185,129,.9);
+  transition:transform .12s,filter .12s,opacity .12s;
+  text-align:center;
+}
+.btn:hover{filter:brightness(1.07)}
+.btn:active{transform:translateY(1px)}
+.btn[disabled]{opacity:.42;cursor:not-allowed;filter:grayscale(.35);box-shadow:none}
+.btn-gold{background:linear-gradient(180deg,#f3d392,#e5b96b);color:#2a1d05;border-color:rgba(229,185,107,.8);box-shadow:0 12px 26px -14px rgba(229,185,107,.8)}
+.btn-ghost{background:rgba(148,163,184,.07);color:#e9eef8;border:1px solid rgba(148,163,184,.28);box-shadow:none}
+.btn-ghost:hover{background:rgba(148,163,184,.14)}
+.btn-sm{padding:7px 12px;font-size:12.5px;border-radius:9px}
+.btn-block{width:100%}
+
+/* ============ Cards ============ */
+.card{
+  background:linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,0) 42%), #111d33;
+  border:1px solid rgba(148,163,184,.16);
+  border-radius:18px;padding:22px;
+  box-shadow:0 20px 40px -30px rgba(0,0,0,.8);
+  min-width:0;
+}
+.card-gold{border-color:rgba(229,185,107,.28)}
+.card-em{border-color:rgba(16,185,129,.3)}
+.card h3{font-size:17px;font-weight:800;letter-spacing:-.015em}
+.card .sub{color:#93a4c3;font-size:13px;margin-top:3px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:700;border:1px solid rgba(148,163,184,.24);background:rgba(148,163,184,.08);color:#c6d2e6;white-space:nowrap}
+.chip-em{color:#5eead4;border-color:rgba(16,185,129,.4);background:rgba(16,185,129,.1)}
+.chip-gold{color:#f1cf95;border-color:rgba(229,185,107,.4);background:rgba(229,185,107,.1)}
+.chip-red{color:#fca5a5;border-color:rgba(248,113,113,.4);background:rgba(248,113,113,.1)}
+
+/* ============ Video theatre ============ */
+.theatre{
+  position:relative;border-radius:22px;padding:26px;
+  background:
+    radial-gradient(600px 240px at 0% 0%, rgba(229,185,107,.14), transparent 60%),
+    radial-gradient(600px 260px at 100% 100%, rgba(16,185,129,.14), transparent 60%),
+    #0e182b;
+  border:1px solid rgba(229,185,107,.28);
+  overflow:hidden;
+}
+.theatre::before{
+  content:"";position:absolute;inset:0 0 auto 0;height:1px;
+  background:linear-gradient(90deg, transparent, rgba(229,185,107,.7), transparent);
+}
+.theatre-head{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;flex-wrap:wrap;margin-bottom:18px}
+.theatre-head h2{font-size:clamp(20px,2.3vw,27px);font-weight:900;letter-spacing:-.025em;line-height:1.3}
+.theatre-head .sub{color:#a9b7d2;font-size:13.5px;margin-top:6px;max-width:640px}
+.theatre-tag{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;font-size:12px;font-weight:800;color:#052e22;background:linear-gradient(90deg,#10b981,#e5b96b);white-space:nowrap}
+.vid-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.vid-card{
+  display:flex;flex-direction:column;border-radius:16px;overflow:hidden;
+  background:#0b1526;border:1px solid rgba(148,163,184,.18);
+  transition:transform .18s,border-color .18s,box-shadow .18s;
+}
+.vid-card:hover{transform:translateY(-3px);border-color:rgba(229,185,107,.45);box-shadow:0 18px 34px -22px rgba(0,0,0,.9)}
+.vid-thumb{
+  position:relative;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;
+  background:
+    radial-gradient(240px 120px at 20% 20%, rgba(16,185,129,.35), transparent 70%),
+    radial-gradient(240px 120px at 85% 85%, rgba(229,185,107,.3), transparent 70%),
+    linear-gradient(160deg,#0d2036,#0a1425);
+  border-bottom:1px solid rgba(148,163,184,.14);
+}
+.vid-thumb svg{width:52px;height:52px;filter:drop-shadow(0 6px 14px rgba(229,185,107,.3))}
+.vid-ep{position:absolute;left:10px;top:10px;font-size:11.5px;font-weight:900;padding:3px 9px;border-radius:8px;background:rgba(229,185,107,.95);color:#22190a}
+.vid-runtime{position:absolute;right:10px;top:10px;font-size:11.5px;font-weight:800;padding:3px 8px;border-radius:8px;background:rgba(5,12,24,.78);color:#e9eef8;border:1px solid rgba(148,163,184,.25)}
+.vid-now{position:absolute;left:10px;bottom:10px;font-size:10.5px;font-weight:700;padding:3px 8px;border-radius:8px;background:rgba(5,12,24,.72);color:#f1cf95;border:1px solid rgba(229,185,107,.3)}
+.vid-body{display:flex;flex-direction:column;gap:9px;padding:14px;flex:1}
+.vid-body h3{font-size:14.5px;line-height:1.4;font-weight:800;letter-spacing:-.015em;min-height:2.8em}
+.vid-points{display:flex;flex-direction:column;gap:5px;flex:1}
+.vid-points li{position:relative;padding-left:13px;font-size:12.3px;color:#a9b7d2;line-height:1.45}
+.vid-points li::before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:50%;background:#10b981}
+.vid-card .btn{margin-top:4px}
+.vid-note{margin-top:14px;font-size:12px;color:#7e8fae;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+
+/* ============ Pain/Solve ============ */
+.ps-card{display:flex;flex-direction:column;gap:14px}
+.ps-head{display:flex;align-items:center;gap:11px}
+.ps-icon{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:none;font-size:19px;background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.3)}
+.ps-card.pain .ps-icon{background:rgba(248,113,113,.1);border-color:rgba(248,113,113,.3)}
+.ps-list{display:flex;flex-direction:column;gap:7px}
+.ps-list li{position:relative;padding-left:24px;font-size:13.6px;color:#c3cfe4;line-height:1.5}
+.ps-list.pain li::before{content:"✕";position:absolute;left:0;top:0;font-size:11.5px;font-weight:900;color:#f87171;width:17px;height:17px;border-radius:50%;background:rgba(248,113,113,.12);display:flex;align-items:center;justify-content:center;margin-top:2px}
+.ps-list.gain li::before{content:"✓";position:absolute;left:0;top:0;font-size:11px;font-weight:900;color:#10b981;width:17px;height:17px;border-radius:50%;background:rgba(16,185,129,.14);display:flex;align-items:center;justify-content:center;margin-top:2px}
+.ps-divider{height:1px;background:linear-gradient(90deg,transparent,rgba(148,163,184,.25),transparent)}
+.ps-label{font-size:11px;font-weight:800;letter-spacing:.14em;color:#7e8fae;text-transform:uppercase;margin-bottom:6px}
+
+/* ============ Pipeline ============ */
+.pipe{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;counter-reset:step}
+.pipe-step{
+  position:relative;border-radius:16px;padding:18px 15px 16px;
+  background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,0)), #101c31;
+  border:1px solid rgba(148,163,184,.16);
+  display:flex;flex-direction:column;gap:8px;min-width:0;
+}
+.pipe-step::after{
+  content:"";position:absolute;right:-9px;top:34px;width:14px;height:14px;
+  border-top:2px solid rgba(229,185,107,.55);border-right:2px solid rgba(229,185,107,.55);
+  transform:rotate(45deg);z-index:2;
+}
+.pipe-step:last-child::after{display:none}
+.pipe-no{font-size:11.5px;font-weight:900;letter-spacing:.12em;color:#e5b96b}
+.pipe-step h3{font-size:14.5px;font-weight:800;letter-spacing:-.015em;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.pipe-step p{font-size:12.5px;color:#a9b7d2;line-height:1.5}
+.pipe-step .pipe-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:auto;padding-top:6px}
+.pipe-step .pipe-tags .chip{white-space:normal;text-align:left;font-size:10.8px;line-height:1.35}
+.pipe-step.is-key{border-color:rgba(16,185,129,.42);background:linear-gradient(180deg, rgba(16,185,129,.12), rgba(16,185,129,.02)), #101c31}
+.pipe-step.is-last{border-color:rgba(229,185,107,.4);background:linear-gradient(180deg, rgba(229,185,107,.1), rgba(229,185,107,.01)), #101c31}
+
+/* ============ 3D Passport & Badge ============ */
+.preview-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:26px;align-items:center}
+.preview-label{display:flex;align-items:center;gap:8px;margin-bottom:14px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:#e5b96b}
+.stage{perspective:1200px;display:flex;justify-content:center;padding:10px 0 26px}
+.tilt-wrap{width:100%;max-width:430px}
+.passport{
+  position:relative;width:100%;aspect-ratio:1.586/1;border-radius:20px;overflow:hidden;
+  background:
+    radial-gradient(300px 160px at 85% 0%, rgba(229,185,107,.28), transparent 65%),
+    radial-gradient(280px 200px at 0% 100%, rgba(16,185,129,.26), transparent 65%),
+    linear-gradient(140deg,#12263c 0%, #0b1a2c 52%, #14233a 100%);
+  border:1px solid rgba(229,185,107,.5);
+  box-shadow:0 34px 60px -26px rgba(0,0,0,.85), 0 0 0 1px rgba(255,255,255,.04) inset;
+  transform-style:preserve-3d;
+  transform:rotateX(8deg) rotateY(-14deg);
+  transition:transform .18s ease-out, box-shadow .25s;
+}
+.passport::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(115deg, rgba(255,255,255,0) 30%, rgba(255,255,255,.14) 45%, rgba(255,255,255,0) 60%);
+  transform:translateX(-40%);
+  animation:sheen 5.5s ease-in-out infinite;
+}
+@keyframes sheen{0%,55%{transform:translateX(-70%)}85%,100%{transform:translateX(110%)}}
+.pp-in{position:absolute;inset:0;padding:16px 18px;display:flex;flex-direction:column;justify-content:space-between;transform:translateZ(24px)}
+.pp-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.pp-brand{font-size:9.5px;letter-spacing:.2em;font-weight:800;color:#e5b96b;text-transform:uppercase;line-height:1.35}
+.pp-brand span{display:block;color:#9fb0cd;letter-spacing:.08em;font-weight:600;font-size:8.5px}
+.pp-emblem{width:30px;height:30px;flex:none}
+.pp-mid{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.pp-addr{font-size:clamp(14px,2.1vw,18px);font-weight:900;letter-spacing:-.02em;line-height:1.25}
+.pp-addr small{display:block;font-size:10.5px;font-weight:600;color:#9fb0cd;letter-spacing:0;margin-top:3px}
+.pp-area{text-align:right;flex:none}
+.pp-area b{display:block;font-size:clamp(15px,2.2vw,19px);font-weight:900;color:#e5b96b}
+.pp-area small{font-size:9px;color:#9fb0cd;letter-spacing:.06em}
+.pp-bot{display:flex;justify-content:space-between;align-items:flex-end;gap:8px}
+.pp-id{font-size:10.5px;letter-spacing:.06em;color:#c6d2e6;font-variant-numeric:tabular-nums;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pp-checks{display:flex;gap:4px;margin-top:6px;flex-wrap:wrap}
+.pp-dot{font-size:8.5px;font-weight:800;padding:2px 5px;border-radius:5px;background:rgba(16,185,129,.18);color:#7fe7c4;border:1px solid rgba(16,185,129,.4)}
+.pp-seal{position:absolute;right:14px;bottom:52px;width:64px;height:64px;opacity:.95;transform:rotate(-12deg);pointer-events:none}
+.mini-badge{
+  border-radius:16px;padding:13px 15px;
+  background:linear-gradient(150deg, rgba(16,185,129,.22), rgba(9,22,38,.92) 62%), #0c1a2d;
+  border:1px solid rgba(16,185,129,.55);
+  box-shadow:0 26px 44px -22px rgba(0,0,0,.9);
+  backdrop-filter:blur(6px);
+}
+.mb-top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:#7fe7c4}
+.mb-id{font-size:12px;font-weight:800;letter-spacing:.06em;margin-top:4px;color:#e9eef8;font-variant-numeric:tabular-nums}
+.mb-rows{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;margin-top:8px}
+.mb-rows div{font-size:10.5px;color:#a9b7d2}
+.mb-rows b{display:block;font-size:11.5px;color:#e9eef8;font-weight:800}
+.mb-zero{margin-top:9px;display:inline-flex;gap:6px;align-items:center;font-size:10.5px;font-weight:800;color:#5eead4;border-top:1px dashed rgba(16,185,129,.35);padding-top:7px;width:100%}
+
+/* ============ Negotiate (tab 2) ============ */
+.slider-card{display:flex;flex-direction:column;gap:16px}
+.slider-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.party{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:15px}
+.party .dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+.party.seller .dot{background:#e5b96b;box-shadow:0 0 0 4px rgba(229,185,107,.18)}
+.party.buyer .dot{background:#10b981;box-shadow:0 0 0 4px rgba(16,185,129,.18)}
+.field-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.field-head label{font-size:12.5px;font-weight:700;color:#a9b7d2}
+.field-val{font-size:clamp(17px,2vw,21px);font-weight:900;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.seller .field-val{color:#f1cf95}
+.buyer .field-val{color:#5eead4}
+.range{-webkit-appearance:none;appearance:none;width:100%;height:30px;background:transparent;margin:0;cursor:pointer}
+.range::-webkit-slider-runnable-track{height:6px;border-radius:99px;background:rgba(148,163,184,.22)}
+.range::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:24px;height:24px;margin-top:-9px;border-radius:50%;background:#e9eef8;border:4px solid #e5b96b;box-shadow:0 4px 12px rgba(0,0,0,.5)}
+.buyer .range::-webkit-slider-thumb{border-color:#10b981}
+.range::-moz-range-track{height:6px;border-radius:99px;background:rgba(148,163,184,.22)}
+.range::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#e9eef8;border:4px solid #e5b96b}
+.buyer .range::-moz-range-thumb{border-color:#10b981}
+.range-ends{display:flex;justify-content:space-between;font-size:11px;color:#7e8fae;font-variant-numeric:tabular-nums;margin-top:-6px}
+.range-hint{font-size:12px;color:#7e8fae;margin-top:2px}
+
+.zone-card{border-radius:16px;padding:18px 20px;border:1px solid rgba(148,163,184,.18);background:#0e192c;display:flex;flex-direction:column;gap:14px}
+.zone-bar{position:relative;height:18px;border-radius:99px;background:rgba(148,163,184,.12);overflow:hidden}
+.zone-s,.zone-b{position:absolute;top:0;bottom:0;transition:left .12s,width .12s}
+.zone-s{background:rgba(229,185,107,.32);border-left:2px solid #e5b96b}
+.zone-b{background:rgba(16,185,129,.32);border-right:2px solid #10b981}
+.zone-ov{position:absolute;top:0;bottom:0;background:linear-gradient(90deg, rgba(229,185,107,.65), rgba(16,185,129,.75));opacity:0;transition:opacity .18s,left .12s,width .12s}
+.zone-bar.is-open .zone-ov{opacity:1;box-shadow:0 0 18px rgba(16,185,129,.8)}
+.zone-legend{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:#93a4c3;flex-wrap:wrap}
+.zone-legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px}
+
+.judge{
+  display:flex;gap:16px;align-items:center;flex-wrap:wrap;justify-content:space-between;
+  border-radius:18px;padding:18px 20px;border:1px solid rgba(248,113,113,.32);
+  background:linear-gradient(180deg, rgba(248,113,113,.08), rgba(248,113,113,.01)), #101a2d;
+  transition:border-color .2s,background .2s;
+  margin-top:16px;
+}
+.judge.is-open{border-color:rgba(16,185,129,.5);background:linear-gradient(180deg, rgba(16,185,129,.12), rgba(16,185,129,.01)), #101a2d}
+.judge-main{display:flex;gap:14px;align-items:center;min-width:0;flex:1 1 320px}
+.judge-ico{width:50px;height:50px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;flex:none;background:rgba(248,113,113,.12);border:1px solid rgba(248,113,113,.35)}
+.judge.is-open .judge-ico{background:rgba(16,185,129,.14);border-color:rgba(16,185,129,.45)}
+.judge h3{font-size:18px;font-weight:900;letter-spacing:-.02em}
+.judge p{font-size:13px;color:#a9b7d2;margin-top:3px}
+.judge-side{display:flex;flex-direction:column;gap:8px;align-items:stretch;min-width:220px}
+.judge-signal{font-size:11.5px;color:#fca5a5;background:rgba(248,113,113,.08);border:1px dashed rgba(248,113,113,.35);border-radius:9px;padding:7px 10px;line-height:1.45}
+.judge.is-open .judge-signal{color:#9ff0d4;background:rgba(16,185,129,.08);border-color:rgba(16,185,129,.35)}
+.negs{display:grid;grid-template-columns:1fr 1.08fr;gap:16px;margin-top:16px;align-items:start}
+.log-card,.offers-card{display:flex;flex-direction:column;gap:12px;min-height:220px}
+.log-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.progress{height:5px;border-radius:99px;background:rgba(148,163,184,.15);overflow:hidden}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#e5b96b,#10b981);transition:width .3s}
+.round-log{display:flex;flex-direction:column;gap:10px;max-height:470px;overflow-y:auto;padding-right:4px;scrollbar-width:thin;scrollbar-color:rgba(148,163,184,.35) transparent}
+.empty{font-size:13px;color:#7e8fae;border:1px dashed rgba(148,163,184,.25);border-radius:12px;padding:18px;text-align:center;line-height:1.6}
+.round{border:1px solid rgba(148,163,184,.16);border-radius:13px;padding:11px 12px;background:rgba(9,17,31,.65);animation:rise .32s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.round-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.round-no{font-size:11px;font-weight:900;letter-spacing:.1em;color:#22190a;background:#e5b96b;border-radius:6px;padding:2px 7px}
+.round-topic{font-size:12.5px;font-weight:800;color:#e9eef8}
+.round-gap{margin-left:auto;font-size:11px;color:#93a4c3;font-variant-numeric:tabular-nums}
+.msg{display:flex;gap:8px;margin-top:6px;align-items:flex-start}
+.msg .who{flex:none;font-size:10.5px;font-weight:900;padding:3px 7px;border-radius:6px;white-space:nowrap;margin-top:1px}
+.msg-buyer .who{background:rgba(16,185,129,.16);color:#5eead4;border:1px solid rgba(16,185,129,.35)}
+.msg-seller .who{background:rgba(229,185,107,.14);color:#f1cf95;border:1px solid rgba(229,185,107,.35)}
+.msg p{font-size:12.8px;line-height:1.55;color:#c9d4e8;word-break:keep-all;overflow-wrap:anywhere}
+.deals{display:flex;flex-direction:column;gap:10px}
+.deal-card{
+  position:relative;border-radius:14px;padding:11px 14px;cursor:pointer;
+  border:1px solid rgba(148,163,184,.2);background:linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,0)), #0e192c;
+  transition:border-color .16s,box-shadow .16s,transform .16s;
+  animation:rise .35s ease both;
+}
+.deal-card:hover{border-color:rgba(229,185,107,.5);transform:translateY(-1px)}
+.deal-card.selected{border-color:#10b981;box-shadow:0 0 0 1px #10b981 inset, 0 16px 30px -20px rgba(16,185,129,.8);background:linear-gradient(180deg, rgba(16,185,129,.12), rgba(16,185,129,.01)), #0e192c}
+.deal-card.is-first{border-color:rgba(229,185,107,.45)}
+.deal-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.deal-type{font-size:15px;font-weight:900;letter-spacing:-.015em}
+.deal-badge{font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:99px;background:rgba(229,185,107,.16);color:#f1cf95;border:1px solid rgba(229,185,107,.4)}
+.deal-price{font-size:clamp(19px,2vw,23px);font-weight:900;letter-spacing:-.025em;color:#fff;margin-top:2px;font-variant-numeric:tabular-nums}
+.deal-note{font-size:11.5px;color:#93a4c3;margin-top:0;line-height:1.35}
+.deal-list{margin-top:7px;display:flex;flex-direction:column;gap:2px}
+.deal-list li{display:flex;justify-content:space-between;gap:12px;font-size:12px;line-height:1.4;border-bottom:1px dashed rgba(148,163,184,.12);padding-bottom:2px}
+.deal-list li span{color:#7e8fae;flex:none}
+.deal-list li b{font-weight:700;color:#dbe4f3;text-align:right;word-break:keep-all}
+.deal-fee{font-size:11.5px;color:#93a4c3;margin-top:5px}
+.deal-pick{margin-top:7px;font-size:12px;font-weight:800;color:#5eead4;display:flex;align-items:center;gap:6px}
+.deal-card.selected .deal-pick{color:#10b981}
+.selected-summary{margin-top:4px;border-radius:13px;padding:12px 14px;border:1px solid rgba(16,185,129,.4);background:rgba(16,185,129,.08);font-size:13px;line-height:1.55}
+.selected-summary b{color:#fff}
+.selected-summary .btn{margin-top:9px}
+
+/* ============ Supply / Demand (tab 3) ============ */
+.pp-row{
+  display:grid;grid-template-columns:38px minmax(0,1fr) auto;grid-template-areas:"code info switch" "code disc disc";
+  gap:6px 12px;align-items:center;padding:12px 0;border-bottom:1px solid rgba(148,163,184,.12);
+}
+.pp-row:last-of-type{border-bottom:none}
+.pp-code{grid-area:code;width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;background:rgba(229,185,107,.13);color:#f1cf95;border:1px solid rgba(229,185,107,.35);align-self:start}
+.pp-info{grid-area:info;min-width:0}
+.pp-info b{display:block;font-size:14.5px;font-weight:800}
+.pp-info small{display:block;font-size:12px;color:#93a4c3;line-height:1.4}
+.switch{grid-area:switch;position:relative;display:inline-block;width:46px;height:26px;flex:none;justify-self:end}
+.switch input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:2}
+.switch span{position:absolute;inset:0;border-radius:99px;background:#25324d;transition:.2s}
+.switch span::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#cbd5e1;transition:.2s}
+.switch input:checked + span{background:rgba(16,185,129,.85)}
+.switch input:checked + span::after{transform:translateX(20px);background:#04261c}
+.pp-disc{grid-area:disc;display:flex;align-items:center;gap:8px;font-size:12px;color:#93a4c3;justify-self:start}
+.pp-row select, .sim select{
+  background:#0c1728;border:1px solid rgba(148,163,184,.28);border-radius:9px;padding:6px 9px;font-size:12.5px;color:#e9eef8;max-width:100%;
+}
+.pp-row.is-off .pp-info b{color:#7e8fae;text-decoration:line-through}
+.pp-row.is-off .pp-code{opacity:.4}
+.pp-summary{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:14px;padding:14px 16px;border-radius:14px;background:rgba(9,17,31,.6);border:1px solid rgba(148,163,184,.16)}
+.pp-gauge{flex:1 1 160px;min-width:120px}
+.pp-gauge .bar{height:8px;border-radius:99px;background:rgba(148,163,184,.15);overflow:hidden}
+.pp-gauge .bar i{display:block;height:100%;background:linear-gradient(90deg,#e5b96b,#10b981);transition:width .25s}
+.pp-grade{font-size:15px;font-weight:900;letter-spacing:.02em}
+.pp-grade.gold{color:#e5b96b}.pp-grade.silver{color:#cbd5e1}.pp-grade.draft{color:#fca5a5}
+.pp-warn{margin-top:12px;font-size:12.5px;color:#fca5a5;border:1px dashed rgba(248,113,113,.4);border-radius:11px;padding:10px 12px;background:rgba(248,113,113,.06);line-height:1.5}
+
+.sim{display:flex;flex-direction:column;gap:14px}
+.sim-field{display:flex;flex-direction:column;gap:4px}
+.chips-row{display:flex;flex-wrap:wrap;gap:7px}
+.chip-check{position:relative}
+.chip-check input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:2}
+.chip-check span{display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border-radius:99px;font-size:12.5px;font-weight:700;border:1px solid rgba(148,163,184,.25);background:rgba(148,163,184,.06);color:#93a4c3;transition:.15s}
+.chip-check input:checked + span{border-color:rgba(16,185,129,.55);background:rgba(16,185,129,.13);color:#5eead4}
+.chip-check input:focus-visible + span{outline:2px solid #e5b96b;outline-offset:2px}
+.badge-result{border-radius:16px;padding:18px;border:1px solid rgba(16,185,129,.4);background:linear-gradient(160deg, rgba(16,185,129,.14), rgba(9,17,31,.9) 60%), #0c1829;transition:opacity .2s}
+.badge-result.is-stale{opacity:.55}
+.br-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.br-label{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;font-weight:800;color:#7fe7c4}
+.br-id{font-size:19px;font-weight:900;letter-spacing:.05em;margin-top:3px;font-variant-numeric:tabular-nums;word-break:break-all}
+.br-zero{font-size:12px;font-weight:900;color:#04261c;background:linear-gradient(180deg,#5eead4,#10b981);border-radius:999px;padding:5px 11px;white-space:nowrap}
+.br-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 14px;margin-top:14px}
+.br-grid div{font-size:11.5px;color:#93a4c3;min-width:0}
+.br-grid b{display:block;font-size:13.5px;color:#e9eef8;font-weight:800;word-break:break-word}
+.br-note{margin-top:12px;font-size:11.5px;color:#93a4c3;border-top:1px dashed rgba(16,185,129,.3);padding-top:10px;line-height:1.5}
+.br-stale-note{margin-top:8px;font-size:12px;color:#f1cf95}
+
+/* ============ Trust ledger (tab 4) ============ */
+.score-wrap{display:grid;grid-template-columns:.95fr 1.05fr;gap:20px;align-items:start}
+.score-box{border-radius:16px;padding:18px;border:1px solid rgba(229,185,107,.35);background:radial-gradient(260px 160px at 80% 0%, rgba(229,185,107,.18), transparent 70%), #0d192c;text-align:center}
+.score-num{font-size:58px;font-weight:900;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums;background:linear-gradient(92deg,#e5b96b,#7fe7c4);-webkit-background-clip:text;background-clip:text;color:transparent}
+.score-grade{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-size:13px;font-weight:900;padding:5px 12px;border-radius:999px;border:1px solid rgba(229,185,107,.45);color:#f1cf95;background:rgba(229,185,107,.1)}
+.score-sub{font-size:12px;color:#93a4c3;margin-top:8px}
+.bars{display:flex;flex-direction:column;gap:11px}
+.bar-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px}
+.bar-row .lbl{font-size:12.5px;font-weight:700;color:#c9d4e8}
+.bar-row .val{font-size:12px;color:#93a4c3;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar-row .track{grid-column:1/-1;height:7px;border-radius:99px;background:rgba(148,163,184,.15);overflow:hidden}
+.bar-row .track i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#e5b96b,#10b981);transition:width .25s}
+.slider-line{display:flex;flex-direction:column;gap:2px}
+.slider-line .field-head label{font-size:12.5px}
+
+.mode-toggle{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:5px;border-radius:14px;background:rgba(9,17,31,.7);border:1px solid rgba(148,163,184,.18)}
+.mode-btn{padding:11px 10px;border-radius:10px;font-size:13.5px;font-weight:800;color:#93a4c3;text-align:center;line-height:1.35;transition:.15s}
+.mode-btn[aria-pressed="true"]{color:#04261c;background:linear-gradient(180deg,#22d39a,#10b981);box-shadow:0 8px 18px -12px rgba(16,185,129,.9)}
+.region-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.region-row label{font-size:12.5px;color:#93a4c3;font-weight:700}
+.region-row select{background:#0c1728;border:1px solid rgba(148,163,184,.3);border-radius:10px;padding:9px 12px;font-size:13.5px;font-weight:700;color:#e9eef8;flex:1 1 220px;max-width:100%}
+.mode-hint{font-size:12.5px;color:#93a4c3;margin-top:10px;line-height:1.5}
+.broker-list{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.broker-card{border:1px solid rgba(148,163,184,.2);border-radius:14px;padding:14px;background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,0)), #0e192c;display:flex;flex-direction:column;gap:9px;transition:border-color .15s,box-shadow .15s}
+.broker-card.is-top{border-color:rgba(229,185,107,.45)}
+.broker-card.selected{border-color:#10b981;box-shadow:0 0 0 1px #10b981 inset}
+.broker-head{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.broker-rank{font-size:10.5px;font-weight:900;padding:2px 7px;border-radius:6px;background:rgba(229,185,107,.18);color:#f1cf95;border:1px solid rgba(229,185,107,.4)}
+.broker-name{font-size:14.5px;font-weight:800;flex:1 1 auto;min-width:0}
+.broker-name em{font-style:normal;font-size:10.5px;font-weight:700;color:#93a4c3;margin-left:6px;white-space:nowrap}
+.broker-score{font-size:17px;font-weight:900;color:#e5b96b;font-variant-numeric:tabular-nums;white-space:nowrap}
+.broker-meta{display:flex;flex-wrap:wrap;gap:6px}
+.broker-meta .chip{white-space:normal}
+.broker-auto{font-size:12px;color:#93a4c3}
+.broker-auto b{color:#5eead4}
+.broker-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.broker-code{font-size:11.5px;color:#7e8fae;font-variant-numeric:tabular-nums}
+.picked{margin-top:12px;padding:12px 14px;border-radius:12px;border:1px solid rgba(16,185,129,.4);background:rgba(16,185,129,.08);font-size:13px;line-height:1.55}
+.code-row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.code-row input{flex:1 1 180px;min-width:0;background:#0c1728;border:1px solid rgba(148,163,184,.3);border-radius:10px;padding:9px 12px;font-size:13px;color:#e9eef8;letter-spacing:.04em}
+.code-msg{font-size:12px;margin-top:6px;min-height:1.2em}
+.code-msg.ok{color:#5eead4}.code-msg.err{color:#fca5a5}
+
+.cold-card{margin-top:14px;border-radius:16px;padding:20px;border:1px dashed rgba(229,185,107,.55);background:radial-gradient(320px 180px at 100% 0%, rgba(229,185,107,.14), transparent 65%), #0e192c}
+.cold-top{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.cold-zero{display:flex;align-items:baseline;gap:6px;padding:8px 14px;border-radius:12px;background:rgba(229,185,107,.12);border:1px solid rgba(229,185,107,.4)}
+.cold-zero span{font-size:30px;font-weight:900;color:#e5b96b;line-height:1}
+.cold-zero small{font-size:11.5px;color:#f1cf95;font-weight:700}
+.cold-card h3{font-size:18px;font-weight:900;letter-spacing:-.02em}
+.cold-card p{font-size:13.3px;color:#b9c6dc;margin-top:8px;line-height:1.6}
+.cold-req{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}
+.invite{margin-top:14px;border-radius:14px;border:1px solid rgba(16,185,129,.45);background:#0b1729;padding:18px;animation:rise .3s ease both}
+.invite-stamp{display:inline-block;font-size:10.5px;font-weight:900;letter-spacing:.08em;color:#04261c;background:#e5b96b;border-radius:6px;padding:2px 8px;margin-bottom:10px}
+.invite h4{font-size:15px;font-weight:900;line-height:1.45}
+.invite-meta{font-size:12px;color:#93a4c3;margin-top:6px;line-height:1.6;word-break:break-word}
+.invite-body{margin-top:10px;font-size:13px;color:#d3dced;line-height:1.65}
+.invite-body li{position:relative;padding-left:15px;margin-top:4px}
+.invite-body li::before{content:"·";position:absolute;left:2px;color:#e5b96b;font-weight:900}
+.invite-foot{margin-top:12px;padding-top:10px;border-top:1px dashed rgba(148,163,184,.25);font-size:11.5px;color:#7e8fae;line-height:1.55}
+
+.steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.step3{border-radius:12px;padding:12px 13px;background:rgba(9,17,31,.6);border:1px solid rgba(148,163,184,.16)}
+.step3 b{display:block;font-size:12px;color:#e5b96b;font-weight:900;letter-spacing:.02em}
+.step3 span{display:block;font-size:12.5px;color:#c3cfe4;margin-top:3px;line-height:1.45}
+
+.check-list{display:flex;flex-direction:column;gap:2px;margin-top:6px}
+.check-row{display:flex;gap:11px;align-items:flex-start;padding:11px 4px;border-bottom:1px solid rgba(148,163,184,.12);cursor:pointer}
+.check-row:last-child{border-bottom:none}
+.check-row input{position:absolute;opacity:0;width:0;height:0}
+.check-box{width:22px;height:22px;border-radius:7px;border:1.5px solid rgba(148,163,184,.45);flex:none;display:flex;align-items:center;justify-content:center;margin-top:1px;transition:.15s;background:rgba(9,17,31,.6)}
+.check-box svg{width:13px;height:13px;opacity:0;transition:.15s}
+.check-row input:checked + .check-box{background:#10b981;border-color:#10b981}
+.check-row input:checked + .check-box svg{opacity:1}
+.check-row input:focus-visible + .check-box{outline:2px solid #e5b96b;outline-offset:2px}
+.check-text b{display:block;font-size:13.8px;font-weight:800;line-height:1.4}
+.check-text small{display:block;font-size:12px;color:#93a4c3;line-height:1.45}
+.check-row input:checked ~ .check-text b{color:#5eead4}
+.check-progress{display:flex;align-items:center;gap:12px;margin-top:12px;flex-wrap:wrap}
+.check-progress .bar{flex:1 1 120px;height:8px;border-radius:99px;background:rgba(148,163,184,.15);overflow:hidden}
+.check-progress .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#e5b96b,#10b981);transition:width .25s}
+.final-preview{margin-top:14px;border-radius:16px;padding:20px;border:1px solid rgba(229,185,107,.45);background:radial-gradient(360px 200px at 100% 0%, rgba(229,185,107,.15), transparent 65%), #0d192c;animation:rise .3s ease both}
+.fp-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.fp-head h3{font-size:17px;font-weight:900}
+.fp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px}
+.fp-grid div{font-size:11.5px;color:#93a4c3;min-width:0}
+.fp-grid b{display:block;font-size:13.8px;color:#e9eef8;font-weight:800;word-break:keep-all}
+.fp-note{margin-top:14px;padding-top:10px;border-top:1px dashed rgba(148,163,184,.25);font-size:12px;color:#93a4c3;line-height:1.6}
+.fp-seal{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:900;color:#f1cf95;border:1px solid rgba(229,185,107,.45);border-radius:999px;padding:5px 12px;background:rgba(229,185,107,.08)}
+.fp-seal.ok{color:#5eead4;border-color:rgba(16,185,129,.45);background:rgba(16,185,129,.08)}
+
+/* ============ Video modal ============ */
+.modal{position:fixed;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(4,9,18,.82);backdrop-filter:blur(6px)}
+.modal-box{width:100%;max-width:820px;max-height:92vh;overflow-y:auto;border-radius:18px;background:#0f1b30;border:1px solid rgba(229,185,107,.4);box-shadow:0 40px 80px -30px rgba(0,0,0,.95);padding:18px}
+.modal-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px}
+.modal-head h3{font-size:17px;font-weight:900;line-height:1.4}
+.modal-head .m-ep{display:inline-block;font-size:11px;font-weight:900;background:#e5b96b;color:#22190a;border-radius:6px;padding:2px 8px;margin-right:7px;vertical-align:2px}
+.modal-close{width:38px;height:38px;border-radius:10px;border:1px solid rgba(148,163,184,.3);background:rgba(148,163,184,.08);color:#e9eef8;font-size:17px;flex:none;display:flex;align-items:center;justify-content:center}
+.video-wrap{position:relative;border-radius:14px;overflow:hidden;background:#050b16;border:1px solid rgba(148,163,184,.2);aspect-ratio:16/9}
+.video-wrap video{width:100%;height:100%;display:block;background:#050b16}
+.video-pending{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;padding:18px;background:radial-gradient(300px 180px at 50% 30%, rgba(229,185,107,.16), transparent 70%), #07101e}
+.video-pending .vp-ico{width:62px;height:62px}
+.video-pending b{font-size:15px;font-weight:900;color:#f1cf95}
+.video-pending p{font-size:12.5px;color:#93a4c3;line-height:1.55;max-width:460px}
+.video-pending code{font-size:11.5px;color:#c6d2e6;background:rgba(148,163,184,.14);border-radius:6px;padding:2px 7px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;word-break:break-all}
+.modal-points{margin-top:14px;display:flex;flex-direction:column;gap:6px}
+.modal-points li{position:relative;padding-left:15px;font-size:13px;color:#c3cfe4;line-height:1.5}
+.modal-points li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:#10b981}
+.modal-note{margin-top:10px;font-size:11.5px;color:#7e8fae}
+body.modal-open{overflow:hidden}
+
+/* ============ Footer ============ */
+.site-foot{margin-top:40px;border-top:1px solid rgba(148,163,184,.14);background:rgba(7,13,24,.75);padding:24px 0 30px}
+.foot-disclaimer{
+  display:flex;gap:12px;align-items:flex-start;border-radius:14px;padding:14px 16px;
+  border:1px solid rgba(229,185,107,.32);background:rgba(229,185,107,.07);
+  font-size:13px;color:#f1cf95;line-height:1.55;font-weight:700;
+}
+.foot-disclaimer svg{flex:none;width:20px;height:20px;margin-top:1px}
+.foot-meta{margin-top:12px;font-size:12px;color:#7e8fae;line-height:1.6;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+
+/* ============ Responsive ============ */
+@media (max-width:1020px){
+  .vid-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pipe{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pipe-step::after{display:none}
+  .pipe-step:last-child{grid-column:1/-1}
+  .hero{grid-template-columns:1fr;gap:22px}
+  .hero-visual{min-height:0;padding-bottom:30px}
+  .preview-grid{grid-template-columns:1fr}
+  .score-wrap{grid-template-columns:1fr}
+  .negs{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  body{font-size:15px}
+  .wrap{padding:0 16px}
+  .panel{padding:24px 0 4px}
+  .panel > .wrap > section + section{margin-top:34px}
+  .tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;padding:8px 0}
+  .tab{padding:9px 6px;font-size:12.8px;gap:6px}
+  .tab .tab-n{width:20px;height:20px;font-size:11px}
+  .grid3,.grid2{grid-template-columns:1fr}
+  .card{padding:17px;border-radius:16px}
+  .theatre{padding:18px;border-radius:18px}
+  .vid-grid{grid-template-columns:1fr}
+  .vid-body h3{min-height:0}
+  .pipe{grid-template-columns:1fr}
+  .pipe-step:last-child{grid-column:auto}
+  .zone-legend{font-size:11.5px}
+  .judge{padding:16px}
+  .judge-side{min-width:0;width:100%}
+  .round-gap{margin-left:0;width:100%}
+  .deal-list li{font-size:11.5px;gap:8px}
+  .deal-list li span{max-width:46%}
+  .br-grid{grid-template-columns:1fr 1fr}
+  .fp-grid{grid-template-columns:1fr}
+  .steps3{grid-template-columns:1fr}
+  .mode-toggle{grid-template-columns:1fr}
+  .hero h1{font-size:clamp(28px,8.2vw,54px)}
+  .hero-copy .eyebrow{font-size:10px;letter-spacing:.1em;margin-bottom:6px}
+  .hero{padding:8px 0 6px;gap:12px}
+  .hero h1{margin-top:10px}
+  .hero p.lead{margin-top:10px;font-size:14.5px}
+  .zero-chips{margin-top:12px;gap:6px}
+  .zero-chip{padding:6px 10px;font-size:12.5px}
+  .zero-chip b{font-size:17px}
+  .hero-cta{margin-top:14px;gap:8px}
+  .hero-visual{display:none}
+  .brand-text span{display:none}
+  .topbar-in{padding:9px 0;gap:8px}
+  .top-chip{font-size:11px;padding:5px 9px}
+  .panel{padding:16px 0 4px}
+  .modal{padding:10px}
+  .modal-box{padding:14px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<!-- 공용 SVG defs -->
+<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+  <defs>
+    <linearGradient id="gEm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d39a"/><stop offset="1" stop-color="#0b7a5c"/></linearGradient>
+    <linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7dfae"/><stop offset="1" stop-color="#c9994a"/></linearGradient>
+    <linearGradient id="gMix" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#10b981"/><stop offset="1" stop-color="#e5b96b"/></linearGradient>
+    <radialGradient id="gSeal" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#e5b96b" stop-opacity=".22"/><stop offset="1" stop-color="#e5b96b" stop-opacity="0"/></radialGradient>
+  </defs>
+</svg>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+        <rect x="2" y="2" width="44" height="44" rx="13" fill="#0e1c33" stroke="url(#gMix)" stroke-width="1.6"/>
+        <path d="M24 9l12 6.8v13.4L24 36l-12-6.8V15.8z" fill="none" stroke="url(#gGold)" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M18.5 19h11M18.5 24h11M18.5 29h6.5" stroke="url(#gEm)" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>
+      <div class="brand-text">
+        <b>트러스트-룸 OS <span class="gold" style="font-weight:800;font-size:13px">TrustRoom OS</span></b>
+        <span>광고 0% · 허위매물 0% · 찔러보기 0% · 광고비 0%</span>
+      </div>
+    </div>
+    <span class="top-chip"><i></i>인터랙티브 시제품 · API 미연결 · 예시 데이터</span>
+  </div>
+</header>
+
+<nav class="tabbar" aria-label="시점 선택">
+  <div class="wrap">
+    <div class="tabs" role="tablist" aria-label="트러스트-룸 OS 4개 시점">
+      <button class="tab" role="tab" id="tab-1" data-tab="1" aria-selected="true" aria-controls="panel-1" tabindex="0"><span class="tab-n">1</span><span>OS 한눈에</span></button>
+      <button class="tab" role="tab" id="tab-2" data-tab="2" aria-selected="false" aria-controls="panel-2" tabindex="-1"><span class="tab-n">2</span><span>블라인드 합의 &amp; AI 협상</span></button>
+      <button class="tab" role="tab" id="tab-3" data-tab="3" aria-selected="false" aria-controls="panel-3" tabindex="-1"><span class="tab-n">3</span><span>공급자·수요자 뷰</span></button>
+      <button class="tab" role="tab" id="tab-4" data-tab="4" aria-selected="false" aria-controls="panel-4" tabindex="-1"><span class="tab-n">4</span><span>중개사 신뢰 원장</span></button>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+
+<!-- =========================================================
+     TAB 1 — OS 한눈에
+========================================================== -->
+<section class="panel" id="panel-1" role="tabpanel" aria-labelledby="tab-1">
+  <div class="wrap">
+
+    <!-- HERO -->
+    <div class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">TrustRoom OS · Operating System for Trust</span>
+        <h1>매물 광고판을 없앤<br><span class="grad">부동산 거래 운영체제</span></h1>
+        <p class="lead">집을 “광고”하지 않습니다. 검증된 <b class="gold">집 여권 1장</b>과 번호 없는 <b class="em">익명 구매력 배지</b>가 만나, 조건이 겹칠 때만 열리는 <b>블라인드 합의방</b>에서 <b>AI 대리인끼리 24시간 협상</b>하고, <b>공인중개사가 현장 검증·법적 보증으로 마감</b>합니다.</p>
+        <div class="zero-chips" aria-label="0% 4원칙">
+          <span class="zero-chip"><b class="num">0%</b>광고</span>
+          <span class="zero-chip"><b class="num">0%</b>허위매물</span>
+          <span class="zero-chip"><b class="num">0%</b>찔러보기</span>
+          <span class="zero-chip gold"><b class="num">0원</b>광고비</span>
+        </div>
+        <div class="hero-cta">
+          <button class="btn" type="button" data-goto="2">② 블라인드 합의 체험하기 →</button>
+          <button class="btn btn-ghost" type="button" data-goto="4">④ 중개사 매칭 보기</button>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="halo"></div>
+        <div class="hero-stack">
+          <div class="passport tilt" data-tilt>
+            <div class="pp-in">
+              <div class="pp-top">
+                <div class="pp-brand">TrustRoom OS<span>Property Passport · 원본 1장</span></div>
+                <svg class="pp-emblem" viewBox="0 0 32 32"><path d="M16 3l11 6v9c0 5.5-4.5 9.6-11 11-6.5-1.4-11-5.5-11-11V9z" fill="none" stroke="url(#gGold)" stroke-width="1.7"/><path d="M11 13h10M11 17h10M11 21h6" stroke="url(#gEm)" stroke-width="2" stroke-linecap="round"/></svg>
+              </div>
+              <div class="pp-mid">
+                <div class="pp-addr">포항시 북구 ○○동 ○○○<small>아파트 · 84.97㎡ · 12/18층 · 2008년</small></div>
+                <div class="pp-area"><b>GOLD</b><small>6 / 6 검증</small></div>
+              </div>
+              <div class="pp-bot">
+                <div>
+                  <div class="pp-id">TR-P-2026-000127 · v3</div>
+                  <div class="pp-checks">
+                    <span class="pp-dot">P1 등기</span><span class="pp-dot">P2 대장</span><span class="pp-dot">P3 체납</span><span class="pp-dot">P4 수리</span><span class="pp-dot">P5 3D</span><span class="pp-dot">P6 점유</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <svg class="pp-seal" viewBox="0 0 80 80" aria-hidden="true">
+              <circle cx="40" cy="40" r="37" fill="url(#gSeal)" stroke="#e5b96b" stroke-width="1.6"/>
+              <circle cx="40" cy="40" r="29" fill="none" stroke="#e5b96b" stroke-width="1" stroke-dasharray="3 3"/>
+              <text x="40" y="36" text-anchor="middle" font-size="9.5" font-weight="800" fill="#f1cf95" letter-spacing="1.2">VERIFIED</text>
+              <text x="40" y="49" text-anchor="middle" font-size="11" font-weight="900" fill="#e5b96b">GOLD</text>
+              <text x="40" y="60" text-anchor="middle" font-size="6.5" fill="#c9a15c" letter-spacing="0.8">TRUSTROOM</text>
+            </svg>
+          </div>
+          <div class="mini-badge">
+            <div class="mb-top"><span>Buyer Token · L2 검증</span><span>익명</span></div>
+            <div class="mb-id">TR-B-7F3A9C2E</div>
+            <div class="mb-rows">
+              <div>자금 범위<b>1.2억 ~ 1.5억</b></div>
+              <div>대출 가능<b>1.6억 ~ 1.9억</b></div>
+              <div>입주 시기<b>D+60 ~ D+90</b></div>
+              <div>연락처<b>노출 0%</b></div>
+            </div>
+            <div class="mb-zero">🔒 전화번호 저장 안 함 · 번호 노출 0%</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIDEO THEATRE (hero 직후 전면 배치) -->
+    <section class="theatre" id="theatre" aria-labelledby="theatre-title" style="margin-top:34px">
+      <div class="theatre-head">
+        <div>
+          <h2 id="theatre-title">🎬 공인중개사가 10분 만에 이해하는<br><span class="gold">박쌤</span>의 트러스트-룸 OS <span class="em">(4편)</span></h2>
+          <p class="sub">1강~4강 · 편당 2분 30초~3분 내외 · 3D 캐릭터 설명 영상. 영상 파일(<code>videos/ep01.mp4~ep04.mp4</code>)이 이 페이지에 포함되어 바로 재생됩니다.</p>
+        </div>
+        <span class="theatre-tag">▶ 4편 풀코스</span>
+      </div>
+      <div class="vid-grid" id="vidGrid"><!-- JS 렌더 --></div>
+      <div class="vid-note">
+        <span class="chip chip-gold">4편 전체 공개</span>
+        <span>1강~4강 모두 재생 가능합니다 — <b>[▶ 영상 재생]</b>을 누르면 이 창에서 바로 재생됩니다. 외부 CDN·스트리밍 없이 사이트에 포함된 파일만 재생합니다.</span>
+      </div>
+    </section>
+
+    <!-- 3주체 고통 vs 해결 -->
+    <section aria-labelledby="ps-title">
+      <div class="sec-head">
+        <div class="eyebrow">Why TrustRoom OS</div>
+        <h2 class="sec-title" id="ps-title">세 주체가 <span class="gold">모두 불행한 구조</span>를, 세 주체가 모두 이기는 구조로</h2>
+        <p class="sec-sub">기존 “매물 광고판 + 지도 검색” 모델의 원인은 하나입니다 — <b>진실(집의 데이터)과 의사(살 사람의 자금)가 광고판 뒤에 숨어 있다</b>는 것.</p>
+      </div>
+      <div class="grid3">
+        <article class="card ps-card">
+          <div class="ps-head"><div class="ps-icon">🏠</div><div><h3>수요자 · 매수인</h3><div class="sub">허위·중복 매물과 전화 폭탄</div></div></div>
+          <div>
+            <div class="ps-label">지금의 고통</div>
+            <ul class="ps-list pain">
+              <li>같은 집이 여러 중개소에 중복 게시 → 허위·미끼 매물</li>
+              <li>전화번호 노출, 찔러보기 전화와 스팸</li>
+              <li>호가 눈치싸움 · 사기 공포 · “수수료 왜 이래?”</li>
+            </ul>
+          </div>
+          <div class="ps-divider"></div>
+          <div>
+            <div class="ps-label">트러스트-룸에서</div>
+            <ul class="ps-list gain">
+              <li>6대 항목이 검증된 <b>집 여권 1장</b>만 확인</li>
+              <li><b>번호 노출 0%</b> 익명 구매력 배지로 입장</li>
+              <li>조건이 겹칠 때만 합의방 · AI가 내 상한선 사수</li>
+            </ul>
+          </div>
+        </article>
+        <article class="card ps-card">
+          <div class="ps-head"><div class="ps-icon">🔑</div><div><h3>공급자 · 집주인</h3><div class="sub">찔러보기 전화와 깜깜이</div></div></div>
+          <div>
+            <div class="ps-label">지금의 고통</div>
+            <ul class="ps-list pain">
+              <li>찔러보기 전화 폭탄 — “얼마까지 되나요?”</li>
+              <li>여러 중개소에 같은 집 광고, 내 조건은 안 지켜짐</li>
+              <li>언제 팔릴지 깜깜이 · 감정 소모</li>
+            </ul>
+          </div>
+          <div class="ps-divider"></div>
+          <div>
+            <div class="ps-label">트러스트-룸에서</div>
+            <ul class="ps-list gain">
+              <li>최소 조건(가격·잔금일)을 <b>비공개 봉인</b> 입력</li>
+              <li>진짜 살 사람에게만 <b>방이 열림</b> · 찔러보기 0</li>
+              <li>매도인 AI가 <b>내 하한선</b>을 지켜 협상</li>
+            </ul>
+          </div>
+        </article>
+        <article class="card ps-card">
+          <div class="ps-head"><div class="ps-icon">🧭</div><div><h3>중개사</h3><div class="sub">광고비 출혈과 허수 응대</div></div></div>
+          <div>
+            <div class="ps-label">지금의 고통</div>
+            <ul class="ps-list pain">
+              <li>매달 광고비 출혈 · 노출 순위 입찰 경쟁</li>
+              <li>안 살 손님 응대에 하루가 다 감</li>
+              <li>성사해도 수수료 말고는 차별화 없음</li>
+            </ul>
+          </div>
+          <div class="ps-divider"></div>
+          <div>
+            <div class="ps-label">트러스트-룸에서</div>
+            <ul class="ps-list gain">
+              <li><b>광고비 0원 · 입점비 0원</b> · 노출 순위 판매 없음</li>
+              <li>영구 신뢰 원장 점수로 <b>거래 자동 배정</b></li>
+              <li>현장 진실 확인 · 협상 조율 · <b>법적 보증</b>에만 집중</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5단계 파이프라인 -->
+    <section aria-labelledby="pipe-title">
+      <div class="sec-head">
+        <div class="eyebrow">5-Step Pipeline</div>
+        <h2 class="sec-title" id="pipe-title">트러스트-룸 OS <span class="em">5단계 파이프라인</span></h2>
+        <p class="sec-sub">집 여권 발급부터 중개사 최종 보증까지. 어느 단계에서도 전화번호는 상대에게 전달되지 않습니다.</p>
+      </div>
+      <div class="pipe">
+        <article class="pipe-step">
+          <span class="pipe-no">STEP 01</span>
+          <h3>집 여권 발급</h3>
+          <p>등기·대장·체납·수리·실내·점유 6대 항목이 연동된 <b>원본 1장</b>. 같은 집은 시스템에 1개만.</p>
+          <div class="pipe-tags"><span class="chip chip-gold">6/6 = VERIFIED GOLD</span><span class="chip">중복·허위 원천 차단</span></div>
+        </article>
+        <article class="pipe-step">
+          <span class="pipe-no">STEP 02</span>
+          <h3>익명 구매력 배지</h3>
+          <p>자금 범위·대출 가능액·입주 시기·조건만 검증된 익명 토큰. <b>전화번호 필드 없음.</b></p>
+          <div class="pipe-tags"><span class="chip chip-em">번호 노출 0%</span><span class="chip">L1~L3 검증 등급</span></div>
+        </article>
+        <article class="pipe-step is-key">
+          <span class="pipe-no">STEP 03</span>
+          <h3>블라인드 합의방</h3>
+          <p>매도인 최소 조건과 매수인 최대 조건이 <b>겹칠 때만 OPEN</b>. 안 겹치면 가격·연락처 비노출.</p>
+          <div class="pipe-tags"><span class="chip chip-em">조건 겹침 판정</span><span class="chip">🔒 비매칭 = 봉인</span></div>
+        </article>
+        <article class="pipe-step">
+          <span class="pipe-no">STEP 04</span>
+          <h3>AI 대리인 5라운드 협상</h3>
+          <p>매수인 AI ↔ 매도인 AI가 가격·잔금일·공제·가전·특약을 5라운드 협상 → <b>합의안 3종</b>.</p>
+          <div class="pipe-tags"><span class="chip">균형형</span><span class="chip">빠른마감형</span><span class="chip">안전우선형</span></div>
+        </article>
+        <article class="pipe-step is-last">
+          <span class="pipe-no">STEP 05</span>
+          <h3>중개사 매칭 &amp; 최종 보증</h3>
+          <p>손님이 <b>가까운 중개사 자동 배정</b> 또는 <b>콕 집어 지정</b> → 현장 검증 8체크 · 법적 보증 · 전자계약.</p>
+          <div class="pipe-tags"><span class="chip chip-gold">📍 가까운 자동 매칭</span><span class="chip chip-gold">🎯 중개사 콕 지정</span><span class="chip">🚀 미입점 동네 초대장</span></div>
+        </article>
+      </div>
+      <div class="sec-sub" style="margin-top:12px;font-size:12.5px">📍 <b>가까운 검증 중개사 자동 배정</b>(시·군·구 + 거리 + 전문분야 + 영구 신뢰 원장 점수 + 응답 상태)과 🎯 <b>중개사 콕 집어 지정</b>(지인 소개·직접 검색·중개사 전용 코드)은 <b>④ 중개사 신뢰 원장</b> 탭에서 직접 눌러볼 수 있습니다.</div>
+    </section>
+
+    <!-- 3D 여권 + 배지 프리뷰 -->
+    <section aria-labelledby="pv-title">
+      <div class="sec-head">
+        <div class="eyebrow">Core Artifacts · 3D Preview</div>
+        <h2 class="sec-title" id="pv-title">두 장의 카드가 <span class="gold">부동산 거래의 전부</span>를 바꿉니다</h2>
+        <p class="sec-sub">카드에 마우스를 올리면 기울어집니다. 실제 시제품의 여권·배지는 ③ 공급자·수요자 뷰에서 직접 발급·토글할 수 있습니다.</p>
+      </div>
+      <div class="preview-grid">
+        <div>
+          <div class="preview-label">🗂 집 여권 (Property Passport) · 3D 틸트</div>
+          <div class="stage">
+            <div class="tilt-wrap">
+              <div class="passport tilt" data-tilt>
+                <div class="pp-in">
+                  <div class="pp-top">
+                    <div class="pp-brand">TrustRoom OS<span>Property Passport · 원본 1장</span></div>
+                    <svg class="pp-emblem" viewBox="0 0 32 32"><path d="M16 3l11 6v9c0 5.5-4.5 9.6-11 11-6.5-1.4-11-5.5-11-11V9z" fill="none" stroke="url(#gGold)" stroke-width="1.7"/><path d="M11 13h10M11 17h10M11 21h6" stroke="url(#gEm)" stroke-width="2" stroke-linecap="round"/></svg>
+                  </div>
+                  <div class="pp-mid">
+                    <div class="pp-addr">포항시 북구 ○○동 ○○○<small>아파트 · 84.97㎡ · 12/18층 · 2008년</small></div>
+                    <div class="pp-area"><b>GOLD</b><small>6 / 6 검증</small></div>
+                  </div>
+                  <div class="pp-bot">
+                    <div>
+                      <div class="pp-id">TR-P-2026-000127 · v3 · hash 9f2c…a41e</div>
+                      <div class="pp-checks">
+                        <span class="pp-dot">P1 등기</span><span class="pp-dot">P2 대장</span><span class="pp-dot">P3 체납</span><span class="pp-dot">P4 수리</span><span class="pp-dot">P5 3D</span><span class="pp-dot">P6 점유</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <svg class="pp-seal" viewBox="0 0 80 80" aria-hidden="true">
+                  <circle cx="40" cy="40" r="37" fill="url(#gSeal)" stroke="#e5b96b" stroke-width="1.6"/>
+                  <circle cx="40" cy="40" r="29" fill="none" stroke="#e5b96b" stroke-width="1" stroke-dasharray="3 3"/>
+                  <text x="40" y="36" text-anchor="middle" font-size="9.5" font-weight="800" fill="#f1cf95" letter-spacing="1.2">VERIFIED</text>
+                  <text x="40" y="49" text-anchor="middle" font-size="11" font-weight="900" fill="#e5b96b">GOLD</text>
+                  <text x="40" y="60" text-anchor="middle" font-size="6.5" fill="#c9a15c" letter-spacing="0.8">TRUSTROOM</text>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="preview-label">🪪 익명 구매력 배지 (Buyer Token) · 3D 틸트</div>
+          <div class="stage">
+            <div class="tilt-wrap">
+              <div class="passport tilt" data-tilt style="background:radial-gradient(300px 180px at 85% 0%, rgba(16,185,129,.3), transparent 65%),radial-gradient(260px 180px at 0% 100%, rgba(229,185,107,.22), transparent 65%),linear-gradient(140deg,#10263c 0%,#0a1a2b 55%,#0f2436 100%);border-color:rgba(16,185,129,.55)">
+                <div class="pp-in">
+                  <div class="pp-top">
+                    <div class="pp-brand" style="color:#5eead4">Buyer Token<span>익명 구매력 배지 · L2 서류 검증</span></div>
+                    <svg class="pp-emblem" viewBox="0 0 32 32"><circle cx="16" cy="16" r="12.5" fill="none" stroke="url(#gEm)" stroke-width="1.7"/><path d="M11 16.5l3.4 3.3L21.5 12.5" fill="none" stroke="url(#gGold)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </div>
+                  <div class="pp-mid">
+                    <div class="pp-addr">TR-B-7F3A9C2E<small>박○○ · 전화번호: NOT_STORED</small></div>
+                    <div class="pp-area"><b style="color:#5eead4">0%</b><small>번호 노출</small></div>
+                  </div>
+                  <div class="pp-bot">
+                    <div>
+                      <div class="pp-id">최대 3.25억 · 입주 D+60~90 · 대출 사전승인 완료</div>
+                      <div class="pp-checks">
+                        <span class="pp-dot">자기자금 1.2~1.5억</span><span class="pp-dot">대출 1.6~1.9억</span><span class="pp-dot">유효 90일</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</section>
+
+<!-- =========================================================
+     TAB 2 — 블라인드 합의 & AI 협상
+========================================================== -->
+<section class="panel" id="panel-2" role="tabpanel" aria-labelledby="tab-2" hidden>
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Tab 02 · Blind Match Room &amp; AI Negotiation</div>
+      <h2 class="sec-title">슬라이더를 움직여 <span class="gold">블라인드 판정</span>과 <span class="em">AI 5라운드 협상</span>을 직접 체험하세요</h2>
+      <p class="sec-sub">매도인의 <b>최소 조건</b>과 매수인의 <b>최대 조건</b>이 겹칠 때만 방이 열립니다. 겹치지 않으면 상대의 가격·잔금일·연락처는 <b>어떤 화면에도 표시되지 않습니다.</b></p>
+    </div>
+
+    <!-- 입력 -->
+    <div class="grid2">
+      <div class="card card-gold seller" id="sellerCard">
+        <div class="slider-head">
+          <span class="party seller"><span class="dot"></span>매도인 · 집주인 (집 여권 TR-P-2026-000127)</span>
+          <span class="chip chip-gold">🔒 비공개 봉인</span>
+        </div>
+        <div class="slider-card">
+          <div>
+            <div class="field-head"><label for="sMin">최소 희망가 (이 아래로는 절대 안 됨)</label><output class="field-val" id="sMinOut">3억 2,000만 원</output></div>
+            <input class="range" type="range" id="sMin" min="25000" max="40000" step="100" value="32000" aria-describedby="sMinHint">
+            <div class="range-ends"><span>2억 5,000만</span><span>4억</span></div>
+            <div class="range-hint" id="sMinHint">매도인 AI가 이 금액 아래로는 절대 제안할 수 없습니다.</div>
+          </div>
+          <div>
+            <div class="field-head"><label for="sDays">최소 흔들림 없는 잔금일 (이보다 빨라야 함)</label><output class="field-val" id="sDaysOut">D+50</output></div>
+            <input class="range" type="range" id="sDays" min="30" max="120" step="5" value="50">
+            <div class="range-ends"><span>D+30 (최단)</span><span>D+120</span></div>
+            <div class="range-hint">집주인이 원하는 가장 빠른 잔금 수령 시점입니다.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card card-em buyer" id="buyerCard">
+        <div class="slider-head">
+          <span class="party buyer"><span class="dot"></span>매수인 · 구매력 배지 (TR-B-7F3A9C2E)</span>
+          <span class="chip chip-em">🔒 비공개 봉인</span>
+        </div>
+        <div class="slider-card">
+          <div>
+            <div class="field-head"><label for="bMax">최대 예산 (이 위로는 절대 안 됨)</label><output class="field-val" id="bMaxOut">3억 원</output></div>
+            <input class="range" type="range" id="bMax" min="25000" max="40000" step="100" value="30000">
+            <div class="range-ends"><span>2억 5,000만</span><span>4억</span></div>
+            <div class="range-hint">자기자금 + 대출 가능액 범위 안에서 검증된 상한입니다.</div>
+          </div>
+          <div>
+            <div class="field-head"><label for="bDays">준비 가능한 최대 잔금일</label><output class="field-val" id="bDaysOut">D+75</output></div>
+            <input class="range" type="range" id="bDays" min="30" max="120" step="5" value="75">
+            <div class="range-ends"><span>D+30 (최단)</span><span>D+120</span></div>
+            <div class="range-hint">대출 실행·등기열람까지 걸리는 최대 일수입니다.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 판정 -->
+    <div class="zone-card" style="margin-top:16px">
+      <div class="field-head" style="margin-bottom:0">
+        <label>조건 겹침 판정 바 — <span class="gold">매도인 최소 구간</span> ↔ <span class="em">매수인 최대 구간</span></label>
+        <span class="small muted">가격 축 2억 5,000만 ~ 4억</span>
+      </div>
+      <div class="zone-bar" id="zoneBar" role="img" aria-label="가격 조건 겹침 시각화">
+        <span class="zone-s" id="zoneS"></span>
+        <span class="zone-b" id="zoneB"></span>
+        <span class="zone-ov" id="zoneOv"></span>
+      </div>
+      <div class="zone-legend">
+        <span><i style="background:#e5b96b"></i>매도인 최소가 <b id="lgS" class="num gold">3억 2,000만</b> 이상</span>
+        <span><i style="background:#10b981"></i>매수인 최대 예산 <b id="lgB" class="num em">3억</b> 이하</span>
+        <span><i style="background:linear-gradient(90deg,#e5b96b,#10b981)"></i>겹침 구간 <b id="lgOv" class="num">없음</b></span>
+      </div>
+    </div>
+
+    <div class="judge" id="judgeCard" data-state="locked" aria-live="polite">
+      <div class="judge-main">
+        <div class="judge-ico" id="judgeIco" aria-hidden="true">🔒</div>
+        <div>
+          <h3 id="judgeTitle">블라인드 방 닫힘 — 조건 불일치</h3>
+          <p id="judgeDesc">양측의 가격·잔금일·연락처는 서로에게 노출되지 않습니다.</p>
+        </div>
+      </div>
+      <div class="judge-side">
+        <div class="judge-signal" id="judgeSignal">🔐 판정 엔진 내부 신호(당사자에게는 표시되지 않음)</div>
+        <button class="btn" type="button" id="btnNegotiate" disabled>🔒 조건이 겹쳐야 협상이 열립니다</button>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn btn-ghost btn-sm" type="button" id="btnExample">예시 조건 불러오기 (매칭 성립)</button>
+          <button class="btn btn-ghost btn-sm" type="button" id="btnResetNeg">↺ 초기화</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 협상 로그 + 합의안 -->
+    <div class="negs">
+      <div class="card log-card">
+        <div class="log-top">
+          <h3>🤖 AI 대리인 협상 로그 <span class="muted small" style="font-weight:600">매수인 AI ↔ 매도인 AI</span></h3>
+          <span class="chip chip-gold num" id="roundCount">0 / 5 라운드</span>
+        </div>
+        <div class="progress" aria-hidden="true"><i id="roundProgress"></i></div>
+        <div class="round-log" id="roundLog" aria-live="polite"></div>
+      </div>
+      <div class="card offers-card">
+        <div class="log-top">
+          <h3>📜 도출된 합의안 3종 <span class="muted small" style="font-weight:600">클릭해 선택</span></h3>
+          <span class="chip chip-em" id="offerChip">협상 전</span>
+        </div>
+        <div class="deals" id="agreements" data-ready="0" role="radiogroup" aria-label="합의안 3종"></div>
+        <div class="selected-summary" id="selectedSummary" hidden></div>
+      </div>
+    </div>
+    <p class="small muted" style="margin-top:14px">※ AI 협상 로그·합의안은 규칙 기반 로컬 시뮬레이션입니다(실제 LLM·서버 미연결). AI는 합의안을 <b>제시</b>할 뿐, 계약 체결·중개는 반드시 개업공인중개사가 수행합니다.</p>
+  </div>
+</section>
+
+<!-- =========================================================
+     TAB 3 — 공급자·수요자 뷰
+========================================================== -->
+<section class="panel" id="panel-3" role="tabpanel" aria-labelledby="tab-3" hidden>
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Tab 03 · Supplier &amp; Buyer View</div>
+      <h2 class="sec-title">집주인은 <span class="gold">집 여권</span>을, 매수인은 <span class="em">익명 구매력 배지</span>를</h2>
+      <p class="sec-sub">집 여권의 6대 검증 항목을 켜고 끄고 공개 범위를 정해 보세요. 매수인 배지는 전화번호를 저장하지 않고 범위만 발급합니다.</p>
+    </div>
+
+    <div class="grid2" style="align-items:start">
+      <!-- 집 여권 -->
+      <div class="card card-gold">
+        <div class="slider-head">
+          <div>
+            <h3>🗂 집주인 — 집 여권 발급 · 6대 검증 항목</h3>
+            <div class="sub">TR-P-2026-000127 · 포항시 북구 ○○동 ○○○ · 아파트 84.97㎡</div>
+          </div>
+          <span class="chip chip-gold">공급자 뷰</span>
+        </div>
+
+        <div id="ppList" style="margin-top:10px">
+          <div class="pp-row" data-pp="P1">
+            <span class="pp-code">P1</span>
+            <div class="pp-info"><b>등기부 권리관계</b><small>소유자·근저당·가압류·전세권 · 인터넷등기소(예시)</small></div>
+            <label class="switch" aria-label="P1 등기부 권리관계 연동"><input type="checkbox" data-pp-link="P1" checked><span></span></label>
+            <div class="pp-disc"><span>공개 범위</span>
+              <select data-pp-disc="P1" aria-label="P1 공개 범위"><option value="public">전체 공개</option><option value="after" selected>매칭 후 공개</option><option value="private">비공개</option></select>
+            </div>
+          </div>
+          <div class="pp-row" data-pp="P2">
+            <span class="pp-code">P2</span>
+            <div class="pp-info"><b>건축물대장 · 위반건축물</b><small>용도·면적·불법 증축 여부 · 정부24(예시)</small></div>
+            <label class="switch" aria-label="P2 건축물대장 연동"><input type="checkbox" data-pp-link="P2" checked><span></span></label>
+            <div class="pp-disc"><span>공개 범위</span>
+              <select data-pp-disc="P2" aria-label="P2 공개 범위"><option value="public" selected>전체 공개</option><option value="after">매칭 후 공개</option><option value="private">비공개</option></select>
+            </div>
+          </div>
+          <div class="pp-row" data-pp="P3">
+            <span class="pp-code">P3</span>
+            <div class="pp-info"><b>세금 · 체납</b><small>재산세·지방세·국세 체납 완납 여부 · 납세증명(예시)</small></div>
+            <label class="switch" aria-label="P3 세금 체납 연동"><input type="checkbox" data-pp-link="P3" checked><span></span></label>
+            <div class="pp-disc"><span>공개 범위</span>
+              <select data-pp-disc="P3" aria-label="P3 공개 범위"><option value="public">전체 공개</option><option value="after" selected>매칭 후 공개</option><option value="private">비공개</option></select>
+            </div>
+          </div>
+          <div class="pp-row" data-pp="P4">
+            <span class="pp-code">P4</span>
+            <div class="pp-info"><b>수리 · 하자 이력</b><small>누수·방수·배관·보일러 이력과 영수증 · 집주인 제출 + 중개사 현장확인</small></div>
+            <label class="switch" aria-label="P4 수리 하자 이력 연동"><input type="checkbox" data-pp-link="P4" checked><span></span></label>
+            <div class="pp-disc"><span>공개 범위</span>
+              <select data-pp-disc="P4" aria-label="P4 공개 범위"><option value="public" selected>전체 공개</option><option value="after">매칭 후 공개</option><option value="private">비공개</option></select>
+            </div>
+          </div>
+          <div class="pp-row" data-pp="P5">
+            <span class="pp-code">P5</span>
+            <div class="pp-info"><b>실내 상태 · 실측 3D</b><small>평면·채광·소음 실측·도면 · 현장 실측 촬영(예시)</small></div>
+            <label class="switch" aria-label="P5 실내 상태 실측 연동"><input type="checkbox" data-pp-link="P5" checked><span></span></label>
+            <div class="pp-disc"><span>공개 범위</span>
+              <select data-pp-disc="P5" aria-label="P5 공개 범위"><option value="public" selected>전체 공개</option><option value="after">매칭 후 공개</option><option value="private">비공개</option></select>
+            </div>
+          </div>
+          <div class="pp-row" data-pp="P6">
+            <span class="pp-code">P6</span>
+            <div class="pp-info"><b>점유 · 임대차 현황</b><small>전입세대·확정일자·보증금·선순위 · 전입세대 열람(예시)</small></div>
+            <label class="switch" aria-label="P6 점유 임대차 현황 연동"><input type="checkbox" data-pp-link="P6" checked><span></span></label>
+            <div class="pp-disc"><span>공개 범위</span>
+              <select data-pp-disc="P6" aria-label="P6 공개 범위"><option value="public">전체 공개</option><option value="after" selected>매칭 후 공개</option><option value="private">비공개</option></select>
+            </div>
+          </div>
+        </div>
+
+        <div class="pp-summary">
+          <div class="pp-gauge">
+            <div class="field-head"><label>여권 신뢰 등급</label><span class="small muted num" id="ppCount">6 / 6 연동</span></div>
+            <div class="bar"><i id="ppBar" style="width:100%"></i></div>
+          </div>
+          <div class="pp-grade gold" id="ppGrade">VERIFIED · GOLD</div>
+        </div>
+        <div class="pp-warn" id="ppWarn" hidden>⚠️ 6대 항목이 모두 연동되지 않았습니다. <b>GOLD(6/6)</b>만 블라인드 합의방에 입장할 수 있습니다 — 미연동 항목을 켜 주세요.</div>
+        <div class="pp-warn" id="ppWarnDisc" hidden style="color:#f1cf95;border-color:rgba(229,185,107,.4);background:rgba(229,185,107,.06)">🔒 <b>비공개</b>로 바꾼 항목이 있습니다. 비공개 항목은 매칭 성립 후에도 상대에게 표시되지 않으니, 구매 결정에 필요한 항목은 ‘매칭 후 공개’를 권장합니다.</div>
+      </div>
+
+      <!-- 구매력 배지 -->
+      <div class="card card-em">
+        <div class="slider-head">
+          <div>
+            <h3>🪪 매수인 — 익명 구매력 배지 발급 시뮬레이터</h3>
+            <div class="sub">전화번호 저장 안 함 · 실명은 마스킹 · 범위(Range)만 표시</div>
+          </div>
+          <span class="chip chip-em">수요자 뷰</span>
+        </div>
+        <div class="sim" style="margin-top:10px">
+          <div class="sim-field">
+            <div class="field-head"><label for="own">자기자금</label><output class="field-val em" id="ownOut">1억 3,000만 원</output></div>
+            <input class="range buyer" type="range" id="own" min="5000" max="30000" step="500" value="13000">
+            <div class="range-ends"><span>5,000만</span><span>3억</span></div>
+          </div>
+          <div class="sim-field">
+            <div class="field-head"><label for="loan">대출 가능액 (사전승인 기준)</label><output class="field-val em" id="loanOut">1억 8,000만 원</output></div>
+            <input class="range buyer" type="range" id="loan" min="0" max="40000" step="500" value="18000">
+            <div class="range-ends"><span>0</span><span>4억</span></div>
+          </div>
+          <div class="sim-field">
+            <label class="field-head" for="movein" style="justify-content:flex-start"><span style="font-size:12.5px;font-weight:700;color:#a9b7d2">입주 희망 시기</span></label>
+            <select id="movein" style="background:#0c1728;border:1px solid rgba(148,163,184,.3);border-radius:10px;padding:10px 12px;font-size:13.5px;font-weight:700;color:#e9eef8;width:100%">
+              <option value="30">D+30 이내 (최단 입주)</option>
+              <option value="60" selected>D+60 이내</option>
+              <option value="90">D+90 이내</option>
+              <option value="120">D+120 이내</option>
+            </select>
+          </div>
+          <div class="sim-field">
+            <span style="font-size:12.5px;font-weight:700;color:#a9b7d2">검증 조건 (해당 항목 선택)</span>
+            <div class="chips-row" id="chipRow">
+              <label class="chip-check"><input type="checkbox" data-cond="대출 사전승인 완료" checked><span>대출 사전승인 완료</span></label>
+              <label class="chip-check"><input type="checkbox" data-cond="현금 매수"><span>현금 매수</span></label>
+              <label class="chip-check"><input type="checkbox" data-cond="등기열람 필수" checked><span>등기열람 필수</span></label>
+              <label class="chip-check"><input type="checkbox" data-cond="전세대출 없음" checked><span>전세대출 없음</span></label>
+            </div>
+          </div>
+          <button class="btn btn-block" type="button" id="btnIssue">🪪 익명 구매력 배지 발급 (번호 저장 없이)</button>
+          <div class="badge-result is-stale" id="badgeResult" aria-live="polite">
+            <div class="br-top">
+              <div><div class="br-label">Buyer Token · 익명 구매력 배지</div><div class="br-id" id="brId">아직 발급 전</div></div>
+              <span class="br-zero">번호 노출 0%</span>
+            </div>
+            <div class="br-grid">
+              <div>검증 등급<b id="brLevel">—</b></div>
+              <div>연락처<b id="brPhone">NOT_STORED</b></div>
+              <div>자기자금 범위<b id="brOwn">—</b></div>
+              <div>대출 가능 범위<b id="brLoan">—</b></div>
+              <div>최대 입찰가<b id="brMax">—</b></div>
+              <div>입주 가능<b id="brMove">—</b></div>
+            </div>
+            <div class="br-note" id="brNote">[익명 배지 발급]을 누르면 이곳에 익명 토큰이 생성됩니다. 이름은 ‘박○○’으로 마스킹되고, 전화번호는 필드 자체가 생성되지 않습니다.</div>
+            <div class="br-stale-note" id="brStale" hidden>입력이 바뀌었습니다 — 다시 [익명 구매력 배지 발급]을 눌러 주세요.</div>
+          </div>
+          <div class="small muted" style="line-height:1.55">🔒 <b>연락처 정책</b> — 매칭 성립 + 합의안 선택 + 양측 각각 동의 전까지 전화번호는 생성·저장·전송되지 않습니다. 연결은 중개사를 경유합니다.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     TAB 4 — 중개사 신뢰 원장
+========================================================== -->
+<section class="panel" id="panel-4" role="tabpanel" aria-labelledby="tab-4" hidden>
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Tab 04 · Broker Trust Ledger &amp; Final Guarantee</div>
+      <h2 class="sec-title">광고비가 아니라 <span class="gold">실력 점수</span>로 거래가 배정됩니다</h2>
+      <p class="sec-sub">영구 신뢰 원장 점수 산출 → 📍 가까운 검증 중개사 자동 매칭 또는 🎯 중개사 콕 집어 지정 → 현장 검증 8체크 · 법적 보증 → 합의안 확정 미리보기.</p>
+    </div>
+
+    <!-- 1. 신뢰 원장 점수 산출기 -->
+    <section aria-labelledby="score-title">
+      <div class="card" style="margin-bottom:0">
+        <div class="slider-head" style="margin-bottom:14px">
+          <div>
+            <h3 id="score-title">🧮 영구 신뢰 원장 점수 산출기</h3>
+            <div class="sub">분쟁 0건 · 기일 준수 · 권리 검증 정확도 · 응답 속도 · 완료 실적을 가중 합산 (0~100)</div>
+          </div>
+          <span class="chip chip-gold">append-only 원장 · 해시체인(설계)</span>
+        </div>
+        <div class="score-wrap">
+          <div class="score-box">
+            <div style="font-size:11.5px;letter-spacing:.16em;font-weight:800;color:#93a4c3;text-transform:uppercase">Trust Score</div>
+            <div class="score-num" id="scoreNum">95.0</div>
+            <div class="score-grade" id="scoreGrade">등급 S · 거래 배정 최우선</div>
+            <div class="score-sub">자동 매칭 시 신뢰 점수 가중치 <b>60%</b></div>
+          </div>
+          <div class="bars" id="scoreBars">
+            <div class="slider-line">
+              <div class="field-head"><label for="scDispute">최근 24개월 분쟁 건수 (30%)</label><output class="small num" id="scDisputeOut" style="color:#e9eef8;font-weight:800">0건 → 100점</output></div>
+              <input class="range" type="range" id="scDispute" min="0" max="3" step="1" value="0">
+            </div>
+            <div class="slider-line">
+              <div class="field-head"><label for="scOnTime">기일 준수율 (25%)</label><output class="small num" id="scOnTimeOut" style="color:#e9eef8;font-weight:800">97%</output></div>
+              <input class="range" type="range" id="scOnTime" min="70" max="100" step="1" value="97">
+            </div>
+            <div class="slider-line">
+              <div class="field-head"><label for="scReg">권리 검증 정확도 (25%)</label><output class="small num" id="scRegOut" style="color:#e9eef8;font-weight:800">99%</output></div>
+              <input class="range" type="range" id="scReg" min="70" max="100" step="1" value="99">
+            </div>
+            <div class="slider-line">
+              <div class="field-head"><label for="scResp">평균 응답 시간 (10%)</label><output class="small num" id="scRespOut" style="color:#e9eef8;font-weight:800">25분 → 100점</output></div>
+              <input class="range" type="range" id="scResp" min="10" max="300" step="5" value="25">
+            </div>
+            <div class="slider-line">
+              <div class="field-head"><label for="scDeals">완료 거래 실적 (10%)</label><output class="small num" id="scDealsOut" style="color:#e9eef8;font-weight:800">24건 → 60점</output></div>
+              <input class="range" type="range" id="scDeals" min="0" max="40" step="1" value="24">
+            </div>
+          </div>
+        </div>
+        <div class="bars" id="breakdown" style="margin-top:16px"></div>
+      </div>
+    </section>
+
+    <!-- 2. 중개사 매칭 : 자동 / 콕 지정 + 콜드스타트 -->
+    <section aria-labelledby="match-title" style="margin-top:22px">
+      <div class="card">
+        <div class="slider-head">
+          <div>
+            <h3 id="match-title">📍🎯 중개사 매칭 — 가까운 자동 배정 vs 콕 집어 지정</h3>
+            <div class="sub">손님이 매수를 요청하면 AI가 가장 적합한 중개사를 추천하거나, 손님이 직접 특정 중개사를 ‘콕’ 지정합니다.</div>
+          </div>
+          <span class="chip chip-em">가상 예시 데이터 · 실명·전화번호 없음</span>
+        </div>
+
+        <div style="margin-top:14px">
+          <div class="mode-toggle" role="group" aria-label="중개사 매칭 모드">
+            <button class="mode-btn" type="button" id="modeAuto" data-mode="auto" aria-pressed="true">📍 가까운 지역 자동 매칭</button>
+            <button class="mode-btn" type="button" id="modeKok" data-mode="kok" aria-pressed="false">🎯 중개사 콕 집어 지정</button>
+          </div>
+          <div class="region-row">
+            <label for="regionSel">매수 요청 지역</label>
+            <select id="regionSel">
+              <option value="pohang-buk">포항시 북구</option>
+              <option value="pohang-nam">포항시 남구</option>
+              <option value="gyeongju-cheonbuk">경주시 천북면</option>
+              <option value="seoul-gangnam">서울 강남구 (미입점 체험)</option>
+            </select>
+          </div>
+          <p class="mode-hint" id="modeHint"></p>
+          <div id="codeRow" class="code-row" hidden>
+            <input type="text" id="brokerCode" placeholder="중개사 전용 코드 입력 (예: TR-BR-PB01)" aria-label="중개사 전용 코드" autocomplete="off">
+            <button class="btn btn-ghost btn-sm" type="button" id="btnCode">코드 확인</button>
+          </div>
+          <div class="code-msg" id="codeMsg" aria-live="polite"></div>
+
+          <div id="brokerArea" aria-live="polite"></div>
+          <div id="pickedBox" class="picked" hidden></div>
+        </div>
+
+        <div class="steps3" aria-label="전국 확장 3단계">
+          <div class="step3"><b>1단계 · 0~90일</b><span>포항·경주 직영 거점 밀도 완성</span></div>
+          <div class="step3"><b>2단계 · 3~6개월</b><span>대구·경북·부산권 수요-견인 초대 확산</span></div>
+          <div class="step3"><b>3단계 · 6~12개월</b><span>전국 시·군·구 자동 커버</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 현장 검증 · 법적 보증 체크리스트 + 확정 미리보기 -->
+    <section aria-labelledby="final-title" style="margin-top:22px">
+      <div class="grid2" style="align-items:start">
+        <div class="card card-gold">
+          <div class="slider-head">
+            <div>
+              <h3 id="final-title">🛡️ 현장 검증 · 법적 보증 최종 체크리스트</h3>
+              <div class="sub">공인중개사가 현장 진실 확인과 법적 책임 보증을 마칩니다 (8항목)</div>
+            </div>
+            <span class="chip chip-gold" id="checkChip">0 / 8</span>
+          </div>
+          <div class="check-list" id="checkList">
+            <label class="check-row"><input type="checkbox" data-check><span class="check-box"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="#04261c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="check-text"><b>① 등기부등본 잔금 전 재열람</b><small>소유자·근저당·가압류 변동 확인 (인터넷등기소 — 미연결 예시)</small></span></label>
+            <label class="check-row"><input type="checkbox" data-check><span class="check-box"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="#04261c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="check-text"><b>② 신분증·등기권리자 일치 확인</b><small>매도인 본인 여부, 대리권한 확인</small></span></label>
+            <label class="check-row"><input type="checkbox" data-check><span class="check-box"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="#04261c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="check-text"><b>③ 건축물대장 · 위반건축물 확인</b><small>P2 대장과 현황 불일치 없는지</small></span></label>
+            <label class="check-row"><input type="checkbox" data-check><span class="check-box"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="#04261c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="check-text"><b>④ 체납 · 선순위 임대차 확인 (P3·P6)</b><small>국세·지방세 체납, 전입세대·확정일자·보증금 승계</small></span></label>
+            <label class="check-row"><input type="checkbox" data-check><span class="check-box"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="#04261c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="check-text"><b>⑤ 현장 실사 사진 · 실측 대조 (P5)</b><small>누수·곰팡이·소음·채광 실사와 여권 데이터 대조</small></span></label>
+            <label class="check-row"><input type="checkbox" data-check><span class="check-box"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="#04261c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="check-text"><b>⑥ 중개대상물 확인·설명서 서명 교부</b><small>공인중개사법 제25조 서면 작성·교부 (전자문서 가능)</small></span></label>
+            <label class="check-row"><input type="checkbox" data-check><span class="check-box"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="#04261c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="check-text"><b>⑦ 법정 중개보수 상한 이내 산정 확인</b><small>2억~9억 매매 상한 0.4% → 3.2억 기준 128만 원(VAT 별도) 이내</small></span></label>
+            <label class="check-row"><input type="checkbox" data-check><span class="check-box"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="#04261c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="check-text"><b>⑧ 전자계약 · 거래신고(30일 내) 안내</b><small>전자서명·전자계약 API 미연결 / 거래신고 절차 안내</small></span></label>
+          </div>
+          <div class="check-progress">
+            <span class="small muted">최종 보증 진행률</span>
+            <div class="bar"><i id="checkBar"></i></div>
+            <span class="small num" id="checkNum" style="font-weight:800">0 / 8</span>
+          </div>
+          <button class="btn btn-gold btn-block" type="button" id="btnFinal" style="margin-top:14px">📄 합의안 확정 미리보기</button>
+          <p class="small muted" style="margin-top:10px">※ 체크리스트는 로컬 시뮬레이션이며 실제 등기 열람·전자서명·거래신고 제출은 연결되어 있지 않습니다.</p>
+        </div>
+
+        <div class="card card-em" id="finalCard" style="border-style:dashed">
+          <h3>🧾 최종 보증 인증서 — 미리보기</h3>
+          <div class="sub">[합의안 확정 미리보기]를 누르면 여기에 인증서 초안이 표시됩니다.</div>
+          <div id="finalPreviewHost" style="margin-top:12px"><div class="empty">아직 확정 미리보기가 없습니다.<br>② 탭에서 합의안을 선택한 뒤(또는 기본 균형형 예시로) 미리보기를 눌러 보세요.</div></div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-disclaimer">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 16H3z" fill="none" stroke="#e5b96b" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 9.5v5M12 16.8v.6" stroke="#e5b96b" stroke-width="2" stroke-linecap="round"/></svg>
+      <span>인터랙티브 시연용 시제품 — 등기·은행·전자계약 API 미연결(예시 데이터 기반 시뮬레이션). 화면의 집 여권·구매력 배지·중개사 카드·합의안·수치는 모두 가상 예시이며, 실제 거래·계약·중개는 공인중개사법 등 관련 법령에 따라 개업공인중개사가 수행합니다.</span>
+    </div>
+    <div class="foot-meta">
+      <span>TrustRoom OS · BLUEPRINT v1.0 · 단일 HTML · 외부 CDN 0 · 완전 오프라인 동작</span>
+      <span>© 2026 TrustRoom OS (시연용 시제품)</span>
+    </div>
+  </div>
+</footer>
+
+<!-- 영상 모달 -->
+<div class="modal" id="videoModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 id="modalTitle"></h3>
+      <button class="modal-close" type="button" id="modalClose" aria-label="닫기">✕</button>
+    </div>
+    <div class="video-wrap">
+      <video id="modalVideo" controls preload="metadata" playsinline></video>
+      <div class="video-pending" id="videoPending">
+        <svg class="vp-ico" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="none" stroke="url(#gGold)" stroke-width="1.6" stroke-dasharray="4 4"/><path d="M26 21l18 11-18 11z" fill="#e5b96b"/></svg>
+        <b id="pendingTitle">영상을 불러오는 중입니다</b>
+        <p id="pendingMsg">잠시만 기다려 주세요. 영상이 준비되면 이 창에서 바로 재생됩니다.<br><code id="pendingFile">videos/ep01.mp4</code></p>
+      </div>
+    </div>
+    <ul class="modal-points" id="modalPoints"></ul>
+    <p class="modal-note" id="modalNote">※ 외부 CDN·스트리밍 없이 이 사이트에 포함된 <code>videos/</code> 파일만 재생합니다.</p>
+  </div>
+</div>
+
+<script>
+(function(){
+'use strict';
+
+/* ============ helpers ============ */
+const $  = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const round10 = n => Math.round(n / 10) * 10;
+const round5  = n => Math.round(n / 5) * 5;
+
+function fmt(m){
+  m = Math.round(m);
+  const eok = Math.floor(m / 10000), rest = m % 10000;
+  if (eok > 0 && rest > 0) return eok + '억 ' + rest.toLocaleString('ko-KR') + '만 원';
+  if (eok > 0) return eok + '억 원';
+  return m.toLocaleString('ko-KR') + '만 원';
+}
+function fmtShort(m){
+  m = Math.round(m);
+  const eok = Math.floor(m / 10000), rest = m % 10000;
+  if (eok > 0 && rest > 0) return eok + '억 ' + rest.toLocaleString('ko-KR') + '만';
+  if (eok > 0) return eok + '억';
+  return m.toLocaleString('ko-KR') + '만';
+}
+function commissionCap(p){
+  if (p < 5000)  return { rate: 0.6, fee: p * 0.006 };
+  if (p < 20000) return { rate: 0.5, fee: Math.min(80, p * 0.005) };
+  if (p < 90000) return { rate: 0.4, fee: p * 0.004 };
+  if (p < 120000) return { rate: 0.5, fee: p * 0.005 };
+  if (p < 150000) return { rate: 0.6, fee: p * 0.006 };
+  return { rate: 0.7, fee: p * 0.007 };
+}
+function feeText(p){
+  const c = commissionCap(p);
+  const f = c.fee >= 10 ? Math.round(c.fee).toLocaleString('ko-KR') : c.fee.toFixed(1);
+  return c.rate + '% · 상한 ' + f + '만 원(VAT 별도)';
+}
+function hash32(str){
+  let h = 2166136261 >>> 0;
+  for (let i = 0; i < str.length; i++){ h ^= str.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+  return ('00000000' + h.toString(16).toUpperCase()).slice(-8);
+}
+
+/* ============ Tabs ============ */
+const tabs = $$('[role="tab"]');
+const panels = $$('[role="tabpanel"]');
+function showTab(id, opts){
+  tabs.forEach(t => {
+    const on = t.dataset.tab === String(id);
+    t.setAttribute('aria-selected', on ? 'true' : 'false');
+    t.tabIndex = on ? 0 : -1;
+  });
+  panels.forEach(p => { p.hidden = (p.id !== 'panel-' + id); });
+  if (!opts || !opts.silent){
+    try { history.replaceState(null, '', '#t' + id); } catch(e){}
+    try { window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); } catch(e){ window.scrollTo(0, 0); }
+  }
+}
+tabs.forEach((t, i) => {
+  t.addEventListener('click', () => showTab(t.dataset.tab));
+  t.addEventListener('keydown', e => {
+    let n = -1;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') n = (i + 1) % tabs.length;
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') n = (i - 1 + tabs.length) % tabs.length;
+    if (e.key === 'Home') n = 0;
+    if (e.key === 'End') n = tabs.length - 1;
+    if (n >= 0){ e.preventDefault(); tabs[n].focus(); showTab(tabs[n].dataset.tab); }
+  });
+});
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-goto]');
+  if (b) showTab(b.dataset.goto);
+});
+
+/* ============ 3D Tilt ============ */
+$$('[data-tilt]').forEach(el => {
+  const parent = el.parentElement;
+  if (!parent) return;
+  const base = el.style.transform || '';
+  el.style.transform = 'rotateX(8deg) rotateY(-14deg)';
+  el.dataset.baseTilt = 'rotateX(8deg) rotateY(-14deg)';
+  parent.addEventListener('pointermove', e => {
+    if (e.pointerType === 'touch') return;
+    const r = el.getBoundingClientRect();
+    const px = clamp((e.clientX - r.left) / r.width, 0, 1) - 0.5;
+    const py = clamp((e.clientY - r.top) / r.height, 0, 1) - 0.5;
+    el.style.transform = 'rotateX(' + (-py * 16).toFixed(2) + 'deg) rotateY(' + (px * 20).toFixed(2) + 'deg)';
+  });
+  parent.addEventListener('pointerleave', () => {
+    el.style.transform = el.dataset.baseTilt;
+  });
+});
+
+/* ============ Tab 1 — Video theatre ============ */
+const VIDEOS = [
+  { ep: '1강', file: 'ep01.mp4', thumb: 'videos/ep01_thumb.jpg', title: '왜 매물 광고판을 버려야 하나? — 광고비 0원 패러다임', runtime: '2:51',
+    points: ['수요자·공급자·중개사 셋 다 불행한 구조적 원인', '광고 0% · 허위매물 0% · 찔러보기 0% · 광고비 0원 선언', '“매물 광고판” → “진실 데이터 + 의사” 운영체제로 전환'] },
+  { ep: '2강', file: 'ep02.mp4', thumb: 'videos/ep02_thumb.jpg', title: '집 여권 & 익명 구매력 배지 — 허위·찔러보기 0%', runtime: '2:48',
+    points: ['등기·대장·체납·수리·실내 3D·점유 6대 검증 원본 1장', '전화번호를 저장하지 않는 익명 구매력 배지', '번호 노출 0% · 중복·허위매물 원천 차단 구조'] },
+  { ep: '3강', file: 'ep03.mp4', thumb: 'videos/ep03_thumb.jpg', title: '블라인드 합의방 & AI 대리인 24시간 협상', runtime: '2:48',
+    points: ['조건이 겹칠 때만 열리는 암호화 합의방', '매수인 AI ↔ 매도인 AI 5라운드 협상', '합의안 3종: 균형형 · 빠른마감형 · 안전우선형'] },
+  { ep: '4강', file: 'ep04.mp4', thumb: 'videos/ep04_thumb.jpg', title: '가까운 자동 매칭 · 콕 지정 · 빈 동네 손님 1건 초대 & 합법 수익', runtime: '2:54',
+    points: ['📍 가까운 검증 중개사 자동 배정 vs 🎯 콕 집어 지정', '미입점 동네 = ‘손님 1건’ 수요-견인 무료 초대장', '광고비 0원 · 성사 기반 SaaS 수익 구조와 법적 경계'] }
+];
+function renderVideos(){
+  const host = $('#vidGrid');
+  host.innerHTML = VIDEOS.map(v => (
+    '<article class="vid-card">' +
+      '<div class="vid-thumb" style="background:url(\'' + v.thumb + '\') center/cover no-repeat;">' +
+        '<svg viewBox="0 0 64 64" aria-hidden="true" style="filter:drop-shadow(0 2px 10px rgba(0,0,0,.65));"><circle cx="32" cy="32" r="29" fill="rgba(10,16,32,.45)" stroke="url(#gGold)" stroke-width="1.6"/><path d="M26 21l18 11-18 11z" fill="#e5b96b"/></svg>' +
+        '<span class="vid-ep">' + v.ep + '</span>' +
+        '<span class="vid-runtime num">⏱ ' + v.runtime + '</span>' +
+        '<span class="vid-now" style="background:rgba(16,185,129,.88);color:#042f2e;font-weight:700;">재생 준비 완료</span>' +
+      '</div>' +
+      '<div class="vid-body">' +
+        '<h3>' + v.title + '</h3>' +
+        '<ul class="vid-points">' + v.points.map(p => '<li>' + p + '</li>').join('') + '</ul>' +
+        '<button class="btn btn-ghost btn-sm btn-play" type="button" data-ep="' + v.file + '">▶ 영상 재생 (' + v.runtime + ')</button>' +
+      '</div>' +
+    '</article>'
+  )).join('');
+}
+renderVideos();
+
+let lastFocus = null;
+function openVideo(file){
+  const v = VIDEOS.find(x => x.file === file);
+  if (!v) return;
+  lastFocus = document.activeElement;
+  const modal = $('#videoModal');
+  const video = $('#modalVideo');
+  const pending = $('#videoPending');
+  $('#modalTitle').innerHTML = '<span class="m-ep">' + v.ep + '</span>' + v.title;
+  $('#modalPoints').innerHTML = v.points.map(p => '<li>' + p + '</li>').join('');
+  $('#pendingTitle').textContent = '영상을 불러오는 중입니다';
+  $('#pendingMsg').innerHTML = '잠시만 기다려 주세요. 영상이 준비되면 이 창에서 바로 재생됩니다.<br><code id="pendingFile">videos/' + v.file + '</code>';
+  pending.hidden = false;
+  video.removeAttribute('src');
+  try { video.load(); } catch(e){}
+  modal.hidden = false;
+  document.body.classList.add('modal-open');
+  $('#modalClose').focus();
+
+  const url = 'videos/' + v.file;
+  const isHttp = location.protocol === 'http:' || location.protocol === 'https:';
+  const showError = () => {
+    pending.hidden = false;
+    $('#pendingTitle').textContent = '영상을 불러오지 못했습니다';
+    $('#pendingMsg').innerHTML = '네트워크 상태를 확인한 뒤 다시 시도해 주세요.<br><code>videos/' + v.file + '</code>';
+  };
+  const tryLoad = () => {
+    video.addEventListener('loadeddata', () => { pending.hidden = true; const p = video.play(); if (p && p.catch) p.catch(() => {}); }, { once: true });
+    video.addEventListener('error', showError, { once: true });
+    video.src = url;
+    video.load();
+  };
+  if (isHttp){
+    fetch(url, { method: 'HEAD', cache: 'no-store' })
+      .then(r => { if (r.ok) tryLoad(); else showError(); })
+      .catch(showError);
+  } else {
+    tryLoad(); // file:// → 파일이 있으면 재생, 없으면 error 이벤트로 pending 유지
+  }
+}
+function closeVideo(){
+  const modal = $('#videoModal');
+  const video = $('#modalVideo');
+  modal.hidden = true;
+  document.body.classList.remove('modal-open');
+  try { video.pause(); } catch(e){}
+  video.removeAttribute('src');
+  try { video.load(); } catch(e){}
+  if (lastFocus && lastFocus.focus) lastFocus.focus();
+}
+$('#vidGrid').addEventListener('click', e => {
+  const b = e.target.closest('.btn-play');
+  if (b) openVideo(b.dataset.ep);
+});
+$('#modalClose').addEventListener('click', closeVideo);
+$('#videoModal').addEventListener('click', e => { if (e.target === $('#videoModal')) closeVideo(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#videoModal').hidden) closeVideo(); });
+
+/* ============ Tab 2 — Blind match & AI negotiation ============ */
+const state = {
+  seller: { min: 32000, days: 50 },
+  buyer:  { max: 30000, days: 75 },
+  matched: false,
+  negotiating: false,
+  offers: null,
+  selectedDeal: null
+};
+let runSeq = 0;
+
+const elSMin = $('#sMin'), elSDays = $('#sDays'), elBMax = $('#bMax'), elBDays = $('#bDays');
+const SCALE_MIN = 25000, SCALE_MAX = 40000;
+const pct = v => ((v - SCALE_MIN) / (SCALE_MAX - SCALE_MIN)) * 100;
+
+const EMPTY_LOG = '<div class="empty">아직 협상 전입니다.<br>조건이 겹치면 <b>[🤖 AI 협상 시작]</b> 버튼이 열립니다.<br>버튼을 누르면 매수인 AI와 매도인 AI의 <b>5라운드 협상 로그</b>가 이곳에 순차로 쌓입니다.</div>';
+const EMPTY_OFFERS = '<div class="empty">5라운드 협상이 끝나면 <b>합의안 3종</b>(균형형 · 빠른마감형 · 안전우선형)이 이곳에 카드로 도출됩니다.<br>카드를 클릭해 하나를 선택하세요.</div>';
+
+function readSliders(){
+  state.seller.min = +elSMin.value;
+  state.seller.days = +elSDays.value;
+  state.buyer.max = +elBMax.value;
+  state.buyer.days = +elBDays.value;
+}
+function judge(){
+  const s = state.seller, b = state.buyer;
+  const priceOK = b.max >= s.min;
+  const dateOK = b.days >= s.days;
+  return { priceOK, dateOK, matched: priceOK && dateOK, gapPrice: b.max - s.min, gapDate: b.days - s.days };
+}
+
+function updateJudgement(resetIfChanged){
+  readSliders();
+  const j = judge();
+  const wasMatched = state.matched;
+  state.matched = j.matched;
+
+  // labels
+  $('#sMinOut').textContent = fmt(state.seller.min);
+  $('#sDaysOut').textContent = 'D+' + state.seller.days;
+  $('#bMaxOut').textContent = fmt(state.buyer.max);
+  $('#bDaysOut').textContent = 'D+' + state.buyer.days;
+  $('#lgS').textContent = fmtShort(state.seller.min);
+  $('#lgB').textContent = fmtShort(state.buyer.max);
+
+  // bar
+  const ps = pct(state.seller.min), pb = pct(state.buyer.max);
+  $('#zoneS').style.left = ps + '%';
+  $('#zoneS').style.width = (100 - ps) + '%';
+  $('#zoneB').style.left = '0%';
+  $('#zoneB').style.width = pb + '%';
+  const ov = Math.max(0, pb - ps);
+  $('#zoneOv').style.left = ps + '%';
+  $('#zoneOv').style.width = ov + '%';
+  $('#zoneBar').classList.toggle('is-open', j.matched);
+  $('#lgOv').textContent = j.matched
+    ? fmtShort(state.seller.min) + ' ~ ' + fmtShort(state.buyer.max) + ' (+' + (j.gapPrice).toLocaleString('ko-KR') + '만)'
+    : '없음';
+
+  // judge card
+  const card = $('#judgeCard');
+  card.dataset.state = j.matched ? 'open' : 'locked';
+  card.classList.toggle('is-open', j.matched);
+  $('#judgeIco').textContent = j.matched ? '🔓' : '🔒';
+  if (j.matched){
+    $('#judgeTitle').textContent = '매칭 성립 — 블라인드 합의방 OPEN';
+    $('#judgeDesc').textContent = '조건이 겹쳤습니다. 이제 AI 대리인끼리 5라운드 협상을 시작할 수 있습니다. (합의 구간: 가격 ' + fmtShort(state.seller.min) + ' ~ ' + fmtShort(state.buyer.max) + ' · 잔금 D+' + state.seller.days + ' ~ D+' + state.buyer.days + ')';
+    $('#judgeSignal').textContent = '✅ 판정 결과: 가격 겹침 +' + j.gapPrice.toLocaleString('ko-KR') + '만 원 · 잔금 겹침 ' + j.gapDate + '일 — 방이 열렸습니다.';
+  } else {
+    $('#judgeTitle').textContent = '블라인드 방 닫힘 — 조건 불일치';
+    $('#judgeDesc').textContent = '양측의 가격·잔금일·연락처는 서로에게 노출되지 않습니다. 조건이 겹치기 전에는 어떤 정보도 전달되지 않습니다.';
+    const msgs = [];
+    if (!j.priceOK) msgs.push('가격: 매수인 최대 예산이 매도인 최소 희망가보다 ' + fmt(state.seller.min - state.buyer.max) + ' 부족');
+    if (!j.dateOK)  msgs.push('잔금일: 매수인 준비(D+' + state.buyer.days + ')이 매도인 희망(D+' + state.seller.days + ')보다 ' + (state.seller.days - state.buyer.days) + '일 부족');
+    $('#judgeSignal').textContent = '🔐 판정 엔진 내부 신호(당사자에게는 표시되지 않음) — ' + msgs.join(' / ');
+  }
+
+  // reset negotiation if conditions changed or match dropped
+  if (resetIfChanged && (state.offers || state.negotiating || wasMatched !== j.matched)) resetNegotiation(true);
+  updateNegotiateBtn();
+}
+
+function updateNegotiateBtn(){
+  const btn = $('#btnNegotiate');
+  if (state.negotiating){
+    btn.disabled = true;
+    btn.textContent = '⏳ AI 협상 진행 중… (5라운드)';
+  } else if (!state.matched){
+    btn.disabled = true;
+    btn.textContent = '🔒 조건이 겹쳐야 협상이 열립니다';
+  } else if (state.offers){
+    btn.disabled = false;
+    btn.textContent = '🔁 같은 조건으로 다시 협상';
+  } else {
+    btn.disabled = false;
+    btn.textContent = '🤖 AI 협상 시작 (5라운드)';
+  }
+}
+
+function resetNegotiation(silent){
+  runSeq++;
+  state.negotiating = false;
+  state.offers = null;
+  state.selectedDeal = null;
+  $('#roundLog').innerHTML = EMPTY_LOG;
+  $('#agreements').innerHTML = EMPTY_OFFERS;
+  $('#agreements').dataset.ready = '0';
+  $('#selectedSummary').hidden = true;
+  $('#roundProgress').style.width = '0%';
+  $('#roundCount').textContent = '0 / 5 라운드';
+  $('#offerChip').textContent = '협상 전';
+  updateNegotiateBtn();
+  if (!silent) $('#roundLog').innerHTML = EMPTY_LOG;
+}
+
+function computeDeals(){
+  const S = state.seller.min, B = state.buyer.max, gap = B - S;
+  const anchor = S + round10(gap * 0.45);
+  const dS = state.seller.days, dB = state.buyer.days;
+  const dMid = clamp(round5((dS + dB) / 2), dS, dB);
+  const buyerLow = anchor - Math.max(200, round10(gap * 0.6));
+  const sellerHigh = S + Math.max(150, round10(gap * 0.5));
+  const bid = r => round10(buyerLow + (anchor - buyerLow) * r / 5);
+  const ask = r => round10(sellerHigh - (sellerHigh - anchor) * r / 5);
+  const offers = [
+    { key: 'balanced', type: '균형형', badge: '★ 추천', price: anchor, settle: dMid, deduct: 150,
+      appliance: '가전 2기 인수 (60만 원)', clause: '하자담보 6개월 · 잔금 전 재점검 1회', note: '가격·일정·안전의 균형' },
+    { key: 'fast', type: '빠른마감형', badge: '최단 잔금', price: Math.min(B, anchor + 100), settle: dS, deduct: 80,
+      appliance: '가전 원상철거 (0원)', clause: 'D+' + dS + ' 최단 잔금 · 잔금 지연 시 위약금 조항', note: '집주인 조기 잔금 · 매수인 부담 최소' },
+    { key: 'safe', type: '안전우선형', badge: '대출 안전', price: Math.min(B, anchor + 50), settle: dB, deduct: 350,
+      appliance: '가전 2기 + 정상작동 확인서', clause: '대출 미승인 시 무조건 해제 · 위약금 0 · 근저당 말소 확인 후 잔금', note: '하자·대출 리스크 최소' }
+  ];
+  return { S, B, gap, anchor, dS, dB, dMid, bid, ask, offers };
+}
+
+function buildRound(r, d){
+  const topics = ['', '가격 앵커', '잔금일 · 일정', '하자 · 수리 공제', '가전 · 특약', '최종 패키지'];
+  const b = d.bid(r), s = d.ask(r);
+  let buyerLine, sellerLine;
+  if (r === 1){
+    buyerLine = '구매력 배지(TR-B-7F3A9C2E) 검증 완료. 예산 상한 ' + fmt(d.B) + ', 잔금 D+' + d.dB + '까지 가능합니다. ' + fmt(b) + '에서 시작하겠습니다.';
+    sellerLine = '집 여권 VERIFIED-GOLD 6/6 확인. 최소 ' + fmt(d.S) + ' 아래로는 어렵습니다. ' + fmt(s) + '을 제시합니다.';
+  } else if (r === 2){
+    buyerLine = '잔금은 D+' + d.dB + '까지 필요합니다 — 대출 실행과 등기열람 일정 때문입니다.';
+    sellerLine = '가급적 D+' + d.dS + '에 받고 싶습니다. 중간 일정이면 조율 가능합니다.';
+  } else if (r === 3){
+    buyerLine = '여권 P4(2024 방수 보수 이력)·P5 실측 기준으로 하자·수리 공제 350만 원을 요청합니다.';
+    sellerLine = '이력은 확인했습니다. 350만 원은 과합니다. 150만 원까지 수용 가능합니다.';
+  } else if (r === 4){
+    buyerLine = '세탁기·에어컨 2기 인수(60만 원)와 하자담보 6개월 특약을 요청합니다.';
+    sellerLine = '가전 2기 인수는 수용하되, 잔금일 기준 위약금 조항과 시설 현황 특약을 함께 넣죠.';
+  } else {
+    buyerLine = '최종가 ' + fmt(d.anchor) + ' 수용 가능합니다. 3종 패키지로 정리해 주세요.';
+    sellerLine = '수용합니다. 균형형·빠른마감형·안전우선형 3종 합의안으로 제시합니다.';
+  }
+  return (
+    '<div class="round" data-round="' + r + '">' +
+      '<div class="round-head">' +
+        '<span class="round-no">ROUND ' + r + ' / 5</span>' +
+        '<span class="round-topic">' + topics[r] + '</span>' +
+        '<span class="round-gap">매수인 ' + fmtShort(b) + ' ↔ 매도인 ' + fmtShort(s) + '</span>' +
+      '</div>' +
+      '<div class="msg msg-buyer"><span class="who">매수인 AI</span><p>' + buyerLine + '</p></div>' +
+      '<div class="msg msg-seller"><span class="who">매도인 AI</span><p>' + sellerLine + '</p></div>' +
+    '</div>'
+  );
+}
+
+function renderOffers(d){
+  const host = $('#agreements');
+  host.innerHTML = d.offers.map(o => {
+    const cap = commissionCap(o.price);
+    const fee = cap.fee >= 10 ? Math.round(cap.fee).toLocaleString('ko-KR') : cap.fee.toFixed(1);
+    return (
+      '<div class="deal-card' + (o.key === 'balanced' ? ' is-first' : '') + '" role="radio" aria-checked="false" tabindex="0" data-key="' + o.key + '">' +
+        '<div class="deal-top"><span class="deal-type">' + o.type + '</span><span class="deal-badge">' + o.badge + '</span></div>' +
+        '<div class="deal-price num">' + fmt(o.price) + '</div>' +
+        '<div class="deal-note">' + o.note + '</div>' +
+        '<ul class="deal-list">' +
+          '<li><span>잔금일</span><b>D+' + o.settle + '</b></li>' +
+          '<li><span>하자·수리 공제</span><b>' + o.deduct + '만 원</b></li>' +
+          '<li><span>가전</span><b>' + o.appliance + '</b></li>' +
+          '<li><span>핵심 특약</span><b>' + o.clause + '</b></li>' +
+        '</ul>' +
+        '<div class="deal-fee">법정 중개보수 상한 ' + cap.rate + '% · ' + fee + '만 원(VAT 별도) 이내</div>' +
+        '<div class="deal-pick">○ 이 안으로 선택하기</div>' +
+      '</div>'
+    );
+  }).join('');
+  host.dataset.ready = '1';
+  $('#offerChip').textContent = '합의안 3종 준비 완료';
+}
+
+function selectDeal(key){
+  if (!state.offers) return;
+  const deal = state.offers.find(o => o.key === key);
+  if (!deal) return;
+  state.selectedDeal = deal;
+  $$('.deal-card').forEach(c => {
+    const on = c.dataset.key === key;
+    c.setAttribute('aria-checked', on ? 'true' : 'false');
+    c.classList.toggle('selected', on);
+    const pick = c.querySelector('.deal-pick');
+    if (pick) pick.textContent = on ? '● 선택됨 — ④ 중개사 최종 보증으로 이어집니다' : '○ 이 안으로 선택하기';
+  });
+  const sum = $('#selectedSummary');
+  sum.hidden = false;
+  sum.innerHTML =
+    '<b>선택한 합의안: ' + deal.type + '</b> · ' + fmt(deal.price) + ' · 잔금 D+' + deal.settle + ' · 공제 ' + deal.deduct + '만 원<br>' +
+    '<span class="muted small">' + deal.clause + '</span><br>' +
+    '<button class="btn btn-sm" type="button" data-goto="4">④ 중개사 최종 보증으로 이동 →</button>';
+}
+
+async function startNegotiation(){
+  if (!state.matched || state.negotiating) return;
+  resetNegotiation(true);
+  const myRun = runSeq;
+  state.negotiating = true;
+  updateNegotiateBtn();
+  $('#roundLog').innerHTML = '';
+  $('#offerChip').textContent = '협상 진행 중…';
+  const d = computeDeals();
+  const log = $('#roundLog');
+
+  for (let r = 1; r <= 5; r++){
+    await sleep(700);
+    if (myRun !== runSeq) return;
+    const wrap = document.createElement('div');
+    wrap.innerHTML = buildRound(r, d);
+    log.appendChild(wrap.firstChild);
+    log.scrollTop = log.scrollHeight;
+    $('#roundCount').textContent = r + ' / 5 라운드';
+    $('#roundProgress').style.width = (r / 5 * 100) + '%';
+  }
+  await sleep(480);
+  if (myRun !== runSeq) return;
+  state.negotiating = false;
+  state.offers = d.offers;
+  renderOffers(d);
+  updateNegotiateBtn();
+}
+
+[elSMin, elSDays, elBMax, elBDays].forEach(el => el.addEventListener('input', () => updateJudgement(true)));
+$('#btnNegotiate').addEventListener('click', startNegotiation);
+$('#btnResetNeg').addEventListener('click', () => {
+  elSMin.value = 32000; elSDays.value = 50; elBMax.value = 30000; elBDays.value = 75;
+  updateJudgement(true);
+});
+$('#btnExample').addEventListener('click', () => {
+  elSMin.value = 32000; elSDays.value = 50; elBMax.value = 32500; elBDays.value = 75;
+  updateJudgement(true);
+});
+$('#agreements').addEventListener('click', e => {
+  const c = e.target.closest('.deal-card');
+  if (c) selectDeal(c.dataset.key);
+});
+$('#agreements').addEventListener('keydown', e => {
+  if (e.key === 'Enter' || e.key === ' '){
+    const c = e.target.closest('.deal-card');
+    if (c){ e.preventDefault(); selectDeal(c.dataset.key); }
+  }
+});
+resetNegotiation(false);
+updateJudgement(false);
+
+/* ============ Tab 3 — Passport + Buyer badge ============ */
+const PP_NAMES = { P1: '등기부 권리관계', P2: '건축물대장 · 위반건축물', P3: '세금 · 체납', P4: '수리 · 하자 이력', P5: '실내 상태 · 실측 3D', P6: '점유 · 임대차 현황' };
+function updatePassport(){
+  const links = $$('[data-pp-link]');
+  let on = 0, priv = 0;
+  links.forEach(inp => {
+    const id = inp.dataset.ppLink;
+    const row = $('.pp-row[data-pp="' + id + '"]');
+    const isOn = inp.checked;
+    if (isOn) on++;
+    row.classList.toggle('is-off', !isOn);
+    const disc = $('[data-pp-disc="' + id + '"]');
+    disc.disabled = !isOn;
+    if (isOn && disc.value === 'private') priv++;
+  });
+  $('#ppCount').textContent = on + ' / 6 연동';
+  $('#ppBar').style.width = (on / 6 * 100) + '%';
+  const g = $('#ppGrade');
+  g.classList.remove('gold', 'silver', 'draft');
+  if (on === 6){ g.textContent = 'VERIFIED · GOLD'; g.classList.add('gold'); }
+  else if (on >= 4){ g.textContent = 'VERIFIED · SILVER (보완 필요)'; g.classList.add('silver'); }
+  else { g.textContent = 'DRAFT (합의방 입장 불가)'; g.classList.add('draft'); }
+  $('#ppWarn').hidden = on === 6;
+  $('#ppWarnDisc').hidden = priv === 0;
+}
+$$('[data-pp-link]').forEach(inp => inp.addEventListener('change', updatePassport));
+$$('[data-pp-disc]').forEach(sel => sel.addEventListener('change', updatePassport));
+updatePassport();
+
+const elOwn = $('#own'), elLoan = $('#loan'), elMove = $('#movein');
+let badgeIssued = false;
+function readBadgeInputs(){
+  const own = +elOwn.value, loan = +elLoan.value, move = +elMove.value;
+  const conds = $$('#chipRow input:checked').map(i => i.dataset.cond);
+  return { own, loan, move, conds };
+}
+function updateBadgeLabels(){
+  $('#ownOut').textContent = fmt(+elOwn.value);
+  $('#loanOut').textContent = fmt(+elLoan.value);
+  if (badgeIssued){
+    $('#badgeResult').classList.add('is-stale');
+    $('#brStale').hidden = false;
+  }
+}
+[elOwn, elLoan].forEach(el => el.addEventListener('input', updateBadgeLabels));
+elMove.addEventListener('change', updateBadgeLabels);
+$$('#chipRow input').forEach(c => c.addEventListener('change', updateBadgeLabels));
+
+function issueBadge(){
+  const b = readBadgeInputs();
+  const maxBid = b.own + b.loan;
+  const token = 'TR-B-' + hash32([b.own, b.loan, b.move, b.conds.slice().sort().join('|')].join(':'));
+  const hasLoanApproval = b.conds.indexOf('대출 사전승인 완료') >= 0;
+  const level = (hasLoanApproval || (b.conds.indexOf('현금 매수') >= 0 && b.loan === 0)) ? 'L2 서류 검증' : 'L1 자기신고';
+  const valid = new Date(Date.now() + 60 * 86400000);
+  const validStr = valid.getFullYear() + '.' + String(valid.getMonth() + 1).padStart(2, '0') + '.' + String(valid.getDate()).padStart(2, '0') + '까지';
+  const ownLo = Math.max(0, Math.round(b.own * 0.9 / 100) * 100), ownHi = b.own;
+  $('#brId').textContent = token;
+  $('#brLevel').textContent = level;
+  $('#brPhone').textContent = 'NOT_STORED — 저장 안 함';
+  $('#brOwn').textContent = fmtShort(ownLo) + ' ~ ' + fmtShort(ownHi) + ' (범위)';
+  $('#brLoan').textContent = b.loan === 0 ? '없음 (현금)' : fmtShort(Math.max(0, Math.round(b.loan * 0.9 / 100) * 100)) + ' ~ ' + fmtShort(b.loan);
+  $('#brMax').textContent = fmt(maxBid);
+  $('#brMove').textContent = 'D+' + b.move + ' 이내';
+  $('#brNote').textContent = '조건: ' + (b.conds.length ? b.conds.join(' · ') : '선택 없음') + ' · 유효기간 ' + validStr + ' · 이름은 ‘박○○’ 마스킹, 전화번호 필드는 생성되지 않았습니다.';
+  $('#badgeResult').classList.remove('is-stale');
+  $('#brStale').hidden = true;
+  badgeIssued = true;
+}
+$('#btnIssue').addEventListener('click', issueBadge);
+
+/* ============ Tab 4 — Trust ledger ============ */
+const scEls = { dispute: $('#scDispute'), onTime: $('#scOnTime'), reg: $('#scReg'), resp: $('#scResp'), deals: $('#scDeals') };
+function updateScore(){
+  const dis = +scEls.dispute.value, onT = +scEls.onTime.value, reg = +scEls.reg.value, resp = +scEls.resp.value, deals = +scEls.deals.value;
+  const D = dis === 0 ? 100 : (dis === 1 ? 50 : 0);
+  const T = onT, R = reg;
+  const Sp = resp <= 60 ? 100 : (resp <= 240 ? 70 : 40);
+  const V = Math.min(100, Math.round(deals * 2.5));
+  const parts = [
+    { key: '분쟁 0건', w: 30, s: D },
+    { key: '기일 준수율', w: 25, s: T },
+    { key: '권리 검증 정확도', w: 25, s: R },
+    { key: '응답·조율 속도', w: 10, s: Sp },
+    { key: '완료 거래 실적', w: 10, s: V }
+  ];
+  const score = parts.reduce((a, p) => a + p.s * p.w / 100, 0);
+
+  $('#scDisputeOut').textContent = dis + '건 → ' + D + '점';
+  $('#scOnTimeOut').textContent = onT + '%';
+  $('#scRegOut').textContent = reg + '%';
+  $('#scRespOut').textContent = resp + '분 → ' + Sp + '점';
+  $('#scDealsOut').textContent = deals + '건 → ' + V + '점';
+
+  $('#scoreNum').textContent = score.toFixed(1);
+  const g = $('#scoreGrade');
+  let grade, note;
+  if (score >= 90){ grade = '등급 S'; note = '거래 배정 최우선'; }
+  else if (score >= 80){ grade = '등급 A'; note = '자동 매칭 후보 1~2순위'; }
+  else if (score >= 70){ grade = '등급 B'; note = '배정 가능'; }
+  else if (score >= 60){ grade = '등급 C'; note = '거리·전문분야 우수 시 배정'; }
+  else { grade = '배정 제외'; note = '60점 미만 — 원장 개선 필요'; }
+  g.textContent = score < 60 ? grade : (grade + ' · ' + note);
+  g.style.borderColor = score >= 80 ? 'rgba(229,185,107,.45)' : (score >= 60 ? 'rgba(148,163,184,.4)' : 'rgba(248,113,113,.5)');
+  g.style.color = score >= 80 ? '#f1cf95' : (score >= 60 ? '#cbd5e1' : '#fca5a5');
+
+  $('#breakdown').innerHTML = parts.map(p =>
+    '<div class="bar-row">' +
+      '<span class="lbl">' + p.key + ' <span class="muted" style="font-weight:600">(' + p.w + '%)</span></span>' +
+      '<span class="val">' + p.s + '점 × ' + p.w + '% = ' + (p.s * p.w / 100).toFixed(1) + '</span>' +
+      '<span class="track"><i style="width:' + p.s + '%"></i></span>' +
+    '</div>'
+  ).join('');
+}
+Object.values(scEls).forEach(el => el.addEventListener('input', updateScore));
+updateScore();
+
+/* ---- Brokers (가상 예시 · 실명/전화번호 없음) ---- */
+const REGIONS = {
+  'pohang-buk': { name: '포항시 북구', brokers: [
+    { id: 'pb1', name: '북구 ○○공인중개사 A', score: 94.2, deals: 38, disputes: 0, dist: 0.8, spec: ['아파트', '매매'], specMatch: true, resp: '응답 가능', respScore: 100, years: 12, code: 'TR-BR-PB01' },
+    { id: 'pb2', name: '북구 ○○공인중개사 B', score: 88.7, deals: 22, disputes: 0, dist: 2.1, spec: ['빌라·주택', '상가'], specMatch: false, resp: '응답 가능 (평균 18분)', respScore: 100, years: 8, code: 'TR-BR-PB02' },
+    { id: 'pb3', name: '북구 ○○공인중개사 C', score: 81.5, deals: 11, disputes: 0, dist: 3.4, spec: ['아파트', '토지'], specMatch: true, resp: '통화 중 (2시간 내)', respScore: 40, years: 5, code: 'TR-BR-PB03' }
+  ]},
+  'pohang-nam': { name: '포항시 남구', brokers: [
+    { id: 'pn1', name: '남구 ○○공인중개사 D', score: 91.0, deals: 31, disputes: 0, dist: 1.2, spec: ['아파트', '분양'], specMatch: true, resp: '응답 가능', respScore: 100, years: 10, code: 'TR-BR-PN01' },
+    { id: 'pn2', name: '남구 ○○공인중개사 E', score: 85.3, deals: 19, disputes: 0, dist: 2.6, spec: ['빌라·주택', '아파트'], specMatch: true, resp: '응답 가능 (평균 22분)', respScore: 100, years: 7, code: 'TR-BR-PN02' },
+    { id: 'pn3', name: '남구 ○○공인중개사 F', score: 76.8, deals: 9, disputes: 1, dist: 4.1, spec: ['상가', '토지'], specMatch: false, resp: '부재중 (4시간 내)', respScore: 40, years: 4, code: 'TR-BR-PN03' }
+  ]},
+  'gyeongju-cheonbuk': { name: '경주시 천북면', brokers: [
+    { id: 'gc1', name: '천북면 ○○공인중개사 G', score: 89.6, deals: 17, disputes: 0, dist: 0.9, spec: ['주택', '펜션·토지'], specMatch: false, resp: '응답 가능', respScore: 100, years: 9, code: 'TR-BR-GC01' },
+    { id: 'gc2', name: '천북면 ○○공인중개사 H', score: 82.4, deals: 12, disputes: 0, dist: 1.8, spec: ['아파트', '전원주택'], specMatch: true, resp: '응답 가능 (평균 30분)', respScore: 100, years: 6, code: 'TR-BR-GC02' }
+  ]},
+  'seoul-gangnam': { name: '서울 강남구', brokers: [] }
+};
+const brokerState = { mode: 'auto', region: 'pohang-buk', selectedId: null };
+
+function autoScore(b){
+  const distScore = clamp(100 - b.dist * 20, 0, 100);
+  return b.score * 0.60 + distScore * 0.20 + (b.specMatch ? 100 : 60) * 0.15 + b.respScore * 0.05;
+}
+function setMode(mode){
+  brokerState.mode = mode;
+  brokerState.selectedId = null;
+  $('#modeAuto').setAttribute('aria-pressed', mode === 'auto' ? 'true' : 'false');
+  $('#modeKok').setAttribute('aria-pressed', mode === 'kok' ? 'true' : 'false');
+  $('#codeRow').hidden = mode !== 'kok';
+  $('#codeMsg').textContent = '';
+  $('#modeHint').innerHTML = mode === 'auto'
+    ? '📍 <b>가까운 검증 중개사 자동 배정</b> — 선택한 시·군·구에서 <b>신뢰 원장 점수 60% + 거리 20% + 전문분야 15% + 응답 상태 5%</b>로 AI가 1~3순위를 추천합니다. 손님은 언제든 다른 중개사를 콕 지정할 수 있습니다.'
+    : '🎯 <b>중개사 콕 집어 지정</b> — 지인 소개, 직접 검색, 또는 중개사 전용 코드(원장 프로필)로 손님이 직접 선택합니다. 자동 배정은 건너뛰고, 선택한 중개사가 우선 배정됩니다.';
+  renderBrokers();
+}
+function renderBrokers(){
+  const region = REGIONS[brokerState.region];
+  const host = $('#brokerArea');
+  const picked = $('#pickedBox');
+  const list = region.brokers.slice();
+
+  if (list.length === 0){
+    host.innerHTML = coldStartHTML();
+    picked.hidden = true;
+    return;
+  }
+  if (brokerState.mode === 'auto'){
+    list.sort((a, b) => autoScore(b) - autoScore(a));
+  } else {
+    list.sort((a, b) => b.score - a.score);
+  }
+  const topId = brokerState.mode === 'auto' ? list[0].id : null;
+
+  host.innerHTML = '<div class="broker-list">' + list.map((b, i) => {
+    const sc = autoScore(b);
+    const sel = brokerState.selectedId === b.id;
+    const rank = brokerState.mode === 'auto' ? (i + 1) + '순위' : '후보 ' + (i + 1);
+    return (
+      '<div class="broker-card' + (i === 0 && brokerState.mode === 'auto' ? ' is-top' : '') + (sel ? ' selected' : '') + '" data-broker="' + b.id + '">' +
+        '<div class="broker-head">' +
+          '<span class="broker-rank">' + rank + '</span>' +
+          '<span class="broker-name">' + b.name + ' <em>가상 예시 · 실명/전화번호 없음</em></span>' +
+          '<span class="broker-score num">' + b.score.toFixed(1) + '</span>' +
+        '</div>' +
+        '<div class="broker-meta">' +
+          '<span class="chip">완료 거래 ' + b.deals + '건</span>' +
+          '<span class="chip chip-em">분쟁 ' + b.disputes + '건</span>' +
+          '<span class="chip">거리 ' + b.dist + 'km</span>' +
+          '<span class="chip">전문 ' + b.spec.join('·') + '</span>' +
+          '<span class="chip' + (b.respScore === 100 ? ' chip-gold' : '') + '">' + b.resp + '</span>' +
+          '<span class="chip">경력 ' + b.years + '년</span>' +
+        '</div>' +
+        '<div class="broker-auto">자동 매칭 점수 <b class="num">' + sc.toFixed(1) + '</b> · 신뢰 ' + b.score.toFixed(1) + '×60% + 거리 ' + Math.round(clamp(100 - b.dist * 20, 0, 100)) + '×20% + 전문 ' + (b.specMatch ? 100 : 60) + '×15% + 응답 ' + b.respScore + '×5%</div>' +
+        '<div class="broker-foot">' +
+          '<span class="broker-code">중개사 코드 ' + b.code + ' (가상)</span>' +
+          '<button class="btn btn-ghost btn-sm" type="button" data-pick="' + b.id + '">' + (brokerState.mode === 'auto' ? '이 중개사로 배정받기' : '🎯 이 중개사로 콕 지정') + '</button>' +
+        '</div>' +
+      '</div>'
+    );
+  }).join('') + '</div>';
+
+  const chosen = brokerState.selectedId ? list.find(b => b.id === brokerState.selectedId) : null;
+  if (chosen){
+    picked.hidden = false;
+    picked.innerHTML = (brokerState.mode === 'kok'
+      ? '🎯 <b>직접 지정됨: ' + chosen.name + '</b> (' + region.name + ' · ' + chosen.code + ') — 자동 배정을 건너뛰고 이 중개사가 우선 배정됩니다. 신뢰 점수 ' + chosen.score.toFixed(1) + ' · 분쟁 ' + chosen.disputes + '건.'
+      : '📍 <b>이 중개사로 배정: ' + chosen.name + '</b> (' + region.name + ') — 자동 매칭 점수 ' + autoScore(chosen).toFixed(1) + '. 배정 요청 후 24시간 무응답이면 다음 순위로 자동 이월됩니다.');
+  } else if (brokerState.mode === 'auto'){
+    picked.hidden = false;
+    picked.innerHTML = '📍 <b>자동 배정 1순위: ' + list[0].name + '</b> — 자동 매칭 점수 ' + autoScore(list[0]).toFixed(1) + '. 마음에 들지 않으면 다른 중개사를 콕 지정하거나 [🎯 중개사 콕 집어 지정] 모드로 바꿀 수 있습니다.';
+  } else {
+    picked.hidden = true;
+  }
+}
+
+function coldStartHTML(){
+  return (
+    '<div class="cold-card">' +
+      '<div class="cold-top">' +
+        '<div class="cold-zero"><span class="num">0</span><small>입점 중개사</small></div>' +
+        '<h3>아직 입점 중개사 0곳 — 전국을 다 모을 때까지 기다리지 않습니다</h3>' +
+      '</div>' +
+      '<p>이 동네에 매수 요청이 접수되자, AI가 <b>검증된 익명 구매력 배지 + 매물 조건 1건</b>을 패키징해 해당 지역 개업공인중개사에게 보낼 <b>‘광고비 0원 · 이미 검증된 진짜 손님 1건 도착’</b> 초대장을 자동으로 준비했습니다. 손님 1건이 그 동네 중개사를 0원 입점으로 데려옵니다.</p>' +
+      '<div class="cold-req">' +
+        '<span class="chip chip-gold">수요-견인 초대 · Demand-Pull Invite</span>' +
+        '<span class="chip chip-em">구매력 배지 TR-B-7F3A9C2E</span>' +
+        '<span class="chip">최대 3.25억</span>' +
+        '<span class="chip">대출 사전승인 완료</span>' +
+        '<span class="chip">입주 D+75</span>' +
+        '<span class="chip chip-gold">희망 지역 서울 강남구</span>' +
+        '<span class="chip">실명·전화번호 비공개</span>' +
+      '</div>' +
+      '<button class="btn" type="button" id="btnInvite" style="margin-top:14px">✉ 무료 초대장 미리보기</button>' +
+      '<div id="inviteHost"></div>' +
+    '</div>'
+  );
+}
+function inviteHTML(){
+  return (
+    '<div class="invite" id="invitePreview">' +
+      '<span class="invite-stamp">미리보기 · 실제 발송 미연결</span>' +
+      '<h4>[TrustRoom OS] 광고비 0원 · 이미 검증된 진짜 손님 1건이 도착했습니다 (초대코드 INV-GN-8F3A)</h4>' +
+      '<div class="invite-meta">수신: 서울 강남구 개업공인중개사 사무소 대표님<br>발신: TrustRoom OS 자동 매칭 엔진 · 수신 거부 링크 포함</div>' +
+      '<ul class="invite-body">' +
+        '<li>이 지역에 <b>매수 요청 1건</b>이 접수되어 초대장을 드립니다. 손님은 <b>익명 구매력 배지</b>로 검증됐습니다 — 최대 3.25억 · 대출 사전승인 완료 · 입주 D+75.</li>' +
+        '<li>손님의 <b>실명·전화번호는 공개되지 않습니다</b>. 매칭 성립 + 양측 동의 후에만 중개사를 경유해 연결됩니다.</li>' +
+        '<li><b>입점비 0원 · 광고비 0원 · 노출 순위 판매 없음.</b> 개업공인중개사 등록번호 확인 후 0원으로 입점합니다.</li>' +
+        '<li><b>성사 시에만 건당 29만 원(VAT 별도)</b> — 실패 시 0원. 신뢰 원장에 분쟁 0·기일 준수·검증 정확도가 쌓여 다음 손님이 자동 배정됩니다.</li>' +
+        '<li>이 초대는 개업공인중개사 사무소 공개 연락처로만 발송되며, 회신 ‘거부’ 또는 수신거부 클릭 시 즉시 명부에서 제외됩니다.</li>' +
+      '</ul>' +
+      '<div class="invite-foot">※ 시제품 미리보기입니다. 실제 문자·알림 발송 및 등록정보 실시간 조회는 연결되어 있지 않습니다. 손님의 자유로운 중개사 선택권은 항상 보장됩니다.</div>' +
+    '</div>'
+  );
+}
+
+$('#modeAuto').addEventListener('click', () => setMode('auto'));
+$('#modeKok').addEventListener('click', () => setMode('kok'));
+$('#regionSel').addEventListener('change', e => {
+  brokerState.region = e.target.value;
+  brokerState.selectedId = null;
+  $('#codeMsg').textContent = '';
+  renderBrokers();
+});
+$('#brokerArea').addEventListener('click', e => {
+  const pick = e.target.closest('[data-pick]');
+  if (pick){
+    brokerState.selectedId = pick.dataset.pick;
+    renderBrokers();
+    return;
+  }
+  const inv = e.target.closest('#btnInvite');
+  if (!inv) return;
+  const host = $('#inviteHost');
+  if (inv.dataset.open === '1'){
+    host.innerHTML = '';
+    inv.textContent = '✉ 무료 초대장 미리보기';
+    inv.dataset.open = '0';
+  } else {
+    host.innerHTML = inviteHTML();
+    inv.textContent = '✉ 초대장 다시 접기';
+    inv.dataset.open = '1';
+  }
+});
+$('#btnCode').addEventListener('click', () => {
+  const val = ($('#brokerCode').value || '').trim().toUpperCase();
+  const msg = $('#codeMsg');
+  if (!val){ msg.className = 'code-msg err'; msg.textContent = '중개사 전용 코드를 입력해 주세요. (예: TR-BR-PB01)'; return; }
+  let found = null, foundRegion = null;
+  Object.keys(REGIONS).forEach(rk => {
+    REGIONS[rk].brokers.forEach(b => { if (b.code === val){ found = b; foundRegion = rk; } });
+  });
+  if (!found){ msg.className = 'code-msg err'; msg.textContent = '일치하는 중개사 코드가 없습니다. (가상 예시 코드: TR-BR-PB01 · TR-BR-PN01 · TR-BR-GC01)'; return; }
+  if (foundRegion !== brokerState.region){
+    brokerState.region = foundRegion;
+    $('#regionSel').value = foundRegion;
+  }
+  brokerState.selectedId = found.id;
+  msg.className = 'code-msg ok';
+  msg.textContent = '✔ 코드 확인됨: ' + found.name + ' (' + REGIONS[foundRegion].name + ') — 콕 지정되었습니다.';
+  renderBrokers();
+});
+
+/* ---- Checklist ---- */
+function updateChecks(){
+  const all = $$('#checkList [data-check]');
+  const done = all.filter(c => c.checked).length;
+  $('#checkNum').textContent = done + ' / ' + all.length;
+  $('#checkChip').textContent = done + ' / ' + all.length;
+  $('#checkBar').style.width = (done / all.length * 100) + '%';
+}
+$('#checkList').addEventListener('change', updateChecks);
+updateChecks();
+
+/* ---- Final preview ---- */
+const FALLBACK_DEAL = { key: 'balanced', type: '균형형', price: 32000, settle: 65, deduct: 150, appliance: '가전 2기 인수 (60만 원)', clause: '하자담보 6개월 · 잔금 전 재점검 1회' };
+function currentBrokerName(){
+  const region = REGIONS[brokerState.region];
+  if (!region.brokers.length) return '미입점 지역 — 수요-견인 초대장 발송 대기 (0곳)';
+  if (brokerState.selectedId){
+    const b = region.brokers.find(x => x.id === brokerState.selectedId);
+    if (b) return b.name + ' (' + region.name + ')';
+  }
+  if (brokerState.mode === 'auto'){
+    const sorted = region.brokers.slice().sort((a, b) => autoScore(b) - autoScore(a));
+    return sorted[0].name + ' (' + region.name + ') · 자동 매칭 1순위';
+  }
+  return '콕 지정 대기 중';
+}
+function renderFinalPreview(){
+  const deal = state.selectedDeal || FALLBACK_DEAL;
+  const isFallback = !state.selectedDeal;
+  const checks = $$('#checkList [data-check]');
+  const done = checks.filter(c => c.checked).length;
+  const cap = commissionCap(deal.price);
+  const fee = cap.fee >= 10 ? Math.round(cap.fee).toLocaleString('ko-KR') : cap.fee.toFixed(1);
+  const ok = done === checks.length;
+  $('#finalPreviewHost').innerHTML =
+    '<div class="final-preview" id="finalPreview">' +
+      '<div class="fp-head">' +
+        '<h3>🧾 최종 보증 인증서 (초안)</h3>' +
+        '<span class="fp-seal' + (ok ? ' ok' : '') + '">' + (ok ? '✔ 현장 검증 8/8 완료' : '현장 검증 ' + done + '/8 — 미완 항목 있음') + '</span>' +
+      '</div>' +
+      '<div class="fp-grid">' +
+        '<div>집 여권<b>TR-P-2026-000127 · VERIFIED GOLD (6/6)</b></div>' +
+        '<div>매수인 익명 배지<b>TR-B-7F3A9C2E · 번호 노출 0%</b></div>' +
+        '<div>선택한 합의안<b>' + deal.type + (isFallback ? ' (예시 — ② 탭 미선택)' : '') + '</b></div>' +
+        '<div>합의 가격<b>' + fmt(deal.price) + '</b></div>' +
+        '<div>잔금일<b>D+' + deal.settle + '</b></div>' +
+        '<div>하자·수리 공제<b>' + deal.deduct + '만 원</b></div>' +
+        '<div>가전 인수<b>' + deal.appliance + '</b></div>' +
+        '<div>핵심 특약<b>' + deal.clause + '</b></div>' +
+        '<div>담당 중개사<b>' + currentBrokerName() + '</b></div>' +
+        '<div>법정 중개보수 상한<b>' + cap.rate + '% · ' + fee + '만 원 (VAT 별도) 이내</b></div>' +
+      '</div>' +
+      '<div class="fp-note">현장 검증 체크 ' + done + '/8 · ' + (ok ? '최종 보증 서명 준비 완료.' : '남은 항목을 체크하면 최종 보증 서명이 열립니다.') + '<br>※ 로컬 시뮬레이션 — 전자서명·전자계약·거래신고 제출은 미연결입니다.</div>' +
+    '</div>';
+}
+$('#btnFinal').addEventListener('click', () => {
+  renderFinalPreview();
+  const el = $('#finalPreview');
+  if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+});
+
+/* ============ init ============ */
+(function init(){
+  const h = (location.hash || '').replace('#t', '');
+  if (h === '2' || h === '3' || h === '4') showTab(h, { silent: true });
+  setMode('auto');
+})();
+
+})();
+</script>
+<!-- 공용 PWA 설치 버튼(📲 앱 설치) + 서비스워커 등록 · 공용 모바일 ← 이전 버튼 -->
+<script src="/shared/pwa-install.js" defer data-app="트러스트-룸 OS" data-sw="sw.js"></script>
+<script src="/shared/mobile-back.js" defer></script>
+</body>
+</html>
