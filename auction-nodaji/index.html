@@ -471,6 +471,36 @@ table.cmp-tbl tr:last-child td{border-bottom:none}
 .ft-cta-box .ft-cta-btn{flex:0 0 auto;border:0;background:linear-gradient(135deg,#ffd45e,#e8ae3a);color:#1b1608;border-radius:999px;padding:10px 16px;font-size:13px;font-weight:800;cursor:pointer;font-family:inherit;white-space:nowrap}
 @media (max-width:560px){.ft-banner .ft-cta,.ft-cta-box .ft-cta-btn{width:100%;justify-content:center}}
 .ag-openbox[hidden]{display:none!important}
+/* ===== 📊 2026-12 저경쟁·단독낙찰 역발상 레이더 (v7 추가 · 기존 기능 100% 유지) ===== */
+.reverse-radar{margin-bottom:10px}
+.rr-lead{margin:0 0 10px;font-size:12.5px;color:#d6e6ea;line-height:1.6}
+.rr-lead b{color:var(--gold-soft)}
+.rr-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.rr-box{border:1px solid var(--line);border-radius:12px;padding:9px 11px;background:rgba(2,16,26,.42);min-width:0}
+.rr-box span{display:block;font-size:10.8px;color:var(--muted);line-height:1.4}
+.rr-box b{display:block;font-size:21px;letter-spacing:-.02em;color:var(--mint);font-variant-numeric:tabular-nums;line-height:1.25;overflow-wrap:anywhere}
+.rr-box.gold{border-color:rgba(246,201,100,.38)}
+.rr-box.gold b{color:var(--gold)}
+.rr-box em{display:block;font-style:normal;font-size:10.8px;color:#c6dbe3;line-height:1.45;margin-top:2px}
+.rr-details{margin-top:10px;border:1px solid var(--line);border-radius:12px;background:rgba(2,16,26,.3);overflow:hidden}
+.rr-details summary{cursor:pointer;padding:10px 12px;font-size:12px;font-weight:800;color:var(--mint-soft);list-style:none;display:flex;justify-content:space-between;align-items:center}
+.rr-details summary::-webkit-details-marker{display:none}
+.rr-details summary::after{content:"＋";color:var(--mint);font-weight:800}
+.rr-details[open] summary::after{content:"－"}
+.rr-details-body{padding:0 12px 12px}
+.rr-details .tbl-wrap{margin-top:6px}
+.rr-check-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:14px 0 6px}
+.rr-check-head h4{margin:0;font-size:13.5px;letter-spacing:-.01em}
+.rr-check-head .cnt{font-size:11px;color:var(--muted);font-weight:600}
+.rr-check-reset{border:1px solid var(--line-2);background:rgba(255,255,255,.05);color:var(--text);border-radius:999px;padding:4px 10px;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit}
+.rr-check-reset:hover{border-color:var(--gold)}
+.rr-check .ck-t{display:block;font-weight:700;font-size:12.2px;line-height:1.45}
+.rr-disclaimer{margin-top:8px;font-size:11px;color:var(--muted);line-height:1.55}
+.rr-disclaimer b{color:var(--gold-soft)}
+.rr-academy{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;align-items:center}
+.rr-academy .rr-academy-lab{font-size:11px;font-weight:800;color:var(--mint-soft);letter-spacing:.02em}
+@media (max-width:980px){.rr-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.rr-grid{grid-template-columns:1fr}.rr-box b{font-size:19px}}
 </style>
 <link rel="stylesheet" href="./lectures.css">
 <script type="application/ld+json">
@@ -657,6 +687,65 @@ table.cmp-tbl tr:last-child td{border-bottom:none}
       </div>
       <p class="hint">※ 명도 절차는 제도상 일반 원칙이며 개별 물건의 점유 관계·특수조건에 따라 달라집니다. 매각물건명세서·공매 공고문을 반드시 확인하세요.</p>
     </section>
+
+    <!-- ===== 📊 2026-12 저경쟁·단독낙찰 역발상 레이더 (v7 추가 · 기존 기능 100% 유지) ===== -->
+    <section class="card reverse-radar" id="reverseRadar" aria-label="2026-12 저경쟁·단독낙찰 역발상 레이더">
+      <h3 class="card-title">📊 2026-12 저경쟁·단독낙찰 역발상 레이더 <span class="cnt">기준 2026-12-29 · 출처 미공 「2026년 12월 경매·공매 통계」</span></h3>
+      <p class="rr-lead">남들이 안 보는 곳에 <b>저경쟁·단독낙찰</b> 기회가 있습니다. 다만 <b>싸게 낙찰되는 데는 이유가 있습니다</b>. 아래 2026년 12월 실측 통계로 판을 읽고, 「5대 함정 체크리스트」로 걸러낸 뒤 입찰을 검토하세요.</p>
+      <div class="rr-grid">
+        <div class="rr-box"><span>전국 법원경매 매각률 · 매각가율</span><b>21.9% · 53.2%</b><em>진행 30,250건 → 매각 6,633건 (12월 1~29일) · 경북 47.2% · 강원 35.4%</em></div>
+        <div class="rr-box"><span>온비드 공매 단독낙찰</span><b>59%</b><em>낙찰 763건 중 · 평균 입찰자 2.20명</em></div>
+        <div class="rr-box gold"><span>온비드 상업용 입찰자 단 1명</span><b>72%</b><em>상업용 낙찰 123건 중 · 평균 입찰자 1.53명</em></div>
+        <div class="rr-box gold"><span>온비드 상업용 감정가 대비 낙찰가</span><b>26%</b><em>낙찰가 ÷ 감정가 가운데 값 (전월 대비 +5.0%p)</em></div>
+      </div>
+      <details class="rr-details" id="rrStatsDetails">
+        <summary>📈 법원경매 시·도별 · 온비드 용도별 실측 표 자세히 보기</summary>
+        <div class="rr-details-body">
+          <div class="tbl-wrap"><table class="tbl" aria-label="2026년 12월 법원경매 시·도별 실측">
+            <thead><tr><th>법원경매 (12월 1~29일)</th><th class="num">진행</th><th class="num">매각</th><th class="num">매각률</th><th class="num">매각가율</th></tr></thead>
+            <tbody>
+              <tr><td><b>전국</b></td><td class="num">30,250</td><td class="num">6,633</td><td class="num">21.9%</td><td class="num gold">53.2%</td></tr>
+              <tr><td>경북</td><td class="num">2,045</td><td class="num">391</td><td class="num">19.1%</td><td class="num gold">47.2%</td></tr>
+              <tr><td>강원</td><td class="num">954</td><td class="num">165</td><td class="num">17.3%</td><td class="num gold">35.4%</td></tr>
+              <tr><td>대구</td><td class="num">1,066</td><td class="num">275</td><td class="num">25.8%</td><td class="num">54.6%</td></tr>
+            </tbody>
+          </table></div>
+          <div class="tbl-wrap"><table class="tbl" aria-label="2026년 12월 온비드 공매 용도별 실측">
+            <thead><tr><th>온비드 공매 (12월 1~29일)</th><th class="num">낙찰</th><th class="num">단독낙찰</th><th class="num">평균 입찰자</th><th class="num">감정가 대비 낙찰가</th></tr></thead>
+            <tbody>
+              <tr><td><b>전체</b></td><td class="num">763건</td><td class="num gold">59%</td><td class="num">2.20명</td><td class="num">39%</td></tr>
+              <tr><td>주거용</td><td class="num">298건</td><td class="num">55%</td><td class="num">2.76명</td><td class="num">56%</td></tr>
+              <tr><td>상업용</td><td class="num">123건</td><td class="num gold">72%</td><td class="num">1.53명</td><td class="num gold">26%</td></tr>
+              <tr><td>토지</td><td class="num">341건</td><td class="num">58%</td><td class="num">1.97명</td><td class="num">22%</td></tr>
+              <tr><td>그 밖</td><td class="num">1건</td><td class="num">—</td><td class="num">—</td><td class="num">—</td></tr>
+            </tbody>
+          </table></div>
+          <p class="hint">※ 매각률 = 매각 ÷ 진행, 매각가율 = 매각가 합 ÷ 감정가 합. 온비드 '감정가 대비 낙찰가'는 낙찰가 ÷ 감정가의 <b>가운데 값(중앙값)</b>입니다. 경매와 공매는 집계 방식이 달라 합산하지 않고 따로 봅니다.</p>
+        </div>
+      </details>
+
+      <div class="rr-check-head">
+        <h4>⚠️ 초저가·단독낙찰 함정 방지 5대 체크리스트</h4>
+        <span class="cnt" id="rrCheckCount">0 / 5 점검 완료</span>
+        <button type="button" class="rr-check-reset" id="rrCheckReset">체크 초기화</button>
+      </div>
+      <div class="rr-checks" id="rrChecks">
+        <label class="check rr-check"><input type="checkbox" data-rr-check="ck1"><span><span class="ck-t">1. 선순위 임차인·대항력·보증금 인수 여부</span><span class="ck-sub">매각물건명세서·전입세대확인서로 대항력 있는 임차인과 낙찰자가 인수할 보증금을 확인했나요?</span></span></label>
+        <label class="check rr-check"><input type="checkbox" data-rr-check="ck2"><span><span class="ck-t">2. 공매 체납세금·당해세·국세/지방세 배분 순위</span><span class="ck-sub">체납 세금·당해세의 배당 순위와 낙찰자 부담분(인수 여부)을 공매 공고문에서 확인했나요?</span></span></label>
+        <label class="check rr-check"><input type="checkbox" data-rr-check="ck3"><span><span class="ck-t">3. 집합건물 관리비 체납(전유/공용) 및 원상회복 비용</span><span class="ck-sub">상가·오피스 등 상업용은 관리비 체납과 원상회복(철거·원복) 비용이 낙찰가에 숨어 있는 경우가 많습니다. 반영했나요?</span></span></label>
+        <label class="check rr-check"><input type="checkbox" data-rr-check="ck4"><span><span class="ck-t">4. 유치권·법정지상권·위반건축물·용도 제한</span><span class="ck-sub">등기부·공부와 현황이 다른 부분, 유치권·법정지상권 주장, 위반건축물·용도지역 제한을 확인했나요?</span></span></label>
+        <label class="check rr-check"><input type="checkbox" data-rr-check="ck5"><span><span class="ck-t">5. 현장 임장·실거래 시세·명도 난이도 및 출구(임대/매각) 수요</span><span class="ck-sub">실제 시세와 명도 난이도, 낙찰 후 임대·매각할 출구 수요를 현장과 실거래로 확인했나요?</span></span></label>
+      </div>
+      <div class="status-box warn" id="rrCheckStatus" role="status"></div>
+      <p class="rr-disclaimer">※ 개별 물건의 실제 경쟁률·권리관계와 다를 수 있습니다. <b>감정가 대비 26%는 '무조건 싼 물건'이 아닙니다</b> — 숨은 권리·체납·임차인·명도·원상회복 리스크가 있을 수 있으므로 입찰 전 권리분석(매각물건명세서·공매 공고문·등기부·현장 임장)이 필수입니다. 실시간 온비드·법원 경매 API 자동 연동은 제공하지 않습니다.</p>
+      <div class="rr-academy">
+        <span class="rr-academy-lab">🔗 10분 경매스쿨 무료 연계</span>
+        <a class="btn primary sm" href="https://sangjun-park-psj.github.io/auction-academy/" target="_blank" rel="noopener">🎓 10분 경매스쿨 무료 강의 30강</a>
+        <a class="btn ghost sm" href="https://www.youtube.com/@10min_auction" target="_blank" rel="noopener">▶ 유튜브 @10min_auction</a>
+        <a class="btn ghost sm" href="https://migong.kr/rank/monthly/2026-12" target="_blank" rel="noopener">📈 원문 통계 보기 (migong.kr)</a>
+      </div>
+    </section>
+
     <div class="card radar-toolbar">
       <div class="filter-chips" id="filterChips" role="group" aria-label="물건 유형 필터"></div>
       <label class="sort-field">정렬
@@ -3337,6 +3426,46 @@ function init(){
 
 if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 
+</script>
+<script>
+/* ===== 📊 2026-12 저경쟁·단독낙찰 역발상 레이더 — 5대 함정 체크리스트 (localStorage 저장) ===== */
+(function(){
+  'use strict';
+  var KEY = 'auctionNodajiReverseCheckV1';
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('#reverseRadar input[data-rr-check]'));
+  if(!boxes.length) return;
+  var statusEl = document.getElementById('rrCheckStatus');
+  var countEl = document.getElementById('rrCheckCount');
+  var resetBtn = document.getElementById('rrCheckReset');
+  var done = {};
+  try { done = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch(e){ done = {}; }
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(done)); } catch(e){} }
+  function render(){
+    var n = 0;
+    boxes.forEach(function(b){ if(b.checked) n++; });
+    boxes.forEach(function(b){ var row = b.closest('label'); if(row) row.classList.toggle('on', b.checked); });
+    if(countEl) countEl.textContent = n + ' / ' + boxes.length + ' 점검 완료';
+    if(statusEl){
+      if(n === boxes.length){
+        statusEl.className = 'status-box ok';
+        statusEl.textContent = '✅ 5대 함정 점검 완료 — 현장 검증·권리분석 완료 → 입찰 검토 가능. 최종 판단 전 매각물건명세서·공매 공고문을 다시 확인하세요.';
+      } else {
+        statusEl.className = 'status-box warn';
+        statusEl.textContent = '⚠️ ' + n + ' / ' + boxes.length + ' 점검 완료 — 아직 확인하지 않은 함정 항목이 ' + (boxes.length - n) + '개 있습니다. 5개 모두 확인한 뒤 입찰을 검토하세요.';
+      }
+    }
+  }
+  boxes.forEach(function(b){
+    b.checked = !!done[b.getAttribute('data-rr-check')];
+    b.addEventListener('change', function(){
+      done[b.getAttribute('data-rr-check')] = b.checked; save(); render();
+    });
+  });
+  if(resetBtn) resetBtn.addEventListener('click', function(){
+    done = {}; boxes.forEach(function(b){ b.checked = false; }); save(); render();
+  });
+  render();
+})();
 </script>
 <script src="./lectures.js"></script>
 <script src="/shared/db-tracker.js" defer data-site="auction-nodaji"></script>

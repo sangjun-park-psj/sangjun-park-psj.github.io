@@ -1,11 +1,11 @@
-/* 경매노다지 (Auction Nodaji) — 오프라인 캐시 서비스워커 (v6 · 45회차 3번 무료 1건 완결 체험)
+/* 경매노다지 (Auction Nodaji) — 오프라인 캐시 서비스워커 (v7 · 56회차 2번 2026-12 저경쟁·단독낙찰 역발상 레이더 추가)
    - 문서(HTML): 네트워크 우선, 실패 시 캐시된 셸 → offline.html
    - 정적 자산(아이콘·매니페스트·오프라인 페이지): 캐시 우선 + 뒤에서 갱신
    - 외부 도메인·비GET 요청은 가로채지 않는다 (이 앱은 외부 요청 자체가 없음)
    - 예외: 통합관리 트래커(/shared/db-tracker.js)는 오프라인에서 Firebase 요청이 실패해
      콘솔 오류를 내지 않도록, 오프라인일 때 무동작 스크립트로 대체한다 (온라인이면 원본 그대로)
 */
-const CACHE = 'auctionnodaji-v6';
+const CACHE = 'auctionnodaji-v7';
 const SHELL = './index.html';
 const ASSETS = [
   './',
