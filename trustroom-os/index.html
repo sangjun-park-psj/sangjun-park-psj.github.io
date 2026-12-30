@@ -71,7 +71,7 @@ svg{display:block}
   border-bottom:1px solid rgba(148,163,184,.14);
 }
 .tabs{
-  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;
   padding:10px 0;
 }
 .tab{
@@ -572,6 +572,73 @@ body.modal-open{overflow:hidden}
 .foot-disclaimer svg{flex:none;width:20px;height:20px;margin-top:1px}
 .foot-meta{margin-top:12px;font-size:12px;color:#7e8fae;line-height:1.6;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 
+/* ============ Deadline tracker (tab 5 · v2) ============ */
+.dl-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:4px}
+.dl-kpi{border-radius:14px;padding:14px 16px;border:1px solid rgba(148,163,184,.2);background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,0)),#0e192c;display:flex;flex-direction:column;gap:2px;min-width:0}
+.dl-kpi span{font-size:11.5px;color:#93a4c3;font-weight:700;letter-spacing:.02em}
+.dl-kpi b{font-size:clamp(22px,2.4vw,30px);font-weight:900;letter-spacing:-.02em;line-height:1.25;font-variant-numeric:tabular-nums}
+.dl-kpi small{font-size:11.5px;color:#7e8fae;line-height:1.45}
+.dl-kpi.is-danger{border-color:rgba(248,113,113,.45);background:linear-gradient(180deg,rgba(248,113,113,.1),rgba(248,113,113,.01)),#0e192c}
+.dl-kpi.is-danger b{color:#fca5a5}
+.dl-kpi.is-warn{border-color:rgba(251,146,60,.45)}
+.dl-kpi.is-warn b{color:#fdba74}
+.dl-kpi.is-ok{border-color:rgba(16,185,129,.42)}
+.dl-kpi.is-ok b{color:#5eead4}
+.dl-kpi.is-gold{border-color:rgba(229,185,107,.42)}
+.dl-kpi.is-gold b{color:#f1cf95}
+.dl-head-acts{display:flex;gap:7px;flex-wrap:wrap;align-items:center;justify-content:flex-end}
+.dl-today{font-size:12px;color:#93a4c3;font-weight:700}
+.dl-confirmbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px;padding:10px 12px;border-radius:11px;border:1px dashed rgba(248,113,113,.5);background:rgba(248,113,113,.07);font-size:12.5px;color:#fca5a5;line-height:1.5}
+.dl-msg{font-size:12.5px;margin-top:10px;min-height:1.2em;line-height:1.5}
+.dl-msg.ok{color:#5eead4}.dl-msg.err{color:#fca5a5}
+.dl-form{margin-top:12px;border-radius:14px;border:1px dashed rgba(229,185,107,.5);background:rgba(9,17,31,.55);padding:14px}
+.dl-form-grid{display:grid;grid-template-columns:1.5fr 1.1fr 1fr 1.4fr;gap:10px;align-items:end}
+.dl-field{display:flex;flex-direction:column;gap:4px;font-size:11.5px;color:#93a4c3;font-weight:700;min-width:0}
+.dl-field input,.dl-field select,.dl-field textarea{background:#0c1728;border:1px solid rgba(148,163,184,.3);border-radius:10px;padding:9px 11px;font-size:13.5px;color:#e9eef8;width:100%;min-width:0;font-weight:500}
+.dl-field textarea{min-height:112px;resize:vertical;line-height:1.55}
+.dl-field input::placeholder,.dl-field textarea::placeholder{color:#63748f}
+.dl-form-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.dl-list{display:flex;flex-direction:column;gap:9px;margin-top:12px}
+.dl-item{display:grid;grid-template-columns:92px minmax(0,1fr) auto;gap:12px;align-items:center;border:1px solid rgba(148,163,184,.18);border-radius:13px;padding:11px 12px;background:rgba(9,17,31,.65)}
+.dl-item.is-done{opacity:.62}
+.dl-item.is-done .dl-title{text-decoration:line-through;color:#93a4c3}
+.dl-badge{display:inline-flex;align-items:center;justify-content:center;min-width:84px;padding:5px 8px;border-radius:9px;font-size:12.5px;font-weight:900;letter-spacing:.01em;border:1px solid rgba(148,163,184,.28);background:rgba(148,163,184,.1);color:#c6d2e6;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dl-badge.is-danger{color:#fca5a5;border-color:rgba(248,113,113,.55);background:rgba(248,113,113,.14)}
+.dl-badge.is-warn{color:#fdba74;border-color:rgba(251,146,60,.55);background:rgba(251,146,60,.12)}
+.dl-badge.is-ok{color:#5eead4;border-color:rgba(16,185,129,.45);background:rgba(16,185,129,.1)}
+.dl-badge.is-done{color:#93a4c3;border-color:rgba(148,163,184,.3);background:rgba(148,163,184,.08)}
+.dl-main{min-width:0}
+.dl-title{font-size:14px;font-weight:800;line-height:1.35;word-break:keep-all}
+.dl-meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:4px;font-size:11.5px;color:#93a4c3}
+.dl-memo{margin-top:4px;font-size:12px;color:#a9b7d2;line-height:1.45;word-break:break-word}
+.dl-acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;align-items:center}
+.dl-confirm{display:inline-flex;gap:6px;align-items:center;font-size:11.5px;color:#fca5a5;flex-wrap:wrap;justify-content:flex-end}
+.dl-alert{margin-top:14px;border-radius:13px;border:1px solid rgba(148,163,184,.2);background:rgba(9,17,31,.55);padding:12px 14px}
+.dl-alert h4{font-size:13.5px;font-weight:900;margin:0}
+.dl-alert-out{margin-top:8px;font-size:12.5px;color:#c3cfe4;line-height:1.6;white-space:pre-line;word-break:break-word}
+.dl-examples{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.dl-pv{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.dl-pv-row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;border:1px solid rgba(148,163,184,.2);border-radius:11px;padding:9px 11px;background:rgba(9,17,31,.55)}
+.dl-pv-row.is-off{opacity:.5}
+.dl-pv-row input[type="checkbox"]{width:18px;height:18px;accent-color:#10b981}
+.dl-pv-main{display:flex;gap:7px;align-items:center;flex-wrap:wrap;font-size:13px;font-weight:800}
+.dl-pv-main .dl-badge{min-width:0;padding:3px 7px;font-size:11.5px}
+.dl-pv-src{font-size:11.5px;color:#7e8fae;margin-top:3px;line-height:1.45;word-break:break-all}
+.dl-pv-row select{background:#0c1728;border:1px solid rgba(148,163,184,.3);border-radius:9px;padding:7px 9px;font-size:12.5px;color:#e9eef8;max-width:100%}
+.dl-calc-out{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.dl-calc-box{border-radius:12px;padding:12px 14px;border:1px solid rgba(16,185,129,.3);background:rgba(16,185,129,.06);min-width:0}
+.dl-calc-box span{display:block;font-size:11.5px;color:#93a4c3;font-weight:700}
+.dl-calc-box b{display:block;font-size:clamp(18px,1.9vw,22px);font-weight:900;letter-spacing:-.02em;line-height:1.3;font-variant-numeric:tabular-nums}
+.dl-calc-box small{display:block;font-size:11px;color:#7e8fae;margin-top:2px;line-height:1.4}
+.dl-calc-box.is-legal{border-color:rgba(229,185,107,.45);background:rgba(229,185,107,.07)}
+.dl-calc-box.is-legal b{color:#f1cf95;font-size:clamp(17px,1.8vw,20px)}
+.dl-partners{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.dl-partner{border:1px solid rgba(148,163,184,.18);border-radius:11px;padding:9px 11px;background:rgba(9,17,31,.55);font-size:12px;color:#c3cfe4;line-height:1.45;word-break:keep-all}
+.dl-partner b{display:block;font-size:12.5px;color:#e5b96b;font-weight:900;margin-bottom:2px}
+.dl-legal{margin-top:12px;border:1px solid rgba(16,185,129,.4);background:rgba(16,185,129,.08);border-radius:12px;padding:10px 12px;font-size:13px;color:#a7f3d0;font-weight:800;line-height:1.5}
+.dl-note{font-size:11.5px;color:#7e8fae;line-height:1.55;margin-top:10px}
+.btn-danger{background:linear-gradient(180deg,#f87171,#dc2626);color:#2b0808;border:1px solid rgba(248,113,113,.8)}
+
 /* ============ Responsive ============ */
 @media (max-width:1020px){
   .vid-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -583,6 +650,8 @@ body.modal-open{overflow:hidden}
   .preview-grid{grid-template-columns:1fr}
   .score-wrap{grid-template-columns:1fr}
   .negs{grid-template-columns:1fr}
+  .dl-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dl-form-grid{grid-template-columns:1fr 1fr}
 }
 @media (max-width:760px){
   body{font-size:15px}
@@ -609,6 +678,18 @@ body.modal-open{overflow:hidden}
   .fp-grid{grid-template-columns:1fr}
   .steps3{grid-template-columns:1fr}
   .mode-toggle{grid-template-columns:1fr}
+  .tab:last-child:nth-child(odd){grid-column:1/-1}
+  .dl-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .dl-kpi{padding:12px 13px}
+  .dl-item{grid-template-columns:1fr;gap:8px}
+  .dl-item .dl-badge{justify-self:start}
+  .dl-acts,.dl-confirm{justify-content:flex-start}
+  .dl-form-grid{grid-template-columns:1fr}
+  .dl-calc-out{grid-template-columns:1fr}
+  .dl-partners{grid-template-columns:1fr}
+  .dl-pv-row{grid-template-columns:auto minmax(0,1fr);gap:4px 10px}
+  .dl-pv-row select{grid-column:2/3;justify-self:start}
+  .dl-head-acts{justify-content:flex-start}
   .hero h1{font-size:clamp(28px,8.2vw,54px)}
   .hero-copy .eyebrow{font-size:10px;letter-spacing:.1em;margin-bottom:6px}
   .hero{padding:8px 0 6px;gap:12px}
@@ -664,11 +745,12 @@ body.modal-open{overflow:hidden}
 
 <nav class="tabbar" aria-label="시점 선택">
   <div class="wrap">
-    <div class="tabs" role="tablist" aria-label="트러스트-룸 OS 4개 시점">
+    <div class="tabs" role="tablist" aria-label="트러스트-룸 OS 5개 시점">
       <button class="tab" role="tab" id="tab-1" data-tab="1" aria-selected="true" aria-controls="panel-1" tabindex="0"><span class="tab-n">1</span><span>OS 한눈에</span></button>
       <button class="tab" role="tab" id="tab-2" data-tab="2" aria-selected="false" aria-controls="panel-2" tabindex="-1"><span class="tab-n">2</span><span>블라인드 합의 &amp; AI 협상</span></button>
       <button class="tab" role="tab" id="tab-3" data-tab="3" aria-selected="false" aria-controls="panel-3" tabindex="-1"><span class="tab-n">3</span><span>공급자·수요자 뷰</span></button>
       <button class="tab" role="tab" id="tab-4" data-tab="4" aria-selected="false" aria-controls="panel-4" tabindex="-1"><span class="tab-n">4</span><span>중개사 신뢰 원장</span></button>
+      <button class="tab" role="tab" id="tab-5" data-tab="5" aria-selected="false" aria-controls="panel-5" tabindex="-1"><span class="tab-n">5</span><span>⏰ 계약 기일 추적기</span></button>
     </div>
   </div>
 </nav>
@@ -696,6 +778,7 @@ body.modal-open{overflow:hidden}
         <div class="hero-cta">
           <button class="btn" type="button" data-goto="2">② 블라인드 합의 체험하기 →</button>
           <button class="btn btn-ghost" type="button" data-goto="4">④ 중개사 매칭 보기</button>
+          <button class="btn btn-ghost" type="button" data-goto="5">⏰ 계약 기일 추적기 (신규) →</button>
         </div>
       </div>
       <div class="hero-visual" aria-hidden="true">
@@ -1348,13 +1431,168 @@ body.modal-open{overflow:hidden}
   </div>
 </section>
 
+<!-- =========================================================
+     TAB 5 — ⏰ 중개사 전용 · 계약 기일 추적기 (v2 업그레이드)
+========================================================== -->
+<section class="panel" id="panel-5" role="tabpanel" aria-labelledby="tab-5" hidden>
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">Tab 05 · Broker Deadline Tracker</div>
+      <h2 class="sec-title">⏰ 중개사 전용 · <span class="gold">계약 기일 추적기</span> <span class="em">(D-Day 보드)</span></h2>
+      <p class="sec-sub">계약금 · 중도금 · 잔금 · 대출 실행 마감 · 특약 해제 기한 · 전입신고·확정일자를 한 화면에서 놓치지 않게 관리하는 <b>중개사 운영 도구</b>입니다. 기한 누락으로 인한 거래 사고를 막는 것이 목적입니다.</p>
+    </div>
+
+    <!-- 요약 KPI -->
+    <div class="dl-kpis" id="dlKpis" role="group" aria-label="기일 요약">
+      <div class="dl-kpi" id="dlKpiActiveCard"><span>진행 중 기일</span><b class="num" id="dlKpiActive">0</b><small>완료 체크 전 항목</small></div>
+      <div class="dl-kpi is-danger" id="dlKpiSoonCard"><span>임박(D-3 이내)</span><b class="num" id="dlKpiSoon">0</b><small>기한 경과 포함 · 빨간 배지</small></div>
+      <div class="dl-kpi is-gold" id="dlKpiDoneCard"><span>완료</span><b class="num" id="dlKpiDone">0</b><small>✓ 완료 체크된 기일</small></div>
+      <div class="dl-kpi is-ok" id="dlKpiOverdueCard"><span>거래 사고 0건 체크</span><b class="num"><span id="dlKpiOverdue">0</span><span style="font-size:15px;font-weight:800">건</span></b><small>기한 경과 미완료 (목표 0건)</small></div>
+    </div>
+
+    <!-- 1. D-Day 보드 -->
+    <div class="card card-gold" style="margin-top:14px">
+      <div class="slider-head">
+        <div>
+          <h3>📋 D-Day 보드</h3>
+          <div class="sub">오늘 기준 D-Day 자동 계산 · 완료 체크 · 삭제 · 초기화까지 이 브라우저(localStorage: <code>trustroomDeadlinesV1</code>)에 저장됩니다.</div>
+        </div>
+        <div class="dl-head-acts">
+          <span class="dl-today num" id="dlTodayLabel">기준일</span>
+          <button class="btn btn-ghost btn-sm" type="button" id="dlReset">초기화</button>
+          <button class="btn btn-gold btn-sm" type="button" id="dlAddToggle" aria-expanded="false" aria-controls="dlAddForm">+ 새 기일 추가</button>
+        </div>
+      </div>
+
+      <!-- 초기화 인페이지 확인 (confirm() 미사용) -->
+      <div class="dl-confirmbar" id="dlResetBar" hidden role="alertdialog" aria-label="초기화 확인">
+        <span>샘플 계약 2건으로 되돌리고, 내가 추가·변경한 기일을 모두 지웁니다. 계속할까요?</span>
+        <button class="btn btn-danger btn-sm" type="button" id="dlResetYes">초기화 실행</button>
+        <button class="btn btn-ghost btn-sm" type="button" id="dlResetNo">취소</button>
+      </div>
+
+      <!-- 새 기일 추가 폼 -->
+      <form class="dl-form" id="dlAddForm" hidden novalidate>
+        <div class="dl-form-grid">
+          <label class="dl-field" for="dlInputDeal">거래(계약)명
+            <input type="text" id="dlInputDeal" list="dlDealList" placeholder="예: 포항 북구 상가 매매" autocomplete="off" maxlength="60">
+            <datalist id="dlDealList"></datalist>
+          </label>
+          <label class="dl-field" for="dlInputType">기일 유형
+            <select id="dlInputType">
+              <option value="계약금">계약금</option>
+              <option value="중도금">중도금</option>
+              <option value="잔금">잔금</option>
+              <option value="대출 실행 마감">대출 실행 마감</option>
+              <option value="특약 해제 기한">특약 해제 기한</option>
+              <option value="전입신고·확정일자">전입신고·확정일자</option>
+              <option value="기타">기타</option>
+            </select>
+          </label>
+          <label class="dl-field" for="dlInputDate">기한 날짜
+            <input type="date" id="dlInputDate">
+          </label>
+          <label class="dl-field" for="dlInputMemo">메모(선택)
+            <input type="text" id="dlInputMemo" placeholder="예: 계약금 10% 입금 확인" autocomplete="off" maxlength="80">
+          </label>
+        </div>
+        <div class="dl-form-actions">
+          <button class="btn btn-gold btn-sm" type="submit" id="dlInputSubmit">등록</button>
+          <button class="btn btn-ghost btn-sm" type="button" id="dlAddCancel">취소</button>
+        </div>
+      </form>
+
+      <div class="dl-msg" id="dlMsg" aria-live="polite"></div>
+      <div class="dl-list" id="dlList"></div>
+
+      <!-- 알림 미리보기 -->
+      <div class="dl-alert" id="dlAlertBox">
+        <div class="slider-head" style="margin-bottom:0">
+          <h4>📨 알림 미리보기 — 실제 문자·카톡 자동 발송 미연결</h4>
+          <button class="btn btn-ghost btn-sm" type="button" id="dlAlertBtn">알림 문구 만들기</button>
+        </div>
+        <div class="dl-alert-out" id="dlAlertOut">임박 기일(D-3 이내·기한 경과)을 기준으로 손님·담당 중개사에게 보낼 알림 문구 예시가 여기에 표시됩니다. <b>실제 문자/카카오톡 자동 발송은 연결되어 있지 않습니다.</b></div>
+      </div>
+    </div>
+
+    <!-- 2. 문장 붙여넣기 → 날짜·기한 추출 + 3. 절약·제휴 계산 -->
+    <div class="grid2" style="margin-top:22px;align-items:start">
+      <div class="card card-em">
+        <div class="slider-head">
+          <div>
+            <h3>📄 특약·계약 문장 붙여넣기 → 날짜·기한 자동 추출</h3>
+            <div class="sub">계약서·특약 문장을 그대로 붙여넣으면 날짜와 키워드를 찾아 기일 후보를 만듭니다.</div>
+          </div>
+          <span class="chip chip-em">100% 로컬 규칙 기반</span>
+        </div>
+        <div class="dl-examples">
+          <span class="small muted">예시 문장 1클릭 채우기:</span>
+          <button class="btn btn-ghost btn-sm" type="button" data-dl-example="1">예시 1 · 계약금·중도금·잔금·대출</button>
+          <button class="btn btn-ghost btn-sm" type="button" data-dl-example="2">예시 2 · 특약 해제·전입·확정일자</button>
+        </div>
+        <label class="dl-field" for="dlExText" style="margin-top:10px">계약서·특약 문장
+          <textarea id="dlExText" placeholder="예: 계약금 10%는 2027-01-05 지급, 중도금 3천만 원은 2027년 1월 20일까지, 잔금 및 소유권이전은 2027.02.15로 하며 대출 불가 시 2027-01-25까지 계약 해제 가능"></textarea>
+        </label>
+        <div class="dl-form-grid" style="grid-template-columns:1fr;margin-top:10px">
+          <label class="dl-field" for="dlExDeal">등록할 거래(계약)명
+            <input type="text" id="dlExDeal" placeholder="예: 포항 북구 상가 매매" autocomplete="off" maxlength="60">
+          </label>
+        </div>
+        <div class="dl-form-actions">
+          <button class="btn btn-gold btn-sm" type="button" id="dlExtractBtn">🔎 날짜·기한 추출</button>
+          <button class="btn btn-ghost btn-sm" type="button" id="dlClearBtn">비우기</button>
+        </div>
+        <div class="dl-msg" id="dlExMsg" aria-live="polite"></div>
+        <div class="dl-pv" id="dlPreview"></div>
+        <div id="dlBulkWrap" hidden>
+          <button class="btn btn-gold btn-block" type="button" id="dlBulkBtn" style="margin-top:10px">기일 보드에 일괄 등록</button>
+        </div>
+        <p class="dl-note">현재는 브라우저 내 규칙 기반 시연 추출기이며, 실제 서비스 시 PDF OCR·LLM 검증 + 담당 중개사 최종 승인 단계로 연결됩니다.</p>
+      </div>
+
+      <div class="card card-gold">
+        <div class="slider-head">
+          <div>
+            <h3>⏱️ 중개사 시간 절약 &amp; 합법 제휴 상쇄 (참고 시뮬레이션)</h3>
+            <div class="sub">중개보수(복비)는 1도 건드리지 않습니다. 기일 점검 시간을 줄이고, 법무사·대출·이사·입주청소 제휴 배치로 운영비를 상쇄하는 구조 미리보기.</div>
+          </div>
+          <span class="chip chip-gold">참고 시뮬레이션 · 실제 수익 보장 아님</span>
+        </div>
+        <div>
+          <div class="field-head"><label for="dlDeals">월 거래 건수</label><output class="field-val" id="dlDealsOut">월 6건</output></div>
+          <input class="range" type="range" id="dlDeals" min="1" max="30" step="1" value="6">
+          <div class="range-ends"><span>1건</span><span>30건</span></div>
+          <div class="range-hint">슬라이더를 움직이면 예상 절약 시간과 제휴 배치 참고치가 바로 바뀝니다.</div>
+        </div>
+        <div class="dl-calc-out">
+          <div class="dl-calc-box"><span>예상 점검 시간 절약 (월)</span><b class="num" id="dlSaveMonth">3시간 30분</b><small id="dlSaveYear">건당 35분 가정 · 연 42시간</small></div>
+          <div class="dl-calc-box"><span>제휴 배치 기회 (월)</span><b class="num" id="dlPlaceCnt">약 4건</b><small id="dlPlaceNote">건당 배치율 60% 가정</small></div>
+          <div class="dl-calc-box"><span>제휴 소개료 참고치 (월)</span><b class="num" id="dlPlaceFee">약 12만 원</b><small>건당 3만 원 가정 · 복비와 무관</small></div>
+          <div class="dl-calc-box is-legal"><span>법정 중개보수(복비) 몫</span><b>100% 중개사</b><small>플랫폼 보수 분배 0%</small></div>
+        </div>
+        <div class="dl-partners">
+          <div class="dl-partner"><b>법무사</b>잔금·소유권이전 등기 서류 안내를 자연스럽게 연결</div>
+          <div class="dl-partner"><b>대출</b>중도금·대출 실행 마감 일정에 맞춰 상담 배치</div>
+          <div class="dl-partner"><b>이사</b>잔금 전 이사 일정 조율이 필요할 때 소개</div>
+          <div class="dl-partner"><b>입주청소</b>잔금 후 입주 준비 손님에게 선택지로 안내</div>
+        </div>
+        <div class="dl-legal">법정 중개보수(복비)는 100% 개업공인중개사 몫 · 플랫폼 보수 분배 0%</div>
+        <p class="dl-note" id="dlCalcFormula">월 6건 × 35분 = 3시간 30분 · 월 6건 × 60% ≈ 4건 × 3만 원 = 12만 원 (참고용 계산식)</p>
+        <p class="dl-note">※ 참고 시뮬레이션 · 실제 수익 보장 아님. 제휴 소개 수수료는 예시 가정이며 관련 법령·광고 규정과 각 제휴사 계약에 따라 정산합니다. 손님에게 추가 비용을 전가하지 않습니다.</p>
+      </div>
+    </div>
+
+    <p class="dl-note" style="margin-top:16px">미연결 안내: 실제 등기·은행·전자계약·LLM API·문자/카톡 자동 발송은 연결되어 있지 않으며, 이 기일 추적기는 <b>로컬 브라우저 규칙 기반 데모</b>입니다. 기일·알림 문구는 참고용이며 최종 확인과 안내는 담당 개업공인중개사가 직접 합니다.</p>
+  </div>
+</section>
+
 </main>
 
 <footer class="site-foot">
   <div class="wrap">
     <div class="foot-disclaimer">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 16H3z" fill="none" stroke="#e5b96b" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 9.5v5M12 16.8v.6" stroke="#e5b96b" stroke-width="2" stroke-linecap="round"/></svg>
-      <span>인터랙티브 시연용 시제품 — 등기·은행·전자계약 API 미연결(예시 데이터 기반 시뮬레이션). 화면의 집 여권·구매력 배지·중개사 카드·합의안·수치는 모두 가상 예시이며, 실제 거래·계약·중개는 공인중개사법 등 관련 법령에 따라 개업공인중개사가 수행합니다.</span>
+      <span>인터랙티브 시연용 시제품 — 등기·은행·전자계약 API 미연결(예시 데이터 기반 시뮬레이션). 화면의 집 여권·구매력 배지·중개사 카드·합의안·수치는 모두 가상 예시이며, 실제 거래·계약·중개는 공인중개사법 등 관련 법령에 따라 개업공인중개사가 수행합니다. 법정 중개보수(복비)는 100% 개업공인중개사 본인 몫 · 플랫폼 보수 분배 0%.</span>
     </div>
     <div class="foot-meta">
       <span>TrustRoom OS · BLUEPRINT v1.0 · 단일 HTML · 외부 CDN 0 · 완전 오프라인 동작</span>
@@ -2193,11 +2431,362 @@ $('#btnFinal').addEventListener('click', () => {
   if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 });
 
+/* ============ Tab 5 — ⏰ 계약 기일 추적기 (v2 업그레이드) ============ */
+const DL_KEY = 'trustroomDeadlinesV1';
+const DL_TYPES = ['계약금', '중도금', '잔금', '대출 실행 마감', '특약 해제 기한', '전입신고·확정일자', '기타'];
+const DL_WD = ['일', '월', '화', '수', '목', '금', '토'];
+const DL_DAY = 86400000;
+let dlItems = [];
+let dlPendingDel = null;
+let dlPreviewItems = [];
+
+function dlEsc(s){
+  return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function dlPad2(n){ return String(n).padStart(2, '0'); }
+function dlISO(d){ return d.getFullYear() + '-' + dlPad2(d.getMonth() + 1) + '-' + dlPad2(d.getDate()); }
+function dlToday(){ const d = new Date(); d.setHours(0, 0, 0, 0); return d; }
+function dlOffset(n){ const d = dlToday(); d.setDate(d.getDate() + n); return dlISO(d); }
+function dlParse(s){
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || ''));
+  if (!m) return null;
+  const d = new Date(+m[1], +m[2] - 1, +m[3]);
+  return (d.getFullYear() === +m[1] && d.getMonth() === +m[2] - 1 && d.getDate() === +m[3]) ? d : null;
+}
+function dlDiff(s){ const d = dlParse(s); return d ? Math.round((d - dlToday()) / DL_DAY) : null; }
+function dlFmtDate(s){ const d = dlParse(s); return d ? s + ' (' + DL_WD[d.getDay()] + ')' : String(s); }
+function dlBadge(diff, done){
+  if (done) return { text: '완료', cls: 'is-done' };
+  if (diff == null) return { text: '날짜 오류', cls: '' };
+  if (diff < 0) return { text: 'D+' + Math.abs(diff) + ' 경과', cls: 'is-danger' };
+  return { text: 'D-' + diff, cls: diff <= 3 ? 'is-danger' : (diff <= 7 ? 'is-warn' : 'is-ok') };
+}
+function dlNewId(){ return 'dl-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7); }
+function dlSeed(){
+  return [
+    { id: dlNewId(), deal: '포항 북구 상가 매매', type: '계약금', date: dlOffset(3), memo: '계약금 10% 입금 확인', done: false },
+    { id: dlNewId(), deal: '포항 북구 상가 매매', type: '중도금', date: dlOffset(6), memo: '중도금 3천만 원 납부', done: false },
+    { id: dlNewId(), deal: '포항 북구 상가 매매', type: '대출 실행 마감', date: dlOffset(26), memo: '은행 대출 실행 · 잔금 재원 확보', done: false },
+    { id: dlNewId(), deal: '포항 북구 상가 매매', type: '잔금', date: dlOffset(47), memo: '잔금 및 소유권이전', done: false },
+    { id: dlNewId(), deal: '경주 황성동 아파트 매매', type: '계약금', date: dlOffset(-2), memo: '계약금 입금 완료 (예시)', done: true },
+    { id: dlNewId(), deal: '경주 황성동 아파트 매매', type: '특약 해제 기한', date: dlOffset(5), memo: '대출 불가 시 계약 해제 가능', done: false },
+    { id: dlNewId(), deal: '경주 황성동 아파트 매매', type: '잔금', date: dlOffset(30), memo: '잔금 및 소유권이전', done: false },
+    { id: dlNewId(), deal: '경주 황성동 아파트 매매', type: '전입신고·확정일자', date: dlOffset(30), memo: '잔금 당일 전입신고·확정일자', done: false }
+  ];
+}
+function dlLoad(){
+  try {
+    const raw = localStorage.getItem(DL_KEY);
+    if (!raw) return null;
+    const d = JSON.parse(raw);
+    const arr = d && Array.isArray(d.items) ? d.items : null;
+    if (!arr) return null;
+    return arr.filter(x => x && x.date && dlParse(x.date) && x.type && x.deal).map(x => ({
+      id: x.id || dlNewId(), deal: String(x.deal).slice(0, 60), type: DL_TYPES.indexOf(x.type) >= 0 ? x.type : '기타',
+      date: x.date, memo: String(x.memo || '').slice(0, 80), done: !!x.done
+    }));
+  } catch (e) { return null; }
+}
+function dlSave(){
+  try { localStorage.setItem(DL_KEY, JSON.stringify({ v: 2, updatedAt: new Date().toISOString(), items: dlItems })); } catch (e) {}
+}
+function dlMsg(text, isErr){
+  const el = $('#dlMsg'); if (!el) return;
+  el.textContent = text || '';
+  el.className = 'dl-msg' + (text ? (isErr ? ' err' : ' ok') : '');
+}
+function dlSorted(){
+  return dlItems.slice().sort((a, b) => {
+    if (!!a.done !== !!b.done) return a.done ? 1 : -1;
+    return String(a.date).localeCompare(String(b.date)) || String(a.deal).localeCompare(String(b.deal)) || String(a.type).localeCompare(String(b.type));
+  });
+}
+function dlRender(){
+  const list = $('#dlList'); if (!list) return;
+  const active = dlItems.filter(x => !x.done);
+  const soon = active.filter(x => dlDiff(x.date) <= 3);
+  const overdue = active.filter(x => dlDiff(x.date) < 0);
+  const done = dlItems.filter(x => x.done);
+  $('#dlKpiActive').textContent = active.length;
+  $('#dlKpiSoon').textContent = soon.length;
+  $('#dlKpiDone').textContent = done.length;
+  $('#dlKpiOverdue').textContent = overdue.length;
+  $('#dlKpiSoonCard').className = 'dl-kpi ' + (soon.length ? 'is-danger' : 'is-ok');
+  $('#dlKpiOverdueCard').className = 'dl-kpi ' + (overdue.length ? 'is-danger' : 'is-ok');
+  $('#dlTodayLabel').textContent = '기준일 ' + dlFmtDate(dlISO(dlToday()));
+  const deals = Array.from(new Set(dlItems.map(x => x.deal)));
+  $('#dlDealList').innerHTML = deals.map(d => '<option value="' + dlEsc(d) + '"></option>').join('');
+
+  if (!dlItems.length){
+    list.innerHTML = '<div class="empty">등록된 기일이 없습니다.<br>[+ 새 기일 추가]로 첫 기일을 등록하거나 [초기화]로 샘플 계약 2건을 되살릴 수 있습니다.</div>';
+    return;
+  }
+  list.innerHTML = dlSorted().map(it => {
+    const bd = dlBadge(dlDiff(it.date), it.done);
+    const confirming = dlPendingDel === it.id;
+    const acts = confirming
+      ? '<span class="dl-confirm">이 기일을 삭제할까요?<button class="btn btn-danger btn-sm" type="button" data-dl-del-yes="' + dlEsc(it.id) + '">삭제</button><button class="btn btn-ghost btn-sm" type="button" data-dl-del-no="1">취소</button></span>'
+      : '<button class="btn btn-ghost btn-sm" type="button" data-dl-done="' + dlEsc(it.id) + '" aria-pressed="' + (it.done ? 'true' : 'false') + '">' + (it.done ? '↩ 완료 취소' : '✓ 완료') + '</button>' +
+        '<button class="btn btn-ghost btn-sm" type="button" data-dl-del="' + dlEsc(it.id) + '">🗑 삭제</button>';
+    return '<article class="dl-item' + (it.done ? ' is-done' : '') + '" data-id="' + dlEsc(it.id) + '" data-type="' + dlEsc(it.type) + '" data-deal="' + dlEsc(it.deal) + '" data-date="' + dlEsc(it.date) + '">' +
+      '<span class="dl-badge ' + bd.cls + '">' + bd.text + '</span>' +
+      '<div class="dl-main">' +
+        '<div class="dl-title">' + dlEsc(it.deal) + ' · ' + dlEsc(it.type) + '</div>' +
+        '<div class="dl-meta"><span class="chip">' + dlEsc(it.type) + '</span><span class="num">' + dlEsc(dlFmtDate(it.date)) + '</span>' + (it.done ? '<span class="chip chip-em">✓ 완료</span>' : '') + '</div>' +
+        (it.memo ? '<div class="dl-memo">' + dlEsc(it.memo) + '</div>' : '') +
+      '</div>' +
+      '<div class="dl-acts">' + acts + '</div>' +
+    '</article>';
+  }).join('');
+}
+/* 보드 이벤트 — 삭제도 confirm() 대신 인페이지 확인 UI */
+$('#dlList').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const id = b.dataset.dlDone || b.dataset.dlDel || b.dataset.dlDelYes;
+  if (b.dataset.dlDone){
+    const it = dlItems.find(x => x.id === id); if (!it) return;
+    it.done = !it.done; dlPendingDel = null; dlSave(); dlRender();
+    dlMsg(it.done ? '완료 처리했습니다: ' + it.deal + ' · ' + it.type + ' (' + it.date + ')' : '완료를 해제했습니다: ' + it.deal + ' · ' + it.type + ' (' + it.date + ')');
+  } else if (b.dataset.dlDel){
+    dlPendingDel = id; dlRender();
+  } else if (b.dataset.dlDelYes){
+    const it = dlItems.find(x => x.id === id);
+    dlItems = dlItems.filter(x => x.id !== id); dlPendingDel = null; dlSave(); dlRender();
+    dlMsg('삭제했습니다' + (it ? ': ' + it.deal + ' · ' + it.type + ' · ' + it.date : '') + '.');
+  } else if (b.dataset.dlDelNo){
+    dlPendingDel = null; dlRender();
+  }
+});
+/* 새 기일 추가 폼 */
+function dlSetForm(open){
+  const f = $('#dlAddForm'); if (!f) return;
+  f.hidden = !open;
+  $('#dlAddToggle').setAttribute('aria-expanded', open ? 'true' : 'false');
+  if (open){ const inp = $('#dlInputDeal'); if (inp) inp.focus(); }
+}
+$('#dlAddToggle').addEventListener('click', () => { const f = $('#dlAddForm'); dlSetForm(!!f.hidden); });
+$('#dlAddCancel').addEventListener('click', () => { dlSetForm(false); $('#dlAddForm').reset(); });
+$('#dlAddForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const deal = ($('#dlInputDeal').value || '').trim();
+  const type = $('#dlInputType').value;
+  const date = $('#dlInputDate').value;
+  const memo = ($('#dlInputMemo').value || '').trim();
+  if (!deal){ dlMsg('거래(계약)명을 입력해 주세요.', true); $('#dlInputDeal').focus(); return; }
+  if (!dlParse(date)){ dlMsg('기한 날짜를 선택해 주세요. (YYYY-MM-DD)', true); $('#dlInputDate').focus(); return; }
+  dlItems.push({ id: dlNewId(), deal: deal.slice(0, 60), type: DL_TYPES.indexOf(type) >= 0 ? type : '기타', date: date, memo: memo.slice(0, 80), done: false });
+  dlSave(); dlPendingDel = null; dlRender();
+  $('#dlInputMemo').value = ''; $('#dlInputDate').value = '';
+  dlMsg('기일을 추가했습니다: ' + deal + ' · ' + type + ' · ' + dlFmtDate(date));
+});
+/* 초기화 — 인페이지 확인 후 실행 */
+$('#dlReset').addEventListener('click', () => { const bar = $('#dlResetBar'); bar.hidden = false; const no = $('#dlResetNo'); if (no) no.focus(); });
+$('#dlResetNo').addEventListener('click', () => { $('#dlResetBar').hidden = true; });
+$('#dlResetYes').addEventListener('click', () => {
+  dlItems = dlSeed(); dlPendingDel = null; dlSave(); dlRender();
+  $('#dlResetBar').hidden = true; dlSetForm(false);
+  dlMsg('샘플 계약 2건으로 초기화했습니다. (localStorage 저장 완료)');
+});
+/* 알림 문구 미리보기 */
+$('#dlAlertBtn').addEventListener('click', () => {
+  const out = $('#dlAlertOut'); if (!out) return;
+  const soon = dlItems.filter(x => !x.done && dlDiff(x.date) <= 3).sort((a, b) => String(a.date).localeCompare(String(b.date)));
+  if (!soon.length){
+    out.textContent = '지금은 D-3 이내 임박 기일이나 기한 경과 항목이 없습니다. 현재 진행 중인 기일은 모두 여유 구간(D-8+)입니다.\n※ 실제 문자·카톡 자동 발송은 연결되어 있지 않습니다.';
+    return;
+  }
+  const lines = ['[트러스트-룸 OS · 기일 알림 미리보기] 담당 중개사 확인용'];
+  soon.forEach(it => {
+    const bd = dlBadge(dlDiff(it.date), false);
+    lines.push('· ' + it.deal + ' · ' + it.type + ' — ' + dlFmtDate(it.date) + ' (' + bd.text + ')' + (it.memo ? ' / ' + it.memo : ''));
+  });
+  lines.push('※ 실제 문자·카톡 자동 발송은 연결되어 있지 않습니다. 위 문구는 직접 안내할 때 참고하는 예시입니다.');
+  out.textContent = lines.join('\n');
+});
+
+/* 문장 붙여넣기 → 날짜·기한 자동 추출 (100% 로컬 정규식/규칙 기반) */
+const DL_EXAMPLES = {
+  '1': '계약금 10%는 2027-01-05 지급, 중도금 3천만 원은 2027년 1월 20일까지, 잔금 및 소유권이전은 2027.02.15로 하며 대출 불가 시 2027-01-25까지 계약 해제 가능',
+  '2': '계약 해제 특약 기한은 2027-01-28까지, 전입신고·확정일자는 2027년 2월 5일까지 완료해야 한다. 대출 실행일은 2027년 1월 22일.'
+};
+const DL_DATE_RE = /(\d{4})\s*(?:[-./]|년)\s*(\d{1,2})\s*(?:[-./]|월)\s*(\d{1,2})\s*일?/g;
+const DL_KW = [
+  { re: /계약금/g, type: '계약금' },
+  { re: /중도금/g, type: '중도금' },
+  { re: /잔금|소유권\s*이전/g, type: '잔금' },
+  { re: /전입|확정일자/g, type: '전입신고·확정일자' },
+  { re: /특약|해제/g, type: '특약 해제 기한' },
+  { re: /대출/g, type: '대출 실행 마감' }
+];
+function dlExtract(text){
+  const src = String(text || '');
+  const found = [];
+  let m;
+  DL_DATE_RE.lastIndex = 0;
+  while ((m = DL_DATE_RE.exec(src)) !== null){
+    const y = +m[1], mo = +m[2], d = +m[3];
+    if (mo < 1 || mo > 12 || d < 1 || d > 31) continue;
+    const dt = new Date(y, mo - 1, d);
+    if (dt.getFullYear() !== y || dt.getMonth() !== mo - 1 || dt.getDate() !== d) continue;
+    found.push({ start: m.index, end: m.index + m[0].length, date: y + '-' + dlPad2(mo) + '-' + dlPad2(d) });
+  }
+  const DELIMS = [',', '\n', ';', '. '];
+  const firstDelim = (s) => { let best = -1; DELIMS.forEach(dl => { const i = s.indexOf(dl); if (i >= 0 && (best < 0 || i < best)) best = i; }); return best; };
+  const lastDelim = (s) => { let best = -1; DELIMS.forEach(dl => { const i = s.lastIndexOf(dl); if (i > best) best = i; }); return best; };
+  return found.map((cur, i) => {
+    const prev = found[i - 1], next = found[i + 1];
+    let cs = 0, ce = src.length;
+    if (prev){
+      const between = src.slice(prev.end, cur.start);
+      const li = lastDelim(between);
+      cs = li >= 0 ? prev.end + li + 1 : prev.end;
+    }
+    if (next){
+      const between = src.slice(cur.end, next.start);
+      const fi = firstDelim(between);
+      ce = fi >= 0 ? cur.end + fi : next.start;
+    } else {
+      const rest = src.slice(cur.end);
+      const fi = firstDelim(rest);
+      ce = fi >= 0 ? cur.end + fi : src.length;
+    }
+    const ctx = src.slice(cs, ce);
+    const relStart = cur.start - cs, relEnd = cur.end - cs;
+    let bestType = '기타', bestDist = Infinity;
+    DL_KW.forEach(k => {
+      k.re.lastIndex = 0;
+      let km;
+      while ((km = k.re.exec(ctx)) !== null){
+        const ks = km.index, ke = km.index + km[0].length;
+        const dist = ke <= relStart ? relStart - ke : (ks >= relEnd ? ks - relEnd : 0);
+        if (dist < bestDist){ bestDist = dist; bestType = k.type; }
+        if (km[0].length === 0) k.re.lastIndex++;
+      }
+    });
+    const snippet = ctx.replace(/\s+/g, ' ').trim();
+    const snip = snippet.length > 64 ? (snippet.slice(0, 30) + ' … ' + snippet.slice(-30)) : snippet;
+    return { date: cur.date, type: bestType, snippet: snip || cur.date };
+  });
+}
+function dlRenderPreview(){
+  const host = $('#dlPreview');
+  const bulk = $('#dlBulkWrap');
+  if (!host || !bulk) return;
+  if (!dlPreviewItems.length){ host.innerHTML = ''; bulk.hidden = true; return; }
+  host.innerHTML = dlPreviewItems.map((it, i) => {
+    const bd = dlBadge(dlDiff(it.date), false);
+    const opts = DL_TYPES.map(t => '<option value="' + dlEsc(t) + '"' + (t === it.type ? ' selected' : '') + '>' + dlEsc(t) + '</option>').join('');
+    return '<div class="dl-pv-row" data-pv-idx="' + i + '">' +
+      '<input type="checkbox" checked data-pv-check aria-label="' + dlEsc(it.type + ' ' + it.date) + ' 포함">' +
+      '<div><div class="dl-pv-main"><span class="dl-badge ' + bd.cls + '">' + bd.text + '</span><span class="num">' + dlEsc(dlFmtDate(it.date)) + '</span><span class="gold">' + dlEsc(it.type) + '</span></div>' +
+      '<div class="dl-pv-src">… ' + dlEsc(it.snippet) + ' …</div></div>' +
+      '<select data-pv-type aria-label="기일 유형 변경">' + opts + '</select>' +
+    '</div>';
+  }).join('');
+  bulk.hidden = false;
+}
+$('#dlPreview').addEventListener('change', e => {
+  const row = e.target.closest('[data-pv-idx]'); if (!row) return;
+  const i = +row.dataset.pvIdx;
+  if (e.target.matches('[data-pv-type]')){
+    if (dlPreviewItems[i]) dlPreviewItems[i].type = e.target.value;
+    const t = row.querySelector('.dl-pv-main .gold'); if (t) t.textContent = e.target.value;
+  }
+  if (e.target.matches('[data-pv-check]')) row.classList.toggle('is-off', !e.target.checked);
+});
+$('#dlExtractBtn').addEventListener('click', () => {
+  const el = $('#dlExMsg');
+  const text = ($('#dlExText').value || '').trim();
+  if (!text){
+    dlPreviewItems = []; dlRenderPreview();
+    el.className = 'dl-msg err'; el.textContent = '계약서·특약 문장을 먼저 붙여넣어 주세요.';
+    return;
+  }
+  const items = dlExtract(text);
+  dlPreviewItems = items;
+  dlRenderPreview();
+  if (!items.length){
+    el.className = 'dl-msg err'; el.textContent = '날짜를 찾지 못했습니다. YYYY-MM-DD · YYYY.MM.DD · YYYY년 M월 D일 형식인지 확인해 주세요.';
+    return;
+  }
+  el.className = 'dl-msg ok';
+  el.textContent = items.length + '개 날짜를 찾았습니다. 유형을 확인하고 [기일 보드에 일괄 등록]을 누르세요.';
+});
+$('#dlBulkBtn').addEventListener('click', () => {
+  const el = $('#dlExMsg');
+  const rows = $$('#dlPreview .dl-pv-row');
+  const deal = ($('#dlExDeal').value || '').trim() || '붙여넣은 계약';
+  let added = 0, skipped = 0, off = 0;
+  rows.forEach((row, idx) => {
+    const cb = row.querySelector('[data-pv-check]');
+    if (!cb || !cb.checked){ off++; return; }
+    const src = dlPreviewItems[idx]; if (!src) return;
+    const sel = row.querySelector('[data-pv-type]');
+    const type = sel ? sel.value : src.type;
+    const dup = dlItems.some(x => !x.done && x.deal === deal && x.type === type && x.date === src.date);
+    if (dup){ skipped++; return; }
+    dlItems.push({ id: dlNewId(), deal: deal.slice(0, 60), type: type, date: src.date, memo: '문장 추출 등록', done: false });
+    added++;
+  });
+  if (!added){
+    el.className = 'dl-msg err';
+    el.textContent = skipped ? '이미 같은 거래·유형·날짜의 기일이 있어 등록하지 않았습니다. (' + skipped + '건 중복)' : '선택된 기일 후보가 없습니다.';
+    return;
+  }
+  dlSave(); dlPendingDel = null; dlRender();
+  dlPreviewItems = []; dlRenderPreview();
+  $('#dlExText').value = '';
+  el.className = 'dl-msg ok';
+  el.textContent = added + '건을 기일 보드에 일괄 등록했습니다.' + (skipped ? ' (중복 ' + skipped + '건 건너뜀)' : '') + (off ? ' (미선택 ' + off + '건 제외)' : '');
+  dlMsg(added + '건을 문장 추출로 기일 보드에 등록했습니다. 거래: ' + deal);
+  const board = $('#dlList');
+  if (board && board.scrollIntoView) board.scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+$$('[data-dl-example]').forEach(b => b.addEventListener('click', () => {
+  $('#dlExText').value = DL_EXAMPLES[b.dataset.dlExample] || '';
+  $('#dlExDeal').value = '예시 계약 (붙여넣기)';
+  dlPreviewItems = []; dlRenderPreview();
+  const el = $('#dlExMsg'); el.className = 'dl-msg'; el.textContent = '';
+  $('#dlExText').focus();
+}));
+$('#dlClearBtn').addEventListener('click', () => {
+  $('#dlExText').value = ''; $('#dlExDeal').value = '';
+  dlPreviewItems = []; dlRenderPreview();
+  const el = $('#dlExMsg'); el.className = 'dl-msg'; el.textContent = '';
+});
+
+/* 시간 절약 & 제휴 상쇄 참고 시뮬레이션 */
+function dlCalc(){
+  const n = +($('#dlDeals').value || 1);
+  $('#dlDealsOut').textContent = '월 ' + n + '건';
+  const mins = n * 35;
+  const h = Math.floor(mins / 60), mm = mins % 60;
+  const monthTxt = ((h ? h + '시간 ' : '') + (mm ? mm + '분' : (h ? '' : '0분'))).trim();
+  $('#dlSaveMonth').textContent = monthTxt;
+  $('#dlSaveYear').textContent = '건당 35분 가정 · 연 ' + Math.round(mins * 12 / 60) + '시간';
+  const placements = Math.round(n * 0.6);
+  const fee = placements * 3;
+  $('#dlPlaceCnt').textContent = '약 ' + placements + '건';
+  $('#dlPlaceFee').textContent = '약 ' + fee + '만 원';
+  $('#dlPlaceNote').textContent = '건당 배치율 60% 가정 · 월 ' + n + '건 × 60%';
+  $('#dlCalcFormula').textContent = '월 ' + n + '건 × 35분 = ' + monthTxt + ' · 월 ' + n + '건 × 60% ≈ ' + placements + '건 × 3만 원 = ' + fee + '만 원 (참고용 계산식)';
+}
+$('#dlDeals').addEventListener('input', dlCalc);
+
+function dlInit(){
+  const loaded = dlLoad();
+  dlItems = loaded || dlSeed();
+  if (!loaded) dlSave();
+  dlRender();
+  dlCalc();
+}
+
 /* ============ init ============ */
 (function init(){
   const h = (location.hash || '').replace('#t', '');
-  if (h === '2' || h === '3' || h === '4') showTab(h, { silent: true });
+  if (h === '2' || h === '3' || h === '4' || h === '5') showTab(h, { silent: true });
   setMode('auto');
+  dlInit();
 })();
 
 })();
