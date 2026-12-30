@@ -1,0 +1,43 @@
+{
+  "id": "./",
+  "name": "뇌광 — THUNDERBORN | 공식 세계관·인물 도감",
+  "short_name": "뇌광",
+  "description": "자정이 울리면, 별이 깨어난다. AI 판타지 액션 웹드라마 《뇌광 — THUNDERBORN》 시즌 1 「열두 개의 문」 공식 세계관·인물 도감.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui",
+    "browser"
+  ],
+  "orientation": "portrait",
+  "theme_color": "#05070f",
+  "background_color": "#05070f",
+  "categories": [
+    "entertainment",
+    "books"
+  ],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
