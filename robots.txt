@@ -51,3 +51,8 @@ Sitemap: https://sangjun-park-psj.github.io/machomarine/sitemap.xml
 Sitemap: https://sangjun-park-psj.github.io/bomunchae/sitemap.xml
 Sitemap: https://sangjun-park-psj.github.io/auction-nodaji/sitemap.xml
 Sitemap: https://sangjun-park-psj.github.io/auction-academy/sitemap.xml
+Sitemap: https://sangjun-park-psj.github.io/rent10m-maker/sitemap.xml
+Sitemap: https://sangjun-park-psj.github.io/ai-chucheon-daejang/sitemap.xml
+Sitemap: https://sangjun-park-psj.github.io/cleanhome-radar/sitemap.xml
+Sitemap: https://sangjun-park-psj.github.io/redev-radar/sitemap.xml
+Sitemap: https://sangjun-park-psj.github.io/bosang-reader/sitemap.xml
