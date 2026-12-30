@@ -364,7 +364,7 @@
   function renderStats() {
     var el = $('#statsRow'); if (!el) return;
     var box = [
-      { k: '실매물 건수', v: num(META.count) + '건', s: '전국 5대 권역 · 2026-12-26 확인' },
+      { k: '실매물 건수', v: num(META.count) + '건', s: '전국 5대 권역 · ' + (META.base_date || '2026-12-31') + ' 확인' },
       { k: '평균 평당 단가', v: num(META.avg_ppp) + '원/평', s: '최저가 ÷ 면적(평) 기준' },
       { k: '평균 할인율', v: META.avg_ratio + '%', s: '감정가 대비 최저가 비율' },
       { k: '가장 임박한 기일', v: ddayText(META.nearest_dday), s: (META.nearest_date || '') + ' 매각' }
@@ -502,7 +502,7 @@
       '<div class="d-sec"><h4>🧾 토지 목록(필지별 용도지역지구)</h4>' +
         (it.parcels && it.parcels.length ? '<ul class="detail-list">' + it.parcels.map(function (p) { return '<li><b>' + esc(p.label) + '</b> ' + esc(p.use || '용도지역지구 미표기') + ' — ' + esc(p.area) + '</li>'; }).join('') + '</ul>' : '<span class="muted">단일 필지</span>') +
       '</div>' +
-      '<div class="disclaimer" style="margin-top:12px">본 상세는 법원 경매 상세·감정평가서·현황조사서 기재(2026-12-26 조회) 기준이며, 입찰 전 반드시 법원 공부·산지정보시스템·토지이음을 재확인하세요. 수익·매수·낙찰을 약속하지 않습니다.</div>' +
+      '<div class="disclaimer" style="margin-top:12px">본 상세는 법원 경매 상세·감정평가서·현황조사서 기재(' + (META.base_date || '2026-12-31') + ' 조회) 기준이며, 입찰 전 반드시 법원 공부·산지정보시스템·토지이음을 재확인하세요. 수익·매수·낙찰을 약속하지 않습니다.</div>' +
       '<div class="card-actions" style="margin-top:10px">' +
         '<button type="button" class="btn btn-analyze" data-act="analyze" data-id="' + it.id + '">🧭 판독기에서 바로 분석</button>' +
         '<button type="button" class="btn btn-check" data-act="check" data-id="' + it.id + '">입찰 전 서류 체크</button>' +
@@ -1206,8 +1206,8 @@
      초기화
      ============================================================ */
   function init() {
-    if ($('#heroBaseDate')) $('#heroBaseDate').textContent = META.base_date || '2026-12-26';
-    if ($('#footBaseDate')) $('#footBaseDate').textContent = META.base_date || '2026-12-26';
+    if ($('#heroBaseDate')) $('#heroBaseDate').textContent = META.base_date || '2026-12-31';
+    if ($('#footBaseDate')) $('#footBaseDate').textContent = META.base_date || '2026-12-31';
     renderStats(); renderRegionFilter(); renderCards();
     renderHistory();
     renderStrategyTable(); renderStrategyCards(); renderCalcStrategyOptions(); renderPlatforms(); renderRoadmap();

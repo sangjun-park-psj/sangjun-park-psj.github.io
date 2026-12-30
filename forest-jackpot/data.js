@@ -1,12 +1,12 @@
 window.FOREST_DATA = {
  "meta": {
-  "base_date": "2026-12-26",
+  "base_date": "2026-12-31",
   "count": 24,
-  "avg_ppp": 1450,
-  "avg_ratio": 16.2,
-  "nearest_tid": "fj-2428140",
-  "nearest_date": "2026-12-29",
-  "nearest_dday": 3,
+  "avg_ppp": 1539,
+  "avg_ratio": 16.6,
+  "nearest_tid": "fj-2471016",
+  "nearest_date": "2027-01-04",
+  "nearest_dday": 4,
   "pension_candidates": 7,
   "top3_ppp": [
    {
@@ -28,8 +28,8 @@ window.FOREST_DATA = {
     "id": "fj-2481871"
    }
   ],
-  "updated": "2026-12-26 19:30 KST",
-  "next_update": "매주 월요일 08:30"
+  "updated": "2026-12-31 08:45 KST",
+  "next_update": "매주 목요일 08:00"
  },
  "items": [
   {
@@ -55,7 +55,7 @@ window.FOREST_DATA = {
    "bid_date": "2027-01-27",
    "bid_time": "10:30",
    "weekday": "수",
-   "dday": 32,
+   "dday": 27,
    "fail_count": 8,
    "current_round": 9,
    "tags": [
@@ -166,140 +166,121 @@ window.FOREST_DATA = {
    ]
   },
   {
-   "id": "fj-2428140",
-   "tid": "2428140",
-   "case_no": "2025타경72704",
-   "court": "의정부지방법원 10계",
-   "title": "포천 영북 대회산리 임야 9,750평",
+   "id": "fj-2482668",
+   "tid": "2482668",
+   "case_no": "2025타경43175",
+   "court": "평택지원 3계",
+   "title": "안성 죽산 칠장리 임야 12,594평",
    "region_group": "수도권",
-   "region": "경기 포천시 영북면 대회산리",
-   "address": "경기도 포천시 영북면 대회산리 산167",
-   "address_masked": "경기도 포천시 영북면 대회산리 산○○○",
+   "region": "경기 안성시 죽산면 칠장리",
+   "address": "경기도 안성시 죽산면 칠장리 산82-28",
+   "address_masked": "경기도 안성시 죽산면 칠장리 산○○-○○",
    "jimok": "임야",
-   "area_sqm": 32231.0,
-   "area_pyeong": 9749.9,
-   "area_text": "32,231㎡ (9,750평)",
-   "appraised": 296525200,
-   "min_bid": 17094000,
-   "ratio_pct": 5.8,
-   "ppp": 1753,
-   "appraised_ppp": 30413,
-   "deposit": 1709400,
-   "bid_date": "2026-12-29",
-   "bid_time": "10:30",
-   "weekday": "화",
-   "dday": 3,
-   "fail_count": 8,
-   "current_round": 9,
+   "area_sqm": 41633.0,
+   "area_pyeong": 12594.0,
+   "area_text": "41,633㎡ (12,594평)",
+   "appraised": 291431000,
+   "min_bid": 48980800,
+   "ratio_pct": 16.8,
+   "ppp": 3889,
+   "appraised_ppp": 23140,
+   "deposit": 4898100,
+   "bid_date": "2027-02-15",
+   "bid_time": "10:00",
+   "weekday": "월",
+   "dday": 46,
+   "fail_count": 5,
+   "current_round": 6,
    "tags": [
-    "토지 매각",
-    "맹지"
+    "토지 매각(제시외기타 포함)",
+    "분묘기지권/맹지"
    ],
    "is_share": false,
-   "land_use": "농림지역,제한보호구역,임업용산지,배출시설설치제한지역,성장관리권역,토지거래계약에관한허가구역 농림지역,제한보호구역,임업용산지,배출시설설치제한지역,성장관리권역,토지거래계약에관한허가구역",
+   "land_use": "농림지역,보전산지,임업용산지,토지거래계약에관한허가구역,가축사육제한구역,성장관리권역 농림지역,보전산지,임업용산지,토지거래계약에관한허가구역,가축사육제한구역,성장관리권역",
    "sanji_type": "보전산지(임업용산지)",
-   "road": "맹지(인접도로 없음)",
-   "slope": "완경사",
-   "env_text": "* 경기도 포천시 영북면 대회산리 소재 '대회산리마을회관' 남동측 근거리에 위치하며, 주위는 전, 임야, 주택, 캠핑장 등이 소재하여 제반 주위환경은 보통시됨. * 본건까지 차량 출입이 불가능하며 제반 교통상황은 다소 불편시됨.* 부정형의 완경사로서 자연림 상태임.* 현황 및 지적도상 맹지로서 인접도로가 없음.",
-   "note_text": "",
+   "road": "맹지(차량 출입 어려움)",
+   "slope": "경사지(부정형 자연림)",
+   "env_text": "* 경기도 안성시 죽산면 칠장리 소재 \"극락마을\" 남서측 인근에 위치하며 주변은 임야, 전, 답, 농가주택 등이 혼재하는 지역으로 주위환경은 보통임. * 본건까지 차량출입 어렵고 근거리에 노선버스 정류장이 있으나 배차간격등으로 보아 대중 교통편의이용은 다소 불편함.* 부정형의 경사지로서 자연림 상태임.* 맹지임.",
+   "note_text": "* 지상 수목(소나무 및 활잡목)은 토지가액에 포함하여 매각.",
    "history": [
     {
      "round": 1,
-     "date": "2026-03-17",
-     "min": 296525200,
+     "date": "2026-07-27",
+     "min": 291431000,
      "result": "유찰"
     },
     {
      "round": 2,
-     "date": "2026-04-21",
-     "min": 207568000,
+     "date": "2026-09-07",
+     "min": 204001700,
      "result": "유찰"
     },
     {
      "round": 3,
-     "date": "2026-06-02",
-     "min": 145298000,
+     "date": "2026-10-19",
+     "min": 142801190,
      "result": "유찰"
     },
     {
      "round": 4,
-     "date": "2026-07-07",
-     "min": 101709000,
+     "date": "2026-11-23",
+     "min": 99960830,
      "result": "유찰"
     },
     {
      "round": 5,
-     "date": "2026-08-11",
-     "min": 71196000,
+     "date": "2026-12-21",
+     "min": 69972580,
      "result": "유찰"
     },
     {
      "round": 6,
-     "date": "2026-09-15",
-     "min": 49837000,
-     "result": "유찰"
-    },
-    {
-     "round": 7,
-     "date": "2026-10-20",
-     "min": 34886000,
-     "result": "유찰"
-    },
-    {
-     "round": 8,
-     "date": "2026-11-24",
-     "min": 24420000,
-     "result": "유찰"
-    },
-    {
-     "round": 9,
-     "date": "2026-12-29",
-     "min": 17094000,
+     "date": "2027-02-15",
+     "min": 48980800,
      "result": "토지/건물 현황"
     }
    ],
    "flags": [
     "맹지",
-    "제한보호구역",
+    "분묘기지권 소지",
     "토지거래허가구역",
-    "배출시설설치제한지역"
+    "가축사육제한구역"
    ],
    "types": [
     "장기보유·산지연금",
-    "산지연금 검토",
-    "귀산촌·쉼터"
+    "산지연금 검토"
    ],
    "strategies": [
     "pension",
-    "stay",
-    "carbon"
+    "carbon",
+    "subsidy"
    ],
    "income_timing": "중기(1~3년, 계약 시 선지급·10년 월지급)",
    "timing_badge": "중기(계약~10년)",
    "selection": {
-    "price": "감정가 296,525,200원 → 최저가 17,094,000원(5.8%), 8회 유찰. 평당 약 1,753원으로 9,750평 대면적 대비 최저가 1,709만 원.",
-    "clue": "농림지역·임업용산지 32,231㎡(3.22ha), 완경사, 단일 필지. 주위에 전·임야·주택·캠핑장이 소재한다고 기재돼 있어 체험·쉼터 수요 검토가 가능. 다만 현황·지적도상 맹지(인접도로 없음)이며 제한보호구역·성장관리권역·토지거래계약허가구역이 중첩.",
-    "strategy": "1순위 산지연금형 사유림매수 검토(중기): 임업용산지 3.2ha·단일소유·완경사로 공고문의 산림경영임지 지형 기준(평균경사도 30° 이하)에 부합할 소지. 단 국유림 거리·면적 요건, 제한보호구역은 관할 국유림관리소 확인. 2순위 산촌체류형 쉼터·야영장, 3순위 산림경영·탄소상쇄.",
-    "risk": "맹지(인접도로 없음), 제한보호구역·성장관리권역·토지거래계약허가구역, 배출시설설치제한지역. 매각기일 2026-12-29로 임박. 산지연금은 '매수 확정'이 아니라 공고 요건 확인 대상."
+    "price": "감정가 291,431,000원 → 최저가 48,980,800원(16.8%), 5회 유찰. 평당 약 3,889원으로 12,594평 대면적 대비 최저가 4,898만 원.",
+    "clue": "농림지역·보전산지·임업용산지 41,633㎡(4.16ha) 단일 필지, 자연림. '극락마을' 남서측 인근으로 임야·전·답·농가주택이 혼재. 토지거래계약허가구역·가축사육제한구역·성장관리권역이 중첩되고 현황은 맹지·경사지.",
+    "strategy": "1순위 산지연금형 사유림매수 검토(중기): 임업용산지 4.16ha·단일 필지로 산림경영임지 유형에 해당할 소지. 2순위 산림경영·탄소상쇄(산지전용 억제·보전), 3순위 임업·산림 공익직불금(보전 임지).",
+    "risk": "맹지(차량 출입 어려움)·경사지·분묘기지권 소지, 토지거래계약허가구역·가축사육제한구역·성장관리권역. 산지연금은 '매수 확정'이 아니라 공고 요건 확인 대상 — 국유림 거리별 최소면적(1.5km 내 2ha·2km 내 3ha·2km 이상 5ha), 평균경사도 30° 이하, 기준단가는 관할 국유림관리소 확인 필요."
    },
    "pension": {
     "candidate": true,
     "reasons": [
-     "임업용산지 32,231㎡(3.22ha) 단일 필지",
-     "'완경사'로 기재 — 평균경사도 30° 이하 기준 부합 소지",
-     "국유림 거리(1km 내 1ha·1.5km 내 2ha·2km 내 3ha·그 이상 5ha) 및 기준단가 확인 필요",
-     "제한보호구역·맹지 → 현지 확인 시 탈락 소지"
+     "보전산지·임업용산지 41,633㎡(4.16ha) 단일 필지 — 산림경영임지 유형",
+     "5회 유찰로 감정가 대비 16.8% 저가 진입",
+     "국유림 거리별 최소면적(1.5km 내 2ha·2km 내 3ha·2km 이상 5ha) 및 기준단가 확인 필요",
+     "맹지·경사지·분묘기지권 소지 → 현지 확인 시 탈락 소지"
     ]
    },
    "location_xy": [
-    127.2331151,
-    38.0638212
+    127.4035683,
+    37.0162993
    ],
    "parcels": [
     {
      "label": "토지(1)",
-     "use": "농림지역,제한보호구역,임업용산지,배출시설설치제한지역,성장관리권역,토지거래계약에관한허가구역 농림지역,제한보호구역,임업용산지,배출시설설치제한지역,성장관리권역,토지거래계약에관한허가구역",
-     "area": "32231㎡(9749.878평)"
+     "use": "농림지역,보전산지,임업용산지,토지거래계약에관한허가구역,가축사육제한구역,성장관리권역 농림지역,보전산지,임업용산지,토지거래계약에관한허가구역,가축사육제한구역,성장관리권역",
+     "area": "41633㎡(12593.983평)"
     }
    ]
   },
@@ -326,7 +307,7 @@ window.FOREST_DATA = {
    "bid_date": "2027-01-27",
    "bid_time": "10:30",
    "weekday": "수",
-   "dday": 32,
+   "dday": 27,
    "fail_count": 5,
    "current_round": 6,
    "tags": [
@@ -444,7 +425,7 @@ window.FOREST_DATA = {
    "bid_date": "2027-02-01",
    "bid_time": "10:00",
    "weekday": "월",
-   "dday": 37,
+   "dday": 32,
    "fail_count": 9,
    "current_round": 10,
    "tags": [
@@ -611,7 +592,7 @@ window.FOREST_DATA = {
    "bid_date": "2027-01-18",
    "bid_time": "10:00",
    "weekday": "월",
-   "dday": 23,
+   "dday": 18,
    "fail_count": 7,
    "current_round": 8,
    "tags": [
@@ -740,7 +721,7 @@ window.FOREST_DATA = {
    "bid_date": "2027-01-12",
    "bid_time": "10:00",
    "weekday": "화",
-   "dday": 17,
+   "dday": 12,
    "fail_count": 8,
    "current_round": 9,
    "tags": [
@@ -875,7 +856,7 @@ window.FOREST_DATA = {
    "bid_date": "2027-01-20",
    "bid_time": "10:00",
    "weekday": "수",
-   "dday": 25,
+   "dday": 20,
    "fail_count": 6,
    "current_round": 7,
    "tags": [
@@ -996,7 +977,7 @@ window.FOREST_DATA = {
    "bid_date": "2027-01-07",
    "bid_time": "10:00",
    "weekday": "목",
-   "dday": 12,
+   "dday": 7,
    "fail_count": 9,
    "current_round": 10,
    "tags": [
@@ -1135,7 +1116,7 @@ window.FOREST_DATA = {
    "bid_date": "2027-01-18",
    "bid_time": "10:00",
    "weekday": "월",
-   "dday": 23,
+   "dday": 18,
    "fail_count": 4,
    "current_round": 5,
    "tags": [
@@ -1246,7 +1227,7 @@ window.FOREST_DATA = {
    "bid_date": "2027-01-26",
    "bid_time": "10:00",
    "weekday": "화",
-   "dday": 31,
+   "dday": 26,
    "fail_count": 7,
    "current_round": 8,
    "tags": [
@@ -1374,7 +1355,7 @@ window.FOREST_DATA = {
    "bid_date": "2027-01-06",
    "bid_time": "10:00",
    "weekday": "수",
-   "dday": 11,
+   "dday": 6,
    "fail_count": 6,
    "current_round": 7,
    "tags": [
@@ -1500,7 +1481,7 @@ window.FOREST_DATA = {
    "bid_date": "2027-01-26",
    "bid_time": "10:00",
    "weekday": "화",
-   "dday": 31,
+   "dday": 26,
    "fail_count": 6,
    "current_round": 7,
    "tags": [
@@ -1623,7 +1604,7 @@ window.FOREST_DATA = {
    "bid_date": "2027-01-04",
    "bid_time": "10:00",
    "weekday": "월",
-   "dday": 9,
+   "dday": 4,
    "fail_count": 10,
    "current_round": 11,
    "tags": [
@@ -1768,7 +1749,7 @@ window.FOREST_DATA = {
    "bid_date": "2027-01-04",
    "bid_time": "10:00",
    "weekday": "월",
-   "dday": 9,
+   "dday": 4,
    "fail_count": 13,
    "current_round": 14,
    "tags": [
@@ -1935,7 +1916,7 @@ window.FOREST_DATA = {
    "bid_date": "2027-01-25",
    "bid_time": "10:00",
    "weekday": "월",
-   "dday": 30,
+   "dday": 25,
    "fail_count": 5,
    "current_round": 6,
    "tags": [
@@ -2050,7 +2031,7 @@ window.FOREST_DATA = {
    "bid_date": "2027-01-11",
    "bid_time": "10:00",
    "weekday": "월",
-   "dday": 16,
+   "dday": 11,
    "fail_count": 7,
    "current_round": 8,
    "tags": [
@@ -2175,7 +2156,7 @@ window.FOREST_DATA = {
    "bid_date": "2027-01-26",
    "bid_time": "10:00",
    "weekday": "화",
-   "dday": 31,
+   "dday": 26,
    "fail_count": 6,
    "current_round": 7,
    "tags": [
@@ -2296,7 +2277,7 @@ window.FOREST_DATA = {
    "bid_date": "2027-02-01",
    "bid_time": "10:00",
    "weekday": "월",
-   "dday": 37,
+   "dday": 32,
    "fail_count": 4,
    "current_round": 5,
    "tags": [
@@ -2406,7 +2387,7 @@ window.FOREST_DATA = {
    "bid_date": "2027-01-25",
    "bid_time": "10:00",
    "weekday": "월",
-   "dday": 30,
+   "dday": 25,
    "fail_count": 4,
    "current_round": 5,
    "tags": [
@@ -2517,7 +2498,7 @@ window.FOREST_DATA = {
    "bid_date": "2027-01-04",
    "bid_time": "10:00",
    "weekday": "월",
-   "dday": 9,
+   "dday": 4,
    "fail_count": 7,
    "current_round": 9,
    "tags": [
@@ -2651,7 +2632,7 @@ window.FOREST_DATA = {
    "bid_date": "2027-01-11",
    "bid_time": "10:00",
    "weekday": "월",
-   "dday": 16,
+   "dday": 11,
    "fail_count": 2,
    "current_round": 4,
    "tags": [
@@ -2755,7 +2736,7 @@ window.FOREST_DATA = {
    "bid_date": "2027-01-04",
    "bid_time": "10:00",
    "weekday": "월",
-   "dday": 9,
+   "dday": 4,
    "fail_count": 2,
    "current_round": 3,
    "tags": [
@@ -2874,7 +2855,7 @@ window.FOREST_DATA = {
    "bid_date": "2027-01-18",
    "bid_time": "10:00",
    "weekday": "월",
-   "dday": 23,
+   "dday": 18,
    "fail_count": 7,
    "current_round": 8,
    "tags": [
@@ -3002,7 +2983,7 @@ window.FOREST_DATA = {
    "bid_date": "2027-01-25",
    "bid_time": "10:00",
    "weekday": "월",
-   "dday": 30,
+   "dday": 25,
    "fail_count": 6,
    "current_round": 7,
    "tags": [
