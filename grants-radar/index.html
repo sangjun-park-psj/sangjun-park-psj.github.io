@@ -1252,6 +1252,143 @@ html[data-wide] .wrap { max-width: 1260px; }
   .toast { bottom: 30px; }
   .site-footer { padding-bottom: 30px; }
 }
+
+/* ==========================================================================
+   v2.2 (2026-12-31) — 경북 숙박 환경개선 5,000만 업그레이드 (미래를 여는 방 62회차 1번)
+   prefix: c62- · 기존 규칙은 바꾸지 않고 아래에 덧붙이기만 함
+   ========================================================================== */
+.nav-inner { grid-template-columns: repeat(6, 1fr); }
+@media (max-width: 560px) {
+  .nav-inner { gap: 2px; }
+  .nav-btn { font-size: 9.5px; letter-spacing: -0.03em; padding: 0; }
+}
+.c62-sec { word-break: keep-all; overflow-wrap: break-word; }
+.c62-hero { position: relative; overflow: hidden; background: linear-gradient(135deg, #071A33 0%, #0B2447 52%, #0E5A52 100%); color: #FFFFFF; border-radius: var(--radius); padding: 18px 17px 16px; margin: 16px 0 10px; box-shadow: var(--shadow); }
+.c62-overline { font-size: 10.5px; font-weight: 800; letter-spacing: 0.1em; color: #7FE3C4; }
+.c62-hero h2 { font-family: var(--font-display); font-size: 24px; line-height: 1.28; margin: 5px 0 7px; letter-spacing: -0.02em; color: #FFFFFF; }
+.c62-hero h2 em { font-style: normal; color: #FFE08A; }
+.c62-hero p { margin: 0; font-size: 12.5px; line-height: 1.65; color: rgba(255,255,255,0.86); }
+.c62-hero-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin: 12px 0 4px; }
+@media (min-width: 640px) { .c62-hero-stats { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+.c62-hero-stat { background: rgba(255,255,255,0.10); border: 1px solid rgba(255,255,255,0.18); border-radius: 12px; padding: 8px 9px; min-width: 0; }
+.c62-hero-stat b { display: block; font-size: 14.5px; font-weight: 800; letter-spacing: -0.02em; color: #FFFFFF; line-height: 1.25; font-variant-numeric: tabular-nums; }
+.c62-hero-stat span { display: block; font-size: 10.5px; font-weight: 700; color: rgba(255,255,255,0.80); margin-top: 2px; line-height: 1.4; }
+.c62-base-pill { display: inline-flex; align-items: center; gap: 5px; margin-top: 10px; font-size: 11px; font-weight: 800; color: #FFFFFF; background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.22); border-radius: 999px; padding: 5px 11px; font-variant-numeric: tabular-nums; }
+.c62-hero-src { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 9px; }
+.c62-hero-src a { color: #FFFFFF; font-size: 11px; font-weight: 700; text-decoration: none; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.22); border-radius: 8px; padding: 4px 8px; }
+.c62-hero-src a:hover { background: rgba(255,255,255,0.22); }
+.c62-honest { margin: 10px 0 4px; }
+.c62-jump { display: flex; gap: 6px; overflow-x: auto; padding: 2px 0 4px; margin: 8px 0 4px; scrollbar-width: none; }
+.c62-jump::-webkit-scrollbar { display: none; }
+.c62-jump a { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 5px; min-height: 38px; padding: 0 13px; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink-2); font-size: 12.5px; font-weight: 800; text-decoration: none; white-space: nowrap; }
+.c62-jump a:hover { border-color: var(--accent); color: var(--accent-strong); }
+.c62-block { scroll-margin-top: 14px; }
+.c62-block-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin: 26px 0 10px; }
+.c62-block-head h2 { font-family: var(--font-display); font-size: 21px; font-weight: 700; letter-spacing: -0.02em; margin: 0; color: var(--ink); }
+.c62-block-head .sub { font-size: 12px; color: var(--ink-muted); }
+.c62-subhead { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; font-size: 14px; font-weight: 800; color: var(--ink); margin: 16px 0 8px; }
+.c62-subhead::before { content: ""; width: 4px; height: 15px; border-radius: 2px; background: var(--accent); }
+.c62-subhead small { font-size: 11px; font-weight: 600; color: var(--ink-muted); }
+.c62-compare { display: grid; grid-template-columns: 1fr; gap: 8px; }
+@media (min-width: 720px) { .c62-compare { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.c62-cmp-card { background: var(--surface); border: 1px solid var(--line); border-radius: 15px; padding: 12px 13px; box-shadow: var(--shadow-sm); min-width: 0; }
+.c62-cmp-card.c62-cmp-2027 { border-color: var(--accent-line); box-shadow: 0 0 0 1px var(--accent-line), var(--shadow-sm); }
+.c62-cmp-card h3 { font-family: var(--font-display); font-size: 16px; font-weight: 700; margin: 0 0 6px; color: var(--ink); }
+.c62-cmp-card.c62-cmp-2027 h3 { color: var(--accent-strong); }
+.c62-cmp-card ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 5px; }
+.c62-cmp-card li { font-size: 12.5px; line-height: 1.55; color: var(--ink-2); padding-left: 11px; position: relative; }
+.c62-cmp-card li::before { content: ""; position: absolute; left: 0; top: 7px; width: 4px; height: 4px; border-radius: 50%; background: var(--accent); }
+.c62-cmp-card li b { color: var(--ink); font-weight: 800; }
+.c62-fields { display: grid; grid-template-columns: 1fr; gap: 8px; }
+@media (min-width: 760px) { .c62-fields { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.c62-field-card { position: relative; background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--accent); border-radius: 15px; padding: 12px 13px 11px; box-shadow: var(--shadow-sm); min-width: 0; }
+.c62-field-card:nth-child(2) { border-top-color: var(--gold); }
+.c62-field-card:nth-child(3) { border-top-color: var(--blue); }
+.c62-field-no { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; background: var(--accent-soft); color: var(--accent-strong); font-size: 13px; font-weight: 800; }
+.c62-field-card:nth-child(2) .c62-field-no { background: var(--gold-soft); color: var(--gold-ink); }
+.c62-field-card:nth-child(3) .c62-field-no { background: var(--blue-soft); color: var(--blue); }
+.c62-field-card h3 { font-family: var(--font-display); font-size: 16px; font-weight: 700; margin: 5px 0 6px; color: var(--ink); }
+.c62-field-card ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; }
+.c62-field-card li { font-size: 12.5px; line-height: 1.5; color: var(--ink-2); padding-left: 12px; position: relative; }
+.c62-field-card li::before { content: "✓"; position: absolute; left: 0; top: 0; font-size: 10.5px; font-weight: 800; color: var(--accent); }
+.c62-preset-row { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 8px; }
+.c62-preset-row .btn { flex: 1 1 150px; }
+.c62-mini-note { font-size: 11.5px; line-height: 1.55; color: var(--ink-muted); margin: 6px 0 0; }
+.c62-q { margin-bottom: 9px; }
+.c62-verdict { border-radius: var(--radius); padding: 14px 15px; border: 1px solid var(--line); background: var(--surface); box-shadow: var(--shadow-sm); margin: 6px 0 10px; }
+.c62-verdict.ok { border-color: var(--accent-line); background: linear-gradient(180deg, var(--accent-soft), var(--surface) 68%); }
+.c62-verdict.check { border-color: var(--gold-line); background: linear-gradient(180deg, var(--gold-soft), var(--surface) 68%); }
+.c62-verdict.no { border-color: var(--coral-line); background: linear-gradient(180deg, var(--coral-soft), var(--surface) 68%); }
+.c62-verdict-top { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 6px; }
+.c62-verdict-badge { display: inline-flex; align-items: center; font-size: 14px; font-weight: 800; padding: 5px 12px; border-radius: 999px; border: 1px solid transparent; white-space: nowrap; }
+.c62-verdict.ok .c62-verdict-badge { background: var(--accent-soft); color: var(--accent-strong); border-color: var(--accent-line); }
+.c62-verdict.check .c62-verdict-badge { background: var(--gold-soft); color: var(--gold-ink); border-color: var(--gold-line); }
+.c62-verdict.no .c62-verdict-badge { background: var(--coral-soft); color: var(--coral-strong); border-color: var(--coral-line); }
+.c62-verdict-sub { font-size: 11.5px; font-weight: 700; color: var(--ink-muted); }
+.c62-reasons { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 5px; }
+.c62-reasons li { display: flex; gap: 6px; font-size: 12.5px; line-height: 1.55; color: var(--ink-2); }
+.c62-reasons li .ic { flex: 0 0 18px; width: 18px; text-align: center; font-weight: 800; }
+.c62-reasons li.yes .ic { color: var(--accent-strong); }
+.c62-reasons li.check .ic { color: var(--gold-ink); }
+.c62-reasons li.no .ic { color: var(--coral-strong); }
+.c62-pending { margin-top: 8px; font-size: 11.5px; font-weight: 700; color: var(--ink-muted); background: var(--surface-2); border: 1px dashed var(--line-strong); border-radius: 10px; padding: 7px 9px; line-height: 1.5; }
+.c62-next { margin-top: 9px; font-size: 12.5px; line-height: 1.6; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 11px; padding: 8px 10px; }
+.c62-next b { display: inline-block; margin-right: 4px; color: var(--accent-strong); font-weight: 800; }
+.c62-verdict-foot { margin-top: 9px; font-size: 11px; line-height: 1.5; color: var(--ink-muted); }
+.c62-verdict-foot a { color: var(--sel-text); font-weight: 700; text-decoration: none; border: 1px solid var(--line-strong); border-radius: 8px; padding: 3px 7px; background: var(--surface-2); font-size: 11px; display: inline-block; margin-top: 3px; }
+.c62-sim-card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 13px 14px; box-shadow: var(--shadow-sm); margin-bottom: 10px; }
+.c62-sim-card .c62-subhead { margin-top: 0; }
+.c62-sim-row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin: 2px 0 2px; font-size: 12.5px; font-weight: 800; color: var(--ink); }
+.c62-sim-row output { color: var(--accent-strong); font-variant-numeric: tabular-nums; font-size: 17px; font-weight: 800; }
+.c62-range { width: 100%; accent-color: var(--accent); min-height: 34px; margin: 0; }
+.c62-range-hint { display: flex; justify-content: space-between; font-size: 10.5px; color: var(--ink-muted); font-weight: 700; }
+.c62-grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+@media (min-width: 640px) { .c62-grid2 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.c62-input-wrap { min-width: 0; }
+.c62-input-wrap label { display: block; font-size: 11px; font-weight: 800; color: var(--ink-muted); margin: 0 0 4px; line-height: 1.4; }
+.c62-input-wrap input[type="number"], .c62-input-wrap input[type="text"] { width: 100%; min-height: 42px; border: 1px solid var(--line-strong); border-radius: 11px; padding: 0 10px; font-size: 14px; font-weight: 700; background: var(--surface-2); color: var(--ink); font-variant-numeric: tabular-nums; }
+.c62-input-wrap input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.c62-sim-out { background: var(--sel); color: #FFFFFF; border-radius: 16px; padding: 14px 15px; margin-bottom: 10px; box-shadow: var(--shadow-sm); }
+.c62-out-head { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; align-items: baseline; font-size: 12px; font-weight: 800; color: rgba(255,255,255,0.82); }
+.c62-out-head b { font-size: 18px; font-weight: 800; color: #FFFFFF; font-variant-numeric: tabular-nums; }
+.c62-out-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 9px; }
+.c62-out-item { background: rgba(255,255,255,0.10); border: 1px solid rgba(255,255,255,0.16); border-radius: 11px; padding: 8px 8px; min-width: 0; }
+.c62-out-item span { display: block; font-size: 10.5px; font-weight: 700; color: rgba(255,255,255,0.76); line-height: 1.35; }
+.c62-out-item b { display: block; font-size: 14px; font-weight: 800; margin-top: 2px; font-variant-numeric: tabular-nums; line-height: 1.3; }
+.c62-alloc-bar { display: flex; height: 10px; border-radius: 999px; overflow: hidden; background: var(--bg-alt); margin: 10px 0 8px; }
+.c62-alloc-bar i { display: block; height: 100%; }
+.c62-alloc-bar .i1 { background: var(--accent); }
+.c62-alloc-bar .i2 { background: var(--gold); }
+.c62-alloc-bar .i3 { background: var(--blue); }
+.c62-alloc-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
+.c62-alloc-list li { display: flex; justify-content: space-between; align-items: baseline; gap: 4px 10px; flex-wrap: wrap; font-size: 12px; line-height: 1.5; color: var(--ink-2); background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: 7px 9px; }
+.c62-alloc-list li b { color: var(--ink); font-weight: 800; }
+.c62-alloc-list li .amt { font-weight: 800; color: var(--accent-strong); font-variant-numeric: tabular-nums; }
+.c62-roi-out { margin-top: 10px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 13px; padding: 10px 11px; }
+.c62-roi-out .c62-out-grid { margin-top: 0; }
+.c62-roi-out .c62-out-item { background: var(--surface); border-color: var(--line); }
+.c62-roi-out .c62-out-item span { color: var(--ink-muted); }
+.c62-roi-out .c62-out-item b { color: var(--ink); }
+.c62-progress-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; font-size: 12.5px; color: var(--ink); margin: 12px 0 6px; }
+.c62-progress-head span { font-size: 11.5px; font-weight: 800; color: var(--accent-strong); font-variant-numeric: tabular-nums; }
+.c62-progress-track { height: 9px; border-radius: 999px; background: var(--bg-alt); overflow: hidden; margin: 0 0 9px; }
+.c62-progress-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--accent), var(--gold)); transition: width 0.25s ease; }
+.c62-check { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.c62-check li { background: var(--surface); border: 1px solid var(--line); border-radius: 13px; box-shadow: var(--shadow-sm); }
+.c62-check label { display: flex; align-items: flex-start; gap: 9px; padding: 10px 11px; cursor: pointer; }
+.c62-check input { width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--accent); flex: 0 0 auto; }
+.c62-check-txt { min-width: 0; }
+.c62-check .t { display: block; font-size: 13px; font-weight: 800; color: var(--ink); line-height: 1.4; }
+.c62-check .d { display: block; font-size: 11.5px; color: var(--ink-muted); line-height: 1.5; margin-top: 2px; }
+.c62-check input:checked ~ .c62-check-txt .t { color: var(--accent-strong); }
+.c62-legal { background: var(--violet-soft); border: 1px solid rgba(106, 76, 176, 0.30); border-radius: 14px; padding: 12px 13px; margin: 12px 0 10px; font-size: 12px; line-height: 1.6; color: var(--ink-2); }
+.c62-legal h3 { font-size: 13.5px; font-weight: 800; color: var(--violet); margin: 0 0 5px; }
+.c62-legal p { margin: 0 0 6px; }
+.c62-legal ul { margin: 0 0 6px; padding-left: 16px; display: grid; gap: 2px; }
+.c62-legal li { font-size: 12px; line-height: 1.55; }
+.c62-legal b { color: var(--ink); font-weight: 800; }
+.c62-actions { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0 4px; }
+.c62-actions .btn { flex: 1 1 150px; }
 </style>
 <link rel="canonical" href="https://sangjun-park-psj.github.io/grants-radar/">
 <link rel="alternate" type="text/plain" href="llms.txt" title="llms.txt">
@@ -1358,6 +1495,7 @@ html[data-wide] .wrap { max-width: 1260px; }
         <button type="button" class="dnav-btn" data-view="saved">관심 공고</button>
         <button type="button" class="dnav-btn" data-view="check">마감 체크</button>
         <button type="button" class="dnav-btn" data-view="cal2027">2027 통합공고·캘린더</button>
+        <button type="button" class="dnav-btn" data-view="stay">숙박 환경개선</button>
         <button type="button" class="dnav-btn" data-view="portals">공식 포털</button>
       </nav>
       <div class="top-actions">
@@ -1596,6 +1734,202 @@ html[data-wide] .wrap { max-width: 1260px; }
   </section>
 </div>
 
+  <!-- ============ VIEW: STAY — 경북 숙박 환경개선 5,000만 (2026-12-31 · 62회차 1번) ============ -->
+  <section id="view-stay" class="view c62-sec" aria-label="경북 관광서비스 시설환경개선사업 — 숙박 환경개선 최대 5,000만 자격 판독·자부담 ROI 시뮬레이터·방문 컨설팅 진단팩">
+    <div class="c62-hero">
+      <div class="c62-overline">GYEONGBUK STAY UPGRADE · 2027~2031 · 5년 250억</div>
+      <h2>경북 숙박 환경개선<br>시설당 최대 <em>5,000만 원</em> 보조</h2>
+      <p>2026-12-15 경상북도 보도자료 기준, 「관광서비스 시설환경개선사업」이 2027년부터 5년간 250억 원(2027년 50억 원)으로 확대돼요. 시설당 총사업비 1억 원 한도에서 50%(최대 5,000만 원)를 보조하고 나머지 50%는 자부담입니다.</p>
+      <div class="c62-hero-stats" aria-label="사업 핵심 수치">
+        <div class="c62-hero-stat"><b>5년 250억</b><span>2027~2031 사업비</span></div>
+        <div class="c62-hero-stat"><b>50억</b><span>2027년 (2026년 24억 대비 +26억)</span></div>
+        <div class="c62-hero-stat"><b>최대 5,000만</b><span>시설당 보조 (50%)</span></div>
+        <div class="c62-hero-stat"><b>1억 원</b><span>시설당 총사업비 한도</span></div>
+        <div class="c62-hero-stat"><b>3대 분야</b><span>노후시설 · 관광약자 · 안전·위생</span></div>
+      </div>
+      <span class="c62-base-pill">기준일 2026-12-31 · 2026-12-15 경상북도 보도자료 재확인 · 2027년 세부 공고 전</span>
+      <div class="c62-hero-src" aria-label="공식 출처">
+        <a href="https://www.gb.go.kr/page/10107/10004.do?boardMngNo=12&boardNo=1658150&amp;importUrl=%2Fboard%2Fview.do&amp;pageDtlOrdrNo=1&amp;recordCountPerPage=15&amp;searchCondition=1&amp;searchKeyword=" target="_blank" rel="noopener">경상북도 보도자료(2026-12-15) ↗</a>
+        <a href="http://gogbta.or.kr/gnuboard4/bbs/board.php?bo_table=31&amp;wr_id=332" target="_blank" rel="noopener">2026 경북 관광서비스 공고문(참고) ↗</a>
+        <a href="https://www.gumi.go.kr/portal/saeol/gosi/view.do?mid=0401040000&amp;notAncmtMgtNo=69973" target="_blank" rel="noopener">구미시 2026 공고 페이지(참고) ↗</a>
+      </div>
+    </div>
+
+    <div class="notice-box danger c62-honest" role="note">
+      <strong>⚠️ 보문채펜션 등 농어촌민박은 공식 명시 대상이 아닙니다.</strong> 2026-12-15 보도자료의 지원 대상은 ① <b>관광진흥기금</b>: 관광진흥법상 호텔업·휴양콘도미니엄업·휴양업·한옥체험업·관광펜션업 ② <b>일반회계</b>: 공중위생관리법상 일반숙박업·생활숙박업 + 청소년수련원·유스호스텔입니다. 보문채펜션은 <b>농어촌민박(신고확인증 16-경주-2025-0196)</b>이라 2027년 1분기 정식 공고 때 <b>경주시청 관광부서에 ‘기타 관광대상(시장·군수 추천) 포함 여부’ 확인</b> 또는 <b>관광펜션업 전환 검토</b>가 필요합니다. (2026년 공고에는 ‘시장·군수 추천을 받은 기타 관광대상 숙박업체’ 조항이 있었습니다.)
+    </div>
+
+    <nav class="c62-jump" aria-label="숙박 환경개선 섹션 바로가기">
+      <a href="#c62-overview" data-c62-jump="overview">사업 개요·3대 분야</a>
+      <a href="#c62-judge" data-c62-jump="judge">① 자격 판독기</a>
+      <a href="#c62-sim" data-c62-jump="sim">② 자부담·ROI 시뮬레이터</a>
+      <a href="#c62-pack" data-c62-jump="pack">③ 방문 컨설팅 진단팩</a>
+    </nav>
+
+    <!-- 사업 개요 -->
+    <div id="c62-overview" class="c62-block">
+      <div class="c62-block-head">
+        <h2>사업 개요 · 2027년에 이렇게 바뀝니다</h2>
+        <span class="sub">경상북도 2026-12-15 보도자료 · 2027~2031</span>
+      </div>
+      <div class="c62-compare">
+        <div class="c62-cmp-card">
+          <h3>2026년 (지난 공고 · 참고)</h3>
+          <ul>
+            <li><b>한도</b> 숙박업 개소당 최대 <b>1,000만 원</b></li>
+            <li><b>비율</b> 총사업비의 70% 보조 · 30% 이상 자부담</li>
+            <li><b>대상</b> 관광숙박업(호텔·휴양콘도미니엄·외국인관광 도시민박·한옥체험·관광펜션) · 청소년수련원·유스호스텔 · 시장·군수 추천 기타 관광대상</li>
+            <li><b>형식</b> 공사비 전액 선지급 후 정산·현장확인을 거쳐 후지급 · 선정 전 공사 불가</li>
+          </ul>
+        </div>
+        <div class="c62-cmp-card c62-cmp-2027">
+          <h3>2027년 (5년 250억 · 2027년 50억)</h3>
+          <ul>
+            <li><b>한도</b> 시설당 총사업비 1억 원 한도에서 <b>최대 5,000만 원</b> 보조</li>
+            <li><b>비율</b> 총사업비의 50% 보조 · <b>50% 자부담</b></li>
+            <li><b>대상</b> ① 관광진흥기금: 호텔업·휴양콘도미니엄업·휴양업·한옥체험업·관광펜션업 ② 일반회계: 일반숙박업·생활숙박업 + 청소년수련원·유스호스텔</li>
+            <li><b>재원</b> 2027년 50억 = 도비 20억 + 시군비 20억 + 관광진흥기금 10억 (2026년 24억 대비 +26억)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="c62-subhead" style="margin-top:16px;">3대 지원 분야 <small>2026-12-15 보도자료</small></div>
+      <div class="c62-fields">
+        <div class="c62-field-card">
+          <span class="c62-field-no">①</span>
+          <h3>노후시설 환경개선</h3>
+          <ul>
+            <li>객실 벽지·바닥재·조명 교체</li>
+            <li>욕실·화장실 리모델링</li>
+            <li>로비·복도 등 공용공간 정비</li>
+            <li>노후 간판·건물 외관 정비</li>
+          </ul>
+        </div>
+        <div class="c62-field-card">
+          <span class="c62-field-no">②</span>
+          <h3>관광약자 편의시설</h3>
+          <ul>
+            <li>출입구 경사로·자동문·안전손잡이</li>
+            <li>점자블록 설치</li>
+            <li>무장애 화장실</li>
+            <li>배리어프리 객실 조성</li>
+          </ul>
+        </div>
+        <div class="c62-field-card">
+          <span class="c62-field-no">③</span>
+          <h3>안전·위생 서비스</h3>
+          <ul>
+            <li>침구류·타월 등 객실용 리넨류</li>
+            <li>침대·매트리스 구입·교체</li>
+            <li>침구류 공동세탁 서비스</li>
+            <li>객실·공용공간 방역 서비스</li>
+          </ul>
+        </div>
+      </div>
+      <div class="notice-box info" style="margin-top:8px;">
+        <strong>일정 참고:</strong> 2026년 공고는 2월 2일 공고·2월 13일~27일 접수(경주시 등 시·군 관광부서 방문·우편)였어요. 2027년 세부 공고·접수 일정은 아직 발표되지 않았고 <strong>1분기 중 공고가 예상</strong>됩니다. 공고·선정 전에 공사를 시작하면 보조금을 받을 수 없어요.
+      </div>
+    </div>
+
+    <!-- ① 자격 판독기 -->
+    <div id="c62-judge" class="c62-block">
+      <div class="c62-block-head">
+        <h2>① 자격·제외요건 자동 판독기</h2>
+        <span class="sub">업종·소유/임차·제외요건 선택 → 즉시 적격 / 확인 필요 / 제외 위험 판정</span>
+      </div>
+      <div class="c62-preset-row">
+        <button type="button" class="btn btn-soft" id="c62PresetBomunchae">🏕️ 경주 보문채펜션 프리셋</button>
+        <button type="button" class="btn btn-soft" id="c62JudgeReset">답변 초기화</button>
+      </div>
+      <p class="c62-mini-note">보문채펜션 = 경주시 천북면 · 사업자등록상 숙박업/민박업 · 농어촌민박 신고확인증 <b>16-경주-2025-0196</b>. 2027 보도자료 명시 대상이 아니므로 프리셋 판정은 <b>‘확인 필요’</b>로 나오며, 소유·임차·체납 등 나머지 항목은 서류로 확인한 뒤 선택하세요.</p>
+      <div id="c62Questions"></div>
+      <div id="c62JudgeResult" aria-live="polite"></div>
+    </div>
+
+    <!-- ② 자부담·ROI 시뮬레이터 -->
+    <div id="c62-sim" class="c62-block">
+      <div class="c62-block-head">
+        <h2>② 자부담 50% · 3대 분야 배분 · ROI 시뮬레이터</h2>
+        <span class="sub">총사업비 1천만~1억 원 · 보조 50% / 자부담 50% 자동 계산</span>
+      </div>
+
+      <div class="c62-sim-card">
+        <div class="c62-sim-row"><label for="c62Total">총사업비 (시설당 1억 원 한도)</label><output id="c62TotalOut" for="c62Total">1억 원</output></div>
+        <input type="range" class="c62-range" id="c62Total" min="10000000" max="100000000" step="500000" value="100000000" aria-label="총사업비 슬라이더 (1천만 원~1억 원)">
+        <div class="c62-range-hint"><span>1,000만 원</span><span>5,500만 원</span><span>1억 원</span></div>
+        <p class="c62-mini-note">보조금 = 총사업비 × 50%(최대 5,000만 원) · 나머지 50%는 자부담. 부가세 등 세부 기준은 2027년 공고문 확인.</p>
+      </div>
+
+      <div class="c62-sim-out" id="c62SimOut" aria-live="polite"></div>
+
+      <div class="c62-sim-card">
+        <div class="c62-subhead">3대 분야 예산 배분 <small>비율 합계는 자동으로 100% 환산</small></div>
+        <div class="c62-grid2">
+          <div class="c62-input-wrap"><label for="c62R1">① 노후시설 환경개선 (%)</label><input type="number" id="c62R1" min="0" max="100" step="5" inputmode="numeric" value="60"></div>
+          <div class="c62-input-wrap"><label for="c62R2">② 관광약자 편의시설 (%)</label><input type="number" id="c62R2" min="0" max="100" step="5" inputmode="numeric" value="20"></div>
+          <div class="c62-input-wrap"><label for="c62R3">③ 안전·위생 서비스 (%)</label><input type="number" id="c62R3" min="0" max="100" step="5" inputmode="numeric" value="20"></div>
+        </div>
+        <div class="c62-alloc-bar" id="c62AllocBar" aria-hidden="true"></div>
+        <ul class="c62-alloc-list" id="c62AllocList"></ul>
+      </div>
+
+      <div class="c62-sim-card">
+        <div class="c62-subhead">회수기간(ROI) 추정 <small>객단가·가동률 입력 → 내 자부담 회수기간</small></div>
+        <div class="c62-grid2">
+          <div class="c62-input-wrap"><label for="c62Rooms">객실 수 (실)</label><input type="number" id="c62Rooms" min="0" max="200" step="1" inputmode="numeric" value="10"></div>
+          <div class="c62-input-wrap"><label for="c62Price">1박 평균 객단가 (원)</label><input type="number" id="c62Price" min="0" max="10000000" step="1000" inputmode="numeric" value="120000"></div>
+          <div class="c62-input-wrap"><label for="c62Cur">현재 평균 가동률 (%)</label><input type="number" id="c62Cur" min="0" max="100" step="1" inputmode="numeric" value="40"></div>
+          <div class="c62-input-wrap"><label for="c62Next">개선 후 기대 가동률 (%)</label><input type="number" id="c62Next" min="0" max="100" step="1" inputmode="numeric" value="45"></div>
+          <div class="c62-input-wrap"><label for="c62Margin">기여이익률 가정 (%)</label><input type="number" id="c62Margin" min="0" max="100" step="5" inputmode="numeric" value="30"></div>
+        </div>
+        <div id="c62RoiOut" class="c62-roi-out" aria-live="polite"></div>
+        <p class="c62-mini-note">회수기간 = 내 자부담 ÷ (추가 연 매출 × 기여이익률). 기여이익률은 추가 매출 중 실제 이익으로 남는 비율을 가정한 값(기본 30%)이며, 실제 수익은 운영 상황에 따라 달라집니다.</p>
+      </div>
+
+      <div class="c62-actions">
+        <button type="button" class="btn btn-soft" id="c62SimReset">시뮬레이터 예시값으로 초기화</button>
+      </div>
+    </div>
+
+    <!-- ③ 방문 컨설팅 진단팩 -->
+    <div id="c62-pack" class="c62-block">
+      <div class="c62-block-head">
+        <h2>③ 주변 펜션 방문 컨설팅 진단팩</h2>
+        <span class="sub">12항목 점검표 · 자동 저장 · 카톡/인쇄용 요약 복사</span>
+      </div>
+      <div class="c62-sim-card">
+        <div class="c62-input-wrap">
+          <label for="c62Target">진단 대상 사업장 (선택 — 요약에 표시됩니다)</label>
+          <input type="text" id="c62Target" maxlength="40" placeholder="예: 보문채펜션 · OO펜션" autocomplete="off">
+        </div>
+      </div>
+      <div class="c62-progress-head">
+        <b>방문 전·현장 점검 체크리스트</b>
+        <span id="c62ProgressLabel">0 / 12 완료 (0%)</span>
+      </div>
+      <div class="c62-progress-track"><div class="c62-progress-fill" id="c62ProgressFill" style="width:0%"></div></div>
+      <ul class="c62-check" id="c62Checklist"></ul>
+
+      <div class="c62-legal">
+        <h3>⚖️ 합법 컨설팅 범위 고지</h3>
+        <p><b>행정사법상 유료로 신청서·사업계획서를 대리 작성하거나 대리 제출하는 것은 행정사(또는 본인)의 영역</b>입니다. 이 진단팩은 대리 작성·대리 제출 도구가 아닙니다.</p>
+        <p>방문 컨설팅은 아래 범위로 구성하세요.</p>
+        <ul>
+          <li><b>공고 정보 브리핑</b> — 공식 보도자료·공고문에 적힌 한도·비율·일정·제외요건 정리</li>
+          <li><b>시설·자격 사전 진단</b> — 업종·소유/임차·제외요건 판독과 12항목 체크리스트 점검</li>
+          <li><b>리모델링 우선순위 정리</b> — 3대 분야 배분과 자부담 회수기간 시뮬레이션</li>
+          <li><b>디지털·예약·홍보 세팅 패키지 연계</b> — 예약 채널·검색·숏폼 등 별도 안내</li>
+        </ul>
+        <p>신청서 작성·제출은 사업주 본인이 하도록 안내하고, 유료 대리 작성이 필요하면 행정사에게 연결하세요. 이 앱은 무료 정보·진단 도구이며 경상북도·경주시의 공식 서비스가 아닙니다.</p>
+      </div>
+
+      <div class="c62-actions">
+        <button type="button" class="btn btn-primary btn-block" id="c62CopyBtn">📋 카톡/인쇄용 진단 결과 요약 복사</button>
+        <button type="button" class="btn btn-soft" id="c62CheckReset">체크 초기화</button>
+      </div>
+      <p class="c62-mini-note">체크 상태·시뮬레이터·판독 답변은 이 브라우저(localStorage)에만 저장되며 외부로 전송되지 않습니다.</p>
+    </div>
+  </section>
 <footer class="site-footer">
   <div class="wrap">
     <div class="footer-brand">지원금레이더 · 정부·소상공인 지원사업 매칭</div>
@@ -1717,6 +2051,10 @@ html[data-wide] .wrap { max-width: 1260px; }
     <button type="button" class="nav-btn" data-view="cal2027">
       <svg class="glyph"><use href="#glyph-calendar"></use></svg>
       <span>2027 캘린더</span>
+    </button>
+    <button type="button" class="nav-btn" data-view="stay">
+      <svg class="glyph"><use href="#glyph-building"></use></svg>
+      <span>숙박·관광</span>
     </button>
     <button type="button" class="nav-btn" data-view="portals">
       <svg class="glyph"><use href="#glyph-globe"></use></svg>
@@ -3443,6 +3781,435 @@ function c27JumpToCal(pid) {
   showToast("캘린더에서 해당 항목을 열었어요");
 }
 
+
+/* --------------------------------------------------------------------------
+   7.6) 경북 숙박 환경개선 5,000만 업그레이드 — 「미래를 여는 방」 62회차 1번 (2026-12-31)
+   · 근거: 경상북도 2026-12-15 보도자료 「관광서비스 시설환경개선사업」 (2027~2031 · 5년 250억)
+   · 자격·제외요건 판독기 · 자부담 50%/3대 분야 배분/ROI 시뮬레이터 · 방문 컨설팅 12항목 진단팩
+   · 저장 키: jr_stay_judge_v1 · jr_stay_sim_v1 · jr_stay_check_v1 · jr_stay_target_v1
+   -------------------------------------------------------------------------- */
+const STAY_BASE = "2026-12-31";
+const STAY_SRC = {
+  gb: { name: "경상북도 보도자료(2026-12-15)", url: "https://www.gb.go.kr/page/10107/10004.do?boardMngNo=12&boardNo=1658150&importUrl=%2Fboard%2Fview.do&pageDtlOrdrNo=1&recordCountPerPage=15&searchCondition=1&searchKeyword=" },
+  gbta: { name: "2026 경북 관광서비스 공고문(2026-02-04 · 참고)", url: "http://gogbta.or.kr/gnuboard4/bbs/board.php?bo_table=31&wr_id=332" },
+  gumi: { name: "구미시 2026 공고 페이지(참고)", url: "https://www.gumi.go.kr/portal/saeol/gosi/view.do?mid=0401040000&notAncmtMgtNo=69973" }
+};
+const STAY_IND = {
+  tour_pension: { label: "관광펜션업", src: "fund" },
+  hanok: { label: "한옥체험업", src: "fund" },
+  hotel: { label: "호텔업(관광숙박업)", src: "fund" },
+  condo: { label: "휴양콘도미니엄업", src: "fund" },
+  resort: { label: "휴양업", src: "fund" },
+  general: { label: "일반숙박업", src: "general" },
+  living: { label: "생활숙박업", src: "general" },
+  youth: { label: "청소년수련원·유스호스텔", src: "general" },
+  urban_dorm: { label: "외국인관광 도시민박업", src: "check" },
+  farmstay: { label: "농어촌민박(농어촌정비법)", src: "check" },
+  none: { label: "미등록·기타", src: "check" }
+};
+const STAY_Q = [
+  { id: "industry", title: "사업장 등록(업종) 유형", hint: "2027 보도자료 지원 대상 여부를 가르는 첫 기준", opts: [
+    { v: "tour_pension", label: "관광펜션업" }, { v: "hanok", label: "한옥체험업" }, { v: "hotel", label: "호텔업(관광숙박업)" },
+    { v: "condo", label: "휴양콘도미니엄업" }, { v: "resort", label: "휴양업" }, { v: "general", label: "일반숙박업" },
+    { v: "living", label: "생활숙박업" }, { v: "youth", label: "청소년수련원·유스호스텔" }, { v: "urban_dorm", label: "외국인관광 도시민박업" },
+    { v: "farmstay", label: "농어촌민박(확인 필요)" }, { v: "none", label: "미등록·기타" }
+  ] },
+  { id: "tenure", title: "건물 소유·임차", hint: "임차 시 건물주 ‘3년 이상 동업종 운영’ 동의 필요", opts: [
+    { v: "own", label: "본인 소유" }, { v: "lease_ok", label: "임차 + 건물주 동의 확보" }, { v: "lease_no", label: "임차 + 동의 미확보" }
+  ] },
+  { id: "inGb", title: "경북 도내 사업장 영업 중", hint: "경북 22개 시·군 대상", opts: [{ v: "yes", label: "예" }, { v: "no", label: "아니오" }] },
+  { id: "delinquent", title: "국세·지방세 체납", hint: "체납이 있으면 제외", opts: [{ v: "no", label: "없음(완납)" }, { v: "yes", label: "있음(체납)" }] },
+  { id: "illegal", title: "건축물대장 위반건축물", hint: "해당하면 제외", opts: [{ v: "no", label: "해당 없음" }, { v: "yes", label: "해당" }] },
+  { id: "suspend", title: "영업정지 처분 3회 이상", hint: "해당하면 제외", opts: [{ v: "no", label: "없음" }, { v: "yes", label: "있음(3회 이상)" }] },
+  { id: "prior", title: "최근 3년 유사 보조금 수혜", hint: "경북도 유사목적 보조금·기금(새바람체인지업·기존 시설환경개선 등)", opts: [{ v: "no", label: "없음" }, { v: "yes", label: "있음" }] }
+];
+const STAY_SIM_DEFAULT = { total: 100000000, r1: 60, r2: 20, r3: 20, rooms: 10, price: 120000, cur: 40, next: 45, margin: 30 };
+const STAY_CHECK = [
+  { id: "c01", t: "업종 등록 유형 확인", d: "관광사업 등록증(관광펜션·한옥·호텔 등) · 공중위생법 영업신고증 · 농어촌민박 신고확인증 중 어느 것인지 확인" },
+  { id: "c02", t: "건축물대장 확인", d: "위반건축물 여부와 건물 용도(숙박/주택) 확인 — 위반건축물이면 제외" },
+  { id: "c03", t: "소유·임대인 동의 확인", d: "임차라면 ‘시설개선 + 완료 후 3년 이상 동업종 운영’ 건물주 동의·인감증명·임대차계약서 필요" },
+  { id: "c04", t: "국세·지방세 완납 확인", d: "국세·지방세 납세증명서 발급 — 체납이 있으면 제외" },
+  { id: "c05", t: "최근 3년 유사 보조금 이력 확인", d: "새바람체인지업·기존 관광서비스 시설환경개선 등 경북도 보조금·기금 수혜 여부" },
+  { id: "c06", t: "현장 사진 촬영(전·후 대장)", d: "객실·욕실·공용공간·외관·간판을 상세히 촬영 — 사업계획서 사진대장에 사용" },
+  { id: "c07", t: "견적서 준비", d: "자격을 갖춘 공사업체 견적서(부가세 포함 총액 기재 필수) — 2026년 공고 기준" },
+  { id: "c08", t: "3대 분야 우선순위 정리", d: "① 노후시설 환경개선 ② 관광약자 편의시설 ③ 안전·위생 서비스 — 위 시뮬레이터에서 배분" },
+  { id: "c09", t: "심사 항목 자료 정리", d: "숙박업 심사: 영업 기간 · 건축 연도 · 객실 수 (2026년 공고 기준)" },
+  { id: "c10", t: "2027년 1분기 공고 알림 등록", d: "경주시청 관광부서 · 경북문화관광공사(2026년 공고 문의 054-740-3901) · 기업마당 공고 알림" },
+  { id: "c11", t: "신청 서류 목록 확인", d: "사업자등록증·영업신고증·등록증·건축물대장·건물등기부등본·납세증명서 등 (2026년 공고 참고)" },
+  { id: "c12", t: "자부담 현금·정산 구조 확인", d: "2026년 공고는 공사비 전액 선지급 후 정산·현장확인을 거쳐 후지급. 선정 전 공사는 지원 불가" }
+];
+const stay = {
+  judge: {},
+  sim: Object.assign({}, STAY_SIM_DEFAULT),
+  check: {},
+  target: ""
+};
+
+function stayLoad() {
+  try {
+    const j = JSON.parse(GrantsStore.get("jr_stay_judge_v1") || "{}");
+    if (j && typeof j === "object") stay.judge = j;
+    const s = JSON.parse(GrantsStore.get("jr_stay_sim_v1") || "null");
+    if (s && typeof s === "object") stay.sim = Object.assign({}, STAY_SIM_DEFAULT, s);
+    const c = JSON.parse(GrantsStore.get("jr_stay_check_v1") || "{}");
+    if (c && typeof c === "object") stay.check = c;
+    stay.target = GrantsStore.get("jr_stay_target_v1") || "";
+  } catch (e) { /* 저장값이 깨져도 기본값으로 동작 */ }
+}
+function staySaveJudge() { GrantsStore.set("jr_stay_judge_v1", JSON.stringify(stay.judge)); }
+function staySaveSim() { GrantsStore.set("jr_stay_sim_v1", JSON.stringify(stay.sim)); }
+function staySaveCheck() { GrantsStore.set("jr_stay_check_v1", JSON.stringify(stay.check)); }
+
+function stayWon(n) { return Math.round(Number(n) || 0).toLocaleString("ko-KR") + "원"; }
+function stayMan(n) {
+  n = Number(n) || 0;
+  if (Math.abs(n) >= 100000000) {
+    const eok = n / 100000000;
+    return (Math.round(eok * 100) / 100).toLocaleString("ko-KR") + "억 원";
+  }
+  return Math.round(n / 10000).toLocaleString("ko-KR") + "만 원";
+}
+
+/* ---------- ① 자격·제외요건 판독기 ---------- */
+function stayJudgeResult(a) {
+  const items = [];
+  const pendingQ = [];
+  let hard = false;
+  const ind = a.industry ? STAY_IND[a.industry] : null;
+
+  if (!a.industry) { pendingQ.push("업종"); items.push({ cls: "check", text: "업종(등록 유형)을 선택하면 지원 대상 여부를 가릴 수 있어요." }); }
+  else if (ind.src === "fund") items.push({ cls: "yes", text: "관광진흥기금 지원 대상 — " + ind.label + " (2026-12-15 보도자료 명시)" });
+  else if (ind.src === "general") items.push({ cls: "yes", text: "일반회계 지원 대상 — " + ind.label + " (2026-12-15 보도자료 명시)" });
+  else if (a.industry === "farmstay") items.push({ cls: "check", text: "농어촌민박 — 2026-12-15 보도자료의 명시 대상이 아닙니다. 2027년 1분기 공고 때 경주시청 관광부서에 ‘기타 관광대상(시장·군수 추천)’ 포함 여부를 확인하거나 관광펜션업 전환을 검토하세요." });
+  else if (a.industry === "urban_dorm") items.push({ cls: "check", text: "외국인관광 도시민박업 — 2026년 공고 대상에는 있었지만 2027년 보도자료 명시 대상에는 없습니다. 공고문을 확인하세요." });
+  else items.push({ cls: "check", text: "미등록·기타 — 관광진흥법 등록 또는 공중위생법 영업신고가 없으면 대상이 아닐 수 있습니다(시장·군수 추천 ‘기타 관광대상’ 예외는 공고 확인)." });
+
+  if (!a.inGb) pendingQ.push("경북 도내 소재");
+  else if (a.inGb === "no") { hard = true; items.push({ cls: "no", text: "경북 도내 22개 시·군 사업장이 아니면 지원 대상이 아닙니다." }); }
+  else items.push({ cls: "yes", text: "경북 도내 사업장 — 대상 지역(경북 22개 시·군)에 해당합니다." });
+
+  if (!a.tenure) pendingQ.push("건물 소유·임차");
+  else if (a.tenure === "own") items.push({ cls: "yes", text: "본인 소유 건물 — 소유 요건 충족(토지·건물 본인 소유)." });
+  else if (a.tenure === "lease_ok") items.push({ cls: "yes", text: "임차 + 건물주 동의 확보 — ‘시설개선·완료 후 3년 이상 동업종 운영’ 동의서·인감증명·임대차계약서를 준비하세요." });
+  else { hard = true; items.push({ cls: "no", text: "임차 + 건물주 동의 미확보 — 제외 대상입니다. 건물주의 ‘3년 이상 동업종 유지’ 동의를 먼저 받아야 합니다." }); }
+
+  if (!a.delinquent) pendingQ.push("국세·지방세 체납");
+  else if (a.delinquent === "yes") { hard = true; items.push({ cls: "no", text: "국세·지방세 체납 — 제외 대상입니다. 완납 후 다음 공고를 노리세요." }); }
+  else items.push({ cls: "yes", text: "국세·지방세 체납 없음 — 납세증명서로 확인하세요." });
+
+  if (!a.illegal) pendingQ.push("위반건축물");
+  else if (a.illegal === "yes") { hard = true; items.push({ cls: "no", text: "건축물대장 위반건축물 — 제외 대상입니다." }); }
+  else items.push({ cls: "yes", text: "위반건축물 아님 — 건축물대장으로 확인하세요." });
+
+  if (!a.suspend) pendingQ.push("영업정지 3회 이상");
+  else if (a.suspend === "yes") { hard = true; items.push({ cls: "no", text: "영업정지 처분 3회 이상 — 제외 대상입니다." }); }
+  else items.push({ cls: "yes", text: "영업정지 3회 이상 이력 없음." });
+
+  if (!a.prior) pendingQ.push("최근 3년 유사 보조금");
+  else if (a.prior === "yes") { hard = true; items.push({ cls: "no", text: "최근 3년 유사 보조금 수혜 — 제외 대상입니다(새바람체인지업·기존 관광서비스 시설환경개선 등)." }); }
+  else items.push({ cls: "yes", text: "최근 3년 경북도 유사 보조금 수혜 없음." });
+
+  let level = "ok";
+  if (hard) level = "no";
+  else if (pendingQ.length > 0 || items.some(function (it) { return it.cls === "check"; })) level = "check";
+
+  let label = "적격", next = "";
+  if (level === "no") {
+    label = "제외 위험";
+    next = "제외 사유를 먼저 해소하세요. 체납 완납·건물주 동의·위반건축물 정리 등은 다음 공고(2027년 1분기 예상) 전에 처리할 수 있습니다.";
+  } else if (a.industry === "farmstay" && level === "check") {
+    label = "확인 필요";
+    next = "① 2027년 1분기 공고에서 경주시청 관광부서에 ‘시장·군수 추천 기타 관광대상’ 포함 여부 문의 ② 관광펜션업 등록 요건(관광진흥법 시설·설비 기준) 검토 ③ 2026년 공고에는 ‘시장·군수 추천을 받은 기타 관광대상 숙박업체’ 조항이 있었습니다.";
+  } else if (level === "ok") {
+    label = "적격";
+    next = "2027년 1분기(2026년 공고는 2/2~2/27 접수) 경상북도·경주시 공고를 확인하고 경주시청 관광부서·경북문화관광공사와 기업마당 공고 알림을 등록하세요. 견적서·현장 사진·건축물대장·납세증명서를 미리 준비하고, 선정 전 공사는 하지 마세요.";
+  } else {
+    label = "확인 필요";
+    next = "답하지 않은 항목과 ‘확인 필요’ 항목을 서류로 확인한 뒤 다시 판독하세요. 2027년 1분기 공고 전까지 견적서·현장 사진을 준비해 두면 빠르게 대응할 수 있습니다.";
+  }
+  return { level: level, label: label, items: items, pendingQ: pendingQ, next: next };
+}
+
+function renderStayQuestions() {
+  const box = document.getElementById("c62Questions");
+  if (!box) return;
+  box.innerHTML = STAY_Q.map(function (q, i) {
+    return '<div class="c27-q c62-q">' +
+      '<div class="c27-q-title"><span class="n">' + (i + 1) + '</span><span>' + esc(q.title) + '</span>' + (q.hint ? '<small>' + esc(q.hint) + '</small>' : '') + '</div>' +
+      '<div class="c27-opts" role="group" aria-label="' + esc(q.title) + '">' +
+      q.opts.map(function (o) {
+        return '<button type="button" class="c27-opt" data-c62-q="' + esc(q.id) + '" data-c62-v="' + esc(o.v) + '" aria-pressed="' + (stay.judge[q.id] === o.v) + '">' + esc(o.label) + '</button>';
+      }).join("") +
+      '</div></div>';
+  }).join("");
+}
+
+function renderStayJudge() {
+  const box = document.getElementById("c62JudgeResult");
+  if (!box) return;
+  const r = stayJudgeResult(stay.judge);
+  const indLabel = stay.judge.industry && STAY_IND[stay.judge.industry] ? STAY_IND[stay.judge.industry].label : "업종 미선택";
+  const rows = r.items.map(function (it) {
+    const ic = it.cls === "yes" ? "✔" : (it.cls === "no" ? "✕" : "!");
+    return '<li class="' + it.cls + '"><span class="ic" aria-hidden="true">' + ic + '</span><span>' + esc(it.text) + '</span></li>';
+  }).join("");
+  box.innerHTML =
+    '<div class="c62-verdict ' + r.level + '">' +
+      '<div class="c62-verdict-top"><span class="c62-verdict-badge">' + esc(r.label) + '</span>' +
+      '<span class="c62-verdict-sub">업종: ' + esc(indLabel) + ' · 기준일 ' + STAY_BASE + '</span></div>' +
+      '<ul class="c62-reasons">' + rows + '</ul>' +
+      (r.pendingQ.length ? '<div class="c62-pending">아직 답하지 않은 항목 ' + r.pendingQ.length + '개 — ' + esc(r.pendingQ.join(", ")) + '</div>' : '') +
+      '<div class="c62-next"><b>다음 단계</b> ' + esc(r.next) + '</div>' +
+      '<div class="c62-verdict-foot">참고용 자가 판독 결과입니다. 실제 자격·지원 금액·일정은 2027년 공고문으로 확인하세요. · ' +
+      '<a href="' + esc(STAY_SRC.gb.url) + '" target="_blank" rel="noopener">경상북도 보도자료(2026-12-15) ↗</a></div>' +
+    '</div>';
+}
+
+function stayApplyBomunchae() {
+  stay.judge = { industry: "farmstay", inGb: "yes" };
+  staySaveJudge();
+  renderStayQuestions();
+  renderStayJudge();
+  showToast("보문채펜션 프리셋 적용 — 나머지 항목은 확인 필요");
+}
+
+/* ---------- ② 자부담·3대 분야 배분·ROI 시뮬레이터 ---------- */
+function staySimCalc() {
+  const s = stay.sim;
+  const total = Math.max(10000000, Math.min(100000000, Number(s.total) || 0));
+  const subsidy = Math.min(total * 0.5, 50000000);
+  const self = total - subsidy;
+  const r1 = Math.max(0, Number(s.r1) || 0), r2 = Math.max(0, Number(s.r2) || 0), r3 = Math.max(0, Number(s.r3) || 0);
+  const sum = r1 + r2 + r3;
+  const shares = [r1, r2, r3].map(function (r) { return sum > 0 ? r / sum : 0; });
+  const rooms = Math.max(0, Number(s.rooms) || 0), price = Math.max(0, Number(s.price) || 0);
+  const cur = Math.max(0, Math.min(100, Number(s.cur) || 0));
+  const next = Math.max(0, Math.min(100, Number(s.next) || 0));
+  const margin = Math.max(0, Math.min(100, Number(s.margin) || 0));
+  const before = rooms * 365 * (cur / 100) * price;
+  const after = rooms * 365 * (next / 100) * price;
+  const add = Math.max(0, after - before);
+  const profit = add * margin / 100;
+  const payback = profit > 0 ? self / profit : null;
+  return { total: total, subsidy: subsidy, self: self, sum: sum, shares: shares, rooms: rooms, price: price, cur: cur, next: next, margin: margin, before: before, after: after, add: add, profit: profit, payback: payback };
+}
+
+function renderStaySimOut() {
+  const c = staySimCalc();
+  const totalOut = document.getElementById("c62TotalOut");
+  if (totalOut) totalOut.textContent = stayMan(c.total);
+  const simOut = document.getElementById("c62SimOut");
+  if (simOut) {
+    simOut.innerHTML =
+      '<div class="c62-out-head"><span>보조금 · 자부담 자동 계산</span><b>총사업비 ' + esc(stayMan(c.total)) + '</b></div>' +
+      '<div class="c62-out-grid">' +
+        '<div class="c62-out-item"><span>보조금 (50%)</span><b>' + esc(stayMan(c.subsidy)) + '</b></div>' +
+        '<div class="c62-out-item"><span>내 자부담 (50%)</span><b>' + esc(stayMan(c.self)) + '</b></div>' +
+        '<div class="c62-out-item"><span>자부담률</span><b>' + esc(Math.round(c.self / c.total * 100)) + '%</b></div>' +
+      '</div>';
+  }
+  const bar = document.getElementById("c62AllocBar");
+  if (bar) {
+    const w = c.shares.map(function (x) { return (x * 100).toFixed(1) + "%"; });
+    bar.innerHTML = '<i class="i1" style="width:' + w[0] + '"></i><i class="i2" style="width:' + w[1] + '"></i><i class="i3" style="width:' + w[2] + '"></i>';
+  }
+  const list = document.getElementById("c62AllocList");
+  if (list) {
+    if (c.sum <= 0) {
+      list.innerHTML = '<li><span>세 분야 비율을 0보다 크게 입력하면 배분 금액이 계산됩니다.</span></li>';
+    } else {
+      const names = ["① 노후시설 환경개선", "② 관광약자 편의시설", "③ 안전·위생 서비스"];
+      list.innerHTML = names.map(function (nm, i) {
+        const amt = c.total * c.shares[i];
+        return '<li><span><b>' + nm + '</b> · 비율 ' + Math.round(c.shares[i] * 100) + '%</span>' +
+          '<span class="amt">' + esc(stayMan(amt)) + ' <small>(보조 ' + esc(stayMan(amt * 0.5)) + ' · 자부담 ' + esc(stayMan(amt * 0.5)) + ')</small></span></li>';
+      }).join("");
+    }
+  }
+  const roi = document.getElementById("c62RoiOut");
+  if (roi) {
+    const pb = c.payback === null ? "계산 불가" : (c.payback > 50 ? "50년 이상" : (c.payback < 10 ? c.payback.toFixed(1) + "년" : Math.round(c.payback) + "년"));
+    roi.innerHTML =
+      '<div class="c62-out-grid">' +
+        '<div class="c62-out-item"><span>개선 전 연 매출</span><b>' + esc(stayMan(c.before)) + '</b></div>' +
+        '<div class="c62-out-item"><span>개선 후 연 매출</span><b>' + esc(stayMan(c.after)) + '</b></div>' +
+        '<div class="c62-out-item"><span>추가 연 매출</span><b>' + esc(stayMan(c.add)) + '</b></div>' +
+        '<div class="c62-out-item"><span>연 순효과 (가정)</span><b>' + esc(stayMan(c.profit)) + '</b></div>' +
+        '<div class="c62-out-item"><span>내 자부담</span><b>' + esc(stayMan(c.self)) + '</b></div>' +
+        '<div class="c62-out-item"><span>회수기간</span><b>' + esc(pb) + '</b></div>' +
+      '</div>' +
+      (c.payback === null ? '<p class="c62-mini-note" style="margin-top:8px;">개선 후 기대 가동률을 현재보다 높이거나 기여이익률을 입력하면 회수기간이 계산됩니다.</p>' : "");
+  }
+}
+
+function staySyncSimInputs() {
+  const map = { c62Total: "total", c62R1: "r1", c62R2: "r2", c62R3: "r3", c62Rooms: "rooms", c62Price: "price", c62Cur: "cur", c62Next: "next", c62Margin: "margin" };
+  Object.keys(map).forEach(function (id) {
+    const el = document.getElementById(id);
+    if (el) el.value = stay.sim[map[id]];
+  });
+}
+
+function staySimInputChanged(e) {
+  const map = { c62Total: "total", c62R1: "r1", c62R2: "r2", c62R3: "r3", c62Rooms: "rooms", c62Price: "price", c62Cur: "cur", c62Next: "next", c62Margin: "margin" };
+  const key = map[e.target.id];
+  if (!key) return;
+  stay.sim[key] = Number(e.target.value) || 0;
+  staySaveSim();
+  renderStaySimOut();
+}
+
+/* ---------- ③ 방문 컨설팅 진단팩 ---------- */
+function stayChecked(id) { return stay.check[id] === true || stay.check[id] === "1"; }
+function renderStayChecklist() {
+  const ul = document.getElementById("c62Checklist");
+  if (!ul) return;
+  ul.innerHTML = STAY_CHECK.map(function (it, i) {
+    return '<li><label><input type="checkbox" data-c62-check="' + esc(it.id) + '"' + (stayChecked(it.id) ? " checked" : "") + '>' +
+      '<span class="c62-check-txt"><span class="t">' + (i + 1) + '. ' + esc(it.t) + '</span><span class="d">' + esc(it.d) + '</span></span></label></li>';
+  }).join("");
+  renderStayProgress();
+}
+function renderStayProgress() {
+  const done = STAY_CHECK.filter(function (it) { return stayChecked(it.id); }).length;
+  const pct = Math.round(done / STAY_CHECK.length * 100);
+  const fill = document.getElementById("c62ProgressFill");
+  const label = document.getElementById("c62ProgressLabel");
+  if (fill) fill.style.width = pct + "%";
+  if (label) label.textContent = done + " / " + STAY_CHECK.length + " 완료 (" + pct + "%)";
+}
+
+function staySummaryText() {
+  const r = stayJudgeResult(stay.judge);
+  const c = staySimCalc();
+  const s = stay.sim;
+  const indLabel = stay.judge.industry && STAY_IND[stay.judge.industry] ? STAY_IND[stay.judge.industry].label : "미선택";
+  const target = (stay.target || "").trim() || "진단 대상 사업장";
+  const done = STAY_CHECK.filter(function (it) { return stayChecked(it.id); });
+  const remain = STAY_CHECK.filter(function (it) { return !stayChecked(it.id); });
+  const lines = [];
+  lines.push("[경북 관광서비스 시설환경개선사업 · 숙박 환경개선 5,000만 진단 요약]");
+  lines.push("• 대상: " + target);
+  lines.push("• 기준일: " + STAY_BASE + " · 출처: 경상북도 보도자료(2026-12-15)");
+  lines.push("• 업종: " + indLabel);
+  lines.push("• 자격 판정: " + r.label);
+  r.items.forEach(function (it) { lines.push("  - " + it.text); });
+  if (r.pendingQ.length) lines.push("  - 아직 확인하지 않은 항목: " + r.pendingQ.join(", "));
+  lines.push("• 다음 단계: " + r.next);
+  lines.push("");
+  lines.push("[자부담·3대 분야 배분]");
+  lines.push("• 총사업비 " + stayMan(c.total) + " → 보조금 " + stayMan(c.subsidy) + " · 자부담 " + stayMan(c.self));
+  if (c.sum > 0) {
+    lines.push("• ① 노후시설 " + Math.round(c.shares[0] * 100) + "% (" + stayMan(c.total * c.shares[0]) + ") · ② 관광약자 " + Math.round(c.shares[1] * 100) + "% (" + stayMan(c.total * c.shares[1]) + ") · ③ 안전·위생 " + Math.round(c.shares[2] * 100) + "% (" + stayMan(c.total * c.shares[2]) + ")");
+  }
+  if (c.payback !== null) {
+    lines.push("• 회수기간 추정: " + (c.payback > 50 ? "50년 이상" : (c.payback < 10 ? c.payback.toFixed(1) + "년" : Math.round(c.payback) + "년")) +
+      " (객실 " + s.rooms + "실 · 1박 " + stayWon(s.price) + " · 가동률 " + s.cur + "%→" + s.next + "% · 기여이익률 " + s.margin + "% 가정)");
+  } else {
+    lines.push("• 회수기간 추정: 계산 불가 (추가 연 매출 또는 기여이익률을 조정해 보세요)");
+  }
+  lines.push("");
+  lines.push("[방문 진단 체크리스트] " + done.length + "/" + STAY_CHECK.length + " 완료");
+  if (remain.length) lines.push("• 남은 항목: " + remain.map(function (it) { return it.t; }).join(", "));
+  lines.push("");
+  lines.push("※ 합법 컨설팅 범위: 공고 정보 브리핑 · 시설/자격 사전 진단 · 리모델링 우선순위 정리 · 디지털/예약/홍보 세팅 연계까지. 신청서·사업계획서 대리 작성·대리 제출은 행정사 또는 본인 영역입니다.");
+  lines.push("※ 참고용 요약입니다. 실제 자격·금액·일정은 2027년 공식 공고문으로 확인하세요.");
+  return lines.join("\n");
+}
+
+function stayCopySummary() {
+  const text = staySummaryText();
+  function fallback() {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "-1000px";
+    document.body.appendChild(ta);
+    ta.select();
+    let ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(ta);
+    showToast(ok ? "진단 결과 요약을 복사했어요 — 카톡·인쇄에 붙여넣으세요" : "복사가 차단됐어요. 화면의 요약을 길게 눌러 복사해 주세요");
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(function () {
+      showToast("진단 결과 요약을 복사했어요 — 카톡·인쇄에 붙여넣으세요");
+    }).catch(fallback);
+  } else {
+    fallback();
+  }
+}
+
+function stayScrollTo(key) {
+  const map = { overview: "c62-overview", judge: "c62-judge", sim: "c62-sim", pack: "c62-pack" };
+  const el = document.getElementById(map[key] || key);
+  if (!el) return;
+  const top = el.getBoundingClientRect().top + window.scrollY - 12;
+  window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+}
+
+function renderStay() {
+  renderStayQuestions();
+  renderStayJudge();
+  staySyncSimInputs();
+  renderStaySimOut();
+  renderStayChecklist();
+  const t = document.getElementById("c62Target");
+  if (t && t.value !== stay.target) t.value = stay.target;
+}
+
+(function stayInitEvents() {
+  const view = document.getElementById("view-stay");
+  if (!view) return;
+  view.addEventListener("click", function (e) {
+    const opt = e.target.closest("[data-c62-q]");
+    if (opt) {
+      const qid = opt.dataset.c62Q, val = opt.dataset.c62V;
+      if (stay.judge[qid] === val) delete stay.judge[qid]; else stay.judge[qid] = val;
+      staySaveJudge();
+      renderStayQuestions();
+      renderStayJudge();
+      return;
+    }
+    const jump = e.target.closest("[data-c62-jump]");
+    if (jump) { e.preventDefault(); stayScrollTo(jump.dataset.c62Jump); return; }
+    if (e.target.closest("#c62PresetBomunchae")) { stayApplyBomunchae(); return; }
+    if (e.target.closest("#c62JudgeReset")) {
+      stay.judge = {}; staySaveJudge(); renderStayQuestions(); renderStayJudge();
+      showToast("자격 판독 답변을 초기화했어요");
+      return;
+    }
+    if (e.target.closest("#c62SimReset")) {
+      stay.sim = Object.assign({}, STAY_SIM_DEFAULT); staySaveSim(); staySyncSimInputs(); renderStaySimOut();
+      showToast("시뮬레이터를 예시값으로 되돌렸어요");
+      return;
+    }
+    if (e.target.closest("#c62CheckReset")) {
+      stay.check = {}; staySaveCheck(); renderStayChecklist();
+      showToast("체크리스트를 초기화했어요");
+      return;
+    }
+    if (e.target.closest("#c62CopyBtn")) { stayCopySummary(); return; }
+  });
+  view.addEventListener("input", function (e) {
+    const t = e.target;
+    if (!t || !t.id) return;
+    if (t.id === "c62Target") { stay.target = t.value; GrantsStore.set("jr_stay_target_v1", stay.target); return; }
+    if (t.id.indexOf("c62") === 0) staySimInputChanged(e);
+  });
+  view.addEventListener("change", function (e) {
+    const t = e.target;
+    if (t && t.matches && t.matches("[data-c62-check]")) {
+      const id = t.dataset.c62Check;
+      if (t.checked) stay.check[id] = true; else delete stay.check[id];
+      staySaveCheck();
+      renderStayProgress();
+    }
+  });
+})();
+stayLoad();
+
 /* --------------------------------------------------------------------------
    8) 뷰 전환 · 이벤트
    -------------------------------------------------------------------------- */
@@ -3457,6 +4224,7 @@ function switchView(v) {
   if (v === "check") renderCheck();
   if (v === "portals") renderPortals();
   if (v === "cal2027") renderC27();
+  if (v === "stay") renderStay();
   if (v === "match") {
     window.scrollTo({ top: 0, behavior: "smooth" });
   } else if (targetView) {
@@ -3632,6 +4400,7 @@ renderSaved();
 renderCheck();
 renderPortals();
 renderC27();
+renderStay();
 </script>
 <script src="/shared/db-tracker.js" defer data-site="grants-radar"></script>
 <script>
