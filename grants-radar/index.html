@@ -1389,6 +1389,87 @@ html[data-wide] .wrap { max-width: 1260px; }
 .c62-legal b { color: var(--ink); font-weight: 800; }
 .c62-actions { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0 4px; }
 .c62-actions .btn { flex: 1 1 150px; }
+
+/* ==========================================================================
+   v1.4 (2027-01-01) — 2027 1월 정책자금·고용보험 대응팩 (미래를 여는 방 67회차 2번)
+   prefix: j14- · 기존 규칙은 바꾸지 않고 아래에 덧붙이기만 함
+   ========================================================================== */
+.nav-inner { grid-template-columns: repeat(7, 1fr); }
+@media (max-width: 560px) {
+  .nav-inner { gap: 2px; }
+  .nav-btn { font-size: 9px; letter-spacing: -0.04em; padding: 0; }
+}
+.j14-sec { word-break: keep-all; overflow-wrap: break-word; max-width: 1220px; margin: 0 auto; padding: 0 16px; }
+.j14-hero { position: relative; overflow: hidden; background: linear-gradient(135deg, #071A33 0%, #0B2447 52%, #7A4A12 100%); color: #FFFFFF; border-radius: var(--radius); padding: 18px 17px 16px; margin: 16px 0 10px; box-shadow: var(--shadow); }
+.j14-overline { font-size: 10.5px; font-weight: 800; letter-spacing: 0.1em; color: #FFE08A; }
+.j14-hero h2 { font-family: var(--font-display); font-size: 23px; line-height: 1.3; margin: 5px 0 7px; letter-spacing: -0.02em; color: #FFFFFF; }
+.j14-hero h2 em { font-style: normal; color: #FFE08A; }
+.j14-hero p { margin: 0; font-size: 12.5px; line-height: 1.65; color: rgba(255,255,255,0.86); }
+.j14-hero-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin: 12px 0 4px; }
+@media (min-width: 640px) { .j14-hero-stats { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+.j14-hero-stat { background: rgba(255,255,255,0.10); border: 1px solid rgba(255,255,255,0.18); border-radius: 12px; padding: 8px 9px; min-width: 0; }
+.j14-hero-stat b { display: block; font-size: 15px; font-weight: 800; letter-spacing: -0.02em; color: #FFFFFF; line-height: 1.25; font-variant-numeric: tabular-nums; }
+.j14-hero-stat span { display: block; font-size: 10.5px; font-weight: 700; color: rgba(255,255,255,0.80); margin-top: 2px; line-height: 1.4; }
+.j14-base-pill { display: inline-flex; align-items: center; gap: 5px; margin-top: 11px; font-size: 11px; font-weight: 800; color: #FFFFFF; background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.22); border-radius: 999px; padding: 5px 11px; font-variant-numeric: tabular-nums; line-height: 1.45; }
+.j14-voucher { background: var(--coral-soft); border: 1px solid var(--coral-line); color: var(--coral-strong); border-radius: 14px; padding: 12px 13px; margin: 10px 0 4px; box-shadow: var(--shadow-sm); }
+.j14-voucher b.vt { display: block; font-size: 13.5px; font-weight: 800; line-height: 1.45; margin-bottom: 4px; }
+.j14-voucher p { margin: 0; font-size: 12.5px; line-height: 1.6; color: var(--ink-2); }
+.j14-voucher p strong { color: var(--coral-strong); font-weight: 800; }
+.j14-voucher-foot { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 8px; }
+.j14-dday-chip { display: inline-flex; align-items: center; font-size: 11px; font-weight: 800; padding: 4px 9px; border-radius: 999px; background: #FFFFFF; color: var(--coral-strong); border: 1px solid var(--coral-line); font-variant-numeric: tabular-nums; }
+.j14-dday-chip.done { background: var(--bg-alt); color: var(--ink-muted); border-color: var(--line-strong); }
+.j14-block { scroll-margin-top: 14px; }
+.j14-lead { font-size: 12.5px; line-height: 1.65; color: var(--ink-2); margin: 0 0 10px; }
+.j14-card .c27-dot-list li { line-height: 1.55; }
+.j14-card .c27-src .tel { font-variant-numeric: tabular-nums; }
+.j14-cls-card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 13px 13px 12px; box-shadow: var(--shadow-sm); margin-bottom: 10px; }
+.j14-cls-q { font-size: 13px; font-weight: 800; color: var(--ink); margin: 0 0 8px; line-height: 1.45; }
+.j14-cls-q small { display: block; font-size: 11px; font-weight: 600; color: var(--ink-muted); margin-top: 2px; }
+.j14-cls-sub { font-size: 11.5px; font-weight: 800; color: var(--ink-muted); margin: 10px 0 5px; }
+.j14-cls-sub:first-child { margin-top: 0; }
+.j14-result { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 14px; box-shadow: var(--shadow-sm); margin-top: 10px; }
+.j14-result.ok { border-color: var(--accent-line); background: linear-gradient(180deg, var(--accent-soft), var(--surface) 70%); }
+.j14-result.jin { border-color: var(--sel-soft); background: linear-gradient(180deg, var(--sel-soft), var(--surface) 70%); }
+.j14-result.wait { border-style: dashed; }
+.j14-result-top { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 6px; }
+.j14-result-badge { display: inline-flex; font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 999px; background: var(--accent); color: #FFFFFF; }
+.j14-result.jin .j14-result-badge { background: var(--sel); }
+.j14-result.wait .j14-result-badge { background: var(--bg-alt); color: var(--ink-muted); }
+.j14-result-name { font-family: var(--font-display); font-size: 19px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); margin: 0 0 4px; line-height: 1.3; }
+.j14-result p { margin: 5px 0; font-size: 12.5px; line-height: 1.62; color: var(--ink-2); }
+.j14-result p b { color: var(--ink); font-weight: 800; }
+.j14-result-next { margin-top: 8px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 11px; padding: 8px 10px; font-size: 12px; line-height: 1.55; color: var(--ink-2); }
+.j14-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+.j14-links a { display: inline-flex; align-items: center; min-height: 34px; padding: 0 11px; border-radius: 9px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--sel-text); font-size: 11.5px; font-weight: 800; text-decoration: none; line-height: 1.3; }
+.j14-links a:hover { border-color: var(--accent); color: var(--accent-strong); }
+.j14-ready-card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 13px 13px 12px; box-shadow: var(--shadow-sm); margin-bottom: 10px; }
+.j14-ready-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+.j14-ready-head b { font-size: 13.5px; font-weight: 800; color: var(--ink); line-height: 1.4; }
+.j14-ready-head span { font-size: 11.5px; font-weight: 800; color: var(--accent-strong); font-variant-numeric: tabular-nums; }
+.j14-track { height: 7px; border-radius: 999px; background: var(--bg-alt); overflow: hidden; margin-bottom: 9px; }
+.j14-fill { height: 100%; width: 0; border-radius: 999px; background: linear-gradient(90deg, var(--accent), #7FE3C4); transition: width 0.2s ease; }
+.j14-check { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.j14-check li { margin: 0; }
+.j14-check label { display: flex; align-items: flex-start; gap: 9px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 9px 10px; cursor: pointer; }
+.j14-check input[type="checkbox"] { flex: 0 0 auto; width: 19px; height: 19px; margin: 1px 0 0; accent-color: var(--accent); }
+.j14-check .tx { min-width: 0; }
+.j14-check .tt { display: block; font-size: 12.5px; font-weight: 800; color: var(--ink); line-height: 1.45; }
+.j14-check .dd { display: block; font-size: 11.5px; color: var(--ink-muted); line-height: 1.5; margin-top: 2px; }
+.j14-check input:checked + .tx .tt { color: var(--accent-strong); }
+.j14-check input:checked + .tx .dd { color: var(--ink-2); }
+.j14-wp-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin: 4px 0 10px; }
+@media (min-width: 640px) { .j14-wp-tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.j14-wp-tab { min-width: 0; min-height: 48px; border: 1px solid var(--line-strong); background: var(--surface); border-radius: 12px; padding: 7px 6px; text-align: center; color: var(--ink-2); font-size: 12px; font-weight: 800; line-height: 1.3; }
+.j14-wp-tab small { display: block; font-size: 10px; font-weight: 600; color: var(--ink-muted); margin-top: 2px; }
+.j14-wp-tab[aria-selected="true"] { background: var(--sel); border-color: var(--sel); color: #FFFFFF; }
+.j14-wp-tab[aria-selected="true"] small { color: rgba(255,255,255,0.78); }
+.j14-actions { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0 4px; }
+.j14-actions .btn { flex: 1 1 150px; }
+.j14-matrix { display: grid; grid-template-columns: 1fr; gap: 6px; margin: 8px 0 2px; }
+@media (min-width: 720px) { .j14-matrix { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.j14-mx { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 9px 11px; font-size: 12px; line-height: 1.55; color: var(--ink-2); }
+.j14-mx b { display: block; font-size: 12.5px; font-weight: 800; color: var(--ink); margin-bottom: 2px; }
+.j14-mx small { display: block; font-size: 11px; color: var(--ink-muted); margin-top: 2px; }
 </style>
 <link rel="canonical" href="https://sangjun-park-psj.github.io/grants-radar/">
 <link rel="alternate" type="text/plain" href="llms.txt" title="llms.txt">
@@ -1496,6 +1577,7 @@ html[data-wide] .wrap { max-width: 1260px; }
         <button type="button" class="dnav-btn" data-view="check">마감 체크</button>
         <button type="button" class="dnav-btn" data-view="cal2027">2027 통합공고·캘린더</button>
         <button type="button" class="dnav-btn" data-view="stay">숙박 환경개선</button>
+        <button type="button" class="dnav-btn" data-view="jan2027">1월 대응팩</button>
         <button type="button" class="dnav-btn" data-view="portals">공식 포털</button>
       </nav>
       <div class="top-actions">
@@ -1930,10 +2012,123 @@ html[data-wide] .wrap { max-width: 1260px; }
       <p class="c62-mini-note">체크 상태·시뮬레이터·판독 답변은 이 브라우저(localStorage)에만 저장되며 외부로 전송되지 않습니다.</p>
     </div>
   </section>
+
+  <!-- ============ VIEW: JAN 2027 — 2027 1월 정책자금·고용보험 대응팩 (2027-01-01 · 67회차 2번) ============ -->
+  <section id="view-jan2027" class="view j14-sec" aria-label="2027 1월 정책자금·고용보험 대응팩 — 1월 접수 캘린더·소진공 중진공 1문항 분류기·정책우선도 평가 준비 체크리스트">
+    <div class="j14-hero">
+      <div class="j14-overline">JAN 2027 ACTION PACK · D-3 TO 1/4</div>
+      <h2>2027 1월 정책자금·고용보험<br><em>대응팩</em></h2>
+      <p>1월 4일(월) 소진공 대리대출과 중진공 정책자금 접수가 시작돼요. 1월 1일 자영업자 고용보험료 지원부터 1월 11일 직접대출, 1월 26일 성장촉진자금, 3월 이차보전·산재보험료까지 — 접수 일정과 내 자금 분류, 정책우선도 평가 준비 체크리스트를 한 화면에 정리했어요.</p>
+      <div class="j14-hero-stats" aria-label="1월 핵심 일정">
+        <div class="j14-hero-stat"><b>1/1</b><span>고용보험료 지원 접수 시작</span></div>
+        <div class="j14-hero-stat"><b>1/4</b><span>소진공 대리대출 · 중진공</span></div>
+        <div class="j14-hero-stat"><b>1/11</b><span>소진공 직접대출</span></div>
+        <div class="j14-hero-stat"><b>1/26</b><span>성장촉진자금 7,000억</span></div>
+        <div class="j14-hero-stat"><b>3월 중</b><span>이차보전 2조 · 산재보험료</span></div>
+      </div>
+      <span class="j14-base-pill" id="j14BasePill">기준일 2027-01-01 · D-day 자동 계산</span>
+    </div>
+
+    <div class="j14-voucher" role="note">
+      <b class="vt">⚠️ 2026년 경영안정 바우처 25만 원 — 2027년 신규 신청 사업이 아닙니다</b>
+      <p><strong>신청 마감: 2026-12-31 18시(종료)</strong> · <strong>이미 받은 경우 사용기한: 2027-02-26(금)</strong>까지. 기한이 지난 잔액은 국고로 회수돼요. 2027년 예산에는 반영되지 않아 새로 신청할 수 없어요.</p>
+      <div class="j14-voucher-foot">
+        <span class="j14-dday-chip" id="j14VoucherDday">사용기한 계산 중</span>
+        <span class="j14-dday-chip done">신청 접수 종료 · 2026-12-31 18시</span>
+      </div>
+    </div>
+
+    <nav class="c27-jump" aria-label="1월 대응팩 섹션 바로가기">
+      <a href="#j14-cal" data-j14-jump="cal">① 1월 접수 캘린더</a>
+      <a href="#j14-cls" data-j14-jump="cls">② 소진공 vs 중진공 분류기</a>
+      <a href="#j14-ready" data-j14-jump="ready">③ 정책우선도 준비 체크리스트</a>
+    </nav>
+
+    <!-- ① 2027 1월 접수 캘린더 -->
+    <div id="j14-cal" class="j14-block">
+      <div class="c27-block-head">
+        <h2>① 2027 1월 접수 캘린더</h2>
+        <span class="sub">접수 시작일 순 · D-day 자동 계산 · 공식 출처 표기</span>
+      </div>
+      <div class="notice-box info" style="margin-top:0;">
+        <strong>읽는 법:</strong> 날짜는 중소벤처기업부 공고 제2026-702호·제2026-705호·제2026-710호·제2026-686호(중진공)와 소진공 접수 안내 기준이에요. 접수 시작일만 공고된 자금이 많고 <strong>마감일은 ‘예산 소진 시’ 또는 개별 공고</strong>에서 정해집니다. D-day는 오늘 날짜 기준으로 자동 계산돼요.
+      </div>
+      <div class="c27-filters" id="j14Filters" role="group" aria-label="1월 캘린더 분류 필터"></div>
+      <div class="c27-row" id="j14CalCount" style="margin:0 0 8px;font-weight:700;color:var(--ink-muted);"></div>
+      <ul class="c27-list" id="j14CalList"></ul>
+      <div class="notice-box" style="margin-top:6px;">
+        <strong>공식 출처·문의:</strong> 중기부 공고 제2026-702호(통합공고)·제2026-705호(소상공인 정책자금 융자사업)·제2026-710호(고용보험료 지원사업)·제2026-686호(중소기업 정책자금)·제2026-673호(경영안정 바우처 수정공고) ·
+        소상공인통합콜센터 <strong>1533-0100</strong> · 중소기업 통합콜센터 <strong>1357</strong> · 근로복지공단 <strong>1588-0075</strong> · 중진공 정책자금 <strong>1811-3655</strong>.
+        <div class="j14-links" style="margin-top:8px;">
+          <a href="https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128605" target="_blank" rel="noopener">고용보험료 지원 공고(710호) ↗</a>
+          <a href="https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128599" target="_blank" rel="noopener">소상공인 정책자금 공고(705호) ↗</a>
+          <a href="https://www.bizinfo.go.kr/sii/siia/selectSIIA200Detail.do?pblancId=PBLN_000000000128512" target="_blank" rel="noopener">중소기업 정책자금 공고(686호) ↗</a>
+          <a href="https://www.mss.go.kr/site/smba/ex/bbs/View.do?cbIdx=310&amp;bcIdx=1073760" target="_blank" rel="noopener">2027 통합공고(702호) ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ② 소진공 vs 중진공 1문항 분류기 -->
+    <div id="j14-cls" class="j14-block">
+      <div class="c27-block-head">
+        <h2>② 소진공 vs 중진공 분류기</h2>
+        <span class="sub">업종 + 상시근로자 수 선택 → 어느 정책자금 창구인지 즉시 안내</span>
+      </div>
+      <p class="j14-lead">정책자금은 <strong>소상공인은 소진공(소상공인정책자금)</strong>, 그보다 큰 <strong>중소기업은 중진공(중소기업 정책자금)</strong>이 맡아요. 상시근로자 수 기준은 업종에 따라 달라요 — 광업·제조업·건설업·운수업은 <strong>10명 미만</strong>, 그 밖의 업종은 <strong>5명 미만</strong>이면 소상공인이에요.</p>
+      <div class="j14-cls-card" id="j14ClsQ"></div>
+      <div id="j14ClsResult" aria-live="polite"></div>
+      <div class="notice-box" style="margin-top:10px;">
+        <strong>함께 확인하세요:</strong> 상시근로자 수는 지난해 매달 말일 근로자 수를 더해 12로 나눈 값이에요. 상시근로자 기준을 충족해도 <strong>업종별 연매출 기준</strong>(숙박·음식점업 15억, 도소매업 60억, 건설업 등 80억, 운수·창고업 100억, 제조업 120억~140억 이하 등)을 넘으면 소상공인이 아니에요. 제조업 등 10인 미만 소상공인은 중진공 정책자금도 신청할 수 있어요.
+      </div>
+    </div>
+
+    <!-- ③ 정책우선도 평가 준비 체크리스트 -->
+    <div id="j14-ready" class="j14-block">
+      <div class="c27-block-head">
+        <h2>③ ‘선착순 폐지 → 정책우선도 평가’ 준비 체크리스트</h2>
+        <span class="sub">평가 준비 8항목 + 사업장별 준비 서류 · 항목별 개별 저장</span>
+      </div>
+      <div class="notice-box info" style="margin-top:0;">
+        <strong>2027년부터 선착순 접수 폐지 → 정책우선도 평가.</strong> 자금별 정책 목적과 지원 필요성을 평가해 지원 대상을 선정해요(이차보전·신용취약·성장촉진·재도전특별자금 등 적용). 매출·고용 실적, 지원 필요성, 정부지원 선정 이력, 비금융 정보(SCB 모형)가 핵심으로 발표됐지만 <strong>세부 지표·배점은 자금별 개별 공고에서 확정</strong>됩니다. 대환대출·위기대응자금은 예산 범위 안에서 실행 순서대로 지원될 수 있어요.
+      </div>
+      <div class="j14-matrix" aria-label="정책우선도 평가 핵심 요소">
+        <div class="j14-mx"><b>📈 매출·고용 실적</b>전년 대비 매출액·상시근로자 수 증가 여부 (표준재무제표증명·부가세과세표준증명 / 건강보험 상시근로자 정보)<small>성장촉진자금 ‘성장형’의 기본 요건</small></div>
+        <div class="j14-mx"><b>🎯 지원 필요성</b>자금 용도(운전·시설)와 사업 계획, 상환 능력을 한 장으로 정리<small>자금별 정책 목적에 맞는지 자가 점검</small></div>
+        <div class="j14-mx"><b>🏅 정부지원 선정 이력</b>백년소상공인·모두의 창업 라운드·스마트공장·혁신소상공인 성장지원 선정·수혜 이력<small>성장촉진자금 ‘연계형’에 해당</small></div>
+        <div class="j14-mx"><b>🤖 비금융 정보(SCB 모형)</b>매출·상권·업력·근로자 수·온라인 플랫폼 정보 등 소상공인 특화 신용평가모형<small>정보가 실제와 맞는지 미리 점검</small></div>
+      </div>
+
+      <div class="j14-ready-card">
+        <div class="j14-ready-head">
+          <b>평가 준비 체크리스트 (공통 8항목)</b>
+          <span id="j14EvalProgress">0 / 8 완료 (0%)</span>
+        </div>
+        <div class="j14-track"><div class="j14-fill" id="j14EvalFill"></div></div>
+        <ul class="j14-check" id="j14EvalList"></ul>
+      </div>
+
+      <div class="c27-subhead">사업장별 준비 서류 <small>사업장을 고르면 그 사업장의 서류 체크가 따로 저장됩니다</small></div>
+      <div class="j14-wp-tabs" id="j14WpTabs" role="tablist" aria-label="사업장 선택"></div>
+      <div class="j14-ready-card">
+        <div class="j14-ready-head">
+          <b id="j14DocTitle">준비 서류</b>
+          <span id="j14DocProgress">0 / 0 완료 (0%)</span>
+        </div>
+        <div class="j14-track"><div class="j14-fill" id="j14DocFill"></div></div>
+        <ul class="j14-check" id="j14DocList"></ul>
+      </div>
+
+      <div class="j14-actions">
+        <button type="button" class="btn btn-soft" id="j14EvalReset">평가 준비 체크 초기화</button>
+        <button type="button" class="btn btn-soft" id="j14DocReset">이 사업장 서류 체크 초기화</button>
+      </div>
+      <p class="c62-mini-note">체크 상태는 항목마다 개별 키(localStorage <code>jr_j14_check_…</code>)로 이 브라우저에만 저장되며 외부로 전송되지 않습니다. 서류 발급일이 1개월을 넘기면 다시 떼야 하는 경우가 있으니 신청 직전에 발급하세요.</p>
+    </div>
+  </section>
 <footer class="site-footer">
   <div class="wrap">
     <div class="footer-brand">지원금레이더 · 정부·소상공인 지원사업 매칭</div>
-    <div>수수료 0원·광고비 0원, 내 조건에 맞는 지원사업을 찾아 주는 무료 생활 정보 웹 앱 · v2.1 라이브</div>
+    <div>수수료 0원·광고비 0원, 내 조건에 맞는 지원사업을 찾아 주는 무료 생활 정보 웹 앱 · v2.3 라이브 · 2027 1월 대응팩</div>
     <div class="footer-disclaimer">
       ※ 안내: 이 앱의 지원사업·금액·마감일·자격 정보는 모두 화면 구성과 기능을 소개하기 위한 <strong>안내 예시</strong>이며 실제 공고와 다를 수 있습니다. 신청 전 공식 포털(보조금24 gov.kr · 기업마당 bizinfo.go.kr · 소상공인24 sbiz24.kr · 정부24 gov.kr · 복지로 bokjiro.go.kr · K-Startup k-startup.go.kr)에서 최신 공고를 확인해 주세요. 관심 공고·체크리스트·메모는 사용자의 브라우저(localStorage)에만 저장됩니다.
     </div>
@@ -1949,7 +2144,7 @@ html[data-wide] .wrap { max-width: 1260px; }
       <span class="meta-pill accent">로컬 저장</span>
       <span class="meta-pill">외부 전송 없음</span>
       <span class="meta-pill">예시 데이터</span>
-      <span class="meta-pill">v2.1 라이브</span>
+      <span class="meta-pill">v2.3 라이브 · 1월 대응팩</span>
     </div>
   </div>
 </footer>
@@ -2056,6 +2251,10 @@ html[data-wide] .wrap { max-width: 1260px; }
       <svg class="glyph"><use href="#glyph-building"></use></svg>
       <span>숙박·관광</span>
     </button>
+    <button type="button" class="nav-btn" data-view="jan2027">
+      <svg class="glyph"><use href="#glyph-refresh"></use></svg>
+      <span>1월 대응팩</span>
+    </button>
     <button type="button" class="nav-btn" data-view="portals">
       <svg class="glyph"><use href="#glyph-globe"></use></svg>
       <span>공식 포털</span>
@@ -2079,7 +2278,7 @@ html[data-wide] .wrap { max-width: 1260px; }
    -------------------------------------------------------------------------- */
 const GRANTS_CONFIG = Object.freeze({
   appName: "지원금레이더",
-  version: "2.0.0",
+  version: "2.3.0",
   mode: "local",                // 'local' | 'remote_ready' (현재는 로컬 저장 전용)
   networkEnabled: false,        // 어댑터는 외부로 데이터를 보내지 않습니다(통계는 공통 트래커가 별도 처리).
   privacy: "예시 공고 데이터 · 로컬 저장 기반 무료 안내 서비스",
@@ -4210,6 +4409,503 @@ function renderStay() {
 })();
 stayLoad();
 
+/* ==========================================================================
+   v1.4 (2027-01-01) — 2027 1월 정책자금·고용보험 대응팩 (미래를 여는 방 67회차 2번)
+   prefix: j14- · 기존 규칙은 바꾸지 않고 아래에 덧붙이기만 함
+   localStorage: jr_j14_check_<항목별 키> (개별 키) · jr_j14_wp_v1 · jr_j14_cls_v1
+   출처: 중기부 공고 제2026-702호·제2026-705호·제2026-710호·제2026-686호·제2026-673호
+   ========================================================================== */
+const J14_BASE = "2027-01-01";
+
+const J14_GROUPS = [
+  { id: "all", label: "전체" },
+  { id: "jan", label: "1월 접수" },
+  { id: "mar", label: "3월 예정" },
+  { id: "ref", label: "참고 · 바우처" }
+];
+
+const J14_CAL = [
+  {
+    id: "ui", group: "jan", date: "2027-01-01", dateLabel: "1/1(금)", tag: "사회보험료",
+    title: "자영업자 고용보험료 지원 접수 시작",
+    org: "중소벤처기업부 · 소상공인시장진흥공단 / 근로복지공단",
+    amount: "납부 보험료 50~80% 환급 · 최대 5년(60개월) · 5.5만 명",
+    period: "2027-01-01(금) ~ 예산 소진 시까지",
+    bullets: [
+      { b: "대상", t: "자영업자 고용보험에 가입한 소상공인(사업주)" },
+      { b: "신청", t: "신규 가입자는 고용·산재보험 토탈서비스에서 가입과 지원을 동시 신청, 기존 가입자는 소상공인24에서 ‘2027년 소상공인 고용보험료 지원사업’ 검색 후 신청" },
+      { b: "환급 예시", t: "2월 보험료를 법정기한 3월 10일까지 내면 4월 13일 전후에 환급(공고 기준)" }
+    ],
+    warn: "신청한 달부터 지원돼요. 신청 전에 낸 고용보험료는 소급 지원되지 않으니 1월 1일 첫날 신청이 유리해요. (지원 시작 이후 미납분을 납부하는 경우는 지원 가능)",
+    src: "공고 제2026-710호(2026-12-30) · 제2026-702호",
+    phone: "1533-0100 · 1588-0075",
+    links: [
+      { t: "소상공인24 sbiz24.kr ↗", u: "https://www.sbiz24.kr" },
+      { t: "고용·산재보험 토탈서비스 ↗", u: "https://total.comwel.or.kr" }
+    ]
+  },
+  {
+    id: "proxy", group: "jan", date: "2027-01-04", dateLabel: "1/4(월)", tag: "소진공 대리대출",
+    title: "소진공 정책자금 대리대출 접수 시작",
+    org: "소상공인시장진흥공단 · 소상공인정책자금 누리집",
+    amount: "대환대출 4,000억 · 연 7% 이상 → 연 4.5% 고정금리",
+    period: "2027-01-04(월) 10:00 ~ 예산 소진 시까지",
+    bullets: [
+      { b: "대환대출", t: "2025-12-31(당일 포함) 이전에 받은 사업자대출·사업용 가계대출 중 연 7% 이상 고금리 대출 — NCB 개인신용평점 919점 이하 성실상환 소상공인" },
+      { b: "신청", t: "ols.semas.or.kr 온라인 또는 소진공 지역센터(전국 80곳) — 정책자금 심사대상 확인서(유효기간 90일) 발급 후 은행 심사" },
+      { b: "함께 여는 대리대출", t: "재해자금 1,000억 · 일시적경영애로자금 1,500억(대리대출)" }
+    ],
+    warn: "대환대출은 당해연도 예산 범위 안에서 대출 실행 순서에 따라 지원될 수 있어요(접수 안내 기준). 정책자금은 본인 신청이 원칙이고 제3자를 통한 대리 신청은 불이익을 받을 수 있어요.",
+    src: "공고 제2026-705호(2026-12-29)",
+    phone: "1533-0100 · 1357",
+    links: [{ t: "소상공인정책자금 ols.semas.or.kr ↗", u: "https://ols.semas.or.kr" }]
+  },
+  {
+    id: "jungjin", group: "jan", date: "2027-01-04", dateLabel: "1/4(월)", tag: "중진공",
+    title: "중진공 중소기업 정책자금 첫 접수",
+    org: "중소벤처기업진흥공단 · kosmes.or.kr",
+    amount: "5조 2,506억 원 (융자 4조 2,506억 + 이차보전 1조)",
+    period: "서울·지방 1/4(월)~5(화) · 경기·인천 1/6(수)~7(목) · 이후 매월 초",
+    bullets: [
+      { b: "서울·지방", t: "2027-01-04(월) 10:00 ~ 01-05(화) 17:00" },
+      { b: "경기·인천", t: "2027-01-06(수) 10:00 ~ 01-07(목) 17:00" },
+      { b: "대상", t: "상시근로자 기준을 넘는 중소기업 — 아래 ② 분류기로 먼저 확인하세요" }
+    ],
+    warn: "본사·공장 주소가 달라 지역이 애매하면 관할 지역본부에 먼저 문의하세요. 지역본부·지부마다 신청 가능 자금과 일정이 달라요. 마감일 17시까지 STEP2, 18시까지 최종 제출(안내 기준).",
+    src: "중기부 공고 제2026-686호(2026-12-22)",
+    phone: "1811-3655",
+    links: [{ t: "중진공 누리집 kosmes.or.kr ↗", u: "https://www.kosmes.or.kr" }]
+  },
+  {
+    id: "direct", group: "jan", date: "2027-01-11", dateLabel: "1/11(월)", tag: "소진공 직접대출",
+    title: "소진공 정책자금 직접대출 접수 시작",
+    org: "소상공인시장진흥공단",
+    amount: "신용취약 소상공인자금 1조 원 · 재도전특별자금 2,000억",
+    period: "2027-01-11(월) ~ 예산 범위 내",
+    bullets: [
+      { b: "신용취약 소상공인자금", t: "6,000억 → 1조 원 확대 · 2027년 한 해 금리 1%p 인하(신규 대출과 기존 대출잔액 모두)" },
+      { b: "재도전특별자금", t: "1,000억 → 2,000억 원 · 금리 기준금리 + 0.6%p 수준" },
+      { b: "일시적경영애로자금", t: "직접대출도 함께 접수" },
+      { b: "평가", t: "신용취약·재도전특별자금은 정책우선도 평가 적용" }
+    ],
+    warn: "직접대출은 소진공이 심사해요(평균 1~2개월 소요 안내). 한도는 소진공 대출잔액과 신규 대출예정액을 합산해 기업당 운전자금 5억 원 이내에서 운용돼요.",
+    src: "공고 제2026-705호(2026-12-29)",
+    phone: "1533-0100 · 1357",
+    links: [{ t: "소상공인정책자금 ols.semas.or.kr ↗", u: "https://ols.semas.or.kr" }]
+  },
+  {
+    id: "growth", group: "jan", date: "2027-01-26", dateLabel: "1/26(화)", tag: "성장촉진자금",
+    title: "성장촉진자금 접수 시작",
+    org: "소상공인시장진흥공단",
+    amount: "7,000억 원 · 직접대출 · 기준금리+0.4%p",
+    period: "2027-01-26(화) ~ 예산 범위 내",
+    bullets: [
+      { b: "성장형", t: "전년 대비 매출액 또는 고용인원이 증가한 소상공인" },
+      { b: "연계형", t: "백년소상공인 · 모두의 창업 라운드 진출 · 스마트공장 · 혁신소상공인 성장지원사업 선정·수혜 업체" },
+      { b: "연대형", t: "협동조합·사회적협동조합·소비자생활협동조합, 사회적기업(예비 포함)·마을기업·자활기업" },
+      { b: "한도·기간", t: "연간 운전 2억·시설 10억 원 / 운전 5년(거치 2년)·시설 8년(거치 3년)" },
+      { b: "한도 우대", t: "소상공인 특화 신용평가모형(SCB)으로 성장 가능성이 높으면 한도 우대" }
+    ],
+    warn: "기존 성장지원자금 4개가 성장촉진자금 하나로 통합됐어요. 개업일 요건, 매출·고용 산정 방법은 별도 신청 안내자료를 확인하세요.",
+    src: "공고 제2026-705호(2026-12-29)",
+    phone: "1533-0100",
+    links: [{ t: "소상공인정책자금 ols.semas.or.kr ↗", u: "https://ols.semas.or.kr" }]
+  },
+  {
+    id: "interest", group: "mar", monthLabel: "3월 중", tag: "이차보전",
+    title: "소상공인 이차보전 별도 공고 예정",
+    org: "소진공 · 협약은행",
+    amount: "2조 원 · 업체당 최대 1억 원 · 3년간 2%p(우대 3%p)",
+    period: "2027년 3월 중 별도 공고 예정 (협약은행 선정 후)",
+    bullets: [
+      { b: "방식", t: "일반경영안정자금을 민간금융 연계 이차보전으로 전환" },
+      { b: "내용", t: "협약은행 대출 최대 1억 원, 정부가 3년간 대출금리의 2%p 지원" },
+      { b: "우대", t: "중·저신용 등 우대 대상은 3%p 지원" },
+      { b: "준비", t: "3월 공고 전까지 매출·고용 실적과 사업 계획을 정리해 두세요" }
+    ],
+    warn: "협약은행 선정 후 별도 공고로 접수해요. 정책우선도 평가 대상 자금이에요.",
+    src: "공고 제2026-702호·제2026-705호 · 2026-12-29 정책금융 지원계획",
+    links: []
+  },
+  {
+    id: "sanjae", group: "mar", monthLabel: "3월 예정", tag: "산재보험료 신설",
+    title: "사업주 산재보험료 지원 신설 — 개별 공고 예정",
+    org: "중소벤처기업부 · 소상공인시장진흥공단",
+    amount: "납부 보험료 50~80% · 최대 5년 · 1.2만 명 (예정)",
+    period: "2027년 3월 개별 공고 예정 (통합공고 기준)",
+    bullets: [
+      { b: "대상", t: "산재보험에 가입한 소상공인(중소기업 사업주)" },
+      { b: "내용", t: "납부 보험료의 50~80%를 최대 5년간 지원(환급) — 신설" },
+      { b: "일정", t: "세부 자격·신청 방법은 3월 개별 공고에서 확정" }
+    ],
+    warn: "통합공고의 개별 공고 시기 기준이에요. 세부 내용은 3월 공고문을 확인하세요.",
+    src: "공고 제2026-702호(2026-12-29)",
+    links: []
+  },
+  {
+    id: "voucher", group: "ref", useBy: "2027-02-26", tag: "참고 · 2026년 사업",
+    title: "2026년 경영안정 바우처 25만 원 — 신청 마감·사용기한",
+    org: "중소벤처기업부 · 소상공인시장진흥공단",
+    amount: "25만 원 한도 · 2027년 신규 신청 사업 아님",
+    period: "신청 마감 2026-12-31 18시(종료) · 사용기한 2027-02-26(금)",
+    bullets: [
+      { b: "이미 받은 경우", t: "남은 잔액을 2027-02-26(금)까지 사용 — 기한이 지난 잔액은 국고로 회수" },
+      { b: "사용처", t: "공과금 · 4대보험료 · 차량연료비 · 전통시장 화재공제료" },
+      { b: "2027년", t: "예산 미반영 — 2027년에 새로 신청하는 항목이 아님" }
+    ],
+    warn: "2027년 신규 신청 항목으로 오해하지 마세요. 신청 접수는 2026-12-31 18시에 끝났고, 이미 받은 분만 사용기한이 남아 있어요.",
+    warnDanger: true,
+    src: "공고 제2026-673호(수정 공고)",
+    links: []
+  }
+];
+
+const J14_CLS_IND = [
+  { v: "general", label: "음식점·소매·서비스 등" },
+  { v: "mfg", label: "제조·건설·운수·광업" }
+];
+const J14_CLS_EMP = [
+  { v: "lt5", label: "5인 미만" },
+  { v: "5to9", label: "5~9인" },
+  { v: "10plus", label: "10인 이상" }
+];
+
+const J14_EVAL = [
+  { id: "ev1", t: "매출 성장 실적 정리", d: "전년 대비 매출액 증가 여부 확인 — 표준재무제표증명(없으면 부가세과세표준증명·면세사업자수입금액증명)" },
+  { id: "ev2", t: "고용 증가 실적 정리", d: "전년 대비 상시근로자 수 증가 여부 — 국민건강보험공단 상시근로자 정보" },
+  { id: "ev3", t: "지원 필요성·자금 용도 정리", d: "운전자금/시설자금 소요와 사용 계획·상환 계획을 한 장으로 메모" },
+  { id: "ev4", t: "정부지원 선정 이력 정리", d: "백년소상공인·모두의 창업 라운드·스마트공장·혁신소상공인 성장지원 등 선정·수혜 이력" },
+  { id: "ev5", t: "비금융 정보(SCB) 점검", d: "매출·상권·업력·근로자 수·온라인 플랫폼 정보가 실제와 맞는지 확인" },
+  { id: "ev6", t: "신용점수·연체 여부 확인", d: "NCB 개인신용평점 확인 — 대환대출은 919점 이하 등 자금별 기준이 달라요" },
+  { id: "ev7", t: "자금별 신청 일정 달력에 표시", d: "1/4 대리대출 · 1/11 직접대출 · 1/26 성장촉진자금 · 3월 중 이차보전" },
+  { id: "ev8", t: "개별 공고·신청 안내자료 확인", d: "정책우선도 평가 세부 지표·배점과 제출 서류는 자금별 개별 공고에서 확정" }
+];
+
+const J14_DOCS = [
+  { id: "biz", t: "사업자등록증(명)", d: "최근 발급분 — 법인은 법인 사업자등록증명" },
+  { id: "vat", t: "부가세과세표준증명 또는 소득금액증명", d: "면세사업자는 면세사업자수입금액증명 — 개인사업자 종합소득세 소득금액증명도 준비" },
+  { id: "ins", t: "4대보험 가입자명부·납부확인서", d: "건강보험·국민연금·고용·산재보험 가입 내역" },
+  { id: "lease", t: "사업장 임대차계약서(또는 등기부등본)", d: "소유는 등기부등본, 임차는 계약서 — 대환대출은 금융거래 내역도 필요" },
+  { id: "id", t: "대표자 신분증·사업자 명의 통장", d: "본인 신청 원칙 — 공동인증서·간편인증 수단 확인" },
+  { id: "credit", t: "신용조회 동의서·금융거래 내역", d: "NCB 신용점수, 기존 대출 잔액·금리(대환대출은 연 7% 이상 대출 확인)" }
+];
+
+const J14_WP = [
+  {
+    id: "smartfarm", short: "스마트팜", sub: "공인중개사", name: "스마트팜공인중개사사무소", kind: "공인중개사사무소 · 대표 1인",
+    extras: [
+      { id: "x_reg", t: "중개사무소 등록증", d: "관할 시·군·구 등록 — 사무소 명칭·소재지 확인" },
+      { id: "x_lease", t: "사무실 임대차계약서", d: "임차 사무실이면 계약서, 소유면 등기부등본" }
+    ]
+  },
+  {
+    id: "cafe", short: "마초마린", sub: "카페", name: "마초마린카페", kind: "카페 · 음식점업",
+    extras: [
+      { id: "x_license", t: "영업신고증(식품위생법)", d: "휴게음식점 등 영업 신고 확인" },
+      { id: "x_lease", t: "매장 임대차계약서", d: "매장 소유면 등기부등본" },
+      { id: "x_staff", t: "직원 고용·4대보험 명부", d: "두루누리 등 직원 관련 지원 신청 때 함께 필요" }
+    ]
+  },
+  {
+    id: "bomunchae", short: "보문채", sub: "펜션", name: "경주 보문채펜션", kind: "농어촌민박",
+    extras: [
+      { id: "x_report", t: "농어촌민박 신고확인증", d: "농어촌정비법에 따른 농어촌민박 사업자 신고 확인" },
+      { id: "x_build", t: "건축물대장·등기부등본", d: "숙박시설 용도와 소유 관계 확인" },
+      { id: "x_staff", t: "직원 고용·4대보험 서류", d: "직원이 있으면 고용·4대보험 가입 내역" }
+    ]
+  },
+  {
+    id: "daedong", short: "대동기업", sub: "법인", name: "(주)대동기업", kind: "법인 · 경비업·건물위생관리업",
+    extras: [
+      { id: "x_corp", t: "법인등기부등본·법인 사업자등록증명", d: "법인 기본 증명서" },
+      { id: "x_fin", t: "법인세·재무제표(표준재무제표증명)", d: "매출·고용 실적 산정용" },
+      { id: "x_permit", t: "경비업 허가증 등 인허가 서류", d: "업종별 허가·등록 확인" }
+    ]
+  }
+];
+
+const j14 = { filter: "all", cls: { ind: "", emp: "" }, wp: "cafe" };
+
+function j14Load() {
+  try {
+    const w = GrantsStore.get("jr_j14_wp_v1");
+    if (w && J14_WP.some(function (x) { return x.id === w; })) j14.wp = w;
+    const c = JSON.parse(GrantsStore.get("jr_j14_cls_v1") || "null");
+    if (c && typeof c === "object") {
+      if (J14_CLS_IND.some(function (x) { return x.v === c.ind; })) j14.cls.ind = c.ind;
+      if (J14_CLS_EMP.some(function (x) { return x.v === c.emp; })) j14.cls.emp = c.emp;
+    }
+  } catch (e) { /* 저장값이 깨져도 기본값으로 동작 */ }
+}
+function j14SaveCls() { GrantsStore.set("jr_j14_cls_v1", JSON.stringify(j14.cls)); }
+function j14Wp() {
+  for (let i = 0; i < J14_WP.length; i++) if (J14_WP[i].id === j14.wp) return J14_WP[i];
+  return J14_WP[0];
+}
+function j14WpDocs(wp) { return J14_DOCS.concat(wp.extras); }
+
+/* ---------- 날짜·D-day ---------- */
+function j14ParseDate(s) {
+  const p = String(s).split("-");
+  return new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+}
+function j14TodayMid() {
+  const n = new Date();
+  return new Date(n.getFullYear(), n.getMonth(), n.getDate());
+}
+function j14DiffDays(s) {
+  return Math.round((j14ParseDate(s).getTime() - j14TodayMid().getTime()) / 86400000);
+}
+function j14Pad(n) { return (n < 10 ? "0" : "") + n; }
+function j14TodayLabel() {
+  const d = j14TodayMid();
+  return d.getFullYear() + "-" + j14Pad(d.getMonth() + 1) + "-" + j14Pad(d.getDate());
+}
+function j14DayState(item) {
+  if (item.useBy) {
+    const d = j14DiffDays(item.useBy);
+    if (d > 0) return { cls: "scheduled", text: "사용기한 D-" + d + " · 2027-02-26까지" };
+    if (d === 0) return { cls: "open", text: "오늘(2027-02-26)이 사용기한 마지막 날" };
+    return { cls: "prenotice", text: "사용기한 종료 · 2027-02-26" };
+  }
+  if (item.monthLabel) return { cls: "expected", text: item.monthLabel + " 별도 공고" };
+  const d = j14DiffDays(item.date);
+  if (d > 0) return { cls: "scheduled", text: "D-" + d + " · " + item.dateLabel + " 접수 시작" };
+  if (d === 0) return { cls: "open", text: "오늘(D-day) 접수 시작" };
+  return { cls: "open", text: "접수 중 · D+" + (-d) + " (" + item.dateLabel + " 시작)" };
+}
+
+/* ---------- ① 1월 접수 캘린더 ---------- */
+function j14FiltersHTML() {
+  return J14_GROUPS.map(function (g) {
+    const n = g.id === "all" ? J14_CAL.length : J14_CAL.filter(function (x) { return x.group === g.id; }).length;
+    return '<button type="button" class="c27-fchip" data-j14-filter="' + g.id + '" aria-pressed="' + (j14.filter === g.id) + '">' + esc(g.label) + ' <span class="n">' + n + '</span></button>';
+  }).join("");
+}
+
+function j14CalCardHTML(item) {
+  const st = j14DayState(item);
+  const bullets = item.bullets.map(function (b) {
+    return '<li><b>' + esc(b.b) + '</b> — ' + esc(b.t) + '</li>';
+  }).join("");
+  const links = (item.links || []).map(function (l) {
+    return '<a href="' + esc(l.u) + '" target="_blank" rel="noopener">' + esc(l.t) + '</a>';
+  }).join("");
+  return '<li class="c27-card j14-card" data-j14-card="' + esc(item.id) + '">' +
+    '<div class="c27-top"><span class="c27-pill ' + st.cls + '">' + esc(st.text) + '</span><span class="c27-pill note">' + esc(item.tag) + '</span></div>' +
+    '<h3 class="c27-title">' + esc(item.title) + '</h3>' +
+    '<div class="c27-org">' + esc(item.org) + '</div>' +
+    (item.amount ? '<p class="c27-amount">' + esc(item.amount) + '</p>' : '') +
+    '<div class="c27-row"><b>접수</b> ' + esc(item.period) + '</div>' +
+    '<ul class="c27-dot-list">' + bullets + '</ul>' +
+    (item.warn ? '<div class="c27-warn' + (item.warnDanger ? ' danger' : '') + '"><b>꼭 확인</b> ' + esc(item.warn) + '</div>' : '') +
+    '<div class="c27-src"><span class="base">출처</span>' + links +
+      '<span>' + esc(item.src) + '</span>' +
+      (item.phone ? '<span class="tel">☎ ' + esc(item.phone) + '</span>' : '') +
+    '</div>' +
+  '</li>';
+}
+
+function renderJ14Cal() {
+  const fbox = document.getElementById("j14Filters");
+  if (fbox) fbox.innerHTML = j14FiltersHTML();
+  const list = document.getElementById("j14CalList");
+  if (!list) return;
+  const rows = J14_CAL.filter(function (x) { return j14.filter === "all" || x.group === j14.filter; });
+  const cnt = document.getElementById("j14CalCount");
+  if (cnt) cnt.textContent = "표시 " + rows.length + " / " + J14_CAL.length + "건 · 오늘 " + j14TodayLabel() + " 기준";
+  list.innerHTML = rows.length ? rows.map(j14CalCardHTML).join("") : '<li class="c27-n-empty">해당하는 일정이 없어요.</li>';
+}
+
+function renderJ14Voucher() {
+  const el = document.getElementById("j14VoucherDday");
+  if (!el) return;
+  const d = j14DiffDays("2027-02-26");
+  let txt, done = false;
+  if (d > 0) txt = "이미 받은 분 사용기한 D-" + d + " · 2027-02-26(금)까지";
+  else if (d === 0) txt = "오늘(2027-02-26)이 사용기한 마지막 날";
+  else { txt = "사용기한 종료 · 2027-02-26(금)"; done = true; }
+  el.textContent = txt;
+  el.classList.toggle("done", done);
+  const base = document.getElementById("j14BasePill");
+  if (base) base.textContent = "기준일 2027-01-01 · 오늘 " + j14TodayLabel() + " 기준 D-day 자동 계산";
+}
+
+/* ---------- ② 소진공 vs 중진공 분류기 ---------- */
+function j14ClsResultInfo() {
+  const c = j14.cls;
+  if (!c.ind || !c.emp) return null;
+  const isMfg = c.ind === "mfg";
+  const threshold = isMfg ? 10 : 5;
+  const empN = c.emp === "lt5" ? 4 : (c.emp === "5to9" ? 7 : 12);
+  const indLabel = isMfg ? "제조·건설·운수·광업" : "음식점·소매·서비스 등";
+  const empLabel = c.emp === "lt5" ? "5인 미만" : (c.emp === "5to9" ? "5~9인" : "10인 이상");
+  return { isMfg: isMfg, threshold: threshold, empN: empN, small: empN < threshold, indLabel: indLabel, empLabel: empLabel };
+}
+
+function renderJ14Cls() {
+  const qbox = document.getElementById("j14ClsQ");
+  if (!qbox) return;
+  qbox.innerHTML =
+    '<div class="j14-cls-q">내 사업장 업종은?<small>소상공인 상시근로자 기준이 업종에 따라 달라요</small></div>' +
+    '<div class="c27-opts" role="group" aria-label="업종 선택">' +
+      J14_CLS_IND.map(function (o) {
+        return '<button type="button" class="c27-opt" data-j14-ind="' + o.v + '" aria-pressed="' + (j14.cls.ind === o.v) + '">' + esc(o.label) + '</button>';
+      }).join("") +
+    '</div>' +
+    '<div class="j14-cls-sub">상시근로자 수는?</div>' +
+    '<div class="c27-opts" role="group" aria-label="상시근로자 수 선택">' +
+      J14_CLS_EMP.map(function (o) {
+        return '<button type="button" class="c27-opt" data-j14-emp="' + o.v + '" aria-pressed="' + (j14.cls.emp === o.v) + '">' + esc(o.label) + '</button>';
+      }).join("") +
+    '</div>';
+  const out = document.getElementById("j14ClsResult");
+  if (!out) return;
+  const r = j14ClsResultInfo();
+  if (!r) {
+    out.innerHTML = '<div class="j14-result wait"><div class="j14-result-top"><span class="j14-result-badge">2개만 고르세요</span></div>' +
+      '<p style="margin:6px 0 0;">업종과 상시근로자 수를 고르면 <b>소진공(소상공인)</b>과 <b>중진공(중소기업)</b> 중 어디에 신청해야 하는지 바로 안내해 드려요.</p></div>';
+    return;
+  }
+  if (r.small) {
+    out.innerHTML =
+      '<div class="j14-result ok" data-j14-result="sema">' +
+        '<div class="j14-result-top"><span class="j14-result-badge">소상공인 → 소진공</span><span class="c27-pill yes">상시근로자 기준 충족</span></div>' +
+        '<h3 class="j14-result-name">소진공 — 소상공인 정책자금</h3>' +
+        '<p><b>선택:</b> ' + esc(r.indLabel) + ' · ' + esc(r.empLabel) + ' → 소상공인 기준 <b>' + r.threshold + '명 미만</b>에 해당해요.</p>' +
+        '<p>신청 창구는 <b>소상공인정책자금 누리집(ols.semas.or.kr)</b>, 공고 확인과 고용보험료 등 지원사업 신청은 <b>소상공인24(sbiz24.kr)</b>예요.</p>' +
+        '<p>상시근로자 기준을 충족해도 <b>업종별 연매출 기준</b>(숙박·음식점업 15억, 도소매업 60억, 건설업 등 80억, 운수·창고업 100억, 제조업 120억~140억 이하 등)을 넘으면 소상공인이 아니에요.</p>' +
+        (r.isMfg && j14.cls.emp === "5to9" ? '<p><b>참고:</b> 제조업 등 10인 미만 소상공인은 중진공 정책자금도 신청할 수 있어요.</p>' : '') +
+        '<div class="j14-result-next"><b>다음 일정</b> 1/4(월) 대리대출 → 1/11(월) 직접대출 → 1/26(화) 성장촉진자금 (모두 ols.semas.or.kr)</div>' +
+        '<div class="j14-links"><a href="https://ols.semas.or.kr" target="_blank" rel="noopener">소상공인정책자금 ols.semas.or.kr ↗</a><a href="https://www.sbiz24.kr" target="_blank" rel="noopener">소상공인24 sbiz24.kr ↗</a></div>' +
+      '</div>';
+  } else {
+    out.innerHTML =
+      '<div class="j14-result jin" data-j14-result="kosmes">' +
+        '<div class="j14-result-top"><span class="j14-result-badge">중소기업 → 중진공</span><span class="c27-pill note">소상공인 기준 초과</span></div>' +
+        '<h3 class="j14-result-name">중진공 — 중소기업 정책자금</h3>' +
+        '<p><b>선택:</b> ' + esc(r.indLabel) + ' · ' + esc(r.empLabel) + ' → 소상공인 기준 <b>' + r.threshold + '명 미만</b>을 넘어 중소기업 정책자금 대상이에요.</p>' +
+        '<p>신청 창구는 <b>중진공 누리집(kosmes.or.kr)</b>이에요. 첫 접수는 <b>서울·지방 1/4~5, 경기·인천 1/6~7</b>이고 이후 매월 초에 접수해요.</p>' +
+        '<p>소상공인 지원사업(고용보험료·이차보전 등)은 <b>소상공인24(sbiz24.kr)</b>에서 확인하세요.</p>' +
+        '<div class="j14-result-next"><b>다음 일정</b> 중진공 첫 접수 — 서울·지방 1/4(월)~5(화) · 경기·인천 1/6(수)~7(목)</div>' +
+        '<div class="j14-links"><a href="https://www.kosmes.or.kr" target="_blank" rel="noopener">중진공 누리집 kosmes.or.kr ↗</a><a href="https://www.sbiz24.kr" target="_blank" rel="noopener">소상공인24 sbiz24.kr ↗</a></div>' +
+      '</div>';
+  }
+}
+
+/* ---------- ③ 정책우선도 평가 준비 체크리스트 ---------- */
+function j14CheckKey(k) { return "jr_j14_check_" + k; }
+function j14Checked(k) { return GrantsStore.get(j14CheckKey(k)) === "1"; }
+function j14SetChecked(k, on) {
+  if (on) GrantsStore.set(j14CheckKey(k), "1");
+  else GrantsStore.remove(j14CheckKey(k));
+}
+function j14CheckItemHTML(key, it) {
+  return '<li><label><input type="checkbox" data-j14-check="' + esc(key) + '"' + (j14Checked(key) ? " checked" : "") + '>' +
+    '<span class="tx"><span class="tt">' + esc(it.t) + '</span><span class="dd">' + esc(it.d) + '</span></span></label></li>';
+}
+function j14RenderProgress() {
+  const evalDone = J14_EVAL.filter(function (it) { return j14Checked("eval_" + it.id); }).length;
+  const evalPct = Math.round(evalDone / J14_EVAL.length * 100);
+  const ep = document.getElementById("j14EvalProgress");
+  const ef = document.getElementById("j14EvalFill");
+  if (ep) ep.textContent = evalDone + " / " + J14_EVAL.length + " 완료 (" + evalPct + "%)";
+  if (ef) ef.style.width = evalPct + "%";
+  const wp = j14Wp();
+  const docs = j14WpDocs(wp);
+  const docDone = docs.filter(function (it) { return j14Checked(wp.id + "_" + it.id); }).length;
+  const docPct = Math.round(docDone / docs.length * 100);
+  const dp = document.getElementById("j14DocProgress");
+  const df = document.getElementById("j14DocFill");
+  if (dp) dp.textContent = docDone + " / " + docs.length + " 완료 (" + docPct + "%)";
+  if (df) df.style.width = docPct + "%";
+}
+function renderJ14Ready() {
+  const tabs = document.getElementById("j14WpTabs");
+  if (tabs) {
+    tabs.innerHTML = J14_WP.map(function (w) {
+      return '<button type="button" class="j14-wp-tab" role="tab" data-j14-wp="' + w.id + '" aria-selected="' + (j14.wp === w.id) + '">' + esc(w.short) + '<small>' + esc(w.sub) + '</small></button>';
+    }).join("");
+  }
+  const el = document.getElementById("j14EvalList");
+  if (el) el.innerHTML = J14_EVAL.map(function (it) { return j14CheckItemHTML("eval_" + it.id, it); }).join("");
+  const wp = j14Wp();
+  const title = document.getElementById("j14DocTitle");
+  if (title) title.textContent = wp.name + " 준비 서류 (" + wp.kind + ")";
+  const dl = document.getElementById("j14DocList");
+  if (dl) dl.innerHTML = j14WpDocs(wp).map(function (it) { return j14CheckItemHTML(wp.id + "_" + it.id, it); }).join("");
+  j14RenderProgress();
+}
+
+function j14ScrollTo(key) {
+  const map = { cal: "j14-cal", cls: "j14-cls", ready: "j14-ready" };
+  const el = document.getElementById(map[key] || key);
+  if (!el) return;
+  const top = el.getBoundingClientRect().top + window.scrollY - 12;
+  window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+}
+
+function renderJ14() {
+  renderJ14Voucher();
+  renderJ14Cal();
+  renderJ14Cls();
+  renderJ14Ready();
+}
+
+(function j14InitEvents() {
+  const view = document.getElementById("view-jan2027");
+  if (!view) return;
+  view.addEventListener("click", function (e) {
+    const f = e.target.closest("[data-j14-filter]");
+    if (f) { j14.filter = f.dataset.j14Filter; renderJ14Cal(); return; }
+    const jump = e.target.closest("[data-j14-jump]");
+    if (jump) { e.preventDefault(); j14ScrollTo(jump.dataset.j14Jump); return; }
+    const ind = e.target.closest("[data-j14-ind]");
+    if (ind) {
+      const v = ind.dataset.j14Ind;
+      j14.cls.ind = j14.cls.ind === v ? "" : v;
+      j14SaveCls();
+      renderJ14Cls();
+      return;
+    }
+    const emp = e.target.closest("[data-j14-emp]");
+    if (emp) {
+      const v = emp.dataset.j14Emp;
+      j14.cls.emp = j14.cls.emp === v ? "" : v;
+      j14SaveCls();
+      renderJ14Cls();
+      return;
+    }
+    const wp = e.target.closest("[data-j14-wp]");
+    if (wp) {
+      j14.wp = wp.dataset.j14Wp;
+      GrantsStore.set("jr_j14_wp_v1", j14.wp);
+      renderJ14Ready();
+      return;
+    }
+    if (e.target.closest("#j14EvalReset")) {
+      J14_EVAL.forEach(function (it) { GrantsStore.remove(j14CheckKey("eval_" + it.id)); });
+      renderJ14Ready();
+      showToast("평가 준비 체크를 초기화했어요");
+      return;
+    }
+    if (e.target.closest("#j14DocReset")) {
+      const w = j14Wp();
+      j14WpDocs(w).forEach(function (it) { GrantsStore.remove(j14CheckKey(w.id + "_" + it.id)); });
+      renderJ14Ready();
+      showToast("이 사업장 서류 체크를 초기화했어요");
+      return;
+    }
+  });
+  view.addEventListener("change", function (e) {
+    const t = e.target;
+    if (t && t.matches && t.matches("[data-j14-check]")) {
+      j14SetChecked(t.dataset.j14Check, t.checked);
+      j14RenderProgress();
+    }
+  });
+})();
+j14Load();
 /* --------------------------------------------------------------------------
    8) 뷰 전환 · 이벤트
    -------------------------------------------------------------------------- */
@@ -4225,6 +4921,7 @@ function switchView(v) {
   if (v === "portals") renderPortals();
   if (v === "cal2027") renderC27();
   if (v === "stay") renderStay();
+  if (v === "jan2027") renderJ14();
   if (v === "match") {
     window.scrollTo({ top: 0, behavior: "smooth" });
   } else if (targetView) {
@@ -4401,6 +5098,7 @@ renderCheck();
 renderPortals();
 renderC27();
 renderStay();
+renderJ14();
 </script>
 <script src="/shared/db-tracker.js" defer data-site="grants-radar"></script>
 <script>
