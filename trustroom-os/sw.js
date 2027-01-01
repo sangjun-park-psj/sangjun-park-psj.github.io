@@ -1,11 +1,12 @@
-/* 트러스트-룸 OS — 서비스워커 (캐시 prefix: trustroom-os- · 버전 trustroom-os-v2)
-   - v2: 탭 5 '⏰ 계약 기일 추적기 (D-Day 보드)' 업그레이드 반영 (문서 network-first로 즉시 갱신)
+/* 트러스트-룸 OS — 서비스워커 (캐시 prefix: trustroom-os- · 버전 trustroom-os-v3)
+   - v3: 탭 6 '🏠 2027 거주·세금·대출 1초 판독기' 업그레이드 반영 (문서 network-first로 즉시 갱신)
+   - v2: 탭 5 '⏰ 계약 기일 추적기 (D-Day 보드)' 업그레이드 반영
    - 문서(HTML)는 network-first → 실패 시 캐시된 셸 (오프라인에서도 열림)
    - 정적 자산(매니페스트·아이콘·썸네일 jpg)은 캐시 우선 + 백그라운드 갱신
    - 대용량 영상(mp4, 합 97MB)은 precache에 넣지 않고 가로채지 않는다 (Range 요청 그대로 통과)
    - /trustroom-os/ 범위 밖(/shared/*.js 등)·외부 도메인은 가로채지 않는다 */
 const CACHE_PREFIX = 'trustroom-os-';
-const CACHE = 'trustroom-os-v2';
+const CACHE = 'trustroom-os-v3';
 const ASSETS = [
   './', './index.html', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png',
