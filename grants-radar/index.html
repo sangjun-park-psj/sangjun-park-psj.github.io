@@ -1470,6 +1470,79 @@ html[data-wide] .wrap { max-width: 1260px; }
 .j14-mx { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 9px 11px; font-size: 12px; line-height: 1.55; color: var(--ink-2); }
 .j14-mx b { display: block; font-size: 12.5px; font-weight: 800; color: var(--ink); margin-bottom: 2px; }
 .j14-mx small { display: block; font-size: 11px; color: var(--ink-muted); margin-top: 2px; }
+
+/* ==========================================================================
+   v1.5 (2027-01-01) — 배달앱 수수료 비교 & 온누리·산재 80% 절감 계산기
+   (미래를 여는 방 71회차 1·2번 업그레이드) prefix: b15- · 기존 규칙은 바꾸지 않고 아래에 덧붙이기만 함
+   ========================================================================== */
+.nav-inner { grid-template-columns: repeat(8, 1fr); }
+@media (max-width: 560px) {
+  .nav-inner { gap: 1px; }
+  .nav-btn { font-size: 8.5px; letter-spacing: -0.05em; padding: 0; }
+}
+.b15-sec { word-break: keep-all; overflow-wrap: break-word; max-width: 1220px; margin: 0 auto; padding: 0 16px; }
+.b15-hero { position: relative; overflow: hidden; background: radial-gradient(520px 240px at 92% -10%, rgba(127,227,196,0.28), transparent 70%), linear-gradient(135deg, #071A33 0%, #0B2447 52%, #0E5A52 100%); color: #FFFFFF; border-radius: var(--radius); padding: 18px 17px 16px; margin: 16px 0 10px; box-shadow: var(--shadow); }
+.b15-overline { font-size: 10.5px; font-weight: 800; letter-spacing: 0.1em; color: #7FE3C4; }
+.b15-hero h2 { font-family: var(--font-display); font-size: 23px; line-height: 1.3; margin: 5px 0 7px; letter-spacing: -0.02em; color: #FFFFFF; }
+.b15-hero h2 em { font-style: normal; color: #FFE08A; }
+.b15-hero p { margin: 0; font-size: 12.5px; line-height: 1.65; color: rgba(255,255,255,0.86); }
+.b15-hero-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin: 12px 0 4px; }
+@media (min-width: 640px) { .b15-hero-stats { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+.b15-hero-stat { background: rgba(255,255,255,0.10); border: 1px solid rgba(255,255,255,0.18); border-radius: 12px; padding: 8px 9px; min-width: 0; }
+.b15-hero-stat b { display: block; font-size: 15px; font-weight: 800; letter-spacing: -0.02em; color: #FFFFFF; line-height: 1.25; font-variant-numeric: tabular-nums; }
+.b15-hero-stat span { display: block; font-size: 10.5px; font-weight: 700; color: rgba(255,255,255,0.80); margin-top: 2px; line-height: 1.4; }
+.b15-base-pill { display: inline-flex; align-items: center; gap: 5px; margin-top: 11px; font-size: 11px; font-weight: 800; color: #FFFFFF; background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.22); border-radius: 999px; padding: 5px 11px; font-variant-numeric: tabular-nums; line-height: 1.45; }
+.b15-block { scroll-margin-top: 14px; }
+.b15-lead { font-size: 12.5px; line-height: 1.65; color: var(--ink-2); margin: 0 0 10px; }
+.b15-calc { display: grid; grid-template-columns: 1fr; gap: 12px; }
+@media (min-width: 860px) { .b15-calc { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; } }
+.b15-in { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 14px 14px 12px; box-shadow: var(--shadow-sm); min-width: 0; }
+.b15-out { background: linear-gradient(165deg, var(--surface), var(--surface-2)); border: 1px solid var(--line); border-radius: 18px; padding: 14px 14px 12px; box-shadow: var(--shadow-sm); min-width: 0; }
+.b15-out-title { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 12px; font-weight: 800; color: var(--ink-muted); margin: 0 0 8px; }
+.b15-field { display: grid; gap: 4px; margin-bottom: 11px; }
+.b15-field:last-child { margin-bottom: 0; }
+.b15-field label { font-size: 12px; font-weight: 800; color: var(--ink-2); }
+.b15-field .hint { font-size: 11px; color: var(--ink-muted); line-height: 1.45; }
+.b15-field input, .b15-field select { width: 100%; min-width: 0; font: inherit; font-size: 16px; font-weight: 800; font-variant-numeric: tabular-nums; border: 1.5px solid var(--line-strong); border-radius: 12px; padding: 10px 12px; background: var(--surface-2); color: var(--ink); }
+.b15-field input:focus, .b15-field select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); background: var(--surface); }
+.b15-row2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+.b15-row3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+@media (max-width: 420px) { .b15-row3 { grid-template-columns: 1fr 1fr; } }
+.b15-big { font-family: var(--font-display); font-size: 29px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.18; color: var(--ink); font-variant-numeric: tabular-nums; }
+.b15-big small { font-family: var(--font-body); font-size: 12px; font-weight: 700; color: var(--ink-muted); letter-spacing: 0; margin-left: 4px; }
+.b15-big.good { color: var(--accent-strong); }
+.b15-big.warn { color: var(--coral); }
+.b15-sub { font-size: 11.5px; line-height: 1.55; color: var(--ink-muted); margin: 5px 0 0; }
+.b15-kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin-top: 10px; }
+.b15-kpi { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 9px 10px; min-width: 0; }
+.b15-kpi small { display: block; font-size: 10.5px; font-weight: 800; color: var(--ink-muted); line-height: 1.4; }
+.b15-kpi b { display: block; font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.3; margin-top: 2px; color: var(--ink); overflow-wrap: anywhere; }
+.b15-kpi.good b { color: var(--accent-strong); }
+.b15-kpi.warn b { color: var(--coral-strong); }
+.b15-rate-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 4px 0 10px; }
+.b15-rate-tab { min-width: 0; border: 1px solid var(--line-strong); background: var(--surface); border-radius: 12px; padding: 8px 6px; text-align: center; color: var(--ink-2); font-size: 12px; font-weight: 800; line-height: 1.3; cursor: pointer; }
+.b15-rate-tab small { display: block; font-size: 10.5px; font-weight: 700; color: var(--ink-muted); margin-top: 2px; }
+.b15-rate-tab[aria-selected="true"] { background: var(--sel); border-color: var(--sel); color: #FFFFFF; }
+.b15-rate-tab[aria-selected="true"] small { color: rgba(255,255,255,0.80); }
+.b15-facts { display: grid; grid-template-columns: 1fr; gap: 6px; margin: 8px 0 2px; }
+@media (min-width: 720px) { .b15-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.b15-fact { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 9px 11px; font-size: 12px; line-height: 1.55; color: var(--ink-2); }
+.b15-fact b { display: block; font-size: 12.5px; font-weight: 800; color: var(--ink); margin-bottom: 2px; }
+.b15-dday-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 4px; }
+.b15-chip { display: inline-flex; align-items: center; font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line-strong); color: var(--ink-2); font-variant-numeric: tabular-nums; line-height: 1.45; }
+.b15-chip.now { background: var(--coral-soft); border-color: var(--coral-line); color: var(--coral-strong); }
+.b15-chip.soon { background: var(--gold-soft); border-color: var(--gold-line); color: var(--gold-ink); }
+.b15-chip.done { background: var(--bg-alt); color: var(--ink-muted); }
+.b15-card .j14-check { margin-top: 2px; }
+.b15-grp { font-size: 12.5px; font-weight: 800; color: var(--ink); margin: 14px 0 6px; display: flex; align-items: center; gap: 7px; }
+.b15-grp:first-child { margin-top: 0; }
+.b15-grp .n { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; min-width: 24px; height: 22px; padding: 0 7px; border-radius: 8px; background: var(--sel); color: #FFFFFF; font-size: 11px; font-weight: 800; }
+.b15-src { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 10px; }
+.b15-src a { display: inline-flex; align-items: center; min-height: 34px; padding: 0 11px; border-radius: 9px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--sel-text); font-size: 11.5px; font-weight: 800; text-decoration: none; line-height: 1.3; }
+.b15-src a:hover { border-color: var(--accent); color: var(--accent-strong); }
+.b15-warnbox { background: var(--coral-soft); border: 1px solid var(--coral-line); color: var(--coral-strong); border-radius: 14px; padding: 11px 12px; font-size: 12px; line-height: 1.6; margin: 10px 0 2px; }
+.b15-warnbox b { font-weight: 800; }
+.b15-source-line { font-size: 11px; color: var(--ink-muted); line-height: 1.6; margin: 8px 2px 0; }
 </style>
 <link rel="canonical" href="https://sangjun-park-psj.github.io/grants-radar/">
 <link rel="alternate" type="text/plain" href="llms.txt" title="llms.txt">
@@ -1510,6 +1583,7 @@ html[data-wide] .wrap { max-width: 1260px; }
     <symbol id="glyph-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
     <symbol id="glyph-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8Z"/></symbol>
     <symbol id="glyph-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="glyph-calc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 7.5h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 15.5h.01M12 15.5h.01M15.5 15.5h.01"/></symbol>
     <symbol id="glyph-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
     <symbol id="glyph-radar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><path d="M12 12 19 5"/></symbol>
     <symbol id="glyph-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
@@ -1578,6 +1652,7 @@ html[data-wide] .wrap { max-width: 1260px; }
         <button type="button" class="dnav-btn" data-view="cal2027">2027 통합공고·캘린더</button>
         <button type="button" class="dnav-btn" data-view="stay">숙박 환경개선</button>
         <button type="button" class="dnav-btn" data-view="jan2027">1월 대응팩</button>
+        <button type="button" class="dnav-btn" data-view="benefit">수수료·혜택</button>
         <button type="button" class="dnav-btn" data-view="portals">공식 포털</button>
       </nav>
       <div class="top-actions">
@@ -2125,10 +2200,241 @@ html[data-wide] .wrap { max-width: 1260px; }
       <p class="c62-mini-note">체크 상태는 항목마다 개별 키(localStorage <code>jr_j14_check_…</code>)로 이 브라우저에만 저장되며 외부로 전송되지 않습니다. 서류 발급일이 1개월을 넘기면 다시 떼야 하는 경우가 있으니 신청 직전에 발급하세요.</p>
     </div>
   </section>
+  <section id="view-benefit" class="view b15-sec" aria-label="배달앱 수수료 비교 & 온누리·산재 80% 절감 계산기">
+    <div class="b15-hero">
+      <div class="b15-overline">JAN 2027 · 소상공인 3대 혜택 계산기</div>
+      <h2>배달앱 수수료 비교 &amp;<br><em>온누리·산재 80% 절감</em> 계산기</h2>
+      <p>2027년 1월 1일 디지털 온누리상품권이 18년 만에 개편 시행됐고, 2월에는 상생배달앱 지원사업, 상반기에는 소상공인 산재보험료 지원사업이 차례로 시행됩니다. 기사에서 확인된 조건으로 내 가게의 수수료·상품권 혜택·산재보험료 절감액을 바로 계산해 보세요.</p>
+      <div class="b15-hero-stats" aria-label="핵심 수치">
+        <div class="b15-hero-stat"><b>26.2%</b><span>배달앱 월평균 거래비용 (매출 대비 · 전년 +5.2%p)</span></div>
+        <div class="b15-hero-stat"><b>5,000원</b><span>상생배달앱 할인쿠폰 (2월 · 지역화폐·온누리 결제)</span></div>
+        <div class="b15-hero-stat"><b>10%</b><span>온누리 전통시장 총 혜택 (5% 할인 + 5% 환급)</span></div>
+        <div class="b15-hero-stat"><b>최대 80%</b><span>사업주 산재보험료 지원 (최장 5년)</span></div>
+        <div class="b15-hero-stat"><b>0.6%</b><span>자영업자 산재보험 가입률 (2025년 말)</span></div>
+      </div>
+      <span class="b15-base-pill" id="b15BasePill">기준일 2027-01-01 · 오늘 날짜 기준 D-day 자동 계산</span>
+    </div>
+
+    <nav class="c27-jump" aria-label="수수료·혜택 계산기 바로가기">
+      <a href="#b15-delivery" data-b15-jump="delivery">① 배달앱 수수료 비교</a>
+      <a href="#b15-onnuri" data-b15-jump="onnuri">② 온누리상품권 혜택</a>
+      <a href="#b15-sanjae" data-b15-jump="sanjae">③ 산재보험료 최대 80%</a>
+      <a href="#b15-check" data-b15-jump="check">④ 신청 체크리스트</a>
+    </nav>
+
+    <!-- ① 배달앱 수수료·거래비용 비교 시뮬레이터 -->
+    <div id="b15-delivery" class="b15-block">
+      <div class="c27-block-head">
+        <h2>① 배달앱 수수료·거래비용 비교 시뮬레이터</h2>
+        <span class="sub">월 매출·배달 비중·객단가 입력 → 상생배달앱·직접 주문 전환 시 절감액</span>
+      </div>
+      <div class="notice-box info" style="margin-top:0;">
+        <strong>기사 확인 수치:</strong> 중소기업중앙회 「2026 온라인플랫폼 입점사 거래 실태조사」(2026년 9월 발표)에 따르면 배달앱 입점업체가 플랫폼에 내는 <strong>월평균 거래비용은 매출의 26.2%</strong>로 전년보다 <strong>5.2%p</strong> 늘었습니다. 차등 수수료제의 비용 절감 효과에 대해서는 입점업체의 <strong>49.4%가 ‘변화 없음’</strong>, <strong>35.4%가 ‘도움되지 않음’</strong>이라고 답했습니다.
+      </div>
+
+      <div class="b15-calc">
+        <div class="b15-in">
+          <div class="b15-row2">
+            <div class="b15-field">
+              <label for="b15Sales">월 매출 (만원)</label>
+              <input id="b15Sales" type="number" min="0" step="10" inputmode="numeric" value="1000">
+              <span class="hint">가게 전체 월 매출</span>
+            </div>
+            <div class="b15-field">
+              <label for="b15Share">배달앱 매출 비중 (%)</label>
+              <input id="b15Share" type="number" min="0" max="100" step="1" inputmode="numeric" value="50">
+              <span class="hint">월 매출 중 배달앱 주문 비중</span>
+            </div>
+            <div class="b15-field">
+              <label for="b15Ticket">평균 객단가 (원)</label>
+              <input id="b15Ticket" type="number" min="0" step="500" inputmode="numeric" value="25000">
+              <span class="hint">주문 1건 평균 결제액</span>
+            </div>
+            <div class="b15-field">
+              <label for="b15Rate">현재 거래비용률 (%)</label>
+              <input id="b15Rate" type="number" min="0" max="100" step="0.1" inputmode="decimal" value="26.2">
+              <span class="hint">기본값 26.2% — 기사 확인 월평균 거래비용</span>
+            </div>
+          </div>
+
+          <div class="c27-subhead" style="margin-top:12px;">전환 시나리오 <small>가정 수치로만 계산합니다</small></div>
+          <div class="b15-row2">
+            <div class="b15-field">
+              <label for="b15SwShare">상생배달앱 전환 비중 (%)</label>
+              <input id="b15SwShare" type="number" min="0" max="100" step="5" inputmode="numeric" value="30">
+              <span class="hint">배달앱 매출 중 옮길 비중</span>
+            </div>
+            <div class="b15-field">
+              <label for="b15SwRate">상생배달앱 가정 거래비용률 (%)</label>
+              <input id="b15SwRate" type="number" min="0" max="100" step="0.5" inputmode="decimal" value="10">
+              <span class="hint">가정 예시값 · 공식 요율 아님</span>
+            </div>
+            <div class="b15-field">
+              <label for="b15DirectShare">직접 주문 전환 비중 (%)</label>
+              <input id="b15DirectShare" type="number" min="0" max="100" step="5" inputmode="numeric" value="10">
+              <span class="hint">배달앱 매출 중 직접 주문으로 옮길 비중</span>
+            </div>
+            <div class="b15-field">
+              <label for="b15DirectRate">직접 주문 가정 비용률 (%)</label>
+              <input id="b15DirectRate" type="number" min="0" max="100" step="0.5" inputmode="decimal" value="2">
+              <span class="hint">가정 예시값 · 결제·포장 비용 포함 가정</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="b15-out" aria-live="polite">
+          <div class="b15-out-title"><span class="c27-pill warn">현재 부담</span> 월 배달앱 거래비용</div>
+          <div class="b15-big warn" id="b15DelNow">—</div>
+          <p class="b15-sub" id="b15DelNowSub">값을 입력하면 바로 계산됩니다.</p>
+          <div class="b15-kpis" id="b15DelKpis"></div>
+          <div class="b15-out-title" style="margin-top:14px;"><span class="c27-pill yes">전환 후 절감</span> 월 / 연 절감액</div>
+          <div class="b15-big good" id="b15DelSave">—</div>
+          <p class="b15-sub" id="b15DelSaveSub">전환 비중·가정 거래비용률을 바꾸면 절감액이 실시간으로 바뀝니다.</p>
+          <div class="b15-kpis" id="b15DelAfter"></div>
+        </div>
+      </div>
+
+      <div class="b15-facts" aria-label="배달앱 수수료 사실 확인">
+        <div class="b15-fact"><b>상생배달앱이란?</b>중기부가 2027년 2월부터 공공성과 시장성이 우수한 공공배달앱을 선별해 집중 육성하는 사업입니다. 소비자가 상생배달앱에서 <strong>지역화폐나 온누리상품권으로 결제하면 5,000원 할인쿠폰 등</strong>을 지급해 주문 증가가 입점 소상공인의 매출 확대와 수수료 절감으로 이어지도록 설계했습니다.</div>
+        <div class="b15-fact"><b>일회성 쿠폰에 그치지 않도록</b>중기부는 포인트 적립 등 다양한 소비자 혜택을 병행해 재이용을 유도할 방침입니다. 쿠폰에 따른 주문 증가가 소비자 재이용과 가맹점 확대로 이어져야 실질적인 수수료 경감 효과가 납니다.</div>
+      </div>
+      <div class="b15-warnbox"><b>⚠️ 참고용 추정치입니다.</b> 현재 거래비용률 기본값 26.2%만 기사에서 확인된 수치입니다. 상생배달앱·직접 주문의 거래비용률은 앱·결제수단·계약 조건에 따라 다르므로 <b>반드시 내 계약서와 공고에서 확인한 실제 요율</b>로 바꿔 계산하세요. 이 화면은 어떤 수수료율도 공식 요율로 단정하지 않습니다.</div>
+      <div class="b15-src">
+        <a href="https://www.fnnews.com/news/202701010610212918" target="_blank" rel="noopener">출처 · 뉴스1(파이낸셜뉴스) 2027-01-01 06:10 이설 기자 ↗</a>
+        <a href="https://www.sbiz24.kr" target="_blank" rel="noopener">소상공인24 sbiz24.kr ↗</a>
+      </div>
+    </div>
+
+    <!-- ② 2027 디지털 온누리상품권 혜택 계산기 -->
+    <div id="b15-onnuri" class="b15-block">
+      <div class="c27-block-head">
+        <h2>② 2027 디지털 온누리상품권 혜택 계산기</h2>
+        <span class="sub">1월 1일 시행 · 구매 할인 5% + 사용처별 추가 환급</span>
+      </div>
+      <div class="notice-box info" style="margin-top:0;">
+        <strong>18년 만의 개편:</strong> 일괄 7% 선할인 방식을 손질해 <strong>구매 할인 5%에 사용처별 추가 환급</strong>을 더하는 구조로 바꿨습니다. 전통시장에서 쓰면 5%를 돌려받아 <strong>총 10%</strong>, 지방 골목상권은 3% 환급으로 <strong>8%</strong>, 수도권 골목상권은 2% 환급으로 <strong>7%</strong> 혜택을 받습니다. 선할인 폭이 7%에서 5%로 줄고 사후 환급 방식이 새로 도입돼, 앱 사용이 낯선 고령층 소비자와 영세 상인이 혜택을 놓치지 않도록 현장 안내를 보완해야 한다는 지적도 나옵니다.
+      </div>
+
+      <div class="b15-rate-tabs" id="b15PlaceTabs" role="tablist" aria-label="사용처 선택">
+        <button type="button" class="b15-rate-tab" role="tab" data-b15-place="traditional" aria-selected="true">전통시장<small>5% 할인 + 5% 환급 = 10%</small></button>
+        <button type="button" class="b15-rate-tab" role="tab" data-b15-place="local" aria-selected="false">지방 골목상권<small>5% 할인 + 3% 환급 = 8%</small></button>
+        <button type="button" class="b15-rate-tab" role="tab" data-b15-place="metro" aria-selected="false">수도권 골목상권<small>5% 할인 + 2% 환급 = 7%</small></button>
+      </div>
+
+      <div class="b15-calc">
+        <div class="b15-in">
+          <div class="b15-field">
+            <label for="b15OnnuriUse">고객이 한 달에 쓰는 온누리상품권 금액 (원)</label>
+            <input id="b15OnnuriUse" type="number" min="0" step="10000" inputmode="numeric" value="300000">
+            <span class="hint">예: 한 고객이 한 달에 30만 원 사용</span>
+          </div>
+          <div class="b15-out-title" style="margin-top:6px;"><span class="c27-pill yes">고객 혜택</span> 월 / 연 예상 혜택</div>
+          <div class="b15-big good" id="b15OnnuriBenefit">—</div>
+          <p class="b15-sub" id="b15OnnuriBenefitSub">사용처를 고르면 할인·환급 내역이 계산됩니다.</p>
+          <div class="b15-kpis" id="b15OnnuriKpis"></div>
+        </div>
+        <div class="b15-in">
+          <div class="b15-field">
+            <label for="b15OnnuriStore">우리 가게의 월 온누리상품권 결제액 (원)</label>
+            <input id="b15OnnuriStore" type="number" min="0" step="10000" inputmode="numeric" value="1000000">
+            <span class="hint">가게로 들어오는 온누리 결제 규모</span>
+          </div>
+          <div class="b15-field">
+            <label for="b15OnnuriUplift">혜택으로 늘어날 결제 기대치 (%) <span style="font-weight:600;color:var(--ink-muted)">· 가정</span></label>
+            <input id="b15OnnuriUplift" type="number" min="0" max="100" step="1" inputmode="numeric" value="10">
+            <span class="hint">할인·환급 덕분에 온누리 결제가 늘어난다고 가정했을 때</span>
+          </div>
+          <div class="b15-out-title" style="margin-top:6px;"><span class="c27-pill note">가게 관점</span> 고객 혜택 · 기대 추가 매출</div>
+          <div class="b15-big good" id="b15OnnuriStoreBenefit">—</div>
+          <p class="b15-sub" id="b15OnnuriStoreSub">우리 가게 결제액 기준으로 계산됩니다.</p>
+          <div class="b15-kpis" id="b15OnnuriStoreKpis"></div>
+        </div>
+      </div>
+
+      <div class="b15-warnbox"><b>⚠️ 고객 유입 효과는 가정입니다.</b> 할인·환급이 실제 매출 증가로 이어지는 정도는 상권·업종에 따라 다릅니다. ‘늘어날 결제 기대치’는 직접 정한 가정치이며 정부·기관의 예측 수치가 아닙니다. 구매 할인 5%·추가 환급률(전통시장 5%·지방 골목 3%·수도권 골목 2%)은 2027-01-01 보도에서 확인된 수치입니다.</div>
+    </div>
+
+    <!-- ③ 상반기 사업주 산재보험료 최대 80% 지원 시뮬레이터 -->
+    <div id="b15-sanjae" class="b15-block">
+      <div class="c27-block-head">
+        <h2>③ 상반기 사업주 산재보험료 최대 80% 지원 시뮬레이터</h2>
+        <span class="sub">월 납입보험료 입력 → 최대 80% · 최장 5년 감면 추정액</span>
+      </div>
+      <div class="notice-box info" style="margin-top:0;">
+        <strong>제도 개요:</strong> 중기부가 2027년 상반기 ‘소상공인 산재보험료 지원사업’을 신설해 <strong>‘중·소기업 사업주 산재보험’에 가입 중이거나 가입할 예정인 소상공인</strong>에게 <strong>월 납입보험료의 최대 80%를 최장 5년간</strong> 지원합니다. 신청은 <strong>소상공인24 누리집에서 온라인</strong>으로 받습니다. 2025년 말 기준 중소기업 사업주 산재보험 임의가입자는 5만 2,104명으로 전체 자영업자 가입률은 0.6% 수준(고용노동부 「2025년도 산재보험 사업연보」)에 그쳤습니다.
+      </div>
+
+      <div class="b15-calc">
+        <div class="b15-in">
+          <div class="b15-row3">
+            <div class="b15-field">
+              <label for="b15Premium">월 납입보험료 (원)</label>
+              <input id="b15Premium" type="number" min="0" step="1000" inputmode="numeric" value="40000">
+              <span class="hint">고지서의 월 납입보험료</span>
+            </div>
+            <div class="b15-field">
+              <label for="b15SupportRate">지원율 (%)</label>
+              <input id="b15SupportRate" type="number" min="0" max="80" step="1" inputmode="numeric" value="80">
+              <span class="hint">최대 80%</span>
+            </div>
+            <div class="b15-field">
+              <label for="b15SupportYears">지원 기간 (년)</label>
+              <input id="b15SupportYears" type="number" min="1" max="5" step="1" inputmode="numeric" value="5">
+              <span class="hint">최장 5년</span>
+            </div>
+          </div>
+        </div>
+        <div class="b15-out" aria-live="polite">
+          <div class="b15-out-title"><span class="c27-pill yes">지원 추정</span> 월 지원금 · 기간 누적 절감액</div>
+          <div class="b15-big good" id="b15SanSave">—</div>
+          <p class="b15-sub" id="b15SanSub">보험료를 입력하면 바로 계산됩니다.</p>
+          <div class="b15-kpis" id="b15SanKpis"></div>
+        </div>
+      </div>
+
+      <div class="b15-facts" aria-label="산재보험료 지원 유의사항">
+        <div class="b15-fact"><b>임의가입 · 본인 부담</b>사업주 산재보험은 사업주가 직접 신청해야 하는 임의가입 제도이고, 월 보험료 전액을 본인이 부담합니다. 월 보험료 일부를 지원하더라도 영세 자영업자의 참여를 끌어내는 데 한계가 있을 수 있습니다.</div>
+        <div class="b15-fact"><b>가입하면 얻는 것</b>업무상 재해가 발생했을 때 치료비와 휴업에 따른 소득 감소를 보전받을 수 있어 생계 안정과 조기 복귀에 도움이 될 전망입니다.</div>
+        <div class="b15-fact"><b>지원 대상</b>‘중·소기업 사업주 산재보험’에 가입 중이거나 가입할 예정인 소상공인 사업주. 신청은 소상공인24 누리집 온라인 접수입니다.</div>
+        <div class="b15-fact"><b>문의처</b>근로복지공단 1588-0075 · 소상공인통합콜센터 1533-0100 · 중소기업 통합콜센터 1357</div>
+      </div>
+      <div class="b15-warnbox"><b>⚠️ 참고용 추정치입니다.</b> 지원율·지원 기간·대상 요건·신청 일정은 개별 공고에서 확정됩니다. 이 화면의 계산 결과는 입력한 보험료와 지원율로만 계산한 추정치이니, 실제 지원 여부와 금액은 반드시 <b>소상공인24 공고와 근로복지공단</b>에서 확인하세요.</div>
+      <div class="b15-src">
+        <a href="https://www.sbiz24.kr" target="_blank" rel="noopener">소상공인24 sbiz24.kr ↗</a>
+        <a href="https://total.comwel.or.kr" target="_blank" rel="noopener">고용·산재보험 토탈서비스 total.comwel.or.kr ↗</a>
+      </div>
+    </div>
+
+    <!-- ④ 2027년 2월 상생배달앱 5,000원 쿠폰 / 온누리 / 산재보험 신청 체크리스트 -->
+    <div id="b15-check" class="b15-block">
+      <div class="c27-block-head">
+        <h2>④ 2월 상생배달앱 5,000원 쿠폰 · 온누리 · 산재보험 신청 체크리스트</h2>
+        <span class="sub">항목별 개별 저장 (localStorage) · 진행률 자동 계산</span>
+      </div>
+      <div class="j14-ready-card b15-card">
+        <div class="j14-ready-head">
+          <b>신청·안내 준비 체크리스트</b>
+          <span id="b15CheckProgress">0 / 12 완료 (0%)</span>
+        </div>
+        <div class="j14-track"><div class="j14-fill" id="b15CheckFill"></div></div>
+        <div id="b15CheckList"></div>
+        <div class="j14-actions" style="margin-top:10px;">
+          <button type="button" class="btn btn-soft" id="b15CheckReset">체크리스트 초기화</button>
+        </div>
+        <p class="c62-mini-note" id="b15CheckNote">체크 상태는 항목마다 개별 키(localStorage <code>jr_b15_check_…</code>)로 이 브라우저에만 저장되며 외부로 전송되지 않습니다.</p>
+      </div>
+      <div class="b15-dday-chips" aria-label="시행 시점">
+        <span class="b15-chip done" id="b15ChipOnnuri">온누리 개편 · 2027-01-01 시행</span>
+        <span class="b15-chip" id="b15ChipDelivery">상생배달앱 · 2027-02-01 D-day</span>
+        <span class="b15-chip" id="b15ChipSanjae">산재보험료 지원 · 2027년 상반기</span>
+      </div>
+      <p class="b15-source-line">출처: 뉴스1(파이낸셜뉴스) 2027-01-01 06:10 보도 「배달앱 수수료 덜고 산재 문턱 낮춘다…새해 달라지는 소상공인 지원」 (이설 기자). 이 탭의 계산 결과는 모두 참고용 추정치이며, 실제 지원 자격·금액·일정은 공식 공고를 확인하세요.</p>
+    </div>
+  </section>
 <footer class="site-footer">
   <div class="wrap">
     <div class="footer-brand">지원금레이더 · 정부·소상공인 지원사업 매칭</div>
-    <div>수수료 0원·광고비 0원, 내 조건에 맞는 지원사업을 찾아 주는 무료 생활 정보 웹 앱 · v2.3 라이브 · 2027 1월 대응팩</div>
+    <div>수수료 0원·광고비 0원, 내 조건에 맞는 지원사업을 찾아 주는 무료 생활 정보 웹 앱 · v2.4 라이브 · 수수료·혜택 계산기</div>
     <div class="footer-disclaimer">
       ※ 안내: 이 앱의 지원사업·금액·마감일·자격 정보는 모두 화면 구성과 기능을 소개하기 위한 <strong>안내 예시</strong>이며 실제 공고와 다를 수 있습니다. 신청 전 공식 포털(보조금24 gov.kr · 기업마당 bizinfo.go.kr · 소상공인24 sbiz24.kr · 정부24 gov.kr · 복지로 bokjiro.go.kr · K-Startup k-startup.go.kr)에서 최신 공고를 확인해 주세요. 관심 공고·체크리스트·메모는 사용자의 브라우저(localStorage)에만 저장됩니다.
     </div>
@@ -2144,7 +2450,7 @@ html[data-wide] .wrap { max-width: 1260px; }
       <span class="meta-pill accent">로컬 저장</span>
       <span class="meta-pill">외부 전송 없음</span>
       <span class="meta-pill">예시 데이터</span>
-      <span class="meta-pill">v2.3 라이브 · 1월 대응팩</span>
+      <span class="meta-pill">v2.4 라이브 · 수수료·혜택 계산기</span>
     </div>
   </div>
 </footer>
@@ -2255,6 +2561,10 @@ html[data-wide] .wrap { max-width: 1260px; }
       <svg class="glyph"><use href="#glyph-refresh"></use></svg>
       <span>1월 대응팩</span>
     </button>
+    <button type="button" class="nav-btn" data-view="benefit">
+      <svg class="glyph"><use href="#glyph-calc"></use></svg>
+      <span>혜택계산</span>
+    </button>
     <button type="button" class="nav-btn" data-view="portals">
       <svg class="glyph"><use href="#glyph-globe"></use></svg>
       <span>공식 포털</span>
@@ -2278,7 +2588,7 @@ html[data-wide] .wrap { max-width: 1260px; }
    -------------------------------------------------------------------------- */
 const GRANTS_CONFIG = Object.freeze({
   appName: "지원금레이더",
-  version: "2.3.0",
+  version: "2.4.0",
   mode: "local",                // 'local' | 'remote_ready' (현재는 로컬 저장 전용)
   networkEnabled: false,        // 어댑터는 외부로 데이터를 보내지 않습니다(통계는 공통 트래커가 별도 처리).
   privacy: "예시 공고 데이터 · 로컬 저장 기반 무료 안내 서비스",
@@ -4922,6 +5232,7 @@ function switchView(v) {
   if (v === "cal2027") renderC27();
   if (v === "stay") renderStay();
   if (v === "jan2027") renderJ14();
+  if (v === "benefit") renderB15();
   if (v === "match") {
     window.scrollTo({ top: 0, behavior: "smooth" });
   } else if (targetView) {
@@ -5099,6 +5410,300 @@ renderPortals();
 renderC27();
 renderStay();
 renderJ14();
+
+/* --------------------------------------------------------------------------
+   11) v1.5 (2027-01-01) — 배달앱 수수료 비교 & 온누리·산재 80% 절감 계산기
+       (미래를 여는 방 71회차 1·2번 업그레이드 · prefix b15-)
+       출처: 뉴스1(파이낸셜뉴스) 2027-01-01 06:10 보도 — 기사 확인 수치만 사용
+   -------------------------------------------------------------------------- */
+const B15_PLACES = {
+  traditional: { label: "전통시장", discount: 5, refund: 5 },
+  local: { label: "지방 골목상권", discount: 5, refund: 3 },
+  metro: { label: "수도권 골목상권", discount: 5, refund: 2 }
+};
+const B15_CHECK_KEY = "jr_b15_check_";
+const B15_GROUPS = [
+  {
+    id: "g1", n: "①", title: "상생배달앱 · 2027년 2월 시행",
+    items: [
+      { id: "d1", t: "상생배달앱 공고 · 대상 앱 확인", d: "공공성과 시장성이 우수한 공공배달앱을 선별해 집중 육성 — 2027년 2월부터 시행" },
+      { id: "d2", t: "지역화폐 · 온누리상품권 결제 시 5,000원 할인쿠폰 안내 준비", d: "소비자가 상생배달앱에서 지역화폐나 온누리상품권으로 결제하면 5,000원 할인쿠폰 등을 지급" },
+      { id: "d3", t: "포인트 적립 등 병행 혜택 확인", d: "중기부가 일회성 쿠폰에 그치지 않도록 포인트 적립 등 다양한 소비자 혜택을 병행할 방침" },
+      { id: "d4", t: "입점 · 수수료 조건과 정산 일정 확인", d: "실제 수수료율 · 정산 조건은 앱과 공고에서 확인한 뒤 계산기에 반영" }
+    ]
+  },
+  {
+    id: "g2", n: "②", title: "디지털 온누리상품권 · 2027-01-01 시행",
+    items: [
+      { id: "o1", t: "우리 가게 사용처 유형 확인", d: "전통시장 총 10% · 지방 골목상권 8% · 수도권 골목상권 7% (구매 할인 5% + 사용처별 추가 환급)" },
+      { id: "o2", t: "온누리상품권 결제 · 가맹점 등록 상태 점검", d: "고객이 매장에서 온누리상품권으로 결제할 수 있는지 확인" },
+      { id: "o3", t: "고객 안내문에 ‘선할인 5% + 추가 환급’ 구조 반영", d: "일괄 7% 선할인 → 구매 할인 5% + 사용처별 추가 환급(사후 환급) 방식으로 개편" },
+      { id: "o4", t: "고령층 고객 현장 안내 보완", d: "앱 사용이 낯선 고령층 소비자와 영세 상인이 혜택을 놓치지 않도록 현장 안내가 필요하다는 지적" }
+    ]
+  },
+  {
+    id: "g3", n: "③", title: "사업주 산재보험료 지원 · 2027년 상반기",
+    items: [
+      { id: "s1", t: "‘중·소기업 사업주 산재보험’ 가입 여부 · 가입 예정 확인", d: "지원 대상은 가입 중이거나 가입할 예정인 소상공인 사업주" },
+      { id: "s2", t: "소상공인24 온라인 신청 준비", d: "신청은 소상공인24 누리집에서 온라인으로 접수" },
+      { id: "s3", t: "지원율 · 지원 기간 · 대상 요건 공고 확인", d: "월 납입보험료 최대 80% · 최장 5년 (세부 요건과 지원율은 개별 공고에서 확정)" },
+      { id: "s4", t: "월 납입보험료 확인 후 절감액 계산", d: "보험료 고지서의 월 납입보험료로 위 계산기에 입력해 절감액 확인" }
+    ]
+  }
+];
+const B15_ALL_IDS = [];
+B15_GROUPS.forEach(function (g) { g.items.forEach(function (it) { B15_ALL_IDS.push(g.id + "_" + it.id); }); });
+
+const b15 = { place: "traditional" };
+
+function b15Num(id, def) {
+  const el = document.getElementById(id);
+  if (!el) return def;
+  const raw = String(el.value == null ? "" : el.value).replace(/,/g, "").trim();
+  if (raw === "") return def;
+  const v = parseFloat(raw);
+  return isFinite(v) ? v : def;
+}
+function b15Clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+function b15Won(n) {
+  const r = Math.round(isFinite(n) ? n : 0);
+  return (r < 0 ? "-" : "") + Math.abs(r).toLocaleString("ko-KR") + "원";
+}
+function b15Num0(n) { return Math.round(isFinite(n) ? n : 0).toLocaleString("ko-KR"); }
+
+/* ---------- ① 배달앱 수수료 비교 ---------- */
+function b15CalcDelivery() {
+  const sales = Math.max(0, b15Num("b15Sales", 0)) * 10000;
+  const share = b15Clamp(b15Num("b15Share", 0), 0, 100) / 100;
+  const ticket = Math.max(0, b15Num("b15Ticket", 0));
+  const rate = b15Clamp(b15Num("b15Rate", 26.2), 0, 100) / 100;
+  let swShare = b15Clamp(b15Num("b15SwShare", 0), 0, 100) / 100;
+  let diShare = b15Clamp(b15Num("b15DirectShare", 0), 0, 100) / 100;
+  const swRate = b15Clamp(b15Num("b15SwRate", 10), 0, 100) / 100;
+  const diRate = b15Clamp(b15Num("b15DirectRate", 2), 0, 100) / 100;
+
+  let over = false;
+  if (swShare + diShare > 1) { const s = swShare + diShare; swShare /= s; diShare /= s; over = true; }
+
+  const delivSales = sales * share;
+  const nowCost = delivSales * rate;
+  const stay = 1 - swShare - diShare;
+  const afterCost = delivSales * (stay * rate + swShare * swRate + diShare * diRate);
+  const save = Math.max(0, nowCost - afterCost);
+  const orders = ticket > 0 ? delivSales / ticket : 0;
+  const perOrder = ticket * rate;
+  const afterRatePct = delivSales > 0 ? (afterCost / delivSales) * 100 : 0;
+
+  const nowEl = document.getElementById("b15DelNow");
+  const nowSub = document.getElementById("b15DelNowSub");
+  const saveEl = document.getElementById("b15DelSave");
+  const saveSub = document.getElementById("b15DelSaveSub");
+  const kpis = document.getElementById("b15DelKpis");
+  const afterKpis = document.getElementById("b15DelAfter");
+  if (!nowEl) return;
+
+  nowEl.textContent = b15Won(nowCost) + " /월";
+  if (nowSub) nowSub.textContent = "연 " + b15Won(nowCost * 12) + " · 배달앱 월 매출 " + b15Won(delivSales) + " × 거래비용률 " + (rate * 100).toFixed(1) + "%";
+  if (kpis) {
+    kpis.innerHTML =
+      '<div class="b15-kpi"><small>배달앱 월 매출</small><b>' + b15Won(delivSales) + '</b></div>' +
+      '<div class="b15-kpi"><small>월 예상 주문 건수</small><b>' + (orders > 0 ? b15Num0(orders) + '건' : '—') + '</b></div>' +
+      '<div class="b15-kpi"><small>건당 거래비용 (객단가 기준)</small><b>' + (ticket > 0 ? b15Won(perOrder) : '—') + '</b></div>' +
+      '<div class="b15-kpi warn"><small>연 거래비용</small><b>' + b15Won(nowCost * 12) + '</b></div>';
+  }
+  if (saveEl) saveEl.textContent = b15Won(save) + " /월";
+  if (saveSub) {
+    saveSub.textContent = (over ? "전환 비중 합계가 100%를 넘어 비율에 맞춰 조정했어요. " : "") +
+      "연 " + b15Won(save * 12) + " · 전환 후 월 거래비용 " + b15Won(afterCost);
+  }
+  if (afterKpis) {
+    afterKpis.innerHTML =
+      '<div class="b15-kpi good"><small>전환 후 월 거래비용</small><b>' + b15Won(afterCost) + '</b></div>' +
+      '<div class="b15-kpi good"><small>전환 후 거래비용률</small><b>' + afterRatePct.toFixed(1) + '%</b></div>' +
+      '<div class="b15-kpi good"><small>비용률 변화</small><b>-' + Math.max(0, rate * 100 - afterRatePct).toFixed(1) + '%p</b></div>' +
+      '<div class="b15-kpi good"><small>연 절감액</small><b>' + b15Won(save * 12) + '</b></div>';
+  }
+}
+
+/* ---------- ② 디지털 온누리상품권 혜택 ---------- */
+function b15CalcOnnuri() {
+  const p = B15_PLACES[b15.place] || B15_PLACES.traditional;
+  const totalPct = p.discount + p.refund;
+  const use = Math.max(0, b15Num("b15OnnuriUse", 0));
+  const disc = use * p.discount / 100;
+  const ref = use * p.refund / 100;
+  const tot = disc + ref;
+  const storeAmt = Math.max(0, b15Num("b15OnnuriStore", 0));
+  const uplift = b15Clamp(b15Num("b15OnnuriUplift", 0), 0, 100) / 100;
+  const storeBenefit = storeAmt * totalPct / 100;
+  const extra = storeAmt * uplift;
+
+  const bEl = document.getElementById("b15OnnuriBenefit");
+  const bSub = document.getElementById("b15OnnuriBenefitSub");
+  const bK = document.getElementById("b15OnnuriKpis");
+  if (bEl) {
+    bEl.textContent = b15Won(tot) + " /월";
+    if (bSub) bSub.textContent = p.label + " · 구매 할인 " + p.discount + "% + 추가 환급 " + p.refund + "% = 총 " + totalPct + "% · 연 " + b15Won(tot * 12);
+    if (bK) {
+      bK.innerHTML =
+        '<div class="b15-kpi good"><small>구매 할인 ' + p.discount + '% (월)</small><b>' + b15Won(disc) + '</b></div>' +
+        '<div class="b15-kpi good"><small>추가 환급 ' + p.refund + '% (월)</small><b>' + b15Won(ref) + '</b></div>' +
+        '<div class="b15-kpi good"><small>연 총 혜택</small><b>' + b15Won(tot * 12) + '</b></div>' +
+        '<div class="b15-kpi"><small>실질 부담률</small><b>' + (100 - totalPct) + '% <span style="font-size:11px;color:var(--ink-muted);font-weight:700">(10만 원당 ' + b15Num0(totalPct * 1000) + '원 혜택)</span></b></div>';
+    }
+  }
+  const sEl = document.getElementById("b15OnnuriStoreBenefit");
+  const sSub = document.getElementById("b15OnnuriStoreSub");
+  const sK = document.getElementById("b15OnnuriStoreKpis");
+  if (sEl) {
+    sEl.textContent = b15Won(storeBenefit) + " /월";
+    if (sSub) sSub.textContent = "우리 가게 온누리 결제 " + b15Won(storeAmt) + " 기준 고객이 받는 혜택 · 연 " + b15Won(storeBenefit * 12);
+    if (sK) {
+      sK.innerHTML =
+        '<div class="b15-kpi good"><small>고객 연 혜택 (우리 가게 결제 기준)</small><b>' + b15Won(storeBenefit * 12) + '</b></div>' +
+        '<div class="b15-kpi"><small>결제 증가 기대치 (가정)</small><b>' + (uplift * 100).toFixed(0) + '%</b></div>' +
+        '<div class="b15-kpi good"><small>기대 추가 매출 (월 · 가정)</small><b>' + b15Won(extra) + '</b></div>' +
+        '<div class="b15-kpi good"><small>기대 추가 매출 (연 · 가정)</small><b>' + b15Won(extra * 12) + '</b></div>';
+    }
+  }
+}
+
+/* ---------- ③ 사업주 산재보험료 최대 80% 지원 ---------- */
+function b15CalcSanjae() {
+  const prem = Math.max(0, b15Num("b15Premium", 0));
+  const ratePct = b15Clamp(b15Num("b15SupportRate", 80), 0, 80);
+  const years = b15Clamp(Math.round(b15Num("b15SupportYears", 5)), 1, 5);
+  const monthSave = prem * ratePct / 100;
+  const own = prem - monthSave;
+  const total = monthSave * 12 * years;
+  const max5 = monthSave * 12 * 5;
+
+  const el = document.getElementById("b15SanSave");
+  const sub = document.getElementById("b15SanSub");
+  const k = document.getElementById("b15SanKpis");
+  if (!el) return;
+  el.textContent = b15Won(total) + " · " + years + "년 누적";
+  if (sub) sub.textContent = "월 지원금 " + b15Won(monthSave) + " · 월 본인부담 " + b15Won(own) + (years < 5 ? " · 최장 5년이면 " + b15Won(max5) : "");
+  if (k) {
+    k.innerHTML =
+      '<div class="b15-kpi good"><small>월 지원금 추정 (' + ratePct + '%)</small><b>' + b15Won(monthSave) + '</b></div>' +
+      '<div class="b15-kpi"><small>월 본인부담</small><b>' + b15Won(own) + '</b></div>' +
+      '<div class="b15-kpi good"><small>연 지원금 추정</small><b>' + b15Won(monthSave * 12) + '</b></div>' +
+      '<div class="b15-kpi good"><small>5년 최대 누적 (최장 5년 기준)</small><b>' + b15Won(max5) + '</b></div>';
+  }
+}
+
+/* ---------- ④ 신청 체크리스트 (localStorage) ---------- */
+function b15Checked(k) { return GrantsStore.get(B15_CHECK_KEY + k) === "1"; }
+function b15SetChecked(k, on) {
+  if (on) GrantsStore.set(B15_CHECK_KEY + k, "1");
+  else GrantsStore.remove(B15_CHECK_KEY + k);
+}
+function b15UpdateProgress() {
+  let done = 0;
+  B15_ALL_IDS.forEach(function (k) { if (b15Checked(k)) done++; });
+  const total = B15_ALL_IDS.length;
+  const pct = total ? Math.round(done / total * 100) : 0;
+  const p = document.getElementById("b15CheckProgress");
+  const f = document.getElementById("b15CheckFill");
+  const note = document.getElementById("b15CheckNote");
+  if (p) p.textContent = done + " / " + total + " 완료 (" + pct + "%)";
+  if (f) f.style.width = pct + "%";
+  if (note) {
+    const g = B15_GROUPS.map(function (grp) {
+      let gd = 0; grp.items.forEach(function (it) { if (b15Checked(grp.id + "_" + it.id)) gd++; });
+      return grp.n + " " + gd + "/" + grp.items.length;
+    }).join(" · ");
+    note.innerHTML = g + ' · 체크 상태는 항목마다 개별 키(localStorage <code>jr_b15_check_…</code>)로 이 브라우저에만 저장되며 외부로 전송되지 않습니다.';
+  }
+}
+function renderB15Check() {
+  const host = document.getElementById("b15CheckList");
+  if (!host) return;
+  host.innerHTML = B15_GROUPS.map(function (g) {
+    const items = g.items.map(function (it) {
+      const key = g.id + "_" + it.id;
+      return '<li><label><input type="checkbox" data-b15-check="' + esc(key) + '"' + (b15Checked(key) ? " checked" : "") + '>' +
+        '<span class="tx"><span class="tt">' + esc(it.t) + '</span><span class="dd">' + esc(it.d) + '</span></span></label></li>';
+    }).join("");
+    return '<div class="b15-grp"><span class="n">' + esc(g.n) + '</span>' + esc(g.title) + '</div>' +
+      '<ul class="j14-check">' + items + '</ul>';
+  }).join("");
+  b15UpdateProgress();
+}
+
+/* ---------- 시행 시점 D-day 칩 ---------- */
+function b15RenderChips() {
+  const base = document.getElementById("b15BasePill");
+  if (base) base.textContent = "기준일 2027-01-01 · 오늘 " + j14TodayLabel() + " 기준 D-day 자동 계산";
+  const on = document.getElementById("b15ChipOnnuri");
+  if (on) {
+    const d = j14DiffDays("2027-01-01");
+    if (d < 0) { on.textContent = "온누리 개편 시행 중 · 2027-01-01 시행 (D+" + (-d) + ")"; on.className = "b15-chip now"; }
+    else if (d === 0) { on.textContent = "온누리 개편 · 오늘(2027-01-01) 시행"; on.className = "b15-chip now"; }
+    else { on.textContent = "온누리 개편 · D-" + d + " · 2027-01-01 시행"; on.className = "b15-chip soon"; }
+  }
+  const dl = document.getElementById("b15ChipDelivery");
+  if (dl) {
+    const d = j14DiffDays("2027-02-01");
+    if (d > 0) { dl.textContent = "상생배달앱 · D-" + d + " · 2027-02-01 시행"; dl.className = "b15-chip soon"; }
+    else if (d === 0) { dl.textContent = "상생배달앱 · 오늘(2027-02-01) 시행"; dl.className = "b15-chip now"; }
+    else { dl.textContent = "상생배달앱 시행 중 · 2027-02-01 시행 (D+" + (-d) + ")"; dl.className = "b15-chip now"; }
+  }
+}
+
+function b15ScrollTo(key) {
+  const map = { delivery: "b15-delivery", onnuri: "b15-onnuri", sanjae: "b15-sanjae", check: "b15-check" };
+  const el = document.getElementById(map[key] || key);
+  if (!el) return;
+  const top = el.getBoundingClientRect().top + window.scrollY - 12;
+  window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+}
+
+function renderB15() {
+  document.querySelectorAll("#b15PlaceTabs [data-b15-place]").forEach(function (b) {
+    b.setAttribute("aria-selected", b.dataset.b15Place === b15.place ? "true" : "false");
+  });
+  b15CalcDelivery();
+  b15CalcOnnuri();
+  b15CalcSanjae();
+  renderB15Check();
+  b15RenderChips();
+}
+
+(function b15InitEvents() {
+  const view = document.getElementById("view-benefit");
+  if (!view) return;
+  view.addEventListener("click", function (e) {
+    const jump = e.target.closest("[data-b15-jump]");
+    if (jump) { e.preventDefault(); b15ScrollTo(jump.dataset.b15Jump); return; }
+    const place = e.target.closest("[data-b15-place]");
+    if (place) { b15.place = place.dataset.b15Place; renderB15(); return; }
+    if (e.target.closest("#b15CheckReset")) {
+      B15_ALL_IDS.forEach(function (k) { GrantsStore.remove(B15_CHECK_KEY + k); });
+      renderB15Check();
+      showToast("수수료·혜택 체크리스트를 초기화했어요");
+      return;
+    }
+  });
+  view.addEventListener("change", function (e) {
+    const t = e.target;
+    if (t && t.matches && t.matches("[data-b15-check]")) {
+      b15SetChecked(t.dataset.b15Check, t.checked);
+      b15UpdateProgress();
+    }
+  });
+  view.addEventListener("input", function (e) {
+    const t = e.target;
+    if (!t || !t.id || t.id.indexOf("b15") !== 0) return;
+    if (t.type === "checkbox" || t.tagName === "BUTTON") return;
+    if (t.id === "b15OnnuriUse" || t.id === "b15OnnuriStore" || t.id === "b15OnnuriUplift") b15CalcOnnuri();
+    else if (t.id === "b15Premium" || t.id === "b15SupportRate" || t.id === "b15SupportYears") b15CalcSanjae();
+    else b15CalcDelivery();
+  });
+})();
+renderB15();
+
 </script>
 <script src="/shared/db-tracker.js" defer data-site="grants-radar"></script>
 <script>

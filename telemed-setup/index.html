@@ -544,6 +544,7 @@ html.pro-locked .pro-cover{display:flex;position:absolute;inset:0;z-index:2;alig
   .ga-lockcard .pro-target{max-height:140px}
 }
 </style>
+<link rel="stylesheet" href="./relax-2027.css">
 </head>
 <body>
 
@@ -571,6 +572,7 @@ html.pro-locked .pro-cover{display:flex;position:absolute;inset:0;z-index:2;alig
       <a href="#diagnose" data-view="diagnose">무료 진단</a>
       <a href="#guide" data-view="guide">자동 해결 도우미</a>
       <a href="#packages" data-view="packages">패키지</a>
+      <a href="#relax" data-view="relax">규제완화</a>
       <a href="#faq">FAQ</a>
       <a href="#apply" data-view="apply" class="cta">자동 구축 시작</a>
     </nav>
@@ -1475,6 +1477,270 @@ html.pro-locked .pro-cover{display:flex;position:absolute;inset:0;z-index:2;alig
   </div>
 </section>
 
+<!-- ===================== VIEW: RELAX (v4.1 · 2026-12-29 규제 완화 · 2027-05-27 외국인환자 사후관리) ===================== -->
+<section class="view" id="view-relax" aria-label="12-29 규제 완화 · 5/27 외국인환자 사후관리">
+
+  <div class="phead">
+    <div class="wrap">
+      <div class="kicker">REGULATORY UPDATE · 2026-12-29 조정안 · 2027-05-27 시행</div>
+      <h1>12·29 비대면진료 규제 완화,<br>5·27 외국인환자 사후관리 대비</h1>
+      <p>2026년 12월 29일 중소벤처기업부가 내놓은 비대면진료 하위법령 조정안의 실제 내용을 정리했습니다. 2027년 5월 27일 시행되는 「의료 해외진출 및 외국인환자 유치 지원에 관한 법률」 제16조의2(외국인환자 비대면 진료) 대비 D-day와 외국인환자 유치등록 셀프 체크리스트, 귀국 후 회복안내를 한국어·영어·일본어·중국어 4개 언어로 인쇄·PDF 저장하는 템플릿을 담았습니다.</p>
+      <div class="pillrow"><span>12-29 중기부 조정안</span><span>2027-05-27 의료해외진출법 제16조의2</span><span>체크리스트 localStorage 저장</span><span>4개 언어 A4 인쇄·PDF</span><span>v4.1 · 무료 공개</span></div>
+    </div>
+  </div>
+
+  <div class="wrap section rx-wrap" style="padding-top:24px">
+
+    <nav class="rx-jump" aria-label="이 탭 안의 바로가기">
+      <a href="#rx-summary" data-rx-jump="rx-summary">① 12-29 규제 완화 요약</a>
+      <a href="#rx-dday" data-rx-jump="rx-dday">② 5/27 D-day · 유치등록 체크리스트</a>
+      <a href="#rx-aftercare" data-rx-jump="rx-aftercare">③ 귀국 후 회복안내 4개 언어</a>
+    </nav>
+
+    <!-- ============ ① 2026-12-29 규제 완화 요약 ============ -->
+    <div class="rx-block" id="rx-summary">
+      <div class="sec-head">
+        <div class="kicker">01 · 2026-12-29 중소벤처기업부 조정안</div>
+        <h2>2026-12-29 비대면진료 규제 완화<br>— 당초 예고안 vs 조정안</h2>
+        <p>2026년 12월 24일 비대면진료 제도화가 시행되면서 초진 처방일수 제한과 의료인별 진료건수 상한 도입 등 규제를 강화하는 예고안이 나오자 스타트업 업계가 이용자 이탈과 산업 위축 우려를 제기했습니다. 중기부는 스타트업 간담회(2026-11-26)로 현장 의견을 수렴하고 보건복지부·국무조정실 등과 논의해 <b>예고안보다 규제를 완화한 하위법령 조정안</b>을 마련했습니다.</p>
+      </div>
+
+      <div class="rx-table-wrap">
+        <table class="rx-cmp">
+          <thead>
+            <tr><th scope="col">항목</th><th scope="col">당초 예고안</th><th scope="col">12-29 조정안</th><th scope="col">방향</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="rx-item">의료인별 진료건수 상한</td>
+              <td class="rx-before" data-label="당초 예고안">의료인별 월평균 500건(한의사·치과의사 130건) 상한 도입</td>
+              <td class="rx-after" data-label="12-29 조정안"><b>전면 삭제</b> — 의료기관별 반기 30% 기준만 유지</td>
+              <td class="rx-dir" data-label="방향"><span class="rx-tag ease">완화</span></td>
+            </tr>
+            <tr>
+              <td class="rx-item">초진 음성통신</td>
+              <td class="rx-before" data-label="당초 예고안">초진은 화상진료 원칙</td>
+              <td class="rx-after" data-label="12-29 조정안">시각적 정보가 필수적인 질환에만 화상진료 의무화 — 그 외 질환은 <b>초진도 재진과 동일하게 음성통신 허용</b></td>
+              <td class="rx-dir" data-label="방향"><span class="rx-tag ease">허용</span></td>
+            </tr>
+            <tr>
+              <td class="rx-item">초진 30일 예외처방</td>
+              <td class="rx-before" data-label="당초 예고안">평생 1회 수준</td>
+              <td class="rx-after" data-label="12-29 조정안"><b>환자별 연 1회</b>로 확대 — 초진 처방 7일 이내 원칙은 유지</td>
+              <td class="rx-dir" data-label="방향"><span class="rx-tag ease">확대</span></td>
+            </tr>
+            <tr>
+              <td class="rx-item">중개 매체 의료기관·약국 정렬 기준</td>
+              <td class="rx-before" data-label="당초 예고안">객관적 정보에 한정</td>
+              <td class="rx-after" data-label="12-29 조정안">의약품 오·남용 유도를 금지하는 <b>네거티브 방식</b>으로 전환</td>
+              <td class="rx-dir" data-label="방향"><span class="rx-tag new">전환</span></td>
+            </tr>
+            <tr>
+              <td class="rx-item">약 배송업자 준수 의무</td>
+              <td class="rx-before" data-label="당초 예고안">배송 절차 준수 의무 · 환자 유인·알선 금지</td>
+              <td class="rx-after" data-label="12-29 조정안">배송 절차 준수 <b>‘노력’ 의무</b>로 변경 · 환자 유인·알선 금지 규정 삭제</td>
+              <td class="rx-dir" data-label="방향"><span class="rx-tag ease">완화</span></td>
+            </tr>
+            <tr>
+              <td class="rx-item">경미한 변경신고</td>
+              <td class="rx-before" data-label="당초 예고안">14일 이내 변경신고 의무</td>
+              <td class="rx-after" data-label="12-29 조정안">경미한 변경 사항에 대한 14일 이내 변경신고 의무 <b>면제</b></td>
+              <td class="rx-dir" data-label="방향"><span class="rx-tag ease">면제</span></td>
+            </tr>
+            <tr>
+              <td class="rx-item">초진 시 주소지 등 확인</td>
+              <td class="rx-before" data-label="당초 예고안">초진 시 주소지 등 확인 의무</td>
+              <td class="rx-after" data-label="12-29 조정안">비대면진료지원시스템 운영 개시 전까지 <b>6개월 계도기간</b> 운영</td>
+              <td class="rx-dir" data-label="방향"><span class="rx-tag guide">계도</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="rx-note">※ 표의 ‘당초 예고안’ 칸은 연합뉴스 2026-12-29 14:20 보도(이상서 기자)가 예고안과 대비해 설명한 내용을 정리한 것입니다. 세부 시행 기준은 보건복지부 하위법령·고시에서 최종 확인하세요.</p>
+
+      <div class="rx-cards">
+        <div class="rx-card">
+          <h3>공공 비대면진료지원시스템 연계 <span class="rx-tag new">근거 마련</span></h3>
+          <p>공공 비대면진료지원시스템에 민간 중개 매체가 연계할 수 있는 근거를 마련했습니다.</p>
+        </div>
+        <div class="rx-card">
+          <h3>인증 가입자 수 산정 <span class="rx-tag keep">정비</span></h3>
+          <p>인증 대상 가입자 수를 계산할 때 탈퇴한 계정은 제외하기로 했습니다.</p>
+        </div>
+        <div class="rx-card">
+          <h3>후속 일정 <span class="rx-tag new">2027년 7월 · 12월</span></h3>
+          <p>중기부는 복지부가 운영하는 비대면진료 관리 협의체에 정식으로 참가해 환자·의료기관 활용 실태를 점검하고, 문제점이 발견되지 않은 사항은 규제 완화를 협의합니다. 2027년 7월 중간 검토로 보완사항을 조치하고, 같은 해 12월 규제합리화위원회에 개선사항을 보고합니다.</p>
+        </div>
+        <div class="rx-card">
+          <h3>조정안 마련 배경 <span class="rx-tag keep">경위</span></h3>
+          <p>2026년 12월 24일 비대면진료 제도화 시행과 함께 나온 강화 예고안에 업계가 우려를 제기했습니다. 중기부는 스타트업 간담회로 의견을 수렴하고, 이소영 중기부 장관이 규제합리화위원회 분과위원회에 참여해 개선 방안을 제시하는 등 복지부·국무조정실과 논의해 조정안을 도출했습니다.</p>
+        </div>
+      </div>
+
+      <div class="rx-timeline" aria-label="비대면진료 규제 일정">
+        <div class="rx-tl"><div class="d">2026-12-24</div><b>비대면진료 제도화 시행</b><span>강화 예고안에 스타트업 업계 우려 제기</span></div>
+        <div class="rx-tl"><div class="d">2026-12-29</div><b>중기부 조정안 마련</b><span>의료인별 상한 삭제 · 초진 음성통신 허용</span></div>
+        <div class="rx-tl"><div class="d">2027-07</div><b>중간 검토</b><span>보완사항 조치</span></div>
+        <div class="rx-tl"><div class="d">2027-12</div><b>규제합리화위원회 보고</b><span>개선사항 보고</span></div>
+      </div>
+
+      <h3 style="font-size:16px;margin:22px 0 0;color:var(--navy);letter-spacing:-.02em">의원 실무 체크포인트 <small style="font-weight:600;font-size:12px;color:var(--muted)">— 이 앱의 해석</small></h3>
+      <div class="rx-cards">
+        <div class="rx-card">
+          <h3>의료인별 상한 삭제, 기관 한도는 유지</h3>
+          <p>의료인별 월평균 500건 상한은 사라졌지만 <b>의료기관별 반기 30% 기준</b>은 그대로 유지됩니다. 자동 해결 도우미의 반기 30% 게이지로 기관 한도를 계속 관리하세요.</p>
+        </div>
+        <div class="rx-card">
+          <h3>초진 음성통신 허용 → 접수 동선 점검</h3>
+          <p>시각적 정보가 필수적인 질환이 아니면 초진도 음성통신으로 응대할 수 있습니다. 전화·음성 접수 창구와 안내 문구를 점검하세요.</p>
+        </div>
+        <div class="rx-card">
+          <h3>초진 30일 예외처방은 연 1회</h3>
+          <p>진료·처방 이력 확인과 기존 치료 지속이 필요한 경우로 한정됩니다. 처방 사유와 이력 확인 내역을 EMR에 남기는 절차를 마련하세요.</p>
+        </div>
+        <div class="rx-card">
+          <h3>초진 주소지 확인 6개월 계도기간</h3>
+          <p>비대면진료지원시스템 운영 개시 전까지 계도기간이 운영됩니다. 시스템 운영 개시 시점은 보건복지부 공지를 확인하세요.</p>
+        </div>
+      </div>
+
+      <div class="rx-src">
+        <a href="https://www.yna.co.kr/view/AKR20261229111900030" target="_blank" rel="noopener">출처 기사 · 연합뉴스 2026-12-29 14:20 (이상서 기자) ↗</a>
+      </div>
+    </div>
+
+    <!-- ============ ② 2027-05-27 의료해외진출법 제16조의2 시행 D-day · 유치등록 체크 ============ -->
+    <div class="rx-block" id="rx-dday">
+      <div class="sec-head">
+        <div class="kicker">02 · 2027-05-27 시행</div>
+        <h2>의료해외진출법 제16조의2<br>외국인환자 비대면 진료 시행 D-day</h2>
+        <p>「의료 해외진출 및 외국인환자 유치 지원에 관한 법률」 일부개정(법률 제21693호, 2026-05-26 공포)이 <b>2027년 5월 27일</b> 시행됩니다. 제16조의2(외국인환자 비대면 진료)가 신설되어 외국인환자 유치의료기관이 외국인환자 사전·사후 관리를 위한 비대면 진료를 할 수 있게 됩니다.</p>
+      </div>
+
+      <div class="rx-dday">
+        <div class="rx-dday-num" aria-live="polite">
+          <b id="rxDdayNum">D-146</b>
+          <small id="rxDdaySub">시행일 2027-05-27(목) · 오늘 기준 자동 계산</small>
+        </div>
+        <div class="rx-dday-body">
+          <div class="k">ENFORCEMENT · 2027-05-27</div>
+          <h3>외국인환자 비대면 진료, 의원급·병원급에서 가능해집니다</h3>
+          <p>외국인환자 유치의료기관의 개설자 및 소속 의사·치과의사·한의사가 유무선 통신·화상통신·컴퓨터 등 정보통신기술을 활용해 지속적 관찰, 상담·교육, 진단 및 처방을 할 수 있습니다.</p>
+          <div class="rx-dday-chips">
+            <span id="rxDdayChip">시행일 2027-05-27(목) · 법률 제21693호(2026-05-26 공포)</span>
+            <span>제16조의2 신설</span>
+            <span>의원급·병원급</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="rx-cards">
+        <div class="rx-card">
+          <h3>제16조의2 신설 <span class="rx-tag new">신규</span></h3>
+          <p>유치의료기관의 개설자와 소속 의사·치과의사·한의사가 외국인환자 사전·사후 관리를 위한 지속적 관찰, 상담·교육, 진단 및 처방(외국인환자비대면진료)을 할 수 있습니다.</p>
+          <span class="rx-law">제16조의2①</span>
+        </div>
+        <div class="rx-card">
+          <h3>실시 기관 <span class="rx-tag ease">의원급·병원급</span></h3>
+          <p>「의료법」 제34조의2제4항에도 불구하고 외국인환자 비대면 진료는 의원급 의료기관과 병원급 의료기관에서 실시할 수 있습니다.</p>
+          <span class="rx-law">제16조의2②</span>
+        </div>
+        <div class="rx-card">
+          <h3>외국인환자비대면진료지원시스템 <span class="rx-tag new">신규</span></h3>
+          <p>보건복지부장관이 시스템을 구축·운영할 수 있고(의약품 처방에 필요한 기능 포함 가능), 비대면진료지원시스템과 상호 연계할 수 있으며, 관계 전문기관에 위탁할 수 있습니다.</p>
+          <span class="rx-law">제16조의2③·④</span>
+        </div>
+        <div class="rx-card">
+          <h3>준수사항 <span class="rx-tag keep">유지</span></h3>
+          <p>위탁받은 전문기관의 준수사항 등은 「의료법」 제34조의7제4항~제6항·제8항을 준용합니다. 외국인환자 비대면 진료를 하는 자는 이 법과 <b>환자 거주국의 법령</b>을 준수해야 합니다.</p>
+          <span class="rx-law">제16조의2⑤·⑥</span>
+        </div>
+        <div class="rx-card">
+          <h3>위반 시 등록취소 · 벌칙 <span class="rx-tag guide">리스크</span></h3>
+          <p>방법·절차를 위반한 경우 등록취소 사유가 되고, 준용되는 의료법 제34조의7제4항·제6항을 위반하면 <b>5년 이하의 징역 또는 5천만원 이하의 벌금</b>에 처해집니다.</p>
+          <span class="rx-law">제24조①8호의2 · 제27조의2</span>
+        </div>
+        <div class="rx-card">
+          <h3>같은 날 함께 바뀌는 것 <span class="rx-tag keep">확인</span></h3>
+          <p>제16조 제목이 ‘외국인환자 비대면 협진’으로 바뀌고, 의료 해외진출 신고 대상에 비영리법인과 「상법」 제170조 회사가 추가되며, 실태조사를 매년 실시할 수 있게 됩니다.</p>
+          <span class="rx-law">제16조 · 제4조 · 제18조의3</span>
+        </div>
+      </div>
+
+      <div class="ck-set rx-check-card">
+        <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline;margin-bottom:6px">
+          <b style="font-size:15px;color:var(--navy)">외국인환자 유치등록 셀프 체크리스트</b>
+          <span id="rxCheckProgress" style="font-size:12.5px;font-weight:800;color:var(--teal-ink)">0 / 12 완료 (0%)</span>
+        </div>
+        <div class="ck-bar" aria-hidden="true"><i id="rxCheckFill"></i></div>
+        <div id="rxCheckList"></div>
+        <div class="ck-foot"><span id="rxCheckGroupStat">① 0/3 · ② 0/4 · ③ 0/5</span><button type="button" id="rxCheckReset">체크리스트 초기화</button></div>
+      </div>
+      <p class="rx-note">체크 상태는 이 브라우저(localStorage <code>telemed-v41-relax-checks</code>)에만 저장되며 외부로 전송되지 않습니다. 조문 요약은 이해를 돕기 위한 정리이며, 최종 등록 요건·절차는 관할 시·도와 보건복지부 안내로 확인하세요. 법령 원문: <a href="https://www.law.go.kr/lsInfoP.do?lsiSeq=286169" target="_blank" rel="noopener">국가법령정보센터 의료 해외진출 및 외국인환자 유치 지원에 관한 법률 ↗</a></p>
+    </div>
+
+    <!-- ============ ③ 귀국 후 회복안내 4개 언어 A4 인쇄·PDF 템플릿 ============ -->
+    <div class="rx-block" id="rx-aftercare">
+      <div class="sec-head">
+        <div class="kicker">03 · 귀국 후 회복안내 템플릿</div>
+        <h2>귀국 후 회복안내 — 4개 언어<br>A4 인쇄 · PDF 저장 템플릿</h2>
+        <p>외국인환자가 귀국한 뒤에도 복약·상처 관리·위험 신호·재진·응급 연락처를 다시 볼 수 있도록 <b>한국어·English·日本語·中文(简体)</b> 4개 언어 안내문을 만듭니다. 병원명·진료과·처치일·주의사항·재진일·비상 연락처를 적고 인쇄 창에서 ‘PDF로 저장’을 고르면 A4 한 장으로 저장됩니다.</p>
+      </div>
+
+      <div class="rx-lang-tabs" id="rxLangTabs" role="tablist" aria-label="회복안내 언어 선택">
+        <button type="button" role="tab" data-rx-lang="ko" aria-selected="true">한국어</button>
+        <button type="button" role="tab" data-rx-lang="en" aria-selected="false">English</button>
+        <button type="button" role="tab" data-rx-lang="ja" aria-selected="false">日本語</button>
+        <button type="button" role="tab" data-rx-lang="zh" aria-selected="false">中文(简体)</button>
+      </div>
+
+      <div class="rx-ac-grid">
+        <div class="rx-ac-form">
+          <h3>병원 정보 입력</h3>
+          <p class="hint">입력한 내용은 이 브라우저(localStorage <code>telemed-v41-relax-form</code>)에만 저장되며 외부로 전송되지 않습니다. 환자 이름은 이니셜로 적어도 됩니다.</p>
+          <div class="trow">
+            <div class="tfield"><label for="rx_clinic">병원명</label><input id="rx_clinic" type="text" placeholder="예: ○○의원" autocomplete="organization"></div>
+            <div class="tfield"><label for="rx_dept">진료과</label><input id="rx_dept" type="text" placeholder="예: 내과"></div>
+          </div>
+          <div class="trow">
+            <div class="tfield"><label for="rx_doctor">담당의</label><input id="rx_doctor" type="text" placeholder="예: 담당의"></div>
+            <div class="tfield"><label for="rx_patient">환자명(이니셜)</label><input id="rx_patient" type="text" placeholder="예: HONG GILDONG"></div>
+          </div>
+          <div class="trow">
+            <div class="tfield"><label for="rx_date">처치일</label><input id="rx_date" type="date"></div>
+            <div class="tfield"><label for="rx_followup">재진 예약일</label><input id="rx_followup" type="date"></div>
+          </div>
+          <div class="tfield"><label for="rx_procedure">처치·진료 내용</label><input id="rx_procedure" type="text" placeholder="예: 내시경 검사 후 경과관찰"></div>
+          <div class="trow">
+            <div class="tfield"><label for="rx_contact">비상 연락처(병원)</label><input id="rx_contact" type="text" inputmode="tel" placeholder="예: 000-0000-0000"></div>
+            <div class="tfield"><label for="rx_address">병원 주소</label><input id="rx_address" type="text" placeholder="예: ○○시 ○○로 00"></div>
+          </div>
+
+          <div class="tfield" data-rx-extra-field="ko"><label for="rx_extra_ko">추가 안내 — 한국어</label><textarea id="rx_extra_ko" data-rx-extra="ko" placeholder="한국어 안내문에만 들어가는 병원별 당부사항"></textarea></div>
+          <div class="tfield" data-rx-extra-field="en" hidden><label for="rx_extra_en">추가 안내 — English</label><textarea id="rx_extra_en" data-rx-extra="en" placeholder="Additional instructions shown only on the English sheet"></textarea></div>
+          <div class="tfield" data-rx-extra-field="ja" hidden><label for="rx_extra_ja">추가 안내 — 日本語</label><textarea id="rx_extra_ja" data-rx-extra="ja" placeholder="日本語の案内にのみ表示される追加事項"></textarea></div>
+          <div class="tfield" data-rx-extra-field="zh" hidden><label for="rx_extra_zh">추가 안내 — 中文(简体)</label><textarea id="rx_extra_zh" data-rx-extra="zh" placeholder="仅显示在中文指南中的补充说明"></textarea></div>
+
+          <div class="rx-ac-actions">
+            <button type="button" class="btn btn-primary btn-sm" id="rxPrintOne">이 언어로 인쇄·PDF 저장</button>
+            <button type="button" class="btn btn-line btn-sm" id="rxPrintAll">4개 언어 모두 인쇄</button>
+            <button type="button" class="btn btn-line btn-sm" id="rxFillExample">예시 값 채우기</button>
+            <button type="button" class="btn btn-line btn-sm" id="rxClearForm">입력 비우기</button>
+          </div>
+          <p class="rx-note">인쇄 창이 열리면 대상을 <b>‘PDF로 저장’</b>으로 골라 A4 PDF로 보관할 수 있습니다. 종이 인쇄도 같은 A4 레이아웃으로 나옵니다.</p>
+        </div>
+
+        <div class="rx-ac-preview">
+          <div class="rx-prev-label"><span id="rxPreviewLang">한국어 미리보기</span><span>A4 세로 · 인쇄 레이아웃</span></div>
+          <div id="rxPreview" aria-live="polite"></div>
+        </div>
+      </div>
+      <p class="rx-note">이 템플릿은 일반적인 회복 안내 문구이며 진단·처방을 대신하지 않습니다. 수술·시술별 주의사항은 담당 의사의 지시를 따로 적어 주세요. 4개 언어의 기본 문구는 각 언어로 번역되어 있고, 병원이 직접 입력한 값은 입력한 그대로 표시됩니다.</p>
+    </div>
+
+  </div>
+</section>
+
 </main>
 
 <footer class="site">
@@ -1498,6 +1764,9 @@ html.pro-locked .pro-cover{display:flex;position:absolute;inset:0;z-index:2;alig
   </a>
   <a href="#packages" data-view="packages" aria-label="패키지">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8l8-4 8 4v8l-8 4-8-4z" stroke-linejoin="round"/><path d="M4 8l8 4 8-4M12 12v8" stroke-linejoin="round"/></svg><span>패키지</span>
+  </a>
+  <a href="#relax" data-view="relax" aria-label="12-29 규제 완화 · 5/27 외국인환자 사후관리">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 4h9l3 3v13H6z" stroke-linejoin="round"/><path d="M9 10h6M9 13.5h6M9 17h4" stroke-linecap="round"/></svg><span>규제완화</span>
   </a>
   <a href="#apply" data-view="apply" aria-label="자동 구축 시작">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 4v11M7 10l5 5 5-5" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 19.5h14" stroke-linecap="round"/></svg><span>시작</span>
@@ -1534,7 +1803,7 @@ html.pro-locked .pro-cover{display:flex;position:absolute;inset:0;z-index:2;alig
   var $$ = function(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
 
   /* ---------- router ---------- */
-  var VIEWS = ["home","diagnose","guide","packages","apply"];
+  var VIEWS = ["home","diagnose","guide","packages","relax","apply"];
   function setActive(view){
     $$(".view").forEach(function(v){ v.classList.toggle("active", v.id === "view-"+view); });
     $$("[data-view]").forEach(function(a){
@@ -1966,10 +2235,12 @@ html.pro-locked .pro-cover{display:flex;position:absolute;inset:0;z-index:2;alig
   route();
 })();
 </script>
+<div id="rxPrintHost" aria-hidden="true"></div>
 <script src="./pro-gate.js" defer></script>
 <script src="./guide.js" defer></script>
 <script src="./shared/qrcode-generator.js" defer></script>
 <script src="./studio.js" defer></script>
+<script src="./relax-2027.js" defer></script>
 <script src="./shared/pwa-install.js" defer data-app="원격진료세팅" data-no-fab="1" data-sw="./sw.js"></script>
 <script src="./shared/mobile-back.js" defer></script>
 <script defer src="https://sangjun-park-psj.github.io/shared/db-tracker.js" data-site="telemed-setup"></script>
